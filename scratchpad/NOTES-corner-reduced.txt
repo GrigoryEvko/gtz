@@ -1,0 +1,59 @@
+FORK 3 — the corner stratum (rank-one gap).  2026-08-22.
+
+WHAT WAS ALREADY IN THE TREE (found by grep, NOT re-derived)
+  - Gtz.corner_census_not_posDef, Gtz.isTie_iff_corner_refusals
+    (Gtz/Wave/CornerRefusalCensus.lean).  TEN of the twenty triples of a (6,3)
+    corner refuse with no tie hypothesis: the dominator itself and its nine
+    one-swap neighbours.  My brief's "nine auto-refusals" is the same fact
+    counted without the dominator.  A tie at a corner is TEN refusals.
+  - Gtz.outside_leverage_adj (Gtz/Wave/OutsideFrameLaws.lean).  The complement
+    triple is orthonormal in its OWN dual metric, in adjugate form
+    g_d . adj(S_out) g_d' = det(S_out).[d=d'].  That is brief claim (2), landed,
+    and its header calls it the sharpest size marker in the campaign: an
+    EQUALITY that holds at 6 = 3+3 and at no other size.
+  - Gtz.corner_gapScale_window / _floor_of_isTie / _le_of_weightFloor
+    (Gtz/Wave/CornerGapWindow.lean).  A gap-scale window whose two ends are
+    WEIGHT expressions: weightFloor*(1+lam) <= 1 and 1 <= ceilIn*(1+lam)+ceilOut.
+  - Primitives used: Gtz.posDef_sub_vecMulVec_iff (SchurRankOne.lean:172),
+    Gtz.subsetSum_add_compl (GaleSelfDualCell.lean:97),
+    Gtz.posDef_subsetSum_univ_sub_two_of_isPrimitiveDesign_of_isTie
+    (TotalGapSpectralFloor.lean:346), Gtz.det_atomPair_eq_zero,
+    Gtz.exists_kernel_of_det_eq_zero, Gtz.not_posDef_of_nonpos_reading.
+
+WHAT IS NEW AND LANDED (11 theorems, all [propext, Classical.choice, Quot.sound])
+  Gtz/Wave/CornerReducedSystem.lean, commits feba00c and 7a45045.
+  THE BACKGROUND LAW.  With cornerBackground D = S_all - 2.1,
+      S_{C^c} - 1 = cornerBackground D - lam . atomMatrix u,
+  so the strict rank-one Schur step prices the complement refusal EXACTLY:
+      S_{C^c} - 1 > 0   <->   lam * (u . (cornerBackground D)^-1 u) < 1,
+  and at a tie the complement refuses, so
+      1 <= lam * (u . (cornerBackground D)^-1 u).
+  NO WEIGHT APPEARS ON EITHER SIDE.  This is a different statement from the
+  landed weight window.  At (6,3) the background is positive definite at every
+  primitive tie, so the law is unconditional there, and the gap scale of a
+  corner of a primitive tie is strictly positive.
+  THE FOUR-SET LEVER.  A corner plus one atom is a scaled atom plus an atom,
+  singular, so never strictly dominating; hence the strictly dominating four-set
+  that the squeeze guarantees OMITS an atom of the corner.
+
+NUMERICAL VERIFICATION (Julia, StaticArrays, principal minors, 400 constructed
+corner designs; scratchpad/cornerreduced/verify.jl)
+  Parseval                              4.4e-16
+  corner structure S_C = I + lam uu'    8.9e-14
+  outside dual metric = I               9.2e-11
+  Omega_out = I - (1-mu) zeta zeta'     8.0e-11   with mu = 1/(1+lam*kappa)
+  |psi|^2 = kappa                       5.5e-05   (conditioning only; exact identity)
+  trace splits (2+mu) and (1+gam-mu)    4.9e-15
+  nine/ten auto-refusals                HOLD, no 2-inside triple ever PD
+  LAW A as an exact iff                 HOLDS on all 399 testable designs
+  All eight brief claims (1)-(8) verified.  None failed.
+
+NOT LANDED, AND WHY
+  The mirror dictionary mu = 1/(1+lam*kappa) and the metric-R Gram form are
+  VERIFIED numerically but not mechanised: both need Sherman-Morrison on
+  (S_o + lam uu')^-1 in Lean and the inverse-free adjugate route would have to be
+  rebuilt.  They are correct; they are a separate lane-day.
+  The weight solve (co-weights linear in lam, the ceiling lam < 1/max c_a, the
+  lam-free outside positivity, the compatibility scalar) is NOT landed: it needs
+  the co-weight Parseval identity, which Fork 1 owns in Gtz/Wave/HChartSynthesis.
+  Cite that module when it lands rather than duplicating it here.
