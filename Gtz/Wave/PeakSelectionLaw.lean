@@ -949,4 +949,152 @@ theorem sum_weight_mul_coLeverageRatio_lt_one_of_allHeavy (D : WeightedDesign m 
   rw [← weightedDualRatio_eq_sum_weight_mul_coLeverageRatio]
   exact weightedDualRatio_lt_one_of_allHeavy D hm hheavy
 
+/-! ## Part 10 — the selected-share law
+
+The criterion at `C` is `∑_{c ∈ C} z_c²/(1 - t_c) ≤ ∑_{c ∉ C} z_c²/t_c`.  Cap the LEFT by
+the atom cap and FLOOR the right by what the selected labels cannot take from the ambient
+square norm.  Writing
+
+    `selectedLevel D C := ∑_{c ∈ C} t_c · dualRatio_c`  (the atom cap's own constant)
+
+and calling `share` any number with `∑_{c ∈ C} z_c²/t_c ≤ share · dualNormSq D z` at every
+dependency — the SELECTED SHARE of the ambient square norm — the two bounds meet at
+
+  **`Gtz.dominates_of_selectedShare_add_selectedLevel_le_one`:**
+  `share + selectedLevel D C ≤ 1`  forces  `Dominates D C` .
+
+`share = ∑_{c ∈ C} (1 - s_c)` is always admissible, by the atom cap again
+(`Gtz.sum_selected_div_weight_le_coShare_mul_dualNormSq`), and with THAT share the law is
+exactly the landed `Gtz.dominates_of_sum_dualRatio_le_one`, because
+`(1 - s_c) + t_c · dualRatio_c = dualRatio_c`.  The share is a TRACE and the sharp constant
+is an OPERATOR NORM — the largest eigenvalue of the selected block of the co-projection —
+so the law is the landed criterion with the trace of that block replaced by its top
+eigenvalue.
+
+[MEASURED, `scratchpad/selection`, corank chart, `130273` all-heavy designs: with the sharp
+share the law fires at `98.877%` of designs against `54.99%` for the landed trace version,
+with ZERO soundness violations over all twenty triples of every design.  Replacing the atom
+cap's constant by the sharp `λ_max` of the selected weighted block raises the firing rate
+to `99.958%`.  It is NOT complete: an adversarial descent is recorded in
+`scratchpad/NOTES-selection.txt`.] -/
+
+/-- **THE SELECTED LEVEL** of a subset: the `t`-weighted total of its own dual ratios.  It
+is the constant the atom cap delivers on the selected side of the criterion. -/
+noncomputable def selectedLevel (D : WeightedDesign m k) (C : Finset (Fin m)) : ℝ :=
+  ∑ atomIndex ∈ C, D.weight atomIndex * dualRatio D atomIndex
+
+theorem selectedLevel_le_weightedDualRatio (D : WeightedDesign m k) (hm : 2 ≤ m)
+    (C : Finset (Fin m)) : selectedLevel D C ≤ weightedDualRatio D := by
+  classical
+  rw [selectedLevel, weightedDualRatio]
+  refine Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ _) fun atomIndex _ _ =>
+    mul_nonneg (D.weight_pos atomIndex).le (dualRatio_nonneg D hm atomIndex)
+
+/-- **THE SELECTED SIDE, CAPPED.**  The atom cap on each selected label. -/
+theorem sum_selected_div_coWeight_le_selectedLevel (D : WeightedDesign m k) (hm : 2 ≤ m)
+    (C : Finset (Fin m)) {dep : Fin m → ℝ} (hdep : (∑ index, dep index • D.atom index) = 0) :
+    (∑ atomIndex ∈ C, dep atomIndex ^ 2 / (1 - D.weight atomIndex))
+      ≤ selectedLevel D C * dualNormSq D dep := by
+  rw [selectedLevel, Finset.sum_mul]
+  refine Finset.sum_le_sum fun atomIndex _ => ?_
+  rw [selected_eq_weight_mul_reading D hm dep atomIndex]
+  have hstep := dependencyReading_le_dualRatio_mul_dualNormSq D hm hdep atomIndex
+  calc D.weight atomIndex * dependencyReading D dep atomIndex
+      ≤ D.weight atomIndex * (dualRatio D atomIndex * dualNormSq D dep) :=
+        mul_le_mul_of_nonneg_left hstep (D.weight_pos atomIndex).le
+    _ = D.weight atomIndex * dualRatio D atomIndex * dualNormSq D dep := by ring
+
+/-- **AN ADMISSIBLE SHARE, FROM THE ATOM CAP.**  The selected labels carry at most their
+own CO-SHARE total of the ambient square norm.  This is the trace of the selected block of
+the co-projection, and it is the crudest admissible share. -/
+theorem sum_selected_div_weight_le_coShare_mul_dualNormSq (D : WeightedDesign m k)
+    (hm : 2 ≤ m) (C : Finset (Fin m)) {dep : Fin m → ℝ}
+    (hdep : (∑ index, dep index • D.atom index) = 0) :
+    (∑ atomIndex ∈ C, dep atomIndex ^ 2 / D.weight atomIndex)
+      ≤ (∑ atomIndex ∈ C, (1 - shareOf D atomIndex)) * dualNormSq D dep := by
+  rw [Finset.sum_mul]
+  refine Finset.sum_le_sum fun atomIndex _ => ?_
+  have hco : (0 : ℝ) < 1 - D.weight atomIndex := by linarith [weight_lt_one D hm atomIndex]
+  have hstep := unselected_eq_coWeight_mul_reading D hm dep atomIndex
+  have hcap := dependencyReading_le_dualRatio_mul_dualNormSq D hm hdep atomIndex
+  rw [hstep]
+  have hexpand : (1 - D.weight atomIndex) * (dualRatio D atomIndex * dualNormSq D dep)
+      = (1 - shareOf D atomIndex) * dualNormSq D dep := by
+    rw [dualRatio]
+    field_simp
+  calc (1 - D.weight atomIndex) * dependencyReading D dep atomIndex
+      ≤ (1 - D.weight atomIndex) * (dualRatio D atomIndex * dualNormSq D dep) :=
+        mul_le_mul_of_nonneg_left hcap hco.le
+    _ = (1 - shareOf D atomIndex) * dualNormSq D dep := hexpand
+
+/-- **THE SELECTED-SHARE LAW.**  If the selected labels never carry more than `share` of
+the ambient square norm, and `share + selectedLevel D C ≤ 1`, then `C` DOMINATES.
+
+The sharp `share` is the largest eigenvalue of the selected block of the co-projection; the
+crude one is that block's TRACE, and with the trace the law is the landed
+`Gtz.dominates_of_sum_dualRatio_le_one`. -/
+theorem dominates_of_selectedShare_add_selectedLevel_le_one (D : WeightedDesign m k)
+    (hm : 2 ≤ m) (pick : Fin k → Fin m) (hinj : Function.Injective pick) (share : ℝ)
+    (hshare : ∀ dep : Fin m → ℝ, (∑ index, dep index • D.atom index) = 0 →
+      (∑ atomIndex ∈ Finset.image pick Finset.univ, dep atomIndex ^ 2 / D.weight atomIndex)
+        ≤ share * dualNormSq D dep)
+    (hbudget : share + selectedLevel D (Finset.image pick Finset.univ) ≤ 1) :
+    Dominates D (Finset.image pick Finset.univ) := by
+  classical
+  rw [dominates_iff_depSlack_nonneg D hm pick hinj]
+  intro dep hdep
+  set C : Finset (Fin m) := Finset.image pick Finset.univ with hC
+  have hsplit : (∑ atomIndex ∈ C, dep atomIndex ^ 2 / D.weight atomIndex)
+      + ∑ atomIndex ∈ Cᶜ, dep atomIndex ^ 2 / D.weight atomIndex = dualNormSq D dep := by
+    rw [dualNormSq]
+    exact Finset.sum_add_sum_compl C _
+  have hcap := sum_selected_div_coWeight_le_selectedLevel D hm C hdep
+  have hsh := hshare dep hdep
+  have hnorm := dualNormSq_nonneg D dep
+  rw [depSlack]
+  nlinarith [hsplit, hcap, hsh, hnorm, hbudget]
+
+/-- **THE LANDED CRITERION IS THE TRACE CASE.**  With the crude share the budget reads
+`∑_{c ∈ C} dualRatio_c ≤ 1`, because `(1 - s_c) + t_c dualRatio_c = dualRatio_c`. -/
+theorem selectedShare_trace_budget_eq (D : WeightedDesign m k) (hm : 2 ≤ m)
+    (C : Finset (Fin m)) :
+    (∑ atomIndex ∈ C, (1 - shareOf D atomIndex)) + selectedLevel D C
+      = ∑ atomIndex ∈ C, dualRatio D atomIndex := by
+  rw [selectedLevel, ← Finset.sum_add_distrib]
+  refine Finset.sum_congr rfl fun atomIndex _ => ?_
+  have hco : (0 : ℝ) < 1 - D.weight atomIndex := by linarith [weight_lt_one D hm atomIndex]
+  rw [dualRatio]
+  field_simp
+  ring
+
+/-- **THE SELECTED-SHARE LAW AT A FINSET.** -/
+theorem dominates_of_selectedShare_add_selectedLevel_le_one_finset (D : WeightedDesign m k)
+    (hm : 2 ≤ m) {C : Finset (Fin m)} (hcard : C.card = k) (share : ℝ)
+    (hshare : ∀ dep : Fin m → ℝ, (∑ index, dep index • D.atom index) = 0 →
+      (∑ atomIndex ∈ C, dep atomIndex ^ 2 / D.weight atomIndex) ≤ share * dualNormSq D dep)
+    (hbudget : share + selectedLevel D C ≤ 1) :
+    Dominates D C := by
+  have hstep := dominates_of_selectedShare_add_selectedLevel_le_one D hm
+    (C.orderEmbOfFin hcard) (C.orderEmbOfFin hcard).injective share
+    (by rw [image_orderEmbOfFin_univ_eq hcard]; exact hshare)
+    (by rw [image_orderEmbOfFin_univ_eq hcard]; exact hbudget)
+  rwa [image_orderEmbOfFin_univ_eq hcard] at hstep
+
+/-- **`Gtz.GtzWeighted 6 3` FROM THE SELECTED SHARE.**  It suffices to produce, at every
+all-heavy `(6,3)` design, one triple and one admissible share whose sum with the triple's
+selected level is at most one. -/
+theorem gtzWeighted_sixThree_of_selectedShare
+    (hshare : ∀ D : WeightedDesign 6 3, AllHeavy D →
+      ∃ (C : Finset (Fin 6)) (share : ℝ), C.card = 3
+        ∧ (∀ dep : Fin 6 → ℝ, (∑ index, dep index • D.atom index) = 0 →
+            (∑ atomIndex ∈ C, dep atomIndex ^ 2 / D.weight atomIndex)
+              ≤ share * dualNormSq D dep)
+        ∧ share + selectedLevel D C ≤ 1) :
+    GtzWeighted 6 3 := by
+  refine gtzWeightedHeavy_six_three_iff_gtzWeighted_six_three.mp ?_
+  intro D hheavy
+  obtain ⟨C, share, hcard, hbound, hbudget⟩ := hshare D hheavy
+  exact ⟨C, hcard, dominates_of_selectedShare_add_selectedLevel_le_one_finset D
+    (by norm_num) hcard share hbound hbudget⟩
+
 end Gtz
