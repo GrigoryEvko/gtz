@@ -1531,6 +1531,7 @@ import Gtz.Wave.ComplementarySandwich
 import Gtz.Wave.CornerCoweightCeiling
 import Gtz.Wave.CardinalityLadder
 import Gtz.Wave.TightBalanceWindow
+import Gtz.Wave.KFourChartDesignBridge
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -41268,6 +41269,25 @@ and the primitive tie package. -/
 #print axioms Gtz.tightLlf_lineFlat
 #print axioms Gtz.tightLlf_linePair_strictlyHeavy
 #print axioms Gtz.weight_lt_chartMassLeverage_oneLine
+#print axioms Gtz.posDef_kFourMassMoment
+#print axioms Gtz.exists_kFourWhitener
+#print axioms Gtz.transpose_mul_kFourAtomSum_mul
+#print axioms Gtz.kFourConductance_pos
+#print axioms Gtz.atomMatrix_kFourChartAtom
+#print axioms Gtz.kFourChartDesign_weight
+#print axioms Gtz.kFourChartDesign_atom
+#print axioms Gtz.subsetSum_kFourChartDesign
+#print axioms Gtz.subsetSum_kFourChartDesign_sub_one
+#print axioms Gtz.transpose_directionChartGap_kFour
+#print axioms Gtz.dominates_kFourChartDesign_iff
+#print axioms Gtz.posDef_subsetSum_kFourChartDesign_sub_one_iff
+#print axioms Gtz.kFourDirection_ne_smul
+#print axioms Gtz.isPrimitiveDesign_kFourChartDesign
+#print axioms Gtz.posSemidef_directionChartGap_gaugeStar_of_wall
+#print axioms Gtz.dominates_kFourChartDesign_gaugeStar_of_wall
+#print axioms Gtz.isTie_kFourChartDesign_of_weak_of_no_strict
+#print axioms Gtz.directionChartIsTieFree_kFour_of_no_chartDesign_tie
+#print axioms Gtz.kFourEveryPointHasStrictTree_of_no_chartDesign_tie
 #print axioms Gtz.tightReading_nonneg
 #print axioms Gtz.sum_weight_mul_tightReading
 #print axioms Gtz.sum_weight_mul_tightReading_split
