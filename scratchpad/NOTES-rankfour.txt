@@ -162,3 +162,127 @@ F-R4-7. THE STRONG TRIANGLE AT (6,3). This is the round's main positive result a
   The second is a case split for the WHOLE all-heavy branch, not just branch B, and the
   inadmissible-triangle alternative hands Question 7.5(b) three inadmissible pairs at once
   rather than one.
+
+
+================================================================================
+LANE: the self-dual cell, the cocircuit exchange, and the complex threshold cell
+Added 2026-08-22. Everything below is LANDED Lean unless the line says MEASURED.
+================================================================================
+
+R4-A. THE TWO RANK-FOUR REGISTRY AXIOMS, VERBATIM (Skeleton/Obligations.lean:527, :542)
+
+  obligationSubThresholdBandHinge :
+    forall rank, 3 <= rank -> forall size, 2*rank <= size -> size < rank*(rank+1)/2 ->
+      GtzWeighted (size-1) rank ->
+        forall design : WeightedDesign size rank, IsTie design -> HasParallelPair design
+
+  obligationThresholdCellHingeRankFourAndUp :
+    forall rank, 4 <= rank -> GtzWeighted (rank*(rank+1)/2 - 1) rank ->
+      forall design : WeightedDesign (rank*(rank+1)/2) rank,
+        IsTie design -> HasParallelPair design
+
+  The band is EMPTY at rank three, so the first axiom's first live cells are (8,4)
+  and (9,4). The second axiom's first cell is (10,4), NOT (8,4).
+
+R4-B. THE e_2 LAYER COUNTS. LANDED, and this is a real change of position.
+
+  Gtz.sum_det_subsetSum_sub_one_layer (general) puts the count
+  (-1)^(rank+level) * C(size-level, chosenCard-level) on the layer `level`.
+  The (6,3) residual reads the RANK layer (chosenCard = 3) and the CO-ATOM layer
+  (chosenCard = 5). Gtz.e_two_cancels_in_the_window records that both carry -4 on
+  e_2, so the pair layer drops out of their difference.
+
+  That equality is C(4,1) = C(4,3), and it is a property of the RANK, not the size:
+
+    rank three, every size : C(size-2, 1) = C(size-2, size-3)   ALWAYS
+    rank four,  size >= 6  : C(size-2, 2) != C(size-2, size-3)  NEVER equal
+
+    (6,3)  rank layer  4   co-atom layer  4    equal
+    (8,4)  rank layer 15   co-atom layer  6    differ by 9
+    (9,4)  rank layer 21   co-atom layer  7
+    (10,4) rank layer 28   co-atom layer  8
+
+  Landed as Gtz.layerCount_pair_eq_of_rank_three, Gtz.layerCount_pair_ne_of_rank_four,
+  Gtz.layerCount_pair_eight_four, Gtz.layerCount_pair_ten_four, and the difference
+  identity Gtz.sum_det_gap_rank_layer_sub_coAtom_layer.
+  CROSS CHECK, MEASURED: the layer identity itself reproduces at 1.6e-12 relative
+  residual over 200 random designs at each of (8,4), (9,4), (10,4), (6,3),
+  scratchpad/layer.jl.
+  DO NOT OVERSTATE: this says the ONE obstruction the campaign recorded is absent at
+  rank four. It does not say any spectral argument closes anything there.
+
+R4-C. THE COCIRCUIT EXCHANGE. LANDED, general rank, size and weight.
+
+  Gtz.hasParallelPair_iff_exists_coFlat : a design has a parallel pair exactly when
+  one nonzero vector annihilates all but two of its DUAL atoms.
+  Gtz.hasParallelPair_naimarkSharpDesign_iff_exists_flat : the sharp design has a
+  parallel pair exactly when one nonzero vector annihilates all but two of the ATOMS.
+
+  The forward halves need only the NaimarkDual dependency field and Parseval. The
+  converse needs one dimension count, Gtz.range_coDependencyMap_eq_ker: the dual
+  atoms inject into the dependency space and fill it.
+
+  Consequence, Gtz.coHingeHoldsAtSize_iff_hingeHoldsAtSize:
+      CoHinge(size, size-rank)  <->  Hinge(size, rank).
+  So the duality DOES move the hinge, to the flat law one cell across. At
+  size = 2*rank the two cells are one cell, and the transport is an endomorphism.
+  Below 2*rank it lowers the rank, but the hinge is false there at every rank
+  (Gtz.not_hingeHoldsAtSize_succ_rank). Above 2*rank it raises the rank.
+  THE BAND HAS NO CELL WHERE THE DUALITY IS A REDUCTION. That is the obstruction.
+
+R4-D. THE SELF-DUAL CELL AT EVERY RANK. LANDED.
+
+  Gtz.isTie_naimarkSharpDesign_iff_selfDual  (the (6,3) biconditional at every m = 2k)
+  Gtz.exists_partner_isTie_selfDual          (free involution, every weight)
+  Gtz.straddles_every_complementary_pair_selfDual, Gtz.tie_no_definite_sign_at_complementary_pair
+  Gtz.eightFour_tie_straddle                 (the 35 pairs at (8,4), matrix form)
+  Gtz.sq_det_chartGap_mul_sq_det_chartGap    (the squared reciprocal, EVERY size)
+  Gtz.not_isTie_eightFour_of_lowSide_empty   (the halving)
+
+  The halving is worth naming: the two squared chart-gap determinants of an orbit
+  multiply to the square of the pair product, so one side of every orbit stays at or
+  below it. To empty the tie stratum of a self-dual cell it is enough to empty its
+  low side.
+
+R4-E. THE (6,3) -> (8,4) TRANSFER MAP.
+
+  TRANSFERS: tie transport both ways, free involution, all-heavy of the sharp design
+  iff every co-atom set strict, the complementary straddle, the flat exchange.
+  NEEDS size = dim Sym(rank), so DOES NOT TRANSFER: no rank+1 atoms in a hyperplane.
+  Its (6,3) proof spends the six-atom stress trichotomy through dim Sym_3 = 6.
+  What survives at every rank is the weaker cap Gtz.card_flat_le_of_forall_share_lt_one:
+  at most size-2 atoms lie in a hyperplane when no atom carries a full share.
+  DOES NOT TRANSFER: the sharp dual is again primitive. It is the previous clause
+  read through the exchange.
+  REDUCES: all-heavy. Gtz.eightFour_allHeavy_or_exists_unitAtom fires from the
+  predecessor cell that the axiom already grants. Only the UNIT-ATOM branch is open,
+  and its (6,3) closure spends the rank-two three-class law at (5,3).
+
+R4-F. THE COMPLEX HINGE AT THE THRESHOLD CELL OF RANK FOUR IS FALSE. LANDED.
+
+  Gtz.not_complexHingeHoldsAtSize_ten_four.
+  The witness is the Hesse SIC of nine equiangular lines in C^3, uniform weight 1/9,
+  padded with one spike of weight 1 - 3(1 - cos 2pi/9) = 0.298133...
+  General ladder: Gtz.not_complexHingeHoldsAtSize_succ_of_attained. An ATTAINED
+  complex value strictly between zero and one, plus parallel-freeness, refutes the
+  complex hinge one rank and one size up.
+  The no-strict half is a determinant, not an eigenvalue: the shifted triple
+  determinant is (3-s)^3 - (27/4)(3-s) + 2 Re T, the triangle invariant obeys
+  Re T <= 27/16, and the Hesse cubic makes the bound exactly zero at the margin.
+  MEASURED CROSS CHECK (scratchpad/hesse.jl): max over the 70 four-subsets of
+  lambda_min(S_T - I) = 0.000000000000, no strict dominator, and the smallest
+  |a|^2|b|^2 - |<a,b>|^2 over the 45 pairs is 13.70.
+
+  CONSEQUENCE: obligationThresholdCellHingeRankFourAndUp is REAL-ONLY at its first
+  cell, exactly as the (6,3) refutation makes the rank-three frontier real-only.
+  Every route to it must spend a property of R that fails over C. The cocircuit
+  exchange of R4-C is FIELD-BLIND, so it cannot be that route.
+
+R4-G. WHAT (8,4) AND (9,4) STILL LACK ON THE COMPLEX SIDE.
+
+  The ladder needs an ATTAINED complex value below one at (7,3) or (8,3). The tree
+  carries an attained value only at the Hesse (9,3) and at the trine (6,3), and the
+  trine's attainment is stated as PosSemidef above the margin, not as "no PosDef AT
+  the margin". The trine would give (7,4). To use it, land a shifted-determinant
+  formula for the trine triple, the twin of Gtz.hesseTriple_shifted_det. That is the
+  cheapest next brick on this lane.
