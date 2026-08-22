@@ -406,6 +406,7 @@ import Gtz.Quantitative.CauchyBinetLayerSum
 import Gtz.Wave.CornerReducedSystem
 import Gtz.Wave.K4StarCensus
 import Gtz.Wave.KernelChartLaws
+import Gtz.Wave.StratumFieldCensus
 import Gtz.Wave.SubsetDeterminantLayerProfile
 import Gtz.Quantitative.WindowCofactorBridge
 import Gtz.Quantitative.WindowGramSignature
@@ -40897,3 +40898,11 @@ and the primitive tie package. -/
 #print axioms Gtz.det_chartGapOfDesign_eq
 #print axioms Gtz.prod_weight_mul_det_totalGap_mul_det_totalGap_naimarkSharpDesign
 #print axioms Gtz.hingeHoldsAtSize_six_three_of_sq_det_totalGap_lt
+
+
+-- Gtz/Wave/StratumFieldCensus.lean : the field ledger of the (6,3) strata
+#print axioms Gtz.finrank_lt_complexQuadReading
+#print axioms Gtz.exists_commonQuadric_complex_sixThree
+#print axioms Gtz.starDot_conjTranspose_mulVec
+#print axioms Gtz.exists_hermitian_commonQuadric_complex_sixThree
+#print axioms Gtz.not_complexHasNoCommonQuadric_sixThree

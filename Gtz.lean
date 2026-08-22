@@ -2062,6 +2062,7 @@ import Gtz.Certificates.KillInequalityD7
 import Gtz.Quantitative.CauchyBinetLayerSum
 import Gtz.Wave.CornerReducedSystem
 import Gtz.Wave.KernelChartLaws
+import Gtz.Wave.StratumFieldCensus
 import Gtz.Wave.SubsetDeterminantLayerProfile
 import Gtz.Quantitative.WindowCofactorBridge
 import Gtz.Quantitative.WindowGramSignature
