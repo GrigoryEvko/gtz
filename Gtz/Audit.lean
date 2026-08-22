@@ -1534,6 +1534,9 @@ import Gtz.Wave.TightBalanceWindow
 import Gtz.Wave.KFourChartDesignBridge
 import Gtz.Wave.PrimitiveDualityHalving
 import Gtz.Complex.ComplexFiveSetRefusal
+import Gtz.Wave.KOneRealPredicate
+import Gtz.Wave.TracelessStraddleCorollaries
+import Gtz.Wave.CornerComplementReading
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -41329,3 +41332,26 @@ and the primitive tie package. -/
 #print axioms Gtz.complexAtom_complexHingeSixAtom_apply_two_two
 #print axioms Gtz.not_complexDominates_complexHingeSixDesign_erase_spike
 #print axioms Gtz.complexHingeSixDesign_isTie_and_five_set_refuses
+
+-- Gtz/Wave/KOneRealPredicate.lean: the real K1 stratum named in pair minor
+-- vocabulary, its gap corank, and the tower applied to it.
+#print axioms Gtz.HasKOneDominator
+#print axioms Gtz.kOne_readings_of_unit_null
+#print axioms Gtz.exists_gapNullLine_of_kOne
+#print axioms Gtz.kOne_not_posDef_pairTriple_of_hasKOneDominator
+#print axioms Gtz.kOne_isTie_iff_avoidingRefusals_of_hasKOneDominator
+#print axioms Gtz.kOne_two_lt_leverageSum_of_hasKOneDominator
+
+-- Gtz/Wave/TracelessStraddleCorollaries.lean: the traceless straddle at
+-- cardinality five and at cardinality four.
+#print axioms Gtz.not_traceless_quadric_through_five
+#print axioms Gtz.card_tracelessAnnihilator_le_four
+#print axioms Gtz.tracelessReading_mul_tracelessReading_neg
+#print axioms Gtz.exists_tracelessStraddlePair_of_card_four
+
+-- Gtz/Wave/CornerComplementReading.lean: Law A in the complement gap metric,
+-- and the gap scale determined by the isolating family.
+#print axioms Gtz.dotProduct_sandwich_vecMulVec
+#print axioms Gtz.corner_complement_axis_reading
+#print axioms Gtz.corner_complement_reading_lt_neg_one
+#print axioms Gtz.corner_gapScale_exact

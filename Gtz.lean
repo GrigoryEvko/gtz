@@ -6902,3 +6902,6 @@ import Gtz.Complex.SpikeTieLadder
 import Gtz.Wave.TightBalanceWindow
 import Gtz.Wave.PrimitiveDualityHalving
 import Gtz.Complex.ComplexFiveSetRefusal
+import Gtz.Wave.KOneRealPredicate
+import Gtz.Wave.TracelessStraddleCorollaries
+import Gtz.Wave.CornerComplementReading
