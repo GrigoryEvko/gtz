@@ -1556,6 +1556,9 @@ import Gtz.Wave.TripleComplementReindex
 import Gtz.Wave.TieCorpusCensus
 import Gtz.Wave.CornerPlanarComplement
 import Gtz.Wave.CornerAxisDichotomy
+import Gtz.Wave.CornerPlaneInlet
+import Gtz.Wave.CornerPlanarFinish
+import Gtz.Wave.CornerDeterminantKill
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -41611,3 +41614,84 @@ and the primitive tie package. -/
 #print axioms Gtz.corner_insert_posDef_iff_pos_inv_axisReading
 #print axioms Gtz.corner_exists_strict_fourSet_pair_meets
 #print axioms Gtz.corner_tie_inv_axisReading_nonpos
+
+-- Gtz/Wave/CornerPlaneInlet.lean: the rank-two plane inlet at the corner.
+-- The inside atoms are an exact plane Parseval frame, and above gap scale two the residual is one Schur family.
+#print axioms Gtz.inletSplit_dotProduct_axis
+#print axioms Gtz.inletSplit_add
+#print axioms Gtz.inletSplit_dotProduct_self
+#print axioms Gtz.atom_dotProduct_inletSplit
+#print axioms Gtz.inletGapForm_split
+#print axioms Gtz.dominates_of_planeCover_of_axisSurplus
+#print axioms Gtz.corner_plane_parseval
+#print axioms Gtz.corner_plane_shadow_total
+#print axioms Gtz.corner_planePair_inside_reads_zero
+#print axioms Gtz.corner_exists_axisReading_ge
+#print axioms Gtz.corner_exists_axisSurplus_of_two_lt_gapScale
+#print axioms Gtz.plane_inlet_slack_nonneg
+#print axioms Gtz.exists_plane_inlet_pair
+#print axioms Gtz.tie_inlet_refusal
+#print axioms Gtz.corner_tie_schur_refusal_of_two_lt_gapScale
+
+-- Gtz/Wave/CornerPlanarFinish.lean: the planar branch closes in the parallel case,
+-- and the full closure reduces to one named plane inequality.
+#print axioms Gtz.planarCorner_gapScale_pos
+#print axioms Gtz.planarCorner_axis_ne_zero
+#print axioms Gtz.corankTwoPlanar_absurd_of_ne_zero
+#print axioms Gtz.planarCorner_axis_parallel_absurd
+#print axioms Gtz.exists_normal_of_subsetSum_det_eq_zero
+#print axioms Gtz.subsetSum_det_eq_zero_of_normal
+#print axioms Gtz.sum_weight_mul_reading_smul_atom
+#print axioms Gtz.planarCorner_weighted_resolution
+#print axioms Gtz.planarCorner_coweight_resolution
+#print axioms Gtz.planarCorner_reading_rigidity
+#print axioms Gtz.planarCorner_inside_axisReading_ne_zero
+#print axioms Gtz.planarCorner_weight_eq
+#print axioms Gtz.planarCorner_sq_weight_ledger
+#print axioms Gtz.planarCorner_sq_coweight_ledger
+#print axioms Gtz.planarCorner_mixed_posDef_of_planeGap
+#print axioms Gtz.PlanarCornerPlaneGap
+#print axioms Gtz.corner_coplanarComplement_absurd_of_planeGap
+#print axioms Gtz.corner_coplanarComplement_absurd
+#print axioms Gtz.corner_compl_det_ne_zero
+#print axioms Gtz.exists_corner_coweight_isolate_of_planarResidual
+#print axioms Gtz.exists_corner_gapScale_window_of_planarResidual
+#print axioms Gtz.exists_corner_gapScale_exact_of_planarResidual
+#print axioms Gtz.exists_corner_lamFree_positivity_of_planarResidual
+#print axioms Gtz.corner_erase_gap_form
+#print axioms Gtz.corner_erase_reading_lt
+#print axioms Gtz.planarCorner_shifted_reading_lt
+#print axioms Gtz.planarCorner_outsidePair_spans
+
+-- Gtz/Wave/CornerDeterminantKill.lean: the complement gap determinant is nonpositive
+-- at every corner tie, and the gap scale question is one normalizer reading.
+#print axioms Gtz.det_sub_smul_atomMatrix
+#print axioms Gtz.dotProduct_adjugate_sub_smul_atomMatrix_self
+#print axioms Gtz.dotProduct_adjugate_add_atomMatrix_self
+#print axioms Gtz.dotProduct_adjugate_mulVec_pos_of_posDef
+#print axioms Gtz.posSemidef_of_axisPerp_posDef_of_det_eq_zero
+#print axioms Gtz.posDef_iff_det_pos_of_axisPerp_posDef_of_adjugate_pos
+#print axioms Gtz.corner_gapScale_nonneg_of_isTie
+#print axioms Gtz.corner_axis_ne_zero_of_isTie
+#print axioms Gtz.corner_det_compl_eq_background
+#print axioms Gtz.corner_dotProduct_adjugate_compl_pos
+#print axioms Gtz.corner_backgroundLaw_adjugate_of_isTie
+#print axioms Gtz.corner_det_compl_nonpos_of_isTie
+#print axioms Gtz.corner_det_compl_nonpos_of_isPrimitiveDesign_of_isTie
+#print axioms Gtz.corner_compl_posDef_iff_det_pos
+#print axioms Gtz.corner_dominates_compl_of_det_eq_zero
+#print axioms Gtz.corner_det_compl_neg_or_dominates_compl
+#print axioms Gtz.corner_det_insert_eq_adjugate_reading
+#print axioms Gtz.corner_dotProduct_adjugate_insert_pos
+#print axioms Gtz.corner_insert_posDef_iff_det_pos
+#print axioms Gtz.corner_insert_posDef_iff_adjugate_reading_gt_of_isTie
+#print axioms Gtz.exists_isNormalizerForm_of_isPrimitiveDesign_of_isTie
+#print axioms Gtz.corner_gapScale_mul_normalizerAxisReading
+#print axioms Gtz.corner_trace_add_gapScale_normalizerAxisReading
+#print axioms Gtz.corner_normalizerAxisReading_pos_of_isTie
+#print axioms Gtz.two_lt_gapScale_iff_normalizerAxisReading_lt_one
+#print axioms Gtz.CornerNormalizerAxisBelowOne
+#print axioms Gtz.two_lt_gapScale_of_cornerNormalizerAxisBelowOne
+#print axioms Gtz.two_lt_gapScale_iff_normalizerAxisReading_lt_one_of_isPrimitiveDesign_of_isTie
+#print axioms Gtz.sixThree_corner_determinant_package
+#print axioms Gtz.exists_normalizerForm_corner_gapScale_law_of_isPrimitiveDesign_of_isTie
