@@ -1,0 +1,195 @@
+NOTES-cardinality -- the cardinality ladder of a (6,3) tie
+=========================================================
+Scripts: scratchpad/card/{ladder,diamond,design,tiewalk,spanfilter,floors,knife,kappa,verify}.jl
+Lean:    Gtz/Wave/CardinalityLadder.lean   (commits a005798, 349a3ca)
+
+Every number here is MEASURED.  Nothing here is a theorem.  The theorems are in the
+Lean module and none of them carries a number.
+
+
+1.  THE CHART
+-------------
+G = S_all - 1,  Omega_cd = g_c' G^-1 g_d,  rho_c = Omega_cc.
+S dominates       <->  1 - Omega[S^c]  is positive semidefinite
+S dominates strictly <-> the same block is positive definite.
+At (6,3): rungs of size 1, 2, 3 for cardinalities 5, 4, 3.
+
+Write X for the 3x6 matrix with Omega = X'X, and M = XX'.  Then
+    lambda_max(Omega[T]) = lambda_max(sum over T of x_c x_c')
+so the whole ladder is a statement about six vectors in R^3.
+
+
+2.  THE SPLIT DIAMOND, EXACT (diamond.jl, rational arithmetic)
+--------------------------------------------------------------
+Gtz.sixSplitDiamondDesign, atoms ab,ac,ad,bc,bd,ab, weights (1/10,1/5,1/5,1/5,1/5,1/10).
+Reduced Laplacian L = [[8,-2,-3],[-2,8,-3],[-3,-3,6]];  K - L = [[42,-18,-12],[-18,42,-12],[-12,-12,24]];  det = 17280.
+
+    rho = (1/3, 3/4, 3/4, 3/4, 3/4, 1/3)      exact
+    tr Omega = 11/3,  so tr G^-1 = 2/3
+    spectrum of Omega = (0,0,0, 7/6, 5/4, 5/4)
+
+    five-sets : 6 of 6 strict          (all rho below one, although the design is NOT primitive)
+    four-sets : 13 of 15 strict
+    triples   : 12 of 20 dominate, 0 strictly
+    max over triples of lambda_2(Omega[T]) = 0.806186217848  (< 1, as Cauchy interlacing predicts)
+
+The two failing four-sets are {ab,ad,bd,ab} and {ab,ac,bc,ab}, complementary to the
+pairs {ac,bc} and {ad,bd}.  Each is exactly a triangle of the graph plus the second
+copy of the split spine, so each spans only rank two: the four atoms are COPLANAR.
+Their co-pair minors are -3/16.  Every other four-set is strict, the smallest positive
+minor being 3/64.
+
+So at the diamond the four-set rung breaks ONLY through coplanarity, and that is
+exactly the clause Gtz.card_coplanar_le_three_of_isPrimitiveDesign_of_isTie removes at
+a primitive tie.  This is the content of Part 7 of the Lean module.
+
+
+3.  THE BRIEF'S THEOREM IS NOT ESTABLISHED
+-------------------------------------------
+The brief asked to land "every one of the fifteen four-sets of a primitive (6,3) tie
+dominates strictly", with the step "the third condition vanishes iff the four
+complementary atoms are coplanar, and general position excludes that".
+
+That step conflates two different quantities.
+
+    coPairMinor(p,q) = (1-rho_p)(1-rho_q) - Omega_pq^2 = det(S_F - 1) / det G ,  F = {p,q}^c
+    pairCapSlack(p,q) = (1 - t_p l_p)(1 - t_q l_q) - t_p t_q <g_p,g_q>^2 = det( sum over F of t_c g_c g_c' )
+
+The first is the co-reading minor and is the four-set GAP determinant.  The second is
+the weighted four-atom moment determinant, and IS the quantity that vanishes exactly at
+four coplanar atoms (Gtz.pairCapSlack_eq_zero_iff_fourCoplanar').  They have different
+zero sets.  Only one implication holds, and it is landed in the module:
+
+    pairCapSlack = 0  ->  coPairMinor <= 0        (Gtz.coPairMinor_nonpos_of_pairCapSlack_eq_zero)
+    0 < coPairMinor   ->  0 < pairCapSlack        (Gtz.pairCapSlack_pos_of_coPairMinor_pos)
+
+The converse is false.  spanfilter.jl found near-ties with min_pq coPairMinor = -0.2296
+at four-set span margin 0.1 and primitivity margin 0.44, i.e. a NON-coplanar four-set
+failing to be strict.
+
+The brief also reports "over 1796 designs, comparing four-set strict against the 2x2
+complement determinant positive, zero mismatches".  That comparison is Sylvester's
+criterion for a 2x2 matrix and holds at every symmetric matrix.  It is not evidence for
+the theorem.
+
+
+4.  HOW FAR THE FOUR-SET RUNG CAN BREAK (floors.jl, knife.jl)
+--------------------------------------------------------------
+mu(D) = max over the twenty triples of lambda_min(1 - Omega[T]).  mu >= 0 is
+GtzWeighted 6 3 at D; mu = 0 is the tie locus.  Filters: min weight, primitivity
+margin (min normalised |g_p x g_q|), four-set span margin (sum of the four squared
+brackets, normalised).
+
+floors.jl, floors weight >= 1e-2, primitivity >= 1e-2, span >= 1e-3, 200000 starts:
+    mu cap 1e-2 : min_pq coPairMinor = -0.7933
+    mu cap 1e-3 : min_pq coPairMinor = -0.1997
+    mu cap 1e-4 : min_pq coPairMinor = -0.0011   (weights 0.119/0.011/0.129/0.010/0.238/0.493,
+                                                  primitivity 0.722, span 0.269)
+    mu cap 1e-5 and below : feasible set EMPTY, best mu inside the floors was 1.3e-4
+
+knife.jl, 400000 starts, floors weight >= 1e-2, primitivity >= 1e-1, span >= 1e-2,
+minimising mu subject to min_pq coPairMinor <= 0:
+    smallest mu reached = 7.2500887677e-05, at min_pq coPairMinor = -1.7e-16,
+    min weight 0.0118, primitivity 0.774, span 0.303, 14 of 15 four-sets strict.
+
+READING.  The four-set rung fails at healthy near-ties whose triple gap is of order
+1e-4, and the failure locus and the tie locus are pushed together as the floors
+shrink.  The rung therefore has NO uniform margin: any proof of "all fifteen strict"
+must consume the exact tie equality mu = 0 and cannot survive any relaxation of it.
+The statement was not proved and is NOT claimed anywhere in the Lean module.
+
+
+5.  JOB B.3 -- THE ABSTRACT BLOCK QUESTION IS FEASIBLE (ladder.jl, verify.jl)
+------------------------------------------------------------------------------
+QUESTION.  Can a 6x6 positive semidefinite matrix of rank three have every 3x3
+principal block with lambda_max >= 1 and every 2x2 principal block with lambda_max < 1?
+
+ANSWER: YES.  A negative answer does not exist, so B.3 cannot close the cell.
+
+Level 0, the literal question.  Analytic witness: six equal vectors v in R^3 with
+|v|^2 = 2/5.  Every pair block has lambda_max = 4/5, every triple block 6/5.  Perturb
+to rank exactly three; both conditions are strict, so they survive.
+
+Level 1, add M = XX' > I, i.e. all three nonzero eigenvalues of Omega above one, which
+the real chart forces (lambda_i = sigma_i^2/(sigma_i^2 - 1)).  Still feasible.
+Level 2, add trace M < 4, i.e. tr G^-1 < 1, the primitive-tie budget.  Still feasible.
+
+verify.jl, 256-bit BigFloat audit of the level-2 witness:
+    eigenvalues of M = 1.051384165257988501, 1.232787807137453395, 1.462532076183441720
+    trace M = 3.74670404857888339478                    (< 4)
+    min over c of 1 - rho_c        = +0.2576815210681250301
+    min over the fifteen pairs     = +0.0036178856563734386      15/15 four-sets strict
+    max over the twenty triples of det(1-Omega[T]) = -0.0036178856563741282   20/20 turned
+
+So the complete block shadow of a primitive (6,3) tie with every four-set strict IS
+realised by a rank-three positive semidefinite 6x6 matrix.
+
+
+6.  WHAT THE BLOCK RELAXATION IS MISSING -- ONE SCALAR (verify.jl, kappa.jl)
+----------------------------------------------------------------------------
+From Omega recover the atoms: Omega = W diag(lambda) W', sigma_i^2 = lambda_i/(lambda_i - 1),
+A = diag(sigma) W'.  Then AA' = diag(sigma^2) and Omega = A'(AA' - 1)^-1 A exactly
+(rebuild error 4.3e-77 at 256 bits).  Parseval A T A' = 1 is six linear equations in
+the six weights; equivalently, in the eigenbasis,
+
+        W' diag(t) W  =  1_3 - diag(1/lambda_i) .
+
+A (6,3) DESIGN is exactly the case kappa := sum_c t_c = 1.  At the two witnesses:
+
+    level 1 witness : t = (0.1225, 0.7021, 0.0588, 0.0525, 0.0802, 0.2699), all positive, kappa = 1.28608945967
+    level 2 witness : t = (0.0093, 0.1879, 0.3076, 0.0699, 0.5000, 0.1308), all positive, kappa = 1.20556499330
+
+Both have every weight positive and satisfy Parseval.  The ONLY failure is kappa != 1.
+Since scaling A by c sends t to t/c^2, an A with kappa > 1 is a genuine design whose
+atoms have been SHRUNK by 1/sqrt(kappa): the level-2 witness is a (6,3) design shrunk
+by about ten percent.
+
+kappa.jl minimises kappa over the block-feasible set (five-set, four-set and triple
+rungs, weights positive, G positive definite), 1000000 starts, about 13500 feasible
+witnesses per level:
+
+    slack floor 1e-3  : min kappa = 1.0406727066
+    slack floor 1e-4  : min kappa = 1.0069195912
+    slack floor 1e-6  : min kappa = 1.0002266780
+    slack floor 1e-8  : min kappa = 1.0000103110
+    slack floor 0     : min kappa = 1.0007313913
+
+kappa never went below one.  design.jl searched the design space itself (kappa = 1 by
+construction, 3000 starts) and the best joint slack was -1.1110277033e-04, i.e. no
+design realises the pattern, and min over designs of mu was +1.8237098535e-06 > 0.
+
+THE SHARP OPEN STATEMENT.  Let Omega be 6x6 positive semidefinite of rank three with
+every nonzero eigenvalue above one, every diagonal entry below one, every 2x2 principal
+minor of 1 - Omega positive and every 3x3 principal determinant of 1 - Omega
+nonpositive.  Let t solve W' diag(t) W = 1 - diag(1/lambda) and suppose t > 0.  Then
+sum_c t_c > 1.
+
+That statement is EQUIVALENT to GtzWeighted 6 3 on the stratum where every four-set
+dominates strictly, and its measured infimum is exactly 1, unattained -- which is the
+campaign's known "no uniform quantitative gap" law showing up as a scale.  Every rank,
+positivity, spectral-window and block condition is satisfiable; the whole cell on that
+stratum is the single normalisation sum_c t_c = 1.
+
+The two identities that survive the relaxation and therefore cannot decide kappa:
+    sum_c rho_c = 3 + tr G^-1 ,     sum_c (1 - t_c) rho_c = 3 .
+Both hold for every A with AA' > 1, with no use of sum t = 1.  A proof of kappa > 1
+must use something else.
+
+
+7.  DERIVED BUT NOT LANDED
+---------------------------
+The twenty triple determinants total the third elementary symmetric function of the
+spectrum of 1 - Omega, whose eigenvalues are 1,1,1 and -mu_1,-mu_2,-mu_3 with
+mu_i the eigenvalues of G^-1.  With tau_j = tr(G^-j),
+
+    sum over the twenty triples of coTripleMinor
+        = ( (3-tau_1)^3 - 3(3-tau_1)(3+tau_2) + 2(3-tau_3) ) / 6
+        = 1 - 3 tau_1 + (3/2)(tau_1^2 - tau_2) - (tau_1^3 - 3 tau_1 tau_2 + 2 tau_3)/6 .
+
+Derived by two routes (Newton on the spectrum 1,1,1,-mu_1,-mu_2,-mu_3, and the
+direct elementary-symmetric split) and confirmed numerically by scratchpad/card/e3.jl:
+maximum relative mismatch 1.504e-11 over 1597 designs.  Under the full ladder every summand is
+nonpositive, so the right side is nonpositive, which is a new scalar inequality at a
+primitive tie whose four-set rung holds.  Not landed: it needs tr(Omega^3) in terms of
+tau_3 and the principal-minor-to-elementary-symmetric bridge, neither of which is in
+the tree at this shape.

@@ -40538,6 +40538,10 @@ and the primitive tie package. -/
 #print axioms Gtz.kOne_nullProbe_pair_floor
 #print axioms Gtz.kOne_transverseProbe_pair_floor
 #print axioms Gtz.kOne_transverseThreat_weight_cap
+#print axioms Gtz.pairAnchor_leverage_eq_one_of_reading_zero
+#print axioms Gtz.hasParallelPair_of_isTie_of_kOne_reading_zero
+#print axioms Gtz.traceless_quadric_straddle
+#print axioms Gtz.crossNullForm_trace
 #print axioms Gtz.kOne_straddle_field_contrast
 -- Gtz/Wave/OffPairMomentProducer.lean
 #print axioms Gtz.tripleGapDet_repeat_right_pairMinor
@@ -41089,7 +41093,7 @@ and the primitive tie package. -/
 #print axioms Gtz.triplePick
 #print axioms Gtz.triplePick_injective
 #print axioms Gtz.image_triplePick
-#print axioms Gtz.card_triple
+#print axioms Gtz.card_ladderTriple
 #print axioms Gtz.coTripleBlock
 #print axioms Gtz.coTripleBlock_zero_zero
 #print axioms Gtz.coTripleBlock_one_one

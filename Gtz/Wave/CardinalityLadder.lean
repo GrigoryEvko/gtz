@@ -148,7 +148,10 @@ theorem image_triplePick {a b c : Fin m} :
     · exact ⟨1, rfl⟩
     · exact ⟨2, rfl⟩
 
-theorem card_triple {a b c : Fin m} (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c) :
+/-- The three-element index set of three distinct labels.  A twin of
+`Gtz.card_triple`, kept here under a name of its own so that this module and
+`Gtz.Wave.BranchBProductKill` can sit in one import graph. -/
+theorem card_ladderTriple {a b c : Fin m} (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c) :
     ({a, b, c} : Finset (Fin m)).card = 3 := by
   classical
   rw [Finset.card_insert_of_notMem (by simp [hab, hac]),
@@ -314,7 +317,7 @@ decides the triple `{a,b,c}ᶜ`. -/
 theorem compl_triple_card {a b c : Fin 6} (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c) :
     (({a, b, c} : Finset (Fin 6))ᶜ).card = 3 := by
   classical
-  rw [Finset.card_compl, card_triple hab hac hbc, Fintype.card_fin]
+  rw [Finset.card_compl, card_ladderTriple hab hac hbc, Fintype.card_fin]
 
 private theorem compl_image_triplePick {a b c : Fin 6} :
     Finset.image (triplePick a b c) Finset.univ = ((({a, b, c} : Finset (Fin 6))ᶜ)ᶜ) := by
