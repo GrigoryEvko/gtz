@@ -85,6 +85,27 @@ real-only step is `Gtz.trace_totalGap_inv_lt_one_of_isPrimitiveDesign_of_isTie`,
 which reaches back through the funnel closure to the rank-two three-class law,
 and complex rank-two GTZ is false at four atoms.
 
+## Measured coverage
+
+[MEASURED, `scratchpad/package/certify.c`, C with OpenMP on 180 threads, double
+precision.  Every law of this module and of `Gtz/Wave/TotalGapSpectralFloor.lean`
+was re-checked on 71999478 random weighted designs over the twelve cells
+`(4,2) (5,2) (6,2) (5,3) (6,3) (7,3) (8,3) (6,4) (7,4) (8,4) (9,5) (10,5)` at
+three weight spreads each, of which 48318118 have every co-atom reading below
+one.  ZERO exceptions, on every law:
+
+* `sum_c (1-t_c) rho_c = k` to `3.5e-8`, `sum_c t_c rho_c = tau1` to `3.3e-14`,
+  `sum_c rho_c = k + tau1` to `3.5e-8`
+* the new second moment law `sum_{a,b} omega_ab^2 = k + 2 tau1 + tau2` to `5.8e-7`
+* the EXACT co-pair budget to `7.1e-9` relative
+* `tau2 <= tau1^2`, `tr(G) tr(G^{-1}) >= k^2`, and, on the all-strict stratum,
+  `tau1 < 1`, `lambda_min(G) > 1`, `sum_c l_c > k^2 + k` and a positive co-pair
+  minor: zero exceptions each.
+
+A second run swept EVERY ONE of the `2^m` subsets of 719990 designs over the same
+twelve cells and compared the downdate criterion against a Cholesky test of the
+gap itself, weakly and strictly: ZERO mismatches.]
+
 ## What this does NOT claim
 
 * It does not decide `(6,3)`.  The master criterion is an equivalence, not a

@@ -1,0 +1,74 @@
+NOTES — the primitive (6,3) tie package, the sharp transport, and the co-reading laws
+=====================================================================================
+
+Four modules landed, wired into Gtz.lean and Gtz/Audit.lean, all axiom-clean
+(propext, Classical.choice, Quot.sound only).
+
+1. Gtz/Wave/PrimitiveTieSharpTransport.lean
+   - the STRICT flip across the sharp duality (the link named missing by
+     Gtz/Wave/PrimitiveTiePackage.lean)
+   - Gtz.isTie_naimarkSharpDesign_of_isTie, at every weight, rank and size
+   - Gtz.naimarkSharpShare_eq_weight_mul_leverage, the bridge between the
+     whitener-free share and the NAMED sharp design
+   - Gtz.forall_posDef_gap_erase_of_isPrimitiveDesign_of_isTie: every five-set of
+     a primitive (6,3) tie dominates STRICTLY
+   - Gtz.sixThree_primitiveTie_selfDualPackage.
+
+2. Gtz/Wave/TotalGapSpectralFloor.lean
+   - Gtz.trace_totalGap_inv_lt_one: tr((S_all-1)^{-1}) < 1 under the five-set clause
+   - Gtz.posDef_subsetSum_univ_sub_two: S_all > 2, where the tree owned S_all > 1
+   - Gtz.sq_rank_add_rank_lt_sum_leverage: sum l_c > k^2 + k, where the landed
+     floor is k^2 (nine at (6,3), now twelve).
+
+3. Gtz/Wave/CoReadingDowndate.lean
+   - domination at EVERY corank is a contraction of the co-reading matrix
+   - corank two decides the FOUR-sets by one 2x2 minor
+   - the new second moment law and the EXACT co-pair budget
+   - a strictly dominating four-set at every primitive (6,3) tie
+   - the master criterion of the open cell as ONE 6x6 matrix.
+
+MEASURED
+--------
+scratchpad/package/certify.c, 180 threads, double precision.
+71999478 designs over twelve cells at three weight spreads, ZERO exceptions on
+all twelve laws.  A second run swept every one of the 2^m subsets of 719990
+designs and compared the downdate criterion against Cholesky, weakly and
+strictly: ZERO mismatches.
+
+scratchpad/package/cut.c, adversarial annealing on the stratum of the six clauses
+of Gtz.sixThree_primitiveTie_normalForm:
+   tr((S_all-1)^{-1})  reaches 1.4e8   -> the inverse trace clause SEPARATES
+   lambda_min(S_all-1) reaches 6.5e-4  -> the level-two clause SEPARATES
+   sum_c l_c           reaches 12.09   -> the leverage clause is nearly vacuous
+                                          there, though it beats the landed nine.
+
+JOB TWO — the two candidate seventh clauses
+-------------------------------------------
+Candidate 2 (the aggregate swap law with 3 replaced by 2) IS SEPARATED.
+scratchpad/package/sep.c found a (6,3) design satisfying all six clauses with a
+triple whose gap determinant is at least 1.40 and whose aggregate-with-2 holds
+with slack 1.40.  So the candidate does not follow from the six.
+CORRECTION TO THE BRIEF: the (6,3) instance of the aggregate law IS built, as
+Gtz.aggregate_swapLaw_of_dominates_sixThree (Gtz/Wave/CircuitSwapLaw.lean:823)
+and again as Gtz.aggregate_of_dominates_from_trace_sixThree.  What is NOT built
+anywhere is the version with the constant 2.
+
+Candidate 1 (Gtz.sixThree_tie_pivotLeverage_le_pairGapMinor) is NOT separated.
+20000 annealed restarts of 6000 steps reached a best violation margin of
+-0.0274, and 12000000 random designs never came closer than +0.45.  The natural
+degeneration is BLOCKED: driving the pivot weight to zero makes the other five
+atoms a rank-two design all of whose pair gap minors must be nonpositive, which
+Gtz.gtz_rank_two forbids.  The mediant relaxation of the clause is FALSE (worst
+value -0.99), so a proof needs more than the summed budget.
+VERDICT: CONJECTURED unconditional, not separated, no proof.
+
+DEFECTS FOUND
+-------------
+Gtz.sq_dotProduct_mulVec_le_of_posSemidef is declared TWICE at the same full
+name, in Gtz/Design/TwoFamilyTightFrame.lean:888 and in
+Gtz/Wave/WiringSixThreeNoGo.lean:765.  Both are imported by Gtz.lean, the later
+import shadows the earlier, and the statements agree.  Not touched here.
+
+The header of Gtz/Wave/CircuitSwapLaw.lean names
+Gtz.corner_free_aggregate_of_dominates_sixThree, which does not exist.  The real
+name is Gtz.aggregate_swapLaw_of_dominates_sixThree.

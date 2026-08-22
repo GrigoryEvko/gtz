@@ -1509,6 +1509,7 @@ import Gtz.Wave.KOneComplexFeasibility
 import Gtz.Wave.KOneRealIngredient
 import Gtz.Wave.OffPairMomentProducer
 import Gtz.Wave.PairProbeAggregate
+import Gtz.Wave.PeakSelectionLaw
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -40585,3 +40586,62 @@ and the primitive tie package. -/
 #print axioms Gtz.exists_coPairMinor_pos_of_trace_lt_one_sixThree
 #print axioms Gtz.exists_posDef_gap_erase_pair_of_isPrimitiveDesign_of_isTie
 #print axioms Gtz.gtzWeighted_sixThree_iff_exists_coReading_contraction
+
+-- Gtz/Wave/PeakSelectionLaw.lean -- the peak law and the two-share law
+#print axioms Gtz.sum_coWeight_mul_dependencyReading
+#print axioms Gtz.sum_weight_mul_dependencyReading_eq
+#print axioms Gtz.sum_dependencyReading_eq_dualNormSq_add
+#print axioms Gtz.depSlack_eq_dualNormSq_sub_dependencyReading
+#print axioms Gtz.depSlack_eq_sum_compl_sub_weighted
+#print axioms Gtz.sum_weight_le_one_sub_weight_of_notMem
+#print axioms Gtz.sum_dependencyReading_le_dualNormSq_of_peak_notMem
+#print axioms Gtz.sum_dependencyReading_le_dualNormSq_of_isLowerFor
+#print axioms Gtz.depSlack_nonneg_of_peak_notMem
+#print axioms Gtz.dominates_of_forall_peak_notMem
+#print axioms Gtz.exists_peak_mem_of_dualNormSq_lt
+#print axioms Gtz.sum_erase_dependencyReading_le_dualNormSq
+#print axioms Gtz.exists_dependencyReading_gt_sum_compl_of_dualNormSq_lt
+#print axioms Gtz.dominates_of_forall_dependencyReading_le_sum_compl
+#print axioms Gtz.dominates_iff_sum_weight_mul_dependencyReading_le_sum_compl
+#print axioms Gtz.dominates_of_level_cap_of_level_floor
+#print axioms Gtz.dependencyReading_le_dualRatio_mul_dualNormSq
+#print axioms Gtz.sum_weight_mul_dependencyReading_le
+#print axioms Gtz.weightedDualRatio_lt_one_of_allHeavy
+#print axioms Gtz.weightedDualRatio_nonneg
+#print axioms Gtz.dominates_of_weightedDualRatio_le_sum_compl
+#print axioms Gtz.depBudget_self_eq_dualNormSq_sub
+#print axioms Gtz.depBudget_self_ge_of_dependency
+#print axioms Gtz.depBudget_self_pos_of_allHeavy
+#print axioms Gtz.depSlack_compl_pos_of_depSlack_nonpos_of_allHeavy
+#print axioms Gtz.not_depSlack_nonpos_and_compl_of_allHeavy
+#print axioms Gtz.coLeverageRatio_eq_dualRatio
+#print axioms Gtz.weightedDualRatio_eq_sum_weight_mul_coLeverageRatio
+#print axioms Gtz.image_orderEmbOfFin_univ_eq
+#print axioms Gtz.dominates_of_forall_dependencyReading_le_sum_compl_finset
+#print axioms Gtz.dominates_of_weightedDualRatio_le_sum_compl_finset
+#print axioms Gtz.dominates_of_forall_peak_notMem_finset
+#print axioms Gtz.dominates_compl_of_peak_support_sixThree
+#print axioms Gtz.dominates_triple_of_forall_dependencyReading_le_sum_compl
+#print axioms Gtz.dominates_triple_of_weightedDualRatio_le_sum_compl
+#print axioms Gtz.weightedDualRatio_lt_one_sixThree
+#print axioms Gtz.gtzWeighted_sixThree_of_complementFloor
+#print axioms Gtz.sum_dependencyReading_le_dualNormSq_of_max_mul_weight_le
+#print axioms Gtz.sum_weight_le_one_sub_two_weight_of_notMem
+#print axioms Gtz.sum_dependencyReading_lt_dualNormSq_of_peak_notMem
+#print axioms Gtz.posDef_gap_of_forall_peak_notMem
+#print axioms Gtz.not_isTie_of_peak_support_sixThree
+#print axioms Gtz.sum_weight_mul_dependencyReading_le_of_weight_ratio
+#print axioms Gtz.sum_weight_mul_dependencyReading_le_of_weight_le_half
+#print axioms Gtz.dominates_of_weight_ratio_level
+#print axioms Gtz.sum_weight_mul_coLeverageRatio_lt_one_of_allHeavy
+#print axioms Gtz.selectedLevel_le_weightedDualRatio
+#print axioms Gtz.sum_selected_div_coWeight_le_selectedLevel
+#print axioms Gtz.sum_selected_div_weight_le_coShare_mul_dualNormSq
+#print axioms Gtz.dominates_of_selectedShare_add_selectedLevel_le_one
+#print axioms Gtz.selectedShare_trace_budget_eq
+#print axioms Gtz.dominates_of_selectedShare_add_selectedLevel_le_one_finset
+#print axioms Gtz.gtzWeighted_sixThree_of_selectedShare
+#print axioms Gtz.dominates_of_two_shares
+#print axioms Gtz.dominates_of_two_shares_finset
+#print axioms Gtz.dominates_of_sum_dualRatio_le_one_via_two_shares
+#print axioms Gtz.gtzWeighted_sixThree_of_two_shares

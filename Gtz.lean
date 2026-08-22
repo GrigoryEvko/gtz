@@ -6870,3 +6870,4 @@ import Gtz.Wave.KOneRealIngredient
 import Gtz.Wave.OffPairMomentProducer
 import Gtz.Wave.PairProbeAggregate
 import Gtz.Wave.CoReadingDowndate
+import Gtz.Wave.PeakSelectionLaw
