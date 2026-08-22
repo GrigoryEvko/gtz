@@ -76,6 +76,7 @@ import Gtz.Design.OneLineComplementCap
 import Gtz.Design.WeightedFormCriterion
 import Gtz.Wave.SubsetDeterminantLayerProfile
 import Gtz.Design.StratumEmptinessLedger
+import Gtz.Wave.DualityMonotone
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -810,5 +811,323 @@ theorem thresholdCell_dim_sym_rank_four : 4 * (4 + 1) / 2 = 10 ∧ 3 * (3 + 1) /
 dimension, which the threshold cell of rank three does not. -/
 theorem bandCells_below_dim_sym_rank_four : 8 < 10 ∧ 9 < 10 := by
   constructor <;> norm_num
+
+
+/-! ## Part 9 -- the duality invariant, and the halving it buys
+
+`Gtz.det_chartGap_mul_det_chartGap_naimarkSharpDesign` is general: the two chart
+gap determinants multiply to `(-1)^size` times the pair product `∏_c t_c(1 - t_c)`.
+Squaring erases the sign at every size, so the SQUARED determinant and the pair
+product are exact reciprocals across the duality.  The tree carried the squared
+form only at `(6,3)`.
+
+At a self-dual cell the sharp design sits at the SAME cell and carries the SAME
+weights, so the reciprocal law is a statement about two designs of one cell with
+one pair product between them.  Exactly one side of every orbit can exceed the
+pair product, which halves the stratum. -/
+
+/-- **THE SQUARED RECIPROCAL LAW, AT EVERY RANK AND EVERY SIZE.**  The parity of the
+size drops out under the square.  `Gtz.sq_det_chartGap_mul_sq_det_chartGap_sixThree`
+is the `(6,3)` instance. -/
+theorem sq_det_chartGap_mul_sq_det_chartGap {N : NaimarkDual D r} (F : SharpFrame N)
+    (hm : 2 ≤ m) :
+    (chartGapOfDesign D).det ^ 2 * (chartGapOfDesign (naimarkSharpDesign F hm)).det ^ 2
+      = (∏ c, D.weight c * (1 - D.weight c)) ^ 2 := by
+  have hbase := det_chartGap_mul_det_chartGap_naimarkSharpDesign F hm
+  have hsign : ((-1 : ℝ) ^ m) ^ 2 = 1 := by
+    rw [← pow_mul, mul_comm, pow_mul]
+    norm_num
+  calc (chartGapOfDesign D).det ^ 2 * (chartGapOfDesign (naimarkSharpDesign F hm)).det ^ 2
+      = ((chartGapOfDesign D).det * (chartGapOfDesign (naimarkSharpDesign F hm)).det) ^ 2 := by
+        ring
+    _ = ((-1 : ℝ) ^ m * ∏ c, D.weight c * (1 - D.weight c)) ^ 2 := by rw [hbase]
+    _ = (∏ c, D.weight c * (1 - D.weight c)) ^ 2 := by rw [mul_pow, hsign, one_mul]
+
+/-- The pair product is strictly positive: every weight lies strictly between zero
+and one. -/
+theorem prod_pairWeight_pos (D : WeightedDesign m k) (hm : 2 ≤ m) :
+    0 < ∏ c, D.weight c * (1 - D.weight c) := by
+  refine Finset.prod_pos fun c _ => ?_
+  have hpos := D.weight_pos c
+  have hlt := weight_lt_one D hm c
+  nlinarith
+
+/-- **THE DUALITY HALVING.**  At a self-dual cell every tie has a partner tie of the
+SAME cell, with the SAME weights, whose squared chart-gap determinant does not
+exceed the pair product.
+
+The two squared determinants multiply to the square of the pair product, so they
+cannot both exceed it.  The partner is the design itself when the design is
+already on the low side. -/
+theorem exists_partner_isTie_sq_det_chartGap_le (D : WeightedDesign m k) (hself : k + k = m)
+    (hm : 2 ≤ m) (htie : IsTie D) :
+    ∃ E : WeightedDesign m k, IsTie E ∧ (∀ c, E.weight c = D.weight c)
+      ∧ (chartGapOfDesign E).det ^ 2 ≤ ∏ c, E.weight c * (1 - E.weight c) := by
+  classical
+  obtain ⟨N⟩ := exists_naimarkDual D hself
+  obtain ⟨F⟩ := exists_sharpFrame N hm
+  set pairProduct : ℝ := ∏ c, D.weight c * (1 - D.weight c) with hpairProduct
+  have hpairPos : 0 < pairProduct := prod_pairWeight_pos D hm
+  by_cases hlow : (chartGapOfDesign D).det ^ 2 ≤ pairProduct
+  · exact ⟨D, htie, fun _ => rfl, hlow⟩
+  · push_neg at hlow
+    refine ⟨naimarkSharpDesign F hm, isTie_naimarkSharpDesign_of_isTie F hm htie,
+      fun c => rfl, ?_⟩
+    have hproduct := sq_det_chartGap_mul_sq_det_chartGap F hm
+    have hweights : (∏ c, (naimarkSharpDesign F hm).weight c
+        * (1 - (naimarkSharpDesign F hm).weight c)) = pairProduct := rfl
+    rw [hweights]
+    nlinarith [hproduct, hpairPos, hlow, sq_nonneg (chartGapOfDesign (naimarkSharpDesign F hm)).det]
+
+/-- **THE LOW SIDE DECIDES THE WHOLE STRATUM.**  At a self-dual cell, if no tie sits
+on the low side of the duality invariant then the cell carries no tie at all.  The
+free involution of `Gtz.exists_partner_isTie_selfDual` acts on the stratum, and
+this halving says the two halves are decided together. -/
+theorem not_isTie_of_lowSide_empty_selfDual {k m : ℕ} (hself : k + k = m) (hm : 2 ≤ m)
+    (hlow : ∀ E : WeightedDesign m k, IsTie E →
+      (chartGapOfDesign E).det ^ 2 ≤ (∏ c, E.weight c * (1 - E.weight c)) → False)
+    (D : WeightedDesign m k) : ¬ IsTie D := by
+  intro htie
+  obtain ⟨E, htieE, _, hbound⟩ := exists_partner_isTie_sq_det_chartGap_le D hself hm htie
+  exact hlow E htieE hbound
+
+/-- **THE `(8,4)` HALVING.**  Thirty-five complementary pairs and one duality
+invariant: the tie stratum of the first band cell of rank four is empty as soon
+as its low side is. -/
+theorem not_isTie_eightFour_of_lowSide_empty
+    (hlow : ∀ E : WeightedDesign 8 4, IsTie E →
+      (chartGapOfDesign E).det ^ 2 ≤ (∏ c, E.weight c * (1 - E.weight c)) → False)
+    (D : WeightedDesign 8 4) : ¬ IsTie D :=
+  not_isTie_of_lowSide_empty_selfDual (by norm_num) (by norm_num) hlow D
+
+/-- **THE `(6,3)` HALVING**, the same statement at the self-dual cell of rank
+three. -/
+theorem not_isTie_sixThree_of_lowSide_empty
+    (hlow : ∀ E : WeightedDesign 6 3, IsTie E →
+      (chartGapOfDesign E).det ^ 2 ≤ (∏ c, E.weight c * (1 - E.weight c)) → False)
+    (D : WeightedDesign 6 3) : ¬ IsTie D :=
+  not_isTie_of_lowSide_empty_selfDual (by norm_num) (by norm_num) hlow D
+
+
+/-! ## Part 10 -- the exchange is an equivalence
+
+Part 3 manufactures a parallel pair from a flat.  The converse needs one dimension
+count, and only one: the dependency space of a design has dimension `size - rank`,
+the dual atoms inject into it, so they FILL it.  Then every dependency of the
+design -- in particular the two-label one that a parallel pair names -- is read by
+a vector of `ℝ^(size - rank)`, and that vector is a normal to all but two of the
+dual atoms. -/
+
+/-- The dependency map: a coefficient vector to the combination it names. -/
+noncomputable def dependencyMap (D : WeightedDesign m k) : (Fin m → ℝ) →ₗ[ℝ] (Fin k → ℝ) where
+  toFun coeff := ∑ c, coeff c • D.atom c
+  map_add' x y := by
+    simp only [Pi.add_apply, add_smul]
+    rw [Finset.sum_add_distrib]
+  map_smul' a x := by
+    simp only [Pi.smul_apply, smul_eq_mul, RingHom.id_apply, mul_smul]
+    rw [Finset.smul_sum]
+
+@[simp] theorem dependencyMap_apply (D : WeightedDesign m k) (coeff : Fin m → ℝ) :
+    dependencyMap D coeff = ∑ c, coeff c • D.atom c := rfl
+
+/-- **THE DEPENDENCY MAP IS ONTO.**  Parseval names a preimage of every target
+explicitly: the weighted readings of the target. -/
+theorem dependencyMap_surjective (D : WeightedDesign m k) :
+    Function.Surjective (dependencyMap D) := by
+  intro target
+  refine ⟨fun c => D.weight c * (D.atom c ⬝ᵥ target), ?_⟩
+  have hterm : ∀ c : Fin m, (D.weight c * (D.atom c ⬝ᵥ target)) • D.atom c
+      = (D.weight c • atomMatrix (D.atom c)) *ᵥ target := by
+    intro c
+    rw [Matrix.smul_mulVec, atomMatrix, vecMulVec_mulVec_eq, smul_smul]
+  rw [dependencyMap_apply, Finset.sum_congr rfl fun c _ => hterm c, ← Matrix.sum_mulVec,
+    D.isParseval, Matrix.one_mulVec]
+
+/-- The co-dependency map: a probe of the dual to the dependency of the design it
+names.  `Gtz.sum_weightedCoReading_smul_atom` says it lands in the kernel. -/
+noncomputable def coDependencyMap (N : NaimarkDual D r) : (Fin r → ℝ) →ₗ[ℝ] (Fin m → ℝ) where
+  toFun probe := fun c => D.weight c * (N.co c ⬝ᵥ probe)
+  map_add' x y := by
+    funext c
+    simp only [Pi.add_apply, dotProduct_add]
+    ring
+  map_smul' a x := by
+    funext c
+    simp only [Pi.smul_apply, dotProduct_smul, smul_eq_mul, RingHom.id_apply]
+    ring
+
+@[simp] theorem coDependencyMap_apply (N : NaimarkDual D r) (probe : Fin r → ℝ) (c : Fin m) :
+    coDependencyMap N probe c = D.weight c * (N.co c ⬝ᵥ probe) := rfl
+
+/-- **THE CO-DEPENDENCY MAP IS INJECTIVE.**  A vector in its kernel is annihilated by
+every dual atom, and the dual Parseval law makes that vector zero. -/
+theorem coDependencyMap_injective (N : NaimarkDual D r) :
+    Function.Injective (coDependencyMap N) := by
+  rw [← LinearMap.ker_eq_bot]
+  refine (Submodule.eq_bot_iff _).mpr fun probe hprobe => ?_
+  by_contra hne
+  obtain ⟨live, hlive⟩ := exists_co_dotProduct_ne_zero N hne
+  rw [LinearMap.mem_ker] at hprobe
+  have hzero : D.weight live * (N.co live ⬝ᵥ probe) = 0 := by
+    have := congrFun hprobe live
+    simpa using this
+  rcases mul_eq_zero.mp hzero with hw | hread
+  · exact absurd hw (D.weight_pos live).ne'
+  · exact hlive hread
+
+/-- The image of the co-dependency map sits inside the dependency space. -/
+theorem range_coDependencyMap_le_ker (N : NaimarkDual D r) :
+    LinearMap.range (coDependencyMap N) ≤ LinearMap.ker (dependencyMap D) := by
+  rintro dep ⟨probe, rfl⟩
+  rw [LinearMap.mem_ker, dependencyMap_apply]
+  exact sum_weightedCoReading_smul_atom N probe
+
+/-- **THE DUAL ATOMS FILL THE DEPENDENCY SPACE.**  The dependency space has dimension
+`size - rank`, the co-dependency map is injective from a space of exactly that
+dimension, and its image lies inside.  So the image is the whole space. -/
+theorem range_coDependencyMap_eq_ker (N : NaimarkDual D r) :
+    LinearMap.range (coDependencyMap N) = LinearMap.ker (dependencyMap D) := by
+  have hrankAdd := N.rankAdd
+  have hsurj : LinearMap.range (dependencyMap D) = ⊤ :=
+    LinearMap.range_eq_top.mpr (dependencyMap_surjective D)
+  have hnullity := LinearMap.finrank_range_add_finrank_ker (dependencyMap D)
+  have hdomain : Module.finrank ℝ (Fin m → ℝ) = m := by simp
+  have hcodomain : Module.finrank ℝ (Fin k → ℝ) = k := by simp
+  have hrangeTop : Module.finrank ℝ (LinearMap.range (dependencyMap D)) = k := by
+    rw [hsurj, finrank_top, hcodomain]
+  have hkerDim : Module.finrank ℝ (LinearMap.ker (dependencyMap D)) = r := by
+    rw [hdomain, hrangeTop] at hnullity
+    omega
+  have hrangeCo : Module.finrank ℝ (LinearMap.range (coDependencyMap N)) = r := by
+    rw [LinearMap.finrank_range_of_inj (coDependencyMap_injective N)]
+    simp
+  exact Submodule.eq_of_le_of_finrank_eq (range_coDependencyMap_le_ker N)
+    (by rw [hrangeCo, hkerDim])
+
+/-- **A PARALLEL PAIR IS A FLAT OF THE DUAL.**  The converse of Part 3, at every
+rank, every size and every weight. -/
+theorem exists_coFlat_of_hasParallelPair (N : NaimarkDual D r) (hpair : HasParallelPair D) :
+    ∃ (probe : Fin r → ℝ) (first second : Fin m), probe ≠ 0 ∧ first ≠ second
+      ∧ ∀ c : Fin m, c ≠ first → c ≠ second → N.co c ⬝ᵥ probe = 0 := by
+  obtain ⟨dep, first, second, hne, hdepNe, hsupport, hsum⟩ :=
+    (hasParallelPair_iff_hasSparseDependency D).mp hpair
+  have hmem : dep ∈ LinearMap.ker (dependencyMap D) := by
+    rw [LinearMap.mem_ker, dependencyMap_apply]
+    exact hsum
+  rw [← range_coDependencyMap_eq_ker N] at hmem
+  obtain ⟨probe, hprobe⟩ := hmem
+  refine ⟨probe, first, second, ?_, hne, ?_⟩
+  · intro hzero
+    rw [hzero, map_zero] at hprobe
+    exact hdepNe hprobe.symm
+  · intro c hfirst hsecond
+    have hc := congrFun hprobe c
+    rw [coDependencyMap_apply, hsupport c hfirst hsecond] at hc
+    rcases mul_eq_zero.mp hc with hw | hread
+    · exact absurd hw (D.weight_pos c).ne'
+    · exact hread
+
+/-- **THE GALE COCIRCUIT DICTIONARY**, at every rank, every size and every weight: a
+design has a parallel pair exactly when one nonzero vector annihilates all but two
+of its dual atoms.
+
+The campaign carried this only at `(6,3)`, only in bracket vocabulary, and only
+through the fifteen-pairs-to-twenty-quadruples bijection of that one cell. -/
+theorem hasParallelPair_iff_exists_coFlat (N : NaimarkDual D r) :
+    HasParallelPair D
+      ↔ ∃ (probe : Fin r → ℝ) (first second : Fin m), probe ≠ 0 ∧ first ≠ second
+          ∧ ∀ c : Fin m, c ≠ first → c ≠ second → N.co c ⬝ᵥ probe = 0 := by
+  refine ⟨exists_coFlat_of_hasParallelPair N, ?_⟩
+  rintro ⟨probe, first, second, hprobe, hne, hflat⟩
+  exact hasParallelPair_of_coFlat N hprobe hne hflat
+
+/-- A flat of the atoms of `D`, read through the congruence, is a flat of the dual
+atoms that `Gtz.sharpNaimarkDual` supplies for the sharp design. -/
+theorem exists_flat_of_sharpCoAtom_flat (D : WeightedDesign m k) (hm : 2 ≤ m)
+    (congruence : Matrix (Fin k) (Fin k) ℝ) {probe : Fin k → ℝ} {first second : Fin m}
+    (hflat : ∀ c : Fin m, c ≠ first → c ≠ second → sharpCoAtom D congruence c ⬝ᵥ probe = 0) :
+    ∀ c : Fin m, c ≠ first → c ≠ second → D.atom c ⬝ᵥ (congruence *ᵥ probe) = 0 := by
+  intro c hfirst hsecond
+  have hread := hflat c hfirst hsecond
+  rw [sharpCoAtom, smul_dotProduct, smul_eq_mul,
+    dotProduct_mulVec_transpose congruence (D.atom c) probe] at hread
+  rcases mul_eq_zero.mp hread with hscale | hzero
+  · exact absurd hscale (coSharpScale_pos D hm c).ne'
+  · exact hzero
+
+/-- **THE SHARP DICTIONARY AT EVERY RANK.**  The sharp design has a parallel pair
+exactly when one nonzero vector annihilates all but two of the ATOMS.
+
+`Gtz.fourCoplanar_iff_crossNormSq_naimarkSharpAtom` is the `(6,3)` instance, where
+`size - 2 = 4` and a hyperplane of `ℝ^3` is a plane. -/
+theorem hasParallelPair_naimarkSharpDesign_iff_exists_flat {N : NaimarkDual D r}
+    (F : SharpFrame N) (hm : 2 ≤ m) :
+    HasParallelPair (naimarkSharpDesign F hm)
+      ↔ ∃ (probe : Fin k → ℝ) (first second : Fin m), probe ≠ 0 ∧ first ≠ second
+          ∧ ∀ c : Fin m, c ≠ first → c ≠ second → D.atom c ⬝ᵥ probe = 0 := by
+  refine ⟨fun hpair => ?_, ?_⟩
+  · obtain ⟨congruence, hunit, hcongr⟩ := exists_congruence_to_one (posDef_totalGap D hm)
+    obtain ⟨probe, first, second, hprobe, hne, hflat⟩ :=
+      exists_coFlat_of_hasParallelPair (sharpNaimarkDual F hm congruence hcongr) hpair
+    exact ⟨congruence *ᵥ probe, first, second,
+      mulVec_ne_zero_of_isUnit_det hunit hprobe, hne,
+      exists_flat_of_sharpCoAtom_flat D hm congruence hflat⟩
+  · rintro ⟨probe, first, second, hprobe, hne, hflat⟩
+    exact hasParallelPair_naimarkSharpDesign_of_flat F hm hprobe hne hflat
+
+/-! ## Part 11 -- the hinge and the co-hinge are the same statement, one cell across
+
+With both directions of the exchange the reduction of Part 4 becomes an
+equivalence.  That is what makes the reading of the band's endpoint a theorem
+rather than a picture: the duality carries the hinge at `(size, rank)` EXACTLY
+onto the co-hinge at `(size, size - rank)`, and at `size = 2 * rank` those are the
+same cell. -/
+
+/-- **THE HINGE IS THE CO-HINGE ONE CELL ACROSS.**  At every rank, every corank and
+every size. -/
+theorem coHingeHoldsAtSize_iff_hingeHoldsAtSize {size rank corank : ℕ}
+    (hsum : rank + corank = size) (hsize : 2 ≤ size) :
+    CoHingeHoldsAtSize size corank ↔ HingeHoldsAtSize size rank := by
+  refine ⟨hingeHoldsAtSize_of_coHingeHoldsAtSize hsum hsize, fun hhinge E htie => ?_⟩
+  obtain ⟨N⟩ := exists_naimarkDual E (by omega : corank + rank = size)
+  obtain ⟨F⟩ := exists_sharpFrame N hsize
+  have hsharpTie : IsTie (naimarkSharpDesign F hsize) :=
+    isTie_naimarkSharpDesign_of_isTie F hsize htie
+  exact (hasParallelPair_naimarkSharpDesign_iff_exists_flat F hsize).mp
+    (hhinge _ hsharpTie)
+
+/-- **THE SELF-DUAL READING.**  At `size = 2 * rank` the co-hinge and the hinge are two
+readings of ONE cell, so the duality is an endomorphism of the statement and buys
+no reduction.  This is the exact obstruction at the band's lower endpoint. -/
+theorem coHingeHoldsAtSize_iff_hingeHoldsAtSize_selfDual {rank : ℕ} (hrank : 1 ≤ rank) :
+    CoHingeHoldsAtSize (2 * rank) rank ↔ HingeHoldsAtSize (2 * rank) rank :=
+  coHingeHoldsAtSize_iff_hingeHoldsAtSize (by omega) (by omega)
+
+/-- The first band cell of rank four, as an equivalence. -/
+theorem coHingeHoldsAtSize_eight_four_iff : CoHingeHoldsAtSize 8 4 ↔ HingeHoldsAtSize 8 4 :=
+  coHingeHoldsAtSize_iff_hingeHoldsAtSize (by norm_num) (by norm_num)
+
+/-- The second band cell of rank four transports to rank FIVE, so the duality
+raises the rank there. -/
+theorem coHingeHoldsAtSize_nine_five_iff : CoHingeHoldsAtSize 9 5 ↔ HingeHoldsAtSize 9 4 :=
+  coHingeHoldsAtSize_iff_hingeHoldsAtSize (by norm_num) (by norm_num)
+
+/-- The threshold cell of rank four transports to rank SIX. -/
+theorem coHingeHoldsAtSize_ten_six_iff : CoHingeHoldsAtSize 10 6 ↔ HingeHoldsAtSize 10 4 :=
+  coHingeHoldsAtSize_iff_hingeHoldsAtSize (by norm_num) (by norm_num)
+
+/-- The threshold cell of rank three is self-dual, so the equivalence closes on
+itself there too. -/
+theorem coHingeHoldsAtSize_six_three_iff : CoHingeHoldsAtSize 6 3 ↔ HingeHoldsAtSize 6 3 :=
+  coHingeHoldsAtSize_iff_hingeHoldsAtSize (by norm_num) (by norm_num)
+
+/-- **THE DUALITY DESCENDS THE HINGE NOWHERE IN THE BAND.**  Inside the band
+`2 * rank ≤ size`, the target cell of the transport has corank at most the rank,
+so the transport never lowers the rank.  Below the band it does, and the hinge is
+false there (`Gtz.not_hingeHoldsAtSize_succ_rank`); at `size = 2 * rank` it is an
+endomorphism; above, it raises the rank. -/
+theorem corank_le_rank_of_two_mul_le {size rank : ℕ} (hband : 2 * rank ≤ size) :
+    rank ≤ size - rank := by omega
 
 end Gtz

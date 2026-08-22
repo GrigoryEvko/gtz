@@ -41043,3 +41043,30 @@ and the primitive tie package. -/
 #print axioms Gtz.corner_pincer_void
 #print axioms Gtz.corner_isolating_lt_backgroundReading
 #print axioms Gtz.exists_inside_reading_ge
+
+-- Gtz/Wave/SelfDualCocircuitExchange.lean (continued) -- the duality invariant and
+-- its halving, the dependency-space dimension count, and the exchange as an
+-- equivalence: the hinge at one cell IS the co-hinge one cell across
+#print axioms Gtz.sq_det_chartGap_mul_sq_det_chartGap
+#print axioms Gtz.prod_pairWeight_pos
+#print axioms Gtz.exists_partner_isTie_sq_det_chartGap_le
+#print axioms Gtz.not_isTie_of_lowSide_empty_selfDual
+#print axioms Gtz.not_isTie_eightFour_of_lowSide_empty
+#print axioms Gtz.not_isTie_sixThree_of_lowSide_empty
+#print axioms Gtz.dependencyMap
+#print axioms Gtz.dependencyMap_surjective
+#print axioms Gtz.coDependencyMap
+#print axioms Gtz.coDependencyMap_injective
+#print axioms Gtz.range_coDependencyMap_le_ker
+#print axioms Gtz.range_coDependencyMap_eq_ker
+#print axioms Gtz.exists_coFlat_of_hasParallelPair
+#print axioms Gtz.hasParallelPair_iff_exists_coFlat
+#print axioms Gtz.exists_flat_of_sharpCoAtom_flat
+#print axioms Gtz.hasParallelPair_naimarkSharpDesign_iff_exists_flat
+#print axioms Gtz.coHingeHoldsAtSize_iff_hingeHoldsAtSize
+#print axioms Gtz.coHingeHoldsAtSize_iff_hingeHoldsAtSize_selfDual
+#print axioms Gtz.coHingeHoldsAtSize_eight_four_iff
+#print axioms Gtz.coHingeHoldsAtSize_nine_five_iff
+#print axioms Gtz.coHingeHoldsAtSize_ten_six_iff
+#print axioms Gtz.coHingeHoldsAtSize_six_three_iff
+#print axioms Gtz.corank_le_rank_of_two_mul_le
