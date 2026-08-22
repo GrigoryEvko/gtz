@@ -57,3 +57,34 @@ NOT LANDED, AND WHY
   lam-free outside positivity, the compatibility scalar) is NOT landed: it needs
   the co-weight Parseval identity, which Fork 1 owns in Gtz/Wave/HChartSynthesis.
   Cite that module when it lands rather than duplicating it here.
+
+SEARCH FOR A CORNER TIE — INCONCLUSIVE, AND A PENALTY BUG WORTH REMEMBERING
+  Objective F = max over the TEN live triples of lambda_min(S_T - 1); a corner
+  tie is F <= 0.  Parametrisation: u on the sphere, R in SO(3), B free, with lam
+  solved by bisection so that the recovered weights total one.
+  FIRST RUN REPORTED F = +1.08e-16 AND IT WAS AN ARTEFACT.  The infeasible-weight
+  penalty was  pen = 1e3*(1e-7 - t_c),  which is NEAR ZERO when a weight sits
+  just below the floor.  A small penalty is itself a minimum, so Nelder-Mead
+  chased it: at the reported optimum the true F was +1.4066, not 1e-16.  Caught
+  by auditing the point rather than trusting the objective.  RULE: an infeasible
+  point must cost a LARGE value (>= 1e3), never a small one.
+  CORRECTED RUN: 400 starts, 100 threads, 36 s, 51 converged.
+      min F = +7.315e-03,  median F = +1.307e-01.
+  No corner tie found.  This is WEAK evidence and NOT emptiness: only 51 of 400
+  starts converged, and the weight floor 1e-7 puts the run nowhere near the
+  boundary regime where the obstruction is reported to behave like 2.65 tau^2.
+  NOTHING FROM THIS SEARCH IS LANDED.
+
+LAW A CONFIRMED AT THE DESCENT OPTIMUM
+  At the audited point:  lam = 4.689903,  lam*(u' P^-1 u) = 0.685162 < 1, so Law
+  A predicts the complement dominates STRICTLY; the measured
+  lambda_min(S_out - 1) = +1.2532.  Prediction and measurement agree.  Together
+  with the 399-design iff check this is the strongest evidence for the law.
+
+FOR THE NEXT LANE
+  1. The scalar box on (lam, kappa, mu, gamma, L_out) is NOT done.
+  2. The mirror dictionary and the metric-R Gram form are verified but not
+     mechanised; they need Sherman-Morrison in Lean.
+  3. The weight solve waits on Fork 1's co-weight Parseval.
+  4. Redo the search with Ipopt on the constrained NLP (weights as explicit
+     inequality constraints) instead of Nelder-Mead with a penalty.
