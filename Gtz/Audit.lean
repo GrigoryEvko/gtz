@@ -1533,6 +1533,7 @@ import Gtz.Wave.CardinalityLadder
 import Gtz.Wave.TightBalanceWindow
 import Gtz.Wave.KFourChartDesignBridge
 import Gtz.Wave.PrimitiveDualityHalving
+import Gtz.Complex.ComplexFiveSetRefusal
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -41322,3 +41323,9 @@ and the primitive tie package. -/
 #print axioms Gtz.exists_partner_isPrimitiveDesign_isTie_sq_det_chartGap_le_sixThree
 #print axioms Gtz.lt_sq_det_chartGap_of_hingeHoldsAtSize_six_three
 #print axioms Gtz.hingeHoldsAtSize_six_three_iff_lt_sq_det_chartGap
+
+-- Gtz/Complex/ComplexFiveSetRefusal.lean: the five-set of the complex witness
+-- refuses, so the per-atom five-set clause is a real-only ingredient.
+#print axioms Gtz.complexAtom_complexHingeSixAtom_apply_two_two
+#print axioms Gtz.not_complexDominates_complexHingeSixDesign_erase_spike
+#print axioms Gtz.complexHingeSixDesign_isTie_and_five_set_refuses
