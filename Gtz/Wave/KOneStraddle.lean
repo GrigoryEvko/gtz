@@ -536,7 +536,7 @@ theorem kOne_transverseThreat_weight_cap (D : WeightedDesign m 3)
     nlinarith [h1, h2]
   nlinarith [hledger, hfloor, hpartial, hlow, hmin]
 
-/-! ## Part 8 — the boundary of the stratum
+/-! ## Part 6 — the boundary of the stratum
 
 `K1` is the locus `q_yz = 0` inside the corank-one locus, so it has exactly two
 boundaries.  A live READING can vanish, and a live minor `q_yx` or `q_zx` can vanish.
@@ -570,7 +570,7 @@ theorem hasParallelPair_of_isTie_of_kOne_reading_zero (D : WeightedDesign 6 3)
   hasParallelPair_of_isTie_sixThree_of_unitAtom D htie y
     (pairAnchor_leverage_eq_one_of_reading_zero hanchor hunit hbz)
 
-/-! ## Part 6 — the general law: a traceless conic through part of a tie
+/-! ## Part 7 — the general law: a traceless conic through part of a tie
 
 The `K1` straddle is one instance of a law that needs no stratum at all.  The
 ingredient is the master conservation identity
@@ -684,7 +684,7 @@ theorem crossAxis_straddle (D : WeightedDesign 6 3)
   rw [crossNullForm_apply] at hd he
   exact ⟨⟨d, hdmem, by linarith⟩, ⟨e, hemem, by linarith⟩⟩
 
-/-! ## Part 7 — the field contrast
+/-! ## Part 8 — the field contrast
 
 The straddle is a `K1` law that the complex hinge witness cannot satisfy.  Every
 dominator of `Gtz.complexHingeSixDesign` is `K1`
