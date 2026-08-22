@@ -138,6 +138,10 @@ UNIFORM STRATUM, complete: five margins, two implementations, all F > 0
     eps 0.40 | F +6.011e-02 | max|cos| 0.597 |  9 strict   [impl B]
     eps 0.30 | F +4.801e-02 | max|cos| 0.578 | 10 strict   [impl A]
     eps 0.20 | F +6.284e-02 | max|cos| 0.589 | 10 strict   [impl B]
+    eps 0.05 | F +6.014e-02 | max|cos| 0.940 | 10 strict   [impl B]
     eps 0.10 | F +5.110e-02 | max|cos| 0.901 | 10 strict   [impl A]
     eps 0.02 | F +3.250e-02 | max|cos| 0.983 | 10 strict   [impl A]
   Even at max|cos| = 0.983, a hair from a parallel pair, F stays at +0.0325.
+  Six points, two implementations, all F in [0.032, 0.063].  Implementation B is
+  flat at 0.060-0.063 across margins 0.40 down to 0.05, which looks like a genuine
+  floor rather than a search artefact.  Still MEASURED, not a certificate.
