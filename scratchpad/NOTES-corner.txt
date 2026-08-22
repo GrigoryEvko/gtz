@@ -59,3 +59,70 @@ limit.  The boundary object is a FOUR-atom degenerate configuration:
 weights 0.409 and 0.590 on two finite atoms, plus two atoms of mass 2/3 at
 infinity.  A proof of corner emptiness must consume weight positivity
 QUADRATICALLY, because the margin is 2.5 tau^2.
+
+--- LANDED THIS ROUND (all unconditional, all pinned to the three approved
+--- axioms, all built and wired into both umbrellas) ---
+
+Gtz/Wave/DeflationConeCensus.lean (601 lines)
+  The deflated gap bound read at a PROBE instead of at an invariant.
+  * deflatedBound_cone: every failure direction of the selected triple lies
+    inside the double cone of the DELETED atom.
+  * exists_triple_reads_above_of_isTie_sixThree: at a (6,3) tie EVERY nonzero
+    probe is read strictly above its own square by some triple.  Not implied by
+    domination: at a corner the dominator reads the whole plane at EXACTLY the
+    probe's square.
+  * not_isTie_sixThree_of_uniformlyTight: one uniformly tight direction refutes
+    the tie.
+  * deflatedBound_leverage_floor: the trace floor, off the unit atom.
+  * corner_deflatedSelector_not_twoInside, corner_deflatedSelector_ne_corner,
+    corner_sixThree_selector_census.
+
+Gtz/Wave/SubsetDeflationBound.lean (457 lines)
+  The deflation of a WHOLE SUBSET.  The landed proof never used that the deleted
+  set was a singleton.
+  * exists_subDeflatedGapBound: any family whose own Parseval block is positive
+    definite owns a rank-subset of ITSELF beating that block, scaled by its own
+    mass.
+  * exists_pairDeflatedGapBound_sixThree: the selector of a deleted PAIR is one
+    of FOUR triples where the singleton form leaves ten.  Free at a primitive
+    tie, because no plane holds four atoms.
+  * pairDeflatedBound_cone, corner_pairSelector_covers_plane.
+  * RECORDED NEGATIVE: deleting THREE labels is EMPTY.  The survivors are then
+    one triple, the selector is forced, and the bound degenerates to
+    `sum_{e in Wc} (1 - t_W - t_e) g_e g_e^T >= 0`, true at every design.  The
+    pair is the LAST informative deletion at (6,3).
+
+Gtz/Wave/SignedWedgeAdjugateLaw.lean (658 lines)
+  The wedge Parseval law read at an ARBITRARY coefficient family.
+  * signedWedgeLaw: `sum_c sum_d s_c s_d [g_c,g_d,y]^2 = 2 y.(adj M)y` with
+    `M = sum_c s_c g_c g_c^T`.  No hypothesis at all.
+  * signedVolumeLaw: `sum_{a,b,c} s_a s_b s_c [g_a,g_b,g_c]^2 = 6 det M`.
+  * The weights give back wedgeParseval and volumeParseval.
+  * A rank-one form kills the whole wedge, so a corank-two corner has vanishing
+    signed wedge AND signed volume totals: corner_signedLadder returns
+    (lam, 0, 0), the three invariants of a rank-one form.
+  * THE GAP DICTIONARY: the family `1_{c in C} - t_c` builds the gap of ANY
+    subset C, so the trace, the adjugate form and the DETERMINANT of that gap
+    are signed global totals over the whole design.  The tie discriminant of one
+    triple is a sixth of a signed sum of the twenty squared volumes.
+  * signedPairTotal_eq_trace_adjugate: the probe-free second layer.
+  * not_rankOneGap_of_signedWedge_ne_zero: a bracket-only corner detector.
+
+--- WHAT DID NOT CLOSE, AND WHY ---
+
+The corner stratum is NOT closed.  Three routes were pushed to their end.
+
+1. The corner axis law is EXACTLY the aggregate of the three one-inside
+   refusals through one outside pair.  Derived twice, once by the tree's route
+   and once by Schur plus Sherman-Morrison in the plane basis.  It is therefore
+   SHARP and exhausted: nothing more comes from a single outside pair.
+2. The plane-basis aggregate of the same three refusals reads
+   `(1+lam) + rho^T K^-2 rho <= (beta - zeta)(3 + tr K^-1)` with
+   `K = Y_out - I_2`, `rho = sum z_d y_d`, `beta = rho^T K^-1 rho`,
+   `zeta = sum z_d^2 - 1`, and `beta - zeta = 1 + rho^T (KY)^-1 rho >= 1`.
+   It is the SAME identity as the axis law, re-expressed.  Not new information.
+3. The complement triple's refusal is exactly
+   `[g_4,g_5,g_6]^2 / (sum_d [g_e,g_f,u]^2) <= 1 + r^T (KY)^-1 r`.
+   At the tau = 3e-4 minimiser the two sides are 765.64 and 765.66: the
+   complement triple sits ON the boundary.  There is NO algebraic slack at the
+   near-tie, which is why every sign-only instrument stalls.
