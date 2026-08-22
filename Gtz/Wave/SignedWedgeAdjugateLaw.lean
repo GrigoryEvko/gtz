@@ -76,6 +76,7 @@ general law was checked against `Gtz.wedgeParseval` at the weights, where both
 sides read `2 (y·y)`.]
 -/
 import Gtz.Wave.SubsetDeflationBound
+import Gtz.Quantitative.WindowPolarity
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -654,5 +655,149 @@ theorem corner_signedPairTotal_eq_zero (D : WeightedDesign m 3) (C : Finset (Fin
     ring
   rw [hmerge, hfirst, hsecond, hthird]
   norm_num
+
+/-! ## Part 8 — strict domination in signed bracket coordinates
+
+`Gtz.posDef_of_trace_pos_of_secondInvariant_pos_of_det_pos` decides positive
+definiteness of a symmetric three by three form by the sign of its three
+invariants.  Parts 6 and 7 compute those three invariants of ANY subset's gap as
+signed global totals over the whole design.  Composing eliminates the matrix. -/
+
+-- `Gtz.trace_adjugate_eq_secondInvariantOfThree` is landed in
+-- `Gtz/Design/ConservationCalculus.lean` and is cited below.
+
+/-- The quadratic form of an explicit three-vector, expanded. -/
+private theorem quadForm_explicit (form : Matrix (Fin 3) (Fin 3) ℝ) (a b c : ℝ) :
+    (![a, b, c] : Fin 3 → ℝ) ⬝ᵥ (form *ᵥ ![a, b, c])
+      = a * (form 0 0 * a + form 0 1 * b + form 0 2 * c)
+        + b * (form 1 0 * a + form 1 1 * b + form 1 2 * c)
+        + c * (form 2 0 * a + form 2 1 * b + form 2 2 * c) := by
+  simp only [Matrix.mulVec, dotProduct, Fin.sum_univ_three, Matrix.cons_val_zero,
+    Matrix.cons_val_one, Matrix.head_cons, Matrix.cons_val_two, Matrix.tail_cons]
+
+/-- A positive definite three by three form has strictly positive diagonal. -/
+private theorem diag_pos_of_posDef {form : Matrix (Fin 3) (Fin 3) ℝ} (hpd : form.PosDef)
+    (a b c : ℝ) (hne : ¬ (a = 0 ∧ b = 0 ∧ c = 0)) :
+    0 < a * (form 0 0 * a + form 0 1 * b + form 0 2 * c)
+      + b * (form 1 0 * a + form 1 1 * b + form 1 2 * c)
+      + c * (form 2 0 * a + form 2 1 * b + form 2 2 * c) := by
+  have hprobe : (![a, b, c] : Fin 3 → ℝ) ≠ 0 := by
+    intro hzero
+    exact hne ⟨by simpa using congrFun hzero 0, by simpa using congrFun hzero 1,
+      by simpa using congrFun hzero 2⟩
+  have h := (Matrix.posDef_iff_dotProduct_mulVec.mp hpd).2 hprobe
+  rw [star_trivial, quadForm_explicit] at h
+  exact h
+
+/-- **THE SECOND INVARIANT OF A POSITIVE DEFINITE FORM IS POSITIVE.**  Each of the
+three principal two by two minors is positive, read at one explicit vector of the
+corresponding coordinate plane. -/
+theorem secondInvariantOfThree_pos_of_posDef {form : Matrix (Fin 3) (Fin 3) ℝ}
+    (hsymm : formᵀ = form) (hpd : form.PosDef) : 0 < secondInvariantOfThree form := by
+  have hentry : ∀ rowIndex colIndex : Fin 3, form colIndex rowIndex = form rowIndex colIndex :=
+    fun rowIndex colIndex => congrFun (congrFun hsymm rowIndex) colIndex
+  have h00 : 0 < form 0 0 := by
+    have := diag_pos_of_posDef hpd 1 0 0 (by norm_num); linarith [this]
+  have h11 : 0 < form 1 1 := by
+    have := diag_pos_of_posDef hpd 0 1 0 (by norm_num); linarith [this]
+  have hminor01 : 0 < form 0 0 * form 1 1 - form 0 1 * form 1 0 := by
+    have hne : ¬ (form 0 1 = 0 ∧ -(form 0 0) = 0 ∧ (0 : ℝ) = 0) := by
+      rintro ⟨-, hzero, -⟩; exact absurd (neg_eq_zero.mp hzero) (ne_of_gt h00)
+    have h := diag_pos_of_posDef hpd (form 0 1) (-(form 0 0)) 0 hne
+    nlinarith [h, h00, hentry 0 1]
+  have hminor02 : 0 < form 0 0 * form 2 2 - form 0 2 * form 2 0 := by
+    have hne : ¬ (form 0 2 = 0 ∧ (0 : ℝ) = 0 ∧ -(form 0 0) = 0) := by
+      rintro ⟨-, -, hzero⟩; exact absurd (neg_eq_zero.mp hzero) (ne_of_gt h00)
+    have h := diag_pos_of_posDef hpd (form 0 2) 0 (-(form 0 0)) hne
+    nlinarith [h, h00, hentry 0 2]
+  have hminor12 : 0 < form 1 1 * form 2 2 - form 1 2 * form 2 1 := by
+    have hne : ¬ ((0 : ℝ) = 0 ∧ form 1 2 = 0 ∧ -(form 1 1) = 0) := by
+      rintro ⟨-, -, hzero⟩; exact absurd (neg_eq_zero.mp hzero) (ne_of_gt h11)
+    have h := diag_pos_of_posDef hpd 0 (form 1 2) (-(form 1 1)) hne
+    nlinarith [h, h11, hentry 1 2]
+  rw [secondInvariantOfThree]
+  linarith
+
+/-- **THE COVERING CRITERION IN SIGNED BRACKET COORDINATES.**  A subset of a
+rank-three design dominates STRICTLY exactly when its three signed global totals
+are positive:
+
+* the signed LEVERAGE total,
+* the signed PAIR CROSS NORM total,
+* the signed SQUARED VOLUME total,
+
+each taken over the whole design with the coefficients `1_{c ∈ C} - t_c`.  No
+matrix, no eigenvalue, no probe: three polynomials in the atoms' Gram data and
+the weights.
+
+`Gtz.GtzWeighted 6 3` is exactly the statement that every `(6,3)` design has a
+three-subset whose three signed totals are all NONNEGATIVE; this is the strict
+half of that dictionary. -/
+theorem posDef_gap_iff_signedTotals_pos (D : WeightedDesign m 3) (C : Finset (Fin m)) :
+    (subsetSum D C - 1).PosDef
+      ↔ 0 < (∑ c, cornerCoef D C c * leverageOf (D.atom c))
+        ∧ 0 < (∑ leftLabel, ∑ rightLabel, cornerCoef D C leftLabel * cornerCoef D C rightLabel
+            * (leverageOf (D.atom leftLabel) * leverageOf (D.atom rightLabel)
+              - (D.atom leftLabel ⬝ᵥ D.atom rightLabel) ^ 2))
+        ∧ 0 < (∑ probeLabel, cornerCoef D C probeLabel
+            * ∑ leftLabel, ∑ rightLabel, cornerCoef D C leftLabel * cornerCoef D C rightLabel
+                * tripleBracket (D.atom leftLabel) (D.atom rightLabel)
+                    (D.atom probeLabel) ^ 2) := by
+  have hsymm : (subsetSum D C - 1)ᵀ = subsetSum D C - 1 := by
+    rw [Matrix.transpose_sub, Matrix.transpose_one, subsetSum_transpose]
+  rw [signedTrace_gapFamily D C, signedPairTotal_eq_trace_adjugate D C,
+    signedVolume_gapFamily_eq_det D C, trace_adjugate_eq_secondInvariantOfThree]
+  constructor
+  · intro hpd
+    have hdiagZero := diag_pos_of_posDef hpd 1 0 0 (by norm_num)
+    have hdiagOne := diag_pos_of_posDef hpd 0 1 0 (by norm_num)
+    have hdiagTwo := diag_pos_of_posDef hpd 0 0 1 (by norm_num)
+    have hsecond := secondInvariantOfThree_pos_of_posDef hsymm hpd
+    have hdet := hpd.det_pos
+    refine ⟨?_, by linarith, by linarith⟩
+    rw [Matrix.trace_fin_three]
+    linarith
+  · rintro ⟨htrace, hsecond, hdet⟩
+    exact posDef_of_trace_pos_of_secondInvariant_pos_of_det_pos
+      (isHermitian_of_transpose_eq hsymm) htrace (by linarith) (by linarith)
+
+/-- **DOMINATION FROM THREE POSITIVE TOTALS.**  A subset whose three signed
+global totals are positive dominates. -/
+theorem dominates_of_signedTotals_pos (D : WeightedDesign m 3) (C : Finset (Fin m))
+    (htrace : 0 < ∑ c, cornerCoef D C c * leverageOf (D.atom c))
+    (hpair : 0 < ∑ leftLabel, ∑ rightLabel,
+      cornerCoef D C leftLabel * cornerCoef D C rightLabel
+        * (leverageOf (D.atom leftLabel) * leverageOf (D.atom rightLabel)
+          - (D.atom leftLabel ⬝ᵥ D.atom rightLabel) ^ 2))
+    (hvolume : 0 < ∑ probeLabel, cornerCoef D C probeLabel
+      * ∑ leftLabel, ∑ rightLabel, cornerCoef D C leftLabel * cornerCoef D C rightLabel
+          * tripleBracket (D.atom leftLabel) (D.atom rightLabel) (D.atom probeLabel) ^ 2) :
+    Dominates D C :=
+  ((posDef_gap_iff_signedTotals_pos D C).mpr ⟨htrace, hpair, hvolume⟩).posSemidef
+
+/-- **THE GRAND PRIZE, REDUCED TO THREE POLYNOMIAL INEQUALITIES.**  If every
+`(6,3)` design carries a three-subset whose three SIGNED GLOBAL TOTALS are
+strictly positive, then `Gtz.GtzWeighted 6 3` holds — and with it all of rank
+three, by `Gtz.gtzWeighted_of_le_five` and the campaign's reductions.
+
+The three totals mention no matrix, no eigenvalue and no probe.  They are
+polynomials of degree one, two and three in the coefficients `1_{c ∈ C} - t_c`,
+contracted against the design's leverages, pair cross norms and squared volumes
+respectively.  This is the covering question with the linear algebra removed. -/
+theorem gtzWeighted_sixThree_of_signedTotals
+    (hcover : ∀ D : WeightedDesign 6 3, ∃ C : Finset (Fin 6), C.card = 3
+      ∧ 0 < (∑ c, cornerCoef D C c * leverageOf (D.atom c))
+      ∧ 0 < (∑ leftLabel, ∑ rightLabel,
+          cornerCoef D C leftLabel * cornerCoef D C rightLabel
+            * (leverageOf (D.atom leftLabel) * leverageOf (D.atom rightLabel)
+              - (D.atom leftLabel ⬝ᵥ D.atom rightLabel) ^ 2))
+      ∧ 0 < (∑ probeLabel, cornerCoef D C probeLabel
+          * ∑ leftLabel, ∑ rightLabel, cornerCoef D C leftLabel * cornerCoef D C rightLabel
+              * tripleBracket (D.atom leftLabel) (D.atom rightLabel)
+                  (D.atom probeLabel) ^ 2)) :
+    GtzWeighted 6 3 := by
+  intro D
+  obtain ⟨C, hcard, htrace, hpair, hvolume⟩ := hcover D
+  exact ⟨C, hcard, dominates_of_signedTotals_pos D C htrace hpair hvolume⟩
 
 end Gtz
