@@ -185,6 +185,7 @@ import Gtz.Ties.StratumLocalCovering
 import Gtz.Complex.HesseMarginAttained
 import Gtz.Complex.AttainmentRankThree
 import Gtz.Complex.SpikePaddingLadder
+import Gtz.Complex.SpikeTieLadder
 import Gtz.Ties.TotalTieCorankOne
 import Gtz.Design.PrimitiveTightClassification
 import Gtz.Quantitative.SpreadCertificateSixThree
@@ -1124,6 +1125,7 @@ import Gtz.Wave.QuarterSlackGraph
 import Gtz.Wave.RankOneCaptureBridge
 import Gtz.Wave.RankOneCapturedRangeFloor
 import Gtz.Wave.SelectionMarginLaws
+import Gtz.Wave.SelfDualCocircuitExchange
 import Gtz.Wave.SharedEdgeAmbientWrapper
 import Gtz.Wave.SharedEdgePathSpectrum
 import Gtz.Wave.SharedEdgeSpectralSeparation
