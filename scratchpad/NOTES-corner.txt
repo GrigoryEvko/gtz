@@ -1,0 +1,61 @@
+
+=== 2026-08-22, corner lane (R1.a) ===
+
+MEASURED, exact 11-parameter corner chart, C+OpenMP 192 threads,
+scratchpad/corner/corner.c, cross-checked in an independent numpy/LAPACK
+program.  Chart residuals: corner 7.1e-15, Parseval 4.2e-15.
+
+F := max over the 19 triples T != C of lambda_min(S_T - 1).  A corner tie
+exists exactly when F <= 0.
+
+  tau      min F           F/tau^2   lam at the minimiser
+  5e-2     6.3631e-03      2.5452    2.7021050
+  2e-2     9.7663e-04      2.4416    2.6809267
+  5e-3     6.3034e-05      2.5213    2.8395515
+  1.2e-3   3.7198e-06      2.5832    2.8323205
+  3e-4     2.3410e-07      2.6011    2.8287267
+
+F > 0 at every weight floor.  THE MARGIN DIES LIKE tau SQUARED, not like tau.
+Nine further taus on a continuation ladder give F/tau^2 in [2.4416, 2.7380].
+
+THREE CORRECTIONS TO THE BRIEF.
+
+1. The brief says the near-optima sit at 2.1 <= lam <= 2.8 and that closing
+   that window closes the corner.  THAT IS WRONG.  As F falls to its infimum
+   lam is squeezed into [2.828227, 2.829515] at tau = 3e-4, and the window
+   TIGHTENS with tau: 2.5376-3.1294 (tau=5e-2), 2.8282-2.8372 (tau=1.2e-3).
+   The limit value is near 2.8285, and 2*sqrt(2) = 2.8284271 lies inside the
+   measured window.  Points with lam < 2 enter the near-tie set only once the
+   tolerance exceeds about 400 times min F.
+
+2. `lam <= 2` is FALSE at every near-corner-tie point.  So is
+   `lam <= 2 + (l_d+l_e-2)/q_de`: its difference is squeezed to +0.827 and
+   stays strictly positive over the whole near-tie set.  The corner axis law
+   fires above lam = 2 and the corner LIVES above lam = 2.  Attack 2 of the
+   brief ("close the window 2.1 <= lam <= 2.8") is a dead instruction.
+
+3. The corner axis law itself, `(lam-2)q + lam*D <= l_d+l_e-2`, takes BOTH
+   signs on the near-tie set (-583.5 to +3.12 at delta = 1.2 min F), so it is
+   satisfied at some near-tie points and violated at others.  It does not
+   separate.
+
+CONFIRMED (204200 points, zero exceptions each):
+  * no dominating plane pair ever contains an inside atom;
+  * the argmax of lambda_min is never a 2in+1out triple;
+  * the plane shadow Parseval `sum_c t_c (P g_c)(P g_c)^T = I_2` is exact
+    (max deviation 4.9e-15).
+  Argmax composition histogram over 200000 random chart points:
+    2in+1out 0.000%, 1in+2out 14.577%, 0in+3out 85.423%.
+
+THE LIMIT CONFIGURATION at tau = 3e-4 (C = {1,2,3} inside):
+  lam = 2.8287267272198546, v = (0.583236, 0.312439, -0.749812)
+  weights  0.409128, 3e-4, 3e-4, 0.589672, 3.0016e-4, 3e-4
+  leverages 1.962233, 1.276134, 2.590360, 1.463242, 2220.581, 2222.267
+  shares   0.8028, 3.8e-4, 7.8e-4, 0.8628, 0.6663, 0.6667
+FOUR of the six atoms sit on the weight floor.  Two of them (outside 5 and 6)
+carry share 2/3 each and leverage ~0.667/tau; two of them (inside 2 and 3)
+carry share ~0 and BOUNDED leverage, so they vanish from Parseval in the
+limit.  The boundary object is a FOUR-atom degenerate configuration:
+weights 0.409 and 0.590 on two finite atoms, plus two atoms of mass 2/3 at
+infinity.  A proof of corner emptiness must consume weight positivity
+QUADRATICALLY, because the margin is 2.5 tau^2.
