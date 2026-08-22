@@ -22,11 +22,16 @@ from the two-by-two principal minors with no eigenvalue and no spectral theorem.
   is the leverage total minus the rank, so a leverage total below `18` forces
   `det (total gap) < 125`, and the hinge at `(6,3)` follows.
 
-The two ends are `(27, 125]`, and `18` is exactly the leverage total of the uniform
-weight, where Parseval makes the atom sum six times the identity.  Every inequality in
-the chain is an equality there at once: the weight bound, the arithmetic-geometric mean
-step (the total gap is a scalar matrix) and the threshold itself.  So the uniform locus
-is the single obstruction to the whole route, exactly as
+The two ends are not of the same status.  `27` is a THEOREM about every primitive
+`(6,3)` tie.  `125` is not proved here and is not proved anywhere in the tree: it is
+the threshold that the hinge reduces to, and this module only exchanges it for the
+leverage total `18`.
+
+`18` is exactly the leverage total of the uniform weight, where Parseval makes the
+atom sum six times the identity.  Every inequality in the chain is an equality there
+at once: the weight bound, the arithmetic-geometric mean step (the total gap is a
+scalar matrix there) and the threshold itself.  So the uniform locus is the single
+obstruction to the whole route, exactly as
 `Gtz.sq_det_totalGap_mul_prod_weight_eq_prod_coWeight_of_uniform` records.
 -/
 
