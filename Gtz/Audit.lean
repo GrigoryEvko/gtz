@@ -1069,6 +1069,7 @@ import Gtz.Wave.CriticalBridge
 import Gtz.Wave.DesignConsolidationLane
 import Gtz.Wave.ElliptopeGapBridge
 import Gtz.Wave.ElliptopeTrichotomy
+import Gtz.Wave.EqualCoReadingCensus
 import Gtz.Wave.FourActivePositiveMultipliers
 import Gtz.Wave.FourActiveRankSplit
 import Gtz.Wave.FourActiveSpine
@@ -40907,3 +40908,7 @@ and the primitive tie package. -/
 #print axioms Gtz.exists_hermitian_commonQuadric_complex_sixThree
 #print axioms Gtz.not_complexHasNoCommonQuadric_sixThree
 #print axioms Gtz.sq_det_totalGap_mul_prod_weight_eq_prod_coWeight_of_uniform
+
+-- Gtz/Wave/EqualCoReadingCensus.lean -- the ordered triple-product sum as the cube
+-- trace, for any symmetric matrix: the involution-free form of the vanishing law
+#print axioms Gtz.sum_ordered_tripleProduct_eq_trace_cube

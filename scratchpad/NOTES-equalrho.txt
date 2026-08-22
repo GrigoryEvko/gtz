@@ -1,0 +1,95 @@
+EQUAL-CO-READING STRATUM (rho = 3/5) -- CENSUS RECORD, fork 4, 2026-08-22
+========================================================================
+Scope: six unit vectors n_1..n_6 in R^3, F = sum n_c n_c^T, the stratum on which
+every co-reading rho_c is equal (hence 3/5, by the trace-five quadric).
+Everything below is MEASURED unless marked PROVED.
+
+1. SWITCHING CLASS COUNT -- CONFIRMED 16
+   Exhaustive enumeration over all 2^15 signings of K6 under the 2^6 vertex
+   switchings and all 720 permutations:
+     labelled switching classes of two-graphs on 6 points : 1024
+     classes up to isomorphism                            :   16
+   Representative edge-bitmasks (over the 15 edges, min #neg per class in
+   brackets): 0[0] 1[1] 3[2] 35[3] 36[2] 37[3] 39[3] 102[4] 103[4] 106[4]
+   615[5] 616[4] 617[4] 655[3] 684[5] 5871[6].
+   The 1024 matches the tree's own sector count in Gtz/Quantitative/
+   TwoGraphCollision.lean (residualSectors, 842 of 1024 survive).
+
+2. VERIFICATION OF THE HAND DERIVATIONS -- all pass
+   closed form lambda_max(O_T) = 2 sqrt(S/3) cos(arccos(3 sqrt 3 P / S^{3/2})/3)
+       vs direct eigensolve                              max err 1.4e-14
+   aligned spectrum (1+2c, 1-c, 1-c)                     max err 1.3e-15
+   frustrated spectrum (1+c, 1+c, 1-2c)                  max err 6.7e-16
+       => aligned refuses (lambda_max >= 5/3) at c >= 1/3, frustrated at c >= 2/3
+   window: lam_min(F) > 5/3 with tr F = 6 forces lam_max(F) < 8/3
+       0 violations in 4e5 samples; the 10/3 upper end is indeed never binding
+   budget sum_{i<j} c^2 = (tr F^2 - 6)/2 in [3, 10/3)   observed [3.0067, 3.3086]
+   parity trace formula sum_T P_T = (tr F^3-6)/6 - (tr F^2-6)/2   max err 8.9e-15
+   icosahedron: xi = 1/2 each, t = 1/6 each, F = 2I, sum xi = 3 exactly
+   icosahedron min_T lambda_max(Gram) = 1.4472136 = 1 + 1/sqrt5 < 5/3
+       => a triple dominates strictly; GTZ correctly holds there
+
+3. EQUAL-RHO IS STRICTLY WIDER THAN THE EQUAL-SHARE STRATUM
+   Gtz/Quantitative/HollowInvolution.lean works at IsEqualShare, i.e. weight 1/6
+   and leverage 3, i.e. F = 2I exactly.  Equal-rho only forces tr F = 6.
+   Measured max deviation of F from 2I inside the window: 0.651
+   (eigenvalues 1.666942, 1.681577, 2.651481).  So the two strata are different
+   and the landed hollow-involution layer does NOT cover this one.
+
+4. THE CENSUS -- THE STRATUM IS EMPTY IN THE OPEN SIMPLEX
+   Objective J0 = min( lam_min(F) - 5/3 , min over 20 triples of
+   [lambda_max(Gram_T) - 5/3] ).  J0 > 0 would be a GTZ counterexample, J0 = 0 a
+   tie, J0 < 0 an empty stratum.  20000 multistarts, 100 threads, LBFGS with
+   ForwardDiff gradients on a shifted-softmin annealing ladder
+   beta = 10, 40, 150, 600, 2500, 12000.
+
+     GLOBAL best J0 = -1.471e-06        (window +8.93e-07, min refusal -1.47e-06)
+
+   The optimum is a DEGENERATE BOUNDARY POINT, and it is completely pinned:
+     F eigenvalues  -> (5/3, 5/3, 8/3)      max dev 3.5e-06   BOTH window ends tight
+     sum c^2        -> 10/3                 the budget's upper end exactly
+     xi             -> (3/5,3/5,3/5,3/5,3/5, 0)   both xi bounds saturate at once
+     t              -> (1e-7, 7e-7, 2e-6, 2e-6, 7e-7, 0.999995)   THE SIMPLEX VERTEX
+     max |cos|      = 0.5826                so the limit configuration IS primitive
+     tight triples  = 10 of 20, and they are EXACTLY the ten triples inside
+                      {1,2,3,4,5} -- every triple avoiding the atom that carries
+                      the weight
+     |cos| splits 5 small (~0.20, the pairs meeting atom 6) + 10 large (~0.53-0.58)
+     aligned 10 / frustrated 10 ; sum_T P_T = 0.370366 (formula agrees exactly)
+     10 of 15 pairs have |cos| >= 1/3 (the Gershgorin covering law needs >= 6)
+
+   READING.  The stratum contains no tie with positive weights.  Its closure
+   touches feasibility only at the simplex vertex, where five weights vanish and
+   the design ceases to exist.  This is the campaign's standing signature --
+   infimum zero, not attained, dying at the weight boundary -- so NO CERTIFICATE
+   WITH A UNIFORM CONSTANT CAN EXIST HERE.  Classes reached by descent: 5 of 16,
+   the best two (242467 and 31446) both boundary-feasible at ~-1.5e-06 and
+   ~-2.6e-06; the remaining classes were not reached and are NOT claimed empty.
+
+5. THE REAL-ONLY STEP, AND IT IS THE ONE THE CAMPAIGN WANTS
+   The pinning rho = 3/5 rests entirely on UNIQUENESS of the common quadric,
+   i.e. on stress-freeness.  Fork 2 landed Gtz.not_complexHasNoCommonQuadric_
+   sixThree: over C the six atom matrices live in Herm_3, of real dimension 9,
+   and can never span, so the quadric space always has dimension >= 3 and the
+   quadric is never unique.  Over R the ambient is Sym_3 of dimension 6 = the
+   number of atoms, so they can span.  The coincidence 6 = dim Sym_3 IS the
+   realness.  CONSEQUENCE: over C this stratum has no pinning at all -- rho is
+   not forced to 3/5, tr Bbar = 5 is not a constraint, and the entire analysis
+   above evaporates.  Every step of section 4 therefore consumes realness through
+   stress-freeness.  Two-graph parity and the circular order are NOT where the
+   realness sits; the quadric dimension count is.
+
+6. TRAPS PAID FOR HERE, for successors
+   - Optim in this toolchain rejects `autodiff = :forward`; it wants an ADTypes
+     value.  Supply the gradient explicitly via ForwardDiff.gradient instead.
+     A catch-all `catch; nothing` hid this as "every start failed" and produced
+     a confident but meaningless J0 = -0.1167, which was best-of-random with NO
+     optimisation at all.  Never swallow the exception.
+   - exp(-beta*m) overflows for beta ~ 1e4 and m ~ -1.7.  Use the shifted
+     softmin  ms - log(sum exp(-beta(m_i - ms)))/beta.
+   - acos has infinite derivative at +-1; clamp to +-(1 - 1e-11), not to +-1.
+   - A canonical-form routine that allocates a Vector per triple per permutation
+     costs 720*20 allocations per evaluation and stalls 100 threads completely.
+   - `pkill -f "julia -t 100"` matches the calling shell and kills it, taking any
+     unwritten heredoc with it.  Kill by PID read from /proc/<pid>/cmdline, and
+     check the cmdline first: sibling forks were running their own julia jobs.

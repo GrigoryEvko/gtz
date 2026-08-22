@@ -5026,6 +5026,7 @@ import Gtz.Wave.KFourTreeLaplacian
 -- margin ceiling is the matching upper bound to every landed cell's lower bound.
 import Gtz.Wave.ElliptopeGapBridge
 import Gtz.Wave.ElliptopeTrichotomy
+import Gtz.Wave.EqualCoReadingCensus
 
 -- The second-moment theory of the objective, closed onto the mass energy.  The
 -- block determinant vanishes whenever two slots agree, so every determinant-
