@@ -1543,6 +1543,10 @@ import Gtz.Wave.TracelessQuadricThroughFour
 import Gtz.Wave.ComplementGapChain
 import Gtz.Wave.CoReadingGaugeAndTrace
 import Gtz.Wave.QuadricPrescription
+import Gtz.Wave.CoPairingRowMoment
+import Gtz.Wave.CompactShellHeavy
+import Gtz.Wave.FixtureDebts
+import Gtz.Wave.DiamondStratumCensus
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -41423,3 +41427,53 @@ and the primitive tie package. -/
 #print axioms Gtz.exists_quadric_with_prescribed_readings
 #print axioms Gtz.exists_quadric_with_prescribed_readings_of_isPrimitiveDesign_of_isTie
 #print axioms Gtz.eq_of_forall_quadReading_eq
+
+-- Gtz/Wave/CoPairingRowMoment.lean: the row moment law, the whitening-free form of
+-- the Hadamard weight formula, and the double sum derived from it.
+#print axioms Gtz.trace_atomMatrix_mul_form
+#print axioms Gtz.dotProduct_inv_totalGap_comm
+#print axioms Gtz.dotProduct_inv_mulVec_self
+#print axioms Gtz.sq_coPairing_eq_reading
+#print axioms Gtz.sum_weight_mul_sq_coPairing_row
+#print axioms Gtz.sum_sq_coPairing_row
+#print axioms Gtz.sum_weight_mul_sq_coPairing_row_eq_sub
+#print axioms Gtz.sum_reading_sq_inv_totalGap
+#print axioms Gtz.sum_sq_coPairing_of_row
+
+-- Gtz/Wave/CompactShellHeavy.lean: the compact shell reaches both open branches
+-- under all-heavy, so it accepts two weaker obligations at no cost.
+#print axioms Gtz.NearParallelCertificateHeavy
+#print axioms Gtz.DustDropCertificateFlooredSpread
+#print axioms Gtz.nearParallelCertificateHeavy_of_nearParallelCertificate
+#print axioms Gtz.dustDropCertificateFlooredSpread_of_dustDropCertificate
+#print axioms Gtz.gtzWeightedRankThree_of_compactBranchesHeavy
+#print axioms Gtz.gtzWeightedSix_of_compactBranchesHeavy
+#print axioms Gtz.nearParallelCertificateHeavy_of_spread_nonpos
+#print axioms Gtz.nearParallelCertificateHeavy_six_iff_gtzWeightedHeavy_of_four_fifths_lt
+
+-- Gtz/Wave/FixtureDebts.lean: the uniform tie attains the three duality thresholds,
+-- so no strict one-sided bound can hold at every primitive tie.
+#print axioms Gtz.sixSplitDiamondDesign_atom_eq
+#print axioms Gtz.sixSplitDiamondDesign_allHeavy
+#print axioms Gtz.not_isTie_kFourDesign
+#print axioms Gtz.uniformTieDesign_weight_eq_inv
+#print axioms Gtz.det_totalGap_uniformTieDesign
+#print axioms Gtz.sum_leverage_uniformTieDesign
+#print axioms Gtz.dualityScalar_uniformTieDesign
+#print axioms Gtz.uniformTieDesign_attains_all_three_thresholds
+
+-- Gtz/Wave/DiamondStratumCensus.lean: the only landed primitive tie is smooth.
+-- No pair minor vanishes, so every dominating triple of the diamond is K0.
+#print axioms Gtz.sq_atomPairing_graphicAtom_of_solves
+#print axioms Gtz.diamondSqPairing
+#print axioms Gtz.diamondDesign_sq_pairing_spine
+#print axioms Gtz.diamondDesign_sq_pairing_rimOne
+#print axioms Gtz.diamondDesign_sq_pairing_rimTwo
+#print axioms Gtz.diamondDesign_sq_pairing_rimThree
+#print axioms Gtz.diamondDesign_sq_pairing_rimFour
+#print axioms Gtz.diamondDesign_sq_pairing
+#print axioms Gtz.diamondDesign_leverage
+#print axioms Gtz.diamondDesign_pairGapMinor_ne_zero
+#print axioms Gtz.not_hasKOneDominator_diamondDesign
+#print axioms Gtz.diamondDesign_two_pairGapMinor_pos
+#print axioms Gtz.diamondDesign_isTie_primitive_and_smooth

@@ -6911,3 +6911,7 @@ import Gtz.Wave.TracelessQuadricThroughFour
 import Gtz.Wave.ComplementGapChain
 import Gtz.Wave.CoReadingGaugeAndTrace
 import Gtz.Wave.QuadricPrescription
+import Gtz.Wave.CoPairingRowMoment
+import Gtz.Wave.CompactShellHeavy
+import Gtz.Wave.FixtureDebts
+import Gtz.Wave.DiamondStratumCensus
