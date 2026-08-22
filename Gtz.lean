@@ -5267,7 +5267,6 @@ import Gtz.Wave.DeflationConeCensus
 -- deleted.  At (6,3) the PAIR form draws its selector from four triples where
 -- the landed singleton form draws from ten, and the deleted pair carries at
 -- least its own weighted share of every direction the selector is blind to.
-import Gtz.Wave.SubsetDeflationBound
 
 -- The signed wedge law: for ANY coefficient family on the atoms of a rank-three
 -- design and EVERY probe, the doubly-indexed total of the squared brackets is

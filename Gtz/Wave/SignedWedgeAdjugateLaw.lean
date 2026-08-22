@@ -115,7 +115,6 @@ a random triple were drawn, and an EXACT corank-two corner was built alongside.
   `Gtz.corner_signedPairTotal_eq_zero` at the exact corners: maximum relative
   totals `5.216e-16`, `2.229e-16` and `4.821e-16`.]
 -/
-import Gtz.Wave.SubsetDeflationBound
 import Gtz.Quantitative.WindowPolarity
 import Gtz.Wave.FunnelSecondInvariantFloor
 
