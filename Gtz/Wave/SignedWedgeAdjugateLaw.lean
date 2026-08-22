@@ -404,4 +404,92 @@ theorem corner_wedgeBalance (D : WeightedDesign m 3) (C : Finset (Fin m))
   rw [hinIn, hinOut, houtIn, houtOut] at htotal
   linarith
 
+/-! ## Part 5 — the third layer: the signed volume law
+
+Reading the signed wedge law at each atom in turn and totalling against the
+family closes the ladder, exactly as `Gtz.volumeParseval` closes the weighted
+one.  The right side is the DETERMINANT of the family's form, because the
+adjugate times the matrix is the determinant times the identity. -/
+
+/-- **THE SIGNED VOLUME LAW.**  For every coefficient family on the atoms of a
+rank-three design, the triply-indexed total of the squared brackets is six times
+the determinant of the family's own form.
+
+Hypothesis-free.  `Gtz.volumeParseval` is the case of the weights, where the
+form is the identity and the determinant is one. -/
+theorem signedVolumeLaw (D : WeightedDesign m 3) (coef : Fin m → ℝ) :
+    (∑ probeLabel, coef probeLabel
+        * ∑ leftLabel, ∑ rightLabel, coef leftLabel * coef rightLabel
+            * tripleBracket (D.atom leftLabel) (D.atom rightLabel) (D.atom probeLabel) ^ 2)
+      = 6 * (signedAtomForm D coef).det := by
+  have hstep : ∀ probeLabel : Fin m,
+      coef probeLabel
+          * (∑ leftLabel, ∑ rightLabel, coef leftLabel * coef rightLabel
+              * tripleBracket (D.atom leftLabel) (D.atom rightLabel)
+                  (D.atom probeLabel) ^ 2)
+        = 2 * (coef probeLabel
+            * (D.atom probeLabel ⬝ᵥ ((signedAtomForm D coef).adjugate
+                *ᵥ D.atom probeLabel))) := by
+    intro probeLabel
+    rw [signedWedgeLaw D coef (D.atom probeLabel)]
+    ring
+  rw [Finset.sum_congr rfl fun probeLabel _ => hstep probeLabel, ← Finset.mul_sum,
+    sum_coef_mul_atom_reading D coef (signedAtomForm D coef).adjugate,
+    Matrix.adjugate_mul, Matrix.trace_smul, Matrix.trace_one, smul_eq_mul]
+  norm_num
+  ring
+
+/-- **THE WEIGHTS RECOVER `Gtz.volumeParseval`.** -/
+theorem signedVolumeLaw_weights (D : WeightedDesign m 3) :
+    (∑ probeLabel, D.weight probeLabel
+        * ∑ leftLabel, ∑ rightLabel, D.weight leftLabel * D.weight rightLabel
+            * tripleBracket (D.atom leftLabel) (D.atom rightLabel)
+                (D.atom probeLabel) ^ 2) = 6 := by
+  have hform : signedAtomForm D D.weight = 1 := D.isParseval
+  rw [signedVolumeLaw D D.weight, hform, Matrix.det_one]
+  norm_num
+
+/-- **THE CORNER'S SIGNED VOLUME TOTAL VANISHES.**  A rank-one form is singular
+at size three, so the corner family's triply-indexed bracket total is exactly
+zero.  Every one of the twenty triples of the design appears, signed by the
+parity of how many of its atoms lie OUTSIDE the corner.
+
+This is a conservation law on the triples, which is the object domination is
+about, and it is exact and unconditional. -/
+theorem corner_signedVolume_eq_zero (D : WeightedDesign m 3) (C : Finset (Fin m))
+    {lam : ℝ} {u : Fin 3 → ℝ} (hgap : subsetSum D C - 1 = lam • atomMatrix u) :
+    (∑ probeLabel, cornerCoef D C probeLabel
+        * ∑ leftLabel, ∑ rightLabel, cornerCoef D C leftLabel * cornerCoef D C rightLabel
+            * tripleBracket (D.atom leftLabel) (D.atom rightLabel)
+                (D.atom probeLabel) ^ 2) = 0 := by
+  have hform : signedAtomForm D (cornerCoef D C) = lam • atomMatrix u := by
+    rw [signedAtomForm_cornerCoef D C]; exact hgap
+  have hdet : (signedAtomForm D (cornerCoef D C)).det = 0 := by
+    rw [hform, Matrix.det_smul, atomMatrix, Matrix.det_fin_three]
+    simp only [Matrix.vecMulVec_apply]
+    ring
+  rw [signedVolumeLaw D (cornerCoef D C), hdet, mul_zero]
+
+/-- **THE CORNER KILLS EVERY LAYER OF THE LADDER.**  The three layers of the
+signed ladder at a corank-two corner: the trace layer returns the corner scale,
+the wedge layer returns zero at every probe, and the volume layer returns zero.
+
+The first is the landed corner trace law read through the signed family, the
+other two are this module.  Their right sides are the three invariants of a
+rank-one form: `lam`, `0`, `0`. -/
+theorem corner_signedLadder (D : WeightedDesign m 3) (C : Finset (Fin m))
+    {lam : ℝ} {u : Fin 3 → ℝ} (hunit : u ⬝ᵥ u = 1)
+    (hgap : subsetSum D C - 1 = lam • atomMatrix u) (probe : Fin 3 → ℝ) :
+    (∑ c, cornerCoef D C c * leverageOf (D.atom c)) = lam
+      ∧ (∑ leftLabel, ∑ rightLabel, cornerCoef D C leftLabel * cornerCoef D C rightLabel
+          * tripleBracket (D.atom leftLabel) (D.atom rightLabel) probe ^ 2) = 0
+      ∧ (∑ probeLabel, cornerCoef D C probeLabel
+          * ∑ leftLabel, ∑ rightLabel, cornerCoef D C leftLabel * cornerCoef D C rightLabel
+              * tripleBracket (D.atom leftLabel) (D.atom rightLabel)
+                  (D.atom probeLabel) ^ 2) = 0 := by
+  refine ⟨?_, corner_signedWedge_eq_zero D C hgap probe,
+    corner_signedVolume_eq_zero D C hgap⟩
+  rw [← signedAtomForm_trace D (cornerCoef D C), signedAtomForm_cornerCoef D C, hgap,
+    Matrix.trace_smul, atomMatrix, Matrix.trace_vecMulVec, hunit, smul_eq_mul, mul_one]
+
 end Gtz

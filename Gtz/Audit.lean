@@ -40660,3 +40660,7 @@ and the primitive tie package. -/
 #print axioms Gtz.signedAtomForm_cornerCoef
 #print axioms Gtz.corner_signedWedge_eq_zero
 #print axioms Gtz.corner_wedgeBalance
+#print axioms Gtz.signedVolumeLaw
+#print axioms Gtz.signedVolumeLaw_weights
+#print axioms Gtz.corner_signedVolume_eq_zero
+#print axioms Gtz.corner_signedLadder
