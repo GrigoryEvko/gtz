@@ -644,6 +644,46 @@ theorem crossNullForm_trace {u v : Fin 3 → ℝ} (horth : u ⬝ᵥ v = 0) :
     horth, dotProduct_comm v u, horth]
   ring
 
+/-- **THE CROSS-AXIS STRADDLE, AT EVERY PAIR OF EVERY PRIMITIVE TIE.**  Take any two
+atoms `y, z` of a primitive `(6,3)` tie whose cross axis `nu = g_y x g_z` is nonzero —
+which is every pair, because a primitive design has no parallel pair — and any UNIT
+direction `probe` orthogonal to that axis.  Then of the FOUR remaining atoms, one
+reads the product `(g . nu)(g . probe)` strictly positively and another strictly
+negatively.
+
+The line pair `nu probe' + probe nu'` annihilates `g_y` and `g_z` for free, because a
+cross product is orthogonal to its factors, and it is traceless exactly because the
+probe is orthogonal to the axis.  So this is a CIRCLE of straddles at every pair: the
+probe ranges over the unit circle of the plane `nu^perp`.
+
+The `K1` straddle `Gtz.kOne_straddle` is the member at `probe = w`, where the erased
+atom drops out of the four as well and only the three outside atoms are left. -/
+theorem crossAxis_straddle (D : WeightedDesign 6 3)
+    (hprimitive : IsPrimitiveDesign D) (htie : IsTie D) (y z : Fin 6)
+    (haxis : crossProduct (D.atom y) (D.atom z) ⬝ᵥ crossProduct (D.atom y) (D.atom z) ≠ 0)
+    {probe : Fin 3 → ℝ} (hunit : probe ⬝ᵥ probe = 1)
+    (horth : crossProduct (D.atom y) (D.atom z) ⬝ᵥ probe = 0) :
+    (∃ d ∈ (({y, z} : Finset (Fin 6))ᶜ),
+        0 < (D.atom d ⬝ᵥ crossProduct (D.atom y) (D.atom z)) * (D.atom d ⬝ᵥ probe))
+      ∧ (∃ e ∈ (({y, z} : Finset (Fin 6))ᶜ),
+        (D.atom e ⬝ᵥ crossProduct (D.atom y) (D.atom z)) * (D.atom e ⬝ᵥ probe) < 0) := by
+  classical
+  set nu : Fin 3 → ℝ := crossProduct (D.atom y) (D.atom z) with hnu
+  have hprobeOrth : probe ⬝ᵥ nu = 0 := by rw [dotProduct_comm]; exact horth
+  have hinside : ∀ c ∈ ({y, z} : Finset (Fin 6)),
+      D.atom c ⬝ᵥ (crossNullForm nu probe *ᵥ D.atom c) = 0 := by
+    intro c hc
+    rcases Finset.mem_insert.mp hc with heq | heq
+    · rw [heq, crossNullForm_apply, hnu, cross_dot_left]; ring
+    · rw [Finset.mem_singleton.mp heq, crossNullForm_apply, hnu, cross_dot_right]; ring
+  obtain ⟨⟨d, hdmem, hd⟩, ⟨e, hemem, he⟩⟩ :=
+    traceless_quadric_straddle D hprimitive htie ({y, z} : Finset (Fin 6))
+      (crossNullForm_transpose nu probe)
+      (crossNullForm_ne_zero hprobeOrth hunit haxis)
+      (crossNullForm_trace horth) hinside
+  rw [crossNullForm_apply] at hd he
+  exact ⟨⟨d, hdmem, by linarith⟩, ⟨e, hemem, by linarith⟩⟩
+
 /-! ## Part 7 — the field contrast
 
 The straddle is a `K1` law that the complex hinge witness cannot satisfy.  Every
