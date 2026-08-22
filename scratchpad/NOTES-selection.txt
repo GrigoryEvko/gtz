@@ -147,3 +147,75 @@ Gtz/Wave/BothLightChartReduction.lean advertises
 Gtz.oneAxisZeroBothLightResidual_of_chartSystem in its header as "proves the
 reduction".  That constant exists NOWHERE in the repository.  The module declares
 only the Prop and two floor-to-determinant conversions.
+
+================================================================================
+THE COMPLEMENTARY PAIR FRAME                                          2026-08-22
+================================================================================
+
+LANDED (Gtz/Wave/ComplementarySandwich.lean, 487 lines, 26 clean pins).
+
+  At m = 2k a subset and its complement are both selections.  The landed pair
+  identity depSlack_add_depSlack_compl makes their two slacks total depBudget,
+  which does not mention the subset, and at an all-heavy design that budget is
+  nonnegative.  THE TWO-FLOOR LAW: two levels a and b that floor the two slacks
+  against the budget with 0 <= a + b decide the pair.  Proof: one level is then
+  nonnegative, and a nonnegative floor against a nonnegative budget is
+  domination.  No eigenvalue and no matrix appears.
+
+  Forms: a band of width one on one side; a half-band around a free multiple of
+  the budget; the cap a + b <= 1; a strictly positive sum excludes a tie on the
+  pair; three routes to GtzWeighted 6 3.
+
+CORRECTION.  The two-floor law is SUFFICIENT, NOT NECESSARY.  In the chart
+Yhat_C = (1-M)^{-1/2}(1-S_C)(1-M)^{-1/2} the sharp levels are lmin(Yhat_C) and
+lmin(Yhat_Cc) = 1 - lmax(Yhat_C), so the sharp sum is 1 - spread(Yhat_C).  A
+pair also succeeds when lmin >= 0 with lmax > 1, and then the spread exceeds
+one.  Measured at the tie boundary: the sharp form fires 57.15 percent, its
+Frobenius relaxation 23.68 percent.  Do NOT record the law as an equivalence.
+
+MEASUREMENTS at the tie boundary (objective >= 0.985, adversarial hill-climb,
+two independent implementations in C and in Julia agreeing to 0.2 percent):
+  trace rung, sum of co-leverage <= 1        0.22 %
+  L1  lmax(P_C) + tr(M_C) <= 1              18.8 %
+  L2  lmax(P_C) + lmax(M_C) <= 1            78.8 %
+  FLOOR lmin(S_T) >= lmax(M)                 9.1 %
+  sandwich, Frobenius relaxation             23.7 %
+  UNION of all five                          83.3 %
+
+  The objective min over triples of lmax(S_C) NEVER exceeded one: 64000
+  adversarial climbs reached 0.99998, and 106 Ipopt solves of the epigraph NLP
+  reached 0.999999999969.  The supremum is one and it is not attained in the
+  interior.  The Ipopt maximiser sends two weights to 1.3e-6 with their two
+  co-leverage ratios going to exactly 1/3.
+
+GRAVEYARD, new entries.
+
+  1. THE EXPECTED CHARACTERISTIC POLYNOMIAL (Marcus-Spielman-Srivastava) IS
+     DEAD.  GTZ(6,3) is a matrix discrepancy statement: some balanced signing
+     eps in {+1,-1}^6 has sum_c eps_c v_c v_c^T <= 1 - M.  The uniform average
+     of the twenty characteristic polynomials has the CLOSED FORM
+
+       x^3 - (3+tau)/2 x^2 + (3 + 2 tau + e2)/5 x - (1 + tau + e2 + e3)/20 ,
+
+     in the three invariants of M alone (verified to 1.1e-15 against direct
+     computation).  Its value at x = 1 is (1 - 3 tau + 3 e2 - e3)/20, which is
+     negative once tau passes about 0.382, so the largest root exceeds one.
+     Measured: the largest root was at most one on 0 of 3605 hard designs.  The
+     interlacing-family route therefore cannot certify the residual cell.
+
+  2. THE ATOM CAP IS EXHAUSTED, proved in Lean.  The floors it supplies on the
+     two sides of a pair have nonnegative sum only when one side already has
+     co-leverage total at most one, and at (6,3) the two totals of a pair add to
+     at least the corank three, so at most one side can qualify.  Any floor that
+     decides a pair the trace rung misses must come from outside the cap.
+
+  3. NO POLYNOMIAL PAIR-SELECTION RULE REACHES 100 PERCENT.  Best of eight at
+     the boundary: max sum of the two gap determinants 96.27 %, max smaller gap
+     determinant 93.87 %, max projection volume of the pair 88.41 %, min
+     Frobenius spread bound 86.58 %.  The product of the two gap determinants is
+     worthless at 0.21 %.
+
+STILL OPEN.  No sufficient condition covers the whole cell.  The residual is a
+choice among TEN pairs, and the sharp per-pair quantity is spread(Yhat_C), whose
+minimum over the ten pairs approaches but does not reach the value that would
+close the cell.
