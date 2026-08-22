@@ -74,3 +74,31 @@ STILL OPEN
   Fallback (i) of the directive — a weak monotone with a package-excluded
   equality locus — is the right shape, because the equality locus IS the
   uniform locus and is explicitly identified above.
+
+UNIFORM PRIMITIVE TIE SEARCH (MEASURED, not proved)
+  Uniform weights force S_all = 6*1, so the design is six vectors with
+  sum g_c g_c^T = 6*1 and nothing else free.  Minimising
+  F = max_C lambda_min(S_C - 1) under a primitivity margin eps:
+
+    eps 0.30 | best F +4.800757e-02 | max|cos| 0.578 | 10 dominators, all STRICT
+    eps 0.10 | best F +5.110138e-02 | max|cos| 0.901 | 10 dominators, all STRICT
+
+  F stays bounded away from zero FROM ABOVE, and it does NOT fall as the
+  primitivity margin relaxes (0.0480 -> 0.0511), so the constraint binding the
+  search is not primitivity.  Both optima carry exactly ten strictly dominating
+  triples, the same count as the heavy K4 design.  This is evidence, at two
+  margins, that the uniform locus carries no primitive tie -- it is NOT a proof,
+  and the search is a random-restart anneal, not a certificate.
+
+CORRECTION TO A GUESS OF MY OWN
+  I expected {Theta = 1} to be exactly the uniform locus.  It is not: Theta is
+  continuous and straddles 1 on random designs, so its level set is a hypersurface
+  strictly containing the uniform locus.  The landed theorem is one-directional
+  (uniform + self-dual => equality) and says only that, which is correct.
+
+TOOLING NOTE for successors
+  The closed-form smallest eigenvalue of a 3x3 symmetric matrix (trigonometric
+  form) matches LAPACK to 1.5e-14 and allocates nothing -- use it in hot loops.
+  But `uniformize` still calls LAPACK `eigen` for the inverse square root, which
+  allocates on every evaluation and dominates the anneal cost.  A closed-form
+  3x3 symmetric inverse square root is the fix, and I did not write it.
