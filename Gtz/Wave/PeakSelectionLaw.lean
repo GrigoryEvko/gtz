@@ -1097,4 +1097,123 @@ theorem gtzWeighted_sixThree_of_selectedShare
   exact ⟨C, hcard, dominates_of_selectedShare_add_selectedLevel_le_one_finset D
     (by norm_num) hcard share hbound hbudget⟩
 
+/-! ## Part 11 — the two-share law
+
+The criterion at `C` compares `∑_{c ∈ C} z_c²/(1 - t_c)` with `∑_{c ∉ C} z_c²/t_c`, and the
+second is `dualNormSq D z` less `∑_{c ∈ C} z_c²/t_c`.  So the WHOLE criterion is a
+statement about two shares of the ambient square norm that the SELECTED labels carry — one
+measured at the weight and one at the co-weight:
+
+  **`Gtz.dominates_of_two_shares`:**  if at every dependency
+
+      `∑_{c ∈ C} z_c²/(1 - t_c) ≤ weightShare · dualNormSq D z` ,
+      `∑_{c ∈ C} z_c²/t_c       ≤ coWeightShare · dualNormSq D z` ,
+
+  and `weightShare + coWeightShare ≤ 1`, then `C` DOMINATES.
+
+Three lines, and it is the sharpest statement of the whole family: the sharp constants are
+the top eigenvalues of the two weighted blocks of the chart, and the only loss against the
+exact criterion is the subadditivity of the top eigenvalue on their sum.  Every earlier law
+of this module is a choice of the two shares:
+
+* the atom cap gives `weightShare = selectedLevel D C` and
+  `coWeightShare = ∑_{c ∈ C}(1 - s_c)`, and the budget is then `∑_{c ∈ C} dualRatio_c ≤ 1`
+  — the landed `Gtz.dominates_of_sum_dualRatio_le_one`;
+* keeping the sharp `coWeightShare` and the atom cap's `weightShare` is
+  `Gtz.dominates_of_selectedShare_add_selectedLevel_le_one`;
+* keeping both sharp is this law.
+
+[MEASURED, `scratchpad/selection`, `976150` all-heavy designs of the corank chart, all
+twenty triples each.  Firing rates per design: the landed light triple `14.01%`, the
+selected-share law `98.87%`, the two-share law with both constants sharp `99.9594%`, and
+the two-invariant law of Part 12 `99.2544%`.  ZERO soundness violations for all four.  The
+UNION of the four fires at `99.99703%`, and the `29` designs of `976150` it misses have
+`min_C λ_max(S_C)` between `0.797` and `0.973` — they are NOT ties, so the residual of this
+family is a subadditivity loss and not the extremal stratum.] -/
+
+/-- **THE TWO-SHARE LAW.**  A selection that carries at most `weightShare` of the ambient
+square norm at the weight and at most `coWeightShare` of it at the co-weight, with the two
+shares totalling at most one, DOMINATES.
+
+This is the sharpest law of the module.  Its two constants are the top eigenvalues of the
+two weighted blocks of the design's chart, and the only slack against the exact criterion
+is the subadditivity of the top eigenvalue. -/
+theorem dominates_of_two_shares (D : WeightedDesign m k) (hm : 2 ≤ m)
+    (pick : Fin k → Fin m) (hinj : Function.Injective pick) (weightShare coWeightShare : ℝ)
+    (hweight : ∀ dep : Fin m → ℝ, (∑ index, dep index • D.atom index) = 0 →
+      (∑ atomIndex ∈ Finset.image pick Finset.univ,
+          dep atomIndex ^ 2 / (1 - D.weight atomIndex))
+        ≤ weightShare * dualNormSq D dep)
+    (hcoWeight : ∀ dep : Fin m → ℝ, (∑ index, dep index • D.atom index) = 0 →
+      (∑ atomIndex ∈ Finset.image pick Finset.univ, dep atomIndex ^ 2 / D.weight atomIndex)
+        ≤ coWeightShare * dualNormSq D dep)
+    (hbudget : weightShare + coWeightShare ≤ 1) :
+    Dominates D (Finset.image pick Finset.univ) := by
+  classical
+  rw [dominates_iff_depSlack_nonneg D hm pick hinj]
+  intro dep hdep
+  set C : Finset (Fin m) := Finset.image pick Finset.univ with hC
+  have hsplit : (∑ atomIndex ∈ C, dep atomIndex ^ 2 / D.weight atomIndex)
+      + ∑ atomIndex ∈ Cᶜ, dep atomIndex ^ 2 / D.weight atomIndex = dualNormSq D dep := by
+    rw [dualNormSq]
+    exact Finset.sum_add_sum_compl C _
+  have hnorm := dualNormSq_nonneg D dep
+  have hw := hweight dep hdep
+  have hcw := hcoWeight dep hdep
+  rw [depSlack]
+  nlinarith [hsplit, hw, hcw, hnorm, hbudget]
+
+/-- **THE TWO-SHARE LAW AT A FINSET.** -/
+theorem dominates_of_two_shares_finset (D : WeightedDesign m k) (hm : 2 ≤ m)
+    {C : Finset (Fin m)} (hcard : C.card = k) (weightShare coWeightShare : ℝ)
+    (hweight : ∀ dep : Fin m → ℝ, (∑ index, dep index • D.atom index) = 0 →
+      (∑ atomIndex ∈ C, dep atomIndex ^ 2 / (1 - D.weight atomIndex))
+        ≤ weightShare * dualNormSq D dep)
+    (hcoWeight : ∀ dep : Fin m → ℝ, (∑ index, dep index • D.atom index) = 0 →
+      (∑ atomIndex ∈ C, dep atomIndex ^ 2 / D.weight atomIndex)
+        ≤ coWeightShare * dualNormSq D dep)
+    (hbudget : weightShare + coWeightShare ≤ 1) :
+    Dominates D C := by
+  have hstep := dominates_of_two_shares D hm (C.orderEmbOfFin hcard)
+    (C.orderEmbOfFin hcard).injective weightShare coWeightShare
+    (by rw [image_orderEmbOfFin_univ_eq hcard]; exact hweight)
+    (by rw [image_orderEmbOfFin_univ_eq hcard]; exact hcoWeight)
+    hbudget
+  rwa [image_orderEmbOfFin_univ_eq hcard] at hstep
+
+/-- **THE LANDED LIGHT-TRIPLE CRITERION IS THE ATOM CAP ON BOTH SHARES.**  Feeding the atom
+cap to each side of the two-share law returns `∑_{c ∈ C} dualRatio_c ≤ 1`, which is
+`Gtz.dominates_of_sum_dualRatio_le_one`.  So the whole family above is one law with two
+constants, and the landed criterion is its crudest instance. -/
+theorem dominates_of_sum_dualRatio_le_one_via_two_shares (D : WeightedDesign m k)
+    (hm : 2 ≤ m) (pick : Fin k → Fin m) (hinj : Function.Injective pick)
+    (hsum : (∑ atomIndex ∈ Finset.image pick Finset.univ, dualRatio D atomIndex) ≤ 1) :
+    Dominates D (Finset.image pick Finset.univ) := by
+  classical
+  set C : Finset (Fin m) := Finset.image pick Finset.univ with hC
+  refine dominates_of_two_shares D hm pick hinj (selectedLevel D C)
+    (∑ atomIndex ∈ C, (1 - shareOf D atomIndex))
+    (fun dep hdep => sum_selected_div_coWeight_le_selectedLevel D hm C hdep)
+    (fun dep hdep => sum_selected_div_weight_le_coShare_mul_dualNormSq D hm C hdep) ?_
+  have hbudget := selectedShare_trace_budget_eq D hm C
+  linarith
+
+/-- **`Gtz.GtzWeighted 6 3` FROM THE TWO SHARES.**  It suffices to produce, at every
+all-heavy `(6,3)` design, one triple and two admissible shares totalling at most one. -/
+theorem gtzWeighted_sixThree_of_two_shares
+    (hshare : ∀ D : WeightedDesign 6 3, AllHeavy D →
+      ∃ (C : Finset (Fin 6)) (weightShare coWeightShare : ℝ), C.card = 3
+        ∧ (∀ dep : Fin 6 → ℝ, (∑ index, dep index • D.atom index) = 0 →
+            (∑ atomIndex ∈ C, dep atomIndex ^ 2 / (1 - D.weight atomIndex))
+              ≤ weightShare * dualNormSq D dep)
+        ∧ (∀ dep : Fin 6 → ℝ, (∑ index, dep index • D.atom index) = 0 →
+            (∑ atomIndex ∈ C, dep atomIndex ^ 2 / D.weight atomIndex)
+              ≤ coWeightShare * dualNormSq D dep)
+        ∧ weightShare + coWeightShare ≤ 1) :
+    GtzWeighted 6 3 := by
+  refine gtzWeightedHeavy_six_three_iff_gtzWeighted_six_three.mp ?_
+  intro D hheavy
+  obtain ⟨C, wS, cS, hcard, hw, hc, hb⟩ := hshare D hheavy
+  exact ⟨C, hcard, dominates_of_two_shares_finset D (by norm_num) hcard wS cS hw hc hb⟩
+
 end Gtz
