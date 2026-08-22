@@ -40671,6 +40671,10 @@ and the primitive tie package. -/
 #print axioms Gtz.signedVolume_gapFamily_eq_det
 #print axioms Gtz.gapInvariants_eq_signedTotals
 #print axioms Gtz.not_rankOneGap_of_signedWedge_ne_zero
+#print axioms Gtz.tripleBracket_sq_basis_total
+#print axioms Gtz.quadForm_basis_total
+#print axioms Gtz.signedPairTotal_eq_trace_adjugate
+#print axioms Gtz.corner_signedPairTotal_eq_zero
 
 -- Gtz/Wave/AbundantCoveringLaw.lean
 #print axioms Gtz.atomMatrix_quadForm

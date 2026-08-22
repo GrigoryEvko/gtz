@@ -563,4 +563,96 @@ theorem not_rankOneGap_of_signedWedge_ne_zero (D : WeightedDesign m 3) (C : Fins
   hne (signedWedgeLaw_rankOne D (cornerCoef D C)
     (by rw [signedAtomForm_cornerCoef D C]; exact hgap) probe)
 
+/-! ## Part 7 — the traced wedge layer
+
+Reading layer two at the three coordinate probes and adding gives the SECOND
+invariant of the gap, which is the campaign's pair minor total.  No probe is
+left in the statement. -/
+
+/-- The squared bracket of a pair against the three coordinate probes totals the
+pair's own cross norm. -/
+theorem tripleBracket_sq_basis_total (leftVec rightVec : Fin 3 → ℝ) :
+    tripleBracket leftVec rightVec ![1, 0, 0] ^ 2
+        + tripleBracket leftVec rightVec ![0, 1, 0] ^ 2
+        + tripleBracket leftVec rightVec ![0, 0, 1] ^ 2
+      = leverageOf leftVec * leverageOf rightVec - (leftVec ⬝ᵥ rightVec) ^ 2 := by
+  simp only [tripleBracket_eq, leverageOf, dotProduct, Fin.sum_univ_three,
+    Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, Matrix.cons_val_two,
+    Matrix.tail_cons]
+  ring
+
+/-- A quadratic form read at the three coordinate probes totals its trace. -/
+theorem quadForm_basis_total (block : Matrix (Fin 3) (Fin 3) ℝ) :
+    (![1, 0, 0] : Fin 3 → ℝ) ⬝ᵥ (block *ᵥ ![1, 0, 0])
+        + (![0, 1, 0] : Fin 3 → ℝ) ⬝ᵥ (block *ᵥ ![0, 1, 0])
+        + (![0, 0, 1] : Fin 3 → ℝ) ⬝ᵥ (block *ᵥ ![0, 0, 1])
+      = Matrix.trace block := by
+  simp only [Matrix.trace_fin_three, Matrix.mulVec, dotProduct, Fin.sum_univ_three,
+    Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, Matrix.cons_val_two,
+    Matrix.tail_cons]
+  ring
+
+/-- **THE TRACED WEDGE LAYER.**  The signed total of the PAIR CROSS NORMS is
+twice the adjugate trace of the gap, which is the gap's second invariant — the
+campaign's pair minor total at a triple.
+
+So all three invariants of the gap of any subset are signed global totals with
+NO probe: the leverages at layer one, the pair cross norms at layer two, the
+squared volumes at layer three. -/
+theorem signedPairTotal_eq_trace_adjugate (D : WeightedDesign m 3) (C : Finset (Fin m)) :
+    (∑ leftLabel, ∑ rightLabel, cornerCoef D C leftLabel * cornerCoef D C rightLabel
+        * (leverageOf (D.atom leftLabel) * leverageOf (D.atom rightLabel)
+          - (D.atom leftLabel ⬝ᵥ D.atom rightLabel) ^ 2))
+      = 2 * Matrix.trace ((subsetSum D C - 1).adjugate) := by
+  have hfirst := signedWedge_gapFamily_eq_adjugate D C ![1, 0, 0]
+  have hsecond := signedWedge_gapFamily_eq_adjugate D C ![0, 1, 0]
+  have hthird := signedWedge_gapFamily_eq_adjugate D C ![0, 0, 1]
+  have hmerge : (∑ leftLabel, ∑ rightLabel, cornerCoef D C leftLabel * cornerCoef D C rightLabel
+        * (leverageOf (D.atom leftLabel) * leverageOf (D.atom rightLabel)
+          - (D.atom leftLabel ⬝ᵥ D.atom rightLabel) ^ 2))
+      = (∑ leftLabel, ∑ rightLabel, cornerCoef D C leftLabel * cornerCoef D C rightLabel
+            * tripleBracket (D.atom leftLabel) (D.atom rightLabel) ![1, 0, 0] ^ 2)
+        + (∑ leftLabel, ∑ rightLabel, cornerCoef D C leftLabel * cornerCoef D C rightLabel
+            * tripleBracket (D.atom leftLabel) (D.atom rightLabel) ![0, 1, 0] ^ 2)
+        + ∑ leftLabel, ∑ rightLabel, cornerCoef D C leftLabel * cornerCoef D C rightLabel
+            * tripleBracket (D.atom leftLabel) (D.atom rightLabel) ![0, 0, 1] ^ 2 := by
+    rw [← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
+    refine Finset.sum_congr rfl fun leftLabel _ => ?_
+    rw [← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
+    refine Finset.sum_congr rfl fun rightLabel _ => ?_
+    rw [← tripleBracket_sq_basis_total (D.atom leftLabel) (D.atom rightLabel)]
+    ring
+  rw [hmerge, hfirst, hsecond, hthird, ← mul_add, ← mul_add,
+    quadForm_basis_total ((subsetSum D C - 1).adjugate)]
+
+/-- **THE CORNER'S TRACED WEDGE TOTAL VANISHES.**  Probe-free form of the corner
+wedge law: the signed total of the fifteen pair cross norms is exactly zero at
+every corank-two corner. -/
+theorem corner_signedPairTotal_eq_zero (D : WeightedDesign m 3) (C : Finset (Fin m))
+    {lam : ℝ} {u : Fin 3 → ℝ} (hgap : subsetSum D C - 1 = lam • atomMatrix u) :
+    (∑ leftLabel, ∑ rightLabel, cornerCoef D C leftLabel * cornerCoef D C rightLabel
+        * (leverageOf (D.atom leftLabel) * leverageOf (D.atom rightLabel)
+          - (D.atom leftLabel ⬝ᵥ D.atom rightLabel) ^ 2)) = 0 := by
+  have hzero := corner_signedWedge_eq_zero D C hgap
+  have hfirst := hzero ![1, 0, 0]
+  have hsecond := hzero ![0, 1, 0]
+  have hthird := hzero ![0, 0, 1]
+  have hmerge : (∑ leftLabel, ∑ rightLabel, cornerCoef D C leftLabel * cornerCoef D C rightLabel
+        * (leverageOf (D.atom leftLabel) * leverageOf (D.atom rightLabel)
+          - (D.atom leftLabel ⬝ᵥ D.atom rightLabel) ^ 2))
+      = (∑ leftLabel, ∑ rightLabel, cornerCoef D C leftLabel * cornerCoef D C rightLabel
+            * tripleBracket (D.atom leftLabel) (D.atom rightLabel) ![1, 0, 0] ^ 2)
+        + (∑ leftLabel, ∑ rightLabel, cornerCoef D C leftLabel * cornerCoef D C rightLabel
+            * tripleBracket (D.atom leftLabel) (D.atom rightLabel) ![0, 1, 0] ^ 2)
+        + ∑ leftLabel, ∑ rightLabel, cornerCoef D C leftLabel * cornerCoef D C rightLabel
+            * tripleBracket (D.atom leftLabel) (D.atom rightLabel) ![0, 0, 1] ^ 2 := by
+    rw [← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
+    refine Finset.sum_congr rfl fun leftLabel _ => ?_
+    rw [← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
+    refine Finset.sum_congr rfl fun rightLabel _ => ?_
+    rw [← tripleBracket_sq_basis_total (D.atom leftLabel) (D.atom rightLabel)]
+    ring
+  rw [hmerge, hfirst, hsecond, hthird]
+  norm_num
+
 end Gtz
