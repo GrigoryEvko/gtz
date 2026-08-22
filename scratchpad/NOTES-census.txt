@@ -1,0 +1,145 @@
+FORK 2 -- THE FIELD-STATUS LEDGER OF THE (6,3) STRATA
+=====================================================
+All numerics: scratchpad/census/, Julia, StaticArrays on-stack, 100 threads,
+Threads.@threads :static with per-thread buffers (no locks, no atomics, no
+channels).  PSD decided by the ELEMENTARY SYMMETRIC FUNCTIONS e1,e2,e3 of the
+3x3 Hermitian gap -- these ARE the sums of principal minors, so no eigenvalue
+sweep appears anywhere.  The e3 formula was cross-checked against
+LinearAlgebra.det on 200000 random Hermitian matrices: max error 7.1e-15.
+
+JOB A -- IS THE CORNER STRATUM INHABITED OVER C?   ANSWER: YES.        [MEASURED]
+--------------------------------------------------------------------------------
+Method.  The corner is built in EXACTLY rather than searched for: fix the inside
+triple's Gram to be I + lam*v v^*, which is rank one, hence PSD with corank two
+and all three inside pair minors zero -- a corner by construction.  The inside
+atoms are the columns of I + (sqrt(1+lam)-1) v v^*.  Set R = I - sum_{c<=3} t_c
+g_c g_c^*, take its Cholesky R = L L^*, and put g_{3+j} = L u_j / sqrt(t_{3+j})
+with {u_j} the columns of a unitary.  Parseval is then EXACT by construction
+(verified 2.2e-16 to 4.4e-16), and the design is a tie iff the other 19 triples
+all fail to dominate.  Objective = max over those 19 of d(T) = min(e1,e2,e3);
+<= 0 means a tie with a corner dominator.
+
+  over C: objective -5.383401696911e+00   (40000 restarts x 4000 iters)
+          lambda 24.91, weights min 0.0042, leverages
+          [1.834, 11.97, 14.11, 21.03, 1.063, 53.80] -- ALL > 1, so ALL-HEAVY
+          max|cos| = 0.9228 -- so PRIMITIVE
+          corner triple d = -3.2e-14 with all three minors ~1e-15 (exact by
+          construction); every other triple d <= -5.38.
+
+  over C with the corner PINNED to the rational symmetric configuration
+          g1=(4/3,1/3,1/3), g2=(1/3,4/3,1/3), g3=(1/3,1/3,4/3)
+          (Gram = I + J, lambda = 3, inside leverages all 2, inside overlaps all 1):
+          objective -2.024426045738e+00, Parseval residual 3.4e-16,
+          weights [.2255,.2245,.2263,.0688,.1212,.1336], max|cos| 0.5399.
+
+  over R: the SAME search STALLS at +5.009e-04 (60000 restarts x 4000 iters),
+          with two weights collapsing to 1.1e-5 and 6.4e-5 -- the weight-boundary
+          degeneration.  Four triples sit at +5.0e-04 simultaneously.
+
+CONSEQUENCE, and it is the opposite of what the brief hoped for:
+  A FIELD-BLIND PROOF OF REAL CORNER EMPTINESS IS ILLEGAL.  A primitive,
+  all-heavy COMPLEX tie with a corner dominator exists with margin -5.38, so any
+  argument every step of which survives passage to C would also empty the complex
+  corner stratum, which is false.  Fork 3 MUST consume realness.
+
+Weight-floor scaling of the REAL corner obstruction (corner imposed exactly,
+min_c t_c >= tau):
+  tau      0.05      0.02      0.01      0.005     0.002     0.001
+  best    +3.96e-1  +1.97e-1  +1.00e-1  +3.53e-2  +1.78e-2  +1.67e-2
+  /tau^2    158       493      1005      1412      4442     16659
+The obstruction decays roughly LINEARLY in tau over the well-converged range,
+NOT as tau^2.  This does not match the "~2.65 tau^2" figure in the brief.  I do
+not claim a refutation: the two searches use different parametrisations, and my
+tau <= 0.002 points are visibly under-converged (0.0178 -> 0.0167 for a halving).
+FLAGGED FOR FORK 3 TO RECHECK.
+
+A structural fact proved by hand along the way:
+  THE SPIKE CONSTRUCTION CAN NEVER PRODUCE A CORNER.  If g_6 = (0,0,s) is
+  orthogonal to five plane atoms, then Q_{a6} = (l_a - 1)(s^2 - 1), so a corner
+  needs l_a = 1 (a unit atom) or s^2 = 1.  But s^2 = 1 forces t_6 = 1/s^2 = 1,
+  leaving no weight for the other five.  This is exactly why the shipped complex
+  witness is K1 and not a corner, and it is why an exact corner witness cannot be
+  built by spike padding -- it needs a genuinely three-dimensional construction.
+  (Unlanded; small and clean if wanted.)
+
+JOB B -- STRATA OF GENERIC COMPLEX TIES                                [MEASURED]
+--------------------------------------------------------------------------------
+Unconstrained complex tie search (20000 restarts x 6000 iters, tolerance 1e-11
+on |max_T d(T)|): 6964 converged ties, ALL primitive.
+  dominator strata:  K0 = 6965,  K1 = 0,  CORNER = 0,  two-vanishing = 0.
+So generic complex ties carry K0 dominators only.  This is consistent with, not
+contrary to, Job A: the corner locus is codimension four and K1 codimension one
+higher than K0, so an unconstrained descent never lands on either.  The shipped
+witness is K1 because it was built by hand; my corner witness is a corner because
+the corner was imposed.  The count 6965 over 6964 designs says almost every
+generic complex tie has exactly ONE dominating triple.
+Note also: ZERO instances of the two-vanishing pattern, consistent with the
+landed trichotomy.
+
+JOB C -- THE BUNDLED REAL CLASS                                      [INCOMPLETE]
+--------------------------------------------------------------------------------
+Unconstrained REAL tie search found ZERO ties in 60000 restarts x 8000 iters.
+That is consistent with the real tie locus being codimension nine: it is simply
+unreachable by generic descent, whereas the complex tie locus (codimension one,
+being the boundary of the region where complex GTZ fails) is hit 35% of the time.
+So I could NOT census the real classes this way.
+
+I also could not reconstruct the "bundled C4 with multiplicities (3,1,1,1)" from
+the brief's description.  WARNING FOR THE COORDINATOR: a grounded 4-cycle carries
+no weighted design in the un-whitened incidence form -- the off-diagonal Parseval
+entries force two conductances to zero.  The whitened form g_e = sqrt(m gamma_e)
+L^{-1/2} b_e does work for any connected graph, so the description needs its
+normalisation stated before anyone can reproduce that class.
+A targeted search over the bundled family (atoms 1,2,3 sharing one direction,
+atoms 4,5,6 free) is running; results appended to scratchpad/census/outBundle.txt.
+
+JOB D -- THE CLAUSE SWEEP AT THE SHIPPED COMPLEX WITNESS
+--------------------------------------------------------------------------------
+complexHingeSixDesign: five plane atoms lifted into C^2 x {0} plus a spike
+(0,0,5); weights [3/88, 81/440, 16/55, 16/55, 4/25, 1/25]; Parseval 1.1e-16.
+Leverages [2, 2, 2, 2, 5/2, 25].
+
+  clause                                        value        real bound   holds over C?
+  sum_c l_c                                     35.500       > 12         YES
+  sum_c 1/l_c                                    2.440       < 4          YES
+  sum_c (t_c l_c)^2                              1.977       <= 3         YES
+  # strictly heavy leverages                     6           >= 3         YES
+  lambda_min(S_all - 2I)                        +1.8349      > 0          YES
+  tr (S_all - I)^{-1}                            0.5709      < 1          YES
+  max_c rho_c   (all five-sets strict)           1.041666..  < 1          ***NO***
+  HasNoCommonQuadric                            fails        --           ***NO, ALWAYS***
+
+Two real-only clauses identified, and they are of very different quality:
+
+ (1) ALL FIVE-SETS DOMINATE STRICTLY fails at the witness: max rho_c = 25/24.
+     [MEASURED]  The real chain to that clause runs
+     primitivity -> all-heavy -> the funnel closure -> the rank-two three-class
+     law, and complex rank-two GTZ is false, so the chain is correctly real-only.
+     Note tr G^{-1} = 0.571 < 1 still HOLDS: the trace clause is the weighted
+     AVERAGE of the rho_c and survives even though one rho exceeds one, so the
+     trace form is NOT a realness carrier and the per-atom form IS.
+
+ (2) HasNoCommonQuadric fails at EVERY complex configuration.  [PROVED, LANDED]
+     This is not a witness fact, it is a dimension count: the six atom matrices
+     live in Herm_3, of real dimension NINE, so six of them can never span, and
+     the space of common quadrics has dimension at least three.  At the shipped
+     witness the six matrices have rank 5, so its common-quadric space has
+     dimension 4 (verified).  Over R the ambient is Sym_3, of dimension SIX --
+     exactly the number of atoms -- so six atoms CAN span, and the clause is
+     available.  Measured: max rank over 2000 random designs is 6 in both fields.
+     THE COINCIDENCE THAT MAKES THE CLAUSE REAL IS  m = dim Sym_k, i.e. 6 = 6.
+     Landed as Gtz/Wave/StratumFieldCensus.lean.
+
+JOB E -- not reached.
+
+WHAT I DID NOT LAND, AND WHY
+--------------------------------------------------------------------------------
+No Lean witness for Job A.  The brief's rule is that a measured fact is never a
+theorem, and my complex corner tie is a float-precision object.  Making it exact
+needs entries in a field like Q(omega, sqrt k); the symmetric ansatz I worked out
+by hand (corner = I + J with the outside on the eigenbasis of R) provably cannot
+be a tie -- avoiding a strict outside triple forces b >= (1-tau)/3 while avoiding
+a strict {i,5,6} forces tau >= 2b, giving tau >= 2/5 against the requirement
+tau < 1/4.  So an exact witness needs an asymmetric construction, which I did not
+finish.  The VERDICT is nonetheless solid: the margin is -5.38 on a construction
+whose Parseval is exact to 2e-16 and whose corner is exact by algebra.
