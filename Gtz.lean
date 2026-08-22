@@ -5262,6 +5262,13 @@ import Gtz.Wave.DeflatedCellTotal
 -- inside atom, and the selector of an outside atom is never the corner.
 import Gtz.Wave.DeflationConeCensus
 
+-- Subset deflation: any family of labels whose own Parseval block is positive
+-- definite owns a dominating k-subset of ITSELF, whatever the size of the set
+-- deleted.  At (6,3) the PAIR form draws its selector from four triples where
+-- the landed singleton form draws from ten, and the deleted pair carries at
+-- least its own weighted share of every direction the selector is blind to.
+import Gtz.Wave.SubsetDeflationBound
+
 -- The sharp balance of the flat split, read as ONE wedge total of a SIGNED
 -- measure, and refuted at every mixed triple.  Give the sharp labels the split
 -- measure: the weight deficit inside the selection, minus the weight outside it.

@@ -1164,6 +1164,7 @@ import Gtz.Wave.AllHeavyHingeSchur
 import Gtz.Wave.TriangleStallClosureDeflation
 import Gtz.Wave.DeflatedCellTotal
 import Gtz.Wave.DeflationConeCensus
+import Gtz.Wave.SubsetDeflationBound
 import Gtz.Wave.MixedTripleBalance
 import Gtz.Wave.GapDeterminantSignComplement
 import Gtz.Wave.DustBoundaryFloor
@@ -40470,3 +40471,19 @@ and the primitive tie package. -/
 #print axioms Gtz.posDef_subsetSum_univ_sub_two_of_isPrimitiveDesign_of_isTie
 #print axioms Gtz.twelve_lt_sum_leverage_of_isPrimitiveDesign_of_isTie
 #print axioms Gtz.sixThree_primitiveTie_gapFloor
+
+-- Gtz/Wave/SubsetDeflationBound.lean
+#print axioms Gtz.whitenedSubDesign
+#print axioms Gtz.subsetResidue_transpose
+#print axioms Gtz.posDef_residue_of_spanning
+#print axioms Gtz.exists_subDeflatedGapBound
+#print axioms Gtz.complPair_weightTotal
+#print axioms Gtz.complPair_weightTotal_pos
+#print axioms Gtz.subsetResidue_compl_pair
+#print axioms Gtz.exists_pairDeflatedGapBound_sixThree
+#print axioms Gtz.span_compl_pair_of_isPrimitiveDesign_of_isTie
+#print axioms Gtz.exists_pairDeflatedGapBound_of_isPrimitiveDesign_of_isTie
+#print axioms Gtz.pairDeflatedBound_quadForm
+#print axioms Gtz.pairDeflatedBound_cone
+#print axioms Gtz.corner_pairSelector_covers_plane
+#print axioms Gtz.corner_pairSelector_inter_card_le_one
