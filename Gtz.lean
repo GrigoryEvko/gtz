@@ -6880,3 +6880,4 @@ import Gtz.Wave.PairProbeAggregate
 import Gtz.Wave.CoReadingDowndate
 import Gtz.Wave.PeakSelectionLaw
 import Gtz.Wave.AbundantCoveringLaw
+import Gtz.Wave.K4StarCensus

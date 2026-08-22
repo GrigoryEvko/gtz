@@ -40713,3 +40713,35 @@ and the primitive tie package. -/
 #print axioms Gtz.exists_selection_trace_gap_pos
 #print axioms Gtz.coveringConstant_le_rank_sharp
 #print axioms Gtz.coveringConstant_le_inv_maxWeight_sharp
+
+-- Gtz/Wave/K4StarCensus.lean
+#print axioms Gtz.completeFourDrop
+#print axioms Gtz.completeFourDrop_spec
+#print axioms Gtz.k4GapForm
+#print axioms Gtz.k4_gapValue_complement
+#print axioms Gtz.k4_dominates_of_form_nonneg
+#print axioms Gtz.k4_not_dominates_of_neg
+#print axioms Gtz.completeFourData_ratio
+#print axioms Gtz.completeFourData_fullForm
+#print axioms Gtz.completeFourData_gapValue
+#print axioms Gtz.completeFourData_dominates_012
+#print axioms Gtz.completeFourData_dominates_034
+#print axioms Gtz.completeFourData_dominates_135
+#print axioms Gtz.completeFourData_dominates_245
+#print axioms Gtz.completeFourData_not_dominates_013
+#print axioms Gtz.completeFourData_not_dominates_345
+#print axioms Gtz.k4HeavyConductance
+#print axioms Gtz.k4HeavyData
+#print axioms Gtz.k4HeavyData_ratio
+#print axioms Gtz.k4HeavyData_fullForm
+#print axioms Gtz.k4HeavyData_gapValue
+#print axioms Gtz.sixThree_triple_enumeration
+#print axioms Gtz.dominatingFamily_completeFourDesign
+#print axioms Gtz.card_dominatingFamily_completeFourDesign
+#print axioms Gtz.dominatingFamily_k4HeavyDesign
+#print axioms Gtz.card_dominatingFamily_k4HeavyDesign
+#print axioms Gtz.not_hasParallelPair_k4HeavyDesign
+#print axioms Gtz.isPrimitiveDesign_completeFourDesign
+#print axioms Gtz.isPrimitiveDesign_k4HeavyDesign
+#print axioms Gtz.exists_isPrimitiveDesign_sixThree_ten_le_card_dominatingFamily
+#print axioms Gtz.card_dominatingFamily_not_matroid_invariant
