@@ -40877,3 +40877,7 @@ and the primitive tie package. -/
 #print axioms Gtz.corner_axis_backgroundReading_pos_of_isTie
 #print axioms Gtz.corner_backgroundLaw_of_isPrimitiveDesign_of_isTie
 #print axioms Gtz.corner_gapScale_pos_of_isPrimitiveDesign_of_isTie
+
+#print axioms Gtz.exists_probe_le_of_not_posDef_one_sub
+#print axioms Gtz.one_le_sum_sq_of_not_posDef_one_sub
+#print axioms Gtz.one_le_sum_sq_coPairing_triple_of_isTie

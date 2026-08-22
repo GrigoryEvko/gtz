@@ -1,7 +1,7 @@
 FORK 1 -- the realisability map (h-chart synthesis)
 Module: Gtz/Wave/HChartSynthesis.lean
 
-WHAT LANDED (9 theorems, all unconditional, all [propext, Classical.choice, Quot.sound])
+WHAT LANDED (12 theorems, all unconditional, all [propext, Classical.choice, Quot.sound])
 
 1. one_le_trace_of_not_posDef_one_sub
    B PosSemidef, 1 - B NOT PosDef  =>  1 <= tr B.
@@ -70,13 +70,17 @@ NOT LANDED, and why
    - Job D (unified metric chart R^-1 = I + Psi Lambda Psi^T): NOT landed.  No
      time after the reading + verification budget.  The degenerate branch (outside
      triple coplanar => S_o singular) was never closed, and it is real.
-   - Clause (T) 3*sum rho^2 + 4 t1 + 2 t2 >= 4: NOT landed.  The per-block input
-     ||Om_T||_F^2 >= 1 is verified (min 1.000381503 over 6.2M blocks) and the
-     block-count identity is verified (3.2e-08), but summing over the twenty
-     triples in Lean is a Finset.powersetCard combinatorial lift I did not have
-     budget for.  A follow-up lane has everything it needs: the identity, the
-     count (10 diagonal / 4 off-diagonal), and a Frobenius analogue of
-     one_le_trace_of_not_posDef_one_sub.
+   - Clause (T) 3*sum rho^2 + 4 t1 + 2 t2 >= 4: NOT landed, but the ANALYSIS IS
+     NOW DONE.  The two per-block inputs are landed as theorems:
+       one_le_sum_sq_of_not_posDef_one_sub        (general, any size)
+       one_le_sum_sq_coPairing_triple_of_isTie    ((6,3), every triple)
+     What remains is PURE COMBINATORICS: sum the per-triple bound over
+     Finset.powersetCard 3 univ (twenty triples) and apply the count -- each
+     diagonal entry lies in 10 triples, each off-diagonal pair in 4 -- then feed
+     the landed sum_totalGapReading and sum_sq_coPairing.  The counting identity
+     is verified to 3.2e-08:
+       sum_T ||Om_T||_F^2 = 6*sum rho^2 + 12 + 8 t1 + 4 t2 .
+     A follow-up lane needs no new analysis, only the Finset bookkeeping.
    - INDEPENDENCE of theorem 4 from the six clauses of
      sixThree_primitiveTie_normalForm: NOT established.  No separating design
      exhibited.  The header says so.

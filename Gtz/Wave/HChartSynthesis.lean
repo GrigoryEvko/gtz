@@ -115,6 +115,28 @@ theorem abs_apply_le_sqrt_mul_sqrt_of_posSemidef {size : ℕ}
   rw [habs]
   exact Real.sqrt_le_sqrt hcs
 
+/-- The failure of positive definiteness produces a nonzero probe the form reads
+at least as hard as the identity does. -/
+theorem exists_probe_le_of_not_posDef_one_sub {size : ℕ}
+    {form : Matrix (Fin size) (Fin size) ℝ} (hform : form.PosSemidef)
+    (hfail : ¬ ((1 : Matrix (Fin size) (Fin size) ℝ) - form).PosDef) :
+    ∃ probe : Fin size → ℝ, probe ≠ 0 ∧ probe ⬝ᵥ probe ≤ probe ⬝ᵥ (form *ᵥ probe) := by
+  classical
+  have hsymm : ((1 : Matrix (Fin size) (Fin size) ℝ) - form)ᵀ
+      = (1 : Matrix (Fin size) (Fin size) ℝ) - form := by
+    rw [Matrix.transpose_sub, Matrix.transpose_one]
+    congr 1
+    rw [← Matrix.conjTranspose_eq_transpose_of_trivial]
+    exact hform.1
+  have hherm : ((1 : Matrix (Fin size) (Fin size) ℝ) - form).IsHermitian :=
+    isHermitian_of_transpose_eq hsymm
+  by_contra hnone
+  push_neg at hnone
+  refine hfail (Matrix.posDef_iff_dotProduct_mulVec.mpr ⟨hherm, fun probe hprobe => ?_⟩)
+  have hgt := hnone probe hprobe
+  rw [star_trivial, Matrix.sub_mulVec, dotProduct_sub, Matrix.one_mulVec]
+  linarith [hgt]
+
 /-- **THE TRACE FLOOR.**  A positive semidefinite matrix whose complement in the
 identity is NOT positive definite has trace at least one.
 
@@ -125,24 +147,7 @@ theorem one_le_trace_of_not_posDef_one_sub {size : ℕ}
     (hfail : ¬ ((1 : Matrix (Fin size) (Fin size) ℝ) - form).PosDef) :
     1 ≤ Matrix.trace form := by
   classical
-  have hsymm : ((1 : Matrix (Fin size) (Fin size) ℝ) - form)ᵀ
-      = (1 : Matrix (Fin size) (Fin size) ℝ) - form := by
-    rw [Matrix.transpose_sub, Matrix.transpose_one]
-    congr 1
-    rw [← Matrix.conjTranspose_eq_transpose_of_trivial]
-    exact hform.1
-  have hherm : ((1 : Matrix (Fin size) (Fin size) ℝ) - form).IsHermitian :=
-    isHermitian_of_transpose_eq hsymm
-  -- the failure produces a nonzero probe with `x . x <= x . B x`
-  have hexists : ∃ probe : Fin size → ℝ, probe ≠ 0
-      ∧ probe ⬝ᵥ probe ≤ probe ⬝ᵥ (form *ᵥ probe) := by
-    by_contra hnone
-    push_neg at hnone
-    refine hfail (Matrix.posDef_iff_dotProduct_mulVec.mpr ⟨hherm, fun probe hprobe => ?_⟩)
-    have hgt := hnone probe hprobe
-    rw [star_trivial, Matrix.sub_mulVec, dotProduct_sub, Matrix.one_mulVec]
-    linarith [hgt]
-  obtain ⟨probe, hne, hbig⟩ := hexists
+  obtain ⟨probe, hne, hbig⟩ := exists_probe_le_of_not_posDef_one_sub hform hfail
   have hposSelf : 0 < probe ⬝ᵥ probe := by
     rcases (dotProduct_self_nonneg probe).lt_or_eq with hlt | heq
     · exact hlt
@@ -185,6 +190,59 @@ theorem one_le_trace_of_not_posDef_one_sub {size : ℕ}
       rw [Real.sq_sqrt (hform.diag_nonneg (i := slot)), Matrix.diag_apply]
   rw [hleftSq, hrightSq] at hcs
   nlinarith [hbig, hchain, hcs, hposSelf]
+
+/-- **THE FROBENIUS FLOOR.**  A positive semidefinite matrix whose complement in
+the identity is NOT positive definite has squared entry total at least one.
+
+Two Cauchy-Schwarz steps and no eigenvalue: the failure probe gives
+`x . x <= x . B x`, the first step caps `(x . B x)^2` by `(x . x) * |B x|^2`, and
+the second caps `|B x|^2` by the squared entry total times `x . x`.
+
+This is the per-block input to a second moment clause over the twenty triples of
+`(6,3)`; the summation itself is not carried out here. -/
+theorem one_le_sum_sq_of_not_posDef_one_sub {size : ℕ}
+    {form : Matrix (Fin size) (Fin size) ℝ} (hform : form.PosSemidef)
+    (hfail : ¬ ((1 : Matrix (Fin size) (Fin size) ℝ) - form).PosDef) :
+    1 ≤ ∑ leftSlot, ∑ rightSlot, form leftSlot rightSlot ^ 2 := by
+  classical
+  obtain ⟨probe, hne, hbig⟩ := exists_probe_le_of_not_posDef_one_sub hform hfail
+  have hposSelf : 0 < probe ⬝ᵥ probe := by
+    rcases (dotProduct_self_nonneg probe).lt_or_eq with hlt | heq
+    · exact hlt
+    · exact absurd (dotProduct_self_eq_zero.mp heq.symm) hne
+  set image := form *ᵥ probe with himage
+  -- first Cauchy-Schwarz: `(x . B x)^2 <= (x . x) * (Bx . Bx)`
+  have hcsOne := Finset.sum_mul_sq_le_sq_mul_sq (Finset.univ : Finset (Fin size))
+    (fun slot => probe slot) (fun slot => image slot)
+  have hlhs : (∑ slot, probe slot * image slot) = probe ⬝ᵥ image := rfl
+  have hself : (∑ slot, probe slot ^ 2) = probe ⬝ᵥ probe := by
+    rw [dotProduct]; exact Finset.sum_congr rfl fun slot _ => by ring
+  have himageSelf : (∑ slot, image slot ^ 2) = image ⬝ᵥ image := by
+    rw [dotProduct]; exact Finset.sum_congr rfl fun slot _ => by ring
+  rw [hlhs, hself, himageSelf] at hcsOne
+  -- second Cauchy-Schwarz, row by row: `(Bx)_i^2 <= (sum_j B_ij^2) * (x . x)`
+  have hrow : ∀ leftSlot : Fin size,
+      image leftSlot ^ 2
+        ≤ (∑ rightSlot, form leftSlot rightSlot ^ 2) * (probe ⬝ᵥ probe) := by
+    intro leftSlot
+    have hcs := Finset.sum_mul_sq_le_sq_mul_sq (Finset.univ : Finset (Fin size))
+      (fun rightSlot => form leftSlot rightSlot) (fun rightSlot => probe rightSlot)
+    have hval : (∑ rightSlot, form leftSlot rightSlot * probe rightSlot) = image leftSlot := by
+      rw [himage, Matrix.mulVec, dotProduct]
+    rw [hval, hself] at hcs
+    exact hcs
+  have himageBound : image ⬝ᵥ image
+      ≤ (∑ leftSlot, ∑ rightSlot, form leftSlot rightSlot ^ 2) * (probe ⬝ᵥ probe) := by
+    rw [← himageSelf, Finset.sum_mul]
+    exact Finset.sum_le_sum fun leftSlot _ => hrow leftSlot
+  have hchain : (probe ⬝ᵥ probe) ^ 2 ≤ (probe ⬝ᵥ image) ^ 2 := by nlinarith [hbig, hposSelf]
+  -- scale the row bound by the (positive) squared length of the probe
+  have hstep : (probe ⬝ᵥ probe) * (image ⬝ᵥ image)
+      ≤ (probe ⬝ᵥ probe)
+        * ((∑ leftSlot, ∑ rightSlot, form leftSlot rightSlot ^ 2) * (probe ⬝ᵥ probe)) :=
+    mul_le_mul_of_nonneg_left himageBound hposSelf.le
+  have hsq : (0 : ℝ) < (probe ⬝ᵥ probe) * (probe ⬝ᵥ probe) := mul_pos hposSelf hposSelf
+  nlinarith [hchain, hcsOne, hstep, hsq]
 
 /-! ## Part 2 — the co-reading matrix is positive semidefinite
 
@@ -257,6 +315,38 @@ theorem one_le_sum_totalGapReading_triple_of_isTie (D : WeightedDesign 6 3)
       = ∑ label ∈ triple, totalGapReading D label := by
     rw [← himage, Finset.sum_image fun a _ b _ hab => hpick hab]
   rwa [hsum] at hbound
+
+/-- **AT A `(6,3)` TIE EVERY TRIPLE'S SQUARED CO-PAIRINGS TOTAL AT LEAST ONE.**
+
+The Frobenius companion of `Gtz.one_le_sum_totalGapReading_triple_of_isTie`, and
+the per-block input a second moment clause over the twenty triples would sum. -/
+theorem one_le_sum_sq_coPairing_triple_of_isTie (D : WeightedDesign 6 3)
+    (htie : IsTie D) (triple : Finset (Fin 6)) (hcard : triple.card = 3) :
+    1 ≤ ∑ leftLabel ∈ triple, ∑ rightLabel ∈ triple,
+        coPairing D leftLabel rightLabel ^ 2 := by
+  classical
+  have hcomplCard : tripleᶜ.card = 3 := by
+    rw [Finset.card_compl, hcard]; simp
+  set pick := triple.orderEmbOfFin hcard with hpickDef
+  have hpick : Function.Injective pick := (triple.orderEmbOfFin hcard).injective
+  have himage : Finset.image pick Finset.univ = triple := image_orderEmbOfFin_univ hcard
+  have hcompl : Finset.image pick Finset.univ = (tripleᶜ)ᶜ := by
+    rw [himage, compl_compl]
+  have hfail : ¬ (subsetSum D tripleᶜ - 1).PosDef := htie.2 tripleᶜ hcomplCard
+  have hblock : ¬ ((1 : Matrix (Fin 3) (Fin 3) ℝ) - coReadingMatrix D pick).PosDef := by
+    intro hpos
+    exact hfail ((posDef_gap_iff_posDef_one_sub_coReading D (by norm_num) hpick tripleᶜ
+      hcompl).mpr hpos)
+  have hfloor := one_le_sum_sq_of_not_posDef_one_sub
+    (posSemidef_coReadingMatrix D (by norm_num) pick) hblock
+  have hentries : (∑ leftSlot, ∑ rightSlot, coReadingMatrix D pick leftSlot rightSlot ^ 2)
+      = ∑ leftLabel ∈ triple, ∑ rightLabel ∈ triple,
+          coPairing D leftLabel rightLabel ^ 2 := by
+    rw [← himage, Finset.sum_image fun a _ b _ hab => hpick hab]
+    refine Finset.sum_congr rfl fun leftSlot _ => ?_
+    rw [Finset.sum_image fun a _ b _ hab => hpick hab]
+    exact Finset.sum_congr rfl fun rightSlot _ => by rw [coReadingMatrix_apply]; rfl
+  rwa [hentries] at hfloor
 
 /-! ## Part 4 — the equal-reading pinning
 
