@@ -476,4 +476,64 @@ theorem corner_pairSelector_inter_card_le_one (C : Finset (Fin 6)) (hcard : C.ca
     rw [Finset.card_sdiff, Finset.inter_eq_left.mpr hpairSub, hcard, Finset.card_pair hab]
   exact le_of_le_of_eq (Finset.card_le_card hsub) hcardSdiff
 
+/-! ## Part 5 — the four-set form, with no residue and no whitener
+
+The pair form, read at the SURVIVORS rather than at the deleted pair, is a
+statement about four atoms and their weights alone. -/
+
+/-- **ONE OF FOUR ATOMS IS DOMINATED BY THE OTHER THREE.**  For every four-set
+`S` of a rank-three design whose atoms span, some `ℓ ∈ S` satisfies
+
+  `∑_{e ∈ S, e ≠ ℓ} (t_S - t_e) · g_e g_eᵀ  ⪰  t_ℓ · g_ℓ g_ℓᵀ` ,
+
+where `t_S` is the four-set's own weight.  No residue, no whitener, no gap: only
+the four atoms, their weights, and the four-set's total.
+
+This is `Gtz.exists_subDeflatedGapBound` at `sub = 4` with the Parseval residue
+rearranged, and it is the shape a successor should consume.  At `(6,3)` the
+four-set is the complement of a pair, so there are fifteen instances. -/
+theorem exists_dominatedSurvivor_of_fourSet (D : WeightedDesign m 3)
+    (S : Finset (Fin m)) (hcard : S.card = 4)
+    (hspan : ∀ probe : Fin 3 → ℝ, probe ≠ 0 → ∃ e ∈ S, D.atom e ⬝ᵥ probe ≠ 0) :
+    ∃ leftover ∈ S,
+      ((∑ e ∈ S.erase leftover,
+          ((∑ x ∈ S, D.weight x) - D.weight e) • atomMatrix (D.atom e))
+        - D.weight leftover • atomMatrix (D.atom leftover)).PosSemidef := by
+  classical
+  have hne : S.Nonempty := by rw [← Finset.card_pos, hcard]; norm_num
+  obtain ⟨selected, hselCard, hsub, hbound⟩ :=
+    exists_subDeflatedGapBound D S hcard hne
+      (gtzWeighted_of_le_five 4 3 (by norm_num) (by norm_num))
+      (posDef_residue_of_spanning D S hspan)
+  have hdiffCard : (S \ selected).card = 1 := by
+    rw [Finset.card_sdiff, Finset.inter_eq_left.mpr hsub, hcard, hselCard]
+  obtain ⟨leftover, hleftover⟩ := Finset.card_eq_one.mp hdiffCard
+  have hmem : leftover ∈ S \ selected := by rw [hleftover]; exact Finset.mem_singleton_self _
+  have hleftMem : leftover ∈ S := (Finset.mem_sdiff.mp hmem).1
+  have hleftNot : leftover ∉ selected := (Finset.mem_sdiff.mp hmem).2
+  have hEraseEq : S.erase leftover = selected := by
+    refine (Finset.eq_of_subset_of_card_le ?_ ?_).symm
+    · intro label hlabel
+      exact Finset.mem_erase.mpr ⟨fun heq => hleftNot (heq ▸ hlabel), hsub hlabel⟩
+    · rw [Finset.card_erase_of_mem hleftMem, hcard, hselCard]
+  refine ⟨leftover, hleftMem, ?_⟩
+  rw [hEraseEq]
+  have hresidueSplit : subsetResidue D S
+      = (∑ e ∈ selected, D.weight e • atomMatrix (D.atom e))
+        + D.weight leftover • atomMatrix (D.atom leftover) := by
+    rw [subsetResidue, ← hEraseEq, Finset.sum_erase_add _ _ hleftMem]
+  have hrewrite : (∑ e ∈ selected,
+        ((∑ x ∈ S, D.weight x) - D.weight e) • atomMatrix (D.atom e))
+      - D.weight leftover • atomMatrix (D.atom leftover)
+      = ((∑ x ∈ S, D.weight x) • subsetSum D selected) - subsetResidue D S := by
+    rw [hresidueSplit, subsetSum, Finset.smul_sum]
+    rw [show (∑ e ∈ selected, ((∑ x ∈ S, D.weight x) - D.weight e) • atomMatrix (D.atom e))
+        = (∑ e ∈ selected, (∑ x ∈ S, D.weight x) • atomMatrix (D.atom e))
+          - ∑ e ∈ selected, D.weight e • atomMatrix (D.atom e) from by
+      rw [← Finset.sum_sub_distrib]
+      exact Finset.sum_congr rfl fun e _ => by rw [sub_smul]]
+    abel
+  rw [hrewrite]
+  exact hbound
+
 end Gtz

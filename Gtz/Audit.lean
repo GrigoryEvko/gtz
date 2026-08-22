@@ -40497,6 +40497,7 @@ and the primitive tie package. -/
 #print axioms Gtz.pairDeflatedBound_cone
 #print axioms Gtz.corner_pairSelector_covers_plane
 #print axioms Gtz.corner_pairSelector_inter_card_le_one
+#print axioms Gtz.exists_dominatedSurvivor_of_fourSet
 -- Gtz/Wave/KOneComplexFeasibility.lean
 #print axioms Gtz.complexPairGapMinor_comm
 #print axioms Gtz.complexHingeSix_leverage_five
