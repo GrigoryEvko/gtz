@@ -165,9 +165,20 @@ That is consistent.  A hypothesis over an empty set is true, and if the hinge ho
 the primitive tie stratum IS empty.  What the table rules out is proving any of them
 by a bound that survives on near-ties.  Any proof must consume F = 0 globally.
 
-Note that det G is NOT bounded below by 125 on the tie stratum: at eps = 0 and
-delta = 0.05 a tie was found with det G = 121.6.  So the threshold 125 is not
-separating, it is only exact on the uniform locus.
+The two hypotheses ARE satisfiable, just not (apparently) on the primitive part.
+Minimising det G and the leverage total ON the tie stratum, from warm starts that land
+on a tie first, 250 starts a cell, gives
+
+  delta    ties found   min det G    min leverage total   Theta range
+  0.01         21         81.000        18.0011           [0.0419, 1.8070]
+  0.1           5        104.910        17.8883           [0.5267, 1.6531]
+  1/6         134        125.000        18.0000           [1.0000, 1.0000]
+
+So det G reaches 81 and the leverage total reaches 17.89 on the tie stratum, both
+BELOW the thresholds.  The thresholds are therefore not vacuous, and the leverage one
+is razor thin: the infimum of the leverage total over ties is about 17.9 against a
+threshold of 18, while every primitive near-tie in section 4 carries 19 to 9865.  The
+landed floor of 12 is far from tight at (6,3): the measured floor is about 17.9.
 
 
 8. THE OPEN QUANTITATIVE TARGETS
