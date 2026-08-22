@@ -40717,6 +40717,14 @@ and the primitive tie package. -/
 #print axioms Gtz.gtzWeighted_iff_exists_uniform_selection
 #print axioms Gtz.exists_selection_leverage_ge
 #print axioms Gtz.exists_selection_trace_gap_pos
+#print axioms Gtz.IsFractionalSelection
+#print axioms Gtz.fractionalSum
+#print axioms Gtz.isFractionalSelection_indicator
+#print axioms Gtz.fractionalSum_indicator
+#print axioms Gtz.exists_fractionalSelection_eq_smul_one
+#print axioms Gtz.exists_fractionalSelection_dominates
+#print axioms Gtz.gtzWeighted_iff_integral_fractionalSelection
+#print axioms Gtz.fractionalSum_scaledWeights_eq
 #print axioms Gtz.coveringConstant_le_rank_sharp
 #print axioms Gtz.coveringConstant_le_inv_maxWeight_sharp
 

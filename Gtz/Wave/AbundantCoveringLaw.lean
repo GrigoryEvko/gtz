@@ -88,6 +88,20 @@ states the same Parseval bookkeeping as a triple matrix product
 below consumes it term by term, which the product form does not expose.  Cite
 the product form for matrix work.
 
+## The integrality reading
+
+The matrix twin of the pointwise law is unconditional in the OTHER quantifier
+order.  `Gtz.exists_fractionalSelection_dominates`: at every design some
+FRACTIONAL selection — a vector in the box `[0,1]^m` of total mass at most `k` —
+has a dominating atom sum, namely the design's own weights scaled by
+`coveringConstant D`, whose atom sum is EXACTLY `coveringConstant D` times the
+identity.  So `Gtz.gtzWeighted_iff_integral_fractionalSelection` says the
+conjecture is the INTEGRALITY of that selection and nothing else.
+
+`Gtz.fractionalSum_scaledWeights_eq` records why the averaging instruments are
+silent: the fractional value is a multiple of the identity with the atoms nowhere
+in it.
+
 ## Scope
 
 `Gtz.GtzWeighted 6 3` is NOT proved here, and nothing here can prove it: every
@@ -656,7 +670,143 @@ theorem exists_selection_trace_gap_pos (D : WeightedDesign (m + 1) k)
     linarith
   nlinarith [hbound, hmargin, hrankPos]
 
-/-! ## 7. Sharpness
+
+/-! ## 8. The fractional relaxation, and where GTZ actually sits
+
+The pointwise law of section 4 is a `∀ probe ∃ subset` statement.  Its matrix twin
+is a `∃ fractional subset ∀ probe` statement, and THAT one is unconditional too.
+The gap between the two — between a fractional selection and an integral one — is
+the whole of `Gtz.GtzWeighted`.
+
+A FRACTIONAL SELECTION is a vector in the box with budget the rank.  Its vertices
+are exactly the `k`-subset indicators, so the fractional problem relaxes the
+integral one. -/
+
+/-- A **fractional selection**: each label taken with a fraction between zero and
+one, total mass at most the rank. -/
+def IsFractionalSelection (m k : ℕ) (share : Fin m → ℝ) : Prop :=
+  (∀ label, 0 ≤ share label) ∧ (∀ label, share label ≤ 1) ∧ (∑ label, share label) ≤ (k : ℝ)
+
+/-- The atom sum of a fractional selection. -/
+noncomputable def fractionalSum (D : WeightedDesign m k) (share : Fin m → ℝ) :
+    Matrix (Fin k) (Fin k) ℝ :=
+  ∑ label, share label • atomMatrix (D.atom label)
+
+open scoped Classical in
+/-- The indicator of a `k`-subset is a fractional selection. -/
+theorem isFractionalSelection_indicator (selected : Finset (Fin m)) (hcard : selected.card ≤ k) :
+    IsFractionalSelection m k (fun label => if label ∈ selected then (1 : ℝ) else 0) := by
+  refine ⟨fun label => by by_cases h : label ∈ selected <;> simp [h],
+    fun label => by by_cases h : label ∈ selected <;> simp [h], ?_⟩
+  rw [Finset.sum_boole]
+  rw [Finset.filter_mem_eq_inter, Finset.univ_inter]
+  exact_mod_cast hcard
+
+open scoped Classical in
+/-- On an indicator the fractional sum is the subset sum. -/
+theorem fractionalSum_indicator (D : WeightedDesign m k) (selected : Finset (Fin m)) :
+    fractionalSum D (fun label => if label ∈ selected then (1 : ℝ) else 0)
+      = subsetSum D selected := by
+  rw [fractionalSum, subsetSum,
+    ← Finset.sum_filter_add_sum_filter_not Finset.univ (fun label => label ∈ selected)]
+  have hin : (∑ label ∈ Finset.univ.filter (fun label => label ∈ selected),
+      (if label ∈ selected then (1 : ℝ) else 0) • atomMatrix (D.atom label))
+      = ∑ label ∈ selected, atomMatrix (D.atom label) := by
+    rw [Finset.filter_mem_eq_inter, Finset.univ_inter]
+    exact Finset.sum_congr rfl fun label hlabel => by rw [if_pos hlabel, one_smul]
+  have hout : (∑ label ∈ Finset.univ.filter (fun label => ¬ label ∈ selected),
+      (if label ∈ selected then (1 : ℝ) else 0) • atomMatrix (D.atom label)) = 0 := by
+    refine Finset.sum_eq_zero fun label hlabel => ?_
+    rw [if_neg (Finset.mem_filter.mp hlabel).2, zero_smul]
+  rw [hin, hout, add_zero]
+
+open scoped Classical in
+/-- **THE FRACTIONAL COVERING LAW, SHARP.**  The design's OWN weights, scaled by
+the covering constant, are a fractional selection whose atom sum is EXACTLY
+`coveringConstant D` times the identity.
+
+The two admissibility conditions are the two branches of the constant: the box
+condition `λ·t_c ≤ 1` is the weight ceiling and the budget condition `λ ≤ k` is
+the rank ceiling.  Nothing else is used, and Parseval supplies the value. -/
+theorem exists_fractionalSelection_eq_smul_one (D : WeightedDesign (m + 1) k) :
+    ∃ share : Fin (m + 1) → ℝ, IsFractionalSelection (m + 1) k share
+      ∧ fractionalSum D share = coveringConstant D • (1 : Matrix (Fin k) (Fin k) ℝ) := by
+  classical
+  refine ⟨fun label => coveringConstant D * D.weight label, ⟨fun label => ?_, fun label => ?_, ?_⟩, ?_⟩
+  · exact mul_nonneg (coveringConstant_nonneg D) (D.weight_pos label).le
+  · have hstep : coveringConstant D * D.weight label ≤ (maxWeight D)⁻¹ * maxWeight D :=
+      mul_le_mul (coveringConstant_le_inv_maxWeight D) (le_maxWeight D label)
+        (D.weight_pos label).le (inv_pos.mpr (maxWeight_pos D)).le
+    rwa [inv_mul_cancel₀ (maxWeight_pos D).ne'] at hstep
+  · rw [← Finset.mul_sum, D.weight_sum_one, mul_one]
+    exact coveringConstant_le_rank D
+  · rw [fractionalSum]
+    have hstep : ∀ label : Fin (m + 1),
+        (coveringConstant D * D.weight label) • atomMatrix (D.atom label)
+          = coveringConstant D • (D.weight label • atomMatrix (D.atom label)) :=
+      fun label => by rw [smul_smul]
+    rw [Finset.sum_congr rfl fun label _ => hstep label, ← Finset.smul_sum, D.isParseval]
+
+open scoped Classical in
+/-- **THE FRACTIONAL RELAXATION OF GTZ IS TRUE, ALWAYS.**  Some fractional
+selection dominates, at every design of rank at least one.  So the whole of
+`Gtz.GtzWeighted` is the INTEGRALITY of the selection, never its existence. -/
+theorem exists_fractionalSelection_dominates (D : WeightedDesign (m + 1) k) (hrank : 1 ≤ k) :
+    ∃ share : Fin (m + 1) → ℝ, IsFractionalSelection (m + 1) k share
+      ∧ (fractionalSum D share - 1).PosSemidef := by
+  obtain ⟨share, hadmissible, hvalue⟩ := exists_fractionalSelection_eq_smul_one D
+  refine ⟨share, hadmissible, ?_⟩
+  rw [hvalue]
+  have hstep : coveringConstant D • (1 : Matrix (Fin k) (Fin k) ℝ) - 1
+      = (coveringConstant D - 1) • (1 : Matrix (Fin k) (Fin k) ℝ) := by
+    rw [sub_smul, one_smul]
+  rw [hstep]
+  exact Matrix.PosSemidef.smul Matrix.PosSemidef.one
+    (by linarith [one_le_coveringConstant D hrank])
+
+open scoped Classical in
+/-- **GTZ IS AN INTEGRALITY STATEMENT.**  Written against the fractional sum, the
+conjecture asks for a selection at a VERTEX of the box-budget polytope — an
+indicator — where `Gtz.exists_fractionalSelection_dominates` already supplies one
+in the interior.
+
+This is why every AVERAGING instrument the campaign has tried is silent: an
+aggregate over a covering family computes the fractional value
+(`Gtz.sum_gap_over_family`), and the fractional value is unconditionally at least
+`coveringConstant D`, hence carries no information about the design. -/
+theorem gtzWeighted_iff_integral_fractionalSelection :
+    GtzWeighted m k
+      ↔ ∀ D : WeightedDesign m k, ∃ selected : Finset (Fin m), selected.card = k
+          ∧ (fractionalSum D (fun label => if label ∈ selected then (1 : ℝ) else 0)
+              - 1).PosSemidef := by
+  classical
+  constructor
+  · intro hgtz D
+    obtain ⟨selected, hcard, hdominates⟩ := hgtz D
+    exact ⟨selected, hcard, by rwa [fractionalSum_indicator]⟩
+  · intro hround D
+    obtain ⟨selected, hcard, hdominates⟩ := hround D
+    rw [fractionalSum_indicator] at hdominates
+    exact ⟨selected, hcard, hdominates⟩
+
+open scoped Classical in
+/-- **THE FRACTIONAL VALUE IS DESIGN-BLIND.**  At the design's own scaled weights
+the fractional sum is a MULTIPLE OF THE IDENTITY, so its least eigenvalue is
+`coveringConstant D` — a function of the weights alone, with the atoms nowhere in
+it.  Any certificate that only ever evaluates a fractional selection therefore
+cannot separate one design from another. -/
+theorem fractionalSum_scaledWeights_eq (D : WeightedDesign (m + 1) k) :
+    fractionalSum D (fun label => coveringConstant D * D.weight label)
+      = coveringConstant D • (1 : Matrix (Fin k) (Fin k) ℝ) := by
+  classical
+  rw [fractionalSum]
+  have hstep : ∀ label : Fin (m + 1),
+      (coveringConstant D * D.weight label) • atomMatrix (D.atom label)
+        = coveringConstant D • (D.weight label • atomMatrix (D.atom label)) :=
+    fun label => by rw [smul_smul]
+  rw [Finset.sum_congr rfl fun label _ => hstep label, ← Finset.smul_sum, D.isParseval]
+
+/-! ## 9. Sharpness
 
 The constant cannot be raised.  Both branches of the minimum are attained by an
 explicit reading vector, and the reading vectors below are realised by genuine
