@@ -1504,6 +1504,11 @@ import Gtz.Wave.CoShareBudget
 import Gtz.Wave.PairResidualFiring
 import Gtz.Wave.PrimitiveTieSharpTransport
 import Gtz.Wave.TotalGapSpectralFloor
+import Gtz.Wave.CoReadingDowndate
+import Gtz.Wave.KOneComplexFeasibility
+import Gtz.Wave.KOneRealIngredient
+import Gtz.Wave.OffPairMomentProducer
+import Gtz.Wave.PairProbeAggregate
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -40487,3 +40492,96 @@ and the primitive tie package. -/
 #print axioms Gtz.pairDeflatedBound_cone
 #print axioms Gtz.corner_pairSelector_covers_plane
 #print axioms Gtz.corner_pairSelector_inter_card_le_one
+-- Gtz/Wave/KOneComplexFeasibility.lean
+#print axioms Gtz.complexPairGapMinor_comm
+#print axioms Gtz.complexHingeSix_leverage_five
+#print axioms Gtz.complexHingeSix_leverage_plane
+#print axioms Gtz.complexHingeSix_allHeavy
+#print axioms Gtz.complexHingeSix_overlap_five
+#print axioms Gtz.complexHingeSix_minor_spike_pos
+#print axioms Gtz.complexHingeSix_minor_eq_planeExcess
+#print axioms Gtz.complexHingeSix_spike_mem_of_dominates
+#print axioms Gtz.complexHingeSix_planeMinor_eq_zero_of_dominates
+#print axioms Gtz.complexHingeSix_every_dominator_isKOne
+#print axioms Gtz.complexHingeSixDesign_hasKOneDominator
+#print axioms Gtz.not_complexKOneStratumEmpty_six_three
+#print axioms Gtz.complexHingeSix_kOne_feasible_point
+-- Gtz/Wave/KOneRealIngredient.lean
+#print axioms Gtz.pairGapMinor_eq_product_form
+#print axioms Gtz.atom_ne_zero_of_isTie_sixThree
+#print axioms Gtz.card_orthogonal_le_three_of_isPrimitiveDesign_of_isTie
+#print axioms Gtz.not_orthogonal_to_all_others_of_isPrimitiveDesign_of_isTie
+#print axioms Gtz.card_livePlane_le_three_of_kOne
+#print axioms Gtz.live_mem_livePlane
+#print axioms Gtz.card_livePlane_others_le_one_of_kOne
+#print axioms Gtz.card_nullPlane_le_three_of_kOne
+#print axioms Gtz.card_nullPlane_others_le_two_of_kOne
+#print axioms Gtz.kOne_realIngredient_contrast
+-- Gtz/Wave/OffPairMomentProducer.lean
+#print axioms Gtz.tripleGapDet_repeat_right_pairMinor
+#print axioms Gtz.tripleGapDet_swap_left
+#print axioms Gtz.sum_offPair_weight_mul_tripleGapDet
+#print axioms Gtz.discriminantTie_eq_tripleGapDet
+#print axioms Gtz.dominates_of_leadingMinors_pos
+#print axioms Gtz.offPair_nonempty
+#print axioms Gtz.pairGapMinor_pos_of_pairProducer
+#print axioms Gtz.exists_dominates_of_pairProducer
+#print axioms Gtz.exists_dominating_triple_of_pairProducer
+#print axioms Gtz.pairProducer_le_of_no_dominating_triple
+#print axioms Gtz.pairProducer_le_of_isTie
+#print axioms Gtz.tetraDesign_pairProducer_tight
+-- Gtz/Wave/PairProbeAggregate.lean
+#print axioms Gtz.gapForm_eq_readings_sub_normSq
+#print axioms Gtz.gapForm_triple_eq
+#print axioms Gtz.sum_weight_pairCompl
+#print axioms Gtz.sum_weight_mul_sq_reading_pairCompl
+#print axioms Gtz.sum_offPair_weight_mul_gapForm
+#print axioms Gtz.pairCompl_nonempty
+#print axioms Gtz.exists_tripleGapForm_ge
+#print axioms Gtz.exists_tripleGapForm_pos
+#print axioms Gtz.exists_tripleGapForm_zero_lt
+#print axioms Gtz.sum_four_weight_le_one
+#print axioms Gtz.exists_pair_lightSum
+#print axioms Gtz.exists_triple_gapForm_pos
+#print axioms Gtz.sixThree_fourCones_cover
+#print axioms Gtz.dotProduct_shadowProbe
+#print axioms Gtz.pairAnchor_gapForm_shadow
+#print axioms Gtz.gapMatrix_isHermitian
+#print axioms Gtz.dominates_of_planeCover
+#print axioms Gtz.exists_anchorReading_one_le
+#print axioms Gtz.exists_anchorReading_one_le_of_pairAnchor
+-- Gtz/Wave/CoReadingDowndate.lean : domination at EVERY corank is a contraction of
+-- the co-reading matrix.  The gap of a subset is the total gap downdated by the
+-- atoms outside it, a whitening congruence turns that into `1 - X^T X`, and the
+-- rectangular flip turns that into `1 - X X^T`, whose entries are the readings
+-- `g_a . (S_all - 1)^{-1} g_b`.  Corank one is the landed co-atom dichotomy,
+-- corank two is new and decides the FOUR-sets by one two by two minor, and at
+-- `(6,3)` corank three is the whole open cell: one `6 x 6` positive semidefinite
+-- matrix of rank three, and the question whether one of its twenty `3 x 3`
+-- principal blocks sits below the identity.  Two moment laws -- the landed
+-- reading law and the new squared-pairing law -- price that matrix exactly, and
+-- their difference is the EXACT co-pair budget.  Against the trace square law
+-- and the landed inverse trace bound it forces a strictly dominating four-set at
+-- every primitive `(6,3)` tie.  So the tie's refusal is squeezed: every five-set
+-- is strict, some four-set is strict, no triple is.
+#print axioms Gtz.coReadingMatrix_apply
+#print axioms Gtz.coReadingMatrix_diag
+#print axioms Gtz.coReadingMatrix_transpose
+#print axioms Gtz.mul_transpose_congruence_to_one
+#print axioms Gtz.gap_eq_totalGap_sub_rows
+#print axioms Gtz.dominates_iff_posSemidef_one_sub_coReading
+#print axioms Gtz.posDef_gap_iff_posDef_one_sub_coReading
+#print axioms Gtz.coPairing_comm
+#print axioms Gtz.coPairMinor_comm
+#print axioms Gtz.pairPick_injective
+#print axioms Gtz.image_pairPick
+#print axioms Gtz.posDef_gap_erase_pair_of_coPairMinor_pos
+#print axioms Gtz.sum_sq_pairing_eq_trace
+#print axioms Gtz.trace_sq_le_sq_trace
+#print axioms Gtz.sum_totalGapReading
+#print axioms Gtz.sum_sq_coPairing
+#print axioms Gtz.sum_offDiag_coPairMinor
+#print axioms Gtz.sum_offDiag_coPairMinor_ge
+#print axioms Gtz.exists_coPairMinor_pos_of_trace_lt_one_sixThree
+#print axioms Gtz.exists_posDef_gap_erase_pair_of_isPrimitiveDesign_of_isTie
+#print axioms Gtz.gtzWeighted_sixThree_iff_exists_coReading_contraction
