@@ -24,11 +24,11 @@ Second the CONVERSE.  The hinge empties the primitive stratum, so the bound hold
 there for nothing.  With the reduction this makes the two statements EQUIVALENT,
 which records that the reduction spends no strength.
 
-`Gtz.not_isTie_sixThree_of_lowSide_empty` is a different statement and it cannot
-fire at this cell: its conclusion is `¬ IsTie D` at every design, and
-`Gtz.sixSplitDiamondDesign_isTie` inhabits the cell.  The hinge does not ask for
-a cell without ties.  It asks for a cell without PRIMITIVE ties, and the split
-diamond carries a parallel pair.
+The unrestricted cell halvings were deleted on 2026-08-22.  Each concluded
+`¬ IsTie D` at every design of its cell, and `Gtz.sixSplitDiamondDesign_isTie`
+inhabits the `(6, 3)` cell, so the hypothesis was unsatisfiable.  The hinge does
+not ask for a cell without ties.  It asks for a cell without PRIMITIVE ties, and
+the split diamond carries a parallel pair.
 -/
 
 namespace Gtz

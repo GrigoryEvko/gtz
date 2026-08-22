@@ -891,22 +891,14 @@ theorem not_isTie_of_lowSide_empty_selfDual {k m : ℕ} (hself : k + k = m) (hm 
   obtain ⟨E, htieE, _, hbound⟩ := exists_partner_isTie_sq_det_chartGap_le D hself hm htie
   exact hlow E htieE hbound
 
-/-- **THE `(8,4)` HALVING.**  Thirty-five complementary pairs and one duality
-invariant: the tie stratum of the first band cell of rank four is empty as soon
-as its low side is. -/
-theorem not_isTie_eightFour_of_lowSide_empty
-    (hlow : ∀ E : WeightedDesign 8 4, IsTie E →
-      (chartGapOfDesign E).det ^ 2 ≤ (∏ c, E.weight c * (1 - E.weight c)) → False)
-    (D : WeightedDesign 8 4) : ¬ IsTie D :=
-  not_isTie_of_lowSide_empty_selfDual (by norm_num) (by norm_num) hlow D
-
-/-- **THE `(6,3)` HALVING**, the same statement at the self-dual cell of rank
-three. -/
-theorem not_isTie_sixThree_of_lowSide_empty
-    (hlow : ∀ E : WeightedDesign 6 3, IsTie E →
-      (chartGapOfDesign E).det ^ 2 ≤ (∏ c, E.weight c * (1 - E.weight c)) → False)
-    (D : WeightedDesign 6 3) : ¬ IsTie D :=
-  not_isTie_of_lowSide_empty_selfDual (by norm_num) (by norm_num) hlow D
+/-! The two cell instances of the halving were deleted on 2026-08-22.  Each
+concluded `¬ IsTie` at every design of its cell, and kernel ties inhabit the two
+cells: `Gtz.sixSplitDiamondDesign_isTie` at `(6, 3)` and
+`Gtz.eightFourBundledDesign_isTie` at `(8, 4)`.  So each hypothesis was
+unsatisfiable, and a door that cannot open reads as an asset.  The general
+theorem above stays, because cells without landed ties can satisfy it.  The
+replacement at `(6, 3)` is the primitive form,
+`Gtz.hingeHoldsAtSize_six_three_iff_lt_sq_det_chartGap`. -/
 
 
 /-! ## Part 10 -- the exchange is an equivalence

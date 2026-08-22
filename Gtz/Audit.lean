@@ -41069,8 +41069,6 @@ and the primitive tie package. -/
 #print axioms Gtz.prod_pairWeight_pos
 #print axioms Gtz.exists_partner_isTie_sq_det_chartGap_le
 #print axioms Gtz.not_isTie_of_lowSide_empty_selfDual
-#print axioms Gtz.not_isTie_eightFour_of_lowSide_empty
-#print axioms Gtz.not_isTie_sixThree_of_lowSide_empty
 #print axioms Gtz.dependencyMap
 #print axioms Gtz.dependencyMap_surjective
 #print axioms Gtz.coDependencyMap
