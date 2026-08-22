@@ -77,6 +77,7 @@ atoms (`Gtz.card_livePlane_le_three_of_kOne` records the same contrast), so all 
 outside atoms read `nu` at zero there and the straddle has no witness at all.]
 -/
 import Gtz.Wave.KOneRealIngredient
+import Gtz.Wave.CorankStratumCollapse
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -512,6 +513,40 @@ theorem kOne_transverseThreat_weight_cap (D : WeightedDesign m 3)
       mul_le_mul_of_nonneg_right (min_le_right _ _) (by positivity)
     nlinarith [h1, h2]
   nlinarith [hledger, hfloor, hpartial, hlow, hmin]
+
+/-! ## Part 7 — the boundary of the stratum
+
+`K1` is the locus `q_yz = 0` inside the corank-one locus, so it has exactly two
+boundaries.  A live READING can vanish, and a live minor `q_yx` or `q_zx` can vanish.
+The first is the unit-atom funnel and closes here.  The second raises the corank to
+two, which is the CORNER, a different stratum with all three minors zero; the
+trichotomy `Gtz.tripleStratum_trichotomy` forbids the intermediate count of exactly
+two at an all-heavy dominating triple, so nothing lies between.  The `K0` side is not
+a boundary at all: `q_yz = 0` is the defining equation of the stratum. -/
+
+/-- **A VANISHING LIVE READING IS A UNIT ATOM.**  Immediate from the live leverage
+identity: the leverage excess of one live atom is a positive multiple of the
+OPPOSITE squared reading. -/
+theorem pairAnchor_leverage_eq_one_of_reading_zero {gy gz w : Fin 3 → ℝ}
+    (hanchor : (atomMatrix gy + atomMatrix gz) *ᵥ w = w)
+    (hunit : w ⬝ᵥ w = 1) (hbz : gz ⬝ᵥ w = 0) :
+    leverageOf gy = 1 := by
+  have hid := pairAnchor_leverage_sub_one hanchor hunit
+  rw [hbz] at hid
+  simp only [ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, mul_zero] at hid
+  linarith
+
+/-- **THE `K1` BOUNDARY IS CLOSED.**  A `(6,3)` tie whose anchored pair loses a live
+reading carries a parallel pair.  So the wall at which `K1` would degenerate toward
+the corner is the unit-atom funnel, which
+`Gtz.hasParallelPair_of_isTie_sixThree_of_unitAtom` already closed, and the `K1` lane
+may work in the interior without a side hypothesis. -/
+theorem hasParallelPair_of_isTie_of_kOne_reading_zero (D : WeightedDesign 6 3)
+    (htie : IsTie D) {y z : Fin 6} {w : Fin 3 → ℝ} (hunit : w ⬝ᵥ w = 1)
+    (hanchor : (atomMatrix (D.atom y) + atomMatrix (D.atom z)) *ᵥ w = w)
+    (hbz : D.atom z ⬝ᵥ w = 0) : HasParallelPair D :=
+  hasParallelPair_of_isTie_sixThree_of_unitAtom D htie y
+    (pairAnchor_leverage_eq_one_of_reading_zero hanchor hunit hbz)
 
 /-! ## Part 6 — the field contrast
 
