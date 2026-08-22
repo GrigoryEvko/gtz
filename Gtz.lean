@@ -2813,6 +2813,7 @@ import Gtz.Wave.ThreeTripleFamilyClosure
 import Gtz.Wave.DualityMonotone
 import Gtz.Wave.DualityWeightBound
 import Gtz.Wave.GapDeterminantWindow
+import Gtz.Wave.DualityScalarCeiling
 import Gtz.Wave.DoubleDoubleFamilyClosure
 import Gtz.Wave.ZigzagFamilyClosure
 import Gtz.Wave.TwinPairsFamilyClosure
@@ -6881,6 +6882,7 @@ import Gtz.Wave.PrimitiveTieSharpTransport
 import Gtz.Wave.TotalGapSpectralFloor
 import Gtz.Wave.KOneComplexFeasibility
 import Gtz.Wave.KOneRealIngredient
+import Gtz.Wave.KOneStraddle
 import Gtz.Wave.OffPairMomentProducer
 import Gtz.Wave.PairProbeAggregate
 import Gtz.Wave.PairProducerBlindSpot
@@ -6892,3 +6894,4 @@ import Gtz.Wave.K4StarCensus
 import Gtz.Wave.DoubledCriterionRefutation
 import Gtz.Wave.ComplementarySandwich
 import Gtz.Wave.SelfDualCocircuitExchange
+import Gtz.Wave.CornerCoweightCeiling

@@ -649,6 +649,7 @@ import Gtz.Wave.ThreeTripleFamilyClosure
 import Gtz.Wave.DualityMonotone
 import Gtz.Wave.DualityWeightBound
 import Gtz.Wave.GapDeterminantWindow
+import Gtz.Wave.DualityScalarCeiling
 import Gtz.Wave.DoubleDoubleFamilyClosure
 import Gtz.Wave.ZigzagFamilyClosure
 import Gtz.Wave.TwinPairsFamilyClosure
@@ -1516,6 +1517,7 @@ import Gtz.Wave.TotalGapSpectralFloor
 import Gtz.Wave.CoReadingDowndate
 import Gtz.Wave.KOneComplexFeasibility
 import Gtz.Wave.KOneRealIngredient
+import Gtz.Wave.KOneStraddle
 import Gtz.Wave.OffPairMomentProducer
 import Gtz.Wave.PairProbeAggregate
 import Gtz.Wave.PairProducerBlindSpot
@@ -1523,6 +1525,7 @@ import Gtz.Wave.ComplementaryStraddle
 import Gtz.Wave.PeakSelectionLaw
 import Gtz.Wave.DoubledCriterionRefutation
 import Gtz.Wave.ComplementarySandwich
+import Gtz.Wave.CornerCoweightCeiling
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -40516,6 +40519,24 @@ and the primitive tie package. -/
 #print axioms Gtz.card_nullPlane_le_three_of_kOne
 #print axioms Gtz.card_nullPlane_others_le_two_of_kOne
 #print axioms Gtz.kOne_realIngredient_contrast
+-- Gtz/Wave/KOneStraddle.lean
+#print axioms Gtz.pairAnchor_leverage_sub_one
+#print axioms Gtz.kOne_live_leverage_gt_one
+#print axioms Gtz.kOne_live_leverage_gt_one_mirror
+#print axioms Gtz.crossNullForm
+#print axioms Gtz.crossNullForm_transpose
+#print axioms Gtz.crossNullForm_apply
+#print axioms Gtz.crossNullForm_ne_zero
+#print axioms Gtz.kOne_outside_mixed_mass
+#print axioms Gtz.kOne_crossNullForm_inside
+#print axioms Gtz.kOne_exists_outside_crossNull_ne_zero
+#print axioms Gtz.kOne_straddle
+#print axioms Gtz.kOne_card_onPlane_outside_le_one
+#print axioms Gtz.kOne_gapForm_nonneg_of_dominates
+#print axioms Gtz.kOne_nullProbe_pair_floor
+#print axioms Gtz.kOne_transverseProbe_pair_floor
+#print axioms Gtz.kOne_transverseThreat_weight_cap
+#print axioms Gtz.kOne_straddle_field_contrast
 -- Gtz/Wave/OffPairMomentProducer.lean
 #print axioms Gtz.tripleGapDet_repeat_right_pairMinor
 #print axioms Gtz.tripleGapDet_swap_left
@@ -40924,6 +40945,15 @@ and the primitive tie package. -/
 #print axioms Gtz.gtzWeightedAll_three_of_sum_leverage_lt
 #print axioms Gtz.sum_leverage_of_uniform
 
+-- Gtz/Wave/DualityScalarCeiling.lean -- the duality scalar, its reciprocal law across
+-- the sharp involution, and its ceiling built from the leverage total alone
+#print axioms Gtz.dualityScalar_pos
+#print axioms Gtz.dualityScalar_mul_dualityScalar_naimarkSharpDesign
+#print axioms Gtz.hingeHoldsAtSize_six_three_of_dualityScalar_lt_one
+#print axioms Gtz.dualityScalar_of_uniform
+#print axioms Gtz.dualityScalar_le_pow_sum_leverage
+#print axioms Gtz.dualityScalar_lt_one_of_sum_leverage_lt
+
 
 -- Gtz/Wave/StratumFieldCensus.lean : the field ledger of the (6,3) strata
 #print axioms Gtz.finrank_lt_complexQuadReading
@@ -40985,3 +41015,31 @@ and the primitive tie package. -/
 #print axioms Gtz.eightFour_allHeavy_or_exists_unitAtom
 #print axioms Gtz.thresholdCell_dim_sym_rank_four
 #print axioms Gtz.bandCells_below_dim_sym_rank_four
+
+-- Gtz/Wave/CornerCoweightCeiling.lean -- the co-weight system of a corank-two
+-- corner in outside coordinates, its ceiling, the compatibility scalar, and the
+-- proof that the background floor and the weight ceiling never pinch
+#print axioms Gtz.dotProduct_symm_mulVec_comm
+#print axioms Gtz.transpose_adjugate_subsetSum
+#print axioms Gtz.outsideCoord_eq_outsideDual
+#print axioms Gtz.outsideCoord_atom
+#print axioms Gtz.outsideDual_atomMatrix
+#print axioms Gtz.outsideDual_smul_atomMatrix
+#print axioms Gtz.outsideDual_sum_atomMatrix
+#print axioms Gtz.outside_block_collapse
+#print axioms Gtz.corner_coweight_reading
+#print axioms Gtz.cornerPairForm_eq
+#print axioms Gtz.corner_coweight_pairForm
+#print axioms Gtz.corner_coweight_isolate
+#print axioms Gtz.corner_gapScale_ceiling
+#print axioms Gtz.corner_gapScale_ceiling_pos
+#print axioms Gtz.corner_gapScale_window_isolating
+#print axioms Gtz.sum_outsideCoord_sq
+#print axioms Gtz.corner_coweight_moment
+#print axioms Gtz.corner_coweight_moment_of_det_ne_zero
+#print axioms Gtz.sum_weight_add_compl
+#print axioms Gtz.corner_coweight_traceLaw
+#print axioms Gtz.corner_pincer_gap
+#print axioms Gtz.corner_pincer_void
+#print axioms Gtz.corner_isolating_lt_backgroundReading
+#print axioms Gtz.exists_inside_reading_ge
