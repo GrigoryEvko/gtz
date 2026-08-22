@@ -1532,6 +1532,7 @@ import Gtz.Wave.CornerCoweightCeiling
 import Gtz.Wave.CardinalityLadder
 import Gtz.Wave.TightBalanceWindow
 import Gtz.Wave.KFourChartDesignBridge
+import Gtz.Wave.PrimitiveDualityHalving
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -41317,3 +41318,9 @@ and the primitive tie package. -/
 #print axioms Gtz.tightBalance_sixThree
 #print axioms Gtz.tightWindow_sixThree
 #print axioms Gtz.exists_tightWindow_sixThree_of_isTie
+
+-- Gtz/Wave/PrimitiveDualityHalving.lean: the duality halving restricted to the
+-- primitive stratum, where the hinge lives.
+#print axioms Gtz.exists_partner_isPrimitiveDesign_isTie_sq_det_chartGap_le_sixThree
+#print axioms Gtz.lt_sq_det_chartGap_of_hingeHoldsAtSize_six_three
+#print axioms Gtz.hingeHoldsAtSize_six_three_iff_lt_sq_det_chartGap

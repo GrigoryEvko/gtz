@@ -6900,3 +6900,4 @@ import Gtz.Wave.CardinalityLadder
 import Gtz.Wave.KFourChartDesignBridge
 import Gtz.Complex.SpikeTieLadder
 import Gtz.Wave.TightBalanceWindow
+import Gtz.Wave.PrimitiveDualityHalving
