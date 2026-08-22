@@ -3705,6 +3705,7 @@ import Gtz.Wave.PluckerEnergySupply
 -- The heavy pivot is the false ingredient of the plane route: the foil in
 -- fifths, the refutation, and the gap between the plane test and the cover
 -- test at a pivot.
+import Gtz.Wave.HChartSynthesis
 import Gtz.Wave.HeavyPivotFoil
 
 -- The plane test cannot be part of the selection: a second exact foil over

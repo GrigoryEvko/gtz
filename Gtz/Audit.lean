@@ -847,6 +847,7 @@ import Gtz.Wave.PluckerCertificate
 import Gtz.Wave.QuadCoverSelection
 import Gtz.Wave.QuadDropSign
 import Gtz.Wave.PluckerEnergySupply
+import Gtz.Wave.HChartSynthesis
 import Gtz.Wave.HeavyPivotFoil
 import Gtz.Wave.PlaneRouteFoil
 import Gtz.Wave.PlaneMarginTarget
@@ -40850,3 +40851,16 @@ and the primitive tie package. -/
 #print axioms Gtz.axisDouble_dominates
 #print axioms Gtz.axisDouble_pairProducer_silent
 #print axioms Gtz.pairProducer_not_complete
+
+
+-- Gtz/Wave/HChartSynthesis.lean -- the realisability map: the trace floor at a
+-- subset that is not strict, and the equal-reading pinning k/(m-1)
+#print axioms Gtz.abs_apply_le_sqrt_mul_sqrt_of_posSemidef
+#print axioms Gtz.one_le_trace_of_not_posDef_one_sub
+#print axioms Gtz.posSemidef_coReadingMatrix
+#print axioms Gtz.one_le_sum_totalGapReading_of_not_posDef
+#print axioms Gtz.one_le_sum_totalGapReading_triple_of_isTie
+#print axioms Gtz.sub_one_mul_totalGapReading_eq_rank_of_forall_eq
+#print axioms Gtz.totalGapReading_eq_rank_div_of_forall_eq
+#print axioms Gtz.totalGapReading_eq_three_div_five_of_forall_eq
+#print axioms Gtz.totalGapReading_eq_four_div_nine_of_forall_eq
