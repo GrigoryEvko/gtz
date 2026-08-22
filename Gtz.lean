@@ -2811,6 +2811,7 @@ import Gtz.Wave.TridentFamilyClosure
 import Gtz.Wave.FivePathFamilyClosure
 import Gtz.Wave.ThreeTripleFamilyClosure
 import Gtz.Wave.DualityMonotone
+import Gtz.Wave.DualityWeightBound
 import Gtz.Wave.DoubleDoubleFamilyClosure
 import Gtz.Wave.ZigzagFamilyClosure
 import Gtz.Wave.TwinPairsFamilyClosure

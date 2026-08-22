@@ -647,6 +647,7 @@ import Gtz.Wave.TridentFamilyClosure
 import Gtz.Wave.FivePathFamilyClosure
 import Gtz.Wave.ThreeTripleFamilyClosure
 import Gtz.Wave.DualityMonotone
+import Gtz.Wave.DualityWeightBound
 import Gtz.Wave.DoubleDoubleFamilyClosure
 import Gtz.Wave.ZigzagFamilyClosure
 import Gtz.Wave.TwinPairsFamilyClosure
@@ -40899,6 +40900,17 @@ and the primitive tie package. -/
 #print axioms Gtz.det_chartGapOfDesign_eq
 #print axioms Gtz.prod_weight_mul_det_totalGap_mul_det_totalGap_naimarkSharpDesign
 #print axioms Gtz.hingeHoldsAtSize_six_three_of_sq_det_totalGap_lt
+
+-- Gtz/Wave/DualityWeightBound.lean -- the weight factor of the duality scalar, and
+-- the weight-free form of the reduction: det (total gap) < 125 at every primitive
+-- (6,3) tie carries all of rank three
+#print axioms Gtz.prod_erase_weight_le_pow
+#print axioms Gtz.pow_mul_prod_weight_le_prod_coWeight
+#print axioms Gtz.pow_mul_prod_weight_eq_prod_coWeight_of_uniform
+#print axioms Gtz.det_totalGap_of_uniform
+#print axioms Gtz.hingeHoldsAtSize_six_three_of_sq_det_totalGap_lt_pow
+#print axioms Gtz.hingeHoldsAtSize_six_three_of_det_totalGap_lt
+#print axioms Gtz.gtzWeightedAll_three_of_det_totalGap_lt
 
 
 -- Gtz/Wave/StratumFieldCensus.lean : the field ledger of the (6,3) strata
