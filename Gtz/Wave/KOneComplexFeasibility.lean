@@ -29,24 +29,30 @@ here, and EVERY ONE OF THEM IS `K1`:
 So `Gtz.complexHingeSix_every_dominator_isKOne` holds: the complex witness carries
 a `K1` dominator, carries no `K0` dominator and carries no corner dominator.
 
-## What this forbids
+## What is new here, and what is not
 
-`Gtz.ComplexHasKOneDominator` is `Gtz.complexPairGapMinor` in exactly the shape the
-real stratum uses, with `p_cd ^ 2` read as `<g_c,g_d> <g_d,g_c>`.  Every real
-instrument of the `K1` arm — the leverage floor `A > 1`, the sharp weight cap
-`A (t_y b_z ^ 2 + t_z b_y ^ 2) <= 1`, the erased weight cap `t_x [xyz] ^ 2 <= A`,
-the strict bracket floor `[xyz] ^ 2 > A`, the wedge ceiling, the bracket budget,
-the strong-pair count of `Gtz/Wave/ElliptopeTrichotomy.lean` and the whole
-trichotomy — is FIELD-BLIND, so it admits `Gtz.complexHingeSixDesign` as a feasible
-point and CANNOT empty `K1`.
+That every proof of the hinge must consume realness is two weeks old: it is the
+standing field discipline of `Gtz/Complex/ComplexHingeRefutation.lean`, which
+already refutes `Gtz.ComplexHingeHoldsAtSize 6 3` at this same design.  NOTHING
+about that doctrine is claimed here.
 
-  **`Gtz.not_complexKOneStratumEmpty_six_three`: the sentence "a primitive `(6,3)`
-  tie has no `K1` dominator" is FALSE over `ℂ`.  Any proof of it over `ℝ` must
-  consume realness.**
+What is new is the CENSUS.  `Gtz.ComplexHasKOneDominator` is not the hinge: it is a
+STRATUM sentence, and the doctrine does not decide it.  Had the witness carried a
+`K0` dominator or a corner dominator, a field-blind proof that the `K1` stratum is
+empty would still have been possible, and it would have been real progress —
+it would have cut the open cell down to `K0` and the corner.  The census computed
+here closes that door:
 
-This is the sharpest form of the campaign's field discipline yet recorded, because
-`K1` is not merely reachable over `ℂ` — over `ℂ` it is the ONLY reachable stratum
-at the target cell.
+  **every dominating triple of `Gtz.complexHingeSixDesign` is `K1`, and it carries
+  no `K0` dominator and no corner dominator.**
+
+So `Gtz.not_complexKOneStratumEmpty_six_three` retires, specifically and at this
+stratum, the four-fact collision that `Gtz/Wave/KOneAnchor.lean`,
+`Gtz/Wave/KOneBracketLedger.lean`, `Gtz/Wave/KOneNormalForm.lean` and
+`Gtz/Wave/KOneTransverse.lean` were built to close — the leverage floor `A > 1`,
+the sharp weight cap, the erased weight cap and the strict bracket floor.  Every
+one of them holds at this witness, and the erased weight cap holds with EQUALITY.
+No combination of them can empty `K1`.
 
 ## Where the realness must enter
 

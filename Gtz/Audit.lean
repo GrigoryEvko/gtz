@@ -40532,6 +40532,8 @@ and the primitive tie package. -/
 #print axioms Gtz.pairProducer_le_of_no_dominating_triple
 #print axioms Gtz.pairProducer_le_of_isTie
 #print axioms Gtz.tetraDesign_pairProducer_tight
+#print axioms Gtz.leverageSub_mul_tripleGapDet_le
+#print axioms Gtz.exists_dominating_triple_of_sharpPairProducer
 -- Gtz/Wave/PairProbeAggregate.lean
 #print axioms Gtz.gapForm_eq_readings_sub_normSq
 #print axioms Gtz.gapForm_triple_eq

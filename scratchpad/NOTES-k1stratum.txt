@@ -1,0 +1,193 @@
+R1.b — THE K1 STRATUM, AND A PRODUCER FOR THE MAIN CELL (2026-08-22)
+====================================================================
+
+K1-A. THE CENSUS OF THE COMPLEX WITNESS'S DOMINATORS
+------------------------------------------------------
+FRAMING, CORRECTED.  "Every proof of the hinge must consume realness" is the
+standing two-week-old field discipline and is NOT claimed here.  What was open is
+the STRATUM question: the doctrine does not say which stratum the complex witness
+occupies, and if the witness had carried a K0 or a corner dominator then a
+field-blind proof that K1 is empty would still have been possible and would have
+cut the open cell to K0 and the corner.  The census below closes that door.
+The campaign's own complex witness `Gtz.complexHingeSixDesign`
+(Gtz/Complex/ComplexHingeRefutation.lean) is a primitive complex (6,3) tie, and
+EVERY ONE of its dominating triples is K1.  Measured at 512 bits
+(scratchpad/k1complex/verify2.jl, domination decided by the seven principal
+minors, cross-checked against eigenvalues, Parseval residual 1.5e-154):
+
+  leverages          2, 2, 2, 2, 5/2, 25       -- ALL HEAVY
+  vanishing minors   Q(2,3) = Q(2,4) = Q(3,4) = 0     (Lean labels)
+  positive minors    Q(c,5) = 24 four times, 36 once
+  dominating triples {2,3,5}, {2,4,5}, {3,4,5} -- exactly three
+  each gap spectrum  (0, 2, 24) or (0, 5/2, 24) -- corank exactly ONE
+  each has exactly ONE vanishing inside minor  -- K1
+
+So over C the K1 stratum is not merely inhabited at the target cell: it is the
+ONLY inhabited stratum.  There is no K0 dominator and no corner dominator.
+
+LANDED: Gtz/Wave/KOneComplexFeasibility.lean, 13 theorems, standard axioms.
+  complexHingeSix_spike_mem_of_dominates       a dominator contains the spike
+  complexHingeSix_planeMinor_eq_zero_of_dominates   its other pair minor is 0
+  complexHingeSix_minor_spike_pos              the two minors through the spike
+  complexHingeSix_every_dominator_isKOne       the census, as one theorem
+  not_complexKOneStratumEmpty_six_three        THE NO-GO
+
+CONSEQUENCE.  "A primitive (6,3) tie has no K1 dominator" is FALSE over C.  Every
+field-blind instrument admits the witness as a feasible point, so no field-blind
+instrument can empty K1.  I verified the whole landed K1 collision AT the witness:
+
+  A = l_y+l_z-1 = 3 > 1                       kOne_two_lt_leverageSum   HOLDS
+  min(t_y,t_z) A = 48/55 <= 1                 kOne_sharp_weight_cap     HOLDS
+  [xyz]^2 = 75 > 3 = A                        kOne_bracket_gt_wedge     HOLDS
+  t_x [xyz]^2 = 3 = A                         kOne_erased_weight_cap    HOLDS, TIGHT
+  crossNormSq(y,z) = 3 <= 75                  wedge ceiling             HOLDS
+  sum l_c = 71/2 >= 9, sum 1/l_c = 61/25 < 4  leverage laws             HOLD
+
+One of them holds with EQUALITY.  The four-fact collision of fork 31 and fork 45
+is therefore exhausted, and so is every other field-blind K1 law.  DO NOT SPEND
+ANOTHER ROUND ON A FIELD-BLIND K1 INSTRUMENT.
+
+K1-B. WHERE REALNESS ENTERS, AND WHAT IT BUYS SO FAR
+-----------------------------------------------------
+The witness shows its own real obstruction: five of its six atoms are coplanar
+and its sixth is orthogonal to the other five.  Over R,
+`Gtz.card_coplanar_le_three_of_isPrimitiveDesign_of_isTie` caps a plane at THREE
+atoms, and that cap is a stress statement whose content is
+dim Sym_3(R) = 6 against dim Herm_3(C) = 9.
+
+LANDED: Gtz/Wave/KOneRealIngredient.lean, 10 theorems, standard axioms.
+  card_orthogonal_le_three_of_isPrimitiveDesign_of_isTie
+  not_orthogonal_to_all_others_of_isPrimitiveDesign_of_isTie   NO SPIKE
+  card_livePlane_le_three_of_kOne      at most ONE further atom in the live plane
+  card_nullPlane_others_le_two_of_kOne at most TWO further atoms blind to w
+  kOne_realIngredient_contrast         the real cap and the complex breach, paired
+
+These are the first K1 laws in the campaign that are NOT field-blind.
+
+K1-C. NEW MATHEMATICS FOR THE MAIN CELL: THE OFF-PAIR MOMENT
+-------------------------------------------------------------
+Every campaign aggregate over the third Sylvester minor runs over ALL labels and
+is a no-go.  The total over the labels OUTSIDE a pair is different, because the
+two pair labels contribute repeated-atom minors, which are pair quantities:
+
+  sum_{e not in {y,z}} t_e det(gap of {y,z,e})
+      = 2 (t_y + t_z) Q_yz + t_y x_z + t_z x_y - x_y - x_z
+
+(Gtz.sum_offPair_weight_mul_tripleGapDet; measured to 2.7e-11 over 200000 random
+designs of rank three, sizes four to seven).  The pair minor carries a POSITIVE
+coefficient, which is exactly why this aggregate produces where the total does
+not.  A weighted average is at most its largest member, so a positive right side
+hands over a third label with strictly positive triple minor, and Sylvester's
+criterion (upgraded from three leading minors to all seven by Sylvester-Jacobi at
+each pair slot) turns that into DOMINATION.
+
+  THE PAIR PRODUCER (Gtz.exists_dominating_triple_of_pairProducer):
+     1 < l_y   and   x_y + x_z  <  2 (t_y+t_z) Q_yz + t_y x_z + t_z x_y
+        ==>  some triple through {y,z} DOMINATES.
+
+  It is SHARP at the regular tetrahedron: the two sides are equal there, at every
+  pair (Gtz.tetraDesign_pairProducer_tight).  The tetrahedron is the extremal
+  (4,3) tie, so no constant improvement is possible.
+
+  The admissibility of the pair is free: the firing inequality forces Q_yz > 0
+  (Gtz.pairGapMinor_pos_of_pairProducer).
+
+  CONTRAPOSITIVE (Gtz.pairProducer_le_of_no_dominating_triple): a design with no
+  dominating triple obeys, at EVERY ordered pair,
+     2 (t_y+t_z) Q_yz + t_y x_z + t_z x_y  <=  x_y + x_z .
+  At (6,3) that is thirty scalar inequalities on a counterexample, at the level of
+  a PAIR, with the weights present.  The campaign had no such system.
+
+COVERAGE, MEASURED (scratchpad/k1complex/producer.jl, producer3.jl):
+  bare producer                            95.3 percent of all-heavy (6,3)
+  with the Sylvester discard sharpening    99.78 percent
+  soundness violations, ~100000 firings    ZERO   (each firing confirmed against
+                                                   a strictly dominating triple)
+  adversarial descent on the score         -1.6   (so no constant closes the gap)
+
+IT IS NOT A 100 PERCENT LAW AND MUST NOT BE QUOTED AS ONE.  The obstruction is
+structural, not a tuning failure: the average of the four completing minors can be
+nonpositive while one of them is positive.
+
+K1-D. WHY THE AVERAGING METHOD CANNOT REACH 100 PERCENT (derived, not sampled)
+------------------------------------------------------------------------------
+Write D_yze = g_e' V g_e - Q_yz with
+  V = Q_yz I - x_y g_z g_z' + p_yz (g_y g_z' + g_z g_y') - x_z g_y g_y' .
+Parseval determines sum_e t_e g_e' P g_e = tr P for EVERY symmetric P and nothing
+else: the second moment sum_e t_e (g_e' P g_e)^2 is not a function of Parseval.
+So the ONLY aggregates of D over the third label available are the weighted
+average and its restrictions to subsets, and the sharpest restriction is the
+Sylvester discard already used.  Aggregating over the PAIR as well is blocked
+too: every pair-weighting reduces to the third moment sum_{y != z} t_y^2 t_z Q_yz,
+which Parseval does not determine.  The two-free-label aggregate over
+sum_{e,f} t_e t_f D_yef IS computable (it equals -l_y - 1) but its diagonal terms
+e = f require sum_e t_e^2 Q_ye, which again Parseval does not determine.
+  => TO BEAT 99.78 PERCENT A LANE MUST LEAVE THE FIRST-MOMENT METHOD.
+
+K1-E. THE PAIR-PROBE AGGREGATE AND THE COVERING (also landed)
+---------------------------------------------------------------
+The same peeling done on the QUADRATIC FORM rather than the determinant is
+hypothesis-free at every rank and size:
+
+  sum_{e not in {y,z}} t_e p'(S_{y,z,e} - 1)p
+      = (1 - 2t_y - t_z) <g_y,p>^2 + (1 - t_y - 2t_z) <g_z,p>^2 + (t_y+t_z)(p.p)
+
+(Gtz.sum_offPair_weight_mul_gapForm).  Read at the null direction of an anchored
+pair it reproduces the landed Gtz.kOne_outside_null_mass exactly, so it is that
+ledger with the anchor removed and the probe made arbitrary.
+
+Consequences landed in Gtz/Wave/PairProbeAggregate.lean (19 theorems):
+  exists_pair_lightSum        of any four labels one disjoint pair has weight
+                              total at most one half (the four weights total 1)
+  sixThree_fourCones_cover    at (6,3) the FOUR cones through a fixed light pair
+                              already cover every nonzero probe, with margin
+                              (t_y+t_z)/(1 - t_y - t_z)
+  pairAnchor_gapForm_shadow   THE SHADOW COLLAPSE: at an anchored pair and a
+                              blind third atom the gap form does not read the
+                              anchor component of the probe at all, so domination
+                              is a question about w^perp alone
+  dominates_of_planeCover     a PRODUCER on the anchored stratum
+  exists_anchorReading_one_le at every anchored pair some atom OUTSIDE the pair
+                              reads the anchor with square at least ONE.  This is
+                              Gtz.kOne_exists_strict_refusal made quantitative.
+
+WARNING, EARNED THE HARD WAY.  The covering is strictly weaker than the selection
+and no amount of sharpening closes that: with B symmetric and g_1, g_2 vectors,
+max_i (B + g_i g_i') can be strictly positive at every nonzero probe while neither
+B + g_i g_i' is positive semidefinite -- take B = -1 and g_1, g_2 twice the two
+coordinate axes at rank two.  Any lane reading the covering must supply the
+selection separately.
+
+K1-F. A NUMERICAL TRAP, CAUGHT
+-------------------------------
+The first adjudication of the complex witness used a Jacobi sweep whose rotation
+angle degenerates when the two diagonal entries agree (sign(0) = 0 kills the
+45-degree rotation).  It reported smallest eigenvalue +1 where the truth is 0,
+and would have produced a false "strictly dominating triple at a tie".  FIX:
+decide domination by the seven principal minors, never by an eigenvalue routine,
+whenever the minors are available.  Both scripts now do.
+
+K1-G. WHAT IS STILL OPEN
+-------------------------
+(a) K1 emptiness at (6,3) over R.  It needs a real ingredient.  The two plane caps
+    of K1-B are real but not yet enough: they cap occupancy, and the stratum's
+    fight is the sixteen avoiding refusals of Gtz.kOne_isTie_iff_avoidingRefusals.
+(b) The 0.22 percent the pair producer misses.  By K1-D it needs a method beyond
+    first moments of the atom measure -- the wedge (level two) and volume (level
+    three) Parseval laws are the obvious next currency, and the diagonal-term
+    obstruction above says exactly which sum has to be supplied from outside.
+(c) The rank-two entry.  Gtz.planarCompressionDesign makes every plane shadow a
+    rank-two design, and Gtz.gtz_rank_two is real-only.  The shadow collapse of
+    K1-E turns an anchored triple into a rank-two question exactly.  Nobody has
+    yet built the lift that turns a dominating SHADOW pair into a dominating
+    SPACE triple, and that lift is the natural place for realness to enter the
+    main cell.
+
+FILES
+------
+scratchpad/k1complex/verify2.jl    512-bit adjudication of the complex witness
+scratchpad/k1complex/aggregate.jl  the probe aggregate, the anchored kernel law
+                                   and the shadow collapse, all checked
+scratchpad/k1complex/producer.jl   the off-pair moment and the base producer
+scratchpad/k1complex/producer2.jl  the Sylvester-discard sharpening
+scratchpad/k1complex/producer3.jl  optimal discard, census and adversarial descent
