@@ -40664,3 +40664,37 @@ and the primitive tie package. -/
 #print axioms Gtz.signedVolumeLaw_weights
 #print axioms Gtz.corner_signedVolume_eq_zero
 #print axioms Gtz.corner_signedLadder
+
+-- Gtz/Wave/AbundantCoveringLaw.lean
+#print axioms Gtz.atomMatrix_quadForm
+#print axioms Gtz.subsetSum_quadForm'
+#print axioms Gtz.gap_quadForm
+#print axioms Gtz.gap_transpose
+#print axioms Gtz.dominates_iff_forall_probe
+#print axioms Gtz.sum_weight_mul_sq_atom_dotProduct
+#print axioms Gtz.subsetSum_sub_one_eq_sum_indicator
+#print axioms Gtz.sum_gap_over_family
+#print axioms Gtz.posSemidef_sum_gap_of_covering
+#print axioms Gtz.exists_mem_family_gap_quadForm_nonneg
+#print axioms Gtz.sum_le_sum_of_maximalSelection
+#print axioms Gtz.exists_maximalSelection
+#print axioms Gtz.maxWeight
+#print axioms Gtz.le_maxWeight
+#print axioms Gtz.maxWeight_pos
+#print axioms Gtz.maxWeight_le_one
+#print axioms Gtz.coveringConstant
+#print axioms Gtz.coveringConstant_le_inv_maxWeight
+#print axioms Gtz.coveringConstant_le_rank
+#print axioms Gtz.coveringConstant_pos
+#print axioms Gtz.coveringConstant_nonneg
+#print axioms Gtz.one_le_coveringConstant
+#print axioms Gtz.one_lt_coveringConstant
+#print axioms Gtz.exists_selection_quadForm_ge
+#print axioms Gtz.exists_selection_gap_quadForm_ge
+#print axioms Gtz.exists_selection_gap_quadForm_pos
+#print axioms Gtz.coveringFamily_covers
+#print axioms Gtz.gtzWeighted_iff_exists_uniform_selection
+#print axioms Gtz.exists_selection_leverage_ge
+#print axioms Gtz.exists_selection_trace_gap_pos
+#print axioms Gtz.coveringConstant_le_rank_sharp
+#print axioms Gtz.coveringConstant_le_inv_maxWeight_sharp
