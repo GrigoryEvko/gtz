@@ -77,6 +77,7 @@ sides read `2 (y·y)`.]
 -/
 import Gtz.Wave.SubsetDeflationBound
 import Gtz.Quantitative.WindowPolarity
+import Gtz.Wave.FunnelSecondInvariantFloor
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -799,5 +800,152 @@ theorem gtzWeighted_sixThree_of_signedTotals
   intro D
   obtain ⟨C, hcard, htrace, hpair, hvolume⟩ := hcover D
   exact ⟨C, hcard, dominates_of_signedTotals_pos D C htrace hpair hvolume⟩
+
+/-! ## Part 9 — the SEMIdefinite criterion, and the cell as three inequalities
+
+`Gtz.gtzWeighted_sixThree_of_signedTotals` has a hypothesis that is FALSE at the
+known `(6,3)` ties: a tie has no strictly dominating triple, so no triple of it
+has three strictly positive totals.  The route needs the SEMIdefinite criterion.
+
+Forward is landed twice already — `Gtz.trace_nonneg_of_posSemidef` and
+`Gtz.secondInvariantOfThree_nonneg_of_posSemidef` — and backward is one shift:
+for every `eps > 0` the invariants of `M + eps·1` are strictly positive whenever
+those of `M` are nonnegative, and a form that beats `-eps·|x|²` at every `eps` is
+positive semidefinite. -/
+
+/-- The second invariant of a shifted form. -/
+theorem secondInvariantOfThree_add_smul_one (form : Matrix (Fin 3) (Fin 3) ℝ) (shift : ℝ) :
+    secondInvariantOfThree (form + shift • (1 : Matrix (Fin 3) (Fin 3) ℝ))
+      = secondInvariantOfThree form + 2 * shift * Matrix.trace form + 3 * shift ^ 2 := by
+  simp only [secondInvariantOfThree, Matrix.trace_fin_three, Matrix.add_apply,
+    Matrix.smul_apply, Matrix.one_fin_three, smul_eq_mul, Matrix.cons_val', Matrix.cons_val_zero,
+    Matrix.cons_val_one, Matrix.head_cons, Matrix.cons_val_two, Matrix.tail_cons,
+    Matrix.empty_val', Matrix.cons_val_fin_one, Matrix.head_fin_const, Matrix.of_apply]
+  ring
+
+/-- The trace of a shifted form. -/
+theorem trace_add_smul_one_fin_three (form : Matrix (Fin 3) (Fin 3) ℝ) (shift : ℝ) :
+    Matrix.trace (form + shift • (1 : Matrix (Fin 3) (Fin 3) ℝ))
+      = Matrix.trace form + 3 * shift := by
+  simp only [Matrix.trace_fin_three, Matrix.add_apply, Matrix.smul_apply, Matrix.one_fin_three,
+    smul_eq_mul, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
+    Matrix.cons_val_two, Matrix.tail_cons, Matrix.empty_val', Matrix.cons_val_fin_one,
+    Matrix.head_fin_const, Matrix.of_apply]
+  ring
+
+/-- The determinant of a shifted form is the characteristic cubic. -/
+theorem det_add_smul_one_fin_three (form : Matrix (Fin 3) (Fin 3) ℝ) (shift : ℝ) :
+    (form + shift • (1 : Matrix (Fin 3) (Fin 3) ℝ)).det
+      = form.det + shift * secondInvariantOfThree form
+        + shift ^ 2 * Matrix.trace form + shift ^ 3 := by
+  simp only [Matrix.det_fin_three, secondInvariantOfThree, Matrix.trace_fin_three,
+    Matrix.add_apply, Matrix.smul_apply, Matrix.one_fin_three, smul_eq_mul, Matrix.cons_val',
+    Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, Matrix.cons_val_two,
+    Matrix.tail_cons, Matrix.empty_val', Matrix.cons_val_fin_one, Matrix.head_fin_const,
+    Matrix.of_apply]
+  ring
+
+-- #DUPLICATION (2026-08-22, verified by read): the same criterion is landed as
+-- `Gtz.posSemidef_of_invariants_nonneg` (Gtz/Wave/PencilTraceLaw.lean:187) in the
+-- `pairMinorSum` vocabulary, proved through the eigenvalues.  That module is not
+-- on this file's import path.  This copy is stated in `secondInvariantOfThree`,
+-- which is the vocabulary `Gtz.posDef_of_trace_pos_of_secondInvariant_pos_of_det_pos`
+-- speaks, and it is proved by a SHIFT rather than by the spectral theorem.
+/-- **THE SEMIDEFINITE INVARIANT CRITERION.**  A symmetric three by three form
+whose trace, second invariant and determinant are all NONNEGATIVE is positive
+semidefinite. -/
+theorem posSemidef_of_secondInvariant_nonneg {form : Matrix (Fin 3) (Fin 3) ℝ}
+    (hsymm : formᵀ = form) (htrace : 0 ≤ Matrix.trace form)
+    (hsecond : 0 ≤ secondInvariantOfThree form) (hdet : 0 ≤ form.det) :
+    form.PosSemidef := by
+  have hshiftPD : ∀ shift : ℝ, 0 < shift →
+      (form + shift • (1 : Matrix (Fin 3) (Fin 3) ℝ)).PosDef := by
+    intro shift hshift
+    refine posDef_of_trace_pos_of_secondInvariant_pos_of_det_pos
+      (isHermitian_of_transpose_eq ?_) ?_ ?_ ?_
+    · rw [Matrix.transpose_add, Matrix.transpose_smul, Matrix.transpose_one, hsymm]
+    · rw [trace_add_smul_one_fin_three]; linarith
+    · rw [secondInvariantOfThree_add_smul_one]
+      nlinarith [mul_nonneg hshift.le htrace, sq_nonneg shift, hshift]
+    · rw [det_add_smul_one_fin_three]
+      nlinarith [mul_nonneg hshift.le hsecond, mul_nonneg (sq_nonneg shift) htrace,
+        pow_pos hshift 3]
+  refine (posSemidef_iff_quadForm_nonneg form hsymm).mpr fun probe => ?_
+  by_contra hneg
+  push Not at hneg
+  have hprobeNe : probe ≠ 0 := by
+    intro hzero
+    rw [hzero] at hneg
+    simp only [Matrix.mulVec_zero, dotProduct_zero] at hneg
+    exact absurd hneg (by norm_num)
+  have hnormPos : 0 < probe ⬝ᵥ probe := dotProduct_self_pos hprobeNe
+  set shift : ℝ := -(probe ⬝ᵥ (form *ᵥ probe)) / (2 * (probe ⬝ᵥ probe)) with hshiftDef
+  have hshiftPos : 0 < shift := by
+    rw [hshiftDef]; exact div_pos (by linarith) (by linarith)
+  have hquad := (Matrix.posDef_iff_dotProduct_mulVec.mp (hshiftPD shift hshiftPos)).2 hprobeNe
+  rw [star_trivial, Matrix.add_mulVec, Matrix.smul_mulVec, Matrix.one_mulVec, dotProduct_add,
+    dotProduct_smul, smul_eq_mul] at hquad
+  have hvalue : shift * (probe ⬝ᵥ probe) = -(probe ⬝ᵥ (form *ᵥ probe)) / 2 := by
+    rw [hshiftDef]; field_simp
+  rw [hvalue] at hquad
+  linarith
+
+/-- **DOMINATION IN SIGNED BRACKET COORDINATES.**  A subset of a rank-three
+design dominates exactly when its three signed global totals are all
+NONNEGATIVE.
+
+This is the covering question with the linear algebra removed: `Gtz.Dominates`,
+the campaign's whole subject, is three polynomial inequalities in the atoms'
+leverages, pair cross norms and squared volumes, against the coefficients
+`1_{c ∈ C} - t_c`. -/
+theorem dominates_iff_signedTotals_nonneg (D : WeightedDesign m 3) (C : Finset (Fin m)) :
+    Dominates D C
+      ↔ 0 ≤ (∑ c, cornerCoef D C c * leverageOf (D.atom c))
+        ∧ 0 ≤ (∑ leftLabel, ∑ rightLabel, cornerCoef D C leftLabel * cornerCoef D C rightLabel
+            * (leverageOf (D.atom leftLabel) * leverageOf (D.atom rightLabel)
+              - (D.atom leftLabel ⬝ᵥ D.atom rightLabel) ^ 2))
+        ∧ 0 ≤ (∑ probeLabel, cornerCoef D C probeLabel
+            * ∑ leftLabel, ∑ rightLabel, cornerCoef D C leftLabel * cornerCoef D C rightLabel
+                * tripleBracket (D.atom leftLabel) (D.atom rightLabel)
+                    (D.atom probeLabel) ^ 2) := by
+  have hsymm : (subsetSum D C - 1)ᵀ = subsetSum D C - 1 := by
+    rw [Matrix.transpose_sub, Matrix.transpose_one, subsetSum_transpose]
+  rw [Dominates, signedTrace_gapFamily D C, signedPairTotal_eq_trace_adjugate D C,
+    signedVolume_gapFamily_eq_det D C, trace_adjugate_eq_secondInvariantOfThree]
+  constructor
+  · intro hpsd
+    exact ⟨trace_nonneg_of_posSemidef hpsd,
+      by linarith [secondInvariantOfThree_nonneg_of_posSemidef hpsd],
+      by linarith [hpsd.det_nonneg]⟩
+  · rintro ⟨htrace, hsecond, hdet⟩
+    exact posSemidef_of_secondInvariant_nonneg hsymm htrace (by linarith) (by linarith)
+
+/-- **THE CELL, AS THREE POLYNOMIAL INEQUALITIES.**  `Gtz.GtzWeighted 6 3` holds
+exactly when every `(6,3)` design carries a three-subset whose signed leverage
+total, signed pair cross norm total and signed squared volume total are all
+nonnegative.
+
+No matrix, no eigenvalue, no probe, and no hidden quantifier: the coefficients
+are `1_{c ∈ C} - t_c` and the data are the design's own Gram scalars. -/
+theorem gtzWeighted_sixThree_iff_signedTotals :
+    GtzWeighted 6 3
+      ↔ ∀ D : WeightedDesign 6 3, ∃ C : Finset (Fin 6), C.card = 3
+        ∧ 0 ≤ (∑ c, cornerCoef D C c * leverageOf (D.atom c))
+        ∧ 0 ≤ (∑ leftLabel, ∑ rightLabel,
+            cornerCoef D C leftLabel * cornerCoef D C rightLabel
+              * (leverageOf (D.atom leftLabel) * leverageOf (D.atom rightLabel)
+                - (D.atom leftLabel ⬝ᵥ D.atom rightLabel) ^ 2))
+        ∧ 0 ≤ (∑ probeLabel, cornerCoef D C probeLabel
+            * ∑ leftLabel, ∑ rightLabel, cornerCoef D C leftLabel * cornerCoef D C rightLabel
+                * tripleBracket (D.atom leftLabel) (D.atom rightLabel)
+                    (D.atom probeLabel) ^ 2) := by
+  constructor
+  · intro hgtz D
+    obtain ⟨C, hcard, hdom⟩ := hgtz D
+    obtain ⟨htrace, hpair, hvolume⟩ := (dominates_iff_signedTotals_nonneg D C).mp hdom
+    exact ⟨C, hcard, htrace, hpair, hvolume⟩
+  · intro hcover D
+    obtain ⟨C, hcard, htrace, hpair, hvolume⟩ := hcover D
+    exact ⟨C, hcard, (dominates_iff_signedTotals_nonneg D C).mpr ⟨htrace, hpair, hvolume⟩⟩
 
 end Gtz
