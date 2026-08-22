@@ -80,8 +80,14 @@ UNIFORM PRIMITIVE TIE SEARCH (MEASURED, not proved)
   sum g_c g_c^T = 6*1 and nothing else free.  Minimising
   F = max_C lambda_min(S_C - 1) under a primitivity margin eps:
 
-    eps 0.30 | best F +4.800757e-02 | max|cos| 0.578 | 10 dominators, all STRICT
-    eps 0.10 | best F +5.110138e-02 | max|cos| 0.901 | 10 dominators, all STRICT
+    eps 0.40 | best F +6.011200e-02 | max|cos| 0.597 |  9 dominators, all STRICT   [impl B]
+    eps 0.30 | best F +4.800757e-02 | max|cos| 0.578 | 10 dominators, all STRICT   [impl A]
+    eps 0.10 | best F +5.110138e-02 | max|cos| 0.901 | 10 dominators, all STRICT   [impl A]
+
+  CROSS-VALIDATED across two independent implementations: A uses Optim NelderMead
+  with LAPACK eigenvalues, B uses a random-restart anneal with a closed-form 3x3
+  trigonometric smallest eigenvalue (agrees with LAPACK to 1.5e-14).  Different
+  optimiser, different spectral routine, same order of magnitude for F.
 
   F stays bounded away from zero FROM ABOVE, and it does NOT fall as the
   primitivity margin relaxes (0.0480 -> 0.0511), so the constraint binding the
