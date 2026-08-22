@@ -1540,6 +1540,9 @@ import Gtz.Wave.CornerComplementReading
 import Gtz.Wave.CoTripleAggregate
 import Gtz.Wave.StratumCensusFixtures
 import Gtz.Wave.TracelessQuadricThroughFour
+import Gtz.Wave.ComplementGapChain
+import Gtz.Wave.CoReadingGaugeAndTrace
+import Gtz.Wave.QuadricPrescription
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -41385,3 +41388,38 @@ and the primitive tie package. -/
 -- quadric, so the four-set straddle sign law is unconditional.
 #print axioms Gtz.exists_traceless_quadric_through_four
 #print axioms Gtz.exists_tracelessReading_mul_neg_of_card_four
+
+-- Gtz/Wave/ComplementGapChain.lean: the co-reading minors are the complementary
+-- gap determinants, and the inverse trace passes one third on the first horn.
+#print axioms Gtz.det_totalGap_mul_det_one_sub_coReadingMatrix
+#print axioms Gtz.det_totalGap_mul_coPairMinor
+#print axioms Gtz.det_gap_compl_pair_pos_iff
+#print axioms Gtz.det_gap_erase_pos_iff
+#print axioms Gtz.det_gap_compl_triple_pos_iff
+#print axioms Gtz.posDef_gap_compl_triple_iff_nested_det_pos
+#print axioms Gtz.det_gap_eq_zero_of_dominates_of_not_posDef
+#print axioms Gtz.exists_card_eq_det_gap_eq_zero_of_isTie
+#print axioms Gtz.det_totalGap_add_le_three_mul_trace_totalGap_inv_mul_det
+#print axioms Gtz.one_third_lt_trace_totalGap_inv_of_forall_coTripleMinor_nonpos
+#print axioms Gtz.one_third_lt_trace_totalGap_inv_of_isPrimitiveDesign_of_isTie
+
+-- Gtz/Wave/CoReadingGaugeAndTrace.lean: the co-reading chart under a switching,
+-- and the second power sum bounded on both sides.
+#print axioms Gtz.totalGap_switchedDesign
+#print axioms Gtz.coPairing_switchedDesign
+#print axioms Gtz.sq_coPairing_switchedDesign
+#print axioms Gtz.totalGapReading_switchedDesign
+#print axioms Gtz.coPairMinor_switchedDesign
+#print axioms Gtz.sq_trace_le_three_mul_trace_sq
+#print axioms Gtz.trace_sq_window
+#print axioms Gtz.trace_totalGap_inv_sq_window
+
+-- Gtz/Wave/QuadricPrescription.lean: six off-conic atoms prescribe every quadric
+-- reading, which is the injectivity half of the corner isolating functional.
+#print axioms Gtz.quadReadingSix
+#print axioms Gtz.finrank_symmetricSubmodule_atRankThree
+#print axioms Gtz.injective_quadReadingSix_of_hasNoCommonQuadric
+#print axioms Gtz.surjective_quadReadingSix_of_hasNoCommonQuadric
+#print axioms Gtz.exists_quadric_with_prescribed_readings
+#print axioms Gtz.exists_quadric_with_prescribed_readings_of_isPrimitiveDesign_of_isTie
+#print axioms Gtz.eq_of_forall_quadReading_eq

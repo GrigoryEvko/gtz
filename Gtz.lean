@@ -6908,3 +6908,6 @@ import Gtz.Wave.CornerComplementReading
 import Gtz.Wave.CoTripleAggregate
 import Gtz.Wave.StratumCensusFixtures
 import Gtz.Wave.TracelessQuadricThroughFour
+import Gtz.Wave.ComplementGapChain
+import Gtz.Wave.CoReadingGaugeAndTrace
+import Gtz.Wave.QuadricPrescription
