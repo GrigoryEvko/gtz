@@ -179,4 +179,58 @@ theorem corner_gapScale_pos_of_isPrimitiveDesign_of_isTie (D : WeightedDesign 6 
     posDef_subsetSum_univ_sub_two_of_isPrimitiveDesign_of_isTie D hprimitive htie
   exact corner_gapScale_pos_of_isTie D htie C hcompl hbg hlam hgap
 
+
+/-! ## 5. The four-set lever
+
+A primitive `(6,3)` tie carries a strictly dominating FOUR-set
+(`Gtz.CoReadingDowndate`, the squeeze).  A corner forbids that four-set from
+containing the corner: adding one atom to a rank-one gap leaves a rank-two
+matrix, and rank two never fills three dimensions.  So the strict four-set of a
+corner tie omits at least one atom of the corner — an EXISTENCE constraint
+pointing the opposite way to all ten refusals. -/
+
+/-- **A corner plus one atom is never strictly dominating.**  The gap of
+`insert d C` is a scaled atom plus an atom, which is singular. -/
+theorem corner_insert_not_posDef (D : WeightedDesign m 3) (C : Finset (Fin m))
+    {lam : ℝ} {u : Fin 3 → ℝ} (hgap : subsetSum D C - 1 = lam • atomMatrix u)
+    {d : Fin m} (hd : d ∉ C) :
+    ¬ (subsetSum D (insert d C) - 1).PosDef := by
+  classical
+  have hins : subsetSum D (insert d C)
+      = atomMatrix (D.atom d) + subsetSum D C := by
+    rw [subsetSum, subsetSum, Finset.sum_insert hd]
+  have hshape : subsetSum D (insert d C) - 1
+      = lam • atomMatrix u + atomMatrix (D.atom d) := by
+    rw [hins]
+    have : atomMatrix (D.atom d) + subsetSum D C - 1
+        = atomMatrix (D.atom d) + (subsetSum D C - 1) := by abel
+    rw [this, hgap]; abel
+  have hdet : (subsetSum D (insert d C) - 1).det = 0 := by
+    rw [hshape]; exact det_atomPair_eq_zero lam u (D.atom d)
+  obtain ⟨z, hz, hker⟩ := exists_kernel_of_det_eq_zero hdet
+  refine not_posDef_of_nonpos_reading hz ?_
+  rw [hker, dotProduct_zero]
+
+/-- **The strict four-set of a corner omits an atom of the corner.**  No superset
+of a corner with one more atom dominates strictly. -/
+theorem strict_superset_of_corner_not_subset (D : WeightedDesign m 3)
+    (C : Finset (Fin m)) {lam : ℝ} {u : Fin 3 → ℝ}
+    (hgap : subsetSum D C - 1 = lam • atomMatrix u)
+    (T : Finset (Fin m)) (hcard : T.card = C.card + 1)
+    (hstrict : (subsetSum D T - 1).PosDef) :
+    ¬ (C ⊆ T) := by
+  classical
+  intro hsub
+  obtain ⟨d, hdT, hdC⟩ : ∃ d ∈ T, d ∉ C := by
+    by_contra hcon
+    push_neg at hcon
+    have hTC : T ⊆ C := fun x hx => hcon x hx
+    have := Finset.card_le_card hTC
+    omega
+  have hTeq : insert d C = T := by
+    refine Finset.eq_of_subset_of_card_le (Finset.insert_subset hdT hsub) ?_
+    rw [Finset.card_insert_of_notMem hdC]; omega
+  rw [← hTeq] at hstrict
+  exact corner_insert_not_posDef D C hgap hdC hstrict
+
 end Gtz
