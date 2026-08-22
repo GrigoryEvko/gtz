@@ -1554,6 +1554,8 @@ import Gtz.Wave.CornerIsolatorBuild
 import Gtz.Wave.StrictTraceWindow
 import Gtz.Wave.TripleComplementReindex
 import Gtz.Wave.TieCorpusCensus
+import Gtz.Wave.CornerPlanarComplement
+import Gtz.Wave.CornerAxisDichotomy
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -41580,3 +41582,32 @@ and the primitive tie package. -/
 #print axioms Gtz.not_hasKOneDominator_splitTetraDesign
 #print axioms Gtz.exists_nullDir_forall_reading_ne_zero
 #print axioms Gtz.everyOwnedSixThreeTie_hasNoKOneDominator
+
+-- Gtz/Wave/CornerPlanarComplement.lean: the planar-complement corner ledger.
+-- The outside triple reads the normal at zero, so the inside atoms carry it.
+#print axioms Gtz.planarCorner_compl_reading_zero
+#print axioms Gtz.planarCorner_inside_reading_sum
+#print axioms Gtz.planarCorner_univ_reading_sum
+#print axioms Gtz.planarCorner_lt_lam_mul_sq
+#print axioms Gtz.planarCorner_axis_dot_ne_zero
+#print axioms Gtz.planarCorner_inside_reading_ne_zero
+#print axioms Gtz.planarCorner_weighted_ledger
+#print axioms Gtz.planarCorner_coweight_ledger
+#print axioms Gtz.planarCorner_inside_sq_lt_gapTerm
+#print axioms Gtz.planarCorner_compl_not_posDef
+#print axioms Gtz.planarCorner_not_posDef_of_low_reading
+#print axioms Gtz.planarCorner_exists_tall_inside
+#print axioms Gtz.planarCorner_weight_mass_identity
+#print axioms Gtz.planarCorner_exists_tall_inside_window
+
+-- Gtz/Wave/CornerAxisDichotomy.lean: one axis scalar decides each one-inside
+-- four-set, and at a tie the complement reading of the axis is nonpositive.
+#print axioms Gtz.dotProduct_mulVec_symm_swap
+#print axioms Gtz.not_posDef_of_inv_axisReading_nonpos
+#print axioms Gtz.posDef_of_axisPerp_posDef_of_pos_inv_axisReading
+#print axioms Gtz.posDef_iff_pos_inv_axisReading_of_axisPerp_posDef
+#print axioms Gtz.corner_axisPerp_posDef_compl_gap
+#print axioms Gtz.corner_axisPerp_posDef_insert_gap
+#print axioms Gtz.corner_insert_posDef_iff_pos_inv_axisReading
+#print axioms Gtz.corner_exists_strict_fourSet_pair_meets
+#print axioms Gtz.corner_tie_inv_axisReading_nonpos

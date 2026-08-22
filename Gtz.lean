@@ -6922,3 +6922,5 @@ import Gtz.Wave.CornerIsolatorBuild
 import Gtz.Wave.StrictTraceWindow
 import Gtz.Wave.TripleComplementReindex
 import Gtz.Wave.TieCorpusCensus
+import Gtz.Wave.CornerPlanarComplement
+import Gtz.Wave.CornerAxisDichotomy
