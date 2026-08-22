@@ -6905,3 +6905,6 @@ import Gtz.Complex.ComplexFiveSetRefusal
 import Gtz.Wave.KOneRealPredicate
 import Gtz.Wave.TracelessStraddleCorollaries
 import Gtz.Wave.CornerComplementReading
+import Gtz.Wave.CoTripleAggregate
+import Gtz.Wave.StratumCensusFixtures
+import Gtz.Wave.TracelessQuadricThroughFour

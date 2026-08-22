@@ -1537,6 +1537,9 @@ import Gtz.Complex.ComplexFiveSetRefusal
 import Gtz.Wave.KOneRealPredicate
 import Gtz.Wave.TracelessStraddleCorollaries
 import Gtz.Wave.CornerComplementReading
+import Gtz.Wave.CoTripleAggregate
+import Gtz.Wave.StratumCensusFixtures
+import Gtz.Wave.TracelessQuadricThroughFour
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -41355,3 +41358,30 @@ and the primitive tie package. -/
 #print axioms Gtz.corner_complement_axis_reading
 #print axioms Gtz.corner_complement_reading_lt_neg_one
 #print axioms Gtz.corner_gapScale_exact
+
+-- Gtz/Wave/CoTripleAggregate.lean: the twenty co-triple minors are the twenty gap
+-- determinants, and the aggregate cuts a window on the inverse trace.
+#print axioms Gtz.secondMinorSum_neg
+#print axioms Gtz.secondMinorSum_one_add
+#print axioms Gtz.principalMinorTotal_two_eq_secondMinorSum
+#print axioms Gtz.det_totalGap_mul_coTripleMinor
+#print axioms Gtz.sum_det_gap_triple_totalGap
+#print axioms Gtz.coPairMinor_nonpos_triple_of_coTripleMinor_pos
+#print axioms Gtz.forall_coTripleMinor_nonpos_or_badTriangle
+#print axioms Gtz.det_gap_triple_nonpos_of_forall_coTripleMinor_nonpos
+#print axioms Gtz.twentySeven_le_trace_totalGap_inv_cubic_of_forall_coTripleMinor_nonpos
+
+-- Gtz/Wave/StratumCensusFixtures.lean: a design with no vanishing pair minor has
+-- no K1 dominator and no corner dominator.
+#print axioms Gtz.not_hasKOneDominator_of_forall_pairGapMinor_ne_zero
+#print axioms Gtz.two_pairGapMinor_pos_of_forall_ne_zero
+#print axioms Gtz.chartSplitSixDesign_leverage
+#print axioms Gtz.chartSplitSixDesign_allHeavy
+#print axioms Gtz.chartSplitSixDesign_pairGapMinor_ne_zero
+#print axioms Gtz.not_hasKOneDominator_chartSplitSixDesign
+#print axioms Gtz.chartSplitSixDesign_two_pairGapMinor_pos
+
+-- Gtz/Wave/TracelessQuadricThroughFour.lean: four atoms never pin a traceless
+-- quadric, so the four-set straddle sign law is unconditional.
+#print axioms Gtz.exists_traceless_quadric_through_four
+#print axioms Gtz.exists_tracelessReading_mul_neg_of_card_four
