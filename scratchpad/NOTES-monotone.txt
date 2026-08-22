@@ -108,3 +108,33 @@ TOOLING NOTE for successors
   But `uniformize` still calls LAPACK `eigen` for the inverse square root, which
   allocates on every evaluation and dominates the anneal cost.  A closed-form
   3x3 symmetric inverse square root is the fix, and I did not write it.
+
+THE SIGN QUESTION — MEASURED NEGATIVE, and it is the verdict on this route
+  Adversarial anneal toward a PRIMITIVE tie with weights free, recording Theta at
+  the best point found (F = max_C lambda_min(S_C - 1), so F -> 0 approaches a tie):
+
+    eps 0.30  tmin 0.020 | F +9.851e-03 | min t 0.0216 | Theta 0.708468   (< 1)
+    eps 0.15  tmin 0.010 | F +4.588e-03 | min t 0.0114 | Theta 1.002192   (> 1)
+
+  Theta STRADDLES 1 on the near-primitive-tie locus, and it crosses as the search
+  gets closer to a tie.  So neither one-sided bound of
+  Gtz.hingeHoldsAtSize_six_three_of_sq_det_totalGap_lt nor of its mirror is
+  supported by the numerics: there is no consistent sign to prove.
+
+  This is EVIDENCE, not proof.  Two caveats, both real: these are near-ties, not
+  ties (each carries five STRICTLY dominating triples), and each is one point
+  found by descent, not the extremum of Theta over the stratum.  A proper test
+  would optimise Theta itself subject to the tie constraint, which I did not run.
+
+  Verdict for the route: the product law and the reduction stand as unconditional
+  theorems, but the monotone they were built to support probably does not exist in
+  this scalar.  Fallback (i) of the directive is likewise unpromising, since the
+  equality locus is a hypersurface, not a thin excluded set.
+
+UNIFORM STRATUM, complete: five margins, two implementations, all F > 0
+    eps 0.40 | F +6.011e-02 | max|cos| 0.597 |  9 strict   [impl B]
+    eps 0.30 | F +4.801e-02 | max|cos| 0.578 | 10 strict   [impl A]
+    eps 0.20 | F +6.284e-02 | max|cos| 0.589 | 10 strict   [impl B]
+    eps 0.10 | F +5.110e-02 | max|cos| 0.901 | 10 strict   [impl A]
+    eps 0.02 | F +3.250e-02 | max|cos| 0.983 | 10 strict   [impl A]
+  Even at max|cos| = 0.983, a hair from a parallel pair, F stays at +0.0325.
