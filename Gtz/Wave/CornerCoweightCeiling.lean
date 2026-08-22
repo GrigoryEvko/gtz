@@ -63,6 +63,12 @@ theorem says nothing.  The cap comes from ONE weight, so it degrades to nothing
 exactly as that weight reaches zero, which is the only shape a bound on this cell
 can have.
 
+With one isolating functional for each of the three inside atoms the gap scale
+leaves the system altogether (`Gtz.corner_lamFree_positivity`): every outside
+label satisfies `ψ_d² < Σ_a Q_a φ_{da}²`, an inequality among readings of the
+atoms in their own outside metric with no `lam` anywhere.  What forces the
+strictness there is the positivity of the one outside weight `t_d`.
+
 ## The compatibility scalar
 
 Summing the diagonal part over the complement replaces every squared coordinate
@@ -346,6 +352,49 @@ theorem corner_gapScale_window_isolating (D : WeightedDesign m 3) (hm : 2 ≤ m)
     0 < lam * cornerPairForm D C y u ∧ lam * cornerPairForm D C y u < 1 :=
   ⟨corner_gapScale_ceiling_pos D hm C hcompl hgap y hdiag ha₀ hiso,
     corner_gapScale_ceiling D C hcompl hgap y hdiag ha₀ hiso⟩
+
+/-- **THE GAP SCALE LEAVES THE SYSTEM.**  With one isolating functional per inside
+atom the diagonal part of the co-weight system becomes an inequality in which
+`lam` does not appear at all:
+
+  `ψ_d² < Σ_{a ∈ C} (Σ_{p,q} Y_a(p,q) ψ_p ψ_q) · φ_{da}²`   for every outside label `d`.
+
+Every scalar is a reading of the atoms in their own outside metric.  What forces
+the strictness is the positivity of the ONE outside weight `t_d`, so the margin is
+`t_d · det(S_out)² / lam` and it closes as that weight closes. -/
+theorem corner_lamFree_positivity (D : WeightedDesign m 3) (C : Finset (Fin m))
+    (hcompl : (Cᶜ : Finset (Fin m)).card = 3) {lam : ℝ} (hlam : 0 < lam)
+    {u : Fin 3 → ℝ} (hgap : subsetSum D C - 1 = lam • atomMatrix u)
+    (Y : Fin m → Fin m → Fin m → ℝ) (hdiag : ∀ a ∈ C, ∀ d ∈ Cᶜ, Y a d d = 0)
+    (hiso : ∀ a ∈ C, ∀ b ∈ C,
+      cornerPairForm D C (Y a) (D.atom b) = if b = a then 1 else 0)
+    (hdet : (subsetSum D Cᶜ).det ≠ 0) {d : Fin m} (hd : d ∈ Cᶜ) :
+    (outsideCoord D C d u) ^ 2
+      < ∑ a ∈ C, cornerPairForm D C (Y a) u * (outsideCoord D C d (D.atom a)) ^ 2 := by
+  classical
+  have hread := corner_coweight_reading D C hcompl hgap hd hd
+  rw [if_pos rfl, mul_one] at hread
+  have hsub : ∀ a ∈ C, (1 - D.weight a)
+      * (outsideCoord D C d (D.atom a) * outsideCoord D C d (D.atom a))
+      = lam * (cornerPairForm D C (Y a) u * (outsideCoord D C d (D.atom a)) ^ 2) := by
+    intro a ha
+    rw [corner_coweight_isolate D C hcompl hgap (Y a) (hdiag a ha) ha (hiso a ha)]
+    ring
+  rw [Finset.sum_congr rfl hsub, ← Finset.mul_sum] at hread
+  have hdetsq : 0 < (subsetSum D Cᶜ).det ^ 2 := by positivity
+  have hposprod : 0 < D.weight d * (subsetSum D Cᶜ).det ^ 2 :=
+    mul_pos (D.weight_pos d) hdetsq
+  have hkey : lam
+      * ((∑ a ∈ C, cornerPairForm D C (Y a) u * (outsideCoord D C d (D.atom a)) ^ 2)
+        - (outsideCoord D C d u) ^ 2)
+      = D.weight d * (subsetSum D Cᶜ).det ^ 2 := by linear_combination hread
+  by_contra hcon
+  push_neg at hcon
+  have hnonpos : lam
+      * ((∑ a ∈ C, cornerPairForm D C (Y a) u * (outsideCoord D C d (D.atom a)) ^ 2)
+        - (outsideCoord D C d u) ^ 2) ≤ 0 :=
+    mul_nonpos_of_nonneg_of_nonpos hlam.le (by linarith)
+  linarith
 
 /-! ## 3. The moment sum and the compatibility scalar -/
 

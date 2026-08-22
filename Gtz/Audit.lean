@@ -41047,6 +41047,7 @@ and the primitive tie package. -/
 #print axioms Gtz.corner_gapScale_ceiling
 #print axioms Gtz.corner_gapScale_ceiling_pos
 #print axioms Gtz.corner_gapScale_window_isolating
+#print axioms Gtz.corner_lamFree_positivity
 #print axioms Gtz.sum_outsideCoord_sq
 #print axioms Gtz.corner_coweight_moment
 #print axioms Gtz.corner_coweight_moment_of_det_ne_zero
