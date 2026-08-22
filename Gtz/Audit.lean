@@ -1210,6 +1210,7 @@ import Gtz.Wave.InvariantBranchCut
 import Gtz.Wave.LineFreeBacklog
 import Gtz.Wave.KFourBacklog
 import Gtz.Wave.OneLineBacklog
+import Gtz.Wave.OneLineTwoBranchReach
 import Gtz.Wave.ThreeLinesBacklog
 import Gtz.Wave.TwoMeetingLinesBacklog
 import Gtz.Wave.CorankOneNormalForm
@@ -41184,3 +41185,27 @@ and the primitive tie package. -/
 #print axioms Gtz.not_complexHasParallelPair_hesseDesign
 #print axioms Gtz.not_complexHingeHoldsAtSize_ten_four
 #print axioms Gtz.not_complexHingeHoldsAtSize_six_three_and_ten_four
+#print axioms Gtz.thirdAxis_dotProduct_self
+#print axioms Gtz.oneLineSample_line_flat_thirdAxis
+#print axioms Gtz.tightLlf_line_flat_thirdAxis
+#print axioms Gtz.probeOne_orthogonal
+#print axioms Gtz.probeOne_ne_zero
+#print axioms Gtz.probeTwo_orthogonal
+#print axioms Gtz.probeTwo_ne_zero
+#print axioms Gtz.probeThree_orthogonal
+#print axioms Gtz.probeThree_ne_zero
+#print axioms Gtz.probeFour_orthogonal
+#print axioms Gtz.probeFour_ne_zero
+#print axioms Gtz.inPlaneLeverage_nonneg
+#print axioms Gtz.not_exists_linePairMargin_of_probe
+#print axioms Gtz.not_exists_linePairMargin_of_weakProbe
+#print axioms Gtz.forall_probe_excess_of_linePairMargin
+#print axioms Gtz.inPlanePart_orthogonal
+#print axioms Gtz.inPlanePart_dotProduct_self
+#print axioms Gtz.dotProduct_inPlanePart_self
+#print axioms Gtz.inPlanePart_ne_zero
+#print axioms Gtz.not_exists_linePairMargin_of_selfProbe
+#print axioms Gtz.oneLineSample_margin_nonpos
+#print axioms Gtz.tightLlf_margin_le_eighth
+#print axioms Gtz.not_linePairMargin_oneLineSampleDesign
+#print axioms Gtz.not_linePairMargin_tightLlfDesign

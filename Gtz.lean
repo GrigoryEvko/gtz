@@ -6321,6 +6321,7 @@ import Gtz.Wave.InvariantBranchCut
 import Gtz.Wave.LineFreeBacklog
 import Gtz.Wave.KFourBacklog
 import Gtz.Wave.OneLineBacklog
+import Gtz.Wave.OneLineTwoBranchReach
 import Gtz.Wave.ThreeLinesBacklog
 import Gtz.Wave.TwoMeetingLinesBacklog
 import Gtz.Wave.CorankOneNormalForm
