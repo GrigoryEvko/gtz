@@ -27,6 +27,12 @@ The two ends are not of the same status.  `27` is a THEOREM about every primitiv
 the threshold that the hinge reduces to, and this module only exchanges it for the
 leverage total `18`.
 
+The last section sharpens the lower end.  Newton's inequality between the elementary
+symmetric functions, with a sum-of-squares certificate in the entries of the adjugate,
+turns the same inverse trace hypothesis into `det (total gap) > 3 * trace (total gap)`,
+that is three times the leverage total less nine.  Against the landed leverage floor
+`12` this recovers `27`, and it is strictly stronger at every larger leverage total.
+
 `18` is exactly the leverage total of the uniform weight, where Parseval makes the
 atom sum six times the identity.  Every inequality in the chain is an equality there
 at once: the weight bound, the arithmetic-geometric mean step (the total gap is a
@@ -188,6 +194,68 @@ theorem sum_leverage_of_uniform (D : WeightedDesign m k)
     rw [totalGap, Matrix.trace_sub, Matrix.trace_one, subsetSum_univ_of_uniform D huniform,
       Matrix.trace_smul, Matrix.trace_one, Fintype.card_fin, smul_eq_mul]
   rw [trace_totalGap D] at htr
+  linarith
+
+/-! ## 4. Newton's inequality, and the leverage-dependent lower end
+
+The lower end `27` uses only that the inverse trace is below one.  Newton's inequality
+between the elementary symmetric functions turns the same hypothesis into a bound that
+GROWS with the leverage total, and `27` is its value at the smallest permitted leverage
+total. -/
+
+/-- **NEWTON AT SIZE THREE**, for a symmetric matrix.  The square of the second
+elementary symmetric function dominates three times the product of the first and the
+third.  The certificate is a sum of squares in the entries of the adjugate, so no
+eigenvalue and no positivity are needed: symmetry alone carries it. -/
+theorem three_mul_trace_mul_det_le_sq_secondMinorSum {X : Matrix (Fin 3) (Fin 3) ℝ}
+    (hsym : ∀ i j : Fin 3, X j i = X i j) :
+    3 * Matrix.trace X * X.det ≤ (secondMinorSum X) ^ 2 := by
+  rw [Matrix.det_fin_three, Matrix.trace_fin_three, secondMinorSum,
+    hsym 0 1, hsym 0 2, hsym 1 2]
+  nlinarith [sq_nonneg (X 1 1 * X 2 2 - X 1 2 ^ 2 - (X 0 0 * X 2 2 - X 0 2 ^ 2)),
+    sq_nonneg (X 1 1 * X 2 2 - X 1 2 ^ 2 - (X 0 0 * X 1 1 - X 0 1 ^ 2)),
+    sq_nonneg (X 0 0 * X 2 2 - X 0 2 ^ 2 - (X 0 0 * X 1 1 - X 0 1 ^ 2)),
+    sq_nonneg (X 0 2 * X 1 2 - X 0 1 * X 2 2),
+    sq_nonneg (X 0 1 * X 1 2 - X 0 2 * X 1 1),
+    sq_nonneg (X 0 1 * X 0 2 - X 0 0 * X 1 2)]
+
+/-- **THE INVERSE TRACE IS THE SECOND MINOR SUM OVER THE DETERMINANT.**  One
+adjugate. -/
+theorem trace_inv_eq_secondMinorSum_div_det {X : Matrix (Fin 3) (Fin 3) ℝ}
+    (hX : X.PosDef) : Matrix.trace X⁻¹ = secondMinorSum X / X.det := by
+  have hadj : Matrix.trace X.adjugate = secondMinorSum X := by
+    rw [Matrix.adjugate_fin_three, Matrix.trace_fin_three, secondMinorSum]
+    simp
+    ring
+  rw [Matrix.inv_def, Matrix.trace_smul, Ring.inverse_eq_inv', hadj, smul_eq_mul,
+    div_eq_inv_mul]
+
+/-- **THE LEVERAGE-DEPENDENT LOWER END.**  A positive definite `3 x 3` matrix whose
+inverse has trace below one has determinant above three times its trace. -/
+theorem three_mul_trace_lt_det_of_trace_inv_lt_one {X : Matrix (Fin 3) (Fin 3) ℝ}
+    (hX : X.PosDef) (htr : Matrix.trace X⁻¹ < 1) : 3 * Matrix.trace X < X.det := by
+  have hsym : ∀ i j : Fin 3, X j i = X i j := fun i j => by
+    have h := hX.1.eq
+    have hij := congrFun (congrFun h i) j
+    simpa [Matrix.conjTranspose_apply] using hij
+  have hdet : 0 < X.det := hX.det_pos
+  have hminor : 0 ≤ secondMinorSum X := secondMinorSum_nonneg hX.posSemidef
+  have hkey := trace_inv_eq_secondMinorSum_div_det hX
+  rw [hkey, div_lt_one hdet] at htr
+  have hnewton := three_mul_trace_mul_det_le_sq_secondMinorSum hsym
+  nlinarith [hnewton, htr, hminor, hdet]
+
+/-- **THE TOTAL GAP DETERMINANT OF A PRIMITIVE `(6,3)` TIE EXCEEDS THREE TIMES ITS
+TRACE**, that is three times the leverage total less the rank.  Against the landed
+leverage floor `12` this recovers `27`, and it is strictly stronger at every larger
+leverage total. -/
+theorem three_mul_sum_leverage_lt_det_totalGap_of_isPrimitiveDesign_of_isTie
+    (D : WeightedDesign 6 3) (hprimitive : IsPrimitiveDesign D) (htie : IsTie D) :
+    3 * ((∑ label, leverageOf (D.atom label)) - 3) < (totalGap D).det := by
+  have hkey := three_mul_trace_lt_det_of_trace_inv_lt_one (posDef_totalGap D (by norm_num))
+    (trace_totalGap_inv_lt_one_of_isPrimitiveDesign_of_isTie D hprimitive htie)
+  rw [trace_totalGap D] at hkey
+  norm_num at hkey
   linarith
 
 end Gtz

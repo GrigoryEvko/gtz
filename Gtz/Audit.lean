@@ -40542,6 +40542,7 @@ and the primitive tie package. -/
 #print axioms Gtz.hasParallelPair_of_isTie_of_kOne_reading_zero
 #print axioms Gtz.traceless_quadric_straddle
 #print axioms Gtz.crossNullForm_trace
+#print axioms Gtz.crossAxis_straddle
 #print axioms Gtz.kOne_straddle_field_contrast
 -- Gtz/Wave/OffPairMomentProducer.lean
 #print axioms Gtz.tripleGapDet_repeat_right_pairMinor
@@ -40950,6 +40951,10 @@ and the primitive tie package. -/
 #print axioms Gtz.hingeHoldsAtSize_six_three_of_sum_leverage_lt
 #print axioms Gtz.gtzWeightedAll_three_of_sum_leverage_lt
 #print axioms Gtz.sum_leverage_of_uniform
+#print axioms Gtz.three_mul_trace_mul_det_le_sq_secondMinorSum
+#print axioms Gtz.trace_inv_eq_secondMinorSum_div_det
+#print axioms Gtz.three_mul_trace_lt_det_of_trace_inv_lt_one
+#print axioms Gtz.three_mul_sum_leverage_lt_det_totalGap_of_isPrimitiveDesign_of_isTie
 
 -- Gtz/Wave/DualityScalarCeiling.lean -- the duality scalar, its reciprocal law across
 -- the sharp involution, and its ceiling built from the leverage total alone
