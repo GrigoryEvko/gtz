@@ -118,3 +118,77 @@ So a primitive (6,3) design reaches at least ten dominating triples, which is
 the measured FLOOR over ties.  A cap below the floor is therefore impossible:
 R1.c(i) as posed is DEAD.  Adversarial search with a primitivity margin
 reaches FOURTEEN.
+
+## 6. THE ABUNDANT COVERING LAW  (proved, mechanized 2026-08-22)
+
+Gtz/Wave/AbundantCoveringLaw.lean, 858 lines, axioms
+[propext, Classical.choice, Quot.sound].
+
+  For every weighted design of size m and rank k with k <= m, and for EVERY
+  probe x, the k atoms with the largest |<g_c, x>| satisfy
+
+      sum_{c in C} <g_c, x>^2  >=  lambda * <x, x> ,
+      lambda = coveringConstant D = min ( (max_c t_c)^{-1} , k ) .
+
+At 2 <= m and 2 <= k the constant EXCEEDS ONE, so every probe is dominated
+STRICTLY by a k-subset of its own.  Sharp: both branches of the minimum are
+pinned by an explicit reading vector.
+
+THE ENGINE.  Two facts.  (a) If C is a k-subset on which no outside label reads
+higher than an inside one, then for every z in the box [0,1]^m with total mass at
+most k,  sum_c z_c p_c <= sum_{c in C} p_c.  (b) Parseval says
+sum_c t_c p_c = <x,x>.  Feed (a) the vector z = lambda * t: admissibility is
+exactly lambda * t_c <= 1 and lambda <= k, which is exactly the definition of
+lambda.  No analysis, no compactness.
+
+THE TRACE READING.  The same lemma fed the LEVERAGES instead of the squared
+pairings gives a k-subset with leverage total at least lambda * k, hence strictly
+more than k: its gap has strictly positive trace.  No probe at all.
+
+THE MATRIX TWIN, and where GTZ sits.  The design's own weights scaled by lambda
+are a FRACTIONAL selection (box [0,1]^m, mass at most k) whose atom sum is
+EXACTLY lambda times the identity.  So the fractional relaxation of GTZ is
+unconditionally true and GtzWeighted m k is precisely the INTEGRALITY of that
+selection.  This also explains the campaign's averaging graveyard: the fractional
+value is a multiple of the identity with the atoms nowhere in it, so any
+aggregate over a covering family is design-blind.
+
+THE FAMILY LAW.  sum over a family F of (S_C - 1) = sum_c (mu_c - |F| t_c) g_c g_c^T
+with mu_c the multiplicity.  A family whose multiplicity profile dominates its
+weight profile has a positive semidefinite TOTAL gap, hence no common failure
+direction.  The four stars of K4 are such a family whenever every edge weight is
+at most one half.
+
+[MEASURED, scratchpad/domcount/law.c: 14 000 000 probes over random designs at
+(6,3), (7,3), (5,3), (6,2), (8,4), (12,5), (20,7), three weight regimes each.
+ZERO violations.  Worst ratio of the two sides 1.0032 at (5,3), 1.0129 at (6,3).]
+
+## 7. THE K4 CENSUS  (proved, mechanized 2026-08-22)
+
+Gtz/Wave/K4StarCensus.lean, 976 lines, same axioms.
+
+* uniform K4 (conductance one, weight 1/6): the dominating triples are EXACTLY
+  THE FOUR STARS.  card = 4.
+* heavy K4 (conductance (3,3,3,1,1,1) on (03,13,23,01,02,12), weight ~ c):
+  card = 10, ten strict dominators.
+* both designs are PRIMITIVE.
+* Hence: a primitive (6,3) design attains TEN dominating triples, which is the
+  measured FLOOR over ties.  R1.c(i) cannot separate a cap from a floor.
+* And the count is NOT a matroid invariant: the same six directions carry four
+  dominators at one weighting and ten at another.
+
+## 8. WHAT REMAINS OF THE GRAPHIC STRATUM
+
+Gtz.hasAllSixDirections_of_not_hasParallelPair (landed, Gtz/Design/SpGraphicCap.lean)
+already says a parallel-free graphic rank-three design on six or more edges has
+K4 support.  K4 is the ONLY simple six-edge rank-three graph.  So the primitive
+GRAPHIC stratum of HingeHoldsAtSize 6 3 is EXACTLY the K4 family, eleven
+parameters.  Nobody has said this.  What is missing is one statement:
+
+    no K4 design is a tie,  i.e.  every K4 design has a STRICTLY dominating triple.
+
+[MEASURED, scratchpad/domcount/k4tie2.c, long double, 3000 restarts: the quantity
+max over the twenty triples of (lambda_min(S_C) - 1) stays POSITIVE and its
+infimum zero is approached ONLY as the design degenerates (one weight to one, the
+rest to 1e-8).  The four stars alone do NOT suffice: the best star margin reaches
+-0.61, so the proof must use the twelve path triples too.]
