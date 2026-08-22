@@ -172,3 +172,85 @@ so `gtzWeighted_sixThree_iff_signedTotals` is the landed invariant criterion at
 the semidefinite level, not new leverage.  The mean tie discriminant -4 is the
 landed `Gtz.sum_weight_mul_discriminantTie`, the campaign's first recorded
 barrier; I re-derived it and did NOT land it again.
+
+GRAVEYARD 2026-08-22 -- pair criteria at (6,3), dead forever.
+Any criterion that reads ONE pair of atoms and their two weights cannot decide
+GtzWeighted 6 3. Removed Gtz/Wave/SubsetDeflationBound.lean and both umbrella
+entries in commit fbafb35. The removed pair block criterion fired on 64.09,
+50.43, 45.04 and 43.61 percent of the designs at Dirichlet concentration 1, 4,
+16 and 64. That coverage decides nothing.
+The kernel witness is not mine. Gtz/Wave/PairProducerBlindSpot.lean gives it:
+at a (6,3) design with uniform weights 1/6 and every leverage 3, the off-pair
+moment is -(2/3)(1 + p_yz^2) at all fifteen pairs. The sign is negative
+whatever the geometry. The axis double design is in that family and it does
+have a dominating triple. A pair sees nothing there.
+Consequence for this lane. Deletion of a pair is the last informative deletion
+at (6,3), and the pair block is now known to be blind. Every remaining route
+must read at least a triple, or the whole complement at once.
+
+CORRECTION 2026-08-22 -- my own lam window was an artefact. Do not use it.
+I reported that the near-tie lam is squeezed into [2.828227, 2.829515], near
+2*sqrt(2) = 2.8284271. That was one fixed weight floor tau, not the limit.
+The corner-law lane ran a tau ladder from 3e-4 down to 1e-7 at 320 bits:
+lam(1e-5) = 2.84836516, lam(1e-6) = 2.84998864, lam(1e-7) = 2.85045878.
+The corrections scale as tau^(2/3), a cube-root boundary layer, and Neville
+extrapolation in tau^(2/3) gives lam_0 = 2.8505253 +/- 0.0000089. The gap to
+2*sqrt(2) is 2500 sigma. lam(tau) CROSSES 2*sqrt(2) near tau = 3e-4 and keeps
+rising, which is what my single-tau reading saw. lam_0 is not recognised as any
+quadratic with coefficients of 200 or less. The recognition route to lam is dead.
+
+COLLISION MAP 2026-08-22 -- the two hunter lanes rediscovered landed material.
+Every one of these was reported as new, and every one is already in the tree.
+- Chart identity, T dominates iff P[T,T] >= Diagonal(t_T).
+  Landed at Gtz/LinAlg/ProjectionForm.lean:230 and :358.
+- Corank duality, GtzWeighted m k iff GtzWeighted m (m-k).
+  Landed as Gtz.gtzWeighted_of_dual_rank at Gtz/Reduction/Reductions.lean:111.
+- The cell (n, n-1) at every n. Landed as Gtz.gtzWeighted_corank_one at
+  Gtz/Reduction/Reductions.lean:318, and corank two beside it.
+- Volume sampling, the sum of the size by size principal minors of a projection
+  is binomial. Landed at Gtz/LinAlg/ProjectionForm.lean:472, and the whole
+  Cauchy-Binet family is at Gtz/Quantitative/CauchyBinet*.lean.
+- The kernel chart criterion. Landed at Gtz/Wave/KernelChartLaws.lean:61.
+Read the tree before you name a residual. That law is now paid for twice.
+
+THE RESIDUAL, in the sharpest form I have.
+Whiten to the kernel chart. A (6,3) design is a 3-dimensional subspace K of R^6
+and a weight vector t. A triple T dominates exactly when
+    sum_{c in T} z_c^2 / (1 - t_c)  <=  |z|^2   for every z in K.
+For each single z the three least-reading labels satisfy it, with margin, and
+that is landed. The whole open cell is the choice of ONE triple for all z at
+once. It is a minimax over a 2-sphere of directions and 20 triples. The corner
+lane could not close its KKT system either, best residual 2.4e-5 relative.
+
+GRAVEYARD 2026-08-22 -- selection rules refuted by adversarial descent.
+The (6,3) law lane broke every one of these by direct maximisation, not by
+sampling. Worst chart margin in the second column.
+- Largest leverage l_c: -0.816. Largest l(1-tl): broken.
+- Largest |det(g,g,g)|: -0.066. It is the SAME rule as largest det(S_T),
+  because det(S_T) = det(g_x,g_y,g_z)^2.
+- Largest lambda_min(S_T): that is the conjecture itself, not a rule.
+- Smallest weights: broken. Largest det(S_T - 1) with nonnegative trace: broken.
+- Maximum volume det(P[T,T]): -0.746, 24 million failures in 120 million.
+- The self-dual rule det(S_T) * prod sqrt(t(1-t)): -0.096. It is the best rule
+  found, 24420 failures in 120 million, and it is still broken.
+- lambda_min(P[T,T]) - max t: -0.199.
+Also refuted: sum of all six leverages >= 12 is FALSE, the adversarial minimum
+is 11.3877. The sharpened L1 with the 1/max_c t_c factor is FALSE, 1849455 of
+200 million.
+
+GRAVEYARD 2026-08-22 -- the weight-floor route to the general tie.
+The ratio G / (min t)^2 has infimum 0. An exact (6,3) tie exists with min weight
+1/8, the tetrahedron with two directions doubled, t = (1/4,1/4,1/8,1/8,1/8,1/8).
+So no positive power of the smallest weight bounds the general margin. My own
+tau^2 reading is about the CORNER stratum only, and it does not extend.
+
+COLLISION MAP, second pass. The corner lane also returned landed material.
+- Every compound identity, ID21 to ID24, is the weight instance of the landed
+  Gtz.wedgeParseval and Gtz.volumeParseval in Gtz/Wave/TieStratumClassification.lean.
+- The share cap t_c l_c <= 1 is landed, and Gtz/Wave/InvariantBranchCut.lean
+  records that the whole weighted Cauchy-Binet family is VACUOUS for ties.
+- The weighted inside excess bound is landed as
+  Gtz.sum_inside_weight_mul_leverage_sub_one_le at Gtz/Wave/CorankStratumCollapse.lean:720.
+- The inside plane leverage bounds are landed at the same file, lines 640 and 652,
+  and the positivity is mine in Gtz/Wave/DeflationConeCensus.lean.
+Result of the two passes: neither lane produced one landable new theorem.
