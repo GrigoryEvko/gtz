@@ -86,8 +86,9 @@ scratchpad/k1real/best.jl):
   levfloor 1e-4         +9.8845072948641622e-08          0.0395          4
   levfloor 1e-2         +4.5293149683609848e-05          0.0270          4
   tfloor   1e-2         +4.7198001323588536e-03          0.1509          5
+  tfloor   3e-2         +6.6234923760142284e-03          0.2378          6
 
-At every one: Parseval residual 1.492e-154, the Float64 obstruction reproduced to
+At every one: Parseval residual 1.5e-154 or 3.0e-154, the Float64 obstruction reproduced to
 sixteen digits, the dominator's THIRD principal minor exactly zero so the corank is
 one at 512 bits, mincross strictly positive so the design is primitive, and four or
 five triples STRICTLY dominating so the point is not a tie by a wide margin in the
