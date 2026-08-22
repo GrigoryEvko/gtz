@@ -1526,6 +1526,7 @@ import Gtz.Wave.PeakSelectionLaw
 import Gtz.Wave.DoubledCriterionRefutation
 import Gtz.Wave.ComplementarySandwich
 import Gtz.Wave.CornerCoweightCeiling
+import Gtz.Wave.CardinalityLadder
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -40532,6 +40533,7 @@ and the primitive tie package. -/
 #print axioms Gtz.kOne_exists_outside_crossNull_ne_zero
 #print axioms Gtz.kOne_straddle
 #print axioms Gtz.kOne_card_onPlane_outside_le_one
+#print axioms Gtz.kOne_two_strict_refusals
 #print axioms Gtz.kOne_gapForm_nonneg_of_dominates
 #print axioms Gtz.kOne_nullProbe_pair_floor
 #print axioms Gtz.kOne_transverseProbe_pair_floor
@@ -41070,3 +41072,63 @@ and the primitive tie package. -/
 #print axioms Gtz.coHingeHoldsAtSize_ten_six_iff
 #print axioms Gtz.coHingeHoldsAtSize_six_three_iff
 #print axioms Gtz.corank_le_rank_of_two_mul_le
+
+-- Gtz/Wave/CardinalityLadder.lean -- the three cardinalities of a (6,3) tie read as
+-- the three leading minors of one 3x3 co-block.  The complement of a triple is a
+-- triple, so the downdate criterion turns strict domination by a triple into
+-- positive definiteness of that block; its leading minors are the five-set reading,
+-- the co-pair minor and the new co-triple minor.  A tie refuses the block, so it
+-- refuses one of the three: Gtz.ladderTrichotomy_of_isTie.  The five-set rung is
+-- landed at a primitive tie, so the trichotomy drops to two branches.  On the
+-- stratum where every four-set is strict, domination of a triple is ONE determinant
+-- sign and the cell is twenty sign questions.  Part 7 gives the exact mechanism of a
+-- broken four-set rung: a coplanar four-set never dominates, so the co-pair minor of
+-- the complementary pair is not positive.  Part 8 is the Schur identity of the block
+-- and the cap it puts on two co-pair minors sharing a label.  Part 9 relates the
+-- co-pair minor to the landed pairing cap in the ONE direction that holds.
+#print axioms Gtz.triplePick
+#print axioms Gtz.triplePick_injective
+#print axioms Gtz.image_triplePick
+#print axioms Gtz.card_triple
+#print axioms Gtz.coTripleBlock
+#print axioms Gtz.coTripleBlock_zero_zero
+#print axioms Gtz.coTripleBlock_one_one
+#print axioms Gtz.coTripleBlock_two_two
+#print axioms Gtz.coTripleBlock_zero_one
+#print axioms Gtz.coTripleBlock_zero_two
+#print axioms Gtz.coTripleBlock_one_two
+#print axioms Gtz.coTripleBlock_one_zero
+#print axioms Gtz.coTripleBlock_two_zero
+#print axioms Gtz.coTripleBlock_two_one
+#print axioms Gtz.coTripleBlock_transpose
+#print axioms Gtz.coTripleMinor
+#print axioms Gtz.coTripleMinor_eq_det
+#print axioms Gtz.coTripleMinor_swap_left
+#print axioms Gtz.coTripleMinor_swap_right
+#print axioms Gtz.posDef_coTripleBlock_iff
+#print axioms Gtz.posSemidef_coTripleBlock_of_minors
+#print axioms Gtz.coTripleMinor_nonneg_of_posSemidef
+#print axioms Gtz.compl_triple_card
+#print axioms Gtz.posDef_gap_compl_triple_iff
+#print axioms Gtz.dominates_compl_triple_iff
+#print axioms Gtz.not_posDef_coTripleBlock_of_isTie
+#print axioms Gtz.exists_quadForm_coTripleBlock_nonpos_of_isTie
+#print axioms Gtz.ladderTrichotomy_of_isTie
+#print axioms Gtz.ladder_of_isPrimitiveDesign_of_isTie
+#print axioms Gtz.forall_coTripleMinor_nonpos_of_forall_coPairMinor_pos
+#print axioms Gtz.dominates_compl_triple_iff_coTripleMinor_nonneg
+#print axioms Gtz.exists_dominating_triple_iff_exists_coTripleMinor_nonneg
+#print axioms Gtz.subsetSum_four
+#print axioms Gtz.det_subsetSum_four
+#print axioms Gtz.not_dominates_of_fourCoplanar
+#print axioms Gtz.compl_pair_eq_four
+#print axioms Gtz.coPairMinor_nonpos_of_fourCoplanar
+#print axioms Gtz.not_fourCoplanar_of_coPairMinor_pos
+#print axioms Gtz.coTripleMinor_eq_peel
+#print axioms Gtz.pivot_mul_coTripleMinor
+#print axioms Gtz.coPairMinor_mul_le_sq_of_isPrimitiveDesign_of_isTie
+#print axioms Gtz.coReading_mul_coPairMinor_le_of_isPrimitiveDesign_of_isTie
+#print axioms Gtz.coPairMinor_nonpos_of_pairCapSlack_eq_zero
+#print axioms Gtz.pairCapSlack_pos_of_coPairMinor_pos
+#print axioms Gtz.sixThree_primitiveTie_cardinalityLadder
+#print axioms Gtz.coBlockSignature_of_forall_coPairMinor_pos
