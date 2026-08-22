@@ -158,6 +158,142 @@ co-weighted outside total, which is the shape the cell needs.
 namespace Skeleton
 
 /-!
+### STAGE-9, 2026-08-22: THE LIVE ATTACK, AND THE STATUS OF THE CLASS RESIDUALS
+
+## The status ruling
+
+The five class obligations stay the formal path that closes this registry, and
+their axioms stand.  But their ATTACK fields give routes that the campaign no
+longer does, and the user has declared those routes dead ends.  A lane brief must
+take its direction from the live map below and from `git log`.  It must not take
+direction from the class ATTACK fields alone.  The failure mode is on record: on
+2026-08-22 two forks were briefed from stale ATTACK fields, and the two briefs
+sent them at obsolete targets.
+
+## The live map
+
+The campaign attacks the hinge at `(6, 3)` directly: no primitive tie exists.
+`Gtz.IsPrimitiveDesign` is equivalent to no parallel pair, and every route below
+names its open statement, its landed producers, and its consumer.
+
+**THE SPINE, the duality-scalar equivalence.**  Open statement: at every
+primitive `(6, 3)` tie, `∏ c, D.weight c * (1 - D.weight c)
+< (chartGapOfDesign D).det ^ 2`, or the strict opposite at every such tie.
+Either strict side closes the hinge.  Landed producers:
+`Gtz.hingeHoldsAtSize_six_three_of_sq_det_chartGap_lt`
+(Gtz/Wave/DualityMonotone.lean:112) and
+`Gtz.hingeHoldsAtSize_six_three_of_lt_sq_det_chartGap` (:140), the equivalence
+`Gtz.hingeHoldsAtSize_six_three_iff_lt_sq_det_chartGap`
+(Gtz/Wave/PrimitiveDualityHalving.lean:81), and the primitive partner
+`Gtz.exists_partner_isPrimitiveDesign_isTie_sq_det_chartGap_le_sixThree` (:45).
+Design-form consumers: `Gtz.hingeHoldsAtSize_six_three_of_det_totalGap_lt`
+(Gtz/Wave/DualityWeightBound.lean:175) and
+`Gtz.gtzWeightedAll_three_of_det_totalGap_lt` (:187), which reaches all of rank
+three from one determinant bound.  Landed side constraints:
+`Gtz.dualityScalar_of_uniform` (Gtz/Wave/DualityScalarCeiling.lean:101),
+`Gtz.dualityScalar_lt_one_of_sum_leverage_lt` (:146), and the determinant floor
+`Gtz.three_mul_sum_leverage_lt_det_totalGap_of_isPrimitiveDesign_of_isTie`
+(Gtz/Wave/GapDeterminantWindow.lean:252).  The obstruction: uniform weights force
+`S_all = 6 • 1`, so the scalar equals one identically on the uniform locus, and
+no non-strict form exists.  Consumer chain: `HingeHoldsAtSize 6 3`, then
+`GtzWeighted 6 3`, then all of rank three.
+
+**The corner stratum** (the dominator gap has rank one).  Dead inside it: the
+floor/ceiling pincer, killed by `Gtz.corner_pincer_void`
+(Gtz/Wave/CornerCoweightCeiling.lean:539), with the CLOSED DOOR record above.
+Open: the second floor against the ceiling, with clash condition
+`2 * max_a c_a > kappa + Σ_a c_a`, never assembled into one system.  Landed
+producers: `Gtz.corner_backgroundLaw_of_isTie`
+(Gtz/Wave/CornerReducedSystem.lean:118), the Cramer weight solve, and the
+isolating functionals of Gtz/Wave/CornerReducedSystem.lean and
+Gtz/Wave/CornerCoweightCeiling.lean.  Selection survives:
+`Gtz.exists_inside_reading_ge` (Gtz/Wave/CornerCoweightCeiling.lean:572).  Field
+verdict: a primitive all-heavy complex corner tie exists (the StratumFieldCensus
+lane record), so a corner emptiness proof must consume realness, and the complex
+witness is the feasibility control on every candidate certificate.
+
+**The K1 stratum** (corank one with the pivot atom in the gap plane).  Open:
+sixteen live refusals below the spectral floor.  Landed producers:
+`Gtz.traceless_quadric_straddle` (Gtz/Wave/KOneStraddle.lean:595),
+`Gtz.kOne_card_onPlane_outside_le_one` (:350), the circle and blind-plane
+straddles of the same module, and the boundary closure at a vanished live
+reading.  Field: every dominator of the complex witness is K1, so realness lives
+here.  The per-atom clause `rho_c < 1` fails at the complex witness while the
+trace form `tr G⁻¹ < 1` holds there, so the per-atom form is the mandatory
+ingredient.  Dead inside it: every budget route, because a weighted budget never
+bounds an unweighted sum.
+
+**The K0 stratum and the equal-co-reading census.**  Landed producers: the
+cardinality ladder `Gtz.not_posDef_coTripleBlock_of_isTie`
+(Gtz/Wave/CardinalityLadder.lean:357), `Gtz.tightBalance`
+(Gtz/Wave/TightBalanceWindow.lean:146), `Gtz.tightWindow` (:218), the swap gains
+thru `Gtz.exists_swap_gain_pos` (:477), the synthesis substrate of
+Gtz/Wave/HChartSynthesis.lean, and the pinning
+`Gtz.sub_one_mul_totalGapReading_eq_rank_of_forall_eq`
+(Gtz/Wave/HChartSynthesis.lean:363), which gives `v = k / (m - 1)` when all
+co-readings are equal.  Open and not executed: the sixteen switching-class
+census against the overlap budget, the spread window, and the frustration tax.
+Idle machinery for it: Gtz/Quantitative/TwoGraphRepresentability.lean,
+Gtz/LinAlg/SignForcing.lean, Gtz/LinAlg/ElliptopeInterval.lean.
+
+**The two-regime route.**  Regime A, open: an explicit floor
+`F >= c(delta) * t_min` at primitivity at least `delta`, where
+`F = max_T lambda_min(S_T - 1)`.  The measured constant is approximately `0.07`
+at `delta = 0.02`, and a measured fact is not a theorem.  Regime B, open:
+near-parallel rigidity, that every tie near the split locus carries an exact
+parallel pair.  The honest open question after the codimension correction below
+is the local dimension of the tie variety at a split.  AUDIT VERDICT 2026-08-22:
+the corner is already NAMED in the tree.  `Gtz.NearParallelCertificate`
+(Gtz/Reduction/SplitTransfer.lean:2280) asks for a dominating triple at every
+design with a pair below the angular floor and no exact parallel pair.  The
+compact shell `Gtz.gtzWeightedRankThree_of_compactBranches` (:2316) has four
+branches: a light atom and an exact parallel pair are DISCHARGED with no margin,
+and the residues are the certificate above, `Gtz.DustDropCertificate` (:2065),
+and `Gtz.FlooredSpreadDominationCertificate` (:2287), which at size six follows
+from the named `Gtz.FlooredSpreadCovering`
+(Gtz/Quantitative/FlooredSpreadRegion.lean:285).  So `GtzWeighted 6 3` reduces
+to the certificate, the dust drop, and the covering, with `GtzWeighted 5 3` a
+theorem.  The file itself records that no route in the repository pays the
+near-parallel corner, and that a global margin one size down is forbidden.
+WARNING, a name trap: Gtz/Design/NearPencilTransport.lean and
+Gtz/Design/NearPencilStrictDomination.lean are NOT about near-parallel pairs.
+A near-pencil there is the matroid class with all atoms but one on a line, and
+both modules prove that class is never a tie.  The weight boundary of any
+regime-B argument is served by Gtz/Reduction/CompactnessReduction.lean: the
+chart compactifies the weight simplex, the boundary dichotomy
+`Gtz.exists_chartDominates_of_weight_eq_zero` (:793) makes every zero-weight
+boundary point dominated from the smaller rungs, and
+`Gtz.weight_pos_of_forall_not_chartDominates` (:833) places every
+counterexample in the interior.  Its one unproved leaf `Gtz.ChartGtzInterior`
+(:1292) is equivalent to the goal itself, so that module supplies boundary
+handling and no reduction.
+
+**The field wall, as a constraint on all routes above.**  The complex hinge is
+refuted at both registry cells: `Gtz.not_complexHingeHoldsAtSize_six_three`
+(Gtz/Complex/ComplexHingeRefutation.lean:1363) and
+`Gtz.not_complexHingeHoldsAtSize_ten_four`
+(Gtz/Complex/SpikeTieLadder.lean:643).  The ingredient is the dimension count
+`m = dim Sym_k`: `Gtz.not_complexHasNoCommonQuadric_sixThree`
+(Gtz/Wave/StratumFieldCensus.lean:131) shows that six atom matrices in `Herm_3`
+always leave a common quadric.  A hinge proof must fail over `ℂ` at a named
+step.
+
+## The codimension record
+
+A 2026-08-22 lane report claimed that `(6, 3)` ties have codimension one, from
+the reading that the nineteen no-strict conditions are open.  That reading is
+false: not-positive-definite is a CLOSED condition, and the nineteen conditions
+bind.  At `(5, 3)` the tie family is 4-dimensional in a 10-dimensional design
+space.  At `(6, 3)` every computed tie lies in the 5-dimensional split family
+inside the 14-dimensional space.  What has codimension one is the boundary
+`det (S_T - 1) = 0` of one FIXED triple.  Neither naive count is valid, and the
+size of the cut is the hinge in disguise.  What stands: the 14-dimensional
+design-space count, the squareness of Parseval at `(6, 3)` with the weights
+determined by the atoms, off-conic implies primitive, and the balance and window
+laws of Gtz/Wave/TightBalanceWindow.lean.
+-/
+
+/-!
 ### SPLIT RECORD: `obligationStressFreeHingeSixThree`, split into the five matroid classes
 
 Retired as an axiom and re-proved below as a theorem assembled from the five
