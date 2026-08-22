@@ -40894,3 +40894,6 @@ and the primitive tie package. -/
 #print axioms Gtz.sq_det_chartGap_mul_sq_det_chartGap_sixThree
 #print axioms Gtz.hingeHoldsAtSize_six_three_of_sq_det_chartGap_lt
 #print axioms Gtz.hingeHoldsAtSize_six_three_of_lt_sq_det_chartGap
+#print axioms Gtz.det_chartGapOfDesign_eq
+#print axioms Gtz.prod_weight_mul_det_totalGap_mul_det_totalGap_naimarkSharpDesign
+#print axioms Gtz.hingeHoldsAtSize_six_three_of_sq_det_totalGap_lt

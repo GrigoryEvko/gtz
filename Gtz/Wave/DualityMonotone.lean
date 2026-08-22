@@ -161,4 +161,101 @@ theorem hingeHoldsAtSize_six_three_of_lt_sq_det_chartGap
   have hkey := sq_det_chartGap_mul_sq_det_chartGap_sixThree D F hsix
   nlinarith [hmassPos, h1, h2, hkey]
 
+/-! ## 5. The law in the design's own vocabulary
+
+The Weinstein-Aronszajn identity turns the chart gap determinant into the total gap
+determinant scaled by the weight product, so the product law loses its sign and its
+chart. -/
+
+/-- **THE CHART GAP DETERMINANT IS THE TOTAL GAP DETERMINANT**, scaled by the weight
+product and a parity sign.  One Weinstein-Aronszajn step: the chart gap is the
+weight diagonal times a rank-`k` perturbation of the identity, and the perturbation
+commutes across to the total gap. -/
+theorem det_chartGapOfDesign_eq (D : WeightedDesign m k) :
+    (chartGapOfDesign D).det
+      = (-1) ^ (m + k) * (∏ c, D.weight c) * (totalGap D).det := by
+  have hfac : chartGapOfDesign D
+      = -(Matrix.diagonal D.weight * (1 - invRootAtomRows D * (scaledAtomRows D)ᵀ)) := by
+    rw [Matrix.mul_sub, Matrix.mul_one, ← Matrix.mul_assoc,
+      weightDiagonal_mul_invRootAtomRows, chartGapOfDesign, projectionOfDesign]
+    abel
+  have hcomm : (1 - invRootAtomRows D * (scaledAtomRows D)ᵀ).det
+      = (1 - (scaledAtomRows D)ᵀ * invRootAtomRows D).det :=
+    Matrix.det_one_sub_mul_comm _ _
+  have hgap : (1 : Matrix (Fin k) (Fin k) ℝ) - (scaledAtomRows D)ᵀ * invRootAtomRows D
+      = -(totalGap D) := by
+    rw [transpose_scaledAtomRows_mul_invRootAtomRows]; abel
+  rw [hfac, Matrix.det_neg, Matrix.det_mul, hcomm, hgap, Matrix.det_neg, Matrix.det_diagonal,
+    Fintype.card_fin, Fintype.card_fin, pow_add]
+  ring
+
+/-- **THE PRODUCT LAW, WITHOUT SIGN OR CHART.**  The two total gap determinants of a
+design and its sharp design multiply to the ratio of the co-weight product to the
+weight product. -/
+theorem prod_weight_mul_det_totalGap_mul_det_totalGap_naimarkSharpDesign
+    {N : NaimarkDual D r} (F : SharpFrame N) (hm : 2 ≤ m) :
+    (∏ c, D.weight c) * ((totalGap D).det * (totalGap (naimarkSharpDesign F hm)).det)
+      = ∏ c, (1 - D.weight c) := by
+  have hrank : k + r = m := N.rankAdd
+  have hprod := det_chartGap_mul_det_chartGap_naimarkSharpDesign F hm
+  rw [det_chartGapOfDesign_eq D, det_chartGapOfDesign_eq (naimarkSharpDesign F hm)] at hprod
+  have hw : ∀ c, (naimarkSharpDesign F hm).weight c = D.weight c := fun _ => rfl
+  have hwprod : (∏ c, (naimarkSharpDesign F hm).weight c) = ∏ c, D.weight c :=
+    Finset.prod_congr rfl fun c _ => hw c
+  have hmass : (∏ c, D.weight c * (1 - D.weight c))
+      = (∏ c, D.weight c) * ∏ c, (1 - D.weight c) := Finset.prod_mul_distrib
+  rw [hwprod, hmass] at hprod
+  have hsign : ((-1 : ℝ) ^ (m + k)) * ((-1 : ℝ) ^ (m + r)) = (-1) ^ m := by
+    rw [← pow_add]
+    have hexp : m + k + (m + r) = 2 * m + m := by omega
+    rw [hexp, pow_add, pow_mul]
+    norm_num
+  have hne : ((-1 : ℝ) ^ m) ≠ 0 := by positivity
+  have hprodPos : (0 : ℝ) < ∏ c, D.weight c := Finset.prod_pos fun c _ => D.weight_pos c
+  have hL : ((-1 : ℝ) ^ (m + k) * (∏ c, D.weight c) * (totalGap D).det)
+        * ((-1 : ℝ) ^ (m + r) * (∏ c, D.weight c)
+            * (totalGap (naimarkSharpDesign F hm)).det)
+      = (-1 : ℝ) ^ m * ((∏ c, D.weight c)
+          * ((∏ c, D.weight c)
+              * ((totalGap D).det * (totalGap (naimarkSharpDesign F hm)).det))) := by
+    rw [← hsign]; ring
+  rw [hL] at hprod
+  exact mul_left_cancel₀ (ne_of_gt hprodPos) (mul_left_cancel₀ hne hprod)
+/-- **THE REDUCTION, IN THE DESIGN'S OWN VOCABULARY.**  No chart and no sign: if the
+squared total gap determinant, weighted by the weight product, stays strictly below
+the co-weight product at every primitive `(6,3)` tie, then there is no primitive
+`(6,3)` tie and the hinge holds at `(6,3)`.
+
+Since `Gtz.gtzWeightedAll_three_of_hinge` carries the hinge at `(6,3)` to all of
+rank three, this is a reduction of rank three to one scalar inequality. -/
+theorem hingeHoldsAtSize_six_three_of_sq_det_totalGap_lt
+    (hbound : ∀ D : WeightedDesign 6 3, IsPrimitiveDesign D → IsTie D →
+      (totalGap D).det ^ 2 * (∏ c, D.weight c) < ∏ c, (1 - D.weight c)) :
+    HingeHoldsAtSize 6 3 := by
+  intro D htie
+  by_contra hno
+  have hprim : IsPrimitiveDesign D := (isPrimitiveDesign_iff_not_hasParallelPair D).mpr hno
+  obtain ⟨N⟩ := exists_naimarkDual D (r := 3) (by norm_num)
+  obtain ⟨F⟩ := exists_sharpFrame N (by norm_num)
+  have hsix : (2 : ℕ) ≤ 6 := by norm_num
+  set E := naimarkSharpDesign F hsix with hE
+  have hEtie : IsTie E := (isTie_naimarkSharpDesign_iff_sixThree D F hsix).mpr htie
+  have hEprim : IsPrimitiveDesign E :=
+    isPrimitiveDesign_naimarkSharpDesign_of_isPrimitiveDesign_of_isTie D N F hsix hprim htie
+  have hw : ∀ c, E.weight c = D.weight c := fun _ => rfl
+  have hwprod : (∏ c, E.weight c) = ∏ c, D.weight c := Finset.prod_congr rfl fun c _ => hw c
+  have hcoprod : (∏ c, (1 - E.weight c)) = ∏ c, (1 - D.weight c) :=
+    Finset.prod_congr rfl fun c _ => by rw [hw c]
+  have hprodPos : (0 : ℝ) < ∏ c, D.weight c := Finset.prod_pos fun c _ => D.weight_pos c
+  have hcoPos : (0 : ℝ) < ∏ c, (1 - D.weight c) :=
+    Finset.prod_pos fun c _ => by have := weight_lt_one D hsix c; linarith
+  have h1 := hbound D hprim htie
+  have h2 := hbound E hEprim hEtie
+  rw [hwprod, hcoprod] at h2
+  have hlaw := prod_weight_mul_det_totalGap_mul_det_totalGap_naimarkSharpDesign F hsix
+  have hX0 : (0 : ℝ) ≤ (totalGap D).det ^ 2 * (∏ c, D.weight c) := by positivity
+  have hY0 : (0 : ℝ) ≤ (totalGap E).det ^ 2 * (∏ c, D.weight c) := by positivity
+  nlinarith [h1, h2, hlaw, hX0, hY0, hprodPos, hcoPos,
+    sq_nonneg ((totalGap D).det * (totalGap E).det)]
+
 end Gtz
