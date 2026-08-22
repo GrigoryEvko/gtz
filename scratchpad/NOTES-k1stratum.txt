@@ -126,6 +126,14 @@ e = f require sum_e t_e^2 Q_ye, which again Parseval does not determine.
 
 K1-E. THE PAIR-PROBE AGGREGATE AND THE COVERING (also landed)
 ---------------------------------------------------------------
+OVERLAP, DECLARED.  A sibling landed Gtz/Wave/AbundantCoveringLaw.lean in the same
+session, which proves the pointwise covering at EVERY size and rank with the SHARP
+constant min((max_c t_c)^-1, k).  That is strictly stronger than my margin
+(t_y+t_z)/(1 - t_y - t_z) and strictly more general.  What my version has that
+theirs does not is that the PAIR IS FIXED IN ADVANCE: only FOUR of the twenty
+triples of a (6,3) design are used.  The two statements are incomparable, and a
+successor should cite the sibling for the constant and this module only for the
+four-cone refinement and for the anchored collapse.
 The same peeling done on the QUADRATIC FORM rather than the determinant is
 hypothesis-free at every rank and size:
 
