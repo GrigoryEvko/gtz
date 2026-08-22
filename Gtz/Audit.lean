@@ -403,6 +403,7 @@ import Gtz.Design.StressFreeNormalizer
 import Gtz.Design.StressFreeClosureFailure
 import Gtz.Certificates.KillInequalityD7
 import Gtz.Quantitative.CauchyBinetLayerSum
+import Gtz.Wave.CornerReducedSystem
 import Gtz.Wave.K4StarCensus
 import Gtz.Wave.KernelChartLaws
 import Gtz.Wave.SubsetDeterminantLayerProfile
@@ -40864,3 +40865,15 @@ and the primitive tie package. -/
 #print axioms Gtz.totalGapReading_eq_rank_div_of_forall_eq
 #print axioms Gtz.totalGapReading_eq_three_div_five_of_forall_eq
 #print axioms Gtz.totalGapReading_eq_four_div_nine_of_forall_eq
+
+-- Gtz/Wave/CornerReducedSystem.lean -- the corner background law: the gap scale
+-- of a corner is floored by the global background, with no weight on either side
+#print axioms Gtz.subsetSum_compl_sub_one_eq_cornerBackground_sub
+#print axioms Gtz.smul_atomMatrix_eq_vecMulVec
+#print axioms Gtz.dotProduct_smul_mulVec_smul
+#print axioms Gtz.corner_compl_posDef_iff
+#print axioms Gtz.corner_backgroundLaw_of_isTie
+#print axioms Gtz.corner_gapScale_pos_of_isTie
+#print axioms Gtz.corner_axis_backgroundReading_pos_of_isTie
+#print axioms Gtz.corner_backgroundLaw_of_isPrimitiveDesign_of_isTie
+#print axioms Gtz.corner_gapScale_pos_of_isPrimitiveDesign_of_isTie
