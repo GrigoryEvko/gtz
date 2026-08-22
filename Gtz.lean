@@ -6898,3 +6898,4 @@ import Gtz.Wave.SelfDualCocircuitExchange
 import Gtz.Wave.CornerCoweightCeiling
 import Gtz.Wave.CardinalityLadder
 import Gtz.Complex.SpikeTieLadder
+import Gtz.Wave.TightBalanceWindow

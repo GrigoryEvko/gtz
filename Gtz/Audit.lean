@@ -1530,6 +1530,7 @@ import Gtz.Wave.DoubledCriterionRefutation
 import Gtz.Wave.ComplementarySandwich
 import Gtz.Wave.CornerCoweightCeiling
 import Gtz.Wave.CardinalityLadder
+import Gtz.Wave.TightBalanceWindow
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -41267,3 +41268,32 @@ and the primitive tie package. -/
 #print axioms Gtz.tightLlf_lineFlat
 #print axioms Gtz.tightLlf_linePair_strictlyHeavy
 #print axioms Gtz.weight_lt_chartMassLeverage_oneLine
+#print axioms Gtz.tightReading_nonneg
+#print axioms Gtz.sum_weight_mul_tightReading
+#print axioms Gtz.sum_weight_mul_tightReading_split
+#print axioms Gtz.sum_tightReading_eq_of_gapForm_zero
+#print axioms Gtz.gapForm_zero_of_mulVec_zero
+#print axioms Gtz.mulVec_zero_of_dominates_of_gapForm_zero
+#print axioms Gtz.tightBalance
+#print axioms Gtz.tightBalance_of_mulVec_zero
+#print axioms Gtz.tightBalance_nonneg
+#print axioms Gtz.tightWindow_lower
+#print axioms Gtz.tightWindow_upper
+#print axioms Gtz.tightWindow
+#print axioms Gtz.weightFloor_le_weightCap_of_nonempty
+#print axioms Gtz.exists_outside_reading_ge_window
+#print axioms Gtz.sum_compl_weight_lt_one
+#print axioms Gtz.exists_outside_reading_gt_of_lt_one
+#print axioms Gtz.sum_tightReading_pair_of_mulVec_zero
+#print axioms Gtz.tightBalance_pair
+#print axioms Gtz.tightBalance_pair_self
+#print axioms Gtz.exists_tightBalance_of_dominates_of_not_posDef
+#print axioms Gtz.exists_tightWindow_of_dominates_of_not_posDef
+#print axioms Gtz.exists_member_reading_le_average
+#print axioms Gtz.sum_tightReading_swap
+#print axioms Gtz.swap_gapForm_at_tightDirection
+#print axioms Gtz.exists_swap_gain
+#print axioms Gtz.exists_swap_gain_pos
+#print axioms Gtz.tightBalance_sixThree
+#print axioms Gtz.tightWindow_sixThree
+#print axioms Gtz.exists_tightWindow_sixThree_of_isTie
