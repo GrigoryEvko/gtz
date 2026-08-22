@@ -1,0 +1,76 @@
+NOTES — the sharp duality as a monotone (fork 5)
+================================================
+
+TARGET.  Find f on (6,3) designs with f(E D) > f(D) strictly at every primitive
+tie.  Since E is a fixed-point-free involution preserving both IsTie and
+IsPrimitiveDesign, such an f forces f(D) > f(D) and the primitive stratum is
+empty, closing the hinge and all of rank three.
+
+WHAT WAS FOUND — an EXACTLY antisymmetric scalar, from a determinant product law.
+
+  det(chart gap of D) * det(chart gap of E D) = (-1)^m * prod_c t_c (1 - t_c)
+
+Proof: the landed Gtz.chartGapOfDesign_sharpDual_eq_sharpDesign says the sharp
+design's chart gap is -(N M^-1 N) with N = diag sqrt(t(1-t)); take determinants.
+The right side is a function of the WEIGHTS ALONE, and E preserves the weights.
+Weinstein-Aronszajn (Matrix.det_one_sub_mul_comm) then removes the chart:
+
+  det(chart gap) = (-1)^(m+k) * (prod t_c) * det(total gap)
+  (prod t_c) * det(total gap of D) * det(total gap of E D) = prod (1 - t_c)
+
+Define  Theta(D) := det(S_all - 1)^2 * prod t_c / prod (1 - t_c).  Then
+
+  Theta(E D) = 1 / Theta(D)      [MEASURED to 1e-13; PROVED in the landed form]
+
+so a one-sided bound on the whole primitive stratum is a contradiction.  Both
+directions are landed as reductions.
+
+MACHINERY VALIDATION (all MEASURED, Julia, StaticArrays, principal-minor tests)
+  Parseval of E(D)                      1.5e-13
+  E(E(D)) = D as Gram matrices          1.6e-12
+  M_E = -N M^-1 N                       1.6e-13
+  rho_hat_c = (1 - s_c)/(1 - t_c)       3.9e-13   [the reversed share law]
+  det M * det M_E = prod t(1-t)         5.6e-13 relative
+  det M = -(prod t) det G               2.5e-15 relative
+  det G * det Ghat = prod (1-t)/t       4.5e-13 relative
+  Psi^2 = det G / det Ghat              5.4e-13 relative
+  Ghat = (Omegatilde - 1)^-1            5.3e-12   [Omegatilde = sum theta_c ntilde ntilde^T]
+
+THE OBSTRUCTION, and it is decisive for the route.
+
+  Theta = 1 EXACTLY on the uniform locus of every self-dual cell (m = 2k).
+  Parseval forces S_all = m*1 at uniform weights, so det G = (m-1)^k and both
+  sides collapse to (m-1)^m m^-m.  PROVED and landed.
+
+So the reduction admits no non-strict form, and any route through it must FIRST
+exclude a uniform primitive tie.  A search for one is the obvious next job.
+
+MEASURED VALUES OF Theta
+  split diamond, atom 1 duplicated      0.444444   dual 2.250000
+  split diamond, atom 2 duplicated      0.648920   dual 1.541023
+  K4 uniform (primitive, 4 strict)      1.000000   dual 1.000000
+  bundled C4 (3,1,1,1), uniform         1.000000   dual 1.000000
+  K4 heavy (3,3,3,1,1,1), primitive     0.601302   dual 1.663057
+  random designs                        range [0.0018, 8.26], straddles 1
+
+WHY THE "f MUST FAIL AT THE SPLITS" FILTER IS VACUOUS HERE — a correction to the
+directive.  For an EXACTLY antisymmetric f, monotonicity automatically fails on
+one side of every E-pair, so the filter carries no information.  The split
+diamond has Theta < 1 (monotone holds) and its dual has Theta > 1 (monotone
+fails).  The entire content is the SIGN on the primitive stratum, and that sign
+cannot be measured, because no primitive tie is known.  Any proof must derive it
+from the package; since the package is itself E-symmetric, such a derivation
+applies to the dual too and IS the contradiction.
+
+DEAD / VACUOUS CANDIDATES, recorded so nobody repeats them
+  tr Bbar          pinned to 5 at every stress-free design (constant)
+  dominator count  E maps dominators to complements bijectively (invariant)
+  sum (1-t_c) rho_c = k   an IDENTITY, not information: sum rho_c = k + gamma
+  det(S_all-1) * det(sum theta_c g_c g_c^T - 1) = 1   FALSE, error 1.3e+01
+
+STILL OPEN
+  The sign of Theta - 1 on the primitive stratum.  Equivalently: is
+  det(total gap of D) < det(total gap of E D) at every primitive (6,3) tie?
+  Fallback (i) of the directive — a weak monotone with a package-excluded
+  equality locus — is the right shape, because the equality locus IS the
+  uniform locus and is explicitly identified above.
