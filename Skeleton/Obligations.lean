@@ -135,6 +135,24 @@ stress sign-split fan-out; it is a theorem.  Do not use
 `Gtz.DirectionChartHasStrictTriple`; it is FALSE at a degenerate direction.
 Do not add any of the six rank-three equivalent spellings alongside
 `obligationStressFreeHingeSixThree`.
+
+CLOSED DOOR, 2026-08-22: THE CORNER FLOOR/CEILING PINCER CLOSES NOTHING, and the
+refutation is a kernel theorem rather than a sample.  At a corner the background
+law of `Gtz.corner_backgroundLaw_of_isTie` gives the floor `1 <= lam * u P inv u`,
+and the weights give the ceiling `lam * c_a = 1 - t_a < 1` at every inside atom.
+The two bounds sit on the SAME side of one, so their difference is a positive
+quantity.  `Gtz.corner_pincer_gap` (Gtz/Wave/CornerCoweightCeiling.lean:520)
+measures that difference as `t_a / lam`, and `Gtz.corner_pincer_void` (:539)
+states the impossibility: at every corner of every tie the ceiling quantity is
+STRICTLY below the background reading.  `Gtz.corner_isolating_lt_backgroundReading`
+(:551) carries the same void to any isolating pair functional, so no change of
+coordinates repairs it.  A certificate built from the background floor together
+with positivity of the weights is therefore vacuous at this stratum, at every
+rank and size.  The machinery outlives the route: the coweight moment law, the
+trace law and the isolation solve stay landed and reusable.  What the corner
+stratum still admits is SELECTION, not a pincer -- `Gtz.exists_inside_reading_ge`
+(:572) names an inside atom whose reading of the refusal direction reaches the
+co-weighted outside total, which is the shape the cell needs.
 -/
 
 namespace Skeleton
