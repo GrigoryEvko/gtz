@@ -1513,6 +1513,7 @@ import Gtz.Wave.KOneRealIngredient
 import Gtz.Wave.OffPairMomentProducer
 import Gtz.Wave.PairProbeAggregate
 import Gtz.Wave.PeakSelectionLaw
+import Gtz.Wave.DoubledCriterionRefutation
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -40761,3 +40762,40 @@ and the primitive tie package. -/
 #print axioms Gtz.isPrimitiveDesign_k4HeavyDesign
 #print axioms Gtz.exists_isPrimitiveDesign_sixThree_ten_le_card_dominatingFamily
 #print axioms Gtz.card_dominatingFamily_not_matroid_invariant
+
+-- Gtz/Wave/DoubledCriterionRefutation.lean -- the rational witness that kills the low side
+#print axioms Gtz.refutingWeight_pos
+#print axioms Gtz.refutingWeight_sum
+#print axioms Gtz.refutingNum_col_dot
+#print axioms Gtz.atomMatrix_refutingAtom
+#print axioms Gtz.refutingParseval
+#print axioms Gtz.leverageOf_refutingAtom
+#print axioms Gtz.weight_mul_leverageOf_refutingAtom
+#print axioms Gtz.allHeavy_refutingDesign
+#print axioms Gtz.sq_refutingAtom_dotProduct
+#print axioms Gtz.not_dominates_refuting_of_probe
+#print axioms Gtz.coLeverageScore_refutingDesign
+#print axioms Gtz.coLeverageRatio_refutingDesign
+#print axioms Gtz.coLeverageRatio_sum_refuting_012
+#print axioms Gtz.coLeverageRatio_sum_refuting_013
+#print axioms Gtz.coLeverageRatio_sum_refuting_023
+#print axioms Gtz.coLeverageRatio_sum_refuting_123
+#print axioms Gtz.coLeverageRatio_sum_refuting_124
+#print axioms Gtz.coLeverageRatio_sum_refuting_125
+#print axioms Gtz.coLeverageRatio_sum_refuting_134
+#print axioms Gtz.coLeverageRatio_sum_refuting_135
+#print axioms Gtz.coLeverageRatio_sum_refuting_234
+#print axioms Gtz.coLeverageRatio_sum_refuting_235
+#print axioms Gtz.not_dominates_refuting_012
+#print axioms Gtz.not_dominates_refuting_013
+#print axioms Gtz.not_dominates_refuting_023
+#print axioms Gtz.not_dominates_refuting_123
+#print axioms Gtz.not_dominates_refuting_124
+#print axioms Gtz.not_dominates_refuting_125
+#print axioms Gtz.not_dominates_refuting_134
+#print axioms Gtz.not_dominates_refuting_135
+#print axioms Gtz.not_dominates_refuting_234
+#print axioms Gtz.not_dominates_refuting_235
+#print axioms Gtz.tripleChartGapDet_neg_refuting_013
+#print axioms Gtz.not_forall_tripleChartGapDet_nonneg
+#print axioms Gtz.refutingDesign_low_triples_all_refused

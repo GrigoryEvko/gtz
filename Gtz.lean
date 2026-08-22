@@ -6881,3 +6881,4 @@ import Gtz.Wave.CoReadingDowndate
 import Gtz.Wave.PeakSelectionLaw
 import Gtz.Wave.AbundantCoveringLaw
 import Gtz.Wave.K4StarCensus
+import Gtz.Wave.DoubledCriterionRefutation
