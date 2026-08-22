@@ -40906,3 +40906,4 @@ and the primitive tie package. -/
 #print axioms Gtz.starDot_conjTranspose_mulVec
 #print axioms Gtz.exists_hermitian_commonQuadric_complex_sixThree
 #print axioms Gtz.not_complexHasNoCommonQuadric_sixThree
+#print axioms Gtz.sq_det_totalGap_mul_prod_weight_eq_prod_coWeight_of_uniform

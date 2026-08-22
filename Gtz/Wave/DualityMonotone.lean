@@ -258,4 +258,39 @@ theorem hingeHoldsAtSize_six_three_of_sq_det_totalGap_lt
   nlinarith [h1, h2, hlaw, hX0, hY0, hprodPos, hcoPos,
     sq_nonneg ((totalGap D).det * (totalGap E).det)]
 
+/-! ## 6. Where the reduction degenerates
+
+The inequality of `Gtz.hingeHoldsAtSize_six_three_of_sq_det_totalGap_lt` cannot be
+relaxed to a non-strict one, because the two sides are EQUAL on the uniform locus of
+every self-dual cell.  Parseval pins the unweighted moment there, so the total gap is
+a scalar and both sides collapse to the same power of `m - 1`. -/
+
+/-- **THE UNIFORM LOCUS OF A SELF-DUAL CELL SITS AT EQUALITY.**  When the weights are
+uniform and the size is twice the rank, the squared total gap determinant times the
+weight product equals the co-weight product exactly.
+
+So the duality scalar is one on the whole uniform locus, the involution says nothing
+there, and any route through `Gtz.hingeHoldsAtSize_six_three_of_sq_det_totalGap_lt`
+must first exclude a uniform primitive tie. -/
+theorem sq_det_totalGap_mul_prod_weight_eq_prod_coWeight_of_uniform
+    (D : WeightedDesign m k) (huniform : ∀ c, D.weight c = (m : ℝ)⁻¹) (hself : m = 2 * k) :
+    (totalGap D).det ^ 2 * (∏ c, D.weight c) = ∏ c, (1 - D.weight c) := by
+  have hpos : 0 < m := pos_of_weightedDesign D
+  have hcast : ((m : ℝ)) ≠ 0 := Nat.cast_ne_zero.mpr hpos.ne'
+  have hgap : totalGap D = ((m : ℝ) - 1) • (1 : Matrix (Fin k) (Fin k) ℝ) := by
+    rw [totalGap, subsetSum_univ_of_uniform D huniform, sub_smul, one_smul]
+  have hdet : (totalGap D).det = ((m : ℝ) - 1) ^ k := by
+    rw [hgap, Matrix.det_smul, Matrix.det_one, mul_one, Fintype.card_fin]
+  have hprod : (∏ _c : Fin m, ((m : ℝ)⁻¹)) = ((m : ℝ)⁻¹) ^ m := by
+    rw [Finset.prod_const, Finset.card_univ, Fintype.card_fin]
+  have hco : (∏ _c : Fin m, (1 - (m : ℝ)⁻¹)) = (1 - (m : ℝ)⁻¹) ^ m := by
+    rw [Finset.prod_const, Finset.card_univ, Fintype.card_fin]
+  have hone : (1 : ℝ) - (m : ℝ)⁻¹ = ((m : ℝ) - 1) * (m : ℝ)⁻¹ := by field_simp
+  rw [show (∏ c, D.weight c) = ∏ _c : Fin m, ((m : ℝ)⁻¹) from
+        Finset.prod_congr rfl fun c _ => huniform c,
+      show (∏ c, (1 - D.weight c)) = ∏ _c : Fin m, (1 - (m : ℝ)⁻¹) from
+        Finset.prod_congr rfl fun c _ => by rw [huniform c],
+      hprod, hco, hdet, hone, mul_pow, ← pow_mul, hself]
+  ring
+
 end Gtz
