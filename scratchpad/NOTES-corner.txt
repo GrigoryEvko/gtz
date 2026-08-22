@@ -126,3 +126,49 @@ The corner stratum is NOT closed.  Three routes were pushed to their end.
    At the tau = 3e-4 minimiser the two sides are 765.64 and 765.66: the
    complement triple sits ON the boundary.  There is NO algebraic slack at the
    near-tie, which is why every sign-only instrument stalls.
+
+--- VERIFICATION OF EVERYTHING LANDED (my own runs, not a subagent's) ---
+
+scratchpad/signedwedge/check.c, 200000 random (6,3) designs built as
+g_c = V_c/sqrt(t_c) from a 6x3 matrix with orthonormal columns, Parseval
+residual at most 5.274e-15:
+  signedWedgeLaw        max relative error 4.780e-12
+  signedVolumeLaw       max relative error 1.221e-08
+  dominates <-> three signed totals >= 0    200000 / 200000 AGREE
+  corner signed wedge / volume / pair totals  5.2e-16, 2.2e-16, 4.8e-16
+
+scratchpad/signedwedge/census.c, 109064 EXACT all-heavy corank-two corners,
+positive semidefiniteness by the seven principal minors, never by an
+eigensolver:
+  654384 labels, every one carries at least one Loewner bound
+  1055468 (label, triple) pairs carry the bound
+  two-inside at an inside label       0 violations
+  corner at an outside label          0 violations
+  cone law at 55990 failure probes    0 violations
+
+scratchpad/signedwedge/paircheck.c, 57168 designs (half random, half exact
+corners):
+  857520 pairs, every one has a carrying triple, 0 misses
+  pair cone law at 130619 probes      0 violations
+  corner inside-pair selector covers the plane at 286755 probes,
+    0 non-strict, smallest relative surplus 1.569e-01
+
+--- HONEST ASSESSMENT ---
+
+The grand prize is NOT won.  GtzWeighted 6 3 is open and I did not close it.
+The corner stratum is NOT closed either.
+
+What IS new and unconditional:
+  * the signed wedge and volume laws at an ARBITRARY coefficient family, of
+    which the landed wedge and volume Parseval laws are the weights instance;
+  * the subset deflation, of which the landed one-label deflation is the
+    singleton instance, and its (6,3) PAIR form;
+  * the deflation cone and the (6,3) covering law;
+  * the corner selector census.
+
+What is a REPACKAGING and must not be sold as more: the three signed totals of
+the GAP family collapse to the campaign's local triple invariants by Parseval,
+so `gtzWeighted_sixThree_iff_signedTotals` is the landed invariant criterion at
+the semidefinite level, not new leverage.  The mean tie discriminant -4 is the
+landed `Gtz.sum_weight_mul_discriminantTie`, the campaign's first recorded
+barrier; I re-derived it and did NOT land it again.
