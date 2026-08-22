@@ -81,16 +81,24 @@ argument gives `Gtz.deflatedBound_leverage_floor`:
 
 which is the landed floor at `ℓ_a = 1` and a genuine floor at every `ℓ_a < 3`.
 
-[MEASURED, double precision, on the exact corank-two corner chart of
-`scratchpad/corner` (eleven parameters: `lam`, the axis multipliers `v` on the
-unit sphere, five weights, and a rotation of the outside frame; Parseval and
-`S_C - 1 = lam·u uᵀ` both hold by construction to `1e-14`).  The cone reading of
-part 1 was checked at every label of every sampled design against the selector
-returned by an explicit search over the ten admissible triples: no violation.
-The two census exclusions of part 3 were checked by enumerating, for each label,
-every triple that carries the Loewner bound: at no sampled corner did a
-two-inside triple carry the bound at an inside atom, and at no sampled corner
-did the corner itself carry the bound at an outside atom.]
+[MEASURED, double precision, `scratchpad/signedwedge/census.c`.  109064 EXACT
+all-heavy corank-two corners were built directly — the inside triple is an
+orthonormal basis of the axis plane stretched along the axis by `sqrt(1+lam)`,
+the outside triple is the Cholesky factor of the Parseval residue divided by the
+square roots of its own weights, so Parseval and `S_C - 1 = lam u uᵀ` both hold
+by construction.  At every one of the 654384 labels EVERY triple avoiding that
+label was tested for the Loewner bound, positive semidefiniteness decided by the
+SEVEN principal minors and never by an eigensolver.
+
+* 1055468 `(label, triple)` pairs carry the bound, and every one of the 654384
+  labels carries at least one — the statements are not vacuous.
+* `Gtz.corner_deflatedSelector_not_twoInside`: ZERO of those pairs has an inside
+  deleted label together with two inside atoms kept.
+* `Gtz.corner_deflatedSelector_ne_corner`: ZERO of those pairs has an outside
+  deleted label together with the corner itself.
+* `Gtz.deflatedBound_cone`: at 55990 probes that the selected triple reads at
+  most their own square, the deleted atom reads them at least that square —
+  ZERO violations, worst relative slack `0`.]
 -/
 import Gtz.Wave.CorankStratumCollapse
 import Gtz.Wave.CorankTwoNonplanarSystem
