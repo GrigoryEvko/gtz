@@ -80,16 +80,33 @@ statement the corner admits: the landed `Gtz.outside_plane_cover_of_rankOneGap`
 covers the plane with all three outside atoms, and this covers it with a triple
 that may contain only two of them.
 
-[MEASURED on the exact eleven-parameter corner chart, `scratchpad/corner`,
-double precision, 204200 feasible points and five constrained minimisers.  The
-margin of the corner stratum is `min F ≈ 2.5·tau²` at weight floor `tau`, so no
-certificate with an absolute constant exists and any proof must consume weight
-positivity QUADRATICALLY.  At the near-tie limit the corner scale is squeezed
-into `[2.828227, 2.829515]`, so `lam ≤ 2` and the divided form of the corner
-axis law are both FALSE there; the corner lives ABOVE the axis law's threshold,
-not below it.  Confirmed with zero exceptions over the same points: no
-dominating plane pair contains an inside atom, and no triple with two inside
-atoms is ever the least-refused one.]
+[MEASURED, double precision, two independent harnesses.
+
+`scratchpad/signedwedge/paircheck.c`, 57168 designs — half random `(6,3)`
+designs built as `g_c = V_c / sqrt(t_c)` from a `6 x 3` matrix with orthonormal
+columns, half EXACT all-heavy corank-two corners built by construction.  For
+every one of the 857520 pairs, all four triples of the four survivors were
+tested for the pair bound, positive semidefiniteness decided by the SEVEN
+principal minors and never by an eigensolver.
+
+* Every pair has at least one carrying triple: `857520 / 857520`, zero misses.
+  `Gtz.exists_pairDeflatedGapBound_sixThree` is not vacuous.
+* `Gtz.pairDeflatedBound_cone`: 130619 probes that the carrying triple reads at
+  most their own square — ZERO violations, worst relative slack `0`.
+* `Gtz.corner_pairSelector_covers_plane`: 95585 inside-pair selectors at exact
+  corners, 286755 plane probes, ZERO non-strict readings, and the smallest
+  relative surplus over the probe's own square is `1.569e-01`.
+
+`scratchpad/corner`, the exact eleven-parameter corner chart, 204200 feasible
+points and five constrained minimisers: the margin of the corner stratum is
+`min F ≈ 2.5·tau²` at weight floor `tau`, so no certificate with an absolute
+constant exists and any proof of corner emptiness must consume weight positivity
+QUADRATICALLY.  At the near-tie limit the corner scale is squeezed into
+`[2.828227, 2.829515]`, so `lam ≤ 2` and the divided form of the corner axis law
+are both FALSE there — the corner lives ABOVE the axis law's threshold, not
+below it.  Confirmed with zero exceptions over the same points: no dominating
+plane pair contains an inside atom, and no triple with two inside atoms is ever
+the least-refused one.]
 -/
 import Gtz.Wave.DeflationConeCensus
 import Gtz.Wave.TieStratumClassification
