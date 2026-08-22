@@ -371,6 +371,44 @@ theorem kOne_card_onPlane_outside_le_one (D : WeightedDesign 6 3)
   rw [Finset.card_union_of_disjoint hdisj, hcardPair, hcardOut] at hle
   omega
 
+/-- **TWO STRICT REFUSALS, NOT ONE.**  `Gtz.kOne_exists_strict_refusal` produces ONE
+outside atom whose triple with the live pair has strictly negative gap determinant.
+The straddle produces TWO of them, because a straddling atom reads `w` as well as
+`nu`.
+
+The rate is the same in both: `det(S_{yzd} - 1) = -(l_y + l_z - 2)·(g_d . w)^2`
+(`Gtz.kOne_pairTriple_det`), and the strict wedge floor keeps the factor positive. -/
+theorem kOne_two_strict_refusals (D : WeightedDesign 6 3)
+    (hprimitive : IsPrimitiveDesign D) (htie : IsTie D)
+    {x y z : Fin 6} (hxy : x ≠ y) (hxz : x ≠ z) (hyz : y ≠ z)
+    (hdominates : Dominates D ({x, y, z} : Finset (Fin 6)))
+    {w : Fin 3 → ℝ}
+    (hnull : w ⬝ᵥ ((subsetSum D ({x, y, z} : Finset (Fin 6)) - 1) *ᵥ w) = 0)
+    (hunit : w ⬝ᵥ w = 1) (hax : D.atom x ⬝ᵥ w = 0)
+    (hanchor : (atomMatrix (D.atom y) + atomMatrix (D.atom z)) *ᵥ w = w)
+    (hA : 2 < leverageOf (D.atom y) + leverageOf (D.atom z)) :
+    ∃ d ∈ (({x, y, z} : Finset (Fin 6))ᶜ), ∃ e ∈ (({x, y, z} : Finset (Fin 6))ᶜ),
+      d ≠ e ∧ (subsetSum D ({y, z, d} : Finset (Fin 6)) - 1).det < 0
+        ∧ (subsetSum D ({y, z, e} : Finset (Fin 6)) - 1).det < 0 := by
+  classical
+  obtain ⟨⟨d, hdmem, hdpos⟩, ⟨e, hemem, heneg⟩⟩ :=
+    kOne_straddle D hprimitive htie hxy hxz hyz hunit hax hanchor hA
+  have hde : d ≠ e := by
+    intro heq; rw [heq] at hdpos; linarith
+  have hstep : ∀ c : Fin 6, c ∈ (({x, y, z} : Finset (Fin 6))ᶜ) →
+      (D.atom c ⬝ᵥ crossProduct (D.atom y) (D.atom z)) * (D.atom c ⬝ᵥ w) ≠ 0 →
+      (subsetSum D ({y, z, c} : Finset (Fin 6)) - 1).det < 0 := by
+    intro c hcmem hcne
+    have hnot := Finset.mem_compl.mp hcmem
+    have hcy : c ≠ y := by intro heq; exact hnot (by simp [heq])
+    have hcz : c ≠ z := by intro heq; exact hnot (by simp [heq])
+    have hread : D.atom c ⬝ᵥ w ≠ 0 := fun hzero => hcne (by rw [hzero]; ring)
+    have hsq : 0 < (D.atom c ⬝ᵥ w) ^ 2 := by positivity
+    rw [kOne_pairTriple_det D hxy hxz hyz hdominates hnull hunit hax c hcy hcz]
+    nlinarith [hA, hsq]
+  exact ⟨d, hdmem, e, hemem, hde,
+    hstep d hdmem (ne_of_gt hdpos), hstep e hemem (ne_of_lt heneg)⟩
+
 /-! ## Part 5 — the blind-direction refusal producers
 
 The nine avoiding triples that hold at most one live atom, or the erased atom and no
