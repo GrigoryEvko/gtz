@@ -1513,6 +1513,7 @@ import Gtz.Wave.OffPairMomentProducer
 import Gtz.Wave.PairProbeAggregate
 import Gtz.Wave.PeakSelectionLaw
 import Gtz.Wave.DoubledCriterionRefutation
+import Gtz.Wave.ComplementarySandwich
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -40783,3 +40784,31 @@ and the primitive tie package. -/
 #print axioms Gtz.tripleChartGapDet_neg_refuting_013
 #print axioms Gtz.not_forall_tripleChartGapDet_nonneg
 #print axioms Gtz.refutingDesign_low_triples_all_refused
+
+-- Gtz/Wave/ComplementarySandwich.lean
+#print axioms Gtz.depBudget_self_nonneg_of_allHeavy
+#print axioms Gtz.depBudget_self_le_dualNormSq
+#print axioms Gtz.dominates_iff_depSlack_nonneg_finset
+#print axioms Gtz.posDef_gap_iff_depSlack_pos_finset
+#print axioms Gtz.dominates_of_nonneg_floor
+#print axioms Gtz.dominates_or_dominates_compl_of_floors
+#print axioms Gtz.dominates_or_dominates_compl_of_sandwich
+#print axioms Gtz.dominates_or_dominates_compl_of_half_band
+#print axioms Gtz.floorSum_le_one_of_floors
+#print axioms Gtz.posDef_gap_or_compl_of_floorSum_pos
+#print axioms Gtz.not_isTie_of_floorSum_pos
+#print axioms Gtz.isSlackFloor_of_le
+#print axioms Gtz.dominates_or_dominates_compl_of_isSlackFloor
+#print axioms Gtz.dominates_of_isSlackFloor_nonneg
+#print axioms Gtz.gtzWeighted_sixThree_of_floors
+#print axioms Gtz.gtzWeighted_sixThree_of_sandwich
+#print axioms Gtz.gtzWeighted_sixThree_of_half_band
+#print axioms Gtz.depSlack_ge_one_sub_sum_dualRatio
+#print axioms Gtz.isSlackFloor_one_sub_sum_dualRatio_of_le_one
+#print axioms Gtz.isSlackFloor_of_sum_dualRatio_gt_one
+#print axioms Gtz.dominates_of_sum_dualRatio_le_one_finset
+#print axioms Gtz.sum_dualRatio_le_one_of_atomCapFloors
+#print axioms Gtz.corank_le_sum_dualRatio
+#print axioms Gtz.sum_dualRatio_add_compl
+#print axioms Gtz.not_sum_dualRatio_le_one_both_sixThree
+#print axioms Gtz.atomCapFloors_decide_only_on_trace_rung_sixThree
