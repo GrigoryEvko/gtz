@@ -1547,6 +1547,13 @@ import Gtz.Wave.CoPairingRowMoment
 import Gtz.Wave.CompactShellHeavy
 import Gtz.Wave.FixtureDebts
 import Gtz.Wave.DiamondStratumCensus
+import Gtz.Wave.LowestReadingTriple
+import Gtz.Wave.CoReadingSelfCollapse
+import Gtz.Complex.TrineSpikeRung
+import Gtz.Wave.CornerIsolatorBuild
+import Gtz.Wave.StrictTraceWindow
+import Gtz.Wave.TripleComplementReindex
+import Gtz.Wave.TieCorpusCensus
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -41477,3 +41484,99 @@ and the primitive tie package. -/
 #print axioms Gtz.not_hasKOneDominator_diamondDesign
 #print axioms Gtz.diamondDesign_two_pairGapMinor_pos
 #print axioms Gtz.diamondDesign_isTie_primitive_and_smooth
+
+-- Gtz/Wave/LowestReadingTriple.lean: the three least co-readings of a tie
+-- total at least one, and so does their squared co-pairing block.
+#print axioms Gtz.exists_lowestReading_triple_one_le_sum_of_isTie
+#print axioms Gtz.exists_lowestReading_triple_one_le_sum_sq_coPairing_of_isTie
+#print axioms Gtz.exists_lowestReading_triple_both_floors_of_isTie
+
+-- Gtz/Wave/CoReadingSelfCollapse.lean: at equal co-readings the co-triple minor
+-- collapses to the cubic in the co-pairings.
+#print axioms Gtz.coTripleMinor_of_forall_totalGapReading_eq
+#print axioms Gtz.coTripleMinor_of_forall_totalGapReading_eq_sixThree
+#print axioms Gtz.coTripleMinor_nonpos_iff_of_forall_totalGapReading_eq_sixThree
+
+-- Gtz/Complex/TrineSpikeRung.lean: the complex hinge is false at the cell
+-- seven four, reached from the trine by one rung of the spike ladder.
+#print axioms Gtz.trineSpikeWeight
+#print axioms Gtz.trineSpikeWeight_pos
+#print axioms Gtz.trineSpikeWeight_lt_one
+#print axioms Gtz.one_sub_trineSpikeWeight
+#print axioms Gtz.not_complexHasParallelPair_trineDesign
+#print axioms Gtz.trineBindingTriple_card
+#print axioms Gtz.trineMargin_quadratic_eq_zero
+#print axioms Gtz.trineMixedRightPair_det_eq_zero_at_margin
+#print axioms Gtz.trineMixedLeftPair_not_posDef_at_margin
+#print axioms Gtz.trineMixedRightPair_not_posDef_at_margin
+#print axioms Gtz.trine_no_triple_posDef_at_margin
+#print axioms Gtz.not_complexHingeHoldsAtSize_seven_four
+#print axioms Gtz.not_complexHingeHoldsAtSize_seven_four_and_ten_four
+
+-- Gtz/Wave/CornerIsolatorBuild.lean: the isolating pair functional exists at
+-- every primitive tie, so the corner ceiling apparatus is unconditional.
+#print axioms Gtz.det_smul_eq_sum_outsideCoord_smul
+#print axioms Gtz.isolatingPairForm
+#print axioms Gtz.isolatingPairForm_diag
+#print axioms Gtz.cornerPairForm_isolatingPairForm
+#print axioms Gtz.exists_isolating_pairForm
+#print axioms Gtz.exists_isolating_pairForm_of_isPrimitiveDesign_of_isTie
+#print axioms Gtz.exists_isolating_pairForm_family
+#print axioms Gtz.exists_isolating_pairForm_family_of_isPrimitiveDesign_of_isTie
+#print axioms Gtz.exists_corner_coweight_isolate_of_isPrimitiveDesign_of_isTie
+#print axioms Gtz.exists_corner_gapScale_window_of_isPrimitiveDesign_of_isTie
+#print axioms Gtz.exists_corner_gapScale_exact_of_isPrimitiveDesign_of_isTie
+#print axioms Gtz.exists_corner_lamFree_positivity_of_isPrimitiveDesign_of_isTie
+
+-- Gtz/Wave/StrictTraceWindow.lean: the two sided window on the squared trace
+-- of the total gap inverse, with the upper end strict.
+#print axioms Gtz.sq_trace_sub_trace_mul_self
+#print axioms Gtz.secondMinorSum_pos
+#print axioms Gtz.trace_mul_self_lt_sq_trace
+#print axioms Gtz.trace_totalGap_inv_sq_window_strict
+#print axioms Gtz.trace_totalGap_inv_mul_self_lt_sq_trace
+#print axioms Gtz.sq_trace_totalGap_inv_sub_trace_mul_self
+
+-- Gtz/Wave/TripleComplementReindex.lean: complementation permutes the twenty
+-- triples, so the aggregate reads over complements.
+#print axioms Gtz.compl_mem_powersetCard_three_six
+#print axioms Gtz.sum_compl_powersetCard_three_six
+#print axioms Gtz.sum_det_gap_compl_triple_totalGap
+
+-- Gtz/Wave/TieCorpusCensus.lean: every real tie the tree owns is smooth. No pair
+-- minor vanishes, so no owned tie carries a pivot or a corner dominator.
+#print axioms Gtz.antipodalTetraDesign_leverage
+#print axioms Gtz.antipodalTetraDesign_allHeavy
+#print axioms Gtz.antipodalTetraDesign_pairGapMinor_ne_zero
+#print axioms Gtz.not_hasKOneDominator_antipodalTetraDesign
+#print axioms Gtz.antipodalTetraDesign_two_pairGapMinor_pos
+#print axioms Gtz.cellTieDesign_sixThree_isAllHeavy
+#print axioms Gtz.cellTieDesign_sixThree_pairGapMinor_ne_zero
+#print axioms Gtz.not_hasKOneDominator_cellTieDesign_sixThree
+#print axioms Gtz.cellTieDesign_sixThree_two_pairGapMinor_pos
+#print axioms Gtz.nonUniformLeverageTieDesign_allHeavy
+#print axioms Gtz.nonUniformLeverageTieDesign_pairGapMinor_ne_zero
+#print axioms Gtz.not_hasKOneDominator_nonUniformLeverageTieDesign
+#print axioms Gtz.nonUniformLeverageTieDesign_two_pairGapMinor_pos
+#print axioms Gtz.paddedTetraDesign_leverage
+#print axioms Gtz.paddedTetraDesign_allHeavy
+#print axioms Gtz.paddedTetraDesign_pairGapMinor_ne_zero
+#print axioms Gtz.not_hasKOneDominator_paddedTetraDesign
+#print axioms Gtz.paddedTetraDesign_two_pairGapMinor_pos
+#print axioms Gtz.sixSplitDiamondDesign_pairGapMinor_ne_zero
+#print axioms Gtz.not_hasKOneDominator_sixSplitDiamondDesign
+#print axioms Gtz.sixSplitDiamondDesign_two_pairGapMinor_pos
+#print axioms Gtz.uniformTieDesign_pairGapMinor_ne_zero
+#print axioms Gtz.not_hasKOneDominator_uniformTieDesign
+#print axioms Gtz.uniformTieDesign_two_pairGapMinor_pos
+#print axioms Gtz.sq_bundledCycle_pairing
+#print axioms Gtz.bundlingSixThreeHeavy_pairGapMinor_ne_zero
+#print axioms Gtz.bundlingSixThreeHeavy_allHeavy
+#print axioms Gtz.not_hasKOneDominator_bundlingSixThreeHeavy
+#print axioms Gtz.bundlingSixThreePaired_pairGapMinor_ne_zero
+#print axioms Gtz.bundlingSixThreePaired_allHeavy
+#print axioms Gtz.not_hasKOneDominator_bundlingSixThreePaired
+#print axioms Gtz.splitTetraDesign_pairGapMinor_ne_zero
+#print axioms Gtz.not_hasKOneDominator_splitTetraDesign
+#print axioms Gtz.exists_nullDir_forall_reading_ne_zero
+#print axioms Gtz.everyOwnedSixThreeTie_hasNoKOneDominator
