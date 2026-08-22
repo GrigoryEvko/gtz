@@ -79,9 +79,19 @@ designs across all sweeps.
 construction exactly -- same Cholesky, same column order, same softmax gauge -- per
 fork 31's F31-5d rule that a verifier differing in any construction choice checks a
 DIFFERENT design.  Domination is decided by the three leading principal minors, never
-by an eigenvalue routine.  At every adjudicated optimum: Parseval residual ~1e-154,
-the reported obstruction reproduced to sixteen digits, and the dominator's third
-principal minor exactly zero (corank one confirmed at 512 bits).
+by an eigenvalue routine.  THE ADJUDICATED TABLE (8000 starts x 80000 steps each,
+scratchpad/k1real/best.jl):
+
+  guard                    obstruction at 512 bits      mincross   strict triples
+  levfloor 1e-4         +9.8845072948641622e-08          0.0395          4
+  levfloor 1e-2         +4.5293149683609848e-05          0.0270          4
+  tfloor   1e-2         +4.7198001323588536e-03          0.1509          5
+
+At every one: Parseval residual 1.492e-154, the Float64 obstruction reproduced to
+sixteen digits, the dominator's THIRD principal minor exactly zero so the corank is
+one at 512 bits, mincross strictly positive so the design is primitive, and four or
+five triples STRICTLY dominating so the point is not a tie by a wide margin in the
+only currency that decides it.
 
 --------------------------------------------------------------------------------
 K1R-2.  JOB B.  EVERY STRUCTURAL CLAIM VERIFIED, THEN THE NEW ONES LANDED.
