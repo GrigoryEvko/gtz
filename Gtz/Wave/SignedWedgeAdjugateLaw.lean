@@ -68,6 +68,39 @@ field-blind instrument can prove the hinge on its own.  What it supplies is an
 exact conservation law on the twenty triples' pair data at a corner, which no
 inequality in the corner lane had.
 
+## What the gap family does NOT buy, and this must be said
+
+The three signed totals of the GAP FAMILY `1_{c ∈ C} - t_c` collapse, BY
+PARSEVAL, to the campaign's LOCAL triple invariants.  Contract the expansion
+`sigma = chi - t` term by term:
+
+* `sum_c t_c l_c = 3`, so layer one is `tripleLeverageSum - 3`;
+* `sum_d t_d (l_c l_d - p_cd^2) = 2 l_c` and
+  `sum_{c,d} t_c t_d (l_c l_d - p_cd^2) = 6`, so layer two is
+  `2 (triplePairAreaSum - 2 tripleLeverageSum + 3)`, twice the landed
+  `Gtz.gapSecondInvariant_eq_pairGapExcessSum`;
+* `sum_c t_c [g_a,g_b,g_c]^2 = crossNormSq(g_a,g_b)`,
+  `sum_{b,c} t_b t_c [g_a,g_b,g_c]^2 = 2 l_a` and
+  `sum_{a,b,c} t_a t_b t_c [g_a,g_b,g_c]^2 = 6`, so layer three is
+  `6 discriminantTie`, six times the landed
+  `Gtz.gapDetInvariant_eq_discriminantTie`.
+
+So `Gtz.gtzWeighted_sixThree_iff_signedTotals` is a REPACKAGING of the landed
+invariant criterion, not new leverage on the cell.  It is kept because it is an
+iff at the SEMIdefinite level, where the tree's
+`Gtz.subsetSum_posDef_iff_tripleInvariants` is definite only, and because it
+names the cell as three polynomials with no matrix in sight.
+
+What is NOT a repackaging is the general law.  `Gtz.signedWedgeLaw` and
+`Gtz.signedVolumeLaw` hold at coefficient families that are NOT gap families,
+and there Parseval says nothing.  At a PRIMITIVE tie the six atom matrices are a
+basis of the symmetric three by three matrices
+(`Gtz.isStressFreeDesign_of_isPrimitiveDesign_of_isTie`), so the families whose
+form has rank at most one are a THREE-PARAMETER cone, and every one of them
+carries a vanishing wedge total at every probe and a vanishing volume total.
+That is a two-parameter family of exact conservation laws on the bracket data of
+a counterexample, and no Parseval contraction produces it.
+
 [MEASURED, double precision, on the exact eleven-parameter corank-two corner
 chart of `scratchpad/corner`: the signed wedge total of the corner family is
 zero to `1e-12` relative at every sampled probe and every sampled chart point,
