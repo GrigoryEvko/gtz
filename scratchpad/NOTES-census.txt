@@ -90,8 +90,17 @@ no weighted design in the un-whitened incidence form -- the off-diagonal Parseva
 entries force two conductances to zero.  The whitened form g_e = sqrt(m gamma_e)
 L^{-1/2} b_e does work for any connected graph, so the description needs its
 normalisation stated before anyone can reproduce that class.
-A targeted search over the bundled family (atoms 1,2,3 sharing one direction,
-atoms 4,5,6 free) is running; results appended to scratchpad/census/outBundle.txt.
+RESOLVED by a targeted search over the BUNDLED family instead (atoms 1,2,3
+constrained to share one direction -- a triple-parallel bundle -- atoms 4,5,6
+free; 40000 restarts x 8000 iters).  Exactly ONE real tie converged, and it has
+
+    dominator count 10,  strata:  K0 = 10,  K1 = 0,  CORNER = 0.
+
+The count of ten reproduces the brief's count-10 class, and its dominators are
+ALL K0.  Together with the 192/192 K0 at the five diamond splits, every real
+(6,3) tie the campaign has ever produced -- of any class -- carries K0 dominators
+and nothing else.  No real tie has ever been seen with a corner or a K1
+dominator.  [MEASURED]
 
 JOB D -- THE CLAUSE SWEEP AT THE SHIPPED COMPLEX WITNESS
 --------------------------------------------------------------------------------
