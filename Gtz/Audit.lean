@@ -1559,6 +1559,7 @@ import Gtz.Wave.CornerAxisDichotomy
 import Gtz.Wave.CornerPlaneInlet
 import Gtz.Wave.CornerPlanarFinish
 import Gtz.Wave.CornerDeterminantKill
+import Gtz.Wave.CornerLambdaTwo
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -41695,3 +41696,20 @@ and the primitive tie package. -/
 #print axioms Gtz.two_lt_gapScale_iff_normalizerAxisReading_lt_one_of_isPrimitiveDesign_of_isTie
 #print axioms Gtz.sixThree_corner_determinant_package
 #print axioms Gtz.exists_normalizerForm_corner_gapScale_law_of_isPrimitiveDesign_of_isTie
+
+-- Gtz/Wave/CornerLambdaTwo.lean: the corner normal form. The inside Gram is pinned by
+-- the gap scale and the three axis readings, at every corner of every design. The
+-- witness `cornerFloor` sits at gap scale `5/3` with two zero weights and satisfies
+-- every package clause. A certificate for `2 < lam` must consume strict positivity.
+#print axioms Gtz.corner_inside_gram
+#print axioms Gtz.corner_leverage_eq
+#print axioms Gtz.corner_one_le_leverage
+#print axioms Gtz.corner_leverage_le
+#print axioms Gtz.corner_pair_sq
+#print axioms Gtz.corner_sum_leverage
+#print axioms Gtz.corner_sum_axisReading_sq
+#print axioms Gtz.two_lt_gapScale_of_three_lt_leverage
+#print axioms Gtz.two_lt_gapScale_of_three_lt_leverage_of_isPrimitiveDesign_of_isTie
+#print axioms Gtz.two_lt_gapScale_iff_five_lt_sum_leverage
+#print axioms Gtz.corner_leverage_window_of_gapScale_le_two
+#print axioms Gtz.cornerFloor_obstruction
