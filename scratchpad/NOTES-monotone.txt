@@ -115,9 +115,12 @@ THE SIGN QUESTION — MEASURED NEGATIVE, and it is the verdict on this route
 
     eps 0.30  tmin 0.020 | F +9.851e-03 | min t 0.0216 | Theta 0.708468   (< 1)
     eps 0.15  tmin 0.010 | F +4.588e-03 | min t 0.0114 | Theta 1.002192   (> 1)
+    eps 0.05  tmin 0.003 | F +1.240e-03 | min t 0.0035 | Theta 0.895811   (< 1)
 
-  Theta STRADDLES 1 on the near-primitive-tie locus, and it crosses as the search
-  gets closer to a tie.  So neither one-sided bound of
+  Theta STRADDLES 1 on the near-primitive-tie locus and OSCILLATES as F falls:
+  0.708 (<1), 1.002 (>1), 0.896 (<1) as F goes 9.9e-3 -> 4.6e-3 -> 1.2e-3, an
+  order of magnitude closer to a tie.  Both signs occur arbitrarily close to the
+  tie locus.  So neither one-sided bound of
   Gtz.hingeHoldsAtSize_six_three_of_sq_det_totalGap_lt nor of its mirror is
   supported by the numerics: there is no consistent sign to prove.
 
