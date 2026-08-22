@@ -1,0 +1,407 @@
+/-
+# The signed wedge law: the second exterior power of ANY coefficient family is
+# the adjugate of its own form
+
+`Gtz.wedgeParseval` says that the fifteen cross products of a rank-three design,
+weighted by the products of the two labels' weights, resolve TWICE the identity:
+
+  `∑_c ∑_d t_c t_d [g_c, g_d, y]²  =  2 (y · y)` .
+
+Its proof is four contractions of Parseval.  Those four contractions never use
+that the coefficients are the weights, and never use that the form they build is
+the identity.  This module states and proves what they actually give.
+
+## The law
+
+For ANY coefficient family `s : Fin m → ℝ` on the atoms of a rank-three design,
+write `M := ∑_c s_c · g_c g_cᵀ` for the form it builds.  Then at EVERY probe `y`
+
+  **`∑_c ∑_d s_c s_d [g_c, g_d, y]²  =  2 · y · (adj M) y`**
+
+(`Gtz.signedWedgeLaw`).  Hypothesis-free: no design condition, no positivity, no
+distinctness, no tie.  The diagonal terms vanish on their own, so the content is
+the unordered pairs.
+
+Three readings.
+
+* **Parseval.**  At `s = t` the form is the identity, its adjugate is the
+  identity, and the law is `Gtz.wedgeParseval`
+  (`Gtz.signedWedgeLaw_weights`).
+* **A rank-one form kills the whole wedge.**  The adjugate of a three by three
+  matrix of rank at most one is ZERO, so any coefficient family whose form is
+  `lam · u uᵀ` has vanishing signed wedge total at every probe
+  (`Gtz.signedWedgeLaw_rankOne`).
+* **The corner.**  At a corank-two corner `S_C - 1 = lam · u uᵀ` the family
+
+    `s_c := 1 - t_c` on the corner,   `s_d := -t_d` off it
+
+  builds exactly `lam · u uᵀ`, because Parseval subtracts from the corner sum.
+  So the corner's signed wedge total vanishes identically
+  (`Gtz.corner_signedWedge_eq_zero`), and splitting by sign gives the
+  **corner wedge balance**
+
+    `∑_{a<b ∈ C} (1-t_a)(1-t_b) [g_a,g_b,y]²  +  ∑_{d<e ∉ C} t_d t_e [g_d,g_e,y]²`
+    `   =  ∑_{a ∈ C} ∑_{d ∉ C} (1-t_a) t_d [g_a,g_d,y]²`
+
+  (`Gtz.corner_wedgeBalance`) at EVERY probe `y`.  The like pairs and the mixed
+  pairs of a corner carry the same wedge mass, direction by direction.
+
+## The mechanism
+
+Two ingredients, both hypothesis-free.
+
+1. `Gtz.adjugate_eq_cayleyHamilton_fin_three` — at size three the adjugate is
+   `M² - (tr M)·M + ((tr M)² - tr(M²))/2 · 1`.  This is Cayley-Hamilton read as
+   a definition of the adjugate, and it is one `ring` per entry.
+2. The four contractions of `Gtz.tripleBracket_sq_eq_gram` against the family,
+   which turn the double sum into `(tr M)²(y·y) + 2 y·M²y - 2(tr M)(y·My)
+   - tr(M²)(y·y)`.
+
+Putting the two together is one `linarith`.
+
+## Scope
+
+Nothing here is equivalent to the hinge, and nothing here is a selection rule.
+It is an IDENTITY, so it transports verbatim to `ℂ` with the squared modulus and
+is therefore field-blind; by `Gtz/Complex/ComplexTransportLedger.lean` no
+field-blind instrument can prove the hinge on its own.  What it supplies is an
+exact conservation law on the twenty triples' pair data at a corner, which no
+inequality in the corner lane had.
+
+[MEASURED, double precision, on the exact eleven-parameter corank-two corner
+chart of `scratchpad/corner`: the signed wedge total of the corner family is
+zero to `1e-12` relative at every sampled probe and every sampled chart point,
+and the two sides of the corner wedge balance agree to the same tolerance.  The
+general law was checked against `Gtz.wedgeParseval` at the weights, where both
+sides read `2 (y·y)`.]
+-/
+import Gtz.Wave.SubsetDeflationBound
+
+set_option autoImplicit false
+set_option relaxedAutoImplicit false
+set_option maxHeartbeats 1600000
+
+namespace Gtz
+
+open Matrix Finset
+
+variable {m : ℕ}
+
+/-! ## Part 1 — the adjugate at size three
+
+Cayley-Hamilton, read as a formula for the adjugate.  One `ring` per entry. -/
+
+/-- **THE ADJUGATE IS A QUADRATIC IN THE MATRIX.**  At size three,
+`adj M = M² - (tr M)·M + e₂(M)·1` with `e₂(M) = ((tr M)² - tr(M²))/2`.
+Hypothesis-free, and true for every matrix, symmetric or not. -/
+theorem adjugate_eq_cayleyHamilton_fin_three (form : Matrix (Fin 3) (Fin 3) ℝ) :
+    form.adjugate = form * form - (Matrix.trace form) • form
+      + (((Matrix.trace form) ^ 2 - Matrix.trace (form * form)) / 2)
+        • (1 : Matrix (Fin 3) (Fin 3) ℝ) := by
+  ext rowIndex colIndex
+  fin_cases rowIndex <;> fin_cases colIndex <;>
+    simp [Matrix.adjugate_fin_three, Matrix.mul_apply, Matrix.trace_fin_three,
+      Matrix.one_apply, Fin.sum_univ_three] <;>
+    ring
+
+/-- **THE ADJUGATE FORM AT SIZE THREE.**  The quadratic form of the adjugate, in
+the three scalars the contractions produce. -/
+theorem dotProduct_adjugate_mulVec_fin_three (form : Matrix (Fin 3) (Fin 3) ℝ)
+    (probe : Fin 3 → ℝ) :
+    probe ⬝ᵥ (form.adjugate *ᵥ probe)
+      = probe ⬝ᵥ ((form * form) *ᵥ probe) - Matrix.trace form * (probe ⬝ᵥ (form *ᵥ probe))
+        + ((Matrix.trace form) ^ 2 - Matrix.trace (form * form)) / 2 * (probe ⬝ᵥ probe) := by
+  rw [adjugate_eq_cayleyHamilton_fin_three form, Matrix.add_mulVec, Matrix.sub_mulVec,
+    Matrix.smul_mulVec, Matrix.smul_mulVec, Matrix.one_mulVec, dotProduct_add,
+    dotProduct_sub, dotProduct_smul, dotProduct_smul, smul_eq_mul, smul_eq_mul]
+
+/-! ## Part 2 — the form of a coefficient family, and its contractions -/
+
+/-- The **form of a coefficient family**: the atom matrices of a design, combined
+with arbitrary real coefficients.  At the weights this is the identity, by
+Parseval. -/
+noncomputable def signedAtomForm (D : WeightedDesign m 3) (coef : Fin m → ℝ) :
+    Matrix (Fin 3) (Fin 3) ℝ :=
+  ∑ c, coef c • atomMatrix (D.atom c)
+
+/-- **THE POLARISED CONTRACTION.**  The form reads a pair of probes as the
+coefficient total of the two atom readings. -/
+theorem signedAtomForm_polarised (D : WeightedDesign m 3) (coef : Fin m → ℝ)
+    (probeLeft probeRight : Fin 3 → ℝ) :
+    probeLeft ⬝ᵥ (signedAtomForm D coef *ᵥ probeRight)
+      = ∑ c, coef c * ((D.atom c ⬝ᵥ probeLeft) * (D.atom c ⬝ᵥ probeRight)) := by
+  rw [signedAtomForm, Matrix.sum_mulVec, dotProduct_sum]
+  refine Finset.sum_congr rfl fun c _ => ?_
+  rw [Matrix.smul_mulVec, dotProduct_smul, smul_eq_mul, atomMatrix, vecMulVec_mulVec_eq,
+    dotProduct_smul, smul_eq_mul, dotProduct_comm probeLeft (D.atom c)]
+  ring
+
+/-- **THE TRACE CONTRACTION.**  The trace of the form is the coefficient total
+of the leverages. -/
+theorem signedAtomForm_trace (D : WeightedDesign m 3) (coef : Fin m → ℝ) :
+    Matrix.trace (signedAtomForm D coef) = ∑ c, coef c * leverageOf (D.atom c) := by
+  rw [signedAtomForm, Matrix.trace_sum]
+  refine Finset.sum_congr rfl fun c _ => ?_
+  rw [Matrix.trace_smul, atomMatrix, Matrix.trace_vecMulVec, smul_eq_mul,
+    ← leverageOf_eq_dotProduct]
+
+/-- A form read at a vector is the trace of the form against the vector's atom
+matrix. -/
+theorem atomReading_eq_trace_mul (block : Matrix (Fin 3) (Fin 3) ℝ) (vec : Fin 3 → ℝ) :
+    vec ⬝ᵥ (block *ᵥ vec) = Matrix.trace (block * atomMatrix vec) := by
+  simp only [Matrix.trace_fin_three, Matrix.mul_apply, atomMatrix,
+    Matrix.vecMulVec_apply, Matrix.mulVec, dotProduct, Fin.sum_univ_three]
+  ring
+
+/-- **THE FORM CONTRACTION.**  Any form, read at the atoms and totalled against
+the coefficients, is the trace of the product. -/
+theorem sum_coef_mul_atom_reading (D : WeightedDesign m 3) (coef : Fin m → ℝ)
+    (block : Matrix (Fin 3) (Fin 3) ℝ) :
+    (∑ c, coef c * (D.atom c ⬝ᵥ (block *ᵥ D.atom c)))
+      = Matrix.trace (block * signedAtomForm D coef) := by
+  rw [signedAtomForm, Matrix.mul_sum, Matrix.trace_sum]
+  refine Finset.sum_congr rfl fun c _ => ?_
+  rw [Matrix.mul_smul, Matrix.trace_smul, smul_eq_mul, ← atomReading_eq_trace_mul]
+
+/-! ## Part 3 — the signed wedge law -/
+
+/-- **THE SIGNED WEDGE LAW.**  For every coefficient family on the atoms of a
+rank-three design and every probe, the doubly-indexed total of the squared
+brackets is twice the adjugate form of the family's own form.
+
+Hypothesis-free.  `Gtz.wedgeParseval` is the case of the weights, where the form
+is the identity and its adjugate is the identity. -/
+theorem signedWedgeLaw (D : WeightedDesign m 3) (coef : Fin m → ℝ) (probe : Fin 3 → ℝ) :
+    (∑ leftLabel, ∑ rightLabel, coef leftLabel * coef rightLabel
+        * tripleBracket (D.atom leftLabel) (D.atom rightLabel) probe ^ 2)
+      = 2 * (probe ⬝ᵥ ((signedAtomForm D coef).adjugate *ᵥ probe)) := by
+  set form := signedAtomForm D coef with hform
+  set traceForm := Matrix.trace form with htraceForm
+  -- the inner sum, contracted at a fixed left label
+  have hinner : ∀ leftLabel : Fin m,
+      (∑ rightLabel, coef leftLabel * coef rightLabel
+          * tripleBracket (D.atom leftLabel) (D.atom rightLabel) probe ^ 2)
+        = coef leftLabel * (leverageOf (D.atom leftLabel) * traceForm * (probe ⬝ᵥ probe)
+            + 2 * (D.atom leftLabel ⬝ᵥ probe) * (D.atom leftLabel ⬝ᵥ (form *ᵥ probe))
+            - leverageOf (D.atom leftLabel) * (probe ⬝ᵥ (form *ᵥ probe))
+            - (D.atom leftLabel ⬝ᵥ probe) ^ 2 * traceForm
+            - (probe ⬝ᵥ probe) * (D.atom leftLabel ⬝ᵥ (form *ᵥ D.atom leftLabel))) := by
+    intro leftLabel
+    have hexpand : ∀ rightLabel : Fin m,
+        coef leftLabel * coef rightLabel
+            * tripleBracket (D.atom leftLabel) (D.atom rightLabel) probe ^ 2
+          = coef leftLabel
+            * ((leverageOf (D.atom leftLabel) * (probe ⬝ᵥ probe))
+                  * (coef rightLabel * leverageOf (D.atom rightLabel))
+              + (2 * (D.atom leftLabel ⬝ᵥ probe))
+                  * (coef rightLabel * ((D.atom rightLabel ⬝ᵥ D.atom leftLabel)
+                      * (D.atom rightLabel ⬝ᵥ probe)))
+              - leverageOf (D.atom leftLabel)
+                  * (coef rightLabel * ((D.atom rightLabel ⬝ᵥ probe)
+                      * (D.atom rightLabel ⬝ᵥ probe)))
+              - (D.atom leftLabel ⬝ᵥ probe) ^ 2
+                  * (coef rightLabel * leverageOf (D.atom rightLabel))
+              - (probe ⬝ᵥ probe)
+                  * (coef rightLabel * ((D.atom rightLabel ⬝ᵥ D.atom leftLabel)
+                      * (D.atom rightLabel ⬝ᵥ D.atom leftLabel)))) := by
+      intro rightLabel
+      rw [tripleBracket_sq_eq_gram, ← leverageOf_eq_dotProduct, ← leverageOf_eq_dotProduct,
+        dotProduct_comm (D.atom leftLabel) (D.atom rightLabel)]
+      ring
+    rw [Finset.sum_congr rfl fun rightLabel _ => hexpand rightLabel, ← Finset.mul_sum]
+    congr 1
+    simp only [Finset.sum_sub_distrib, Finset.sum_add_distrib, ← Finset.mul_sum]
+    rw [← signedAtomForm_trace D coef, ← htraceForm,
+      ← signedAtomForm_polarised D coef (D.atom leftLabel) probe,
+      ← signedAtomForm_polarised D coef probe probe,
+      ← signedAtomForm_polarised D coef (D.atom leftLabel) (D.atom leftLabel), ← hform]
+    ring
+  rw [Finset.sum_congr rfl fun leftLabel _ => hinner leftLabel]
+  -- the outer sum, contracted again
+  have houter : (∑ leftLabel, coef leftLabel
+        * (leverageOf (D.atom leftLabel) * traceForm * (probe ⬝ᵥ probe)
+          + 2 * (D.atom leftLabel ⬝ᵥ probe) * (D.atom leftLabel ⬝ᵥ (form *ᵥ probe))
+          - leverageOf (D.atom leftLabel) * (probe ⬝ᵥ (form *ᵥ probe))
+          - (D.atom leftLabel ⬝ᵥ probe) ^ 2 * traceForm
+          - (probe ⬝ᵥ probe) * (D.atom leftLabel ⬝ᵥ (form *ᵥ D.atom leftLabel))))
+      = traceForm ^ 2 * (probe ⬝ᵥ probe)
+        + 2 * (probe ⬝ᵥ ((form * form) *ᵥ probe))
+        - 2 * traceForm * (probe ⬝ᵥ (form *ᵥ probe))
+        - Matrix.trace (form * form) * (probe ⬝ᵥ probe) := by
+    have hsplit : ∀ leftLabel : Fin m, coef leftLabel
+          * (leverageOf (D.atom leftLabel) * traceForm * (probe ⬝ᵥ probe)
+            + 2 * (D.atom leftLabel ⬝ᵥ probe) * (D.atom leftLabel ⬝ᵥ (form *ᵥ probe))
+            - leverageOf (D.atom leftLabel) * (probe ⬝ᵥ (form *ᵥ probe))
+            - (D.atom leftLabel ⬝ᵥ probe) ^ 2 * traceForm
+            - (probe ⬝ᵥ probe) * (D.atom leftLabel ⬝ᵥ (form *ᵥ D.atom leftLabel)))
+        = (traceForm * (probe ⬝ᵥ probe)) * (coef leftLabel * leverageOf (D.atom leftLabel))
+          + 2 * (coef leftLabel
+              * ((D.atom leftLabel ⬝ᵥ probe) * (D.atom leftLabel ⬝ᵥ (form *ᵥ probe))))
+          - (probe ⬝ᵥ (form *ᵥ probe)) * (coef leftLabel * leverageOf (D.atom leftLabel))
+          - traceForm * (coef leftLabel
+              * ((D.atom leftLabel ⬝ᵥ probe) * (D.atom leftLabel ⬝ᵥ probe)))
+          - (probe ⬝ᵥ probe) * (coef leftLabel
+              * (D.atom leftLabel ⬝ᵥ (form *ᵥ D.atom leftLabel))) := by
+      intro leftLabel; ring
+    rw [Finset.sum_congr rfl fun leftLabel _ => hsplit leftLabel]
+    simp only [Finset.sum_sub_distrib, Finset.sum_add_distrib, ← Finset.mul_sum]
+    rw [← signedAtomForm_trace D coef, ← htraceForm,
+      ← signedAtomForm_polarised D coef probe (form *ᵥ probe),
+      ← signedAtomForm_polarised D coef probe probe,
+      sum_coef_mul_atom_reading D coef form, ← hform]
+    have hsquare : probe ⬝ᵥ (form *ᵥ (form *ᵥ probe)) = probe ⬝ᵥ ((form * form) *ᵥ probe) := by
+      rw [← Matrix.mulVec_mulVec]
+    have htrsym : Matrix.trace (form * form) = Matrix.trace (form * form) := rfl
+    rw [hsquare]
+    ring
+  rw [houter, dotProduct_adjugate_mulVec_fin_three form probe, ← htraceForm]
+  ring
+
+/-- **THE WEIGHTS RECOVER `Gtz.wedgeParseval`.**  At the design's own weights the
+form is the identity by Parseval, and the adjugate of the identity is the
+identity. -/
+theorem signedWedgeLaw_weights (D : WeightedDesign m 3) (probe : Fin 3 → ℝ) :
+    (∑ leftLabel, ∑ rightLabel, D.weight leftLabel * D.weight rightLabel
+        * tripleBracket (D.atom leftLabel) (D.atom rightLabel) probe ^ 2)
+      = 2 * (probe ⬝ᵥ probe) := by
+  have hform : signedAtomForm D D.weight = 1 := D.isParseval
+  rw [signedWedgeLaw D D.weight probe, hform, Matrix.adjugate_one, Matrix.one_mulVec]
+
+/-- **A RANK-ONE FORM KILLS THE WHOLE WEDGE.**  The adjugate of an outer square
+vanishes at size three, so a coefficient family whose form is a multiple of one
+outer square has vanishing signed wedge total at EVERY probe. -/
+theorem signedWedgeLaw_rankOne (D : WeightedDesign m 3) (coef : Fin m → ℝ)
+    {scale : ℝ} {axis : Fin 3 → ℝ} (hform : signedAtomForm D coef = scale • atomMatrix axis)
+    (probe : Fin 3 → ℝ) :
+    (∑ leftLabel, ∑ rightLabel, coef leftLabel * coef rightLabel
+        * tripleBracket (D.atom leftLabel) (D.atom rightLabel) probe ^ 2) = 0 := by
+  have hadj : (signedAtomForm D coef).adjugate = 0 := by
+    rw [hform, adjugate_eq_cayleyHamilton_fin_three]
+    ext rowIndex colIndex
+    fin_cases rowIndex <;> fin_cases colIndex <;>
+      simp [Matrix.mul_apply, Matrix.trace_fin_three, Matrix.one_apply,
+        Fin.sum_univ_three, atomMatrix, Matrix.vecMulVec_apply, dotProduct] <;>
+      ring
+  rw [signedWedgeLaw D coef probe, hadj, Matrix.zero_mulVec, dotProduct_zero, mul_zero]
+
+/-! ## Part 4 — the corner
+
+The corner family `1 - t_c` inside and `-t_d` outside builds exactly the corner's
+own rank-one gap, because Parseval subtracts from the corner sum. -/
+
+/-- The **corner coefficient family**: the co-weight inside the corner, the
+negative weight outside it. -/
+noncomputable def cornerCoef (D : WeightedDesign m 3) (C : Finset (Fin m)) (label : Fin m) : ℝ :=
+  if label ∈ C then 1 - D.weight label else -D.weight label
+
+/-- **THE CORNER FAMILY BUILDS THE CORNER GAP.**  Parseval subtracts from the
+corner's own unweighted sum, and what is left is the rank-one gap. -/
+theorem signedAtomForm_cornerCoef (D : WeightedDesign m 3) (C : Finset (Fin m)) :
+    signedAtomForm D (cornerCoef D C) = subsetSum D C - 1 := by
+  classical
+  have hsplit : signedAtomForm D (cornerCoef D C)
+      = (∑ c ∈ C, cornerCoef D C c • atomMatrix (D.atom c))
+        + ∑ c ∈ Cᶜ, cornerCoef D C c • atomMatrix (D.atom c) := by
+    rw [signedAtomForm, ← Finset.sum_add_sum_compl C]
+  have hinside : (∑ c ∈ C, cornerCoef D C c • atomMatrix (D.atom c))
+      = subsetSum D C - ∑ c ∈ C, D.weight c • atomMatrix (D.atom c) := by
+    rw [subsetSum, ← Finset.sum_sub_distrib]
+    refine Finset.sum_congr rfl fun c hc => ?_
+    rw [cornerCoef, if_pos hc, sub_smul, one_smul]
+  have houtside : (∑ c ∈ Cᶜ, cornerCoef D C c • atomMatrix (D.atom c))
+      = -∑ c ∈ Cᶜ, D.weight c • atomMatrix (D.atom c) := by
+    rw [← Finset.sum_neg_distrib]
+    refine Finset.sum_congr rfl fun c hc => ?_
+    rw [cornerCoef, if_neg (Finset.mem_compl.mp hc), neg_smul]
+  have hparseval : (∑ c ∈ C, D.weight c • atomMatrix (D.atom c))
+      + ∑ c ∈ Cᶜ, D.weight c • atomMatrix (D.atom c) = 1 := by
+    rw [Finset.sum_add_sum_compl]; exact D.isParseval
+  rw [hsplit, hinside, houtside]
+  rw [show subsetSum D C - (∑ c ∈ C, D.weight c • atomMatrix (D.atom c))
+      + -∑ c ∈ Cᶜ, D.weight c • atomMatrix (D.atom c)
+    = subsetSum D C - ((∑ c ∈ C, D.weight c • atomMatrix (D.atom c))
+      + ∑ c ∈ Cᶜ, D.weight c • atomMatrix (D.atom c)) from by abel, hparseval]
+
+/-- **THE CORNER'S SIGNED WEDGE TOTAL VANISHES.**  Unconditional at every
+corank-two corner and every probe: the second exterior power of the corner
+family is identically zero, because a rank-one form has no adjugate. -/
+theorem corner_signedWedge_eq_zero (D : WeightedDesign m 3) (C : Finset (Fin m))
+    {lam : ℝ} {u : Fin 3 → ℝ} (hgap : subsetSum D C - 1 = lam • atomMatrix u)
+    (probe : Fin 3 → ℝ) :
+    (∑ leftLabel, ∑ rightLabel, cornerCoef D C leftLabel * cornerCoef D C rightLabel
+        * tripleBracket (D.atom leftLabel) (D.atom rightLabel) probe ^ 2) = 0 :=
+  signedWedgeLaw_rankOne D (cornerCoef D C)
+    (by rw [signedAtomForm_cornerCoef D C]; exact hgap) probe
+
+/-- **THE CORNER WEDGE BALANCE.**  Splitting the vanishing total by the sign of
+the coefficient product: the LIKE pairs of a corner — both inside or both
+outside — carry exactly the wedge mass of the MIXED pairs, at every probe.
+
+The double sums here are over ordered pairs, so each unordered pair is counted
+twice on each side and the statement is the same. -/
+theorem corner_wedgeBalance (D : WeightedDesign m 3) (C : Finset (Fin m))
+    {lam : ℝ} {u : Fin 3 → ℝ} (hgap : subsetSum D C - 1 = lam • atomMatrix u)
+    (probe : Fin 3 → ℝ) :
+    (∑ a ∈ C, ∑ b ∈ C, (1 - D.weight a) * (1 - D.weight b)
+        * tripleBracket (D.atom a) (D.atom b) probe ^ 2)
+      + (∑ d ∈ Cᶜ, ∑ e ∈ Cᶜ, D.weight d * D.weight e
+          * tripleBracket (D.atom d) (D.atom e) probe ^ 2)
+      = 2 * ∑ a ∈ C, ∑ d ∈ Cᶜ, (1 - D.weight a) * D.weight d
+          * tripleBracket (D.atom a) (D.atom d) probe ^ 2 := by
+  classical
+  have htotal := corner_signedWedge_eq_zero D C hgap probe
+  have hrow : ∀ leftLabel : Fin m,
+      (∑ rightLabel, cornerCoef D C leftLabel * cornerCoef D C rightLabel
+          * tripleBracket (D.atom leftLabel) (D.atom rightLabel) probe ^ 2)
+        = (∑ b ∈ C, cornerCoef D C leftLabel * cornerCoef D C b
+              * tripleBracket (D.atom leftLabel) (D.atom b) probe ^ 2)
+          + ∑ e ∈ Cᶜ, cornerCoef D C leftLabel * cornerCoef D C e
+              * tripleBracket (D.atom leftLabel) (D.atom e) probe ^ 2 := by
+    intro leftLabel
+    rw [← Finset.sum_add_sum_compl C]
+  rw [Finset.sum_congr rfl fun leftLabel _ => hrow leftLabel, Finset.sum_add_distrib,
+    ← Finset.sum_add_sum_compl C (fun leftLabel =>
+      ∑ b ∈ C, cornerCoef D C leftLabel * cornerCoef D C b
+        * tripleBracket (D.atom leftLabel) (D.atom b) probe ^ 2),
+    ← Finset.sum_add_sum_compl C (fun leftLabel =>
+      ∑ e ∈ Cᶜ, cornerCoef D C leftLabel * cornerCoef D C e
+        * tripleBracket (D.atom leftLabel) (D.atom e) probe ^ 2)] at htotal
+  have hinIn : (∑ a ∈ C, ∑ b ∈ C, cornerCoef D C a * cornerCoef D C b
+        * tripleBracket (D.atom a) (D.atom b) probe ^ 2)
+      = ∑ a ∈ C, ∑ b ∈ C, (1 - D.weight a) * (1 - D.weight b)
+        * tripleBracket (D.atom a) (D.atom b) probe ^ 2 :=
+    Finset.sum_congr rfl fun a ha => Finset.sum_congr rfl fun b hb => by
+      rw [cornerCoef, cornerCoef, if_pos ha, if_pos hb]
+  have hinOut : (∑ a ∈ C, ∑ e ∈ Cᶜ, cornerCoef D C a * cornerCoef D C e
+        * tripleBracket (D.atom a) (D.atom e) probe ^ 2)
+      = -∑ a ∈ C, ∑ e ∈ Cᶜ, (1 - D.weight a) * D.weight e
+        * tripleBracket (D.atom a) (D.atom e) probe ^ 2 := by
+    rw [← Finset.sum_neg_distrib]
+    refine Finset.sum_congr rfl fun a ha => ?_
+    rw [← Finset.sum_neg_distrib]
+    refine Finset.sum_congr rfl fun e he => ?_
+    rw [cornerCoef, cornerCoef, if_pos ha, if_neg (Finset.mem_compl.mp he)]
+    ring
+  have houtIn : (∑ d ∈ Cᶜ, ∑ b ∈ C, cornerCoef D C d * cornerCoef D C b
+        * tripleBracket (D.atom d) (D.atom b) probe ^ 2)
+      = -∑ a ∈ C, ∑ d ∈ Cᶜ, (1 - D.weight a) * D.weight d
+        * tripleBracket (D.atom a) (D.atom d) probe ^ 2 := by
+    rw [Finset.sum_comm, ← Finset.sum_neg_distrib]
+    refine Finset.sum_congr rfl fun a ha => ?_
+    rw [← Finset.sum_neg_distrib]
+    refine Finset.sum_congr rfl fun d hd => ?_
+    rw [cornerCoef, cornerCoef, if_pos ha, if_neg (Finset.mem_compl.mp hd),
+      tripleBracket_sq_swap]
+    ring
+  have houtOut : (∑ d ∈ Cᶜ, ∑ e ∈ Cᶜ, cornerCoef D C d * cornerCoef D C e
+        * tripleBracket (D.atom d) (D.atom e) probe ^ 2)
+      = ∑ d ∈ Cᶜ, ∑ e ∈ Cᶜ, D.weight d * D.weight e
+        * tripleBracket (D.atom d) (D.atom e) probe ^ 2 :=
+    Finset.sum_congr rfl fun d hd => Finset.sum_congr rfl fun e he => by
+      rw [cornerCoef, cornerCoef, if_neg (Finset.mem_compl.mp hd),
+        if_neg (Finset.mem_compl.mp he)]
+      ring
+  rw [hinIn, hinOut, houtIn, houtOut] at htotal
+  linarith
+
+end Gtz

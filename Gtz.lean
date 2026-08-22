@@ -5269,6 +5269,14 @@ import Gtz.Wave.DeflationConeCensus
 -- least its own weighted share of every direction the selector is blind to.
 import Gtz.Wave.SubsetDeflationBound
 
+-- The signed wedge law: for ANY coefficient family on the atoms of a rank-three
+-- design and EVERY probe, the doubly-indexed total of the squared brackets is
+-- twice the adjugate form of the family's own form.  The weights give the landed
+-- wedge Parseval law; a rank-one form gives ZERO, so a corank-two corner has a
+-- vanishing signed wedge total and its like pairs balance its mixed pairs at
+-- every direction.
+import Gtz.Wave.SignedWedgeAdjugateLaw
+
 -- The sharp balance of the flat split, read as ONE wedge total of a SIGNED
 -- measure, and refuted at every mixed triple.  Give the sharp labels the split
 -- measure: the weight deficit inside the selection, minus the weight outside it.

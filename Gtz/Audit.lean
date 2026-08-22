@@ -1165,6 +1165,7 @@ import Gtz.Wave.TriangleStallClosureDeflation
 import Gtz.Wave.DeflatedCellTotal
 import Gtz.Wave.DeflationConeCensus
 import Gtz.Wave.SubsetDeflationBound
+import Gtz.Wave.SignedWedgeAdjugateLaw
 import Gtz.Wave.MixedTripleBalance
 import Gtz.Wave.GapDeterminantSignComplement
 import Gtz.Wave.DustBoundaryFloor
@@ -40645,3 +40646,17 @@ and the primitive tie package. -/
 #print axioms Gtz.dominates_of_two_shares_finset
 #print axioms Gtz.dominates_of_sum_dualRatio_le_one_via_two_shares
 #print axioms Gtz.gtzWeighted_sixThree_of_two_shares
+
+-- Gtz/Wave/SignedWedgeAdjugateLaw.lean
+#print axioms Gtz.adjugate_eq_cayleyHamilton_fin_three
+#print axioms Gtz.dotProduct_adjugate_mulVec_fin_three
+#print axioms Gtz.signedAtomForm_polarised
+#print axioms Gtz.signedAtomForm_trace
+#print axioms Gtz.atomReading_eq_trace_mul
+#print axioms Gtz.sum_coef_mul_atom_reading
+#print axioms Gtz.signedWedgeLaw
+#print axioms Gtz.signedWedgeLaw_weights
+#print axioms Gtz.signedWedgeLaw_rankOne
+#print axioms Gtz.signedAtomForm_cornerCoef
+#print axioms Gtz.corner_signedWedge_eq_zero
+#print axioms Gtz.corner_wedgeBalance
