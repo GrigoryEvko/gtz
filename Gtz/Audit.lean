@@ -1511,6 +1511,8 @@ import Gtz.Wave.KOneComplexFeasibility
 import Gtz.Wave.KOneRealIngredient
 import Gtz.Wave.OffPairMomentProducer
 import Gtz.Wave.PairProbeAggregate
+import Gtz.Wave.PairProducerBlindSpot
+import Gtz.Wave.ComplementaryStraddle
 import Gtz.Wave.PeakSelectionLaw
 import Gtz.Wave.DoubledCriterionRefutation
 import Gtz.Wave.ComplementarySandwich
@@ -40812,3 +40814,39 @@ and the primitive tie package. -/
 #print axioms Gtz.sum_dualRatio_add_compl
 #print axioms Gtz.not_sum_dualRatio_le_one_both_sixThree
 #print axioms Gtz.atomCapFloors_decide_only_on_trace_rung_sixThree
+
+-- The complementary straddle at m = 2k, and the pair-producer kernel witness.
+-- Exact statements only: one normal form, one Parseval floor, one determinant
+-- dichotomy, one covering theorem, and one witness that closes a route.
+#print axioms Gtz.subsetSumUniv_posSemidef
+#print axioms Gtz.subsetSumUniv_isHermitian
+#print axioms Gtz.dotProduct_subsetSumUniv_mulVec
+#print axioms Gtz.dotProduct_subsetSumUniv_mulVec_ge_of_weight_le
+#print axioms Gtz.subsetSumUniv_sub_smul_one_posSemidef
+#print axioms Gtz.complementDiff_compl
+#print axioms Gtz.two_smul_gap_eq
+#print axioms Gtz.two_smul_gap_compl_eq
+#print axioms Gtz.posSemidef_two_smul_iff
+#print axioms Gtz.dominates_iff_posSemidef_add_complementDiff
+#print axioms Gtz.dominates_compl_iff_posSemidef_sub_complementDiff
+#print axioms Gtz.straddle_iff_no_dominator
+#print axioms Gtz.card_compl_eq_three
+#print axioms Gtz.tie_straddles_every_complementary_pair
+#print axioms Gtz.background_posSemidef_of_weight_le_half
+#print axioms Gtz.weight_le_half_of_two_le_leverage
+#print axioms Gtz.det_lt_neg_one_of_straddle
+#print axioms Gtz.two_lt_trace_sq_sub_two_mul_det_of_straddle
+#print axioms Gtz.sum_weight_mul_trace_mul_atomMatrix
+#print axioms Gtz.exists_atom_trace_ge
+#print axioms Gtz.exists_subset_trace_ge
+#print axioms Gtz.pairProducer_necessary
+#print axioms Gtz.pairProducer_value_of_uniform
+#print axioms Gtz.pairProducer_silent_of_uniform
+#print axioms Gtz.axisRootThree_mul_self
+#print axioms Gtz.axisDoubleParseval
+#print axioms Gtz.axisDouble_leverage
+#print axioms Gtz.axisDouble_allHeavy
+#print axioms Gtz.axisDouble_subsetSum
+#print axioms Gtz.axisDouble_dominates
+#print axioms Gtz.axisDouble_pairProducer_silent
+#print axioms Gtz.pairProducer_not_complete

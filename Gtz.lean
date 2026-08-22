@@ -6876,6 +6876,8 @@ import Gtz.Wave.KOneComplexFeasibility
 import Gtz.Wave.KOneRealIngredient
 import Gtz.Wave.OffPairMomentProducer
 import Gtz.Wave.PairProbeAggregate
+import Gtz.Wave.PairProducerBlindSpot
+import Gtz.Wave.ComplementaryStraddle
 import Gtz.Wave.CoReadingDowndate
 import Gtz.Wave.PeakSelectionLaw
 import Gtz.Wave.AbundantCoveringLaw

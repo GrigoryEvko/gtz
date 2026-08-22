@@ -199,3 +199,135 @@ scratchpad/k1complex/aggregate.jl  the probe aggregate, the anchored kernel law
 scratchpad/k1complex/producer.jl   the off-pair moment and the base producer
 scratchpad/k1complex/producer2.jl  the Sylvester-discard sharpening
 scratchpad/k1complex/producer3.jl  optimal discard, census and adversarial descent
+
+================================================================================
+K1-H.  THE WEDGE GRAM IS THE INVERSE GRAM.  EVERY NORM RULE IS DEAD.
+================================================================================
+
+MEASURED, then PROVED on paper.
+
+Adversarial descent (scratchpad/k1complex/sweep/adv.jl, 32 threads, 12000 starts,
+20000 steps) kills the Frobenius selection rule that survived 23,523,130 random
+all-heavy designs with zero failures:
+
+    max  [abc]^2 / ||Gamma_T||_F        lambda_min = -1.8889896554e-02
+    weights   0.43337 0.08613 0.16594 0.17448 0.06062 0.07946
+    leverages 1.8374 7.3892 2.2564 2.2364 2.8858 7.9002
+    selected  (2,3,6)   score 0.96347
+    256-bit   minDiag +2.9124  min2x2 +0.6184  det -0.8851  (Parseval 4.0e-16)
+
+THE REASON.  Let M be the 3x3 matrix with rows a, b, c.  The three pair normals
+b x c, c x a, a x b are the columns of adj(M) = det(M) M^{-1}.  So
+
+    Gamma_T = adj(M)^T adj(M) = B^2 (M M^T)^{-1} = B^2 (Gram_T)^{-1},
+    B = det M = the bracket [abc].
+
+M M^T is the 3x3 Gram of the three atoms.  M^T M is the subset sum S_T.  The two
+are cospectral.  Consequently EVERY wedge-Gram quantity is an inverse-Gram
+quantity, and the landed criterion is a tautology in disguise:
+
+    lambda_max(Gamma_T) <= B^2   <=>   lambda_min(Gram_T) >= 1   <=>   S_T >= I.
+
+    tr Gamma_T <= B^2            <=>   tr (Gram_T)^{-1} <= 1     <=>   e2 <= e3.
+    ||Gamma_T||_F <= B^2         <=>   || (Gram_T)^{-1} ||_F <= 1.
+
+So the whole battery of ratio rules is ONE family: select T to minimise some
+norm of Gram_T^{-1}, and hope it also minimises the SPECTRAL norm.  Frobenius,
+trace and e2*e3 are three norms in that family.  Each one dies, because a norm
+that is not the spectral norm cannot order the spectral norm.  No member of this
+family can be a 100 percent law.  This closes the ratio-rule search.
+
+THE REFORMULATION THAT SURVIVES.  Write r_c(v) = <g_c, v> for the reading of
+atom c along a unit direction v.  Then lambda_min(S_T) = min over unit v of
+sum over c in T of r_c(v)^2, and
+
+    GTZ(6,3)  <=>  there is a triple T with  sum_{c in T} r_c(v)^2 >= 1
+                   for EVERY unit v.
+
+Parseval says sum_c t_c r_c(v)^2 = 1 for every unit v.  Because the weights sum
+to 1, the largest single r_c(v)^2 is already >= 1 at every v.  The content is
+the choice of ONE triple valid at ALL v.  This agrees with the standing note
+"the residual is selection only".
+
+THE LINEAR PROGRAMMING RELAXATION, WITH AN EXPLICIT MARGIN.  Let mu in [0,1]^6
+with sum mu_c = 3.  The vertices of that polytope are exactly the 3-subsets, so
+mu is a mixture of triples.  Take mu_c = 3 t_c.  It is admissible when every
+t_c <= 1/3, and then for EVERY unit v
+
+    sum_c mu_c r_c(v)^2 = 3 sum_c t_c r_c(v)^2 = 3.
+
+So the fractional problem is feasible with margin 3, not 1.  GTZ(6,3) is the
+integrality gap of that covering program.  Two consequences to test:
+
+  (H1)  U := sum_c g_c g_c^T  satisfies  U >= 2 I ?
+        Equivalent to mu_c = 1/2 for all c, that is, to
+        average over the 20 triples of S_T  >=  I.
+  (H2)  min over all-heavy designs of  max_T lambda_min(S_T - I)  =  0 ?
+        This is the main statement itself.
+
+================================================================================
+K1-I.  THE COMPLEMENTARY STRADDLE.  WHAT IS EXACT, AND WHAT DIED.
+================================================================================
+
+EXACT AND LANDED (Gtz/Wave/ComplementaryStraddle.lean, 21 theorems, all on
+[propext, Classical.choice, Quot.sound]).
+
+At (6,3) the size is twice the rank, so the complement of a triple is a triple.
+Write U = subsetSum D univ, P = U - 2*1, and D_C = 2*S_C - U.  Then
+
+    2 (S_C  - 1) = P + D_C ,        2 (S_Cc - 1) = P - D_C ,      D_Cc = - D_C .
+
+So C dominates exactly when P + D_C is PSD, and Cc dominates exactly when
+P - D_C is.  A tie is exactly a design where, at each of the TEN pairs, D_C
+leaves the order interval [-P, P] at BOTH ends.  Twenty conditions become ten
+two-sided ones against ONE background matrix.
+
+Parseval gives the background for free.  Every weight at most `bound` implies
+<v,v> = sum_c t_c <g_c,v>^2 <= bound * sum_c <g_c,v>^2, so U >= (1/bound) * 1.
+No weight at one half or more makes P PSD.  A leverage of two at every atom
+forces that, because the share t_c l_c never exceeds one.
+
+Two more exact statements.  A symmetric two-by-two form is PSD exactly when its
+trace and determinant are nonnegative.  Reading that at 1 - K and at K + 1 leaves
+four cases and each forces det K < -1, hence tr(K^2) = (tr K)^2 - 2 det K > 2.
+No eigenvalue, no square root.  And Parseval against ANY form gives one atom with
+tr(form * A_c) >= tr form, so for a PSD form the twenty trace conditions COVER
+the density body.  A tie can never be certified by a single density matrix.
+
+OVERLAP DECLARED.  Gtz.subsetSum_add_compl and Gtz/Wave/GaleSelfDualCell.lean
+already own the split and the observation that size = 2*rank is the self-dual
+cell.  Everything there passes through the Naimark dual and holds only at a
+UNIFORM weight.  This module adds the general-weight pair normal form and uses
+the landed object, with no new definition for the unweighted total.
+
+--------------------------------------------------------------------------------
+DEAD.  THREE ROUTES CLOSED THIS SESSION.  NONE OF THEM IS A LAW.
+--------------------------------------------------------------------------------
+
+1. THE NORM-RULE FAMILY.  Gamma_T = B^2 (Gram_T)^{-1} exactly, so every rule
+   "argmax B^2 / ||Gamma_T||" is "argmin ||Gram_T^{-1}||" in some norm, and only
+   the SPECTRAL norm decides.  The Frobenius member survived 23,523,130 random
+   all-heavy designs with zero failures and then died under adversarial descent:
+   lambda_min = -1.8889896554e-02, confirmed at 256 bits.  Random sampling at
+   tens of millions is not evidence.  Only descent is.
+
+2. THE PAIR PRODUCER.  Closed by a kernel witness, Gtz.pairProducer_not_complete
+   (Gtz/Wave/PairProducerBlindSpot.lean).  The axis design is all-heavy, has a
+   dominating triple, and the firing inequality fails at EVERY pair.
+
+3. THE STRADDLE-SUM ROUTE.  The pair second moment has an exact closed form,
+   sum over the ten pairs of D_T X D_T = 12 sum_c A_c X A_c - 2 U X U, verified
+   to 8e-15.  A tie needs the sum with X = P^{-1} to exceed 20.  MEASURED mean
+   over 11.0e6 designs: 1.1e7.  The quantity moves the WRONG way with size, so
+   the necessary condition is vacuous and cannot close the cell.  The per-pair
+   tests derived from it fire at 46 and 67 percent.  THOSE ARE NOT LAWS AND
+   NOTHING FROM THEM IS COMMITTED.
+
+NOT ESTABLISHED, DO NOT REPEAT WITHOUT A BETTER SEARCH.  The six atom forms
+A_c live in Sym_3(R), of dimension 6 = m, and are a basis exactly when the
+Hadamard square of the correlation matrix is nonsingular.  Over C they live in
+Herm_3(C), of dimension 9, and can never be a basis, so this route would consume
+realness.  The doubled tetrahedron is degenerate for it.  BUT the ladder test was
+INCONCLUSIVE: at threshold zero the descent stalled at F = 1.6e-4 with the
+determinant at 2.6e-2, nowhere near the true infimum zero.  The search does not
+resolve the extremals, so no claim is made.
