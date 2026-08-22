@@ -101,12 +101,19 @@ carries a vanishing wedge total at every probe and a vanishing volume total.
 That is a two-parameter family of exact conservation laws on the bracket data of
 a counterexample, and no Parseval contraction produces it.
 
-[MEASURED, double precision, on the exact eleven-parameter corank-two corner
-chart of `scratchpad/corner`: the signed wedge total of the corner family is
-zero to `1e-12` relative at every sampled probe and every sampled chart point,
-and the two sides of the corner wedge balance agree to the same tolerance.  The
-general law was checked against `Gtz.wedgeParseval` at the weights, where both
-sides read `2 (y·y)`.]
+[MEASURED, double precision, `scratchpad/signedwedge/check.c`, 200000 random
+`(6,3)` weighted designs built as `g_c = V_c / sqrt(t_c)` from a `6 x 3` matrix
+`V` with orthonormal columns and a Dirichlet weight vector, Parseval residual at
+most `5.274e-15`.  At each point a random coefficient family, a random probe and
+a random triple were drawn, and an EXACT corank-two corner was built alongside.
+
+* `Gtz.signedWedgeLaw`: maximum relative error `4.780e-12`.
+* `Gtz.signedVolumeLaw`: maximum relative error `1.221e-08`.
+* `Gtz.dominates_iff_signedTotals_nonneg`: the three-total test and a
+  closed-form symmetric eigensolver agree at `200000 / 200000` points.
+* `Gtz.corner_signedWedge_eq_zero`, `Gtz.corner_signedVolume_eq_zero` and
+  `Gtz.corner_signedPairTotal_eq_zero` at the exact corners: maximum relative
+  totals `5.216e-16`, `2.229e-16` and `4.821e-16`.]
 -/
 import Gtz.Wave.SubsetDeflationBound
 import Gtz.Quantitative.WindowPolarity
