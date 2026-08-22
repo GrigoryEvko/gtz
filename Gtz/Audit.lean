@@ -40666,6 +40666,11 @@ and the primitive tie package. -/
 #print axioms Gtz.signedVolumeLaw_weights
 #print axioms Gtz.corner_signedVolume_eq_zero
 #print axioms Gtz.corner_signedLadder
+#print axioms Gtz.signedTrace_gapFamily
+#print axioms Gtz.signedWedge_gapFamily_eq_adjugate
+#print axioms Gtz.signedVolume_gapFamily_eq_det
+#print axioms Gtz.gapInvariants_eq_signedTotals
+#print axioms Gtz.not_rankOneGap_of_signedWedge_ne_zero
 
 -- Gtz/Wave/AbundantCoveringLaw.lean
 #print axioms Gtz.atomMatrix_quadForm

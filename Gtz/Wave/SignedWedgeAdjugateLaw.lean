@@ -492,4 +492,75 @@ theorem corner_signedLadder (D : WeightedDesign m 3) (C : Finset (Fin m))
   rw [← signedAtomForm_trace D (cornerCoef D C), signedAtomForm_cornerCoef D C, hgap,
     Matrix.trace_smul, atomMatrix, Matrix.trace_vecMulVec, hunit, smul_eq_mul, mul_one]
 
+/-! ## Part 6 — the gap dictionary
+
+`Gtz.signedAtomForm_cornerCoef` needs NO corner: for every subset `C` of every
+rank-three design the family `1_{c ∈ C} - t_c` builds exactly the GAP
+`subsetSum D C - 1`.  So the three layers of the signed ladder compute the three
+invariants of that gap, and each one is a global total over the whole design.
+
+Read against `Gtz.subsetSum_posDef_iff_tripleInvariants`, which decides strict
+domination by the sign of those three invariants, this is a complete change of
+coordinates for the covering question: a triple dominates strictly exactly when
+its three SIGNED GLOBAL TOTALS are all positive. -/
+
+/-- **LAYER ONE.**  The gap trace of any subset is the signed leverage total. -/
+theorem signedTrace_gapFamily (D : WeightedDesign m 3) (C : Finset (Fin m)) :
+    (∑ c, cornerCoef D C c * leverageOf (D.atom c))
+      = Matrix.trace (subsetSum D C - 1) := by
+  rw [← signedAtomForm_trace D (cornerCoef D C), signedAtomForm_cornerCoef]
+
+/-- **LAYER TWO.**  The adjugate form of the gap of any subset is half the signed
+wedge total, at every probe. -/
+theorem signedWedge_gapFamily_eq_adjugate (D : WeightedDesign m 3) (C : Finset (Fin m))
+    (probe : Fin 3 → ℝ) :
+    (∑ leftLabel, ∑ rightLabel, cornerCoef D C leftLabel * cornerCoef D C rightLabel
+        * tripleBracket (D.atom leftLabel) (D.atom rightLabel) probe ^ 2)
+      = 2 * (probe ⬝ᵥ ((subsetSum D C - 1).adjugate *ᵥ probe)) := by
+  rw [signedWedgeLaw D (cornerCoef D C) probe, signedAtomForm_cornerCoef]
+
+/-- **LAYER THREE.**  The gap DETERMINANT of any subset — the campaign's tie
+discriminant at a triple — is a sixth of the signed volume total.  So the tie
+leg of a triple is a global signed total of the twenty squared volumes of the
+whole design, with no reference to the triple except through the signs. -/
+theorem signedVolume_gapFamily_eq_det (D : WeightedDesign m 3) (C : Finset (Fin m)) :
+    (∑ probeLabel, cornerCoef D C probeLabel
+        * ∑ leftLabel, ∑ rightLabel, cornerCoef D C leftLabel * cornerCoef D C rightLabel
+            * tripleBracket (D.atom leftLabel) (D.atom rightLabel)
+                (D.atom probeLabel) ^ 2)
+      = 6 * (subsetSum D C - 1).det := by
+  rw [signedVolumeLaw D (cornerCoef D C), signedAtomForm_cornerCoef]
+
+/-- **THE GAP DICTIONARY, AS ONE THEOREM.**  The trace, the adjugate form and the
+determinant of the gap of ANY subset of ANY rank-three design, each as a signed
+global total over the design.  Hypothesis-free. -/
+theorem gapInvariants_eq_signedTotals (D : WeightedDesign m 3) (C : Finset (Fin m))
+    (probe : Fin 3 → ℝ) :
+    (∑ c, cornerCoef D C c * leverageOf (D.atom c)) = Matrix.trace (subsetSum D C - 1)
+      ∧ (∑ leftLabel, ∑ rightLabel, cornerCoef D C leftLabel * cornerCoef D C rightLabel
+          * tripleBracket (D.atom leftLabel) (D.atom rightLabel) probe ^ 2)
+        = 2 * (probe ⬝ᵥ ((subsetSum D C - 1).adjugate *ᵥ probe))
+      ∧ (∑ probeLabel, cornerCoef D C probeLabel
+          * ∑ leftLabel, ∑ rightLabel, cornerCoef D C leftLabel * cornerCoef D C rightLabel
+              * tripleBracket (D.atom leftLabel) (D.atom rightLabel)
+                  (D.atom probeLabel) ^ 2)
+        = 6 * (subsetSum D C - 1).det :=
+  ⟨signedTrace_gapFamily D C, signedWedge_gapFamily_eq_adjugate D C probe,
+    signedVolume_gapFamily_eq_det D C⟩
+
+/-- **A BRACKET DETECTOR FOR THE CORNER.**  If some probe gives a NONZERO signed
+wedge total, the subset's gap is not a scalar multiple of an outer square, so
+the subset is not a corank-two corner.
+
+This is the corner test carried entirely by squared brackets and weights: no
+eigenvalue, no rank, no matrix inverse. -/
+theorem not_rankOneGap_of_signedWedge_ne_zero (D : WeightedDesign m 3) (C : Finset (Fin m))
+    {probe : Fin 3 → ℝ}
+    (hne : (∑ leftLabel, ∑ rightLabel, cornerCoef D C leftLabel * cornerCoef D C rightLabel
+        * tripleBracket (D.atom leftLabel) (D.atom rightLabel) probe ^ 2) ≠ 0)
+    (lam : ℝ) (axis : Fin 3 → ℝ) :
+    subsetSum D C - 1 ≠ lam • atomMatrix axis := fun hgap =>
+  hne (signedWedgeLaw_rankOne D (cornerCoef D C)
+    (by rw [signedAtomForm_cornerCoef D C]; exact hgap) probe)
+
 end Gtz
