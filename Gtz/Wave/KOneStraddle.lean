@@ -61,7 +61,28 @@ That last count strictly sharpens both landed plane caps at once.
 `Gtz.card_livePlane_others_le_one_of_kOne` allows one outside atom in the live plane
 and `Gtz.card_nullPlane_others_le_two_of_kOne` allows two in the null plane, so
 before this module the two planes together could hold all three outside atoms.  They
-cannot.
+cannot.  `Gtz.kOne_two_strict_refusals` reads the same fact in the campaign's own
+currency: `Gtz.kOne_exists_strict_refusal` produced ONE outside atom whose triple with
+the live pair has strictly negative gap determinant, and there are TWO.
+
+## The general law behind it
+
+`Gtz.traceless_quadric_straddle` needs no stratum.  A nonzero symmetric form of TRACE
+ZERO that annihilates the atoms of any label set of a primitive `(6,3)` tie is read
+strictly positively by one atom outside that set and strictly negatively by another.
+Parseval's master conservation law `Gtz.sum_weight_mul_quadForm_eq_trace` makes the
+weighted quadratic average of a form its trace, so a traceless form averages to zero
+over the outside, and the off-conic theorem stops the outside readings from all
+vanishing.  The `K1` straddle is the instance at the line pair, whose trace is
+`2·(nu . w) = 0` by `Gtz.crossNullForm_trace`.
+
+## The boundary
+
+`Gtz.hasParallelPair_of_isTie_of_kOne_reading_zero` closes the wall.  A vanishing live
+reading makes the opposite live atom a UNIT ATOM by the leverage identity, and
+`Gtz.hasParallelPair_of_isTie_sixThree_of_unitAtom` already closed the unit-atom
+funnel.  The other wall raises the corank to two, which is the CORNER, a different
+stratum; `Gtz.tripleStratum_trichotomy` leaves nothing in between.
 
 The ingredient is the same stress count that
 `Gtz.not_complexHasNoCommonQuadric_sixThree` denies over `ℂ`: six symmetric `3 x 3`
@@ -78,6 +99,7 @@ outside atoms read `nu` at zero there and the straddle has no witness at all.]
 -/
 import Gtz.Wave.KOneRealIngredient
 import Gtz.Wave.CorankStratumCollapse
+import Gtz.Design.ConservationCalculus
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -514,7 +536,7 @@ theorem kOne_transverseThreat_weight_cap (D : WeightedDesign m 3)
     nlinarith [h1, h2]
   nlinarith [hledger, hfloor, hpartial, hlow, hmin]
 
-/-! ## Part 7 — the boundary of the stratum
+/-! ## Part 8 — the boundary of the stratum
 
 `K1` is the locus `q_yz = 0` inside the corank-one locus, so it has exactly two
 boundaries.  A live READING can vanish, and a live minor `q_yx` or `q_zx` can vanish.
@@ -548,7 +570,81 @@ theorem hasParallelPair_of_isTie_of_kOne_reading_zero (D : WeightedDesign 6 3)
   hasParallelPair_of_isTie_sixThree_of_unitAtom D htie y
     (pairAnchor_leverage_eq_one_of_reading_zero hanchor hunit hbz)
 
-/-! ## Part 6 — the field contrast
+/-! ## Part 6 — the general law: a traceless conic through part of a tie
+
+The `K1` straddle is one instance of a law that needs no stratum at all.  The
+ingredient is the master conservation identity
+`Gtz.sum_weight_mul_quadForm_eq_trace`: the weighted quadratic average of ANY square
+form over a design is its trace.  A TRACELESS form therefore averages to zero, and
+`Gtz.hasNoCommonQuadric_of_isPrimitiveDesign_of_isTie` forbids it from vanishing on
+all six atoms. -/
+
+/-- **A TRACELESS CONIC THROUGH PART OF A PRIMITIVE TIE IS STRADDLED BY THE REST.**
+
+Let `form` be a nonzero symmetric `3 x 3` form of trace zero that annihilates every
+atom of a label set `inside`.  Then some atom OUTSIDE that set reads it strictly
+positively and some other reads it strictly negatively.
+
+Two ingredients, one from each side.  Parseval says the weighted average of the
+quadratic function is the trace, hence zero, and the inside contributes nothing.  A
+primitive `(6,3)` tie lies on no conic, so the outside contributions are not all
+zero.  A weighted average of not-all-zero numbers that vanishes has both signs.
+
+The realness is entirely in the second ingredient: it is `dim Sym_3(ℝ) = 6 = size`,
+which over `ℂ` reads `dim Herm_3(ℂ) = 9` and gives nothing. -/
+theorem traceless_quadric_straddle (D : WeightedDesign 6 3)
+    (hprimitive : IsPrimitiveDesign D) (htie : IsTie D) (inside : Finset (Fin 6))
+    {form : Matrix (Fin 3) (Fin 3) ℝ} (hsym : formᵀ = form) (hne : form ≠ 0)
+    (htrace : Matrix.trace form = 0)
+    (hinside : ∀ c ∈ inside, D.atom c ⬝ᵥ (form *ᵥ D.atom c) = 0) :
+    (∃ d ∈ insideᶜ, 0 < D.atom d ⬝ᵥ (form *ᵥ D.atom d))
+      ∧ (∃ e ∈ insideᶜ, D.atom e ⬝ᵥ (form *ᵥ D.atom e) < 0) := by
+  classical
+  have hin : ∑ c ∈ inside, D.weight c * (D.atom c ⬝ᵥ (form *ᵥ D.atom c)) = 0 :=
+    Finset.sum_eq_zero fun c hc => by rw [hinside c hc]; ring
+  have hsub := sum_subset_weight_mul_quadForm_eq_trace_sub D inside form
+  rw [hin, htrace] at hsub
+  have hzero : ∑ d ∈ insideᶜ, D.weight d * (D.atom d ⬝ᵥ (form *ᵥ D.atom d)) = 0 := by
+    linarith
+  have hescape : ∃ d ∈ insideᶜ, D.atom d ⬝ᵥ (form *ᵥ D.atom d) ≠ 0 := by
+    by_contra hno
+    push Not at hno
+    refine sixThree_not_isTie_of_isPrimitiveDesign_of_commonQuadric D hprimitive hsym hne
+      (fun label => ?_) htie
+    by_cases hmem : label ∈ inside
+    · exact hinside label hmem
+    · exact hno label (Finset.mem_compl.mpr hmem)
+  obtain ⟨d0, hd0mem, hd0⟩ := hescape
+  constructor
+  · by_contra hno
+    push Not at hno
+    have hall : ∀ d ∈ insideᶜ,
+        D.weight d * (D.atom d ⬝ᵥ (form *ᵥ D.atom d)) = 0 := by
+      refine (Finset.sum_eq_zero_iff_of_nonpos ?_).mp hzero
+      intro d hd
+      exact mul_nonpos_of_nonneg_of_nonpos (D.weight_pos d).le (hno d hd)
+    rcases mul_eq_zero.mp (hall d0 hd0mem) with hw | hs
+    · exact absurd hw (ne_of_gt (D.weight_pos d0))
+    · exact hd0 hs
+  · by_contra hno
+    push Not at hno
+    have hall : ∀ d ∈ insideᶜ,
+        D.weight d * (D.atom d ⬝ᵥ (form *ᵥ D.atom d)) = 0 := by
+      refine (Finset.sum_eq_zero_iff_of_nonneg ?_).mp hzero
+      intro d hd
+      exact mul_nonneg (D.weight_pos d).le (hno d hd)
+    rcases mul_eq_zero.mp (hall d0 hd0mem) with hw | hs
+    · exact absurd hw (ne_of_gt (D.weight_pos d0))
+    · exact hd0 hs
+
+/-- The line pair of two ORTHOGONAL directions is traceless. -/
+theorem crossNullForm_trace {u v : Fin 3 → ℝ} (horth : u ⬝ᵥ v = 0) :
+    Matrix.trace (crossNullForm u v) = 0 := by
+  rw [crossNullForm, Matrix.trace_add, Matrix.trace_vecMulVec, Matrix.trace_vecMulVec,
+    horth, dotProduct_comm v u, horth]
+  ring
+
+/-! ## Part 7 — the field contrast
 
 The straddle is a `K1` law that the complex hinge witness cannot satisfy.  Every
 dominator of `Gtz.complexHingeSixDesign` is `K1`
