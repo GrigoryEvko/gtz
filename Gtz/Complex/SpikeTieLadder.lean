@@ -60,7 +60,7 @@ Nothing about `(8,4)` or `(9,4)`.  The ladder needs a complex `(7,3)` or `(8,3)`
 design with an ATTAINED value below one, and the tree carries an attained value
 only at the Hesse `(9,3)` and the trine `(6,3)`.  The trine gives `(7,4)`.
 -/
-import Gtz.Complex.HesseMarginAttained
+import Gtz.Complex.SpikePaddingLadder
 import Gtz.Complex.ComplexHingeRefutation
 
 set_option autoImplicit false
@@ -103,24 +103,6 @@ theorem starDot_spikeAtom (spikeWeight : ℝ) (probe : Fin (rank + 1) → ℂ) :
     zero_mul, RCLike.star_def, map_div₀, map_one, Complex.conj_ofReal]
   rw [Finset.sum_const_zero, zero_add]
   ring
-
-/-- The last coordinate of a flattened atom is zero. -/
-theorem flattenedAtom_last (spikeWeight : ℝ) (vector : Fin rank → ℂ) :
-    flattenedAtom spikeWeight vector (Fin.last rank) = 0 := by
-  rw [flattenedAtom, Fin.snoc_last]
-
-/-- The padded atom at an old label is the flattened old atom. -/
-theorem spikePaddedAtom_castSucc (design : ComplexWeightedDesign size rank)
-    (spikeWeight : ℝ) (oldLabel : Fin size) :
-    spikePaddedAtom design spikeWeight (Fin.castSucc oldLabel)
-      = flattenedAtom spikeWeight (design.atom oldLabel) := by
-  rw [spikePaddedAtom, Fin.snoc_castSucc]
-
-/-- The padded atom at the new label is the spike. -/
-theorem spikePaddedAtom_last (design : ComplexWeightedDesign size rank)
-    (spikeWeight : ℝ) :
-    spikePaddedAtom design spikeWeight (Fin.last size) = spikeAtom spikeWeight := by
-  rw [spikePaddedAtom, Fin.snoc_last]
 
 /-! ## Part 2 -- the quadratic form of a gap
 

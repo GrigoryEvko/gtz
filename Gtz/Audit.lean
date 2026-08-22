@@ -41148,9 +41148,6 @@ and the primitive tie package. -/
 #print axioms Gtz.lowerProbe
 #print axioms Gtz.starDot_flattenedAtom
 #print axioms Gtz.starDot_spikeAtom
-#print axioms Gtz.flattenedAtom_last
-#print axioms Gtz.spikePaddedAtom_castSucc
-#print axioms Gtz.spikePaddedAtom_last
 #print axioms Gtz.quadForm_gapAtLevel
 #print axioms Gtz.quadForm_gap
 #print axioms Gtz.isHermitian_gapAtLevel
