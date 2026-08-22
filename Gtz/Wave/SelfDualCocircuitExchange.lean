@@ -74,6 +74,8 @@ import Gtz.Wave.RankFourDependencyChart
 import Gtz.Wave.ComplementaryStraddle
 import Gtz.Design.OneLineComplementCap
 import Gtz.Design.WeightedFormCriterion
+import Gtz.Wave.SubsetDeterminantLayerProfile
+import Gtz.Design.StratumEmptinessLedger
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -470,5 +472,343 @@ cell. -/
 theorem hingeHoldsAtSize_six_three_of_coHinge (hco : CoHingeHoldsAtSize 6 3) :
     HingeHoldsAtSize 6 3 :=
   hingeHoldsAtSize_of_coHingeHoldsAtSize (by norm_num) (by norm_num) hco
+
+
+/-! ## Part 5 -- the self-dual cell, at every rank
+
+`Gtz.naimark_rank_eq_iff_size_eq_two_mul` names `size = 2 * rank` as the cell the
+Naimark dual maps to itself.  The campaign carried the tie involution there only
+at `(6,3)`, and only through a bracket bijection of that one cell.  The sharp
+transport of `Gtz/Wave/PrimitiveTieSharpTransport.lean` is already general; what
+was missing is the BICONDITIONAL, which needs the dual rank to equal the rank. -/
+
+/-- **THE TIE INVOLUTION AT EVERY SELF-DUAL CELL, AT EVERY WEIGHT.**  A design of the
+cell `size = 2 * rank` is a tie exactly when its sharp design is.
+
+`Gtz.isTie_naimarkSharpDesign_iff_sixThree` is the `(6,3)` instance.
+`Gtz.isTie_naimarkDual_iff_of_uniform` is the same statement across the NAIMARK
+dual, and it needs the weight to be uniform; this one carries the design's own
+weights. -/
+theorem isTie_naimarkSharpDesign_iff_selfDual (D : WeightedDesign m k) {N : NaimarkDual D k}
+    (F : SharpFrame N) (hm : 2 ≤ m) :
+    IsTie (naimarkSharpDesign F hm) ↔ IsTie D := by
+  classical
+  refine ⟨fun hdual => ⟨?_, fun S hcardS hstrict => ?_⟩,
+    isTie_naimarkSharpDesign_of_isTie F hm⟩
+  · obtain ⟨C, hcard, hdom⟩ := hdual.1
+    refine ⟨Cᶜ, card_compl_of_naimark' (N := N) hcard, ?_⟩
+    refine (dominates_iff_dominates_naimarkSharpDesign_compl_finset F hm Cᶜ
+      (card_compl_of_naimark' (N := N) hcard)).mpr ?_
+    rwa [compl_compl]
+  · exact hdual.2 Sᶜ (card_compl_of_naimark N hcardS)
+      ((posDef_gap_iff_posDef_gap_naimarkSharpDesign_compl_finset F hm S hcardS).mp hstrict)
+
+/-- **THE FREE INVOLUTION ON THE TIES OF A SELF-DUAL CELL.**  The sharp design of a
+tie is a tie of the same cell, sharpening twice returns the design, and the sharp
+design is never the design.  So the ties of a self-dual cell come in genuine
+pairs, at every rank. -/
+theorem exists_partner_isTie_selfDual (D : WeightedDesign m k) (hself : k + k = m)
+    (hm : 2 ≤ m) (htie : IsTie D) :
+    ∃ E : WeightedDesign m k, IsTie E ∧ E ≠ D := by
+  obtain ⟨N⟩ := exists_naimarkDual D hself
+  obtain ⟨F⟩ := exists_sharpFrame N hm
+  exact ⟨naimarkSharpDesign F hm, isTie_naimarkSharpDesign_of_isTie F hm htie,
+    naimarkSharpDesign_ne_self N F hm⟩
+
+/-! ## Part 6 -- the complementary straddle at every self-dual cell
+
+`Gtz.tie_straddles_every_complementary_pair` is the `(6,3)` instance of a normal
+form whose every ingredient is already general.  The only cell-specific input is
+that the complement of a `rank`-subset is a `rank`-subset, which
+`Gtz.card_compl_eq_rank_of_two_mul` supplies at every self-dual cell. -/
+
+/-- **A DESIGN WITH NO DOMINATOR STRADDLES EVERY COMPLEMENTARY PAIR**, at every
+self-dual cell.  The `C(2·rank, rank)` selections are `C(2·rank, rank)/2`
+complementary pairs, each governed by ONE matrix against ONE background. -/
+theorem straddles_every_complementary_pair_selfDual {rank : ℕ}
+    (D : WeightedDesign (2 * rank) rank)
+    (hnodom : ∀ selected : Finset (Fin (2 * rank)), selected.card = rank →
+      ¬ Dominates D selected)
+    (selected : Finset (Fin (2 * rank))) (hcard : selected.card = rank) :
+    ¬ ((subsetSum D Finset.univ - (2 : ℝ) • 1) + complementDiff D selected).PosSemidef
+      ∧ ¬ ((subsetSum D Finset.univ - (2 : ℝ) • 1) - complementDiff D selected).PosSemidef :=
+  (straddle_iff_no_dominator D selected).mp
+    ⟨hnodom selected hcard, hnodom selectedᶜ (card_compl_eq_rank_of_two_mul hcard)⟩
+
+/-- **A DOUBLY DOMINATING PAIR RAISES THE WHOLE ATOM TOTAL TO TWICE THE IDENTITY.**
+The two gap matrices of a complementary pair are the two signs of one matrix
+against the background `S_all - 2·1`, so their sum is twice that background.  No
+self-duality is used: only that the two selections are complementary. -/
+theorem background_posSemidef_of_dominates_compl (D : WeightedDesign m k)
+    (selected : Finset (Fin m)) (hdom : Dominates D selected)
+    (hcompl : Dominates D selectedᶜ) :
+    (subsetSum D Finset.univ - (2 : ℝ) • (1 : Matrix (Fin k) (Fin k) ℝ)).PosSemidef := by
+  have hplus := (dominates_iff_posSemidef_add_complementDiff D selected).mp hdom
+  have hminus := (dominates_compl_iff_posSemidef_sub_complementDiff D selected).mp hcompl
+  have hsum := hplus.add hminus
+  have hrewrite : ((subsetSum D Finset.univ - (2 : ℝ) • 1) + complementDiff D selected)
+      + ((subsetSum D Finset.univ - (2 : ℝ) • 1) - complementDiff D selected)
+      = (2 : ℝ) • (subsetSum D Finset.univ - (2 : ℝ) • 1) := by module
+  rw [hrewrite] at hsum
+  exact (posSemidef_two_smul_iff _).mp hsum
+
+/-- **NO COMPLEMENTARY PAIR IS DOUBLY DOMINATING WHEN THE TOTAL DIPS BELOW TWO.**
+The contrapositive, in the form the counting uses: if one probe reads the
+unweighted atom total below twice its own norm, then each complementary pair
+contributes at most one dominator. -/
+theorem not_dominates_compl_of_energy_lt (D : WeightedDesign m k)
+    (selected : Finset (Fin m)) {probe : Fin k → ℝ}
+    (hprobe : probe ⬝ᵥ (subsetSum D Finset.univ *ᵥ probe) < 2 * (probe ⬝ᵥ probe)) :
+    ¬ (Dominates D selected ∧ Dominates D selectedᶜ) := by
+  rintro ⟨hdom, hcompl⟩
+  have hback := background_posSemidef_of_dominates_compl D selected hdom hcompl
+  have hread := (Matrix.posSemidef_iff_dotProduct_mulVec.mp hback).2 probe
+  rw [star_trivial] at hread
+  have hexpand : probe ⬝ᵥ ((subsetSum D Finset.univ
+        - (2 : ℝ) • (1 : Matrix (Fin k) (Fin k) ℝ)) *ᵥ probe)
+      = probe ⬝ᵥ (subsetSum D Finset.univ *ᵥ probe) - 2 * (probe ⬝ᵥ probe) := by
+    simp [Matrix.sub_mulVec, Matrix.smul_mulVec, dotProduct_sub, dotProduct_smul]
+  rw [hexpand] at hread
+  linarith
+
+/-- Doubling neither creates nor destroys positive definiteness.  The definite twin
+of `Gtz.posSemidef_two_smul_iff`. -/
+theorem posDef_two_smul_iff (form : Matrix (Fin k) (Fin k) ℝ) :
+    ((2 : ℝ) • form).PosDef ↔ form.PosDef := by
+  constructor
+  · intro hform
+    have := hform.smul (by norm_num : (0:ℝ) < 1 / 2)
+    simpa [smul_smul] using this
+  · intro hform
+    exact hform.smul (by norm_num : (0:ℝ) < 2)
+
+/-- **A TIE HAS NO DEFINITE SIGN AT ANY COMPLEMENTARY PAIR.**  A tie refuses every
+strict dominator, and the two gap matrices of a complementary pair are the two
+signs of one matrix against the background `S_all - 2·1`.  So at a self-dual cell
+BOTH signs of every pair matrix fail to clear the background definitely. -/
+theorem tie_no_definite_sign_at_complementary_pair {rank : ℕ}
+    (D : WeightedDesign (2 * rank) rank) (htie : IsTie D)
+    (selected : Finset (Fin (2 * rank))) (hcard : selected.card = rank) :
+    ¬ ((subsetSum D Finset.univ - (2 : ℝ) • 1) + complementDiff D selected).PosDef
+      ∧ ¬ ((subsetSum D Finset.univ - (2 : ℝ) • 1) - complementDiff D selected).PosDef := by
+  have hcompl := card_compl_eq_rank_of_two_mul hcard
+  constructor
+  · intro hposDef
+    refine htie.2 selected hcard ?_
+    refine (posDef_two_smul_iff _).mp ?_
+    rw [two_smul_gap_eq D selected]
+    exact hposDef
+  · intro hposDef
+    refine htie.2 selectedᶜ hcompl ?_
+    refine (posDef_two_smul_iff _).mp ?_
+    rw [two_smul_gap_compl_eq D selected]
+    exact hposDef
+
+/-- **AND ONE PAIR CARRIES A SEMIDEFINITE SIGN.**  The dominating selection of a tie
+puts its own pair matrix inside the background at one end, while every sign of
+every pair stays off the definite cone. -/
+theorem exists_complementary_pair_semidefinite_of_isTie {rank : ℕ}
+    (D : WeightedDesign (2 * rank) rank) (htie : IsTie D) :
+    ∃ (selected : Finset (Fin (2 * rank))), selected.card = rank
+      ∧ ((subsetSum D Finset.univ - (2 : ℝ) • 1) + complementDiff D selected).PosSemidef
+      ∧ ¬ ((subsetSum D Finset.univ - (2 : ℝ) • 1) + complementDiff D selected).PosDef := by
+  obtain ⟨C, hcard, hdom⟩ := htie.1
+  exact ⟨C, hcard, (dominates_iff_posSemidef_add_complementDiff D C).mp hdom,
+    (tie_no_definite_sign_at_complementary_pair D htie C hcard).1⟩
+
+/-- **THE `(8,4)` STRADDLE, IN MATRIX FORM.**  At the self-dual cell of rank four the
+seventy four-subsets are THIRTY-FIVE complementary pairs, each governed by ONE
+matrix against ONE background.  A tie leaves every sign of every pair matrix off
+the definite cone, and puts at least one of them on its boundary.
+
+The dependency-space reading is `Gtz.eightFour_straddle_of_isTie`; this is the
+matrix reading, which the tree carried only at `(6,3)` and only for a design with
+NO dominator at all. -/
+theorem eightFour_tie_straddle (D : WeightedDesign 8 4) (htie : IsTie D)
+    (selected : Finset (Fin 8)) (hcard : selected.card = 4) :
+    ¬ ((subsetSum D Finset.univ - (2 : ℝ) • 1) + complementDiff D selected).PosDef
+      ∧ ¬ ((subsetSum D Finset.univ - (2 : ℝ) • 1) - complementDiff D selected).PosDef :=
+  tie_no_definite_sign_at_complementary_pair (rank := 4) D htie selected hcard
+
+/-- **THE `(8,4)` BACKGROUND IS POSITIVE.**  Every leverage at least two caps every
+weight by one half (`Gtz.weight_le_half_of_two_le_leverage`), and then the
+background clears zero, so the straddle is a genuine two-sided condition rather
+than a vacuous one. -/
+theorem eightFour_background_posSemidef (D : WeightedDesign 8 4)
+    (hshare : ∀ c, D.weight c * leverageOf (D.atom c) ≤ 1)
+    (hlev : ∀ c, 2 ≤ leverageOf (D.atom c)) :
+    (subsetSum D Finset.univ - (2 : ℝ) • (1 : Matrix (Fin 4) (Fin 4) ℝ)).PosSemidef :=
+  background_posSemidef_of_weight_le_half D (weight_le_half_of_two_le_leverage D hshare hlev)
+
+/-- **THE `(8,4)` TIE INVOLUTION.**  `(8,4)` is the self-dual cell of rank four, so
+the sharp duality is a free involution on its ties, at every weight. -/
+theorem eightFour_exists_partner_isTie (D : WeightedDesign 8 4) (htie : IsTie D) :
+    ∃ E : WeightedDesign 8 4, IsTie E ∧ E ≠ D :=
+  exists_partner_isTie_selfDual D (by norm_num) (by norm_num) htie
+
+
+/-! ## Part 7 -- the pair layer of the determinant profile, at rank four
+
+`Gtz.sum_det_subsetSum_sub_one_layer` is general: at every subset size from the
+rank up, the aggregate of the gap determinants is one integral combination of the
+elementary symmetric functions of the unweighted moment `N = Σ_c g_c g_cᵀ`, with
+the count `C(size - level, chosenCard - level)` on the layer `level`.
+
+The rank-three residual reads two of those layers, the RANK layer and the CO-ATOM
+layer.  At rank three their counts on the PAIR layer agree, so the pair layer --
+the only layer that sees pair geometry, since `e_2(N) = Σ_{a<b} w_ab` by
+Cauchy-Binet -- cancels from their difference, and no argument built on the
+spectrum of `N` alone can separate the two.  That cancellation is a coincidence of
+the rank, not of the size: it holds at every size at rank three, and at NO size
+from six up at rank four. -/
+
+/-- **THE TWO LAYERS THE RESIDUAL READS, AS ONE COMBINATION.**  The rank layer minus
+the co-atom layer, with the count differences exposed. -/
+theorem sum_det_gap_rank_layer_sub_coAtom_layer (D : WeightedDesign m k) (hk : k ≤ m - 1) :
+    (∑ selected ∈ (Finset.univ : Finset (Fin m)).powersetCard k,
+        (subsetSum D selected - 1).det)
+      - (∑ selected ∈ (Finset.univ : Finset (Fin m)).powersetCard (m - 1),
+          (subsetSum D selected - 1).det)
+      = ∑ level ∈ Finset.range (k + 1), (-1 : ℝ) ^ (k + level)
+          * ((((m - level).choose (k - level) : ℕ) : ℝ)
+              - (((m - level).choose (m - 1 - level) : ℕ) : ℝ))
+          * principalMinorTotal (subsetSum D Finset.univ) level := by
+  rw [sum_det_subsetSum_sub_one_layer D (le_refl k), sum_det_subsetSum_sub_one_layer D hk,
+    ← Finset.sum_sub_distrib]
+  exact Finset.sum_congr rfl fun level _ => by ring
+
+/-- **AT RANK THREE THE PAIR LAYER CANCELS.**  The two counts on `e_2` agree at every
+size, because `C(n, 1) = C(n, n - 1)`. -/
+theorem layerCount_pair_eq_of_rank_three (size : ℕ) (hsize : 3 ≤ size) :
+    (size - 2).choose (3 - 2) = (size - 2).choose (size - 1 - 2) := by
+  have hshift : size - 1 - 2 = (size - 2) - 1 := by omega
+  rw [hshift, Nat.choose_symm (by omega)]
+
+/-- **AT RANK FOUR IT NEVER CANCELS**, from size six up.  The rank layer counts
+`C(size - 2, 2)` and the co-atom layer counts `C(size - 2, 1) = size - 2`, and the
+first exceeds the second at every size from six. -/
+theorem layerCount_pair_ne_of_rank_four (size : ℕ) (hsize : 6 ≤ size) :
+    (size - 2).choose (4 - 2) ≠ (size - 2).choose (size - 1 - 2) := by
+  obtain ⟨extra, hextra⟩ := Nat.exists_eq_add_of_le hsize
+  subst hextra
+  have hleft : (6 + extra - 2).choose (4 - 2) = (extra + 4).choose 2 := by
+    congr 1 <;> omega
+  have hright : (6 + extra - 2).choose (6 + extra - 1 - 2) = extra + 4 := by
+    have hindex : 6 + extra - 1 - 2 = (6 + extra - 2) - 1 := by omega
+    have hbase : 6 + extra - 2 = extra + 4 := by omega
+    rw [hindex, Nat.choose_symm (by omega), Nat.choose_one_right, hbase]
+  rw [hleft, hright]
+  have hsplit : (extra + 4).choose 2 = (extra + 3).choose 1 + (extra + 3).choose 2 := by
+    have := Nat.choose_succ_succ (extra + 3) 1
+    simpa using this
+  have hfloor : (3 : ℕ).choose 2 ≤ (extra + 3).choose 2 :=
+    Nat.choose_le_choose 2 (by omega)
+  rw [Nat.choose_one_right] at hsplit
+  norm_num at hfloor
+  omega
+
+/-- **THE PAIR-LAYER COUNTS AT `(8,4)`.**  Fifteen against six.  The pair layer
+survives the difference of the two hypotheses at the first band cell of rank four,
+which is exactly what it does not do at rank three. -/
+theorem layerCount_pair_eight_four :
+    (8 - 2).choose (4 - 2) = 15 ∧ (8 - 2).choose (8 - 1 - 2) = 6 := by
+  constructor <;> decide
+
+/-- The same counts at the threshold cell of rank four: twenty-eight against
+eight. -/
+theorem layerCount_pair_ten_four :
+    (10 - 2).choose (4 - 2) = 28 ∧ (10 - 2).choose (10 - 1 - 2) = 8 := by
+  constructor <;> decide
+
+/-! ## Part 8 -- the transfer map from `(6,3)` to `(8,4)`
+
+`Gtz.sixThree_primitiveTie_selfDualPackage` assembles nine clauses about a
+primitive `(6,3)` tie.  This part carries across exactly the clauses whose proofs
+do not spend `6 = dim Sym_3(ℝ)`, and names the ones that do.
+
+CARRIED: the tie transports to the sharp design and back (Part 5, at every
+self-dual cell); the duality is free; the sharp design is all-heavy exactly when
+every co-atom set dominates strictly (`Gtz.allHeavy_naimarkSharpDesign_iff`,
+already general); the complementary straddle (Part 6); and the flat exchange
+(Part 3).
+
+NOT CARRIED, and each for a stated reason:
+
+* ALL-HEAVY.  The dichotomy `Gtz.allHeavy_or_exists_leverage_eq_one_of_isTie` IS
+  general and fires at `(8,4)` from the predecessor cell, but the unit-atom branch
+  is closed at `(6,3)` only, by `Gtz.hasParallelPair_of_isTie_sixThree_of_unitAtom`,
+  whose route spends the rank-two three-class law at `(5,3)`.
+* NO `rank + 1` ATOMS IN A HYPERPLANE.  `Gtz.card_coplanar_le_three_of_isPrimitiveDesign_of_isTie`
+  is size-six and rank-three.  Its proof builds a second plane from a cross axis,
+  turns the two planes into a nonzero element of `Sym_3(ℝ)`, and spends the
+  six-atom stress trichotomy.  Nothing of that survives when `size < dim Sym_k(ℝ)`.
+  What DOES survive at every rank is the weaker cap of Part 1: at most `size - 2`
+  atoms lie in a hyperplane whenever no atom carries a full share.
+* THE SHARP DUAL IS AGAIN PRIMITIVE.  This is the previous clause read through the
+  exchange, so it fails with it. -/
+
+/-- **THE `(8,4)` SELF-DUAL PACKAGE.**  Everything the campaign's `(6,3)` package
+states that survives at the self-dual cell of rank four, as one theorem. -/
+theorem eightFour_tie_selfDualPackage (D : WeightedDesign 8 4) {N : NaimarkDual D 4}
+    (F : SharpFrame N) (height : (2 : ℕ) ≤ 8) (htie : IsTie D) :
+    IsTie (naimarkSharpDesign F height)
+      ∧ (IsTie (naimarkSharpDesign F height) ↔ IsTie D)
+      ∧ naimarkSharpDesign F height ≠ D
+      ∧ (AllHeavy (naimarkSharpDesign F height)
+          ↔ ∀ label : Fin 8, (subsetSum D (Finset.univ.erase label) - 1).PosDef)
+      ∧ (∀ selected : Finset (Fin 8), selected.card = 4 →
+          ¬ ((subsetSum D Finset.univ - (2 : ℝ) • 1) + complementDiff D selected).PosDef
+            ∧ ¬ ((subsetSum D Finset.univ - (2 : ℝ) • 1)
+                - complementDiff D selected).PosDef)
+      ∧ (∀ (probe : Fin 4 → ℝ) (first second : Fin 8), probe ≠ 0 → first ≠ second →
+          (∀ c : Fin 8, c ≠ first → c ≠ second → D.atom c ⬝ᵥ probe = 0) →
+          HasParallelPair (naimarkSharpDesign F height)) := by
+  refine ⟨isTie_naimarkSharpDesign_of_isTie F height htie,
+    isTie_naimarkSharpDesign_iff_selfDual D F height,
+    naimarkSharpDesign_ne_self N F height,
+    allHeavy_naimarkSharpDesign_iff F height,
+    fun selected hcard => eightFour_tie_straddle D htie selected hcard,
+    fun probe first second hprobe hne hflat =>
+      hasParallelPair_naimarkSharpDesign_of_flat F height hprobe hne hflat⟩
+
+/-- **THE `(8,4)` PACKAGE WITH THE DUAL OBTAINED.**  Every `(8,4)` tie carries a dual
+and a whitening frame, so the package applies with no data supplied. -/
+theorem exists_eightFour_tie_selfDualPackage (D : WeightedDesign 8 4) (htie : IsTie D) :
+    ∃ E : WeightedDesign 8 4, IsTie E ∧ E ≠ D
+      ∧ (∀ selected : Finset (Fin 8), selected.card = 4 →
+          ¬ ((subsetSum D Finset.univ - (2 : ℝ) • 1) + complementDiff D selected).PosDef
+            ∧ ¬ ((subsetSum D Finset.univ - (2 : ℝ) • 1)
+                - complementDiff D selected).PosDef) := by
+  obtain ⟨N⟩ := exists_naimarkDual D (r := 4) (by norm_num)
+  obtain ⟨F⟩ := exists_sharpFrame N (by norm_num)
+  obtain ⟨hdualTie, _, hne, _, hstraddle, _⟩ :=
+    eightFour_tie_selfDualPackage D F (by norm_num) htie
+  exact ⟨naimarkSharpDesign F (by norm_num), hdualTie, hne, hstraddle⟩
+
+/-- **THE ALL-HEAVY DICHOTOMY AT `(8,4)`.**  The general dichotomy
+`Gtz.allHeavy_or_exists_leverage_eq_one_of_isTie` fires at the first band cell of
+rank four as soon as the predecessor cell is granted -- and the predecessor cell
+is exactly the hypothesis `Skeleton.obligationSubThresholdBandHinge` already
+carries there.  So the all-heavy clause of the `(6,3)` package reduces at `(8,4)`
+to the UNIT-ATOM branch alone. -/
+theorem eightFour_allHeavy_or_exists_unitAtom (D : WeightedDesign 8 4)
+    (hpredecessor : GtzWeighted 7 4) (htie : IsTie D) :
+    AllHeavy D ∨ ∃ label : Fin 8, leverageOf (D.atom label) = 1 :=
+  allHeavy_or_exists_leverage_eq_one_of_isTie (m := 7) (k := 4) D (by norm_num)
+    hpredecessor htie
+
+/-- **THE THRESHOLD CELL OF RANK FOUR REPEATS THE RANK-THREE BASIS COINCIDENCE.**
+`10 = dim Sym_4(ℝ)`, so `(10,4)` carries exactly as many atoms as the ambient
+symmetric space has dimensions, which is the numerology that makes a stress-free
+design of `(6,3)` carry a UNIQUE common quadric.  The band cells `(8,4)` and
+`(9,4)` carry fewer, and `(8,4)` carries fewer than `(6,3)` does relative to its
+own ambient. -/
+theorem thresholdCell_dim_sym_rank_four : 4 * (4 + 1) / 2 = 10 ∧ 3 * (3 + 1) / 2 = 6 := by
+  constructor <;> norm_num
+
+/-- The two band cells of rank four sit STRICTLY BELOW their ambient symmetric
+dimension, which the threshold cell of rank three does not. -/
+theorem bandCells_below_dim_sym_rank_four : 8 < 10 ∧ 9 < 10 := by
+  constructor <;> norm_num
 
 end Gtz

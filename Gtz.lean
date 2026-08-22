@@ -6890,3 +6890,4 @@ import Gtz.Wave.AbundantCoveringLaw
 import Gtz.Wave.K4StarCensus
 import Gtz.Wave.DoubledCriterionRefutation
 import Gtz.Wave.ComplementarySandwich
+import Gtz.Wave.SelfDualCocircuitExchange

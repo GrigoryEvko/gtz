@@ -40924,3 +40924,52 @@ and the primitive tie package. -/
 -- Gtz/Wave/EqualCoReadingCensus.lean -- the ordered triple-product sum as the cube
 -- trace, for any symmetric matrix: the involution-free form of the vanishing law
 #print axioms Gtz.sum_ordered_tripleProduct_eq_trace_cube
+
+-- Gtz/Wave/SelfDualCocircuitExchange.lean -- a flat of one side of the Naimark
+-- pairing is a parallel pair of the other, the co-hinge that implies the hinge,
+-- the self-dual cell at every rank, and the pair layer of the determinant profile
+#print axioms Gtz.one_le_sum_offFlat_share
+#print axioms Gtz.two_le_card_offFlat_of_forall_share_lt_one
+#print axioms Gtz.card_flat_le_of_forall_share_lt_one
+#print axioms Gtz.dotProduct_eq_zero_of_share_eq_one
+#print axioms Gtz.coParseval_weighted_sum_sq
+#print axioms Gtz.exists_co_dotProduct_ne_zero
+#print axioms Gtz.exists_atom_dotProduct_ne_zero
+#print axioms Gtz.sum_weightedReading_smul_co
+#print axioms Gtz.sum_weightedCoReading_smul_atom
+#print axioms Gtz.hasSparseDependency_of_coFlat
+#print axioms Gtz.hasParallelPair_of_coFlat
+#print axioms Gtz.hasSparseDependency_naimarkSharpDesign_of_flat
+#print axioms Gtz.hasParallelPair_naimarkSharpDesign_of_flat
+#print axioms Gtz.hasParallelPair_naimarkSharpDesign_of_share_eq_one
+#print axioms Gtz.CoHingeHoldsAtSize
+#print axioms Gtz.mulVec_ne_zero_of_isUnit_det
+#print axioms Gtz.co_dotProduct_eq_zero_of_naimarkSharpAtom_dotProduct_eq_zero
+#print axioms Gtz.hingeHoldsAtSize_of_coHingeHoldsAtSize
+#print axioms Gtz.hingeHoldsAtSize_of_coHinge_selfDual
+#print axioms Gtz.hingeHoldsAtSize_of_coHinge_belowSelfDual
+#print axioms Gtz.hingeHoldsAtSize_eight_four_of_coHinge
+#print axioms Gtz.hingeHoldsAtSize_nine_four_of_coHinge
+#print axioms Gtz.hingeHoldsAtSize_ten_four_of_coHinge
+#print axioms Gtz.hingeHoldsAtSize_six_three_of_coHinge
+#print axioms Gtz.isTie_naimarkSharpDesign_iff_selfDual
+#print axioms Gtz.exists_partner_isTie_selfDual
+#print axioms Gtz.straddles_every_complementary_pair_selfDual
+#print axioms Gtz.background_posSemidef_of_dominates_compl
+#print axioms Gtz.not_dominates_compl_of_energy_lt
+#print axioms Gtz.posDef_two_smul_iff
+#print axioms Gtz.tie_no_definite_sign_at_complementary_pair
+#print axioms Gtz.exists_complementary_pair_semidefinite_of_isTie
+#print axioms Gtz.eightFour_tie_straddle
+#print axioms Gtz.eightFour_background_posSemidef
+#print axioms Gtz.eightFour_exists_partner_isTie
+#print axioms Gtz.sum_det_gap_rank_layer_sub_coAtom_layer
+#print axioms Gtz.layerCount_pair_eq_of_rank_three
+#print axioms Gtz.layerCount_pair_ne_of_rank_four
+#print axioms Gtz.layerCount_pair_eight_four
+#print axioms Gtz.layerCount_pair_ten_four
+#print axioms Gtz.eightFour_tie_selfDualPackage
+#print axioms Gtz.exists_eightFour_tie_selfDualPackage
+#print axioms Gtz.eightFour_allHeavy_or_exists_unitAtom
+#print axioms Gtz.thresholdCell_dim_sym_rank_four
+#print axioms Gtz.bandCells_below_dim_sym_rank_four
