@@ -645,6 +645,7 @@ import Gtz.Wave.ChairFamilyClosure
 import Gtz.Wave.TridentFamilyClosure
 import Gtz.Wave.FivePathFamilyClosure
 import Gtz.Wave.ThreeTripleFamilyClosure
+import Gtz.Wave.DualityMonotone
 import Gtz.Wave.DoubleDoubleFamilyClosure
 import Gtz.Wave.ZigzagFamilyClosure
 import Gtz.Wave.TwinPairsFamilyClosure
@@ -40883,3 +40884,13 @@ and the primitive tie package. -/
 #print axioms Gtz.exists_probe_le_of_not_posDef_one_sub
 #print axioms Gtz.one_le_sum_sq_of_not_posDef_one_sub
 #print axioms Gtz.one_le_sum_sq_coPairing_triple_of_isTie
+
+-- Gtz/Wave/DualityMonotone.lean -- the sharp duality as a reciprocal on one
+-- determinant, and the reduction of the hinge to a single scalar inequality
+#print axioms Gtz.det_negConjInv_mul_det
+#print axioms Gtz.sq_det_pairRootDiagonal
+#print axioms Gtz.prod_pairMass_pos
+#print axioms Gtz.det_chartGap_mul_det_chartGap_naimarkSharpDesign
+#print axioms Gtz.sq_det_chartGap_mul_sq_det_chartGap_sixThree
+#print axioms Gtz.hingeHoldsAtSize_six_three_of_sq_det_chartGap_lt
+#print axioms Gtz.hingeHoldsAtSize_six_three_of_lt_sq_det_chartGap
