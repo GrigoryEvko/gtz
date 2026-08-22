@@ -648,6 +648,7 @@ import Gtz.Wave.FivePathFamilyClosure
 import Gtz.Wave.ThreeTripleFamilyClosure
 import Gtz.Wave.DualityMonotone
 import Gtz.Wave.DualityWeightBound
+import Gtz.Wave.GapDeterminantWindow
 import Gtz.Wave.DoubleDoubleFamilyClosure
 import Gtz.Wave.ZigzagFamilyClosure
 import Gtz.Wave.TwinPairsFamilyClosure
@@ -40911,6 +40912,17 @@ and the primitive tie package. -/
 #print axioms Gtz.hingeHoldsAtSize_six_three_of_sq_det_totalGap_lt_pow
 #print axioms Gtz.hingeHoldsAtSize_six_three_of_det_totalGap_lt
 #print axioms Gtz.gtzWeightedAll_three_of_det_totalGap_lt
+
+-- Gtz/Wave/GapDeterminantWindow.lean -- the two-sided window of the total gap
+-- determinant at a primitive (6,3) tie, and the leverage form of the upper end
+#print axioms Gtz.det_le_prod_diag_of_posSemidef
+#print axioms Gtz.det_le_cube_trace_div_three
+#print axioms Gtz.twentySeven_lt_det_of_trace_inv_lt_one
+#print axioms Gtz.twentySeven_lt_det_totalGap_of_isPrimitiveDesign_of_isTie
+#print axioms Gtz.det_totalGap_le_cube_sum_leverage
+#print axioms Gtz.hingeHoldsAtSize_six_three_of_sum_leverage_lt
+#print axioms Gtz.gtzWeightedAll_three_of_sum_leverage_lt
+#print axioms Gtz.sum_leverage_of_uniform
 
 
 -- Gtz/Wave/StratumFieldCensus.lean : the field ledger of the (6,3) strata
