@@ -41141,3 +41141,46 @@ and the primitive tie package. -/
 #print axioms Gtz.pairCapSlack_pos_of_coPairMinor_pos
 #print axioms Gtz.sixThree_primitiveTie_cardinalityLadder
 #print axioms Gtz.coBlockSignature_of_forall_coPairMinor_pos
+
+-- Gtz/Complex/SpikeTieLadder.lean -- the spike ladder carries an ATTAINED complex
+-- value to an exact tie one rank up, so the complex hinge is FALSE at (10,4), the
+-- threshold cell of rank four
+#print axioms Gtz.lowerProbe
+#print axioms Gtz.starDot_flattenedAtom
+#print axioms Gtz.starDot_spikeAtom
+#print axioms Gtz.flattenedAtom_last
+#print axioms Gtz.spikePaddedAtom_castSucc
+#print axioms Gtz.spikePaddedAtom_last
+#print axioms Gtz.quadForm_gapAtLevel
+#print axioms Gtz.quadForm_gap
+#print axioms Gtz.isHermitian_gapAtLevel
+#print axioms Gtz.sum_over_padded_subset
+#print axioms Gtz.card_preimage_of_padded_subset
+#print axioms Gtz.normSq_starDot_flattenedAtom
+#print axioms Gtz.normSq_starDot_spikeAtom
+#print axioms Gtz.probeNormSq
+#print axioms Gtz.starDot_self_eq_probeNormSq
+#print axioms Gtz.gapQuad
+#print axioms Gtz.quadForm_gapAtLevel_eq_ofReal
+#print axioms Gtz.posSemidef_gapAtLevel_iff
+#print axioms Gtz.posDef_gapAtLevel_iff
+#print axioms Gtz.gap_eq_gapAtLevel_one
+#print axioms Gtz.probeNormSq_succ
+#print axioms Gtz.gapQuad_spikePadded
+#print axioms Gtz.not_posDef_gap_of_last_notMem
+#print axioms Gtz.posDef_gapAtLevel_of_posDef_spikePadded
+#print axioms Gtz.complexDominates_spikePadded
+#print axioms Gtz.complexIsTie_spikePaddedDesign
+#print axioms Gtz.atom_ne_zero_of_not_complexHasParallelPair
+#print axioms Gtz.not_complexHasParallelPair_spikePaddedDesign
+#print axioms Gtz.not_complexHingeHoldsAtSize_succ_of_attained
+#print axioms Gtz.hesseSpikeWeight
+#print axioms Gtz.hesseSpikeWeight_pos
+#print axioms Gtz.hesseSpikeWeight_lt_one
+#print axioms Gtz.one_sub_hesseSpikeWeight
+#print axioms Gtz.hesseShiftedCubic_eq_zero
+#print axioms Gtz.hesseTriple_not_posDef_at_margin
+#print axioms Gtz.hesse_no_triple_posDef_at_margin
+#print axioms Gtz.not_complexHasParallelPair_hesseDesign
+#print axioms Gtz.not_complexHingeHoldsAtSize_ten_four
+#print axioms Gtz.not_complexHingeHoldsAtSize_six_three_and_ten_four

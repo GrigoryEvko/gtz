@@ -6896,3 +6896,4 @@ import Gtz.Wave.ComplementarySandwich
 import Gtz.Wave.SelfDualCocircuitExchange
 import Gtz.Wave.CornerCoweightCeiling
 import Gtz.Wave.CardinalityLadder
+import Gtz.Complex.SpikeTieLadder
