@@ -41,6 +41,7 @@ behaviour is load-bearing — not exhaustively.
 Update this file in the same commit that completes a proof.
 -/
 import Gtz.Design.BhatiaDavis
+import Gtz.Wave.AbundantCoveringLaw
 import Gtz.Wave.AllHeavyDeterminantPrice
 import Gtz.Core.Sanity
 import Gtz.LinAlg.SchurRankOne
@@ -402,6 +403,7 @@ import Gtz.Design.StressFreeNormalizer
 import Gtz.Design.StressFreeClosureFailure
 import Gtz.Certificates.KillInequalityD7
 import Gtz.Quantitative.CauchyBinetLayerSum
+import Gtz.Wave.K4StarCensus
 import Gtz.Wave.KernelChartLaws
 import Gtz.Wave.SubsetDeterminantLayerProfile
 import Gtz.Quantitative.WindowCofactorBridge
@@ -40687,7 +40689,7 @@ and the primitive tie package. -/
 #print axioms Gtz.gtzWeighted_sixThree_iff_signedTotals
 
 -- Gtz/Wave/AbundantCoveringLaw.lean
-#print axioms Gtz.atomMatrix_quadForm
+#print axioms Gtz.atomMatrix_quadForm_general
 #print axioms Gtz.subsetSum_quadForm'
 #print axioms Gtz.gap_quadForm
 #print axioms Gtz.gap_transpose

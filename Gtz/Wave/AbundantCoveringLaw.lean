@@ -139,7 +139,7 @@ Everything below reads the Loewner statements through one scalar: the squared
 pairing of an atom against the probe. -/
 
 /-- A rank-one atom reads a probe by the square of the pairing. -/
-theorem atomMatrix_quadForm (atomVec probe : Fin k → ℝ) :
+theorem atomMatrix_quadForm_general (atomVec probe : Fin k → ℝ) :
     probe ⬝ᵥ (atomMatrix atomVec *ᵥ probe) = (atomVec ⬝ᵥ probe) ^ 2 := by
   rw [atomMatrix, vecMulVec_mulVec_eq, dotProduct_smul, smul_eq_mul,
     dotProduct_comm probe atomVec]
@@ -153,7 +153,7 @@ theorem subsetSum_quadForm' (D : WeightedDesign m k) (selected : Finset (Fin m))
       = ∑ label ∈ selected, (D.atom label ⬝ᵥ probe) ^ 2 := by
   classical
   rw [subsetSum, Matrix.sum_mulVec, dotProduct_sum]
-  exact Finset.sum_congr rfl fun label _ => atomMatrix_quadForm (D.atom label) probe
+  exact Finset.sum_congr rfl fun label _ => atomMatrix_quadForm_general (D.atom label) probe
 
 /-- The gap form of a selection: the selected reading minus the probe's own
 square. -/
