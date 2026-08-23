@@ -6928,3 +6928,5 @@ import Gtz.Wave.CornerPlaneInlet
 import Gtz.Wave.CornerPlanarFinish
 import Gtz.Wave.CornerDeterminantKill
 import Gtz.Wave.CornerLambdaTwo
+import Gtz.Wave.KOneConcentration
+import Gtz.Wave.CornerHornDichotomy

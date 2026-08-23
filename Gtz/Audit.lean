@@ -1560,6 +1560,8 @@ import Gtz.Wave.CornerPlaneInlet
 import Gtz.Wave.CornerPlanarFinish
 import Gtz.Wave.CornerDeterminantKill
 import Gtz.Wave.CornerLambdaTwo
+import Gtz.Wave.KOneConcentration
+import Gtz.Wave.CornerHornDichotomy
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -41713,3 +41715,24 @@ and the primitive tie package. -/
 #print axioms Gtz.two_lt_gapScale_iff_five_lt_sum_leverage
 #print axioms Gtz.corner_leverage_window_of_gapScale_le_two
 #print axioms Gtz.cornerFloor_obstruction
+
+-- Gtz/Wave/KOneConcentration.lean: the refusal concentration law. A refused subset
+-- with small weights forces the complement to carry the weighted reading along a
+-- refusal direction. At a tie all twenty triples refuse, so twenty witnesses exist.
+#print axioms Gtz.refusal_concentration
+#print axioms Gtz.refusal_complement_weighted_leverage_floor
+#print axioms Gtz.tie_triple_weighted_leverage_cap
+#print axioms Gtz.kOne_outsideRefusal_weight_law
+#print axioms Gtz.kOne_outsideRefusal_weight_law_of_hasKOneDominator
+#print axioms Gtz.kOne_transverse_row_ledger
+#print axioms Gtz.kOne_null_row_ledger
+
+-- Gtz/Wave/CornerHornDichotomy.lean: the Horn-2 entry. An axis-heavy triple of a tie
+-- carries a boundary Schur probe, and parallel shadows put two atoms and the axis in
+-- one plane, which the coplanar cap holds to three atoms.
+#print axioms Gtz.tie_axisHeavy_schur_obstruction
+#print axioms Gtz.tie_axisHeavy_coveringPair_obstruction
+#print axioms Gtz.parallel_shadows_coplanar_with_axis
+#print axioms Gtz.parallel_shadows_card_coplanar_le_three
+#print axioms Gtz.corner_exists_axisHeavy_of_two_lt_gapScale
+#print axioms Gtz.corner_two_lt_gapScale_schur_obstruction
