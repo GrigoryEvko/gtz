@@ -27,9 +27,12 @@ nothing upstream of it.
 The complex two-trine witness satisfies the full first-order system over
 the complex field and sits in THIS cell: assembly rank six, captured rank
 three.  Thus the rank-six rung is where the field separation must enter.
-The numeric decision (`r6sweep_report.md`, `r6harden_report.md`) says the
-REAL first-order system with the ceiling is empty over the full census
-and every trine tier, while the complex analogue is feasible — the
+The live evidence is the active count.  That witness satisfies the
+complexified first-order system at active count eighteen and assembly
+rank six.  Over the reals the same relaxed problem reaches active count
+at most thirteen: an exhaustive sweep finds every `C(20,14)` family
+infeasible, and 215 of the `C(20,13)` families feasible.  The REAL
+first-order system is empty where the complex analogue is feasible — the
 separation is visible at the first-order layer, and realness enters
 through the certificates.
 

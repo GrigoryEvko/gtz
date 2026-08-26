@@ -6953,3 +6953,14 @@ import Gtz.Wave.CornerBadTriangleMerge
 import Gtz.Wave.GenericRowSystem
 import Gtz.Wave.PositiveSupportCeilingFifteen
 import Gtz.Wave.SharedPrivateIdenticalAttack
+import Gtz.Design.ChordlessThetaPrimitive
+import Gtz.Complex.ComplexWitnessDominators
+import Gtz.Complex.TrineStationaryData
+import Gtz.Complex.TrineAssemblyProjectors
+import Gtz.Wave.SelectorAttack
+import Gtz.Wave.SpikeQuantified
+import Gtz.Wave.GenericStratumAttack
+import Gtz.Wave.QuadricCurrency
+import Gtz.Wave.CornerOnlyExcluded
+import Gtz.Wave.NoPairCircuit
+import Gtz.Wave.SplitResidueWithSingularity

@@ -1585,6 +1585,17 @@ import Gtz.Wave.CornerBadTriangleMerge
 import Gtz.Wave.GenericRowSystem
 import Gtz.Wave.PositiveSupportCeilingFifteen
 import Gtz.Wave.SharedPrivateIdenticalAttack
+import Gtz.Design.ChordlessThetaPrimitive
+import Gtz.Complex.ComplexWitnessDominators
+import Gtz.Complex.TrineStationaryData
+import Gtz.Complex.TrineAssemblyProjectors
+import Gtz.Wave.SelectorAttack
+import Gtz.Wave.SpikeQuantified
+import Gtz.Wave.GenericStratumAttack
+import Gtz.Wave.QuadricCurrency
+import Gtz.Wave.CornerOnlyExcluded
+import Gtz.Wave.NoPairCircuit
+import Gtz.Wave.SplitResidueWithSingularity
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -41886,3 +41897,48 @@ and the primitive tie package. -/
 #print axioms Gtz.sharedPrivateCircuitWideDistinctClosed_of_paired
 #print axioms Gtz.SharedPrivateCircuitWideDistinctClosed
 #print axioms Gtz.cellAssembly_sixThree_of_wideResidue_of_circuitResidues
+
+-- THE SHARE BOUND.  The complex witness is a pure spike, its share is exactly
+-- one, and the outside half of the real share floor carries constant one.
+#print axioms Gtz.exists_reading_sq_ge_leverage_div_three_of_notMem
+#print axioms Gtz.exists_reading_sq_ge_third_of_isTie_sixThree
+#print axioms Gtz.weightFloor_le_one_sub_atomShare_of_notMem
+#print axioms Gtz.exists_ne_weighted_reading_floor
+#print axioms Gtz.anchored_outside_transverse_floor
+#print axioms Gtz.three_le_card_shareDefect_of_isTie_sixThree
+#print axioms Gtz.shareFloor_of_insideShareFloor_sixThree
+
+-- The selector's contrapositive, and the corner stratum's first real-only law.
+#print axioms Gtz.corner_sum_planeLeverage
+#print axioms Gtz.corner_anchorPackage
+#print axioms Gtz.corner_inherits_refusals_all_pairs
+#print axioms Gtz.noGenericDominator_anchorPackage
+
+-- No design carries a rank-one gap on a set and on its complement.
+#print axioms Gtz.not_split_unit_energy
+#print axioms Gtz.not_rankOneGap_compl_of_rankOneGap
+#print axioms Gtz.cornerOnly_compl_det_neg
+#print axioms Gtz.cornerOnly_dominators_not_disjoint
+#print axioms Gtz.corner_mixed_dominates_bracket_eq_zero
+
+-- The generic stratum, and the common-quadric currency closed with a witness.
+#print axioms Gtz.sum_compl_weight_mul_crossNormSq_triple
+#print axioms Gtz.genericStratumClosedSixThree_iff_core
+#print axioms Gtz.cornerFloor_hasNoCommonQuadric
+#print axioms Gtz.quadricCurrency_does_not_separate
+
+-- The complex witness census, and the trine bundle now complete in kernel.
+#print axioms Gtz.complexHingeSix_dominates_iff
+#print axioms Gtz.complexHingeSix_no_generic_triple
+#print axioms Gtz.not_complexGenericDominatorSelectorSixThree
+#print axioms Gtz.trineAssembly_eq_sum_liftedProjector
+#print axioms Gtz.finrank_range_trineAssembly
+
+-- The split pair circuit makes both mixed triples singular.
+#print axioms Gtz.column_eq_of_saturated_tripleDet
+#print axioms Gtz.sharedPrivateCircuitSplitPairSaturatedClosed_of_singular
+#print axioms Gtz.cellAssembly_sixThree_of_singularSplitResidues
+
+-- The hinge is false at (6,4), by the chordless theta K(2,3).
+#print axioms Gtz.chordlessThetaDesign_isTie
+#print axioms Gtz.not_hingeHoldsAtSize_six_four

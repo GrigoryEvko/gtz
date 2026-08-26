@@ -28,9 +28,17 @@ The three named closures, with their branch of origin:
 
 Rank four needed FIVE closures, because its dense branch normalized into
 the multigraph cycle shapes.  The rank-five dense branch carries twenty
-one numeric representatives over three mass profiles, and the numeric
-sweep (`r5sweep_report.md`) kills every one at first order plus at most
-the ceiling, with fat floors.  The per-cell refinement stays inside the
+one numeric representatives over three mass profiles, and a numeric
+sweep kills every one at first order plus at most the ceiling, with fat
+floors.  That sweep record no longer sits in the tree, and no live
+artifact reproduces the per-representative floors.
+
+The live first-order evidence is the active count.  The complex
+shared-axis trine satisfies the complexified first-order system at
+active count eighteen and assembly rank six.  Over the reals the same
+relaxed problem reaches active count at most thirteen: an exhaustive
+sweep finds every `C(20,14)` family infeasible, and 215 of the
+`C(20,13)` families feasible.  The per-cell refinement stays inside the
 one dense closure until the certificates name the sub-branches that
 genuinely differ.
 
