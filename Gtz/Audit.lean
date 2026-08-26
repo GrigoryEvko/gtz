@@ -1569,6 +1569,17 @@ import Gtz.Wave.CornerFormBridge
 import Gtz.Wave.CornerBadTriangle
 import Gtz.Wave.KOneConcentration
 import Gtz.Wave.CornerHornDichotomy
+import Gtz.LinAlg.AdjugatePosSemidef
+import Gtz.Design.KOneCappedMinimiser
+import Gtz.Design.ThetaPrimitive
+import Gtz.Design.ThetaFourPrimitive
+import Gtz.Quantitative.TightDirectionFloor
+import Gtz.Wave.BadTriangleAdjugateLaw
+import Gtz.Wave.CornerResidualRefuter
+import Gtz.Wave.CornerFeederSlotGap
+import Gtz.Wave.CornerStratumBridge
+import Gtz.Wave.CornerFormConsumers
+import Gtz.Wave.CornerAdjugateChainEntry
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -41787,3 +41798,47 @@ and the primitive tie package. -/
 #print axioms Gtz.corner_outside_coPairMinor_eq_zero
 #print axioms Gtz.corner_exists_outside_badTriangle
 #print axioms Gtz.corner_badTriangle_nonpos
+
+-- The adjugate of a positive semidefinite matrix, at every finite index type.
+#print axioms Gtz.posSemidef_adjugate
+#print axioms Gtz.posDef_adjugate
+
+-- The bad triangle, as an equivalence with the corner normal form.
+#print axioms Gtz.badTriangle_iff_adjugate_outsideGap_eq_zero
+#print axioms Gtz.badTriangle_iff_exists_rankOne_outsideGap
+#print axioms Gtz.exists_whitener_dotProduct_eq_coPairing
+#print axioms Gtz.exists_nonneg_coPairing_product
+#print axioms Gtz.exists_not_badTriangle_of_coReading_lt_one
+
+-- The corner stratum, and the chain from the three strata to the cell.
+#print axioms Gtz.exists_rankOneGap_of_pairGapMinor_eq_zero
+#print axioms Gtz.pairGapMinor_eq_zero_iff_exists_rankOneGap
+#print axioms Gtz.hasCornerDominator_of_pairGapMinor_eq_zero
+#print axioms Gtz.hingeHoldsAtSize_six_three_of_strata
+#print axioms Gtz.gtzWeighted_six_three_of_strata
+#print axioms Gtz.cornerStratumClosedSixThree_of_cornerDominatorAbsurd
+#print axioms Gtz.hingeHoldsAtSize_six_three_of_cornerAbsurd
+#print axioms Gtz.gtzWeighted_six_three_of_cornerAbsurd
+#print axioms Gtz.cornerDominatorAbsurd_of_regions
+
+-- The theta family: the hinge is false one below the cell floor at rank four
+-- and at rank five.
+#print axioms Gtz.thetaThreeDesign_isTie
+#print axioms Gtz.not_hasParallelPair_thetaThreeDesign
+#print axioms Gtz.not_hingeHoldsAtSize_seven_four
+#print axioms Gtz.thetaFourDesign_isTie
+#print axioms Gtz.not_hasParallelPair_thetaFourDesign
+#print axioms Gtz.not_hingeHoldsAtSize_nine_five
+
+-- The tight-direction floor, an exclusion that reads the stationarity data.
+#print axioms Gtz.exists_mem_activeSet_inv_size_le_sq_tightDir
+#print axioms Gtz.not_isChartStationaryData_of_forall_sq_tightDir_lt_inv_size
+#print axioms Gtz.exists_mem_activeSet_inv_six_le_sq_tightDir_six_three
+
+-- The capped minimiser of the anchored-pair stratum.
+#print axioms Gtz.continuous_kOneMargin
+#print axioms Gtz.exists_isMinOn_kOneCappedSet
+
+-- The corner refuter, and the feeder that cannot reach the heavy slot.
+#print axioms Gtz.not_forall_cornerNormalizerAxisBelowOne_sixThree
+#print axioms Gtz.exists_inside_reading_ge_not_heavySlot

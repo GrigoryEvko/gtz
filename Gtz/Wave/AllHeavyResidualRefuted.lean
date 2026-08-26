@@ -3,6 +3,9 @@ Copyright (c) 2026 Grigory Evko. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Gtz.Wave.AllHeavyWedgeCollapse
+import Gtz.Wave.CorankStratumCollapse
+import Gtz.Wave.CorankOneRigidity
+import Gtz.Wave.RankTwoTieClassification
 import Gtz.Design.DiamondLeverage
 
 set_option autoImplicit false
@@ -58,6 +61,33 @@ separation.
 The repair is NOT proved here.  `Skeleton.Obligations` records for each of the
 two obligations that no refutation row in the census is at a cell with
 `2 * rank <= size`.
+
+## How strong the repair is
+
+The repair is NOT a small residue.  Its `(6,3)` instance is the campaign's
+central open conjecture.  The floor holds there, because `2 * 3 = 6`.  The
+instance says that every all-heavy `(6,3)` boundary system carries a parallel
+pair.  The all-heavy restriction is FREE at that cell, because
+`Gtz.hingeHoldsAtSize_six_three_of_allHeavy_of_strata` discharges the light
+branch on its own.  Section 4 lands the implication.
+
+The all-heavy hypothesis is FREE at every cell where the predecessor cell is
+granted, and both obligations grant it.  `Gtz.leverage_one_le_of_isTie` makes
+every atom of a boundary system heavy from the predecessor alone.  So the repair
+is EQUIVALENT to the hinge at every cell at or above the floor, and
+`Gtz.allHeavyHingeResidualAboveFloor_iff_hingeAboveFloor` records that.  The
+repair is not a residue of the two obligations.  It is the whole of both.
+
+Two landed arrows carry it onward.  `Gtz.HingeHoldsAtSize 6 3` gives
+`Gtz.GtzWeightedAll 3`, and it gives `Gtz.OnPathRegistryConjunction`.  Each arrow
+is in `Gtz.onPathRegistryCollapse`.  A lane that aims at this repair aims at all
+of rank three, and no lane must read the repair as a shortcut.
+
+The floor is calibrated at rank two, and the calibration is exact.
+`Gtz.hingeHoldsAtSize_rank_two` is a THEOREM for every size of at least four,
+which is exactly the rank-two floor `2 * 2 = 4`.  Below that floor the rank-two
+hinge is FALSE, by `Gtz.not_hingeHoldsAtSize_succ_rank'` at `(3,2)`.  So at rank
+two the floor is the exact line between the true region and the false region.
 -/
 
 namespace Gtz
@@ -159,5 +189,128 @@ theorem diamondDesign_separates_allHeavyHingeResiduals :
       ∧ 5 < 2 * 3 :=
   ⟨not_allHeavyHingeResidual, fun label => (diamondDesign_allHeavy label).le,
     diamondDesign_isTie, not_hasParallelPair_diamondDesign, by norm_num⟩
+
+/-! ## 4. How strong the repair is -/
+
+/-- **THE REPAIR IMPLIES THE WHOLE RANK-THREE HINGE AT SIZE SIX.**  The floor
+`2 * 3 <= 6` holds at the `(6,3)` cell, so the repair applies there.  What it
+gives is the all-heavy branch, and
+`Gtz.hingeHoldsAtSize_six_three_of_allHeavy_of_strata` discharges the light
+branch without any hypothesis.  `Gtz.AllHeavy` is the STRICT floor and the repair
+asks only for the weak floor, so the strict form feeds the repair directly.
+
+This is the map correction.  `Gtz.HingeHoldsAtSize 6 3` is the campaign's central
+open conjecture, and `Gtz.onPathRegistryCollapse` sends it to
+`Gtz.GtzWeightedAll 3` and to `Gtz.OnPathRegistryConjunction`.  The repair is at
+least as strong as all of rank three.  It is NOT a shortcut for any lane. -/
+theorem hingeHoldsAtSize_six_three_of_allHeavyHingeResidualAboveFloor
+    (hresidual : AllHeavyHingeResidualAboveFloor) : HingeHoldsAtSize 6 3 :=
+  hingeHoldsAtSize_six_three_of_allHeavy_of_strata fun design hall htie =>
+    hresidual 3 6 (by norm_num) (by norm_num) design (fun label => (hall label).le) htie
+
+/-- **THE REPAIR IMPLIES ALL OF WEIGHTED RANK THREE.**  One more step through the
+landed collapse. -/
+theorem gtzWeightedAll_three_of_allHeavyHingeResidualAboveFloor
+    (hresidual : AllHeavyHingeResidualAboveFloor) : GtzWeightedAll 3 :=
+  onPathRegistryCollapse.2.2.2.2.2
+    (hingeHoldsAtSize_six_three_of_allHeavyHingeResidualAboveFloor hresidual)
+
+/-- **THE REPAIR IMPLIES THE FIVE ON-PATH OBLIGATIONS.** -/
+theorem onPathRegistryConjunction_of_allHeavyHingeResidualAboveFloor
+    (hresidual : AllHeavyHingeResidualAboveFloor) : OnPathRegistryConjunction :=
+  onPathRegistryCollapse.2.2.2.2.1
+    (hingeHoldsAtSize_six_three_of_allHeavyHingeResidualAboveFloor hresidual)
+
+/-- **THE REPAIR IS THE FULL HINGE ABOVE THE FLOOR, CELL BY CELL.**  The all-heavy
+hypothesis costs NOTHING once the predecessor cell is granted, because
+`Gtz.leverage_one_le_of_isTie` makes every atom of a boundary system heavy from
+the predecessor alone.  Both obligations grant the predecessor already. -/
+theorem hingeHoldsAtSize_of_allHeavyHingeResidualAboveFloor
+    (hresidual : AllHeavyHingeResidualAboveFloor) {size rank : ℕ} (hrank : 1 ≤ rank)
+    (hfloor : 2 * rank ≤ size) (hpredecessor : GtzWeighted (size - 1) rank) :
+    HingeHoldsAtSize size rank := fun design htie =>
+  hasParallelPair_of_isTie_of_allHeavyHingeResidualAboveFloor hresidual hrank hfloor
+    hpredecessor design htie
+
+/-- **AND THE HINGE ABOVE THE FLOOR GIVES THE REPAIR BACK.**  This direction needs
+no predecessor, because it only drops a hypothesis. -/
+theorem allHeavyHingeResidualAboveFloor_of_hingeAboveFloor
+    (hhinge : ∀ rank size : ℕ, 1 ≤ rank → 2 * rank ≤ size → HingeHoldsAtSize size rank) :
+    AllHeavyHingeResidualAboveFloor :=
+  fun rank size hrank hfloor design _hall htie => hhinge rank size hrank hfloor design htie
+
+/-- **THE EXACT STRENGTH OF THE REPAIR.**  Granted the predecessor at every cell at
+or above the floor, the repair is EQUIVALENT to the hinge at every such cell.  It
+is not a residue of the two obligations.  It is the whole of both of them, and at
+`(6,3)` it is the campaign's central open conjecture. -/
+theorem allHeavyHingeResidualAboveFloor_iff_hingeAboveFloor
+    (hpredecessor : ∀ rank size : ℕ, 1 ≤ rank → 2 * rank ≤ size →
+      GtzWeighted (size - 1) rank) :
+    AllHeavyHingeResidualAboveFloor ↔
+      ∀ rank size : ℕ, 1 ≤ rank → 2 * rank ≤ size → HingeHoldsAtSize size rank :=
+  ⟨fun hresidual rank size hrank hfloor =>
+      hingeHoldsAtSize_of_allHeavyHingeResidualAboveFloor hresidual hrank hfloor
+        (hpredecessor rank size hrank hfloor),
+    allHeavyHingeResidualAboveFloor_of_hingeAboveFloor⟩
+
+/-- **THE REPAIR IS A THEOREM AT RANK ONE.**  At rank one every atom is a scalar,
+so any two atoms are proportional.  The floor `2 * 1 <= size` gives the two labels
+that the conclusion asks for, and no other hypothesis is used. -/
+theorem hasParallelPair_rankOne {size : ℕ} (hsize : 2 ≤ size)
+    (design : WeightedDesign size 1) : HasParallelPair design := by
+  have hzero : (0 : ℕ) < size := by omega
+  have hone : (1 : ℕ) < size := by omega
+  set first : Fin size := ⟨0, hzero⟩ with hfirst
+  set second : Fin size := ⟨1, hone⟩ with hsecond
+  have hne : first ≠ second := by
+    simp only [hfirst, hsecond, ne_eq, Fin.mk.injEq]
+    omega
+  by_cases hval : design.atom first 0 = 0
+  · refine ⟨second, first, 0, hne.symm, ?_⟩
+    funext index
+    have hindex : index = 0 := Subsingleton.elim _ _
+    rw [hindex]
+    simpa using hval
+  · refine ⟨first, second, design.atom second 0 / design.atom first 0, hne, ?_⟩
+    funext index
+    have hindex : index = 0 := Subsingleton.elim _ _
+    rw [hindex]
+    simp only [Pi.smul_apply, smul_eq_mul]
+    field_simp
+
+/-- **THE REPAIR IS A THEOREM AT RANK TWO**, at every size the floor admits.  The
+all-heavy hypothesis is not used, because `Gtz.hingeHoldsAtSize_rank_two` needs
+only the boundary system.  The rank-two floor `2 * 2 = 4` is exactly the size
+floor that theorem carries. -/
+theorem hasParallelPair_rankTwo {size : ℕ} (hfloor : 2 * 2 ≤ size)
+    (design : WeightedDesign size 2) (htie : IsTie design) : HasParallelPair design :=
+  hingeHoldsAtSize_rank_two size (by omega) design htie
+
+/-- **WHAT IS LEFT OF THE REPAIR.**  Rank one and rank two are closed
+unconditionally.  Every open instance of `Gtz.AllHeavyHingeResidualAboveFloor` has
+rank at least three, and its smallest cell is `(6,3)`, which is the campaign's
+central open conjecture. -/
+theorem allHeavyHingeResidualAboveFloor_of_rankThreeAndUp
+    (hresidual : ∀ rank size : ℕ, 3 ≤ rank → 2 * rank ≤ size →
+      ∀ design : WeightedDesign size rank,
+        (∀ label : Fin size, 1 ≤ leverageOf (design.atom label)) →
+          IsTie design → HasParallelPair design) :
+    AllHeavyHingeResidualAboveFloor := by
+  intro rank size hrank hfloor design hall htie
+  match rank, hrank, hfloor with
+  | 1, _, hfloor => exact hasParallelPair_rankOne (by omega) design
+  | 2, _, hfloor => exact hasParallelPair_rankTwo hfloor design htie
+  | (n + 3), _, hfloor => exact hresidual (n + 3) size (by omega) hfloor design hall htie
+
+/-- **THE RANK-TWO CALIBRATION OF THE FLOOR.**  At rank two the floor is exactly
+the line between the true region and the false region of the hinge.  Above the
+floor the hinge is a THEOREM at every size.  At the corank-one cell `(3,2)`,
+which sits one below the floor, the hinge is FALSE.
+
+This is why the floor is the correct repair and not an arbitrary guard. -/
+theorem rankTwo_floor_is_exact :
+    (∀ size : ℕ, 2 * 2 ≤ size → HingeHoldsAtSize size 2) ∧ ¬ HingeHoldsAtSize 3 2 :=
+  ⟨fun size hsize => hingeHoldsAtSize_rank_two size (by omega),
+    not_hingeHoldsAtSize_succ_rank' (rank := 2) (by norm_num)⟩
 
 end Gtz

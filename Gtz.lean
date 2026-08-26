@@ -6937,3 +6937,14 @@ import Gtz.Wave.CornerFormBridge
 import Gtz.Wave.CornerBadTriangle
 import Gtz.Wave.KOneConcentration
 import Gtz.Wave.CornerHornDichotomy
+import Gtz.LinAlg.AdjugatePosSemidef
+import Gtz.Design.KOneCappedMinimiser
+import Gtz.Design.ThetaPrimitive
+import Gtz.Design.ThetaFourPrimitive
+import Gtz.Quantitative.TightDirectionFloor
+import Gtz.Wave.BadTriangleAdjugateLaw
+import Gtz.Wave.CornerResidualRefuter
+import Gtz.Wave.CornerFeederSlotGap
+import Gtz.Wave.CornerStratumBridge
+import Gtz.Wave.CornerFormConsumers
+import Gtz.Wave.CornerAdjugateChainEntry
