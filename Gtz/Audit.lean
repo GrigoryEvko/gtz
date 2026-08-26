@@ -1580,6 +1580,11 @@ import Gtz.Wave.CornerFeederSlotGap
 import Gtz.Wave.CornerStratumBridge
 import Gtz.Wave.CornerFormConsumers
 import Gtz.Wave.CornerAdjugateChainEntry
+import Gtz.Quantitative.CommutationExclusion
+import Gtz.Wave.CornerBadTriangleMerge
+import Gtz.Wave.GenericRowSystem
+import Gtz.Wave.PositiveSupportCeilingFifteen
+import Gtz.Wave.SharedPrivateIdenticalAttack
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -41842,3 +41847,42 @@ and the primitive tie package. -/
 -- The corner refuter, and the feeder that cannot reach the heavy slot.
 #print axioms Gtz.not_forall_cornerNormalizerAxisBelowOne_sixThree
 #print axioms Gtz.exists_inside_reading_ge_not_heavySlot
+
+-- THE SELECTOR REFINEMENT.  A bad triangle whose complement dominates is a
+-- corner dominator, because all-heaviness excludes the zero gap scale.  The
+-- generic entry and the selector give the cell, and the selector is strictly
+-- weaker than the two stratum entries it replaces.
+#print axioms Gtz.gapScale_pos_of_allHeavy
+#print axioms Gtz.hasCornerDominator_of_badTriangle_of_dominates_compl
+#print axioms Gtz.badTriangle_iff_cornerNormalForm_compl
+#print axioms Gtz.hasGenericDominator_or_hasKOneDominator_or_hasCornerDominator
+#print axioms Gtz.gtzWeighted_six_three_of_generic_of_selector
+#print axioms Gtz.genericDominatorSelectorSixThree_of_strata
+#print axioms Gtz.genericTriple_iff_readings_ne_zero
+#print axioms Gtz.cornerFloor_has_generic_dominator
+#print axioms Gtz.exists_not_badTriangle_of_isPrimitiveDesign_of_isTie
+
+-- The generic stratum row system, and the first upper bound on the outside
+-- pair-minor mass of a triple.
+#print axioms Gtz.sum_compl_weight_mul_pairGapMinor
+#print axioms Gtz.sum_compl_weight_mul_pairGapMinor_lt
+#print axioms Gtz.sum_triple_sum_compl_weight_mul_pairGapMinor
+#print axioms Gtz.sum_compl_weight_mul_pairGapMinor_sub_primitive_floor
+
+-- The commutation clause as a cross block, and the coverage-mass sharpening.
+#print axioms Gtz.chartOffBlock_eq_zero_of_isChartStationaryData
+#print axioms Gtz.not_isChartStationaryData_of_forall_crossForm_pos
+#print axioms Gtz.sum_chartCoverageMass_eq_rank
+#print axioms Gtz.exists_mem_activeSet_inv_size_le_coverageMass_mul_sq_tightDir
+
+-- The positive-support ceiling, and the rank selector in the reverse direction.
+#print axioms Gtz.SixThreeCrux.four_le_positiveActiveSet_card
+#print axioms Gtz.SixThreeCrux.card_positiveActiveSet_le_fifteen_of_finrank_ne_six
+#print axioms Gtz.SixThreeCrux.finrank_range_multiplier_eq_six_of_sixteen_le_card
+
+-- The circuit road, with the identical residue dropped as dead weight.
+#print axioms Gtz.cellAssembly_sixThree_of_wideResidue_of_foldLattice
+#print axioms Gtz.cellAssembly_identicalResidue_unused
+#print axioms Gtz.sharedPrivateCircuitWideDistinctClosed_of_paired
+#print axioms Gtz.SharedPrivateCircuitWideDistinctClosed
+#print axioms Gtz.cellAssembly_sixThree_of_wideResidue_of_circuitResidues
