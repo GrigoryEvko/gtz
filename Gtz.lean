@@ -6971,3 +6971,4 @@ import Gtz.Wave.AnchoredStratumAttack
 import Gtz.Wave.CornerVacuity
 import Gtz.Wave.CornerSparseTriple
 import Gtz.Design.BipartiteHubPrimitive
+import Gtz.Complex.ComplexCornerTie

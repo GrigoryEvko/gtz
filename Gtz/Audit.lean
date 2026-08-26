@@ -1603,6 +1603,7 @@ import Gtz.Wave.AnchoredStratumAttack
 import Gtz.Wave.CornerVacuity
 import Gtz.Wave.CornerSparseTriple
 import Gtz.Design.BipartiteHubPrimitive
+import Gtz.Complex.ComplexCornerTie
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -42007,3 +42008,17 @@ and the primitive tie package. -/
 #print axioms Gtz.not_hasParallelPair_bipartiteHubDesign
 #print axioms Gtz.not_hingeHoldsAtSize_two_below_floor
 #print axioms Gtz.exists_isTie_not_hasParallelPair_two_below_floor
+
+-- THE COMPLEX CORNER FENCE.  A primitive all-heavy complex (6,3) tie that
+-- carries a corner dominator, exact in the field of the cube root and the two
+-- square roots.  It refutes the sparse-triple residual over the complex
+-- numbers, and it names the clause where a real corner proof must stop.
+#print axioms Gtz.complexCornerTie_allHeavy
+#print axioms Gtz.not_complexCornerTie_hasParallelPair
+#print axioms Gtz.complexCornerTie_hasCornerDominator
+#print axioms Gtz.complexCornerTie_isTie
+#print axioms Gtz.complexCornerTie_dominates_iff
+#print axioms Gtz.complexCorner_two_inside_not_posDef
+#print axioms Gtz.complexCornerTie_fence
+#print axioms Gtz.not_complexCornerSparseTripleStrictSixThree
+#print axioms Gtz.not_complexCornerStratumClosedSixThree
