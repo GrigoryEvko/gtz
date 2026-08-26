@@ -1596,6 +1596,13 @@ import Gtz.Wave.QuadricCurrency
 import Gtz.Wave.CornerOnlyExcluded
 import Gtz.Wave.NoPairCircuit
 import Gtz.Wave.SplitResidueWithSingularity
+import Gtz.Wave.InsideShareFloor
+import Gtz.Wave.DegeneracyForcesSpike
+import Gtz.Wave.ShareFloorSharp
+import Gtz.Wave.AnchoredStratumAttack
+import Gtz.Wave.CornerVacuity
+import Gtz.Wave.CornerSparseTriple
+import Gtz.Design.BipartiteHubPrimitive
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -41942,3 +41949,61 @@ and the primitive tie package. -/
 -- The hinge is false at (6,4), by the chordless theta K(2,3).
 #print axioms Gtz.chordlessThetaDesign_isTie
 #print axioms Gtz.not_hingeHoldsAtSize_six_four
+
+-- THE SHARE FLOOR.  At a (6,3) tie the share of every label stays away from one
+-- by a LINEAR function of the weight floor.  The general form floors only the
+-- other weights, and it is much stronger where the capped weight is small.
+#print axioms Gtz.exists_posDef_triple_of_shareDefect_lt
+#print axioms Gtz.weightFloor_mul_weightDefect_le_shareDefect
+#print axioms Gtz.weightFloor_le_one_sub_atomShare_sixThree
+#print axioms Gtz.insideShareFloor_sixThree_linear
+#print axioms Gtz.shareDefect_uniformTieDesign
+
+-- THE SHARP FLOOR.  The deflation share is a free parameter, and the constant
+-- rises to 5/6.  The landed route caps below one half, thus it cannot reach the
+-- measured ceiling requirement.  The floors need no tie, only no strict
+-- dominator.
+#print axioms Gtz.exists_posDef_triple_of_shareDefect_lt_sharp
+#print axioms Gtz.weightFloor_le_one_sub_atomShare_sixThree_sharp
+#print axioms Gtz.insideShareFloor_sixThree_fiveSixths
+#print axioms Gtz.landedShareFloor_lt_half_weightFloor
+#print axioms Gtz.measured_ceiling_lt_fiveSixths
+#print axioms Gtz.exists_weight_le_two_mul_shareDefect_sixThree
+#print axioms Gtz.gtzWeighted_six_three_of_outsideTransverseCeiling_lt_fiveSixths
+
+-- THE SELECTOR IS FLOOR PLUS CEILING.  The blind atom's share defect equals the
+-- outside reading of the normal to the anchored plane, over the wedge.  The
+-- blind label is forced, not selected.
+#print axioms Gtz.anchored_outside_transverse_identity
+#print axioms Gtz.dotProduct_null_eq_zero_of_dominates_pairAnchor
+#print axioms Gtz.genericDominatorSelectorSixThree_of_floor_of_ceiling
+#print axioms Gtz.gtzWeighted_six_three_of_floor_of_outsideTransverseCeiling
+
+-- THE CEILING IS THE ANCHORED EMPTINESS.  The equivalence takes the floor as a
+-- parameter, thus a sharper floor does not break it.  The null mass floor is
+-- unconditional and no floor law touches it.
+#print axioms Gtz.pairAnchor_leverage_mul
+#print axioms Gtz.anchored_outside_null_mass_floor
+#print axioms Gtz.anchored_outside_null_mass_leverage_floor
+#print axioms Gtz.outsideTransverseCeiling_iff_anchoredPackageEmpty
+#print axioms Gtz.genericDominatorSelectorSixThree_of_anchoredPackageEmpty
+#print axioms Gtz.gtzWeighted_six_three_of_anchoredPackageEmpty
+
+-- THE CORNER RESIDUAL, split.  The meet clause is free, thus the sparse form and
+-- the strict form agree.  The producer supplies the witness with no tie.
+#print axioms Gtz.corner_insideShare_lt_one
+#print axioms Gtz.corner_exists_outside_pairMinor_pos
+#print axioms Gtz.cornerStratumClosedSixThree_of_cornerSparseTripleStrict
+#print axioms Gtz.cornerStrictTripleSixThree_of_cornerSparseTripleStrict
+#print axioms Gtz.corner_exists_sparse_posDef_of_axisSurplus
+#print axioms Gtz.corner_exists_sparse_posDef_of_pairBudget
+#print axioms Gtz.corner_sixThree_scalar_system
+#print axioms Gtz.cornerStratumClosedSixThree_of_cornerPairFires
+
+-- The bipartite hub K(2,k): a primitive tie two below the cell floor at EVERY
+-- rank of three or more.  The first general-rank refutation that is not
+-- corank-one.
+#print axioms Gtz.bipartiteHubDesign_isTie
+#print axioms Gtz.not_hasParallelPair_bipartiteHubDesign
+#print axioms Gtz.not_hingeHoldsAtSize_two_below_floor
+#print axioms Gtz.exists_isTie_not_hasParallelPair_two_below_floor

@@ -6964,3 +6964,10 @@ import Gtz.Wave.QuadricCurrency
 import Gtz.Wave.CornerOnlyExcluded
 import Gtz.Wave.NoPairCircuit
 import Gtz.Wave.SplitResidueWithSingularity
+import Gtz.Wave.InsideShareFloor
+import Gtz.Wave.DegeneracyForcesSpike
+import Gtz.Wave.ShareFloorSharp
+import Gtz.Wave.AnchoredStratumAttack
+import Gtz.Wave.CornerVacuity
+import Gtz.Wave.CornerSparseTriple
+import Gtz.Design.BipartiteHubPrimitive
