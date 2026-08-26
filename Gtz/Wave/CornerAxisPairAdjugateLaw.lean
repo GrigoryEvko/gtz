@@ -67,10 +67,22 @@ The same chart says the corner stratum of `(6,3)` carries no all-heavy tie, but
 with NO uniform margin: minimising `∑_T max(lambda_min(S_T - 1), 0)^2` under a
 hard weight floor `tau` gives largest strict eigenvalue `2.6e-3` at `tau = 0.05`,
 `3.7e-4` at `0.02`, `3.0e-5` at `0.005` and `5.3e-6` at `0.0012`.  The degenerate
-direction is always the same: two OUTSIDE atoms run to weight `tau` and leverage
+direction is always the same: two atoms run to weight `tau` and leverage
 `0.66/tau`, so their shares stay near `2/3` and the design leaves the open
-simplex.  At every such near-optimum the corner eigenvalue sits in `2.1 ≤ lam ≤ 2.8`
-— against the threshold `lam = 2` at which this law starts to bite.]
+simplex.
+
+STAGE-11 CORRECTION (2026-08-26).  THREE claims in the block above were STALE,
+and the correction had been written in `scratchpad/NOTES-cornergate.txt:37` and
+never applied here.  The four points above do not fit `tau^2`: their own
+successive log-log slopes are `2.13`, `1.81`, `1.21`, decaying monotonically
+toward one, and a least-squares fit over all four gives `1.66`.  A seven-rung
+ladder with 512-bit endpoints gives exponent `1.1 plus or minus 0.2`, so the law is
+LINEAR in the weight floor and `tau^2` is excluded below `tau = 0.01`.  The
+vanishing weights are INSIDE the corner triple, not outside.  And the corner
+eigenvalue window `2.1 <= lam <= 2.8` is ONE BASIN only: the ladder reaches
+`3.17` in a second basin, so the measured window is `[2.2, 3.2]`, while the
+exact weight-boundary closure realises `lam` from `0.0042` to `475.7`.
+A number in a docstring is prose, not a result.]
 -/
 import Gtz.Wave.PlaneShadowPairBridge
 import Gtz.Wave.CellHDowndateLaws

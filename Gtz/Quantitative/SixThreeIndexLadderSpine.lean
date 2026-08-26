@@ -48,13 +48,24 @@ of named rungs rather than an open-ended search.
 * `Gtz.SixThreeCrux.five_le_card_chartArgmaxFamily_of_isSixThreeActiveTightSupportFull`
   and `Gtz.isSixThreeActiveCountExcluded_four_of_isSixThreeActiveTightSupportFull` ---
   the support rung closes the count-four case, which demonstrates the intended mode of
-  progress on the file itself.  ** READ THE QUANTIFIER: THAT DISCHARGE IS CONDITIONAL ON
-  AN OPEN RUNG, AND ZERO OF THE SEVENTEEN IN-WINDOW COUNTS IS EXCLUDED UNCONDITIONALLY. **
+  progress on the file itself.  READ THE QUANTIFIER: THAT PARTICULAR DISCHARGE IS
+  CONDITIONAL ON AN OPEN RUNG.
+  STAGE-10 CORRECTION (2026-08-25).  The sentence that stood here was STALE, and it
+  understated the tree.  It read that ZERO of the seventeen in-window counts is
+  excluded unconditionally, and that the honest count of standing rungs is seventeen.
+  BOTH CLAIMS ARE FALSE.  `Gtz.isSixThreeActiveCountExcluded_four`
+  (`Gtz/Wave/RungFourCapstone.lean:87`) is UNCONDITIONAL and it is wired in both
+  umbrellas.  It rides `Gtz.SixThreeCrux.false_of_card_chartArgmaxFamily_eq_four`
+  (:63), which relabels every count-four crux onto one of fifteen canonical covering
+  families through `Gtz.SixThreeCrux.exists_relabel_family_canonical_of_card_four`
+  (`Gtz/Quantitative/FifteenFamilyDispatch.lean:24`), and each family has its own
+  unconditional closure module.  The window floor is therefore FIVE, by
+  `Gtz.SixThreeCrux.five_le_card_chartArgmaxFamily`
+  (`Gtz/Wave/RungFourIndexFloor.lean`), and SIXTEEN in-window rungs stand.
+  A lane briefed from the struck sentence would re-prove the fourth rung.
   The two unconditional exclusions below,
   `Gtz.isSixThreeActiveCountExcluded_of_lt_four` and `..._of_twenty_lt`, cover counts
-  BELOW four and ABOVE twenty --- both outside the window this file defines.  So the
-  honest count of in-window rungs standing is seventeen, not sixteen, and it becomes
-  sixteen only for whoever discharges the support rung first.
+  BELOW four and ABOVE twenty --- both outside the window this file defines.
 * `Gtz.SixThreeCrux.card_totalTightSupport_eq_two_or_three` --- the bridge between the
   support-two vocabulary of the leak calculus and the full-support vocabulary of the
   landed index floor.  At a card-three block the two are exactly complementary.

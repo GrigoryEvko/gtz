@@ -1560,6 +1560,13 @@ import Gtz.Wave.CornerPlaneInlet
 import Gtz.Wave.CornerPlanarFinish
 import Gtz.Wave.CornerDeterminantKill
 import Gtz.Wave.CornerLambdaTwo
+import Gtz.Wave.VocabularyBridges
+import Gtz.Wave.AllHeavyResidualRefuted
+import Gtz.Design.CappedCompact
+import Gtz.Wave.CornerResidualRestated
+import Gtz.Wave.CornerScaleRegions
+import Gtz.Wave.CornerFormBridge
+import Gtz.Wave.CornerBadTriangle
 import Gtz.Wave.KOneConcentration
 import Gtz.Wave.CornerHornDichotomy
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
@@ -41736,3 +41743,47 @@ and the primitive tie package. -/
 #print axioms Gtz.parallel_shadows_card_coplanar_le_three
 #print axioms Gtz.corner_exists_axisHeavy_of_two_lt_gapScale
 #print axioms Gtz.corner_two_lt_gapScale_schur_obstruction
+
+-- The vocabulary bridges: the pair minor under six names, the whitened resolvent
+-- reading under four, and the two rank-three quadratic-form copies as instances of
+-- the general-rank law. Every bridge is definitional.
+#print axioms Gtz.excessPairMinor_eq_pairGapMinor
+#print axioms Gtz.pairMinorOffPivot_eq_pairGapMinor
+#print axioms Gtz.sum_weight_mul_pairGapExcessOf
+#print axioms Gtz.sum_weight_mul_pairMinorOffPivot
+#print axioms Gtz.sixSetPivot_eq_coPairing
+#print axioms Gtz.totalGapReading_eq_pivot_univ
+#print axioms Gtz.quadForm_subsetSum_gap_eq_gap_quadForm
+
+-- The all-heavy residual is FALSE: it dropped the cell floor that both obligations
+-- carry, and the five-vector diamond sits below that floor. The repair restores it.
+#print axioms Gtz.not_allHeavyHingeResidual
+#print axioms Gtz.AllHeavyHingeResidualAboveFloor
+#print axioms Gtz.subThresholdBandHinge_of_allHeavyHingeResidualAboveFloor
+#print axioms Gtz.thresholdCellHingeRankFourAndUp_of_allHeavyHingeResidualAboveFloor
+#print axioms Gtz.diamondDesign_separates_allHeavyHingeResiduals
+
+-- Compactness under a leverage cap. The cap is STRICTLY weaker than a weight floor.
+#print axioms Gtz.isCompact_cappedSet
+#print axioms Gtz.collaredSet_subset_cappedSet
+#print axioms Gtz.cappedSet_not_subset_collaredSet
+#print axioms Gtz.exists_isMinOn_cappedSet
+
+-- The corner residual restated. The unconditional predicate is refuted by any corner
+-- of gap scale in the interval from zero to two.
+#print axioms Gtz.not_cornerNormalizerAxisBelowOne_of_corner_gapScale_le_two
+#print axioms Gtz.CornerNormalizerAxisBelowOneAtBoundary
+#print axioms Gtz.corner_gapScale_le_two_of_not_axisBelowOne_at_boundary
+
+-- Two closed regions where the corner gap scale exceeds two, and the strict cap.
+#print axioms Gtz.corner_leverage_lt_of_allHeavy
+#print axioms Gtz.two_lt_gapScale_of_weight_spread
+#print axioms Gtz.two_lt_gapScale_of_heavy_slot
+#print axioms Gtz.corner_slack_product_ge_excess_product
+
+-- The corner form, read at a probe, and the outside bad triangle.
+#print axioms Gtz.cornerForm_of_corner
+#print axioms Gtz.cornerForm_of_corner_mem
+#print axioms Gtz.corner_outside_coPairMinor_eq_zero
+#print axioms Gtz.corner_exists_outside_badTriangle
+#print axioms Gtz.corner_badTriangle_nonpos

@@ -74,10 +74,19 @@ third step — killing that partition — is shipped, but on the OTHER side of t
 inhabitant of `Gtz.IsQuadricStationaryData` in this repository is a named concrete
 witness; no theorem produces one from minimality, and the only chart-to-quadric bridge,
 `Gtz/Quantitative/ChartMultiplierSplit.lean`, holds at chart value ZERO, whereas a crux
-has `hasNegativeChartValue`.  So the classification here genuinely stops one step short
-of the quadric-side one, and closing the gap needs either a chart-side
-isolated-block theorem (the repository has none — no chart file mentions isolation
-or disjointness) or a bridge valid off the extremal locus.  Neither is attempted here.
+has `hasNegativeChartValue`.  So the classification HERE stops one step short of the
+quadric-side one, and closing the gap needs either a chart-side isolated-block theorem
+or a bridge valid off the extremal locus.  Neither is attempted in THIS file.
+STAGE-10 CORRECTION (2026-08-25).  The parenthesis that stood here was STALE, and it
+sent work at a target that is already closed.  It read that the repository has no
+chart-side isolated-block theorem, and that no chart file mentions isolation or
+disjointness.  BOTH CLAIMS ARE FALSE.  `Gtz.SixThreeCrux.three_le_card_chartArgmaxFamily`
+(`Gtz/Quantitative/ChartDisjointBlockExclusion.lean:277`) proves the bound OUTRIGHT
+from the crux alone, with no quadric datum: the disjoint two-block branch is EMPTY, so
+the disjunction collapses to its left branch.  The `(7,3)` twin
+`Gtz.SevenThreeCrux.three_le_card_chartArgmaxFamily` is free by counting, because three
+does not divide seven.  A lane briefed from the struck parenthesis would build an
+instrument the tree already owns.
 
 **NO EQUAL-SHARE FIELD AT `(7,3)`.**  `avoidsEqualShareStratum` rests on
 `Gtz.gtzWeighted_six_three_of_isEqualShare`, which is unconditional at `(6,3)`.  The

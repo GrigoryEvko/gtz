@@ -46,6 +46,13 @@ predecessor cell and conclude a parallel pair out of a tie.
 branch at every rank.  `Gtz.AllHeavyHingeResidual` is what is left of the two
 together, and this file proves each of the two axiom shapes from it.
 
+**AND `Gtz.AllHeavyHingeResidual` IS FALSE.**  The consolidation dropped the cell
+floor `2 * rank <= size` that both obligations carry, and the `(5,3)` diamond
+sits in the excess.  `Gtz.not_allHeavyHingeResidual`
+(Gtz/Wave/AllHeavyResidualRefuted.lean) refutes it, and the three theorems of
+section 6 are VACUOUS.  The repair with the floor carried again is
+`Gtz.AllHeavyHingeResidualAboveFloor`, in that same file.
+
 ## A weak-to-strict upgrade that costs nothing
 
 `Gtz.planePair_sq_of_dominates` runs from `Gtz.Dominates`, which is only positive
@@ -61,6 +68,13 @@ heavy set of section 2.
 
 It does not prove `Gtz.AllHeavyWedgeSelector`, and it does not prove
 `Gtz.AllHeavyHingeResidual`.  It proves that each is exactly what is left.
+
+CORRECTION.  The second half of that claim is WRONG.
+`Gtz.AllHeavyHingeResidual` is NOT what is left of the two hinge obligations.  It
+is STRICTLY STRONGER, it carries no cell floor, and it is FALSE.  Refer to
+`Gtz.not_allHeavyHingeResidual` (Gtz/Wave/AllHeavyResidualRefuted.lean).  The
+claim stands for `Gtz.AllHeavyWedgeSelector`, which the equivalence with
+`Gtz.ConsolidatedStrictTripleDesign` certifies.
 
 ## #ZERO-CONSUMER — over a thousand lines, ONE consumed declaration
 
@@ -485,17 +499,47 @@ theorem allHeavyWedgeSelector_of_strictlyHeavyBalance
 predecessor cell, then a tie, then a parallel pair.
 `Gtz.hinge_of_predecessor_on_strictlyLightBranch` closes the strictly light
 branch of both at every rank.  What is left of the two together is ONE all-heavy
-statement, and this section proves each axiom shape from it. -/
+statement, and this section proves each axiom shape from it.
+
+CORRECTION.  The all-heavy statement below drops the cell floor `2 * rank <= size`
+that both obligations carry, so it is STRICTLY STRONGER than what is left.  It is
+FALSE, and `Gtz.not_allHeavyHingeResidual`
+(Gtz/Wave/AllHeavyResidualRefuted.lean) refutes it at the `(5,3)` diamond.  Every
+theorem of this section is VACUOUS.  The repair with the floor carried again is
+`Gtz.AllHeavyHingeResidualAboveFloor`. -/
 
 /-- **THE ALL-HEAVY HINGE RESIDUAL.**  What both general-rank hinge obligations
-still ask for, once the strictly light branch is spent. -/
+still ask for, once the strictly light branch is spent.
+
+**THIS PROPOSITION IS FALSE.**  `Gtz.not_allHeavyHingeResidual`
+(Gtz/Wave/AllHeavyResidualRefuted.lean) refutes it.  The proposition carries no
+cell guard, and it quantifies over every rank and every size of at least two.
+The `(5,3)` diamond is the witness.  The diamond is a boundary system
+(`Gtz.diamondDesign_isTie`), every atom of it is heavy
+(`Gtz.diamondDesign_allHeavy`), and no two atoms are parallel
+(`Gtz.not_hasParallelPair_diamondDesign`).
+
+The three theorems below consume this proposition, and all three are VACUOUS.
+Two of them produce registry obligations.  Do not aim a lane at this residual.
+The tree keeps the three theorems, because a removal deletes the record of the
+dead route.
+
+**THE REPAIR.**  Both obligations ask only for cells with `2 * rank <= size`, and
+the diamond has size five against a floor of six.  The consolidation dropped that
+floor, and the excess is what the diamond kills.
+`Gtz.AllHeavyHingeResidualAboveFloor` carries the floor again, and it reproves
+both obligation shapes. -/
 def AllHeavyHingeResidual : Prop :=
   ∀ rank size : ℕ, 2 ≤ size → ∀ design : WeightedDesign size rank,
     (∀ label : Fin size, 1 ≤ leverageOf (design.atom label)) →
       IsTie design → HasParallelPair design
 
 /-- **THE HINGE, FROM THE ALL-HEAVY RESIDUAL ALONE.**  Exactly the shape both
-obligations carry, with the light branch discharged by the predecessor cell. -/
+obligations carry, with the light branch discharged by the predecessor cell.
+
+**VACUOUS.**  `Gtz.AllHeavyHingeResidual` is FALSE
+(`Gtz.not_allHeavyHingeResidual`).  The live form is
+`Gtz.hasParallelPair_of_isTie_of_allHeavyHingeResidualAboveFloor`. -/
 theorem hasParallelPair_of_isTie_of_allHeavyHingeResidual (hresidual : AllHeavyHingeResidual)
     {size rank : ℕ} (hsize : 2 ≤ size) (hpredecessor : GtzWeighted (size - 1) rank)
     (design : WeightedDesign size rank) (htie : IsTie design) : HasParallelPair design := by
@@ -512,7 +556,11 @@ theorem hasParallelPair_of_isTie_of_allHeavyHingeResidual (hresidual : AllHeavyH
 
 /-- **THE SUB-THRESHOLD BAND HINGE, FROM THE ALL-HEAVY RESIDUAL.**  Written with
 the size and rank bounds exactly as `Skeleton.obligationSubThresholdBandHinge`
-carries them.  The registry records that axiom as having no live producer. -/
+carries them.  The registry records that axiom as having no live producer.
+
+**VACUOUS.**  `Gtz.AllHeavyHingeResidual` is FALSE
+(`Gtz.not_allHeavyHingeResidual`).  The live form is
+`Gtz.subThresholdBandHinge_of_allHeavyHingeResidualAboveFloor`. -/
 theorem subThresholdBandHinge_of_allHeavyHingeResidual (hresidual : AllHeavyHingeResidual) :
     ∀ rank : ℕ, 3 ≤ rank →
       ∀ size : ℕ, 2 * rank ≤ size → size < rank * (rank + 1) / 2 →
@@ -524,7 +572,11 @@ theorem subThresholdBandHinge_of_allHeavyHingeResidual (hresidual : AllHeavyHing
 
 /-- **THE THRESHOLD CELL HINGE AT RANK FOUR AND UP, FROM THE ALL-HEAVY
 RESIDUAL.**  Written exactly as
-`Skeleton.obligationThresholdCellHingeRankFourAndUp` carries it. -/
+`Skeleton.obligationThresholdCellHingeRankFourAndUp` carries it.
+
+**VACUOUS.**  `Gtz.AllHeavyHingeResidual` is FALSE
+(`Gtz.not_allHeavyHingeResidual`).  The live form is
+`Gtz.thresholdCellHingeRankFourAndUp_of_allHeavyHingeResidualAboveFloor`. -/
 theorem thresholdCellHingeRankFourAndUp_of_allHeavyHingeResidual
     (hresidual : AllHeavyHingeResidual) :
     ∀ rank : ℕ, 4 ≤ rank →

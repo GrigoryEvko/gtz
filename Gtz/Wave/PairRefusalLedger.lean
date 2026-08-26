@@ -50,7 +50,10 @@ is the exact negation of `Gtz.GhostDeficitShort`, hence:
   (`Gtz.not_ghostBlockShort_of_isTie`), which strengthens
   `Gtz.not_ghostBlockShort_two_selectors` from "at most one selector" to "no
   selector";
-* `Gtz.NonplanarDeficitResidual` has NO PRODUCER: at a tie its conclusion is
+* `Gtz.NonplanarDeficitResidual` has NO UNCONDITIONAL PRODUCER (STAGE-11
+  CORRECTION, 2026-08-26: this line read "has NO PRODUCER", which is FALSE and
+  would send a lane to build what exists — `Gtz/Wave/CorankTwoDeficitArm.lean:131`
+  produces it from `Gtz.NonplanarGhostResidual`): at a tie its conclusion is
   unreachable, so the residual holds exactly when the corner is empty
   (`Gtz.nonplanarDeficitResidual_iff_no_corner`).  The residual is not a
   weakening of the corner closure — it IS the corner closure.

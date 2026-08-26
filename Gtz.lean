@@ -6928,5 +6928,12 @@ import Gtz.Wave.CornerPlaneInlet
 import Gtz.Wave.CornerPlanarFinish
 import Gtz.Wave.CornerDeterminantKill
 import Gtz.Wave.CornerLambdaTwo
+import Gtz.Wave.VocabularyBridges
+import Gtz.Wave.AllHeavyResidualRefuted
+import Gtz.Design.CappedCompact
+import Gtz.Wave.CornerResidualRestated
+import Gtz.Wave.CornerScaleRegions
+import Gtz.Wave.CornerFormBridge
+import Gtz.Wave.CornerBadTriangle
 import Gtz.Wave.KOneConcentration
 import Gtz.Wave.CornerHornDichotomy

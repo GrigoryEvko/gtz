@@ -525,7 +525,22 @@ pairs, because `(lam, u)` and `(lam / s ^ 2, s • u)` describe the same gap, an
 the reading scales by `s ^ 2` while the gap scale scales by its inverse.  Only
 the product `lam * (u . W u)` is free of that choice, and the value two is what
 the landed law fixes.  The threshold one and the threshold two both belong to the
-unit representative. -/
+unit representative.
+
+**THIS PREDICATE IS FALSE AS WRITTEN.**  It carries no boundary hypothesis and no
+primitivity hypothesis.  The landed law
+`Gtz.corner_gapScale_mul_normalizerAxisReading` (:463) fixes
+`lam * (u . W u) = 2` at every corner, with no tie and no primitivity.  A design
+with one unit corner of scale in the range `0 < lam` and `lam <= 2` reads the
+axis at `2 / lam`, and that value is at least one.  The predicate fails at such a
+design.  `Gtz.not_cornerNormalizerAxisBelowOne_of_corner_gapScale_le_two`
+(Gtz/Wave/CornerResidualRestated.lean) is that refutation law.  A measurement
+outside the kernel found such corners at approximately 53 percent of the sampled
+positive-weight corner designs.
+
+The consumer below stays CORRECT, because it takes primitivity and the tie as
+SEPARATE hypotheses.  Only the conditional form is a correct target, and
+`Gtz.CornerNormalizerAxisBelowOneAtBoundary` names it. -/
 def CornerNormalizerAxisBelowOne (D : WeightedDesign m 3) : Prop :=
   ∀ normalizer : Matrix (Fin 3) (Fin 3) ℝ, IsNormalizerForm D normalizer →
     ∀ C : Finset (Fin m), C.card = 3 → ∀ (lam : ℝ) (u : Fin 3 → ℝ),
