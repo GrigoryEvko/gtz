@@ -7024,3 +7024,30 @@ import Gtz.Wave.PairMinorTarget
 -- live mass above 11500 d^2 into a strict dominator, and the quadratic pinch
 -- on every closed anchored package near the witness.
 import Gtz.Wave.CornerBoundaryPerturbation
+
+-- The pair defect law: from Parseval alone, each label pair obeys
+-- t_c t_d (g_c . g_d)^2 <= (1 - s_c)(1 - s_d), and the equality case puts the
+-- other atoms on one plane.  At a primitive (6,3) tie the coplanar cap makes
+-- the law strict, an anchored pair gains the odds law
+-- (s_y - t_y)(s_z - t_z) < (1 - s_y)(1 - s_z), a corner dominator has two
+-- light inside labels with 2s < 1 + t, and the five-set clause buys the share
+-- floor tau < 1 - s_p with constant one, which supersedes the 5tau/6 floor at
+-- ties.  Also the stated target ShareWeightLawSixThree: s + t < 1 per label.
+import Gtz.Wave.PairDefectLaw
+
+-- The support-law chain: the support law (an independent triple of a primitive
+-- tie dominates) plus its pincer.  Two weak nonnegativity families -- the pair
+-- minors and the gap determinants of independent triples -- force the STRICT
+-- pair target, the selector, and at least sixteen dominating triples.  A pair
+-- lies in at most one dependent triple, and at most four dependent triples
+-- exist.
+import Gtz.Wave.SupportLawChain
+
+-- The closed form of the mixed characteristic polynomial at rank three:
+-- q(x) = x^3 - A x^2 + B x - C with A the weighted leverage second moment, B
+-- the pair masses against the squared areas, and C the shadow-weighted subset
+-- determinants.  The DPP one-point marginal is DISCHARGED at rank three, the
+-- two-point marginal is proved beside it, the tetrahedron moments are read
+-- off, and the doubled-basis fixture shows q(1) has no universal sign off
+-- ties.
+import Gtz.Wave.MixedPolyClosedForm

@@ -1611,6 +1611,9 @@ import Gtz.Wave.NullRowClosed
 import Gtz.Design.KOneLivePairFloor
 import Gtz.Wave.PairMinorTarget
 import Gtz.Wave.CornerBoundaryPerturbation
+import Gtz.Wave.PairDefectLaw
+import Gtz.Wave.SupportLawChain
+import Gtz.Wave.MixedPolyClosedForm
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -42231,3 +42234,107 @@ and the primitive tie package. -/
 #print axioms Gtz.exists_posDef_triple_near_cornerFloor
 #print axioms Gtz.closedAnchoredPackage_liveMass_lt_near_cornerFloor
 #print axioms Gtz.not_isTie_near_cornerFloor_of_liveMass
+#print axioms Gtz.det_one_sub_pairSubmatrix_projectionOfDesign
+#print axioms Gtz.weight_mul_sq_dotProduct_le_shareDefect_product
+#print axioms Gtz.exists_orthogonal_of_pairDefect_eq
+#print axioms Gtz.weight_mul_sq_dotProduct_lt_shareDefect_product_of_isPrimitiveDesign_of_isTie
+#print axioms Gtz.shareGap_product_lt_shareDefect_product_of_pairGapMinor_eq_zero
+#print axioms Gtz.exists_two_light_of_insideMinors_eq_zero
+#print axioms Gtz.exists_two_light_of_hasCornerDominator
+#print axioms Gtz.weightFloor_lt_one_sub_atomShare_of_isPrimitiveDesign_of_isTie
+#print axioms Gtz.inf_weight_erase_lt_one_sub_atomShare_of_isPrimitiveDesign_of_isTie
+#print axioms Gtz.ShareWeightLawSixThree
+
+-- Gtz/Wave/SupportLawChain.lean: the support-law chain.  Independence is one
+-- bracket sign, the second invariant of a triple gap is the pair-minor sum,
+-- and the cubic criterion upgrades a tie plus nonnegative pair minors plus a
+-- nonnegative gap determinant to domination.  A pair lies in at most one
+-- dependent triple, at most four dependent triples exist, and the pincer turns
+-- the two weak minor families into the strict pair target and the selector.
+#print axioms Gtz.linearIndependent_iff_tripleBracket_ne_zero
+#print axioms Gtz.secondInvariantThree_eq_secondInvariantOfThree
+#print axioms Gtz.secondInvariantOfThree_gap_eq_pairGapMinor_sum
+#print axioms Gtz.dominates_of_isTie_of_pairGapMinor_nonneg_of_gapDet_nonneg
+#print axioms Gtz.gapDet_nonpos_of_isTie_of_pairGapMinor_nonneg
+#print axioms Gtz.gapDet_eq_zero_of_isTie_of_pairGapMinor_nonneg_of_gapDet_nonneg
+#print axioms Gtz.tripleGapDet_eq_zero_of_isTie_of_pairGapMinor_nonneg_of_gapDet_nonneg
+#print axioms Gtz.false_of_two_vanishing_brackets_on_pair
+#print axioms Gtz.mem_dependentTripleFamily_iff
+#print axioms Gtz.dependentTripleFamily_inter_card_le_one
+#print axioms Gtz.card_filter_mem_dependentTripleFamily_le_two
+#print axioms Gtz.sum_card_eq_sum_card_filter_mem
+#print axioms Gtz.card_dependentTripleFamily_le_four
+#print axioms Gtz.not_linearIndependent_of_not_dominates_of_supportLaw
+#print axioms Gtz.three_le_card_dominators_on_pair
+#print axioms Gtz.pairGapMinor_pos_of_supportLawAt
+#print axioms Gtz.pairMinorPositiveSixThree_of_supportLaw
+#print axioms Gtz.genericDominatorSelectorSixThree_of_supportLaw
+#print axioms Gtz.sixteen_le_card_dominatingFamily_of_supportLawAt
+#print axioms Gtz.supportLawSixThree_of_pairMinorNonneg_of_coMinorNonneg
+#print axioms Gtz.pairMinorPositiveSixThree_of_pairMinorNonneg_of_coMinorNonneg
+#print axioms Gtz.genericDominatorSelectorSixThree_of_pairMinorNonneg_of_coMinorNonneg
+#print axioms Gtz.gtzWeighted_six_three_of_pairMinorNonneg_of_coMinorNonneg_of_generic
+
+-- Gtz/Wave/MixedPolyClosedForm.lean: the closed form of the mixed
+-- characteristic polynomial at rank three, q(x) = x^3 - A x^2 + B x - C.  The
+-- DPP one-point marginal is discharged at rank three and the two-point
+-- marginal is proved beside it, so the trace aggregate is the weighted
+-- leverage second moment and the invariant aggregate is the pair masses
+-- against the squared areas.  The tetrahedron moments are (9, 24, 16); the
+-- doubled-basis fixture has mixture (X - 3)^3, is not a tie, and gives
+-- q(1) = -8 against the root-kill design's 7/16.
+#print axioms Gtz.ite_and_zero
+#print axioms Gtz.sum_powersetCard_one
+#print axioms Gtz.sum_powersetCard_succ_filter_mem
+#print axioms Gtz.sum_powersetCard_two_filter_mem
+#print axioms Gtz.sum_powersetCard_three_filter_mem
+#print axioms Gtz.two_mul_sum_powersetCard_two
+#print axioms Gtz.shadowDeterminant_triple_eq_selectionVolume
+#print axioms Gtz.sum_shadowDeterminant_mem_eq_shareOf
+#print axioms Gtz.isProjectionOnePointMarginal_rankThree
+#print axioms Gtz.sum_shadowDeterminant_pair_eq_pairVolume
+#print axioms Gtz.mixedTraceMoment
+#print axioms Gtz.mixedAreaMoment
+#print axioms Gtz.mixedVolumeMoment
+#print axioms Gtz.mixedTraceMoment_eq_expectedElementary_one
+#print axioms Gtz.mixedVolumeMoment_eq_sum_weightProd_mul_detSq
+#print axioms Gtz.sum_shadowDeterminant_mul_trace
+#print axioms Gtz.secondInvariant_subsetSum_eq_half_pair_sum
+#print axioms Gtz.sum_shadowDeterminant_mul_secondInvariant
+#print axioms Gtz.det_scalar_sub_subsetSum_triple
+#print axioms Gtz.mixedCharPoly_eval_closedForm
+#print axioms Gtz.mixedCharPoly_eval_closedForm_sixThree
+#print axioms Gtz.mixedCharPoly_eval_one_closedForm
+#print axioms Gtz.mixedCharPoly_eval_zero_eq_neg_mixedVolumeMoment
+#print axioms Gtz.TieMixedRootOneSixThree
+#print axioms Gtz.tieMixedRootOneSixThree_iff_eval_one
+#print axioms Gtz.mixedTraceMoment_tetraDesign
+#print axioms Gtz.mixedVolumeMoment_tetraDesign
+#print axioms Gtz.mixedAreaMoment_tetraDesign
+#print axioms Gtz.dupBasisVector
+#print axioms Gtz.dupBasisVector_parseval
+#print axioms Gtz.dupBasisVector_lengthSq
+#print axioms Gtz.dupBasisScale
+#print axioms Gtz.dupBasisScale_mul_self
+#print axioms Gtz.dupBasisAtom
+#print axioms Gtz.dupBasisDesign
+#print axioms Gtz.dupBasisDesign_atom
+#print axioms Gtz.dupBasisDesign_weight
+#print axioms Gtz.leverageOf_dupBasisAtom
+#print axioms Gtz.dupBasisDirection
+#print axioms Gtz.dupBasisDirVector
+#print axioms Gtz.dupBasisVector_eq_dirVector
+#print axioms Gtz.dupBasisDirAtom
+#print axioms Gtz.dupBasisAtom_eq_dirAtom
+#print axioms Gtz.dupBasisAtom_eq_of_direction_eq
+#print axioms Gtz.dupBasisDirVector_resolution
+#print axioms Gtz.sum_dupBasisDirAtomMatrix
+#print axioms Gtz.subsetSum_dupBasisDesign_of_distinctDirections
+#print axioms Gtz.charpoly_three_smul_one
+#print axioms Gtz.mixedCharPoly_dupBasisDesign
+#print axioms Gtz.mixedCharPoly_dupBasisDesign_eval_one
+#print axioms Gtz.mixedCharPoly_eval_one_no_universal_sign
+#print axioms Gtz.not_isTie_dupBasisDesign
+#print axioms Gtz.mixedTraceMoment_dupBasisDesign
+#print axioms Gtz.mixedVolumeMoment_dupBasisDesign
+#print axioms Gtz.mixedAreaMoment_dupBasisDesign
