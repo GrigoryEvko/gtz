@@ -7089,3 +7089,6 @@ import Gtz.Ties.FiveThreeMinorFamilies
 -- pair anchor, and the one-zero stratum of the closed anchored packages
 -- closes: every closed package has full support or a live weight at zero.
 import Gtz.Ties.FiveThreeAnchoredKill
+
+-- The share-weight law at a minimum-weight label, from the five-set share law.
+import Gtz.Wave.ShareWeightMinLabel

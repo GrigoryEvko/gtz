@@ -1613,6 +1613,7 @@ import Gtz.Wave.PairMinorTarget
 import Gtz.Wave.CornerBoundaryPerturbation
 import Gtz.Wave.CollarMultiplierLaw
 import Gtz.Wave.PairDefectLaw
+import Gtz.Wave.ShareWeightMinLabel
 import Gtz.Wave.SupportLawChain
 import Gtz.Wave.MixedPolyClosedForm
 import Gtz.Wave.CoMinorFences
@@ -42490,3 +42491,9 @@ and the primitive tie package. -/
 #print axioms Gtz.collar_reading_floor
 #print axioms Gtz.cornerFloorPackage_isEscapeMember
 #print axioms Gtz.escapeCollar_at_cornerFloorPackage
+
+-- The share-weight law at a minimum-weight label.  The sharp share is the
+-- leverage score of the reweighted Gale dual, so no spectral estimate reaches
+-- the law away from a minimal label.  The minimal label is free.
+#print axioms Gtz.atomShare_add_weight_lt_one_of_forall_weight_le
+#print axioms Gtz.exists_atomShare_add_weight_lt_one
