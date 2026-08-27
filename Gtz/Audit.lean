@@ -1614,6 +1614,8 @@ import Gtz.Wave.CornerBoundaryPerturbation
 import Gtz.Wave.PairDefectLaw
 import Gtz.Wave.SupportLawChain
 import Gtz.Wave.MixedPolyClosedForm
+import Gtz.Wave.CoMinorFences
+import Gtz.Ties.FiveThreeMinorFamilies
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -42338,3 +42340,88 @@ and the primitive tie package. -/
 #print axioms Gtz.mixedTraceMoment_dupBasisDesign
 #print axioms Gtz.mixedVolumeMoment_dupBasisDesign
 #print axioms Gtz.mixedAreaMoment_dupBasisDesign
+
+-- Gtz/Wave/CoMinorFences.lean — the co-minor family: the corank-one floor,
+-- the chart-free co-minor reading, the weight fence (closed-cone relaxation
+-- refuted at the corner fence, gap det -3 on the independent triple {1,2,4}),
+-- and the field fence (complex transport refuted at the corner tie, gap det
+-- -49/16 on the independent outside triple).
+#print axioms Gtz.corankOne_isTie_gapDet_nonneg
+#print axioms Gtz.coMinorNonneg_fourThree
+#print axioms Gtz.gapDet_compl_nonneg_iff_coTripleMinor_nonneg
+#print axioms Gtz.coMinorNonnegSixThree_of_closedCone
+#print axioms Gtz.cornerFloorGap_corner_posSemidef
+#print axioms Gtz.cornerFloor_bracket_one_two_four
+#print axioms Gtz.cornerFloor_bracket_one_two_four_neg
+#print axioms Gtz.cornerFloorGap_one_two_four_det
+#print axioms Gtz.not_closedConeCoMinorNonnegSixThree
+#print axioms Gtz.cornerOutside_subsetSum
+#print axioms Gtz.cornerOutside_gap_det
+#print axioms Gtz.cornerOutside_bracket
+#print axioms Gtz.cornerOutside_bracket_ne_zero
+#print axioms Gtz.not_complexCoMinorNonnegSixThree
+
+-- Gtz/Ties/FiveThreeMinorFamilies.lean — the (5,3) minor families, the chain one size down,
+-- the complement bridge, the defect dichotomy, and the exact ground truth at both fixtures
+#print axioms Gtz.fiveThree_trace_gap_nonneg_of_isTie
+#print axioms Gtz.fiveThree_dominates_of_isTie_of_pairGapMinor_nonneg_of_gapDet_nonneg
+#print axioms Gtz.fiveThree_secondInvariant_neg_or_det_nonpos_of_isTie
+#print axioms Gtz.fiveThree_gapDet_nonpos_of_isTie_of_pairGapMinor_nonneg
+#print axioms Gtz.fiveThree_gapDet_eq_zero_of_isTie_of_pairGapMinor_nonneg_of_gapDet_nonneg
+#print axioms Gtz.supportLawFiveThree_of_pairMinorNonneg_of_coMinorNonneg
+#print axioms Gtz.fiveThree_compl_pair
+#print axioms Gtz.fiveThree_gapDet_eq_det_totalGap_mul_coPairMinor
+#print axioms Gtz.fiveThree_gapDet_nonneg_iff_coPairMinor_nonneg
+#print axioms Gtz.pairDefect_eq_of_forall_orthogonal
+#print axioms Gtz.pairDefect_eq_iff_exists_orthogonal
+#print axioms Gtz.fiveThree_pairDefect_eq_iff_tripleBracket_eq_zero
+#print axioms Gtz.fiveThree_pairDefect_lt_of_tripleBracket_ne_zero
+#print axioms Gtz.sq_dotProduct_of_eq_smul
+#print axioms Gtz.uniformTieParent_leverage
+#print axioms Gtz.uniformTieParent_sq_pairing
+#print axioms Gtz.uniformTieParent_pairGapMinor
+#print axioms Gtz.uniformTieParent_pairGapMinor_pos
+#print axioms Gtz.uniformTieParent_isPrimitiveDesign
+#print axioms Gtz.uniformTieParent_dominates_congr
+#print axioms Gtz.uniformTieParent_supportLawAt
+#print axioms Gtz.uniformTieParent_gapDet_eq_zero_of_tripleBracket_ne_zero
+#print axioms Gtz.uniformTieParent_gapDet_zeroOneThree
+#print axioms Gtz.uniformTieParent_gapDet_zeroTwoFour
+#print axioms Gtz.uniformTieParent_atomShare
+#print axioms Gtz.uniformTieParent_atomShare_add_weight_lt_one
+#print axioms Gtz.uniformTieParent_weight_lt_one_sub_atomShare
+#print axioms Gtz.diamondDesign_isPrimitiveDesign
+#print axioms Gtz.diamondDesign_pairGapMinor
+#print axioms Gtz.diamondDesign_pairGapMinor_pos
+#print axioms Gtz.graphicDesign_det_fullLaplacian_mul_det_gap
+#print axioms Gtz.graphicDesign_det_subsetSum_eq_zero
+#print axioms Gtz.diamondGraph_edgeVector_closedForm
+#print axioms Gtz.diamondFullLaplacian_det
+#print axioms Gtz.diamond_selectedLaplacian_det_zeroOneThree
+#print axioms Gtz.diamond_selectedLaplacian_det_zeroTwoFour
+#print axioms Gtz.diamond_gapLaplacian_det_zeroOneThree
+#print axioms Gtz.diamond_gapLaplacian_det_zeroTwoFour
+#print axioms Gtz.diamondDesign_gapDet_zeroOneThree
+#print axioms Gtz.diamondDesign_gapDet_zeroTwoFour
+#print axioms Gtz.diamond_det_subsetSum_zeroOneThree
+#print axioms Gtz.diamond_det_subsetSum_zeroTwoFour
+#print axioms Gtz.diamondDesign_supportLawAt
+#print axioms Gtz.diamondDesign_gapDet_eq_zero_of_tripleBracket_ne_zero
+#print axioms Gtz.diamondDesign_atomShare
+#print axioms Gtz.diamondDesign_atomShare_add_weight_lt_one
+#print axioms Gtz.diamondDesign_weight_lt_one_sub_atomShare
+#print axioms Gtz.exists_isTie_isPrimitiveDesign_supportLawAt_fiveThree
+#print axioms Gtz.exists_isTie_isPrimitiveDesign_pairGapMinor_pos_fiveThree
+#print axioms Gtz.det_one_sub_pair_smul_atomMatrix_two
+#print axioms Gtz.det_one_sub_pair_smul_atomMatrix_three
+#print axioms Gtz.naimarkSharp_complPair_gap
+#print axioms Gtz.naimarkSharp_complPair_gap_det
+#print axioms Gtz.naimarkSharp_complPair_gap_det_rankThree
+#print axioms Gtz.naimarkSharp_complPair_gap_det_fiveThree
+#print axioms Gtz.naimarkSharp_complPair_gap_det_sixThree
+#print axioms Gtz.pairGapMinor_pos_iff_sharp_complGap_det_pos
+#print axioms Gtz.no_pairAnchor_of_isTie_fiveThree
+#print axioms Gtz.card_compl_singleton_six
+#print axioms Gtz.pickedFiveDesign
+#print axioms Gtz.closedPackage_liveWeight_eq_zero_of_zero_weight
+#print axioms Gtz.closedPackage_zero_pattern_of_regular

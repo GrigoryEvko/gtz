@@ -7051,3 +7051,34 @@ import Gtz.Wave.SupportLawChain
 -- off, and the doubled-basis fixture shows q(1) has no universal sign off
 -- ties.
 import Gtz.Wave.MixedPolyClosedForm
+
+-- The co-minor family at its boundary: the corank-one floor (at a (k+1,k) tie
+-- every k-subset has a nonnegative gap determinant, so the (4,3) instance of
+-- the family is free), the chart-free reading (one co-minor sign through the
+-- landed complement bridge), and the two fences.  The closed-cone relaxation
+-- of CoMinorNonnegSixThree is FALSE at the weight-boundary corner fence,
+-- whose independent triple {1,2,4} has gap determinant exactly -3, so the
+-- family consumes strict weight positivity.  The complex transport is FALSE
+-- at the corner tie, whose independent outside triple has gap determinant
+-- -49/16, so the family is real-only on its own.
+import Gtz.Wave.CoMinorFences
+-- The (5,3) minor families: the support-law chain one size down, where the
+-- primitive ties EXIST.  The trace law, the upgrade, the determinant cap and
+-- Theorem D all transport to (5,3); the landed complement bridge reads the
+-- co-minor family as a whitened pair sign; the pair defect law's equality
+-- case becomes an exact dichotomy (equality iff the complementary triple is
+-- dependent), tie-free.  Both landed primitive (5,3) ties satisfy BOTH
+-- families exactly: all ten pair minors strictly positive, every independent
+-- triple exactly tight, both dependent triples at gap determinant exactly
+-- -10 at each fixture.  The support law's conclusion is INHABITED at (5,3).
+import Gtz.Ties.FiveThreeMinorFamilies
+-- The anchored (5,3) question transported to rank two: the determinant
+-- bridge reads every pair gap minor of a corank-two or corank-three design
+-- as the gap determinant of the complementary subset of its SHARP (5,2) or
+-- (6,3) design, against three positive factors.  An anchored pair sits on
+-- the discriminant, so an anchored (5,3) tie forces a singular triple gap
+-- on its sharp (5,2) tie.  Under the named rank-two regularity target
+-- (every triple gap of a (5,2) tie nonsingular) no (5,3) tie carries a
+-- pair anchor, and the one-zero stratum of the closed anchored packages
+-- closes: every closed package has full support or a live weight at zero.
+import Gtz.Ties.FiveThreeAnchoredKill
