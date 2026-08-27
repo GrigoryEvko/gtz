@@ -1616,6 +1616,7 @@ import Gtz.Wave.SupportLawChain
 import Gtz.Wave.MixedPolyClosedForm
 import Gtz.Wave.CoMinorFences
 import Gtz.Ties.FiveThreeMinorFamilies
+import Gtz.Ties.FiveThreeAnchoredKill
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
