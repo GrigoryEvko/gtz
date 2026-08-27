@@ -60,7 +60,13 @@ composition theorems assemble the boundary exclusion from the named open pieces:
   collar of every escape member, from collar plus sliver plus the closure.
 
 Each open piece is one named hypothesis.  The moment the sibling lanes land
-them, the exclusion assembles by `exact`.
+them, the exclusion assembles by `exact`.  The regularity piece is landed:
+`Gtz.fiveTwoTieTripleGapRegular_holds` in `Gtz.Ties.RankTwoTieStructure`
+proves `Gtz.FiveTwoTieTripleGapRegular`, and the two package theorems lose
+that hypothesis there
+(`Gtz.closedPackage_liveZero_near_cornerFloor_of_sliver`,
+`Gtz.closedPackage_liveZero_near_escapeFamily_of_collar_of_sliver`).  The
+sliver and collar pieces stay open.
 
 ## Where the third-order verdict lives
 
@@ -604,9 +610,11 @@ theorem not_isTie_near_escapeFamily {d0 c0 : ℝ}
 and the `(5,3)` one-zero closure, every closed anchored package near the corner
 data has a LIVE weight at zero.  A full-support package would be a tie near the
 corner data, which the sliver chain refuses.  A package with a zero weight
-anywhere falls to `Gtz.closedPackage_liveWeight_eq_zero_of_zero_weight`.  Two
-open pieces: `Gtz.CornerSliverEmpty (1/90) 10912` and
-`Gtz.FiveTwoTieTripleGapRegular`. -/
+anywhere falls to `Gtz.closedPackage_liveWeight_eq_zero_of_zero_weight`.  One
+open piece: `Gtz.CornerSliverEmpty (1/90) 10912` — the regularity hypothesis
+is a theorem (`Gtz.fiveTwoTieTripleGapRegular_holds`), and
+`Gtz.closedPackage_liveZero_near_cornerFloor_of_sliver` in
+`Gtz.Ties.RankTwoTieStructure` is the successor without it. -/
 theorem closedPackage_liveZero_near_cornerFloor
     (hsliver : CornerSliverEmpty (1 / 90) 10912)
     (hreg : FiveTwoTieTripleGapRegular)
@@ -631,10 +639,13 @@ theorem closedPackage_liveZero_near_cornerFloor
 
 /-- **THE BOUNDARY EXCLUSION IN THE COLLAR OF THE FAMILY.**  Under the collar,
 the family sliver and the `(5,3)` one-zero closure, every closed anchored
-package within `d <= d0` of any escape member has a LIVE weight at zero.  Three
-open pieces, each a named Prop.  The moment the sibling lanes land them, the
-two-zero boundary of the closed anchored system becomes locally absorbing, and
-the exclusion assembles by `exact`. -/
+package within `d <= d0` of any escape member has a LIVE weight at zero.  Two
+open pieces, the collar and the sliver — the regularity hypothesis is a
+theorem (`Gtz.fiveTwoTieTripleGapRegular_holds`), and
+`Gtz.closedPackage_liveZero_near_escapeFamily_of_collar_of_sliver` in
+`Gtz.Ties.RankTwoTieStructure` is the successor without it.  The moment the
+sibling lanes land the two, the two-zero boundary of the closed anchored
+system becomes locally absorbing, and the exclusion assembles by `exact`. -/
 theorem closedPackage_liveZero_near_escapeFamily {d0 c0 : ℝ}
     (hcollar : EscapeCollarSixThree d0 c0) (hsliver : EscapeSliverEmpty d0 c0)
     (hreg : FiveTwoTieTripleGapRegular)

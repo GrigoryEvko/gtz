@@ -73,8 +73,11 @@ vanishing minor.  At `(5,3)` a pair has only THREE completions, so the same
 count gives two dominators against the same cap of two — NOT decisive.  The
 strict positivity measured at both fixtures is therefore invisible to the
 counting pincer at `(5,3)`; only the weak families and the support law
-transport.  Both families remain OPEN at `(5,3)` as at `(6,3)`; what this
-module adds is that at `(5,3)` they are statements about inhabited objects.
+transport.  CLOSED: both `(5,3)` families and the support law are theorems —
+`Gtz.pairMinorNonnegFiveThree_holds`, `Gtz.coMinorNonnegFiveThree_holds` and
+`Gtz.supportLawFiveThree_holds` in `Gtz.Ties.RankTwoTieStructure`, through the
+rank-two descent of `Gtz.Ties.FiveThreeRankTwoDescent`.  What this module adds
+is that at `(5,3)` they are statements about inhabited objects.
 -/
 import Mathlib
 import Gtz.Core.Basic
@@ -194,14 +197,18 @@ theorem fiveThree_gapDet_eq_zero_of_isTie_of_pairGapMinor_nonneg_of_gapDet_nonne
 /-! ## 2. The two families and Theorem D at `(5,3)` -/
 
 /-- **The pair family `(I)₅₃`.**  At a primitive `(5,3)` tie, every pair minor
-is nonnegative.  OPEN; holds STRICTLY at both landed fixtures. -/
+is nonnegative.  Holds STRICTLY at both landed fixtures.  CLOSED:
+`Gtz.pairMinorNonnegFiveThree_holds` in `Gtz.Ties.RankTwoTieStructure`, with
+the strict form `Gtz.pairGapMinor_pos_of_isTie_fiveThree`. -/
 def PairMinorNonnegFiveThree : Prop :=
   ∀ D : WeightedDesign 5 3, IsTie D → IsPrimitiveDesign D →
     ∀ a b : Fin 5, a ≠ b → 0 ≤ pairGapMinor (D.atom a) (D.atom b)
 
 /-- **The co-minor family `(I′)₅₃`.**  At a primitive `(5,3)` tie, every
-INDEPENDENT triple has a nonnegative gap determinant.  OPEN; holds with
-EQUALITY at both landed fixtures. -/
+INDEPENDENT triple has a nonnegative gap determinant.  Holds with EQUALITY at
+both landed fixtures.  CLOSED: `Gtz.coMinorNonnegFiveThree_holds` in
+`Gtz.Ties.RankTwoTieStructure`, with the exact zero
+`Gtz.fiveThree_gapDet_eq_zero_of_isTie`. -/
 def CoMinorNonnegFiveThree : Prop :=
   ∀ D : WeightedDesign 5 3, IsTie D → IsPrimitiveDesign D →
     ∀ x y z : Fin 5, x ≠ y → x ≠ z → y ≠ z →
@@ -209,8 +216,9 @@ def CoMinorNonnegFiveThree : Prop :=
         0 ≤ (subsetSum D ({x, y, z} : Finset (Fin 5)) - 1).det
 
 /-- **The support law at `(5,3)`.**  At a primitive `(5,3)` tie, every
-independent triple dominates.  OPEN; its conclusion is INHABITED at the two
-landed fixtures, unlike the vacuous-or-killing `(6,3)` analogue. -/
+independent triple dominates.  Its conclusion is INHABITED at the two landed
+fixtures, unlike the vacuous-or-killing `(6,3)` analogue.  CLOSED:
+`Gtz.supportLawFiveThree_holds` in `Gtz.Ties.RankTwoTieStructure`. -/
 def SupportLawFiveThree : Prop :=
   ∀ D : WeightedDesign 5 3, IsTie D → IsPrimitiveDesign D →
     ∀ x y z : Fin 5, x ≠ y → x ≠ z → y ≠ z →

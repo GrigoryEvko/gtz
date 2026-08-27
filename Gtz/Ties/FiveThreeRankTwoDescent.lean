@@ -1,13 +1,17 @@
 /-
 # The two `(5,3)` minor families descend to rank two through the sharp bridge
 
-`Gtz/Ties/FiveThreeMinorFamilies.lean` states the two open `(5,3)` families and
+`Gtz/Ties/FiveThreeMinorFamilies.lean` states the two `(5,3)` families and
 records that the `(6,3)` counting pincer does not decide them: the strict
 positivity measured at the two fixtures has an invisible cause.  This module
 finds that cause at rank two.  Under the two named rank-two residuals of
 `Gtz/Ties/RankTwoTripleGapSplit.lean` — `Gtz.FiveTwoTieAllHeavy` and
-`Gtz.CrossPairGapFlatFiveTwo`, the pending targets of the rank-two structure
-lane — BOTH `(5,3)` families close, and the pair family closes STRICTLY.
+`Gtz.CrossPairGapFlatFiveTwo`, both theorems as of
+`Gtz.Ties.RankTwoTieStructure` (`Gtz.fiveTwoTieAllHeavy_holds`,
+`Gtz.crossPairGapFlatFiveTwo_holds`) — BOTH `(5,3)` families close, and the
+pair family closes STRICTLY.  That module composes the conditional theorems
+below into their `_holds` forms, so every conditional statement here has an
+unconditional successor.
 
 ## The descent, in four steps
 
@@ -432,7 +436,9 @@ primitive `(5,3)` tie, every pair minor is STRICTLY positive under heaviness
 and cross-pair flatness at `(5,2)` ties.  The tie passes to the sharp dual,
 the residuals give strict positivity at its non-parallel triples, primitivity
 excludes the parallel triple, and the bridge carries the sign up.  The
-counting pincer fails at `(5,3)`; this descent replaces it. -/
+counting pincer fails at `(5,3)`; this descent replaces it.  Unconditional
+successor: `Gtz.pairGapMinor_pos_of_isTie_fiveThree` in
+`Gtz.Ties.RankTwoTieStructure`. -/
 theorem pairGapMinor_pos_of_fiveTwoResiduals
     (hheavy : FiveTwoTieAllHeavy) (hflat : CrossPairGapFlatFiveTwo)
     (D : WeightedDesign 5 3) (htie : IsTie D) (hprim : IsPrimitiveDesign D)
@@ -454,7 +460,8 @@ theorem pairGapMinor_pos_of_fiveTwoResiduals
   rw [pairGapMinor_pos_iff_sharp_complGap_det_pos_fiveThree D N F hm hyz, hT]
   exact hdet
 
-/-- **THE PAIR FAMILY `(I)₅₃` CLOSES UNDER THE RANK-TWO RESIDUALS.** -/
+/-- **THE PAIR FAMILY `(I)₅₃` CLOSES UNDER THE RANK-TWO RESIDUALS.**
+Unconditional successor: `Gtz.pairMinorNonnegFiveThree_holds`. -/
 theorem pairMinorNonnegFiveThree_of_fiveTwoResiduals
     (hheavy : FiveTwoTieAllHeavy) (hflat : CrossPairGapFlatFiveTwo) :
     PairMinorNonnegFiveThree :=
@@ -504,7 +511,9 @@ zero — with NO primitivity hypothesis.  The exchanged bridge reads the
 determinant as the pair gap form of the sharp dual at the complementary pair.
 A parallel dual pair would make the triple dependent, so the pair is
 non-parallel, and cross-pair flatness vanishes its gap form.  This is the
-exact-zero ground truth of the census, explained one rank down. -/
+exact-zero ground truth of the census, explained one rank down.  Unconditional
+successor: `Gtz.fiveThree_gapDet_eq_zero_of_isTie` in
+`Gtz.Ties.RankTwoTieStructure`. -/
 theorem fiveThree_gapDet_eq_zero_of_fiveTwoResiduals
     (hheavy : FiveTwoTieAllHeavy) (hflat : CrossPairGapFlatFiveTwo)
     (D : WeightedDesign 5 3) (htie : IsTie D)
@@ -564,7 +573,8 @@ theorem fiveThree_gapDet_eq_zero_of_fiveTwoResiduals
     · exact absurd h'' h1e.ne'
   · exact h'
 
-/-- **THE CO-MINOR FAMILY `(I′)₅₃` CLOSES UNDER THE RANK-TWO RESIDUALS.** -/
+/-- **THE CO-MINOR FAMILY `(I′)₅₃` CLOSES UNDER THE RANK-TWO RESIDUALS.**
+Unconditional successor: `Gtz.coMinorNonnegFiveThree_holds`. -/
 theorem coMinorNonnegFiveThree_of_fiveTwoResiduals
     (hheavy : FiveTwoTieAllHeavy) (hflat : CrossPairGapFlatFiveTwo) :
     CoMinorNonnegFiveThree :=
@@ -575,7 +585,8 @@ theorem coMinorNonnegFiveThree_of_fiveTwoResiduals
 /-- **THE `(5,3)` SUPPORT LAW FROM THE TWO RANK-TWO RESIDUALS.**  Heaviness
 and cross-pair flatness at `(5,2)` ties give the full `(5,3)` support law:
 both families close, and the landed Theorem D composes them.  The whole
-`(5,3)` cell now rests on the rank-two structure lane. -/
+`(5,3)` cell rests on the rank-two structure lane.  Unconditional successor:
+`Gtz.supportLawFiveThree_holds` in `Gtz.Ties.RankTwoTieStructure`. -/
 theorem supportLawFiveThree_of_fiveTwoResiduals
     (hheavy : FiveTwoTieAllHeavy) (hflat : CrossPairGapFlatFiveTwo) :
     SupportLawFiveThree :=

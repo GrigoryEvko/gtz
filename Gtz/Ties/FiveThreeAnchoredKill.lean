@@ -48,10 +48,14 @@ the complementary FOUR-SET of the sharp design, and the two signs agree
 
 `Gtz.FiveTwoTieTripleGapRegular` names the rank-two statement: at every
 `(5,2)` tie, every triple of atoms has a nonsingular gap,
-`det(S_T - 1) ≠ 0`.  Under it:
+`det(S_T - 1) ≠ 0`.  CLOSED: `Gtz.fiveTwoTieTripleGapRegular_holds` in
+`Gtz.Ties.RankTwoTieStructure` proves it, so each conditional theorem below
+has an unconditional successor there
+(`Gtz.no_pairAnchor_of_isTie_fiveThree_unconditional`,
+`Gtz.closedPackage_zero_pattern`).  Under it:
 
 * `Gtz.no_pairAnchor_of_isTie_fiveThree` — NO `(5,3)` tie carries a pair
-  anchor.  This is the named conjecture of the census, with the corank-one
+  anchor.  This was the named conjecture of the census, with the corank-one
   template one corank up: at `(4,3)` the tie factor `(k-1)² = 4` collides with
   the anchor factor one (`Gtz.corankOne_isTie_no_pair_anchor`); at `(5,3)` no
   fixed factor exists, and the collision moves to the rank-two dual.
@@ -66,7 +70,7 @@ the complementary FOUR-SET of the sharp design, and the two signs agree
   `Gtz.anchoredPackageEmpty_of_liveWeightVanishes`, the anchored emptiness
   reduces to the packages with FULL support.
 
-## Why the rank-two statement should be true, and what refuted the witness
+## The measured evidence for the rank-two statement, and what refuted the witness
 
 [MEASURED 2026-08-28, `scratchpad/margin2/b53*.jl`, Julia `BigFloat` at 256
 bits throughout.  The `(5,2)` ties admit the three-parallel-class normal form
@@ -349,15 +353,18 @@ theorem pairGapMinor_pos_iff_sharp_complGap_det_pos (D : WeightedDesign 6 3)
 triple of atoms has a nonsingular gap: `det(S_T - 1) ≠ 0` — no triple's
 unweighted frame operator carries eigenvalue exactly one.
 
-A CONJECTURE-shaped Prop.  Measured support: on the three-parallel-class
-normal form of the `(5,2)` ties the quantity `det(S_T - 1)` is bounded away
+CLOSED: `Gtz.fiveTwoTieTripleGapRegular_holds` in
+`Gtz.Ties.RankTwoTieStructure` proves this Prop.  Measured support: on the
+three-parallel-class normal form of the `(5,2)` ties the quantity
+`det(S_T - 1)` is bounded away
 from zero on every size pattern and both anchor branches, with an exact value
 on one stratum (the size-3 class carries `L·κ = 1/3`, so its same-class pair
 determinant is pinned at a fixed multiple of the weights), and the direct
 256-bit search over the raw chart finds no tie approaching a singular triple
-away from the weight-collapse boundary.  The full proof route is the
-rank-two tie classification (three parallel classes), which is derived by
-hand and is NOT landed. -/
+away from the weight-collapse boundary.  The landed proof route is the
+rank-two structure lane: the three-class law of
+`Gtz.Wave.PivotFourDominatingTriples` plus the per-atom leverage law
+`Gtz.leverage_mul_classWeight_of_isTie_rankTwo`. -/
 def FiveTwoTieTripleGapRegular : Prop :=
   ∀ D₂ : WeightedDesign 5 2, IsTie D₂ →
     ∀ T : Finset (Fin 5), T.card = 3 → (subsetSum D₂ T - 1).det ≠ 0
@@ -367,7 +374,9 @@ carries a pair anchor: the anchor puts the pair on the discriminant
 (`Gtz.pairAnchor_wedge_eq`), the determinant bridge carries the vanished pair
 minor to a singular complementary triple of the sharp `(5,2)` design, the tie
 passes to the sharp design, and the rank-two target refuses the singular
-triple. -/
+triple.  The target is a theorem (`Gtz.fiveTwoTieTripleGapRegular_holds`), and
+`Gtz.no_pairAnchor_of_isTie_fiveThree_unconditional` in
+`Gtz.Ties.RankTwoTieStructure` is the unconditional form. -/
 theorem no_pairAnchor_of_isTie_fiveThree (hreg : FiveTwoTieTripleGapRegular)
     (D : WeightedDesign 5 3) (htie : IsTie D) {y z : Fin 5} (hyz : y ≠ z)
     {w : Fin 3 → ℝ} (hunit : w ⬝ᵥ w = 1) :
@@ -513,7 +522,9 @@ theorem closedPackage_liveWeight_eq_zero_of_zero_weight
 every closed anchored package has all weights positive, or a live weight at
 zero.  The zero set of the anchored escape is pinned to the live pair, which
 is exactly the shape `Gtz.anchoredPackageEmpty_of_liveWeightVanishes`
-consumes: the anchored emptiness reduces to the packages with FULL support. -/
+consumes: the anchored emptiness reduces to the packages with FULL support.
+CLOSED unconditionally as `Gtz.closedPackage_zero_pattern` in
+`Gtz.Ties.RankTwoTieStructure`. -/
 theorem closedPackage_zero_pattern_of_regular
     (hreg : FiveTwoTieTripleGapRegular) (P : ClosedAnchoredPackageSixThree) :
     (∀ c, 0 < P.weight c)

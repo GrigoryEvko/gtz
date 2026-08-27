@@ -58,9 +58,11 @@ Ties beyond corank one certainly exist at rank two — split any atom of a
 corank-one tie into parallel copies — and those satisfy the bound with slack,
 which is what the deficit law measures.
 
-    OPEN, and measured: is every rank-two tie a parallel split of a corank-one
-    one — equivalently, does every rank-two tie have at most THREE pairwise
-    non-parallel atom directions?  If yes, merging parallel classes plus
+    CLOSED, measured first: is every rank-two tie a parallel split of a
+    corank-one one — equivalently, does every rank-two tie have at most THREE
+    pairwise non-parallel atom directions?  The answer is yes:
+    `Gtz.rankTwoFourDirectionHinge_holds` in `Gtz.Ties.RankTwoHingeBridge` is
+    a theorem at every size.  So merging parallel classes plus
     `Gtz.isTie_iff_leverage_identity` at `k = 2` CLASSIFIES rank-two ties at
     every size, and the bound proved here is its shadow.
 
@@ -91,8 +93,9 @@ every optimum as an independent check on the identity proved here.
   family has third weight `5e-82` — the zero-weight boundary of the
   three-direction case, not a design.
 
-So the evidence is one-sided and the hinge is open, not refuted; the only ties
-found anywhere are parallel splits of corank-one ones.
+The evidence was one-sided in the correct direction: the hinge is a theorem
+(`Gtz.rankTwoFourDirectionHinge_holds`, `Gtz.Ties.RankTwoHingeBridge`), and
+the only ties anywhere are parallel splits of corank-one ones.
 -/
 import Mathlib
 import Gtz.Core.Basic
@@ -449,8 +452,10 @@ theorem not_posDef_pairGap_of_pairBracket_eq_zero (D : WeightedDesign m 2)
     pairGapForm_eq_pairBracket_sq_sub, hparallel] at hdet
   nlinarith [hdet, hmass]
 
-/-- **THE RANK-TWO HINGE — OPEN.**  Four pairwise non-parallel atoms in a
-rank-two design force a strictly dominating pair.  Equivalently, by
+/-- **THE RANK-TWO HINGE — CLOSED.**  `Gtz.rankTwoFourDirectionHinge_holds`
+in `Gtz.Ties.RankTwoHingeBridge` proves this Prop at every size.  Four
+pairwise non-parallel atoms in a rank-two design force a strictly dominating
+pair.  Equivalently, by
 `not_isTie_of_fourDirections`, every rank-two tie has at most three pairwise
 non-parallel atoms, so — parallel pairs being harmless by
 `not_posDef_pairGap_of_pairBracket_eq_zero` — every rank-two tie is a parallel

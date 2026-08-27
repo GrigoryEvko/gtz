@@ -30,10 +30,11 @@ So the regularity target follows from TWO rank-two statements:
 
 The second residual is the rank-two mirror of the `(6,3)` pair-minor families:
 the tie half (`pgf <= 0` at heavy pairs) is landed here from the strict-pair
-refusal, so the open half is exactly `0 <= pgf` at non-parallel pairs.  The
-classification of rank-two ties (three parallel classes, the weight law) proves
-both residuals on paper; this module removes every step of the route except
-those two statements.
+refusal, so the remaining half was exactly `0 <= pgf` at non-parallel pairs.
+This module removes every step of the route except the two residual
+statements.  CLOSED: `Gtz.Ties.RankTwoTieStructure` proves the two residuals
+(`Gtz.fiveTwoTieAllHeavy_holds`, `Gtz.crossPairGapFlatFiveTwo_holds`) and
+composes them into `Gtz.fiveTwoTieTripleGapRegular_holds`.
 -/
 
 namespace Gtz
@@ -124,18 +125,19 @@ theorem pairBracket_eq_zero_trans (D : WeightedDesign m 2) {a b c : Fin m}
 /-! ## Part 4 — the two named residuals and the composition -/
 
 /-- **RESIDUAL ONE: heaviness at `(5,2)` ties.**  Every atom of a `(5,2)` tie
-has leverage above one.  The rank-two classification proves this through the
-class weight law `(2 l_A - 1) T_A = 1`, which forces every class leverage above
-one.  The classification is derived on paper and not landed. -/
+has leverage above one.  The per-atom class weight law forces every class
+leverage above one.  CLOSED: `Gtz.fiveTwoTieAllHeavy_holds` in
+`Gtz.Ties.RankTwoTieStructure`, through
+`Gtz.leverage_mul_classWeight_of_isTie_rankTwo`. -/
 def FiveTwoTieAllHeavy : Prop :=
   ∀ D : WeightedDesign 5 2, IsTie D → AllHeavy D
 
 /-- **RESIDUAL TWO: cross-pair flatness at `(5,2)` ties.**  Every non-parallel
 pair of an all-heavy `(5,2)` tie has a vanished pair gap form.  The tie half
-(`pgf <= 0`) is `Gtz.pairGapForm_nonpos_of_isTie_of_one_lt_leverage`, so the
-open content is exactly the half `0 <= pgf` at non-parallel pairs — the
-rank-two mirror of the `(6,3)` pair-minor nonnegativity family.  The rank-two
-classification proves it through the Nesterenko equality of each class. -/
+(`pgf <= 0`) is `Gtz.pairGapForm_nonpos_of_isTie_of_one_lt_leverage`, and the
+remaining half was `0 <= pgf` at non-parallel pairs — the rank-two mirror of
+the `(6,3)` pair-minor nonnegativity family.  CLOSED:
+`Gtz.crossPairGapFlatFiveTwo_holds` in `Gtz.Ties.RankTwoTieStructure`. -/
 def CrossPairGapFlatFiveTwo : Prop :=
   ∀ D : WeightedDesign 5 2, IsTie D → AllHeavy D →
     ∀ a b : Fin 5, a ≠ b → pairBracket D a b ≠ 0 → pairGapForm D a b = 0
