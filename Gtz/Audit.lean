@@ -1614,12 +1614,14 @@ import Gtz.Wave.CornerBoundaryPerturbation
 import Gtz.Wave.CollarMultiplierLaw
 import Gtz.Wave.PairDefectLaw
 import Gtz.Wave.ShareWeightMinLabel
+import Gtz.Wave.ThirdOrderSelector
 import Gtz.Wave.SupportLawChain
 import Gtz.Wave.MixedPolyClosedForm
 import Gtz.Wave.CoMinorFences
 import Gtz.Ties.FiveThreeMinorFamilies
 import Gtz.Ties.FiveThreeAnchoredKill
 import Gtz.Ties.RankTwoTripleGapSplit
+import Gtz.Ties.FiveThreeRankTwoDescent
 import Gtz.Wave.GenericKillHonestyGate
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
@@ -42516,3 +42518,42 @@ and the primitive tie package. -/
 #print axioms Gtz.genericStratumClosedSixThree_of_hingeHoldsAtSize
 #print axioms Gtz.hingeHoldsAtSize_of_genericStratumClosed_of_selector
 #print axioms Gtz.genericStratumClosedSixThree_iff_hingeHoldsAtSize_of_selector
+
+-- The third-order selector.  The reverse-definiteness lemma caps every rigid
+-- null reading at a tie near the fence, the live-mass pinch sharpens to
+-- `10912 d^2`, and the collar bricks carry the exact drift expansion.  The
+-- sliver Props and the four assembly theorems wait for the sibling closures.
+#print axioms Gtz.nullReading_le_of_not_posDef
+#print axioms Gtz.isTie_cornerReading_caps
+#print axioms Gtz.closedAnchoredPackage_cornerReading_caps
+#print axioms Gtz.isTie_liveMass_lt_near_cornerFloor
+#print axioms Gtz.closedAnchoredPackage_liveMass_sharp_near_cornerFloor
+#print axioms Gtz.collarNull_reading_drift_expansion
+#print axioms Gtz.collar_support_exact_price
+#print axioms Gtz.collar_support_exact_live_vanish
+#print axioms Gtz.not_isTie_near_cornerFloor_of_sliverEmpty
+#print axioms Gtz.not_isTie_near_escapeFamily
+#print axioms Gtz.closedPackage_liveZero_near_cornerFloor
+#print axioms Gtz.closedPackage_liveZero_near_escapeFamily
+
+-- THE (5,3) RANK-TWO DESCENT.  Both minor families close under the two
+-- rank-two residuals: the pair family strictly through the forward sharp
+-- bridge, the co-minor family with equality through the exchanged bridge.
+-- The (6,3) translation: the pair family is the four-set family of the same
+-- primitive-tie class, exchanged by the sharp involution.
+#print axioms Gtz.exists_ne_zero_orthogonal_of_two_bracket_eq_zero
+#print axioms Gtz.exists_co_orthogonal_of_sharp_pairBracket_eq_zero
+#print axioms Gtz.tripleBracket_eq_zero_of_co_orthogonal_pair
+#print axioms Gtz.fiveThree_no_coplanar_complement_of_isPrimitiveDesign
+#print axioms Gtz.naimarkSharp_no_parallel_triple_of_isPrimitiveDesign
+#print axioms Gtz.fiveTwo_det_tripleGap_pos_of_not_all_parallel
+#print axioms Gtz.pairGapMinor_pos_iff_sharp_complGap_det_pos_fiveThree
+#print axioms Gtz.pairGapMinor_pos_of_fiveTwoResiduals
+#print axioms Gtz.pairMinorNonnegFiveThree_of_fiveTwoResiduals
+#print axioms Gtz.naimarkSharp_exchanged_complPair_gap_det
+#print axioms Gtz.fiveThree_gapDet_eq_zero_of_fiveTwoResiduals
+#print axioms Gtz.coMinorNonnegFiveThree_of_fiveTwoResiduals
+#print axioms Gtz.supportLawFiveThree_of_fiveTwoResiduals
+#print axioms Gtz.pairMinorNonnegSixThree_of_fourSetComplGapNonneg
+#print axioms Gtz.fourSetComplGapNonneg_of_pairMinorNonneg
+#print axioms Gtz.pairMinorNonnegSixThree_iff_fourSetComplGapNonneg

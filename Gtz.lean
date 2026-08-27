@@ -7097,6 +7097,23 @@ import Gtz.Wave.ShareWeightMinLabel
 -- target into heaviness and cross-pair flatness.
 import Gtz.Ties.RankTwoTripleGapSplit
 
+-- The descent of the two (5,3) minor families to rank two: both families close
+-- under the two rank-two residuals (the pair family strictly, the co-minor
+-- family with equality), the exchanged sharp bridge, and the (6,3) translation
+-- (the pair family is the four-set family of the same primitive-tie class).
+import Gtz.Ties.FiveThreeRankTwoDescent
+
 
 -- The honesty gate: under the selector the generic entry IS the hinge.
 import Gtz.Wave.GenericKillHonestyGate
+
+-- The third-order selector lane at the corner fence: the reverse-definiteness
+-- lemma (a refused perturbed gap has a quadratic reading ceiling), the four
+-- tie-side per-triple reading caps at 170100/11 d^2, the sharpened quadratic
+-- pinch (live mass under 10912 d^2 at ties and at closed packages, against
+-- the landed 11500), the exact drift expansion of the member-null reading
+-- (the selector functional, no remainder), the pointwise support-exact price
+-- law with its live-mass kill, and the composition theorems that assemble
+-- the boundary exclusion from three named open pieces: the collar, the
+-- sliver Props, and the (5,2) regularity target.
+import Gtz.Wave.ThirdOrderSelector
