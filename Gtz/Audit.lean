@@ -1623,6 +1623,10 @@ import Gtz.Ties.FiveThreeAnchoredKill
 import Gtz.Ties.RankTwoTripleGapSplit
 import Gtz.Ties.FiveThreeRankTwoDescent
 import Gtz.Wave.GenericKillHonestyGate
+import Gtz.Wave.TotallySingularVariety
+import Gtz.Ties.RankTwoTieStructure
+import Gtz.Wave.DependencyConcentration
+import Gtz.Wave.ShareWeightPackageFence
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -42557,3 +42561,108 @@ and the primitive tie package. -/
 #print axioms Gtz.pairMinorNonnegSixThree_of_fourSetComplGapNonneg
 #print axioms Gtz.fourSetComplGapNonneg_of_pairMinorNonneg
 #print axioms Gtz.pairMinorNonnegSixThree_iff_fourSetComplGapNonneg
+
+-- Gtz/Wave/TotallySingularVariety.lean: the totally singular variety. The
+-- definition (every independent triple's gap determinant is exactly zero),
+-- the tie mechanism from the support law, the converse at a tie under the
+-- weak pair family, the sixteen-fold singularity count, the unconditional
+-- no-strict-dominator law with its tie completion, the parallel-split lift
+-- with the two fixture instances, the shadow-weighted syzygy q(1) = 0 with
+-- the moment relation A - B + C = 1, the complex fence at the corner tie,
+-- and the splits-only conjecture with its hinge consumer.
+#print axioms Gtz.TotallySingularSixThree
+#print axioms Gtz.tripleBracket_left_eq_mid
+#print axioms Gtz.tripleBracket_left_eq_right
+#print axioms Gtz.tripleBracket_mid_eq_right
+#print axioms Gtz.totallySingularSixThree_of_isTie_of_supportLawAt
+#print axioms Gtz.totallySingularSixThree_of_supportLaw
+#print axioms Gtz.totallySingularSixThree_of_pairMinorNonneg_of_coMinorNonneg
+#print axioms Gtz.supportLawAt_of_isTie_of_totallySingular_of_pairGapMinor_nonneg
+#print axioms Gtz.sixteen_le_card_singularTriples_of_isTie_of_supportLawAt
+#print axioms Gtz.not_posDef_gap_of_totallySingular
+#print axioms Gtz.isTie_of_totallySingular_of_dominates
+#print axioms Gtz.isTie_of_totallySingular_of_gtzWeighted
+#print axioms Gtz.totallySingularSixThree_parallelSplitDesign
+#print axioms Gtz.uniformTieDesign_totallySingular
+#print axioms Gtz.sixSplitDiamondDesign_totallySingular
+#print axioms Gtz.mixedCharPoly_eval_one_eq_zero_of_totallySingular
+#print axioms Gtz.mixedMomentRelation_of_totallySingular
+#print axioms Gtz.ComplexTotallySingularSixThree
+#print axioms Gtz.not_complexTotallySingular_cornerDesign
+#print axioms Gtz.TotallySingularSplitsOnlySixThree
+#print axioms Gtz.hingeHoldsAtSize_six_three_of_pairMinorNonneg_of_coMinorNonneg_of_splitsOnly
+
+-- Gtz/Ties/RankTwoTieStructure.lean: the rank-two tie structure closes the
+-- two (5,2) residuals. The per-atom leverage law 2lT = 1 + T at every
+-- rank-two tie, strict heaviness and class leverage constancy at every size,
+-- cross flatness in bracket form, the closure of FiveTwoTieAllHeavy and
+-- CrossPairGapFlatFiveTwo, the (5,2) regularity theorem with its strict
+-- triple law, the unconditional (5,3) anchored kill, the (5,3) pair and
+-- co-minor families with the support law as theorems, the one-zero stratum
+-- closure of the closed anchored packages, and the two boundary exclusions
+-- with the regularity hypothesis discharged.
+#print axioms Gtz.parallelClass_ne_of_pairBracket_ne_zero
+#print axioms Gtz.pairGapForm_eq_zero_of_isTie_of_pairBracket_ne_zero
+#print axioms Gtz.leverage_mul_classWeight_of_isTie_rankTwo
+#print axioms Gtz.one_lt_leverage_of_isTie_rankTwo
+#print axioms Gtz.allHeavy_of_isTie_rankTwo
+#print axioms Gtz.leverage_eq_of_pairBracket_eq_zero_of_isTie
+#print axioms Gtz.fiveTwoTieAllHeavy_holds
+#print axioms Gtz.crossPairGapFlatFiveTwo_holds
+#print axioms Gtz.fiveTwoTieTripleGapRegular_holds
+#print axioms Gtz.fiveTwo_det_tripleGap_pos_of_isTie
+#print axioms Gtz.no_pairAnchor_of_isTie_fiveThree_unconditional
+#print axioms Gtz.pairGapMinor_pos_of_isTie_fiveThree
+#print axioms Gtz.pairMinorNonnegFiveThree_holds
+#print axioms Gtz.fiveThree_gapDet_eq_zero_of_isTie
+#print axioms Gtz.coMinorNonnegFiveThree_holds
+#print axioms Gtz.supportLawFiveThree_holds
+#print axioms Gtz.closedPackage_liveWeight_eq_zero_of_zero_weight_unconditional
+#print axioms Gtz.closedPackage_zero_pattern
+#print axioms Gtz.closedPackage_liveZero_near_cornerFloor_of_sliver
+#print axioms Gtz.closedPackage_liveZero_near_escapeFamily_of_collar_of_sliver
+
+-- Gtz/Wave/DependencyConcentration.lean: the share-weight law at one label is
+-- EXACTLY the existence of one concentrated atom dependency.  The criterion
+-- (Parseval at the label's own probe plus one weighted Cauchy-Schwarz, closing
+-- by self-improvement), the canonical row [c=d]/t_d - <g_c,g_d> with its
+-- dependency law and self-energy law (weighted energy = own reading = the
+-- naive co-atom leverage), the equivalence at every size and rank, the (6,3)
+-- restatement of the open share-weight target, the four-support criterion,
+-- its bracket form through the landed Cramer dependency, and the
+-- resolvent-row instance that gates sharp heaviness into the law.
+#print axioms Gtz.sum_weight_mul_mul_sq_le
+#print axioms Gtz.atomShare_add_weight_lt_one_of_dependency_concentration
+#print axioms Gtz.concentrationRow_isDependency
+#print axioms Gtz.concentrationRow_self
+#print axioms Gtz.sum_weight_mul_sq_concentrationRow
+#print axioms Gtz.exists_dependency_concentration_of_atomShare_add_weight_lt_one
+#print axioms Gtz.atomShare_add_weight_lt_one_iff_exists_dependency_concentration
+#print axioms Gtz.shareWeightLawSixThree_iff_forall_dependency_concentration
+#print axioms Gtz.sum_weight_single_mul_smul_atom
+#print axioms Gtz.atomShare_add_weight_lt_one_of_triple_expansion
+#print axioms Gtz.atomShare_add_weight_lt_one_of_bracket_criterion
+#print axioms Gtz.atomShare_add_weight_lt_one_of_resolventRow_concentration
+
+-- Gtz/Wave/ShareWeightPackageFence.lean: the pointwise package does not force
+-- the share-weight law.  An exact rational witness (two scaled orthogonal
+-- triads, weights 52/165 and 1/55) that is primitive, all-heavy, satisfies
+-- the strict pair defect law at all fifteen pairs and the five-set clause at
+-- all six labels, and still has share plus weight 169/165 at three labels.
+-- It is not a tie: its first triad dominates strictly, and that refusal is
+-- the tie half a proof of the share-weight law must consume.
+#print axioms Gtz.shareWeightFenceDesign
+#print axioms Gtz.shareWeightFenceDesign_leverage
+#print axioms Gtz.allHeavy_shareWeightFenceDesign
+#print axioms Gtz.shareWeightFenceDesign_atomShare
+#print axioms Gtz.one_lt_atomShare_add_weight_shareWeightFenceDesign
+#print axioms Gtz.isPrimitiveDesign_shareWeightFenceDesign
+#print axioms Gtz.shareWeightFenceDesign_strict_pairDefect
+#print axioms Gtz.subsetSum_univ_shareWeightFenceDesign
+#print axioms Gtz.shareWeightFenceDesign_posDef_gap_erase
+#print axioms Gtz.shareWeightFenceDesign_posDef_gap_base
+#print axioms Gtz.not_isTie_shareWeightFenceDesign
+#print axioms Gtz.not_shareWeightFromPointwisePackageSixThree
+#print axioms Gtz.not_dominates_pair_of_pairBracket_eq_zero
+#print axioms Gtz.dominates_pair_iff_pairBracket_ne_zero
+#print axioms Gtz.dominates_pair_iff_parallelClass_ne

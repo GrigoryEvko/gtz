@@ -7117,3 +7117,27 @@ import Gtz.Wave.GenericKillHonestyGate
 -- the boundary exclusion from three named open pieces: the collar, the
 -- sliver Props, and the (5,2) regularity target.
 import Gtz.Wave.ThirdOrderSelector
+-- The totally singular variety: the equality locus of the co-minor family as a
+-- named object, its tie mechanism, the split lift with two fixture instances,
+-- the shadow-weighted syzygy q(1) = 0, the complex fence, and the splits-only
+-- conjecture that upgrades the two weak minor families to the hinge.
+import Gtz.Wave.TotallySingularVariety
+-- The rank-two tie structure: the per-atom leverage law 2lT = 1 + T, strict
+-- heaviness at every rank-two tie, the closure of the two (5,2) residuals,
+-- the (5,2) regularity theorem, the unconditional (5,3) anchored kill, the
+-- (5,3) support law as a theorem, and the one-zero stratum closure of the
+-- closed anchored packages.
+import Gtz.Ties.RankTwoTieStructure
+-- The dependency concentration criterion: the share-weight law at one label
+-- is EXACTLY the existence of one concentrated atom dependency, at every size
+-- and rank.  The canonical row [c=d]/t_d - <g_c,g_d> with its self-energy law
+-- (energy = own reading = the naive co-atom leverage), the equivalence, the
+-- (6,3) restatement of the open target, the four-support and bracket
+-- criteria, and the resolvent-row instance that gates sharp heaviness.
+import Gtz.Wave.DependencyConcentration
+-- The pointwise-package fence: an exact rational primitive all-heavy (6,3)
+-- design satisfying the strict pair defect law at all fifteen pairs and the
+-- five-set clause at all six labels, while violating the share-weight law by
+-- 4/165 at three labels.  The share-weight law must consume the tie's
+-- no-strict-dominator half, not only its landed label-wise corollaries.
+import Gtz.Wave.ShareWeightPackageFence
