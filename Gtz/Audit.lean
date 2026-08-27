@@ -1615,6 +1615,8 @@ import Gtz.Wave.CollarMultiplierLaw
 import Gtz.Wave.PairDefectLaw
 import Gtz.Wave.ShareWeightMinLabel
 import Gtz.Wave.ThirdOrderSelector
+import Gtz.Wave.AnchoredEndgameAssembly
+import Gtz.Wave.EscapeTransverseSystem
 import Gtz.Wave.SupportLawChain
 import Gtz.Wave.MixedPolyClosedForm
 import Gtz.Wave.CoMinorFences
@@ -1627,6 +1629,8 @@ import Gtz.Wave.TotallySingularVariety
 import Gtz.Ties.RankTwoTieStructure
 import Gtz.Wave.DependencyConcentration
 import Gtz.Wave.ShareWeightPackageFence
+import Gtz.Wave.FourSetResolventCap
+import Gtz.Wave.ShareWeightCoupler
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -42528,6 +42532,7 @@ and the primitive tie package. -/
 -- `10912 d^2`, and the collar bricks carry the exact drift expansion.  The
 -- sliver Props and the four assembly theorems wait for the sibling closures.
 #print axioms Gtz.nullReading_le_of_not_posDef
+#print axioms Gtz.cornerReading_caps_of_noStrictDominator
 #print axioms Gtz.isTie_cornerReading_caps
 #print axioms Gtz.closedAnchoredPackage_cornerReading_caps
 #print axioms Gtz.isTie_liveMass_lt_near_cornerFloor
@@ -42535,10 +42540,27 @@ and the primitive tie package. -/
 #print axioms Gtz.collarNull_reading_drift_expansion
 #print axioms Gtz.collar_support_exact_price
 #print axioms Gtz.collar_support_exact_live_vanish
+#print axioms Gtz.cornerSliverEmpty_mono
+#print axioms Gtz.escapeSliverEmpty_mono
 #print axioms Gtz.not_isTie_near_cornerFloor_of_sliverEmpty
 #print axioms Gtz.not_isTie_near_escapeFamily
 #print axioms Gtz.closedPackage_liveZero_near_cornerFloor
 #print axioms Gtz.closedPackage_liveZero_near_escapeFamily
+
+-- The escape transversality system as a base object.  The weighted null
+-- sum, the exact reading split, the gauge-rotation kills of the reading
+-- rows and of the Parseval rows, the tangent annihilation, the linearized
+-- master identity, the rotation tangency, and the curve half of the sliver
+-- from collar plus sliver by continuity.
+#print axioms Gtz.collarNull_weighted_sum
+#print axioms Gtz.collarReading_eq_row_add_sq
+#print axioms Gtz.collarReadingRow_rotation_eq_zero
+#print axioms Gtz.collarParsevalRow_rotation_eq_zero
+#print axioms Gtz.collarParsevalRow_eq_zero_of_response
+#print axioms Gtz.collar_linearized_master
+#print axioms Gtz.collarParsevalRow_eq_zero_of_tangent
+#print axioms Gtz.collarTangent_rotation
+#print axioms Gtz.not_isTie_curve_into_escapeMember
 
 -- THE (5,3) RANK-TWO DESCENT.  Both minor families close under the two
 -- rank-two residuals: the pair family strictly through the forward sharp
@@ -42652,6 +42674,8 @@ and the primitive tie package. -/
 -- It is not a tie: its first triad dominates strictly, and that refusal is
 -- the tie half a proof of the share-weight law must consume.
 #print axioms Gtz.shareWeightFenceDesign
+#print axioms Gtz.shareWeightFenceDesign_atom
+#print axioms Gtz.shareWeightFenceDesign_weight
 #print axioms Gtz.shareWeightFenceDesign_leverage
 #print axioms Gtz.allHeavy_shareWeightFenceDesign
 #print axioms Gtz.shareWeightFenceDesign_atomShare
@@ -42666,3 +42690,90 @@ and the primitive tie package. -/
 #print axioms Gtz.not_dominates_pair_of_pairBracket_eq_zero
 #print axioms Gtz.dominates_pair_iff_pairBracket_ne_zero
 #print axioms Gtz.dominates_pair_iff_parallelClass_ne
+#print axioms Gtz.crossNormSq_smul_self
+#print axioms Gtz.entry_close_of_dist_le
+#print axioms Gtz.exists_arc_point_close
+#print axioms Gtz.isClosed_anchoredPackageSet
+#print axioms Gtz.isCompact_unitAxisSet
+#print axioms Gtz.isCompact_anchoredPackageSet
+#print axioms Gtz.anchoredRefusal_iff_tripleInvariants
+#print axioms Gtz.closedPackage_exists_heavyFloor
+#print axioms Gtz.closedPackage_mem_anchoredPackageSet
+#print axioms Gtz.closedPackage_mem_fullSupportSlice
+#print axioms Gtz.closedPackage_of_tendsto_anchoredPackageSet
+#print axioms Gtz.fullSupportDesign_isTie
+#print axioms Gtz.not_isTie_near_escapeMember_of_sliverEmpty
+#print axioms Gtz.closedPackage_liveZero_near_escapeMember_of_sliver
+#print axioms Gtz.slicePoint_near_escapeLimit_dies
+#print axioms Gtz.exists_escapeLimit_of_liveMass_collapse
+#print axioms Gtz.noTieArcIntoEscapeSixThree_of_sliverEmpty
+#print axioms Gtz.anchoredPackageEmptySixThree_of_sliverEmpty_of_minimiserMargin
+#print axioms Gtz.anchoredPackageEmptySixThree_of_curveSelection_of_noTieArc_of_minimiserMargin
+#print axioms Gtz.anchoredPackageEmptySixThree_of_curveSelection_of_sliver_of_minimiserMargin
+#print axioms Gtz.anchoredPackageEmptySixThree_iff_no_fullSupport_package
+
+-- Gtz/Wave/FourSetResolventCap.lean: the four-set determinant floor rewritten
+-- as the co-pair minor family, the erased-five-set resolvent reading cap, and
+-- weak domination of every complement-of-pair four-set; the support-law loop
+-- (law <-> pair family AND co-minor family) through the coplanar cap; the free
+-- Cauchy-Schwarz floor 1 - rho_c - rho_d on the minor and the exact refutation
+-- of the pair-sum cap at every (6,3) design; the signature split of 1 - Pi
+-- (Gale space fixed, design space read through -G^{-1}, the scalar split
+-- G^{-1} = S^{-1} + G^{-1} S^{-1}), size-two Sylvester, and the block form.
+#print axioms Gtz.resolventPairMinor_eq_coPairMinor
+#print axioms Gtz.coPairMinor_nonneg_iff_det_fourSet_nonneg
+#print axioms Gtz.fourSetComplGapNonnegSixThree_iff_coPairMinorNonneg
+#print axioms Gtz.pairMinorNonnegSixThree_iff_coPairMinorNonneg
+#print axioms Gtz.erase_gap_reading_eq
+#print axioms Gtz.erase_gap_reading_le_one_iff_coPairMinor_nonneg
+#print axioms Gtz.erase_gap_reading_cap_symm
+#print axioms Gtz.fourSetComplGapNonnegSixThree_iff_eraseReadingCap
+#print axioms Gtz.gap_compl_pair_eq_erase_downdate
+#print axioms Gtz.dominates_compl_pair_iff_coPairMinor_nonneg
+#print axioms Gtz.fourSetComplGapNonnegSixThree_iff_forall_dominates_compl_pair
+#print axioms Gtz.dominates_insert_of_dominates
+#print axioms Gtz.dominates_fourSet_of_supportLawAt
+#print axioms Gtz.fourSetComplGapNonnegSixThree_of_supportLaw
+#print axioms Gtz.pairMinorNonnegSixThree_of_supportLaw
+#print axioms Gtz.coMinorNonnegSixThree_of_supportLaw
+#print axioms Gtz.supportLawSixThree_iff_pairMinorNonneg_and_coMinorNonneg
+#print axioms Gtz.sq_coPairing_le_mul_totalGapReading
+#print axioms Gtz.one_sub_add_le_coPairMinor
+#print axioms Gtz.coPairMinor_nonneg_of_totalGapReading_add_le_one
+#print axioms Gtz.exists_pair_totalGapReading_add_ge
+#print axioms Gtz.not_forall_totalGapReading_add_le_one
+#print axioms Gtz.resolventMatrix_mulVec_eq_zero_of_dependency
+#print axioms Gtz.one_sub_resolventMatrix_mulVec_of_dependency
+#print axioms Gtz.one_sub_resolventMatrix_mulVec_atomPairing
+#print axioms Gtz.totalGap_inv_sub_subsetSum_univ_inv
+#print axioms Gtz.resolventReading_split
+#print axioms Gtz.posSemidef_fin_two_of_transpose_eq_of_diag_nonneg_of_det_nonneg
+#print axioms Gtz.det_one_sub_resolventBlock_eq_coPairMinor
+#print axioms Gtz.coPairMinor_nonneg_iff_posSemidef_one_sub_resolventBlock
+
+-- Gtz/Wave/ShareWeightCoupler.lean: the share-weight coupler.  The violation
+-- ledger (law failure at a label is exactly the transverse deficit at the
+-- probe g_c), the two pivot splits, the exact lift criterion (heavy pivot +
+-- taxed plane margin => strict dominator), the shadow dot product, the plane
+-- margin extraction from a weakly dominating rescaled pair, and the
+-- transverse-tax floor at every design refusing all strict triples, through
+-- gtz_rank_two on the plane shadow.  The tie corollaries and the exact fence
+-- dissection: the coupler re-derives the fence's strict dominator through
+-- the zero-tax pair {1,2} at tie-level margin 117/113, and the
+-- largest-readings pair {3,4} fails the lift with tripleGapDet = -795/4.
+#print axioms Gtz.pair_form_floor
+#print axioms Gtz.pivot_tax_chain
+#print axioms Gtz.one_le_atomShare_add_weight_iff_transverse_deficit
+#print axioms Gtz.pairGapMinor_pivot_split
+#print axioms Gtz.tripleGapDet_pivot_split
+#print axioms Gtz.subsetSum_posDef_of_pivot_plane_margin
+#print axioms Gtz.deflator_pair_dotProduct
+#print axioms Gtz.plane_pair_margin_of_posSemidef
+#print axioms Gtz.exists_pair_transverse_floor_of_no_posDef_triple
+#print axioms Gtz.exists_pair_transverse_floor_of_isTie_sixThree
+#print axioms Gtz.shareWeightViolation_floor_sixThree
+#print axioms Gtz.shareWeightFenceDesign_reading_profile
+#print axioms Gtz.shareWeightFenceDesign_transverse_energy
+#print axioms Gtz.shareWeightFenceDesign_transverse_deficit
+#print axioms Gtz.shareWeightFenceDesign_coupler_fires
+#print axioms Gtz.shareWeightFenceDesign_lightPair_tripleGapDet

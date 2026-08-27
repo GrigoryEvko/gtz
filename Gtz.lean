@@ -7117,6 +7117,14 @@ import Gtz.Wave.GenericKillHonestyGate
 -- the boundary exclusion from three named open pieces: the collar, the
 -- sliver Props, and the (5,2) regularity target.
 import Gtz.Wave.ThirdOrderSelector
+-- The transversality system of the escape family is a BASE OBJECT: the
+-- reading rows, the Parseval transversality rows, and the inverse-free
+-- tangent space, with the weighted null sum, the gauge-rotation kills, the
+-- tangent annihilation, and the linearized master identity (the exact rank
+-- bound of the constraint block at every member).  The family-wide
+-- transverse rigidity is named, and the curve half of the sliver follows
+-- from collar plus sliver by continuity alone.
+import Gtz.Wave.EscapeTransverseSystem
 -- The totally singular variety: the equality locus of the co-minor family as a
 -- named object, its tie mechanism, the split lift with two fixture instances,
 -- the shadow-weighted syzygy q(1) = 0, the complex fence, and the splits-only
@@ -7141,3 +7149,28 @@ import Gtz.Wave.DependencyConcentration
 -- 4/165 at three labels.  The share-weight law must consume the tie's
 -- no-strict-dominator half, not only its landed label-wise corollaries.
 import Gtz.Wave.ShareWeightPackageFence
+-- The anchored endgame assembly: the compact anchored class with uniform
+-- floors, the collar-free boundary exclusion at an escape member, the escape
+-- limit of a live-mass collapse, and the assembly of the anchored emptiness
+-- from two named open pieces — the sliver and the minimiser residue — with
+-- the curve-selection and arc-exclusion route recorded in parallel.
+import Gtz.Wave.AnchoredEndgameAssembly
+-- The four-set floor as a resolvent cap: the pair family as fifteen whitened
+-- 2x2 minors, the erased-five-set reading cap with its Sherman-Morrison
+-- opening and completion symmetry, the domination upgrade of the determinant
+-- floor, the support-law loop (the (6,3) support law IS the two weak minor
+-- families), the free Cauchy-Schwarz floor with its exact refutation at
+-- every design, and the signature split 1 - Pi = Gale - sink with the
+-- pairwise Loewner reading.
+import Gtz.Wave.FourSetResolventCap
+-- The share-weight coupler: the violation ledger (law failure at a label IS
+-- the transverse deficit), the two pivot splits reading a triple's Sylvester
+-- data as plane-pair data minus a transverse tax, the exact lift criterion
+-- producing a strict dominator from a heavy pivot and a taxed plane margin,
+-- and the transverse-tax floor: at every design refusing all strict triples,
+-- gtz_rank_two on the plane shadow forces a pair with reading floor
+-- t l (l - 1) <= (1 - t)(beta_a^2 + beta_b^2) at every heavy label.  At a
+-- tie a share-weight violation at a light-weight label adds the light
+-- partner law.  The fence instance: the coupler re-derives the strict
+-- dominator through the zero-tax pair, and the largest-readings pair fails.
+import Gtz.Wave.ShareWeightCoupler
