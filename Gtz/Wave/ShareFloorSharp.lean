@@ -774,18 +774,31 @@ theorem weightFloor_le_shareDefect_uniformTieDesign_sharp (p : Fin 6) :
     (fun c => by rw [uniformTieDesign_weight]) p
   linarith
 
-/-- **THE SHARP CONSTANT PASSES THE MEASURED CEILING.**  The record of
-`Gtz.AnchoredStratumAttack` measures the ceiling quantity of the selector lane at
-`0.54` times the weight floor, over random anchored designs.  The landed constant
-`5 / 11 = 0.4545...` is below that measurement and the sharp constant
-`5 / 6 = 0.8333...` is above it.
+/-- **THE MEASURED CEILING IS ABOVE THE SHARP FLOOR, AND THE COMPOSITION NEVER
+FIRES.**  A retraction.  An earlier docstring here cited a ceiling measurement of
+`0.54` times the weight floor and attributed it to the record of
+`Gtz.AnchoredStratumAttack`.  **That module records no such number.**  It measures
+the ceiling quantity `Sum / (tau * A)` over 1626 primitive all-heavy anchored
+designs at 256 bits, and reports a range of `2.33` to `96.4`, with none below
+`5 / 6`.
 
-The measured designs are not ties.  The transverse identity gives
-`Sum >= (l_y + l_z - 1) * (1 - atomShare D x)`, so a ratio of `0.54` forces the
-share defect of the blind atom below `0.54 * tau`.  The sharp floor of this
-module then supplies a strictly dominating triple, and a tie has none. -/
-theorem measured_ceiling_lt_fiveSixths :
-    (5 : ℝ) / 11 < 0.54 ∧ (0.54 : ℝ) < 5 / 6 := by
-  constructor <;> norm_num
+The two quantities are different.  The identity of
+`Gtz.anchored_outside_transverse_identity` gives
+`Sum / (tau * A) = (1 - atomShare D x) / tau + t_x * coupling / (tau * A)`.  The
+share floor bounds the FIRST term only.  The ceiling caps the WHOLE ratio.  They
+differ by the coupling energy, which is large.
+
+The structural reason no measurement can supply a ceiling below the floor:
+`Sum_out = A - t_x * (D.atom x ⬝ᵥ nu) ^ 2` is Parseval read at the wedge normal,
+so a ceiling below `A * ceiling tau` says `atomShare D x > 1 - ceiling tau`.
+**The ceiling is a share floor from below and the share floor is a share ceiling
+from above.**  `Gtz.outsideTransverseCeiling_iff_anchoredPackageEmpty` states the
+consequence, with the floor as a parameter, so a sharper floor does not break it.
+
+The arithmetic below records the retraction: the sharp floor stays below the
+measured minimum of the ceiling quantity, so the composition of this module with
+that measurement is empty. -/
+theorem measured_ceiling_min_above_fiveSixths :
+    (5 : ℝ) / 6 < 2.33 := by norm_num
 
 end Gtz

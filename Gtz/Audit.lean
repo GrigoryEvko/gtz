@@ -41968,7 +41968,7 @@ and the primitive tie package. -/
 #print axioms Gtz.weightFloor_le_one_sub_atomShare_sixThree_sharp
 #print axioms Gtz.insideShareFloor_sixThree_fiveSixths
 #print axioms Gtz.landedShareFloor_lt_half_weightFloor
-#print axioms Gtz.measured_ceiling_lt_fiveSixths
+#print axioms Gtz.measured_ceiling_min_above_fiveSixths
 #print axioms Gtz.exists_weight_le_two_mul_shareDefect_sixThree
 #print axioms Gtz.gtzWeighted_six_three_of_outsideTransverseCeiling_lt_fiveSixths
 
@@ -41989,6 +41989,12 @@ and the primitive tie package. -/
 #print axioms Gtz.outsideTransverseCeiling_iff_anchoredPackageEmpty
 #print axioms Gtz.genericDominatorSelectorSixThree_of_anchoredPackageEmpty
 #print axioms Gtz.gtzWeighted_six_three_of_anchoredPackageEmpty
+#print axioms Gtz.false_of_outsideTransverseCeiling_of_anchoredPackage
+#print axioms Gtz.outsideTransverseCeiling_of_anchoredPackageEmpty
+#print axioms Gtz.anchoredStratumClosedSixThree_of_anchoredPackageEmpty
+#print axioms Gtz.anchored_outside_transverse_shareFloor
+#print axioms Gtz.anchored_outside_null_mass_shareFloor
+#print axioms Gtz.anchored_bracket_cap_shareFloor
 
 -- THE CORNER RESIDUAL, split.  The meet clause is free, thus the sparse form and
 -- the strict form agree.  The producer supplies the witness with no tie.
@@ -42022,3 +42028,18 @@ and the primitive tie package. -/
 #print axioms Gtz.complexCornerTie_fence
 #print axioms Gtz.not_complexCornerSparseTripleStrictSixThree
 #print axioms Gtz.not_complexCornerStratumClosedSixThree
+
+-- THE SHARE VECTOR IS FIELD-BLIND.  The share vector of a design obeys exactly
+-- two universal constraints, and both hold over the complex numbers as well.
+-- The constructor realises a prescribed share vector at uniform leverage, so the
+-- share vector costs the design nothing in weights.  Each of the two complex
+-- refuting witnesses has a REAL twin with the same share vector, thus no test
+-- that reads the share vector alone can carry the realness of the conjecture.
+#print axioms Gtz.atomShare_mem_hypersimplex
+#print axioms Gtz.sum_atomShare_sq_add_coupling
+#print axioms Gtz.shareRealization_leverageOf
+#print axioms Gtz.shareRealization_atomShare
+#print axioms Gtz.cornerShareRealDesign_atomShare
+#print axioms Gtz.hingeShareRealDesign_atomShare
+#print axioms Gtz.hingeShareRealDesign_atomShare_five
+#print axioms Gtz.exists_real_design_with_complexWitness_shares
