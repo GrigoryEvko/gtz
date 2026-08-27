@@ -6972,3 +6972,9 @@ import Gtz.Wave.CornerVacuity
 import Gtz.Wave.CornerSparseTriple
 import Gtz.Design.BipartiteHubPrimitive
 import Gtz.Complex.ComplexCornerTie
+
+-- The image of the share map: the two universal constraints bundled, the
+-- constructor that realises a prescribed share vector at uniform leverage, and
+-- the two REAL designs that carry the share vectors of the two complex refuting
+-- witnesses.  The share vector is field-blind.
+import Gtz.Design.ShareImage

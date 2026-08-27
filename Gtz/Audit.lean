@@ -1604,6 +1604,7 @@ import Gtz.Wave.CornerVacuity
 import Gtz.Wave.CornerSparseTriple
 import Gtz.Design.BipartiteHubPrimitive
 import Gtz.Complex.ComplexCornerTie
+import Gtz.Design.ShareImage
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
