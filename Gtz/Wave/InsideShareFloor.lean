@@ -431,7 +431,10 @@ outside labels, so this theorem is the whole content of the inside residual
 
 The five weights other than `D.weight p` give `5 * tau <= 1 - D.weight p`, and
 a tie refuses the strict dominator of
-`Gtz.exists_posDef_triple_of_shareDefect_lt`. -/
+`Gtz.exists_posDef_triple_of_shareDefect_lt`.
+
+RETIRED: `Gtz.weightFloor_le_one_sub_atomShare_sixThree_isTie_sharp` strictly
+subsumes this theorem, because its constant `5 * tau / 6` beats `5 * tau / 11`. -/
 theorem weightFloor_le_one_sub_atomShare_sixThree (D : WeightedDesign 6 3) (htie : IsTie D)
     {tau : ℝ} (h0 : 0 < tau) (hfloor : ∀ c : Fin 6, tau ≤ D.weight c) (p : Fin 6) :
     5 * tau / 11 ≤ 1 - atomShare D p := by
@@ -461,7 +464,10 @@ theorem weightFloor_le_one_sub_atomShare_sixThree (D : WeightedDesign 6 3) (htie
   exact htie.2 triple hcard hposDef
 
 /-- **THE SHARE CAP OF A `(6,3)` TIE.**  Every share is at most `1 - 5 * tau / 11`.
-The same statement, read from the other side. -/
+The same statement, read from the other side.
+
+RETIRED: `Gtz.atomShare_le_one_sub_weightFloor_sixThree_sharp` strictly subsumes
+this theorem, because its cap `1 - 5 * tau / 6` is smaller. -/
 theorem atomShare_le_one_sub_weightFloor_sixThree (D : WeightedDesign 6 3) (htie : IsTie D)
     {tau : ℝ} (h0 : 0 < tau) (hfloor : ∀ c : Fin 6, tau ≤ D.weight c) (p : Fin 6) :
     atomShare D p ≤ 1 - 5 * tau / 11 := by
@@ -471,26 +477,30 @@ theorem atomShare_le_one_sub_weightFloor_sixThree (D : WeightedDesign 6 3) (htie
 
 /-- **THE INSIDE RESIDUAL, DISCHARGED.**  `Gtz.InsideShareFloorSixThree` holds with
 the linear bound `5 * tau / 11`.  The primitivity, the dominating triple and the
-membership of the label go unused. -/
+membership of the label go unused.
+
+RETIRED: `Gtz.insideShareFloor_sixThree_fiveSixths` strictly subsumes this
+theorem, because it discharges the same residual at the slope `5 / 6`. -/
 theorem insideShareFloor_sixThree_linear :
     InsideShareFloorSixThree (fun tau => 5 * tau / 11) := by
   intro D htie _ _ _ _ p _ tau h0 hfloor
   exact weightFloor_le_one_sub_atomShare_sixThree D htie h0 hfloor p
 
-/-- **THE COMPOSED SHARE FLOOR.**  The wiring
-`Gtz.shareFloor_of_insideShareFloor_sixThree` carries the discharged residual to
-every label of a primitive `(6,3)` tie.
+/-- **THE COMPOSED SHARE FLOOR.**  This was the statement the selector lane was
+wired to consume, as the composition through
+`Gtz.shareFloor_of_insideShareFloor_sixThree`.
 
-This theorem is the composed form.  It is weaker than
-`Gtz.weightFloor_le_one_sub_atomShare_sixThree`, because the composition asks the
-bound never to pass its own argument and it carries a primitivity it does not
-need.  It is the statement the selector lane was wired to consume. -/
+The composed route carried a primitivity hypothesis that the conclusion does
+not need: the direct proof is `Gtz.weightFloor_le_one_sub_atomShare_sixThree`,
+verbatim.  The unused hypothesis is now removed.
+
+RETIRED: `Gtz.weightFloor_le_one_sub_atomShare_sixThree_isTie_sharp` strictly
+subsumes this theorem, because its constant `5 * tau / 6` beats `5 * tau / 11`. -/
 theorem shareFloor_linear_of_isTie_sixThree (D : WeightedDesign 6 3) (htie : IsTie D)
-    (hprimitive : IsPrimitiveDesign D) {tau : ℝ} (h0 : 0 < tau)
+    {tau : ℝ} (h0 : 0 < tau)
     (hfloor : ∀ c : Fin 6, tau ≤ D.weight c) (p : Fin 6) :
     5 * tau / 11 ≤ 1 - atomShare D p :=
-  shareFloor_of_insideShareFloor_sixThree (fun t ht => by linarith)
-    insideShareFloor_sixThree_linear D htie hprimitive h0 hfloor p
+  weightFloor_le_one_sub_atomShare_sixThree D htie h0 hfloor p
 
 /-- **THE LEVERAGE CEILING OF A `(6,3)` TIE.**  The share floor caps every squared
 length at `(1 - 5 * tau / 11) / tau`.  So a weight floor bounds the whole design,
