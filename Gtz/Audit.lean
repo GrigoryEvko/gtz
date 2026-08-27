@@ -1620,6 +1620,7 @@ import Gtz.Wave.CoMinorFences
 import Gtz.Ties.FiveThreeMinorFamilies
 import Gtz.Ties.FiveThreeAnchoredKill
 import Gtz.Ties.RankTwoTripleGapSplit
+import Gtz.Wave.GenericKillHonestyGate
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -42508,3 +42509,10 @@ and the primitive tie package. -/
 #print axioms Gtz.pairBracket_eq_zero_trans
 #print axioms Gtz.fiveTwoTieTripleGapRegular_of_crossFlat_of_allHeavy
 #print axioms Gtz.no_pairAnchor_of_isTie_fiveThree_of_crossFlat_of_allHeavy
+
+-- THE HONESTY GATE.  The generic entry follows from the hinge outright, and
+-- under the selector the two are one statement.  The entry is not a smaller
+-- third sub-problem beside the two minor families.
+#print axioms Gtz.genericStratumClosedSixThree_of_hingeHoldsAtSize
+#print axioms Gtz.hingeHoldsAtSize_of_genericStratumClosed_of_selector
+#print axioms Gtz.genericStratumClosedSixThree_iff_hingeHoldsAtSize_of_selector

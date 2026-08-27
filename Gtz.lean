@@ -7097,3 +7097,6 @@ import Gtz.Wave.ShareWeightMinLabel
 -- target into heaviness and cross-pair flatness.
 import Gtz.Ties.RankTwoTripleGapSplit
 
+
+-- The honesty gate: under the selector the generic entry IS the hinge.
+import Gtz.Wave.GenericKillHonestyGate
