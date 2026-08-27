@@ -6987,9 +6987,40 @@ import Gtz.Design.ShareImage
 -- Stengle monoid must meet the live pair.
 import Gtz.Wave.AnchoredPositivstellensatz
 
+-- The census of zero weights in a closed anchored package.  The anchor forces
+-- the factor-one pair Gram law on the live pair, and a corank-one tie forces
+-- the factor-four law on every weighted pair, so no pair of tie atoms anchors
+-- a unit axis.  Consequences: at most two weights of a closed anchored package
+-- are zero, and a zero pair always meets the live pair.  Also the funding
+-- identity: the four `(4,3)` tie-law residuals of a `(6,3)` design sum to the
+-- weighted mass of the two marked labels.
+import Gtz.Wave.EscapeFamilyCensus
+
 -- The null row closed: the outside-null-mass floor meets its exact value, the
 -- residue reduces to four scalars, and the reduced row is DOMINATED by the two
 -- share caps, so no live-weight threshold comes out of it.  Also the bridge
 -- `bracketNormal = crossProduct` between the two cross-product towers, and two
 -- synonym repairs.
 import Gtz.Wave.NullRowClosed
+
+-- THE LIVE-PAIR FLOOR.  The audit of the anchored floors against the live-weight
+-- finding: the transverse floors sharpen off the blind label at slope 5/6, the
+-- null-mass family is share-cap spent, and the capped-minimiser class gains the
+-- live-pair floor clause.  The uncrossed live cap bounds each live weight against
+-- its own leverage excess, strictly beyond the share caps, and the live floor
+-- caps the live leverages with no Parseval floor.  The closed packages split into
+-- exactly two strata by the blind minor dichotomy, and the conjectured margin law
+-- reduces the anchored emptiness to the corner type.
+import Gtz.Design.KOneLivePairFloor
+
+-- The pair-minor target: the official statement of the selector as one
+-- positivity of the fifteen pair minors, with its two halves, the anchored
+-- reduction chain, and the count criterion.
+import Gtz.Wave.PairMinorTarget
+
+-- The first-order law at the corner boundary witness: the exact master
+-- identity with live-weight coefficients 2514/125 and 2136/125, the four
+-- positive semidefinite curvature forms, the neighborhood theorem that turns
+-- live mass above 11500 d^2 into a strict dominator, and the quadratic pinch
+-- on every closed anchored package near the witness.
+import Gtz.Wave.CornerBoundaryPerturbation

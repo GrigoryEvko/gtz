@@ -1606,7 +1606,11 @@ import Gtz.Design.BipartiteHubPrimitive
 import Gtz.Complex.ComplexCornerTie
 import Gtz.Design.ShareImage
 import Gtz.Wave.AnchoredPositivstellensatz
+import Gtz.Wave.EscapeFamilyCensus
 import Gtz.Wave.NullRowClosed
+import Gtz.Design.KOneLivePairFloor
+import Gtz.Wave.PairMinorTarget
+import Gtz.Wave.CornerBoundaryPerturbation
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -42075,6 +42079,31 @@ and the primitive tie package. -/
 #print axioms Gtz.stengleWeightSupport_meets_live
 #print axioms Gtz.not_isStengleWeightSupport_of_avoids_live
 
+-- THE CENSUS OF ZERO WEIGHTS IN A CLOSED ANCHORED PACKAGE.  The anchor forces the
+-- factor-one pair Gram law on the live pair.  A corank-one tie carries the
+-- factor-four law on every weighted pair, from the proportionality of two
+-- Parseval rows and the landed tie criterion.  So no pair of tie atoms anchors a
+-- unit axis.  The census: at most two weights of a closed anchored package are
+-- zero, and a zero pair always meets the live pair, in exactly the shape that
+-- `Gtz.anchoredPackageEmpty_of_liveWeightVanishes` consumes.  The funding
+-- identity prices the four `(4,3)` tie-law residuals of a `(6,3)` design by the
+-- weighted mass of the two marked labels.
+#print axioms Gtz.pair_anchor_gram_law
+#print axioms Gtz.closedAnchoredPackage_livePair_gram
+#print axioms Gtz.closedAnchoredPackage_livePair_reading_ne_zero
+#print axioms Gtz.corankOne_pair_defect_product
+#print axioms Gtz.corankOne_isTie_pair_gram
+#print axioms Gtz.fourThree_isTie_pair_gram
+#print axioms Gtz.corankOne_isTie_one_lt_leverage
+#print axioms Gtz.corankOne_isTie_no_pair_anchor
+#print axioms Gtz.closedAnchoredPackage_weight_mul_leverage_le_one
+#print axioms Gtz.closedAnchoredPackage_weight_lt_one
+#print axioms Gtz.closedAnchoredPackage_support_not_subset_triple
+#print axioms Gtz.closedAnchoredPackageSixThree_not_three_zeros
+#print axioms Gtz.closedAnchoredPackageSixThree_zero_pair_meets_live
+#print axioms Gtz.closedAnchoredPackageSixThree_liveWeight_eq_zero_of_two_zeros
+#print axioms Gtz.fourThree_residual_funding
+
 -- THE NULL ROW CLOSED.  The combination of the leverage floor with the exact
 -- outside null mass, the four-scalar reduction, and the verdict: the reduced
 -- row follows from the two share caps alone, so the null row cannot refuse a
@@ -42095,3 +42124,110 @@ and the primitive tie package. -/
 #print axioms Gtz.transverse_parseval_crossNormSq
 #print axioms Gtz.wedge_mul_one_sub_atomShare_le_outside_transverse_of_floor
 #print axioms Gtz.kOne_pair_weight_cap_of_sharp
+
+-- THE LIVE-PAIR FLOOR.  The off-blind sharpened transverse floors, the uncrossed
+-- live cap and its leverage-cap corollary, the live-pair floored class with its
+-- minimiser and its strengthened headline, the conjecture-shaped margin law with
+-- its wiring to the K1 half, the closed-package live-floor refutation wired to
+-- the anchored emptiness, the blind minor dichotomy with the two-strata
+-- classification, and the assembly that reduces the emptiness to the corner type.
+#print axioms Gtz.pairAnchor_wedge_nonneg
+#print axioms Gtz.anchored_outside_transverse_offBlindFloor
+#print axioms Gtz.anchored_bracket_cap_offBlindFloor
+#print axioms Gtz.kOne_live_excessShare_cap
+#print axioms Gtz.kOne_live_excessShare_lt_one
+#print axioms Gtz.kOne_liveFloor_leverage_cap
+#print axioms Gtz.livePairFloorSet
+#print axioms Gtz.isClosed_livePairFloorSet
+#print axioms Gtz.design_mem_livePairFloorSet
+#print axioms Gtz.not_mem_livePairFloorSet_of_liveWeight_eq_zero
+#print axioms Gtz.exists_isMinOn_kOneCappedSet_heavy_livePairFloor
+#print axioms Gtz.exists_admissible_constants_six_livePairFloor
+#print axioms Gtz.not_hasKOneDominator_sixThree_of_forall_livePairFloorClass_pos
+#print axioms Gtz.KOneLivePairMarginLinearSixThree
+#print axioms Gtz.not_hasKOneDominator_sixThree_of_kOneLivePairMarginLinear
+#print axioms Gtz.ClosedPackageLiveFloorRefutedSixThree
+#print axioms Gtz.anchoredPackageEmpty_of_closedPackageLiveFloorRefuted
+#print axioms Gtz.closedPackage_live_pairGapMinor_zero
+#print axioms Gtz.pairAnchor_readings_ne_zero_of_heavy
+#print axioms Gtz.closedPackage_liveReadings_ne_zero
+#print axioms Gtz.closedPackage_blind_minors_adjugate
+#print axioms Gtz.closedPackage_pairMinorTotal_nonneg
+#print axioms Gtz.closedPackage_blind_minors_nonneg
+#print axioms Gtz.closedPackage_blind_minor_dichotomy
+#print axioms Gtz.closedPackage_kOneType_or_cornerType
+#print axioms Gtz.closedPackage_kOneMargin_nonpos
+#print axioms Gtz.closedPackageCap
+#print axioms Gtz.leverage_le_closedPackageCap
+#print axioms Gtz.closedPackage_atom_ne_zero
+#print axioms Gtz.closedPackage_exists_separation
+#print axioms Gtz.closedPackage_mem_livePairFloor_class
+#print axioms Gtz.closedPackage_liveWeight_vanishes_of_marginLinear
+#print axioms Gtz.anchoredPackageEmpty_of_marginLinear_of_cornerType
+
+-- THE PAIR-MINOR TARGET.  The selector is one positivity statement on the
+-- fifteen pair minors of a primitive tie.  The two halves split exactly, the
+-- nonzero half alone reaches the cell, and the count criterion caps the
+-- anchored and corner dominators by the vanishing pairs.
+#print axioms Gtz.pairMinorPositiveSixThree_iff_nonneg_and_neZero
+#print axioms Gtz.anchoredPackageEmptySixThree_of_pairMinorNeZero
+#print axioms Gtz.genericDominatorSelectorSixThree_of_pairMinorNeZero
+#print axioms Gtz.gtzWeighted_six_three_of_pairMinorNeZero_of_generic
+#print axioms Gtz.anchoredStratumClosedSixThree_of_pairMinorNeZero
+#print axioms Gtz.exists_unitAnchor_of_pairGapMinor_eq_zero
+#print axioms Gtz.dotProduct_eq_zero_of_dominates_of_pairAnchor
+#print axioms Gtz.card_dominators_on_anchorPair_le_two
+#print axioms Gtz.anchoredCount_add_three_mul_cornerCount_le_two_mul_card
+#print axioms Gtz.hasGenericDominator_of_two_mul_card_vanishingMinorPairs_lt
+#print axioms Gtz.card_dominatingFamily_le_of_not_hasGenericDominator
+#print axioms Gtz.sum_adjugate_weightedTriple
+#print axioms Gtz.adjugate_weightedTriple_posSemidef
+#print axioms Gtz.exists_triple_adjugate_reading_ge_sixThree
+-- Gtz/Wave/CornerBoundaryPerturbation.lean: the first-order law at the corner
+-- boundary witness.  The master identity prices the two live weights at exactly
+-- 2514/125 and 2136/125, every correction term is an explicit product of two
+-- drifts, and the neighborhood theorem converts live mass above 11500 d^2 into
+-- a strict dominator with every constant explicit.
+#print axioms Gtz.cornerNull034_normSq
+#print axioms Gtz.cornerNull035_normSq
+#print axioms Gtz.cornerNull045_normSq
+#print axioms Gtz.cornerNull345_normSq
+#print axioms Gtz.cornerFloorGap_034_null
+#print axioms Gtz.cornerFloorGap_035_null
+#print axioms Gtz.cornerFloorGap_045_null
+#print axioms Gtz.cornerFloorGap_345_null
+#print axioms Gtz.multReading_expand
+#print axioms Gtz.cornerCurvature0_kernel
+#print axioms Gtz.cornerCurvature3_kernel
+#print axioms Gtz.cornerCurvature4_kernel
+#print axioms Gtz.cornerCurvature5_kernel
+#print axioms Gtz.cornerCurvature0_nonneg
+#print axioms Gtz.cornerCurvature3_nonneg
+#print axioms Gtz.cornerCurvature4_nonneg
+#print axioms Gtz.cornerCurvature5_nonneg
+#print axioms Gtz.multReading_cornerFloorAtom_zero
+#print axioms Gtz.multReading_cornerFloorAtom_one
+#print axioms Gtz.multReading_cornerFloorAtom_two
+#print axioms Gtz.multReading_cornerFloorAtom_three
+#print axioms Gtz.multReading_cornerFloorAtom_four
+#print axioms Gtz.multReading_cornerFloorAtom_five
+#print axioms Gtz.cornerSplit_zero
+#print axioms Gtz.cornerSplit_three
+#print axioms Gtz.cornerSplit_four
+#print axioms Gtz.cornerSplit_five
+#print axioms Gtz.nullReading_triple
+#print axioms Gtz.sum_weight_mul_multReading
+#print axioms Gtz.cornerBoundary_master_identity
+#print axioms Gtz.cornerFloorAtom_sq_le_four
+#print axioms Gtz.cornerBoundary_reading_floor
+#print axioms Gtz.posDef_of_null_reading_floor
+#print axioms Gtz.cornerGapQuad034
+#print axioms Gtz.cornerGapQuad035
+#print axioms Gtz.cornerGapQuad045
+#print axioms Gtz.cornerGapQuadFloor034
+#print axioms Gtz.cornerGapQuadFloor035
+#print axioms Gtz.cornerGapQuadFloor045
+#print axioms Gtz.cornerGapQuadFloor345
+#print axioms Gtz.exists_posDef_triple_near_cornerFloor
+#print axioms Gtz.closedAnchoredPackage_liveMass_lt_near_cornerFloor
+#print axioms Gtz.not_isTie_near_cornerFloor_of_liveMass
