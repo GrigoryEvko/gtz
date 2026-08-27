@@ -7174,3 +7174,12 @@ import Gtz.Wave.FourSetResolventCap
 -- partner law.  The fence instance: the coupler re-derives the strict
 -- dominator through the zero-tax pair, and the largest-readings pair fails.
 import Gtz.Wave.ShareWeightCoupler
+-- The weighted twenty-determinant identity and the forced capture: the
+-- exact zero of a dominator at a tie, the two Parseval readings of a
+-- squared pairing, the regrouping of the pair total and the triple total
+-- through the weighted label, the ordered pair-budget aggregate, the
+-- identity sum_T tau_T det(S_T - 1) = -2(L - 4) at every (6,3) design with
+-- its exact -28 evaluation at the uniform tie, and the forced capture: at a
+-- primitive (6,3) tie the two weak minor families force a dependent triple
+-- (a vanishing bracket), with no generic entry.
+import Gtz.Wave.WeightedDetCapture

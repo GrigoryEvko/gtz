@@ -1631,6 +1631,7 @@ import Gtz.Wave.DependencyConcentration
 import Gtz.Wave.ShareWeightPackageFence
 import Gtz.Wave.FourSetResolventCap
 import Gtz.Wave.ShareWeightCoupler
+import Gtz.Wave.WeightedDetCapture
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -42777,3 +42778,29 @@ and the primitive tie package. -/
 #print axioms Gtz.shareWeightFenceDesign_transverse_deficit
 #print axioms Gtz.shareWeightFenceDesign_coupler_fires
 #print axioms Gtz.shareWeightFenceDesign_lightPair_tripleGapDet
+
+-- Gtz/Wave/WeightedDetCapture.lean: the weighted twenty-determinant identity
+-- and the forced capture.  The exact zero of a dominator at a tie, the two
+-- Parseval readings of a squared pairing, the two regroupings that equate
+-- the pair total with the triple total through the weighted label, the pair
+-- doubling, the ordered pair row read by the landed pair budget, the ordered
+-- aggregate -4(L - 4), the identity sum_T tau_T det(S_T - 1) = -2(L - 4) at
+-- every (6,3) design, the exact -28 gate at the uniform tie, and the forced
+-- capture: at a primitive (6,3) tie the two weak minor families force a
+-- triple with vanishing bracket, through the support law, the exact zero,
+-- the identity, and the all-heavy floor.  No generic entry.
+#print axioms Gtz.gapDet_eq_zero_of_dominates_of_isTie
+#print axioms Gtz.sum_weight_mul_sq_pairing_right
+#print axioms Gtz.sum_weight_mul_sq_pairing_left
+#print axioms Gtz.tripleGapDet_diag_left
+#print axioms Gtz.tripleGapDet_diag_right
+#print axioms Gtz.sum_tripleWeight_mul_gapDet_regroup
+#print axioms Gtz.sum_pairCompl_weight_mul_gapDet_regroup
+#print axioms Gtz.two_mul_sum_pairCompl_weight_mul_gapDet
+#print axioms Gtz.pairCompl_weight_mul_gapDet_eq_pairBudget
+#print axioms Gtz.sum_ordered_pairBudget_sixThree
+#print axioms Gtz.sum_tripleWeight_mul_gapDet_sixThree
+#print axioms Gtz.sum_tripleWeight_mul_gapDet_uniformTieDesign
+#print axioms Gtz.exists_dependent_triple_of_supportLawAt
+#print axioms Gtz.exists_dependent_triple_of_supportLaw
+#print axioms Gtz.exists_dependent_of_pairMinorNonneg_of_coMinorNonneg
