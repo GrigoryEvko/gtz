@@ -6986,3 +6986,10 @@ import Gtz.Design.ShareImage
 -- Schmuedgen certificate exists at any degree, and the weight support of a
 -- Stengle monoid must meet the live pair.
 import Gtz.Wave.AnchoredPositivstellensatz
+
+-- The null row closed: the outside-null-mass floor meets its exact value, the
+-- residue reduces to four scalars, and the reduced row is DOMINATED by the two
+-- share caps, so no live-weight threshold comes out of it.  Also the bridge
+-- `bracketNormal = crossProduct` between the two cross-product towers, and two
+-- synonym repairs.
+import Gtz.Wave.NullRowClosed

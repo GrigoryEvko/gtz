@@ -86,8 +86,10 @@ THE SHARE DEFECT IS LINEAR IN THE SMALLEST WEIGHT.  The ratio
 `(1 - max share) / t_min` has minimum `0.150` over the 1025 near-ties.  Split by
 whether the largest-share label sits in EVERY dominator, the minimum is `2.88`
 when it does not and `0.150` when it does.  `Gtz.weightFloor_le_one_sub_atomShare_of_notMem`
-gives the constant one for the first branch.  The second branch is open, and
-`Gtz.InsideShareFloorSixThree` names it.
+gives the constant one for the first branch.  `Gtz.InsideShareFloorSixThree`
+names the second branch, and it is discharged twice: at `5 * tau / 11` by
+`Gtz.insideShareFloor_sixThree_linear` and at `5 * tau / 6` by
+`Gtz.insideShareFloor_sixThree_fiveSixths`.
 
 THE MARGIN.  Against a floor `wf` on the smallest weight, 384 restarts give a
 best generic margin of `0.501` at `wf = 0.05`, `0.208` at `0.02` and `0.0916` at
@@ -378,8 +380,10 @@ theorem three_le_card_shareDefect_of_isTie_sixThree (D : WeightedDesign 6 3)
 triple of a primitive `(6,3)` tie.
 
 `Gtz.weightFloor_le_one_sub_atomShare_of_notMem` already gives the identity
-function as a share floor for the labels outside.  Nothing in the campaign gives
-one for the labels inside, and the measured escape puts its spike there. -/
+function as a share floor for the labels outside.  The residual is discharged
+twice: at `5 * tau / 11` by `Gtz.insideShareFloor_sixThree_linear` and at
+`5 * tau / 6` by `Gtz.insideShareFloor_sixThree_fiveSixths`.  The measured
+escape puts its spike at the inside labels. -/
 def InsideShareFloorSixThree (bound : ℝ → ℝ) : Prop :=
   ∀ D : WeightedDesign 6 3, IsTie D → IsPrimitiveDesign D →
     ∀ C : Finset (Fin 6), C.card = 3 → Dominates D C →

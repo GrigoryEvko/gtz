@@ -1606,6 +1606,7 @@ import Gtz.Design.BipartiteHubPrimitive
 import Gtz.Complex.ComplexCornerTie
 import Gtz.Design.ShareImage
 import Gtz.Wave.AnchoredPositivstellensatz
+import Gtz.Wave.NullRowClosed
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -42073,3 +42074,24 @@ and the primitive tie package. -/
 #print axioms Gtz.IsStengleWeightSupportSixThree
 #print axioms Gtz.stengleWeightSupport_meets_live
 #print axioms Gtz.not_isStengleWeightSupport_of_avoids_live
+
+-- THE NULL ROW CLOSED.  The combination of the leverage floor with the exact
+-- outside null mass, the four-scalar reduction, and the verdict: the reduced
+-- row follows from the two share caps alone, so the null row cannot refuse a
+-- configuration that the share caps admit.  The corner baseline is exact at
+-- 962/625.  The bridge `bracketNormal = crossProduct` joins the two
+-- cross-product towers, and two synonym repairs close the cheap redundancies.
+#print axioms Gtz.anchored_null_row_closed
+#print axioms Gtz.anchored_null_row_leverage_weight
+#print axioms Gtz.nullRow_reduced_of_share_caps
+#print axioms Gtz.nullRow_reduced_ofAnyDesign
+#print axioms Gtz.anchored_null_row_strict_of_isTie
+#print axioms Gtz.anchored_null_row_slack_shareFloor
+#print axioms Gtz.cornerFloor_nullRow_baseline
+#print axioms Gtz.cornerFloor_nullRow_slack
+#print axioms Gtz.bracketNormal_eq_crossProduct
+#print axioms Gtz.crossNormSq_eq_crossProduct_dotProduct
+#print axioms Gtz.pairAnchor_crossNormSq
+#print axioms Gtz.transverse_parseval_crossNormSq
+#print axioms Gtz.wedge_mul_one_sub_atomShare_le_outside_transverse_of_floor
+#print axioms Gtz.kOne_pair_weight_cap_of_sharp

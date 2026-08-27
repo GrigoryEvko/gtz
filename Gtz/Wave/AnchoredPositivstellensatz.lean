@@ -95,8 +95,9 @@ and the triple `{x, y, z}` dominates exactly when
 `(|p|^2 - 1)(|u|^2 - 1) >= (p . u)^2`.  All-heaviness at the live pair is exactly
 `|u|^2 > 1`.
 
-THE PARAMETER COUNT IS TWELVE, NOT ELEVEN.  The docstring of
-`Gtz.Wave.AnchoredStratumAttack` records eleven free parameters.  The ambient
+THE PARAMETER COUNT IS TWELVE, NOT ELEVEN.  An earlier lane record gave eleven
+free parameters.  The docstring of `Gtz.Wave.AnchoredStratumAttack` records
+twelve, with this derivation.  The ambient
 space has 27 coordinates, 18 for the atoms, 6 for the weights and 3 for the axis.
 The twelve defining equations are Parseval (6), the weight sum (1), the unit axis
 (1), the blind reading (1) and the anchor (3).  The Jacobian of those twelve

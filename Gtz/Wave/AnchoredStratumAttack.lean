@@ -91,6 +91,15 @@ normal form of every anchored dominator configuration at `(6,3)`:  Parseval hold
 by construction, the weights are positive and sum to one, and the triple `{0,1,2}`
 weakly dominates with the plane block of its gap positive semidefinite.
 
+THE CHART HAS TWELVE FREE PARAMETERS.  The ambient space has 27 coordinates: 18
+for the atoms, 6 for the weights and 3 for the axis.  The twelve defining
+equations are Parseval (6), the weight sum (1), the unit axis (1), the blind
+reading (1) and the anchor (3), and their Jacobian has exact-rational rank
+twelve at an all-heavy dominating anchored point.  The solution manifold has
+dimension 15, and the `O(3)` gauge removes three.  Twelve remain.  Two agents
+derived the count independently, and `Gtz.Wave.AnchoredPositivstellensatz`
+records the derivation.
+
 `scratchpad/k1anchor/check.jl`, 1517 random configurations.  The identity of Part
 3 holds to `1.3e-74`, which is the working precision.  The three floors hold at
 every configuration, with least slack `1.3e-2` for Part 3 and `4.9e-2` for Part 1.

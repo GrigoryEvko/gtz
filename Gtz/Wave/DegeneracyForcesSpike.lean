@@ -109,7 +109,12 @@ theorem anchored_outside_transverse_identity (D : WeightedDesign m 3)
   linear_combination hpar
 
 /-- **THE SHARE DEFECT OF THE BLIND ATOM IS AT MOST THE OUTSIDE TRANSVERSE MASS.**
-The coupling term of the identity is nonnegative, so it may be dropped. -/
+The coupling term of the identity is nonnegative, so it may be dropped.
+
+REDUNDANT WITH THE LANDED FLOOR.  The conclusion is identical to
+`Gtz.anchored_outside_transverse_floor`, and the blind reading `hax` goes
+unused there.  `Gtz.wedge_mul_one_sub_atomShare_le_outside_transverse_of_floor`
+derives this statement from that floor in one application. -/
 theorem wedge_mul_one_sub_atomShare_le_outside_transverse (D : WeightedDesign m 3)
     {x y z : Fin m} (hxy : x ≠ y) (hxz : x ≠ z) (hyz : y ≠ z)
     {w : Fin 3 → ℝ} (hunit : w ⬝ᵥ w = 1) (hax : D.atom x ⬝ᵥ w = 0)
