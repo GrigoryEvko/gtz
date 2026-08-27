@@ -1605,6 +1605,7 @@ import Gtz.Wave.CornerSparseTriple
 import Gtz.Design.BipartiteHubPrimitive
 import Gtz.Complex.ComplexCornerTie
 import Gtz.Design.ShareImage
+import Gtz.Wave.AnchoredPositivstellensatz
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -42044,3 +42045,31 @@ and the primitive tie package. -/
 #print axioms Gtz.hingeShareRealDesign_atomShare
 #print axioms Gtz.hingeShareRealDesign_atomShare_five
 #print axioms Gtz.exists_real_design_with_complexWitness_shares
+
+-- THE ANCHORED PACKAGE IS A CLOSED SYSTEM, AND ITS CERTIFICATE OBSTRUCTION.  The
+-- relaxation moves one clause, `0 < weight c`, and the equivalence is exact.  The
+-- closed system is inhabited at the weight-boundary witness, whose live pair is
+-- exactly its pair of zero weights.  An inhabited closed system has no emptiness
+-- certificate of any kind, so the Putinar half and the Schmuedgen half die at
+-- every degree.  Every leverage excess and every pair separation is strictly
+-- positive at the witness, so the weight support of a Stengle monoid must meet
+-- the live pair.
+#print axioms Gtz.ClosedAnchoredPackageSixThree
+#print axioms Gtz.ClosedAnchoredPackageSixThree.triple_card
+#print axioms Gtz.anchoredPackageEmpty_of_weightVanishes
+#print axioms Gtz.anchoredPackageEmpty_of_liveWeightVanishes
+#print axioms Gtz.weightVanishes_of_anchoredPackageEmpty
+#print axioms Gtz.anchoredPackageEmptySixThree_iff_weightVanishes
+#print axioms Gtz.cornerFloorBlindAxis_unit
+#print axioms Gtz.cornerFloor_blindReading
+#print axioms Gtz.cornerFloor_anchor
+#print axioms Gtz.cornerFloor_dominates_triple
+#print axioms Gtz.cornerFloorPackage
+#print axioms Gtz.closedAnchoredPackageSixThree_inhabited
+#print axioms Gtz.cornerFloorPackage_liveWeight_eq_zero
+#print axioms Gtz.cornerFloorPackage_weight_pos_of_not_live
+#print axioms Gtz.cornerFloorPackage_leverageExcess_pos
+#print axioms Gtz.cornerFloorPackage_not_parallel
+#print axioms Gtz.IsStengleWeightSupportSixThree
+#print axioms Gtz.stengleWeightSupport_meets_live
+#print axioms Gtz.not_isStengleWeightSupport_of_avoids_live

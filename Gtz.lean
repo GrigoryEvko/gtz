@@ -6978,3 +6978,11 @@ import Gtz.Complex.ComplexCornerTie
 -- the two REAL designs that carry the share vectors of the two complex refuting
 -- witnesses.  The share vector is field-blind.
 import Gtz.Design.ShareImage
+
+-- The anchored package read as a semialgebraic system.  The target is EQUIVALENT
+-- to a closed sentence: every closed anchored package carries a weight equal to
+-- zero.  That closed system is INHABITED, at the landed weight-boundary witness,
+-- whose live pair is exactly its pair of zero weights.  So no Putinar and no
+-- Schmuedgen certificate exists at any degree, and the weight support of a
+-- Stengle monoid must meet the live pair.
+import Gtz.Wave.AnchoredPositivstellensatz
