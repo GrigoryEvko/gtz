@@ -7092,3 +7092,8 @@ import Gtz.Ties.FiveThreeAnchoredKill
 
 -- The share-weight law at a minimum-weight label, from the five-set share law.
 import Gtz.Wave.ShareWeightMinLabel
+
+-- The rank-two triple gap identity, and the split of the (5,2) regularity
+-- target into heaviness and cross-pair flatness.
+import Gtz.Ties.RankTwoTripleGapSplit
+

@@ -1619,6 +1619,7 @@ import Gtz.Wave.MixedPolyClosedForm
 import Gtz.Wave.CoMinorFences
 import Gtz.Ties.FiveThreeMinorFamilies
 import Gtz.Ties.FiveThreeAnchoredKill
+import Gtz.Ties.RankTwoTripleGapSplit
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -42497,3 +42498,13 @@ and the primitive tie package. -/
 -- the law away from a minimal label.  The minimal label is free.
 #print axioms Gtz.atomShare_add_weight_lt_one_of_forall_weight_le
 #print axioms Gtz.exists_atomShare_add_weight_lt_one
+
+-- The rank-two split of the (5,2) regularity target.  The triple gap identity
+-- is unconditional, the tie half of the flatness residual is landed, and the
+-- two named residuals give the regularity target and the anchored kill.
+#print axioms Gtz.subsetSum_triple_of_ne
+#print axioms Gtz.det_tripleGap_eq_sum_pairGapForm_rankTwo
+#print axioms Gtz.pairGapForm_nonpos_of_isTie_of_one_lt_leverage
+#print axioms Gtz.pairBracket_eq_zero_trans
+#print axioms Gtz.fiveTwoTieTripleGapRegular_of_crossFlat_of_allHeavy
+#print axioms Gtz.no_pairAnchor_of_isTie_fiveThree_of_crossFlat_of_allHeavy
