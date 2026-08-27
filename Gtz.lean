@@ -7025,6 +7025,13 @@ import Gtz.Wave.PairMinorTarget
 -- on every closed anchored package near the witness.
 import Gtz.Wave.CornerBoundaryPerturbation
 
+-- The parametric multiplier law of the escape family: at every (4,3) tie base,
+-- the null vectors, the alpha weights, the multiplier form, and the curvature
+-- forms of the corner engine in closed form, with the curvature PSD certificate
+-- as a chart law, the parametric master identity, the corner bridge at scale
+-- ten, the parametric reading floor, and the named collar target.
+import Gtz.Wave.CollarMultiplierLaw
+
 -- The pair defect law: from Parseval alone, each label pair obeys
 -- t_c t_d (g_c . g_d)^2 <= (1 - s_c)(1 - s_d), and the equality case puts the
 -- other atoms on one plane.  At a primitive (6,3) tie the coplanar cap makes

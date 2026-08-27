@@ -1611,6 +1611,7 @@ import Gtz.Wave.NullRowClosed
 import Gtz.Design.KOneLivePairFloor
 import Gtz.Wave.PairMinorTarget
 import Gtz.Wave.CornerBoundaryPerturbation
+import Gtz.Wave.CollarMultiplierLaw
 import Gtz.Wave.PairDefectLaw
 import Gtz.Wave.SupportLawChain
 import Gtz.Wave.MixedPolyClosedForm
@@ -42426,3 +42427,66 @@ and the primitive tie package. -/
 #print axioms Gtz.pickedFiveDesign
 #print axioms Gtz.closedPackage_liveWeight_eq_zero_of_zero_weight
 #print axioms Gtz.closedPackage_zero_pattern_of_regular
+
+-- Gtz/Wave/CollarMultiplierLaw.lean: the parametric multiplier law of the
+-- escape family.  At every (4,3) tie base the corner engine is a closed form:
+-- null vectors n_e = m - nu_e g_e, alpha weights t_e, multiplier form with
+-- trace 3 and support readings 3, curvature forms (1-t)W - t n n^T that are
+-- PSD by one weighted Cauchy-Schwarz, the parametric master identity, the
+-- corner bridge at scale ten, the parametric reading floor, and the collar
+-- target with its measured gap named.
+#print axioms Gtz.collar_t_pos
+#print axioms Gtz.collar_t_lt_one
+#print axioms Gtz.collar_spine_atom
+#print axioms Gtz.collar_null_atom
+#print axioms Gtz.collar_null_self
+#print axioms Gtz.collarNull_isNull
+#print axioms Gtz.collarMultiplier_reading
+#print axioms Gtz.collar_q
+#print axioms Gtz.collarMultiplier_reading_centered
+#print axioms Gtz.collarMultiplier_reading_nonneg
+#print axioms Gtz.collarMultiplier_mulVec_atom
+#print axioms Gtz.collarMultiplier_atom_reading
+#print axioms Gtz.collarMultiplier_trace
+#print axioms Gtz.collarMultiplier_transpose
+#print axioms Gtz.collarCurvature_reading
+#print axioms Gtz.collarCurvature_mulVec_atom
+#print axioms Gtz.collarCurvature_transpose
+#print axioms Gtz.collarCurvature_reading_drift
+#print axioms Gtz.collarCurvature_reading_nonneg
+#print axioms Gtz.collar_null_sq_sum
+#print axioms Gtz.collar_split
+#print axioms Gtz.collar_null_normSq_sum
+#print axioms Gtz.parseval_reading_sum_trace
+#print axioms Gtz.collar_master_identity
+#print axioms Gtz.cornerSupportLabel_zero
+#print axioms Gtz.cornerSupportLabel_one
+#print axioms Gtz.cornerSupportLabel_two
+#print axioms Gtz.cornerSupportLabel_three
+#print axioms Gtz.cornerCollarAtom_zero
+#print axioms Gtz.cornerCollarAtom_one
+#print axioms Gtz.cornerCollarAtom_two
+#print axioms Gtz.cornerCollarAtom_three
+#print axioms Gtz.cornerCollarWeight_zero
+#print axioms Gtz.cornerCollarWeight_one
+#print axioms Gtz.cornerCollarWeight_two
+#print axioms Gtz.cornerCollarWeight_three
+#print axioms Gtz.cornerCollar_sum
+#print axioms Gtz.cornerCollar_nu_ne
+#print axioms Gtz.cornerCollar_tie
+#print axioms Gtz.cornerCollar_gram
+#print axioms Gtz.cornerCollar_lev
+#print axioms Gtz.cornerCollar_dep
+#print axioms Gtz.cornerCollar_null_zero
+#print axioms Gtz.cornerCollar_null_one
+#print axioms Gtz.cornerCollar_null_two
+#print axioms Gtz.cornerCollar_null_three
+#print axioms Gtz.cornerCollar_multiplier_reading
+#print axioms Gtz.cornerCollar_curvature_zero
+#print axioms Gtz.cornerCollar_curvature_one
+#print axioms Gtz.cornerCollar_curvature_two
+#print axioms Gtz.cornerCollar_curvature_three
+#print axioms Gtz.cornerBoundary_master_identity_of_collar
+#print axioms Gtz.collar_reading_floor
+#print axioms Gtz.cornerFloorPackage_isEscapeMember
+#print axioms Gtz.escapeCollar_at_cornerFloorPackage
