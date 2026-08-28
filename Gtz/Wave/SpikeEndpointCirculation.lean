@@ -126,4 +126,106 @@ theorem shadowCirculation_costSlope
   field_simp
   linear_combination -leftShadow * rightShadow * hkernel
 
+/-! ## The proportional-inside boundary -/
+
+/-- **THE NESTED-PAIR MIXED COST, NONSTRICT FORM.**  On the face where two
+normalized inside vectors are proportional with squared ratio `ratioSq`, the
+constant mixture of the two nonsingular pairs has the same side cost
+`sideMoment / (1 + ratioSq)` on both proportional slots and the third cost
+`thirdMoment`.  If the two aggregate cone readings bound those costs by one,
+every positive-weighted first-order cost is at most one. -/
+theorem nestedPair_weighted_mixedCost_le_one
+    (alphaLeft alphaRight alphaThird ratioSq sideMoment thirdMoment : ℝ)
+    (hratio : 0 ≤ ratioSq)
+    (halphaLeft : 0 ≤ alphaLeft) (halphaRight : 0 ≤ alphaRight)
+    (halphaThird : 0 ≤ alphaThird)
+    (halphaSum : alphaLeft + alphaRight + alphaThird = 1)
+    (hside : sideMoment ≤ 1 + ratioSq) (hthird : thirdMoment ≤ 1) :
+    (alphaLeft + alphaRight) * (sideMoment / (1 + ratioSq))
+        + alphaThird * thirdMoment ≤ 1 := by
+  have hden : 0 < 1 + ratioSq := by linarith
+  have hsideRatio : sideMoment / (1 + ratioSq) ≤ 1 := by
+    rw [div_le_iff₀ hden]
+    linarith
+  have hleftRight : 0 ≤ alphaLeft + alphaRight :=
+    add_nonneg halphaLeft halphaRight
+  have hsideTerm := mul_le_mul_of_nonneg_left hsideRatio hleftRight
+  have hthirdTerm := mul_le_mul_of_nonneg_left hthird halphaThird
+  nlinarith
+
+/-- **THE NESTED FACE IS STRICT OFF THE DOUBLE-EQUALITY LOCUS.**  With all
+three spike shares positive, strictness of either aggregate cone reading makes
+the mixed first-order cost strictly below one.  Thus the proportional-inside
+face reduces to the simultaneous equalities
+`sideMoment = 1 + ratioSq` and `thirdMoment = 1`. -/
+theorem nestedPair_weighted_mixedCost_lt_one
+    (alphaLeft alphaRight alphaThird ratioSq sideMoment thirdMoment : ℝ)
+    (hratio : 0 ≤ ratioSq)
+    (halphaLeft : 0 < alphaLeft) (halphaRight : 0 < alphaRight)
+    (halphaThird : 0 < alphaThird)
+    (halphaSum : alphaLeft + alphaRight + alphaThird = 1)
+    (hside : sideMoment ≤ 1 + ratioSq) (hthird : thirdMoment ≤ 1)
+    (hstrict : sideMoment < 1 + ratioSq ∨ thirdMoment < 1) :
+    (alphaLeft + alphaRight) * (sideMoment / (1 + ratioSq))
+        + alphaThird * thirdMoment < 1 := by
+  have hden : 0 < 1 + ratioSq := by linarith
+  have hleftRight : 0 < alphaLeft + alphaRight := by linarith
+  have hsideRatio : sideMoment / (1 + ratioSq) ≤ 1 := by
+    rw [div_le_iff₀ hden]
+    linarith
+  rcases hstrict with hsideStrict | hthirdStrict
+  · have hsideRatioStrict : sideMoment / (1 + ratioSq) < 1 := by
+      rw [div_lt_iff₀ hden]
+      linarith
+    have hsideGap : 0 < (alphaLeft + alphaRight)
+        * (1 - sideMoment / (1 + ratioSq)) :=
+      mul_pos hleftRight (sub_pos.mpr hsideRatioStrict)
+    have hthirdTerm := mul_le_mul_of_nonneg_left hthird halphaThird.le
+    nlinarith
+  · have hthirdGap : 0 < alphaThird * (1 - thirdMoment) :=
+      mul_pos halphaThird (sub_pos.mpr hthirdStrict)
+    have hsideTerm := mul_le_mul_of_nonneg_left hsideRatio hleftRight.le
+    nlinarith
+
+/-! ## The double-equality chart -/
+
+/-- The outside triple gap in the canonical chart of the nested-pair
+double-equality locus.  Here `R = 1 + rho^2`, the two centered coordinate rows
+have levels `u` and `v`, and `denom = 4R - u^2 v^2` is the positive plane
+metric determinant. -/
+noncomputable def nestedPairOutsideGap (u v R : ℝ) : Matrix (Fin 3) (Fin 3) ℝ :=
+  let denom := 4 * R - u ^ 2 * v ^ 2
+  !![2 * R / (u ^ 2 * denom), R / denom, (2 * R + v ^ 2) / denom;
+     R / denom, 2 * R ^ 2 / (v ^ 2 * denom), R * (u ^ 2 + 2) / denom;
+     (2 * R + v ^ 2) / denom, R * (u ^ 2 + 2) / denom,
+       2 * (R * u ^ 2 + u ^ 2 * v ^ 2 + v ^ 2) / denom]
+
+/-- **THE NESTED DOUBLE EQUALITY LANDS ON THE OUTSIDE DOMINATOR FACE.**
+The canonical outside gap has determinant zero identically.  Thus the only
+branch not made strict by `nestedPair_weighted_mixedCost_lt_one` is not a new
+interior residue: it lies on `det X_out = 0`. -/
+theorem nestedPairOutsideGap_det_eq_zero (u v R : ℝ)
+    (hu : u ≠ 0) (hv : v ≠ 0) :
+    (nestedPairOutsideGap u v R).det = 0 := by
+  simp [nestedPairOutsideGap, Matrix.det_fin_three]
+  field_simp
+  ring
+
+/-- The three outside pair minors on the nested double-equality chart are
+strictly positive whenever the metric determinant and the scale `R` are
+positive.  These are the exact three rational values obtained before the
+outside triple determinant collapses to zero. -/
+theorem nestedPair_doubleEquality_pairMinor_pos (u v R : ℝ)
+    (hu : u ≠ 0) (hv : v ≠ 0) (hR : 0 < R)
+    (hdenom : 0 < 4 * R - u ^ 2 * v ^ 2) :
+    0 < R ^ 2 / (u ^ 2 * v ^ 2 * (4 * R - u ^ 2 * v ^ 2))
+      ∧ 0 < v ^ 2 / (u ^ 2 * (4 * R - u ^ 2 * v ^ 2))
+      ∧ 0 < R ^ 2 * u ^ 2 / (v ^ 2 * (4 * R - u ^ 2 * v ^ 2)) := by
+  have huSq : 0 < u ^ 2 := sq_pos_of_ne_zero hu
+  have hvSq : 0 < v ^ 2 := sq_pos_of_ne_zero hv
+  have hRSq : 0 < R ^ 2 := sq_pos_of_pos hR
+  constructor
+  · positivity
+  constructor <;> positivity
+
 end Gtz

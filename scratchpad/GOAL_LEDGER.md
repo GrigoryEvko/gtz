@@ -32,6 +32,14 @@ primitive `(6,3)` tie.
   `shadowCirculation_pairLift_balance_zero`, and
   `shadowCirculation_costSlope`. Full gate green at 10,314 jobs; all six pins
   show exactly `[propext, Classical.choice, Quot.sound]`.
+- [K] The same module now also lands
+  `nestedPair_weighted_mixedCost_le_one`,
+  `nestedPair_weighted_mixedCost_lt_one`,
+  `nestedPairOutsideGap_det_eq_zero`, and
+  `nestedPair_doubleEquality_pairMinor_pos`.  The proportional-inside mixed
+  cost is strict off its double-equality locus; on that locus the canonical
+  outside gap has determinant zero while all three outside pair-minor formulas
+  are positive.
 - [H] Canonical limit: after outside sign normalization,
   `sum p_d k_d = 0`, `B = sum p_d k_d k_d^T`, `A + B = I_2`, and the outside
   whitening is the canonical weighted simplex.
@@ -72,10 +80,19 @@ primitive `(6,3)` tie.
 - [M] Searches for the full `Phi` criterion found no interior value at or
   above one; records approach one only toward degenerate faces. This is not a
   proof of the endpoint inequality.
+- [M] Full endpoint-minimax falsification run at floor `1e-5`: 38 starts,
+  15 strictly feasible after two-phase search.  Best records were about
+  `0.9711` (bijective), `0.9478` (`2+1`), and `0.9769` (`3-to-1`).  Every
+  record approached `p_d = 0`, `D_ij = 0`, or `Delta_id = 0`; no value at or
+  above one was found.  Script: `scratchpad/spike_endpoint_search.py`.
 
 ## Boundary residuals
 
-- [C] `D_ij -> 0`: nested inside spike / proportional normalized shadows.
+- [H] `D_ij -> 0`: writing the proportional pair as `s_2 = rho s_1`, the
+  two nonsingular pair choices give costs
+  `X/(1+rho^2), X/(1+rho^2), Y`.  The aggregate cone laws bound all three by
+  one, strictly unless `X = 1+rho^2` and `Y = 1`.  The double equality has the
+  canonical chart landed above and lies on `det X_out = 0`.
 - [C] `p_d -> 0`: outside satellite face.
 - [C] `alpha_i -> 0`: changed asymptotic scaling, despite the alpha-free
   normalized LP.
@@ -100,9 +117,8 @@ primitive `(6,3)` tie.
 
 ## Next action
 
-Falsify or certify the endpoint coupling inequality over the full strict
-canonical feasible set, split by the three shadow sign classes. Use the exact
-endpoint construction rather than an alpha grid. If it survives, clear the
-three endpoint cost inequalities into the shadow variables and land only the
-algebraic circulation/endpoint deltas under `Gtz/Wave/`; then treat the
-`D_ij = 0` and `p_d = 0` faces separately.
+Attack the `det X_out = 0` outside-dominator face reached by the nested-pair
+double equality.  Search the tree first for an existing disjoint-coexistence
+or bad-triangle consumer.  In parallel, keep the exact endpoint construction
+as the interior certificate and treat the remaining `p_d = 0` satellite face;
+do not return to PFL, determinant-sign, or constant-mixture bounds.

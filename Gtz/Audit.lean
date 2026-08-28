@@ -43029,3 +43029,7 @@ and the primitive tie package. -/
 #print axioms Gtz.shadowCirculation_column_sum_zero
 #print axioms Gtz.shadowCirculation_pairLift_balance_zero
 #print axioms Gtz.shadowCirculation_costSlope
+#print axioms Gtz.nestedPair_weighted_mixedCost_le_one
+#print axioms Gtz.nestedPair_weighted_mixedCost_lt_one
+#print axioms Gtz.nestedPairOutsideGap_det_eq_zero
+#print axioms Gtz.nestedPair_doubleEquality_pairMinor_pos
