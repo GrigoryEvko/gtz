@@ -28,6 +28,7 @@ strictly positive.  This module lands that corrected final interface.
 import Gtz.Wave.DisjointWeightTrace
 import Gtz.Wave.VeroneseWeightElimination
 import Gtz.Wave.TieStratumClassification
+import Gtz.Wave.ShareRigidity
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -87,5 +88,66 @@ theorem false_of_cramerWeightProduct_nonpos_of_isPrimitiveDesign_of_isTie
     False := by
   linarith [det_mul_veroneseWeightMinor_pos_of_isPrimitiveDesign_of_isTie
     D hprimitive htie label]
+
+/-! ## The same target in Gram-only polynomial vocabulary -/
+
+/-- **THE CRAMER PRODUCT IS ONE ADJUGATE ROW OF THE SQUARED GRAM.**
+The squared-pairing grid sends the weight vector to the leverage vector.
+Multiplying by its adjugate and using
+`det(squaredPairingGrid) = 8 * det(veroneseGrid)^2` gives
+
+`8 * det V * Delta_i = (adj(G∘G) * leverage)_i`.
+
+No stress-freeness or invertibility is needed; this is a polynomial identity
+at every `(6,3)` design. -/
+theorem eight_mul_cramerWeightProduct_eq_squaredPairingAdjugate_leverage
+    (D : WeightedDesign 6 3) (label : Fin 6) :
+    8 * ((veroneseGrid D.atom).det * veroneseWeightMinor D.atom label)
+      = ((squaredPairingGrid D.atom).adjugate
+          *ᵥ (fun other => leverageOf (D.atom other))) label := by
+  have hsystem := squaredPairingGrid_mulVec_weight D
+  have hcramer := weight_mul_det_veroneseGrid D label
+  have hdet := det_squaredPairingGrid D.atom
+  calc
+    8 * ((veroneseGrid D.atom).det * veroneseWeightMinor D.atom label)
+        = 8 * ((veroneseGrid D.atom).det ^ 2 * D.weight label) := by
+          rw [← hcramer]
+          ring
+    _ = (squaredPairingGrid D.atom).det * D.weight label := by
+          rw [hdet]
+          ring
+    _ = (((squaredPairingGrid D.atom).det
+          • (1 : Matrix (Fin 6) (Fin 6) ℝ)) *ᵥ D.weight) label := by
+          simp [Matrix.smul_mulVec]
+    _ = (((squaredPairingGrid D.atom).adjugate * squaredPairingGrid D.atom)
+          *ᵥ D.weight) label := by
+          rw [Matrix.adjugate_mul]
+    _ = ((squaredPairingGrid D.atom).adjugate
+          *ᵥ (squaredPairingGrid D.atom *ᵥ D.weight)) label := by
+          rw [Matrix.mulVec_mulVec]
+    _ = ((squaredPairingGrid D.atom).adjugate
+          *ᵥ (fun other => leverageOf (D.atom other))) label := by
+          rw [hsystem]
+
+/-- **THE CRAMER-SIGN TARGET IS A GRAM-ONLY ADJUGATE-ROW SIGN.** -/
+theorem cramerWeightProduct_nonpos_iff_squaredPairingAdjugate_leverage_nonpos
+    (D : WeightedDesign 6 3) (label : Fin 6) :
+    (veroneseGrid D.atom).det * veroneseWeightMinor D.atom label ≤ 0
+      ↔ ((squaredPairingGrid D.atom).adjugate
+          *ᵥ (fun other => leverageOf (D.atom other))) label ≤ 0 := by
+  have hidentity := eight_mul_cramerWeightProduct_eq_squaredPairingAdjugate_leverage
+    D label
+  constructor <;> intro hsign <;> nlinarith
+
+/-- **THE GRAM-ONLY CRAMER-SIGN CONSUMER AT A PRIMITIVE TIE.** -/
+theorem false_of_squaredPairingAdjugate_leverage_nonpos_of_isPrimitiveDesign_of_isTie
+    (D : WeightedDesign 6 3) (hprimitive : IsPrimitiveDesign D) (htie : IsTie D)
+    (label : Fin 6)
+    (hnonpos : ((squaredPairingGrid D.atom).adjugate
+      *ᵥ (fun other => leverageOf (D.atom other))) label ≤ 0) : False := by
+  apply false_of_cramerWeightProduct_nonpos_of_isPrimitiveDesign_of_isTie
+    D hprimitive htie label
+  exact (cramerWeightProduct_nonpos_iff_squaredPairingAdjugate_leverage_nonpos
+    D label).mpr hnonpos
 
 end Gtz

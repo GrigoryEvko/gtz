@@ -127,14 +127,21 @@ primitive `(6,3)` tie.
   `sq_det_veroneseGrid_mul_isolator_subsetGap_pairing_eq`,
   `isolator_subsetGap_pairing_nonneg_iff_cramerWeightProduct_nonpos`,
   `det_mul_veroneseWeightMinor_pos_of_isPrimitiveDesign_of_isTie`, and
-  `false_of_cramerWeightProduct_nonpos_of_isPrimitiveDesign_of_isTie`.  For the
+  `false_of_cramerWeightProduct_nonpos_of_isPrimitiveDesign_of_isTie`,
+  `eight_mul_cramerWeightProduct_eq_squaredPairingAdjugate_leverage`,
+  `cramerWeightProduct_nonpos_iff_squaredPairingAdjugate_leverage_nonpos`, and
+  `false_of_squaredPairingAdjugate_leverage_nonpos_of_isPrimitiveDesign_of_isTie`.
+  For the
   unique isolator of an outside label,
   `(det V)^2 * tr(F_i(S_C-I)) = -det V * Delta_i`, where `V` is the Veronese
   grid and `Delta_i` its atom-only Cramer weight minor.  Off the conic locus,
   nonnegative isolator pairing is exactly a nonpositive Cramer product.  At a
   primitive tie every product is strictly positive, so the corrected final
   interface is: force `det V * Delta_i <= 0` for one label from the refusal
-  geometry.  Full gate green at 10,319 jobs and all four pins show exactly
+  geometry.  The same target is Gram-only:
+  `8 * det V * Delta_i = (adj(squaredPairingGrid) * leverage)_i`; hence it is
+  enough to force one component of this explicit adjugate row nonpositive.
+  Full gate green at 10,319 jobs and all seven pins show exactly
   `[propext, Classical.choice, Quot.sound]`.
 - [H] Canonical limit: after outside sign normalization,
   `sum p_d k_d = 0`, `B = sum p_d k_d k_d^T`, `A + B = I_2`, and the outside
@@ -218,7 +225,8 @@ primitive `(6,3)` tie.
   proof must choose the cost-decreasing direction from the configuration.
 - [M] On the same witness the atom-only Cramer products are all positive
   (minimum `4990.48...`, scale-dependent) and the new polynomial
-  isolator/Cramer bridge holds to `4.0e-87`.
+  isolator/Cramer bridge holds to `4.0e-87`; the Gram-only adjugate-row identity
+  holds to `4.8e-86`.
 - [M] Joint 18-determinant epigraph mode in
   `scratchpad/disjoint_chart_search.py` keeps every mixed determinant
   separately.  On compact slices `(weight,pair,enemy floors) =
@@ -267,6 +275,8 @@ primitive `(6,3)` tie.
   `false_of_cramerWeightProduct_nonpos_of_isPrimitiveDesign_of_isTie`; the
   missing theorem has the concrete polynomial conclusion
   `exists i, det(veroneseGrid atoms) * veroneseWeightMinor atoms i <= 0`.
+  Equivalently, by the landed Gram bridge, it is enough to prove
+  `exists i, (adj(squaredPairingGrid atoms) * leverage)_i <= 0`.
 - [H] Null-plane cancellation shape: the corank-one wedge balance supplies the
   exact common equality on the dominator's two-dimensional range.  It cannot
   reverse the isolator sign by itself (the balance is unconditional whereas
@@ -311,11 +321,12 @@ primitive `(6,3)` tie.
 ## Next action
 
 Finish the transportation endpoint reduction on the disjoint `3 x 3` swap
-grid with the atom-only target now fixed.  Show that any nonnegative joint
+grid with the Gram-only target now fixed.  Show that any nonnegative joint
 multiplier with the cancellation marginals can be moved, without increasing
 cost, to a bipartite-forest support of at most five edges; enumerate the forest
 types up to `S_3 x S_3`, and test which endpoint formula yields
-`det(veroneseGrid atoms) * veroneseWeightMinor atoms i <= 0` for some label.
+`(adj(squaredPairingGrid atoms) * leverage)_i <= 0` for some label (equivalently
+`det(veroneseGrid atoms) * veroneseWeightMinor atoms i <= 0`).
 The equality case must be handed to the two-satellite/zero-weight collar locus,
 where the Cramer product vanishes, rather than treated as an interior margin.
 If the endpoint formulas merely reproduce that collar wall, switch foreground
