@@ -43054,6 +43054,12 @@ and the primitive tie package. -/
 
 -- Gtz/Wave/CorankOneSignedWedge.lean: the exact signed-wedge conservation law
 -- at every unit-null subset gap, together with its null-plane balance.
+#print axioms Gtz.det_add_sub_atomMatrix_of_unitNull
+#print axioms Gtz.secondInvariant_mul_addedReading_sq_le_of_unitNull_swapDet_nonpos
+#print axioms Gtz.sum_mul_swapDet_eq_two_mul_secondInvariant_mul_reading_sub_cross
+#print axioms Gtz.sum_one_sub_weight_mul_weight_mul_swapGapDet_eq
+#print axioms Gtz.two_mul_secondInvariant_mul_outsideReading_le_mixedCross_of_swapDet_nonpos
+#print axioms Gtz.two_mul_secondInvariant_mul_outsideReading_le_mixedCross_of_isTie
 #print axioms Gtz.signedWedge_gapFamily_eq_secondInvariant_mul_sq_of_unitNull
 #print axioms Gtz.signedWedge_gapFamily_eq_zero_of_unitNull_of_perp
 #print axioms Gtz.wedgeBalance_of_unitNull

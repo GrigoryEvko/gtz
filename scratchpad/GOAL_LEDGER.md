@@ -66,6 +66,12 @@ primitive `(6,3)` tie.
   10,315 jobs and all pins show exactly
   `[propext, Classical.choice, Quot.sound]`.
 - [K] `Gtz/Wave/CorankOneSignedWedge.lean`:
+  `det_add_sub_atomMatrix_of_unitNull`,
+  `secondInvariant_mul_addedReading_sq_le_of_unitNull_swapDet_nonpos`,
+  `sum_mul_swapDet_eq_two_mul_secondInvariant_mul_reading_sub_cross`,
+  `sum_one_sub_weight_mul_weight_mul_swapGapDet_eq`,
+  `two_mul_secondInvariant_mul_outsideReading_le_mixedCross_of_swapDet_nonpos`,
+  `two_mul_secondInvariant_mul_outsideReading_le_mixedCross_of_isTie`,
   `signedWedge_gapFamily_eq_secondInvariant_mul_sq_of_unitNull`,
   `signedWedge_gapFamily_eq_zero_of_unitNull_of_perp`,
   `wedgeBalance_of_unitNull`, `wedgeBalance_of_unitNull_of_perp`, and
@@ -73,8 +79,13 @@ primitive `(6,3)` tie.
   killing a unit normal, the signed wedge total is exactly
   `2 * e2(gap) * (probe dot normal)^2`; on the null plane it vanishes, so the
   inside-inside plus outside-outside wedge mass equals twice the mixed mass.
-  Every weak dominator at a tie now supplies this balance automatically.  Full
-  gate green at 10,316 jobs and all five pins show exactly
+  Every weak dominator at a tie now supplies this balance automatically.  A
+  one-atom swap through the gap is exactly a normal-reading transfer minus one
+  cross energy.  The co-weight/weight sum of all nine first-family swaps is
+  exactly `2 * e2 * outsideNormalMass - mixedCrossEnergy`; at a primitive
+  strict-minor tie their nonpositivity therefore gives the kernel floor
+  `2 * e2 * outsideNormalMass <= mixedCrossEnergy`.  Full gate green at 10,316
+  jobs and all eleven pins show exactly
   `[propext, Classical.choice, Quot.sound]`.
 - [H] Canonical limit: after outside sign normalization,
   `sum p_d k_d = 0`, `B = sum p_d k_d k_d^T`, `A + B = I_2`, and the outside
@@ -131,6 +142,18 @@ primitive `(6,3)` tie.
   and four at `0.0986786530...` and `0.00123493647...`.  Script:
   `scratchpad/sqrt85_projector_check.py`.  Global optimality remains measured,
   not proved.
+- [M] Full disjoint complement-basis harness:
+  `scratchpad/disjoint_chart_search.py`.  It enforces Parseval and a corank-one
+  complementary dominator by construction, then checks all weights,
+  leverages, pair minors, enemy independence/failure, and the two nine-triple
+  mixed families.  The proposed implication “the second mixed family alone
+  forces `mixedCrossEnergy < 2 * e2 * outsideNormalMass`” is false.  The witness
+  in `scratchpad/disjoint_reverse_verify.py` was rebuilt at 90 decimal digits:
+  Parseval error `2.95e-90`, minimum weight `0.1127`, minimum leverage excess
+  `0.8754`, minimum pair minor `0.0001000000023`, enemy determinant
+  `-0.0001000020`, largest second-family determinant `-0.0001000000219`, but
+  `mixedCrossEnergy / (2 * e2 * outsideNormalMass) = 1.130409295...`.  Several
+  first-family swaps are positive, so this is a negative control, not a tie.
 
 ## Boundary residuals
 
@@ -180,6 +203,10 @@ primitive `(6,3)` tie.
   points occur on both sides.
 - [M] Constant-in-outside-label mixtures can have optimum above one; a full
   outside-dependent mixture is necessary.
+- [M] The second mixed-refusal family alone does not reverse the natural
+  first-family cross-energy floor; the 90-digit witness above has ratio
+  `1.130409295...`.  Any disjoint kill must mix individual constraints from
+  both nine-triple families rather than compare their separate aggregates.
 - [M] The proposed large-normalized-atom selection `|s_i|^2 > trace A - 2 det A`
   is false at a strict PFL witness.
 - [K] One-sided sharp-duality scalar bounds are not a decision mechanism; the
@@ -187,16 +214,20 @@ primitive `(6,3)` tie.
 
 ## Next action
 
-Build the null-plane cancellation certificate for the disjoint isolator
-pairing: expand both mixed-refusal families in squared brackets, choose
-probe- and outside-dependent nonnegative multipliers, and use
-`wedgeBalance_of_unitNull_of_perp` to cancel the common plane terms.  The target
-residue is `0 <= tr(F_i (S_C-I))` for one outside isolator; the exact kernel
-identity turns it into `0 <= -t_i` and closes the branch.  In the complement
-basis this is a hollow dual form with nonnegative `tr(Q L)`.  Falsify every
-proposed multiplier rule over the full disjoint chart before proving it; the
-active escape has a four-atom `(4,3)` core and two weights tending to zero.
-Separately, obtain the signed `sqrt(85)` Gram/KKT files and search for a global
+Build the genuinely joint null-plane cancellation certificate for the
+disjoint isolator pairing.  The first family is now completely priced in
+kernel by
+`two_mul_secondInvariant_mul_outsideReading_le_mixedCross_of_isTie`; the
+second family does not provide the strict reverse on its own.  Search for
+probe- and outside-dependent nonnegative multipliers on the individual nine
+first-family and nine second-family swap determinants whose squared-bracket
+terms cancel via `wedgeBalance_of_unitNull_of_perp` and whose residue is
+`0 <= tr(F_i (S_C-I))` for one outside isolator.  The exact kernel identity
+turns that into `0 <= -t_i` and closes the branch.  In the complement basis
+this is a hollow dual form with nonnegative `tr(Q L)`.  Falsify every proposed
+multiplier rule over `scratchpad/disjoint_chart_search.py`; the active escape
+has a four-atom `(4,3)` core and two weights tending to zero.  Separately,
+obtain the signed `sqrt(85)` Gram/KKT files and search for a global
 uniform-slice dual certificate using the corrected inactive census.  Do not
-return to PFL, determinant-sign, constant-mixture, a single probe, or either
-one-sided refusal family.
+return to PFL, determinant-sign, constant-mixture, a single probe, either
+one-sided family, or the false second-family reverse inequality.
