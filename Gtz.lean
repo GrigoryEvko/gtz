@@ -7305,3 +7305,7 @@ import Gtz.Wave.DisjointTransportationSupport
 -- nonnegativity, six preserved marginals, nonincreasing cost, and strict
 -- positive-support descent.
 import Gtz.Wave.DisjointTransportationDescent
+-- The chordless six-cycle lifted to the same global descent interface, then
+-- combined with the finite support dichotomy by well-founded recursion to a
+-- cost-nonincreasing endpoint with at most five positive entries.
+import Gtz.Wave.DisjointTransportationSixCycleDescent
