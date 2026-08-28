@@ -7297,3 +7297,7 @@ import Gtz.Wave.PairMinorLorentzWitness
 -- both alternating rectangles and chordless six-cycles preserve all marginals,
 -- kill a support edge, and can be oriented to avoid increasing any linear cost.
 import Gtz.Wave.DisjointTransportationEndpoint
+-- The finite `3 x 3` support dichotomy: six positive edges force either a
+-- rectangle or a six-cycle, so a support with neither landed move has at most
+-- five edges.
+import Gtz.Wave.DisjointTransportationSupport

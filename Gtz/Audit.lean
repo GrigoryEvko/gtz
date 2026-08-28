@@ -1650,6 +1650,7 @@ import Gtz.Wave.DisjointCramerBridge
 import Gtz.Wave.UniformPairMinorFloor
 import Gtz.Wave.PairMinorLorentzWitness
 import Gtz.Wave.DisjointTransportationEndpoint
+import Gtz.Wave.DisjointTransportationSupport
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -43144,3 +43145,13 @@ and the primitive tie package. -/
 #print axioms Gtz.transportationMinThree_nonneg
 #print axioms Gtz.transportationMinThree_eq_one
 #print axioms Gtz.exists_nonincreasing_transportation_sixCycle_move
+
+-- Gtz/Wave/DisjointTransportationSupport.lean: finite support exhaustion on
+-- `K_{3,3}`, first for Boolean supports and then for positive real masses.
+#print axioms Gtz.hasRectangle_or_hasSixCycle_of_six_le_supportCount
+#print axioms Gtz.transportationSupportCount_le_five_of_no_cycles
+#print axioms Gtz.positiveTransportationSupport_eq_true_iff
+#print axioms Gtz.hasTransportationRectangle_positiveSupport_iff
+#print axioms Gtz.hasTransportationSixCycle_positiveSupport_iff
+#print axioms Gtz.hasPositiveRectangle_or_hasPositiveSixCycle_of_six_le_supportCount
+#print axioms Gtz.positiveTransportationSupportCount_le_five_of_no_cycles
