@@ -1644,6 +1644,7 @@ import Gtz.Wave.CapturedPlaneLineKill
 import Gtz.Wave.SpikeEndpointCirculation
 import Gtz.Wave.DisjointWeightTrace
 import Gtz.Wave.CorankOneSignedWedge
+import Gtz.Wave.DisjointSwapAggregate
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -43065,3 +43066,14 @@ and the primitive tie package. -/
 #print axioms Gtz.wedgeBalance_of_unitNull
 #print axioms Gtz.wedgeBalance_of_unitNull_of_perp
 #print axioms Gtz.exists_unitNull_wedgeBalance_of_dominates_of_isTie
+
+-- Gtz/Wave/DisjointSwapAggregate.lean: the exact aggregate of the second
+-- nine mixed swaps, and its strict primitive-tie adjugate/cross consequence.
+#print axioms Gtz.det_add_sub_atomMatrix_eq_det_add_adjugate_sub_cross
+#print axioms Gtz.sum_mul_swapDet_eq_det_add_adjugate_sub_cross
+#print axioms Gtz.sum_subset_adjugateReading_eq_three_mul_det_add_trace
+#print axioms Gtz.sum_subset_one_sub_weight_mul_adjugateReading_eq
+#print axioms Gtz.sum_secondFamily_swapGapDet_eq
+#print axioms Gtz.two_mul_compl_adjugateReading_le_cross_add_mass_mul_det
+#print axioms Gtz.two_mul_compl_adjugateReading_lt_cross_of_swapDet_nonpos_of_gapDet_neg
+#print axioms Gtz.two_mul_compl_adjugateReading_lt_cross_of_isTie_of_gapDet_neg

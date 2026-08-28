@@ -7267,3 +7267,9 @@ import Gtz.Wave.DisjointWeightTrace
 -- correction vanishes.  This extends the corner-only balance to every
 -- singular weak dominator.
 import Gtz.Wave.CorankOneSignedWedge
+-- The complementary nine-swap ledger: an arbitrary-base swap is the base
+-- determinant plus an adjugate-reading transfer minus one cross energy; at a
+-- card-three enemy Parseval collapses the weighted nine-swap total exactly.
+-- At a primitive strict-minor tie with negative enemy determinant this gives
+-- the strict adjugate/cross ceiling carried by the second mixed family.
+import Gtz.Wave.DisjointSwapAggregate

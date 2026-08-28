@@ -87,6 +87,23 @@ primitive `(6,3)` tie.
   `2 * e2 * outsideNormalMass <= mixedCrossEnergy`.  Full gate green at 10,316
   jobs and all eleven pins show exactly
   `[propext, Classical.choice, Quot.sound]`.
+- [K] `Gtz/Wave/DisjointSwapAggregate.lean`:
+  `det_add_sub_atomMatrix_eq_det_add_adjugate_sub_cross`,
+  `sum_mul_swapDet_eq_det_add_adjugate_sub_cross`,
+  `sum_subset_adjugateReading_eq_three_mul_det_add_trace`,
+  `sum_subset_one_sub_weight_mul_adjugateReading_eq`,
+  `sum_secondFamily_swapGapDet_eq`,
+  `two_mul_compl_adjugateReading_le_cross_add_mass_mul_det`,
+  `two_mul_compl_adjugateReading_lt_cross_of_swapDet_nonpos_of_gapDet_neg`, and
+  `two_mul_compl_adjugateReading_lt_cross_of_isTie_of_gapDet_neg`.  The second
+  nine mixed swaps, viewed as one-atom swaps around the failing enemy gap `N`,
+  have exact co-weight/weight total
+  `-tau_T*tau_Tc*det N + 2*outsideAdjReading - crossEnergy`.  At a primitive
+  strict-minor tie with `det N < 0`, their nonpositivity gives the strict
+  kernel ceiling `2*outsideAdjReading < crossEnergy`.  The 90-decimal witness
+  in `scratchpad/disjoint_reverse_verify.py` checks the identity to
+  `5.8e-86`.  Full gate green at 10,317 jobs and all eight pins show exactly
+  `[propext, Classical.choice, Quot.sound]`.
 - [H] Canonical limit: after outside sign normalization,
   `sum p_d k_d = 0`, `B = sum p_d k_d k_d^T`, `A + B = I_2`, and the outside
   whitening is the canonical weighted simplex.
@@ -154,6 +171,15 @@ primitive `(6,3)` tie.
   `-0.0001000020`, largest second-family determinant `-0.0001000000219`, but
   `mixedCrossEnergy / (2 * e2 * outsideNormalMass) = 1.130409295...`.  Several
   first-family swaps are positive, so this is a negative control, not a tie.
+- [M] Joint 18-determinant epigraph mode in
+  `scratchpad/disjoint_chart_search.py` keeps every mixed determinant
+  separately.  On compact slices `(weight,pair,enemy floors) =
+  (0.02,0.001,0.001)` and `(0.05,0.005,0.005)`, SLSQP candidates have positive
+  epigraph values (`0.00368`--`0.05061`).  Every active epigraph support mixes
+  the two nine-triple families, but the supports change with the active weight,
+  moment, and pair floors.  These are double-precision local KKT records, not
+  verified global minima; they indicate a piecewise joint certificate rather
+  than one fixed support.
 
 ## Boundary residuals
 
@@ -193,6 +219,13 @@ primitive `(6,3)` tie.
   families whose squared-bracket terms cancel against this balance and whose
   residue is `tr(F_i (S_C-I))` for one outside label.  A single probe,
   one-sided refusal family, or constant outside multiplier cannot suffice.
+- [H] The two natural aggregates are now both kernel and compatible: the
+  dominator family gives `2*I_C <= X_C`, while the strictly failing enemy
+  family gives `2*I_T < X_T`.  No scalar comparison between these two separate
+  totals is available (and the one-sided reverse is refuted).  The remaining
+  information is precisely the deviation of the individual entries from
+  their co-weight/weight aggregate; numerically the active deviations form
+  sparse directed subgraphs of the `3 x 3` inside/outside swap grid.
 - [C] Finite-`tau` stability: uniform error control away from the named faces.
 
 ## Closed doors
@@ -214,20 +247,21 @@ primitive `(6,3)` tie.
 
 ## Next action
 
-Build the genuinely joint null-plane cancellation certificate for the
-disjoint isolator pairing.  The first family is now completely priced in
-kernel by
-`two_mul_secondInvariant_mul_outsideReading_le_mixedCross_of_isTie`; the
-second family does not provide the strict reverse on its own.  Search for
-probe- and outside-dependent nonnegative multipliers on the individual nine
-first-family and nine second-family swap determinants whose squared-bracket
-terms cancel via `wedgeBalance_of_unitNull_of_perp` and whose residue is
-`0 <= tr(F_i (S_C-I))` for one outside isolator.  The exact kernel identity
-turns that into `0 <= -t_i` and closes the branch.  In the complement basis
-this is a hollow dual form with nonnegative `tr(Q L)`.  Falsify every proposed
-multiplier rule over `scratchpad/disjoint_chart_search.py`; the active escape
-has a four-atom `(4,3)` core and two weights tending to zero.  Separately,
-obtain the signed `sqrt(85)` Gram/KKT files and search for a global
-uniform-slice dual certificate using the corrected inactive census.  Do not
-return to PFL, determinant-sign, constant-mixture, a single probe, either
-one-sided family, or the false second-family reverse inequality.
+Build the genuinely joint, entrywise cancellation certificate for the
+disjoint isolator pairing.  Both natural nine-swap aggregates are now fully
+priced in kernel (`CorankOneSignedWedge` for the dominator and
+`DisjointSwapAggregate` for the enemy), and their separate scalar inequalities
+are compatible.  Work on the `3 x 3` directed swap grid: derive the exact
+paired-edge and cycle identities linking a first-family swap `C-c+i` to the
+complementary second-family swap `T-i+c`, then use an outside-dependent
+nonnegative circulation whose bracket/cross terms cancel via
+`wedgeBalance_of_unitNull_of_perp`.  The target residue remains
+`0 <= tr(F_i (S_C-I))` for one outside isolator; the exact kernel identity
+turns it into `0 <= -t_i` and closes the branch.  Falsify every proposed edge
+or cycle multiplier rule over the joint epigraph mode of
+`scratchpad/disjoint_chart_search.py`; the active escape has a four-atom
+`(4,3)` core and two weights tending to zero.  Separately, obtain the signed
+`sqrt(85)` Gram/KKT files and search for a global uniform-slice dual
+certificate using the corrected inactive census.  Do not return to PFL,
+determinant-sign, constant-mixture, a single probe, either one-sided family,
+or the false second-family reverse inequality.
