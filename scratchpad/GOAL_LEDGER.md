@@ -117,6 +117,21 @@ primitive `(6,3)` tie.
   by the nonblind program.  Reported gate is green with standard pins; this
   turn's combined 10,332-job gate rechecks all nine pins at exactly
   `[propext, Classical.choice, Quot.sound]`.
+- [K] `Gtz/Wave/DiamondFenceKktRays.lean`: the existing exact diamond chart
+  datum has a signed multiplier syzygy with zero diagonal and commuting
+  assembly.  Adding and subtracting it from the landed interior multiplier
+  produces `diamondChartRayPlus_isBalanced` and
+  `diamondChartRayMinus_isBalanced`, the two exact nonnegative KKT rays.  Their
+  weight-slice marginals are exactly `1/5`, and
+  `five_smul_conj_diamondChartRayPlus_eq_rayMinus` / `_RayMinus_eq_rayPlus`
+  identify their physical pullbacks with the two matrices consumed by the
+  canonical fence obstruction.  The generic theorem
+  `one_le_sum_mul_reading_of_isChartBalancedMultiplier` lands the exact Farkas
+  implication: compensated active slopes force multiplier-average overshoot.
+  Full gate green at 10,333 jobs; all thirteen new audit pins show exactly
+  `[propext, Classical.choice, Quot.sound]`.
+  The sole local analytic residue is now producing those compensated slope
+  inequalities from an actual positive-weight tie path.
 
 ## Interior spike/disjoint laboratory (the disjoint route is now off-path)
 
@@ -500,7 +515,10 @@ primitive `(6,3)` tie.
   `(1/6,1/3,1/2)`.  Against all ten caps and strict new-atom pair minors, the
   best common escape ratio is `21/41`; the cap radius is `122/41` while the
   other ray needs `122/21`.  The exact chamber inequality is now kernel in
-  `DiamondFenceTwoRayObstruction`; only its finite coordinate transport is not.
+  `DiamondFenceTwoRayObstruction`; the finite coordinate transport, both
+  balanced extreme multipliers, and their physical ray forms are now kernel in
+  `DiamondFenceCanonicalFrame` and `DiamondFenceKktRays`.  Only the passage
+  from a genuine tie curve to compensated first-order slopes remains [H].
 - [M] The weight-only erased-five mixture law does not close the diamond fence:
   all 52 admissible sampled sixth atoms survived every erased-label LP (best
   reported value `-0.022727`).  The fence is closed by the two-ray
@@ -604,24 +622,33 @@ primitive `(6,3)` tie.
   simply pairing equal edge coefficients.
 - [K] One-sided sharp-duality scalar bounds are not a decision mechanism; the
   involution is used only as a halving/transport device in the landed tree.
+- [H/M] Branch B cannot be killed by following its one strict weighted
+  dominator alone.  Along the canonical insertion path that dominator's least
+  eigenvalue has negative slope when the erased atom overshoots it; continued
+  tiehood must therefore be funded by a second dominator or a triple through
+  the erased atom at cap.  Producing that replacement is the cell in local
+  form.  Do not schedule another single-dominator derivative argument.
 
 ## Next action
 
 The main path still has two named residuals: `PairMinorPositiveSixThree` and
 `NonblindSharedPairCoexistenceEmptySixThree`.  The diamond fence's static
-two-ray obstruction is now completely kernel; the next local target is the
-first-order interface: prove that every positive-weight tie curve leaving a
-regular `(5,3)` fence must overshoot every extreme ray of that fence's KKT
-cone.  At the diamond this composes immediately with
-`diamondFenceAtom_no_twoRay_escape_of_rayForms`.
+two-ray obstruction and both balanced KKT rays are now completely kernel.  The
+next local target is sharply isolated: for an actual positive-weight tie path,
+derive the per-active compensated inequalities
+`chartTangentSlope + 1 <= readingSq`.  The generic Farkas theorem now turns
+those inequalities into both ray overshoots automatically, and the canonical
+static theorem gives the contradiction.
 
 For the interior, use the new kernel erased dichotomy.  Branch A reduces to a
 primitive `(5,3)` tie and should carry the full KKT-cone collision exactly;
 test and then prove the same two-ray obstruction over the full four-parameter
 family of `(5,3)` ties.  Branch B—an erased design with a strict weighted
-dominator—is now the sole new interior residual and must be attacked with the
-landed four-set determinant/adjugate cap, not with the refuted weight-only
-mixture.  The direct shared-pair chart approaches the target only at a
+dominator—is the sole new interior residual, but its one-dominator path is
+cell-equivalent.  Search instead for the exact second-dominator/cap funding
+identity, using the landed four-set determinant/adjugate cap and the full
+active family, not the refuted weight-only mixture.  The direct shared-pair
+chart approaches the target only at a
 zero-weight face; enforce strict four-set determinants (strict pairs at `D#`)
 before interpreting a terminus.  The order-four term-sparse SDP stayed
 feasible and supplies no certificate.

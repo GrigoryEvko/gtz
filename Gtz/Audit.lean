@@ -1643,6 +1643,7 @@ import Gtz.Wave.SharedPairNullCurrency
 import Gtz.Wave.SharedPairBlindBranchKill
 import Gtz.Wave.DiamondFenceTwoRayObstruction
 import Gtz.Wave.DiamondFenceCanonicalFrame
+import Gtz.Wave.DiamondFenceKktRays
 import Gtz.Wave.PairFamilyBracketFloors
 import Gtz.Wave.BracketLayer
 import Gtz.Wave.FourSetPsdLayer
@@ -43260,6 +43261,22 @@ and the primitive tie package. -/
 #print axioms Gtz.sixty_mul_diamondFenceRayMinus_form
 #print axioms Gtz.diamondFenceAtom_no_twoRay_escape
 #print axioms Gtz.diamondFenceAtom_no_twoRay_escape_of_rayForms
+
+-- Gtz/Wave/DiamondFenceKktRays.lean: exact balanced extreme rays, their
+-- physical quadratic forms, and the compensated-slope Farkas implication.
+#print axioms Gtz.one_le_sum_mul_reading_of_isChartBalancedMultiplier
+#print axioms Gtz.projectionOfDesign_diamondFenceDesign
+#print axioms Gtz.diamondChartSyzygyAssembly_eq
+#print axioms Gtz.diamondChartSyzygyAssembly_diag
+#print axioms Gtz.diamondChartProjection_mul_syzygy_comm
+#print axioms Gtz.diamondChartRayPlusAssembly_eq
+#print axioms Gtz.diamondChartRayMinusAssembly_eq
+#print axioms Gtz.diamondChartRayPlus_isBalanced
+#print axioms Gtz.diamondChartRayMinus_isBalanced
+#print axioms Gtz.sum_diamondChartRayPlus_mul_tightDir_sq
+#print axioms Gtz.sum_diamondChartRayMinus_mul_tightDir_sq
+#print axioms Gtz.five_smul_conj_diamondChartRayPlus_eq_rayMinus
+#print axioms Gtz.five_smul_conj_diamondChartRayMinus_eq_rayPlus
 
 -- Gtz/Wave/HeavyAtomDeflation.lean: heavy-atom deflation, the erased
 -- dichotomy, and the weight-free four-set gap law.
