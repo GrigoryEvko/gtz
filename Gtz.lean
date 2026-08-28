@@ -7288,3 +7288,8 @@ import Gtz.Wave.DisjointCramerBridge
 -- row law specializes at uniform weight to the exact off-diagonal identity
 -- `sum_{j != i} m_ij = 8 (l_i - 1) - 5` and the `5/8` excess floor.
 import Gtz.Wave.UniformPairMinorFloor
+-- The full Lorentz witness of the negated pair-minor grid.  Off the conic
+-- locus it has one explicit negative direction and is strictly positive on
+-- that direction's bilinear orthogonal complement.  Under the pair family its
+-- negative cone meets the nonnegative orthant and exposes a negative row.
+import Gtz.Wave.PairMinorLorentzWitness

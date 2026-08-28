@@ -1648,6 +1648,7 @@ import Gtz.Wave.DisjointSwapAggregate
 import Gtz.Wave.DisjointSwapCycle
 import Gtz.Wave.DisjointCramerBridge
 import Gtz.Wave.UniformPairMinorFloor
+import Gtz.Wave.PairMinorLorentzWitness
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -43112,3 +43113,22 @@ and the primitive tie package. -/
 #print axioms Gtz.squaredPairingGrid_posDef_of_stressFree
 #print axioms Gtz.four_thirds_le_excess_squaredPairingGrid_inv_form
 #print axioms Gtz.det_neg_pairGapMinorGrid_lt_zero_of_stressFree
+
+-- Gtz/Wave/PairMinorLorentzWitness.lean: the de-spectralized Lorentz witness,
+-- its rank-one cap criterion, and the positive-cone negative row.
+#print axioms Gtz.neg_pairGapMinorGrid_eq_squaredPairingGrid_sub_excess_outer
+#print axioms Gtz.neg_pairGapMinorGrid_transpose
+#print axioms Gtz.squaredPairingGrid_mulVec_pairMinorNegativeDirection
+#print axioms Gtz.neg_pairGapMinorGrid_mulVec_pairMinorNegativeDirection
+#print axioms Gtz.pairMinorNegativeDirection_form_neg
+#print axioms Gtz.pairMinorNegativeDirection_ne_zero
+#print axioms Gtz.neg_pairGapMinorGrid_form_pos_of_orthogonal
+#print axioms Gtz.neg_pairGapMinorGrid_form_nonneg_of_orthogonal
+#print axioms Gtz.posSemidef_neg_pairGapMinorGrid_add_atomMatrix_iff
+#print axioms Gtz.neg_pairGapMinorGrid_diag_pos_of_heavy
+#print axioms Gtz.neg_pairGapMinorGrid_offDiag_nonpos_of_pairMinorNonneg
+#print axioms Gtz.neg_pairGapMinorGrid_mulVec_apply_eq_diag_sub_offDiag
+#print axioms Gtz.abs_quadForm_le_of_offDiag_nonpos
+#print axioms Gtz.abs_pairMinorNegativeDirection_form_neg
+#print axioms Gtz.exists_pos_absNegativeDirection_and_mulVec_neg
+#print axioms Gtz.exists_pairMinor_neighbor_overload

@@ -161,6 +161,33 @@ primitive `(6,3)` tie.
   Cramer target as a rank-one downdate of the pair-minor matrix rather than an
   unrelated adjugate expression.  Full gate green at 10,320 jobs and all seven
   pins show exactly `[propext, Classical.choice, Quot.sound]`.
+- [K] `Gtz/Wave/PairMinorLorentzWitness.lean`:
+  `neg_pairGapMinorGrid_eq_squaredPairingGrid_sub_excess_outer`,
+  `neg_pairGapMinorGrid_transpose`,
+  `squaredPairingGrid_mulVec_pairMinorNegativeDirection`,
+  `neg_pairGapMinorGrid_mulVec_pairMinorNegativeDirection`,
+  `pairMinorNegativeDirection_form_neg`,
+  `pairMinorNegativeDirection_ne_zero`,
+  `neg_pairGapMinorGrid_form_pos_of_orthogonal`,
+  `neg_pairGapMinorGrid_form_nonneg_of_orthogonal`,
+  `posSemidef_neg_pairGapMinorGrid_add_atomMatrix_iff`,
+  `neg_pairGapMinorGrid_diag_pos_of_heavy`,
+  `neg_pairGapMinorGrid_offDiag_nonpos_of_pairMinorNonneg`,
+  `neg_pairGapMinorGrid_mulVec_apply_eq_diag_sub_offDiag`,
+  `abs_quadForm_le_of_offDiag_nonpos`,
+  `abs_pairMinorNegativeDirection_form_neg`,
+  `exists_pos_absNegativeDirection_and_mulVec_neg`, and
+  `exists_pairMinor_neighbor_overload`.  The inverse-squared-Gram direction
+  gives a strict negative direction of `-Q`, and `-Q` is strictly positive on
+  its bilinear orthogonal complement; hence the existing rank-one cap criterion
+  now applies to this six-dimensional matrix exactly.  Under the pair family
+  `-Q` is a symmetric Z-matrix, so coordinatewise absolute value preserves a
+  negative direction.  Consequently one positive coordinate has a negative
+  image, equivalently
+  `(2 leverage_i - 1) v_i < sum_{j != i} m_ij v_j` for the canonical
+  nonnegative witness.  This is the valid local sign consequence; it makes no
+  principal-cofactor claim.  Full gate green at 10,321 jobs and all sixteen
+  pins show exactly `[propext, Classical.choice, Quot.sound]`.
 - [H] Canonical limit: after outside sign normalization,
   `sum p_d k_d = 0`, `B = sum p_d k_d k_d^T`, `A + B = I_2`, and the outside
   whitening is the canonical weighted simplex.
@@ -230,6 +257,16 @@ primitive `(6,3)` tie.
   -74522.19854580336...`; and the uniform off-diagonal row law holds to
   `5.8e-101`.  These are fixture checks of the kernel identities, not evidence
   for global optimality.
+- [M] Exact rational projector counterexample to the cheap five-cofactor route:
+  `scratchpad/uniform_pair_cofactor_counterexample.py`.  It is the graph
+  projector of an explicit rational `3 x 3` matrix, so every sign is decided in
+  exact rational arithmetic.  All fifteen pair minors are strictly positive
+  (minimum `0.00099983014743...`), every uniform five-set gap is positive
+  definite (minimum eigenvalue `0.3548500081...`), and the squared Gram is
+  nonsingular, but the principal cofactor of `-Q` obtained by deleting label 4
+  is `+442.0090797549...` (a 268/266-digit exact rational).  Thus pair-family
+  plus five-set positivity does not fix the cofactor signs.  The same point
+  verifies the landed canonical and absolute-direction negative forms exactly.
 - [M] Full disjoint complement-basis harness:
   `scratchpad/disjoint_chart_search.py`.  It enforces Parseval and a corank-one
   complementary dominator by construction, then checks all weights,
@@ -339,22 +376,27 @@ primitive `(6,3)` tie.
   both nine-triple families rather than compare their separate aggregates.
 - [M] The proposed large-normalized-atom selection `|s_i|^2 > trace A - 2 det A`
   is false at a strict PFL witness.
+- [M] Pair-minor nonnegativity plus positivity of all five-set gaps does not
+  force the five principal cofactors of `-pairGapMinorGrid` to be negative.
+  The exact rational projector above has one positive cofactor with comfortable
+  margins.  Any cofactor/Cramer sign proof must consume mixed triple refusals,
+  not merely the pair family and the kernel five-set clause.
 - [K] One-sided sharp-duality scalar bounds are not a decision mechanism; the
   involution is used only as a halving/transport device in the landed tree.
 
 ## Next action
 
-Exploit the new pair-minor matrix factorization before returning to the full
-transportation enumeration.  Under the pair family, `-Q` is a symmetric
-Z-matrix; off the conic locus it is the positive-definite squared Gram minus
-one outer square, has negative determinant, and therefore has the exact
-one-negative-direction geometry expected of the disjoint Cramer wall.  Search
-the existing matrix/inertia library first, then land the precise inertia and
-adjugate-sign consequences that can be obtained without irreducibility.  Feed
-the two mixed-refusal families and the four-cycle identities into this
-Z-matrix vocabulary and try to force one component of
-`adj(squaredPairingGrid atoms) * leverage` nonpositive.  If the sign still
-requires endpoint selection, finish the `3 x 3` transportation reduction:
+The cheap cofactor consequence of the Z-matrix structure is now exactly
+refuted, while its strongest unconditional replacement is kernel: the
+nonnegative Lorentz witness and its selected neighbor-overload row.  Feed the
+two mixed-refusal families into that selected row.  The next concrete test is
+whether, at a disjoint coexistence datum, the selected overload vertex forces
+a cost-decreasing alternating four-cycle whose endpoint support omits that
+vertex; maximize the negation over the full 18-refusal complement-basis chart
+before calling it a lemma.  If it survives, express its residue as one component
+of `adj(squaredPairingGrid atoms) * leverage` and land the Cramer-sign consumer.
+If selection still depends on the whole grid, finish the `3 x 3` transportation
+reduction:
 move a joint cancellation multiplier to a bipartite-forest support of at most
 five edges, enumerate forest types up to `S_3 x S_3`, and hand equality to the
 two-satellite/zero-weight collar locus.  Keep the uniform slice as a separate
