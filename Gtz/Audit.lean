@@ -1637,6 +1637,7 @@ import Gtz.Wave.CapturedPlaneFrame
 import Gtz.Wave.CapturedPlaneProportionalKill
 import Gtz.Wave.CapturedPlaneAssembly
 import Gtz.Wave.CoexistenceSharedPair
+import Gtz.Wave.CoexistenceReduction
 import Gtz.Wave.PairFamilyBracketFloors
 import Gtz.Wave.BracketLayer
 import Gtz.Wave.FourSetPsdLayer
@@ -1653,6 +1654,7 @@ import Gtz.Wave.DisjointTransportationEndpoint
 import Gtz.Wave.DisjointTransportationSupport
 import Gtz.Wave.DisjointTransportationDescent
 import Gtz.Wave.DisjointTransportationSixCycleDescent
+import Gtz.Wave.DisjointPairedMultiplierEndpoint
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -43182,3 +43184,24 @@ and the primitive tie package. -/
 #print axioms Gtz.exists_transportationDescent_of_positiveSixCycle
 #print axioms Gtz.exists_transportationDescent_of_six_le_supportCount
 #print axioms Gtz.exists_costNonincreasing_transportationEndpoint
+
+-- Gtz/Wave/DisjointPairedMultiplierEndpoint.lean: exact outer-product
+-- marginals and the deliberate natural paired-refusal endpoint.
+#print axioms Gtz.transportationLinearCost_neg_right
+#print axioms Gtz.exists_valueNondecreasing_transportationEndpoint
+#print axioms Gtz.outerTransportationMass_nonnegative
+#print axioms Gtz.outerTransportationMass_rowMarginal
+#print axioms Gtz.outerTransportationMass_colMarginal
+#print axioms Gtz.coWeightWeightTransportationMass_nonnegative
+#print axioms Gtz.coWeightWeightTransportationMass_rowMarginal
+#print axioms Gtz.coWeightWeightTransportationMass_colMarginal
+#print axioms Gtz.exists_coWeightWeight_pairedSwapEndpoint
+
+-- Gtz/Wave/CoexistenceReduction.lean: the shared-atom and disjoint coexistence
+-- Props follow from the shared-pair Prop; one Prop carries the co-minor family.
+#print axioms Gtz.triple_trichotomy_of_isTie_of_pairGapMinor_pos
+#print axioms Gtz.exists_eq_smul_of_two_brackets_eq_zero
+#print axioms Gtz.sharedAtomCoexistenceEmpty_of_sharedPair
+#print axioms Gtz.disjointCoexistenceEmpty_of_sharedPair_of_sharedAtom
+#print axioms Gtz.disjointCoexistenceEmpty_of_sharedPair
+#print axioms Gtz.coMinorNonnegAt_of_sharedPairCoexistenceEmpty

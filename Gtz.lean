@@ -7309,3 +7309,11 @@ import Gtz.Wave.DisjointTransportationDescent
 -- combined with the finite support dichotomy by well-founded recursion to a
 -- cost-nonincreasing endpoint with at most five positive entries.
 import Gtz.Wave.DisjointTransportationSixCycleDescent
+-- A deliberate paired-refusal multiplier with natural outer-product
+-- `(1-t_inside) t_outside` marginals, transported to a cycle-free endpoint
+-- whose paired determinant value does not decrease.
+import Gtz.Wave.DisjointPairedMultiplierEndpoint
+-- The coexistence reduction: the shared-atom Prop and the disjoint Prop follow
+-- from the shared-pair Prop by the triple trichotomy and two dependency
+-- arguments.  Target A is the shared-pair case alone.
+import Gtz.Wave.CoexistenceReduction
