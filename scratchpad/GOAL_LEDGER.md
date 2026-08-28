@@ -42,6 +42,19 @@ primitive `(6,3)` tie.
   gap is positive semidefinite and singular while all three outside pair-minor
   formulas are positive.  Full gate green at 10,314 jobs; the new pin shows
   exactly `[propext, Classical.choice, Quot.sound]`.
+- [K] The canonical double-equality gap now also carries the explicit nonzero
+  null probe `nestedPairOutsideKernel`, with
+  `nestedPairOutsideGap_mulVec_kernel_eq_zero` and
+  `nestedPairOutsideKernel_ne_zero`.
+- [K] `Gtz/Wave/DisjointWeightTrace.lean`:
+  `trace_eq_weight_of_isolating_quadric`,
+  `false_of_isolating_quadric_trace_nonpos`,
+  `exists_isolatingQuadric_trace_eq_weight_of_isPrimitiveDesign_of_isTie`, and
+  `exists_isolatingQuadric_trace_pos_of_isPrimitiveDesign_of_isTie`.  A
+  quadratic form reading one at one atom and zero at the other five has trace
+  exactly equal to the isolated Parseval weight; a nonpositive-trace isolator
+  therefore kills the disjoint branch.  Full gate green at 10,315 jobs and all
+  pins show exactly `[propext, Classical.choice, Quot.sound]`.
 - [H] Canonical limit: after outside sign normalization,
   `sum p_d k_d = 0`, `B = sum p_d k_d k_d^T`, `A + B = I_2`, and the outside
   whitening is the canonical weighted simplex.
@@ -105,6 +118,18 @@ primitive `(6,3)` tie.
 - [C] `Gtz.DisjointCoexistenceEmptySixThree`: exclude an independent failing
   triple whose complementary triple is a weak dominator.  The nested-pair
   double-equality face now lands exactly on this named residual.
+- [H] Exact disjoint chart.  If the complementary dominator has column matrix
+  `H`, put `K = (H^T H)^{-1}` and `L = I - K`.  Then `L` is positive
+  semidefinite singular.  Writing the enemy triple as `H R`, and its weights
+  and the dominator weights as diagonal matrices `P,Q`, Parseval is exactly
+  `Q + R P R^T = K`.  Conversely
+  `R = (K-Q)^{1/2} O P^{-1/2}` parametrizes every positive-weight point of this
+  face.  The eighteen mixed tie refusals are the two determinant families
+  obtained by replacing one column in either complementary triple.
+- [C] Disjoint isolator sign: the two mixed-refusal families, the negative
+  enemy determinant, and strict ordinary pair minors must produce one
+  isolating quadric of nonpositive trace.  The new kernel consumer then gives
+  `DisjointCoexistenceEmptySixThree` immediately.
 - [C] Finite-`tau` stability: uniform error control away from the named faces.
 
 ## Closed doors
@@ -122,9 +147,10 @@ primitive `(6,3)` tie.
 
 ## Next action
 
-Attack `Gtz.DisjointCoexistenceEmptySixThree` directly.  Extract the exact
-complementary-triple identities already in the tree and test any proposed
-scalar or sign consequence on the exact fixtures before proving it.  Keep the
-endpoint construction as the interior certificate and treat `p_d = 0` as the
-remaining satellite face; do not return to PFL, determinant-sign, or
-constant-mixture bounds.
+Prove the disjoint isolator sign in the exact chart: use both mixed-refusal
+families to construct a hollow dual quadratic form with nonnegative pairing
+against `L`, hence an isolator of trace `-tr(Q L) <= 0`.  The kernel theorem
+`false_of_isolating_quadric_trace_nonpos` then closes the branch.  The numerical
+search must keep the full outside-dependent mixture; the active escape has a
+four-atom `(4,3)` core and two weights tending to zero.  Do not return to PFL,
+determinant-sign, constant-mixture, or either one-sided refusal family.

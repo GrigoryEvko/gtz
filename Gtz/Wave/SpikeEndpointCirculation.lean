@@ -201,6 +201,32 @@ noncomputable def nestedPairOutsideGap (u v R : ℝ) : Matrix (Fin 3) (Fin 3) �
      (2 * R + v ^ 2) / denom, R * (u ^ 2 + 2) / denom,
        2 * (R * u ^ 2 + u ^ 2 * v ^ 2 + v ^ 2) / denom]
 
+/-- The explicit null direction of the nested double-equality outside gap. -/
+noncomputable def nestedPairOutsideKernel (u v R : ℝ) : Fin 3 → ℝ :=
+  ![-u ^ 2, -(v ^ 2 / R), 1]
+
+/-- **THE CANONICAL OUTSIDE GAP KILLS ITS EXPLICIT NULL DIRECTION.**  This is
+the null probe that the disjoint-coexistence laws read on the nested boundary.
+The three nonvanishing hypotheses are exactly the cancellable chart factors;
+the identity remains valid when the common metric denominator vanishes. -/
+theorem nestedPairOutsideGap_mulVec_kernel_eq_zero (u v R : ℝ)
+    (hu : u ≠ 0) (hv : v ≠ 0) (hR : R ≠ 0) :
+    nestedPairOutsideGap u v R *ᵥ nestedPairOutsideKernel u v R = 0 := by
+  funext index
+  fin_cases index <;>
+    simp [nestedPairOutsideGap, nestedPairOutsideKernel, Matrix.mulVec] <;>
+    field_simp [hu, hv, hR] <;>
+    ring
+
+/-- The canonical null direction is nonzero, independently of the chart
+parameters: its third coordinate is one. -/
+theorem nestedPairOutsideKernel_ne_zero (u v R : ℝ) :
+    nestedPairOutsideKernel u v R ≠ 0 := by
+  intro hzero
+  have hentry := congrFun hzero 2
+  change (1 : ℝ) = 0 at hentry
+  exact one_ne_zero hentry
+
 /-- **THE NESTED DOUBLE EQUALITY LANDS ON THE OUTSIDE DOMINATOR FACE.**
 The canonical outside gap has determinant zero identically.  Thus the only
 branch not made strict by `nestedPair_weighted_mixedCost_lt_one` is not a new

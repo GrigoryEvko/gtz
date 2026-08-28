@@ -7257,3 +7257,7 @@ import Gtz.Wave.PairFamilyBracketFloors
 -- identity, the cleared lone-sign concentration law, and the per-column
 -- circulation's mass, balance, and common cubic cost slope.
 import Gtz.Wave.SpikeEndpointCirculation
+-- The real-only weight sign at the disjoint boundary: a symmetric quadric
+-- isolating one atom has trace exactly equal to that atom's Parseval weight;
+-- at a primitive tie the prescription exists and its trace is positive.
+import Gtz.Wave.DisjointWeightTrace

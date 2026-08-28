@@ -1642,6 +1642,7 @@ import Gtz.Wave.BracketLayer
 import Gtz.Wave.FourSetPsdLayer
 import Gtz.Wave.CapturedPlaneLineKill
 import Gtz.Wave.SpikeEndpointCirculation
+import Gtz.Wave.DisjointWeightTrace
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -43034,3 +43035,12 @@ and the primitive tie package. -/
 #print axioms Gtz.nestedPairOutsideGap_det_eq_zero
 #print axioms Gtz.nestedPair_doubleEquality_pairMinor_pos
 #print axioms Gtz.nestedPairOutsideGap_posSemidef
+#print axioms Gtz.nestedPairOutsideGap_mulVec_kernel_eq_zero
+#print axioms Gtz.nestedPairOutsideKernel_ne_zero
+
+-- Gtz/Wave/DisjointWeightTrace.lean: the real-only weight sign exposed by
+-- the six-dimensional quadric prescription.
+#print axioms Gtz.trace_eq_weight_of_isolating_quadric
+#print axioms Gtz.false_of_isolating_quadric_trace_nonpos
+#print axioms Gtz.exists_isolatingQuadric_trace_eq_weight_of_isPrimitiveDesign_of_isTie
+#print axioms Gtz.exists_isolatingQuadric_trace_pos_of_isPrimitiveDesign_of_isTie
