@@ -14,15 +14,33 @@ primitive `(6,3)` tie.
   `PairMinorNonnegSixThree ∧ CoMinorNonnegSixThree -> GtzWeighted 6 3`.
 - [C] `Gtz.PairMinorNonnegSixThree`: open pair family.
 - [C] `Gtz.CoMinorNonnegSixThree`: open co-minor family.
-- [K] `Gtz.coMinorNonnegAt_of_coexistenceEmpty`: the three named
-  coexistence Props imply the co-minor conclusion at one primitive tie with
-  strict pair minors.
+- [K] `Gtz.coMinorNonnegAt_of_sharedPairCoexistenceEmpty`
+  (`Gtz/Wave/CoexistenceReduction.lean`): the single Prop
+  `SharedPairCoexistenceEmptySixThree` implies the co-minor conclusion at every
+  primitive tie with strict pair minors.  The same module lands
+  `sharedAtomCoexistenceEmpty_of_sharedPair` and
+  `disjointCoexistenceEmpty_of_sharedPair`; shared-atom and disjoint
+  coexistence are not independent residuals.
+- [C] `Gtz.SharedPairCoexistenceEmptySixThree`: the sole coexistence residual
+  for the co-minor family.
 - [K] `Gtz.dominates_fourSet_of_pairMinorNonneg`: the weak pair family alone
   makes every four-set of a primitive `(6,3)` tie dominate.
 - [C] Exhaustion: every failure sequence of the pair/co-minor families enters
   one of the analyzed compactification charts.
+- [K] `Gtz/Wave/CoexistenceReduction.lean`:
+  `triple_trichotomy_of_isTie_of_pairGapMinor_pos`,
+  `exists_eq_smul_of_two_brackets_eq_zero`,
+  `sharedAtomCoexistenceEmpty_of_sharedPair`,
+  `disjointCoexistenceEmpty_of_sharedPair_of_sharedAtom`,
+  `disjointCoexistenceEmpty_of_sharedPair`, and
+  `coMinorNonnegAt_of_sharedPairCoexistenceEmpty`.  A mixed triple is a
+  dominator, an independent enemy, or dependent.  The first two alternatives
+  produce a shared-pair coexistence; repeated dependence makes a proportional
+  pair or puts the enemy in one plane.  Therefore one Prop carries all three
+  overlap cases.  Commit `213c40e`; reported full gate 10,327 jobs and the six
+  audit pins show exactly `[propext, Classical.choice, Quot.sound]`.
 
-## Interior spike face
+## Interior spike/disjoint laboratory (the disjoint route is now off-path)
 
 - [K] `Gtz/Wave/SpikeEndpointCirculation.lean`:
   `planarRefusalForm_eq_norm_add_two_det_mul`,
@@ -249,14 +267,31 @@ primitive `(6,3)` tie.
   `exists_transportationDescent_of_six_le_supportCount`, and
   `exists_costNonincreasing_transportationEndpoint`.  The six-cycle move now
   has the same global descent package as the rectangle.  Well-founded recursion
-  on strict positive-support cardinality repeatedly chooses whichever cycle is
-  present and terminates only when both positive-cycle predicates are absent.
-  The endpoint is nonnegative, has exactly the original three row and three
-  column marginals, has no larger linear cost, has no positive rectangle or
-  six-cycle, and therefore has at most five positive entries.  This completes
-  the abstract `3 x 3` transportation endpoint reduction in kernel.  Full gate
-  green at 10,325 jobs and all nine pins show exactly
-  `[propext, Classical.choice, Quot.sound]`.
+  on strict support cardinality continues while either positive cycle is
+  present and stops only at a genuinely cycle-free grid.  The endpoint is
+  nonnegative, has exactly the original three row and three column marginals,
+  has no larger linear cost, has no positive rectangle or six-cycle, and hence
+  has at most five positive entries.  This completes the abstract `3 x 3`
+  transportation endpoint theorem in kernel.  Full gate green at 10,325 jobs
+  and all nine pins show exactly `[propext, Classical.choice, Quot.sound]`.
+- [K] `Gtz/Wave/DisjointPairedMultiplierEndpoint.lean`:
+  `transportationLinearCost_neg_right`,
+  `exists_valueNondecreasing_transportationEndpoint`,
+  `outerTransportationMass_nonnegative`,
+  `outerTransportationMass_rowMarginal`,
+  `outerTransportationMass_colMarginal`,
+  `coWeightWeightTransportationMass_nonnegative`,
+  `coWeightWeightTransportationMass_rowMarginal`,
+  `coWeightWeightTransportationMass_colMarginal`, and
+  `exists_coWeightWeight_pairedSwapEndpoint`.  Equal coefficients on the two
+  directed refusal determinants are chosen deliberately, not inferred.  The
+  natural dense mass `(1-t_inside) t_outside` has exact row marginals
+  `(1-t_i) sum_d t_d` and column marginals
+  `t_d sum_i (1-t_i)`.  Applying the abstract endpoint to the negative paired
+  determinant grid yields a cycle-free mass with the same marginals, at most
+  five positive entries, and paired determinant value no smaller than the
+  dense natural mass.  Full gate green at 10,326 jobs and all nine pins show
+  exactly `[propext, Classical.choice, Quot.sound]`.
 - [H] Canonical limit: after outside sign normalization,
   `sum p_d k_d = 0`, `B = sum p_d k_d k_d^T`, `A + B = I_2`, and the outside
   whitening is the canonical weighted simplex.
@@ -366,6 +401,19 @@ primitive `(6,3)` tie.
   moment, and pair floors.  These are double-precision local KKT records, not
   verified global minima; they indicate a piecewise joint certificate rather
   than one fixed support.
+- [M] High-precision paired-endpoint counterexamples:
+  `scratchpad/disjoint_paired_endpoint_counterexample.py`.  Transportation
+  maxima are obtained by exhaustive enumeration of all five-edge basic
+  supports at 90 decimal digits.  At a strict interior disjoint chart point
+  (Parseval error `1.5e-90`, pair-minor floor `0.0478`, enemy determinant
+  `-0.503`) the optimized endpoint values for the natural `(1-t)t`,
+  `t(1-t)`, and `tt` marginals are `-35.516`, `-3.847`, and `-1.864`; a mixed
+  determinant is `+32.966`, so the point is not a tie.  A second strict point
+  satisfies the ENTIRE first directed refusal family (`max det = -0.163`) yet
+  the same three endpoint maxima remain `-61.879`, `-7.593`, and `-3.224`;
+  its other directed family contains a positive determinant.  Thus structural
+  data alone, and even one complete refusal family, do not force positivity of
+  any of these natural paired endpoints.
 
 ## Boundary residuals
 
@@ -381,9 +429,10 @@ primitive `(6,3)` tie.
   circulation derivative.
 - [C] `m_de -> 0`: pair-family / K1 boundary.
 - [C] `det X_out -> 0`: outside triple becomes a weak dominator.
-- [C] `Gtz.DisjointCoexistenceEmptySixThree`: exclude an independent failing
-  triple whose complementary triple is a weak dominator.  The nested-pair
-  double-equality face now lands exactly on this named residual.
+- [K] `Gtz.DisjointCoexistenceEmptySixThree` is discharged conditionally by
+  `disjointCoexistenceEmpty_of_sharedPair`; it is no longer a separate open
+  target.  The disjoint chart and its endpoint machinery remain an off-path
+  laboratory for candidate inequalities and boundary behavior.
 - [H] Exact disjoint chart.  If the complementary dominator has column matrix
   `H`, put `K = (H^T H)^{-1}` and `L = I - K`.  Then `L` is positive
   semidefinite singular.  Writing the enemy triple as `H R`, and its weights
@@ -456,25 +505,29 @@ primitive `(6,3)` tie.
   The exact rational projector above has one positive cofactor with comfortable
   margins.  Any cofactor/Cramer sign proof must consume mixed triple refusals,
   not merely the pair family and the kernel five-set clause.
+- [M] No one of the three natural paired transportation families has a
+  structural-only positive endpoint, and the claim remains false after
+  imposing the complete first directed refusal family.  The exact marginals
+  are useful, but a sign proof must exploit both directed families beyond
+  simply pairing equal edge coefficients.
 - [K] One-sided sharp-duality scalar bounds are not a decision mechanism; the
   involution is used only as a halving/transport device in the landed tree.
 
 ## Next action
 
-Apply the completed transportation endpoint theorem to the disjoint
-certificate.  First derive and land the exact row/column cancellation marginals
-of the nonnegative joint multiplier that combines the two nine-refusal
-families; do not assume the two directed coefficients on an edge are equal
-unless the algebra proves it.  Express its objective as a `3 x 3` linear cost,
-pass to a cycle-free endpoint of at most five edges, then enumerate those forest
-types up to `S_3 x S_3`, and test the resulting endpoint formulas against the
-full complement-basis chart.  The first endpoint formula that survives
-falsification must be rewritten as a component of
-`adj(squaredPairingGrid atoms) * leverage`; hand equality to the
-two-satellite/zero-weight collar locus.  Keep the uniform slice as a separate
-positive-margin lane: the exact `5/8` floor and rational `sqrt(85)` KKT data
-are now its inputs, but globality and the claimed low-degree SDP obstruction
-remain measured.  Do not return to PFL, determinant-sign heuristics,
-constant mixtures, a single probe, either one-sided family, a fixed cycle
-orientation, the hollow-isolator construction wording, or the false
-second-family reverse inequality.
+Pivot foreground work to the sole co-minor residual
+`SharedPairCoexistenceEmptySixThree`; the disjoint transportation program is
+formally retired from the main path by `CoexistenceReduction`.  Start from the
+source's exact configuration: dominator `{a,b,w}`, enemy `{a,b,e}`, unit null
+probe `u`.  Search before deriving, then land the missing closed-form null
+readings
+`e2(M) * (g_a.u)^2 = m_bw`, cyclically (hence
+`(g_w.u)^2 = m_ab/e2(M)`).  Use these identities to replace the blind-branch
+probe deficit by pure pair data and test the first candidate floor/cap against
+the full shared-pair chart.  In the nonblind branch, run the triple trichotomy
+on the two remaining triples inside the strictly positive four-set and seek a
+strictly monotone shared-pair replacement; dependencies must be discharged by
+the landed Cramer/parallel lemmas.  Keep the disjoint paired-endpoint
+counterexamples as closed-door fixtures only.  Do not return to PFL,
+determinant-sign heuristics, constant mixtures, a single probe, either
+one-sided disjoint family, or the hollow-isolator construction wording.
