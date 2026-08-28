@@ -7338,3 +7338,7 @@ import Gtz.Wave.DiamondFenceKktRays
 -- support law lifts; branch B: a strict weighted dominator), and the
 -- weight-free four-set gap law with its overshoot cap.
 import Gtz.Wave.HeavyAtomDeflation
+-- The two diamond KKT assemblies globally support the entire rank-three
+-- Grassmannian with spectral gap 1/6; nonpositive frozen-direction forms force
+-- both the projection and weights to be exactly the diamond point.
+import Gtz.Wave.DiamondFenceTraceSupport

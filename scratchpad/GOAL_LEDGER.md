@@ -132,6 +132,23 @@ primitive `(6,3)` tie.
   `[propext, Classical.choice, Quot.sound]`.
   The sole local analytic residue is now producing those compensated slope
   inequalities from an actual positive-weight tie path.
+- [K] `Gtz/Wave/DiamondFenceTraceSupport.lean`: both extreme assemblies have
+  exact spectrum `(1/30, 1/15, 1/10, 4/15, 8/15)` (the first two entries swap
+  between the rays).  Thus the diamond range is the three-dimensional bottom
+  eigenspace and the kernel is separated by exactly `1/6`.  The global
+  theorems `diamondChartRayPlus_trace_floor` and `_RayMinus_trace_floor` give,
+  for every rank-three orthogonal projection `Q`,
+  `1/5 + (1/6) tr((1-Pdiamond)Q) <= tr(A_ray Q)`.  In native block vocabulary,
+  `sixth_mul_diamondKernelLeak_le_sum_ray{Plus,Minus}_chartTangentSlope` says
+  the ray-weighted fixed-direction forms pay that leakage for every simplex
+  weight vector.  Equality is rigid: `eq_of_projectionLeak_eq_zero` and the
+  two ray consumers force `Q = Pdiamond`; the eight nonpositive frozen forms
+  then force all weights to `1/5` by
+  `weight_eq_diamondChartWeight_of_forall_diamondTightSlope_nonpos`.
+  Consequently `eq_diamondChartPoint_of_forall_diamondTightSlope_nonpos` and
+  its design-side corollary eliminate all hidden Grassmannian and weight drift
+  from the frozen diamond system.  Full gate green at 10,334 jobs; all fifteen
+  new pins show exactly `[propext, Classical.choice, Quot.sound]`.
 
 ## Interior spike/disjoint laboratory (the disjoint route is now off-path)
 
@@ -519,6 +536,12 @@ primitive `(6,3)` tie.
   balanced extreme multipliers, and their physical ray forms are now kernel in
   `DiamondFenceCanonicalFrame` and `DiamondFenceKktRays`.  Only the passage
   from a genuine tie curve to compensated first-order slopes remains [H].
+- [M] Full-Grassmannian falsification of the new trace floor:
+  `scratchpad/diamond_ray_trace_floor.py` sampled 200,000 random rank-three
+  projectors.  The smallest observed slacks were `0.0012748` and `0.0016669`;
+  the diamond itself attained zero to `7e-17`, and the 100-digit spectral gap
+  was exactly `1/6`.  The decision is kernel in `DiamondFenceTraceSupport`;
+  these numbers are only the pre-proof negative control.
 - [M] The weight-only erased-five mixture law does not close the diamond fence:
   all 52 admissible sampled sixth atoms survived every erased-label LP (best
   reported value `-0.022727`).  The fence is closed by the two-ray
@@ -633,12 +656,19 @@ primitive `(6,3)` tie.
 
 The main path still has two named residuals: `PairMinorPositiveSixThree` and
 `NonblindSharedPairCoexistenceEmptySixThree`.  The diamond fence's static
-two-ray obstruction and both balanced KKT rays are now completely kernel.  The
-next local target is sharply isolated: for an actual positive-weight tie path,
-derive the per-active compensated inequalities
-`chartTangentSlope + 1 <= readingSq`.  The generic Farkas theorem now turns
-those inequalities into both ray overshoots automatically, and the canonical
-static theorem gives the contradiction.
+two-ray obstruction, both balanced KKT rays, and the global `1/6` trace support
+are now kernel.  The fixed-direction system is globally rigid, so the next
+local target is no longer uncontrolled chart/weight drift.  Derive and falsify
+the exact moving-eigenvector comparison for one active diamond block: a
+perturbed symmetric `3 x 3` block with a simple zero mode and positive
+two-dimensional gap, whose least eigenvalue is nonpositive, must bound the
+FROZEN null form by its squared off-kernel coupling divided by the gap.  Compose
+the eight copies with the `1/6` ray trace floor and the rank-one deflation
+identity.  If its sharp coefficient fits below `1/6`, the moving weak
+directions freeze and `eq_diamondChartPoint_of_forall_diamondTightSlope_nonpos`
+closes the fence; otherwise the optimizing witness is the required refutation
+before any further differentiation work.  The older per-active compensated
+inequalities remain a sufficient route, but are no longer the only one.
 
 For the interior, use the new kernel erased dichotomy.  Branch A reduces to a
 primitive `(5,3)` tie and should carry the full KKT-cone collision exactly;

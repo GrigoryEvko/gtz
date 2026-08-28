@@ -1644,6 +1644,7 @@ import Gtz.Wave.SharedPairBlindBranchKill
 import Gtz.Wave.DiamondFenceTwoRayObstruction
 import Gtz.Wave.DiamondFenceCanonicalFrame
 import Gtz.Wave.DiamondFenceKktRays
+import Gtz.Wave.DiamondFenceTraceSupport
 import Gtz.Wave.PairFamilyBracketFloors
 import Gtz.Wave.BracketLayer
 import Gtz.Wave.FourSetPsdLayer
@@ -43289,3 +43290,21 @@ and the primitive tie package. -/
 #print axioms Gtz.det_fourSetGap_eq
 #print axioms Gtz.det_fourSetGap_le_of_caps
 #print axioms Gtz.adjugateReading_le_of_isTie
+
+-- Gtz/Wave/DiamondFenceTraceSupport.lean: the exact 1/6 global support of
+-- both KKT rays and rigidity of the complete frozen-direction system.
+#print axioms Gtz.diamondChartRayPlusAssembly_spectral
+#print axioms Gtz.diamondChartRayMinusAssembly_spectral
+#print axioms Gtz.diamondChartRayPlus_trace_floor
+#print axioms Gtz.diamondChartRayMinus_trace_floor
+#print axioms Gtz.sixth_mul_diamondKernelLeak_le_sum_rayPlus_chartTangentSlope
+#print axioms Gtz.sixth_mul_diamondKernelLeak_le_sum_rayMinus_chartTangentSlope
+#print axioms Gtz.eq_of_projectionLeak_eq_zero
+#print axioms Gtz.eq_diamondChartProjection_of_sum_rayPlus_chartTangentSlope_nonpos
+#print axioms Gtz.eq_diamondChartProjection_of_sum_rayMinus_chartTangentSlope_nonpos
+#print axioms Gtz.chartTangentSlope_diamondRawDirection_eq
+#print axioms Gtz.weight_eq_diamondChartWeight_of_forall_diamondTightSlope_nonpos
+#print axioms Gtz.eq_diamondChartPoint_of_forall_diamondTightSlope_nonpos
+#print axioms Gtz.sixth_mul_diamondKernelLeak_le_sum_rayPlus_design
+#print axioms Gtz.sixth_mul_diamondKernelLeak_le_sum_rayMinus_design
+#print axioms Gtz.designChart_eq_diamond_of_forall_diamondTightSlope_nonpos
