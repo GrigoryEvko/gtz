@@ -7324,3 +7324,6 @@ import Gtz.Wave.SharedPairNullCurrency
 -- positive definite; this kills the blind shared-pair branch and reduces the
 -- cell to the named nonblind shared-pair residual.
 import Gtz.Wave.SharedPairBlindBranchKill
+-- Exact scalar obstruction for one symmetry chamber of the diamond-fence
+-- two-ray KKT escape test.
+import Gtz.Wave.DiamondFenceTwoRayObstruction

@@ -1640,6 +1640,7 @@ import Gtz.Wave.CoexistenceSharedPair
 import Gtz.Wave.CoexistenceReduction
 import Gtz.Wave.SharedPairNullCurrency
 import Gtz.Wave.SharedPairBlindBranchKill
+import Gtz.Wave.DiamondFenceTwoRayObstruction
 import Gtz.Wave.PairFamilyBracketFloors
 import Gtz.Wave.BracketLayer
 import Gtz.Wave.FourSetPsdLayer
@@ -43227,3 +43228,9 @@ and the primitive tie package. -/
 #print axioms Gtz.sharedPairCoexistenceEmpty_of_pairMinorPositive_of_nonblind
 #print axioms Gtz.coMinorNonnegSixThree_of_pairMinorPositive_of_nonblind
 #print axioms Gtz.gtzWeighted_six_three_of_pairMinorPositive_of_nonblind
+
+-- Gtz/Wave/DiamondFenceTwoRayObstruction.lean: the exact normalized scalar
+-- collision between the two extreme KKT rays, two diamond caps, and one
+-- strict pair minor.
+#print axioms Gtz.diamondFence_chamber_twoRay_false
+#print axioms Gtz.diamondFence_chamber_twoRay_overshoot_lt

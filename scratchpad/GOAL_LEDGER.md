@@ -1,6 +1,6 @@
 # GTZ `(6,3)` goal ledger
 
-Updated: 2026-08-28.
+Updated: 2026-08-29.
 
 Terminal goal: prove `Gtz.GtzWeighted 6 3` with `lake build Gtz Gtz.Audit`
 green and the final theorem pinned to exactly
@@ -58,8 +58,10 @@ primitive `(6,3)` tie.
   complement label obeys `m_ab <= pairAdjForm(a,b,w;f)`, and Parseval gives the
   exact strict slack
   `(1-t_a)m_bw + (1-t_b)m_aw + (t_a+t_b+t_e)m_ab > 0`, hence one strict
-  complementary label.  Full gate green at 10,329 jobs; all seven pins show
-  exactly `[propext, Classical.choice, Quot.sound]`.
+  complementary label.  This is now auxiliary on the main path because the
+  following module kills the blind branch outright under the global strict
+  target.  Full gate green at 10,329 jobs; all seven pins show exactly
+  `[propext, Classical.choice, Quot.sound]`.
 - [K] `Gtz/Wave/SharedPairBlindBranchKill.lean`:
   `fourSetComplGapPositive_of_pairMinorPositive`,
   `posDef_fourSet_of_pairMinorPositive`,
@@ -74,6 +76,20 @@ primitive `(6,3)` tie.
   nonzero null probe after insertion and is impossible.  Thus only the
   nonblind shared-pair branch remains.  Full gate green at 10,329 jobs; all
   seven pins show exactly `[propext, Classical.choice, Quot.sound]`.
+- [K] `Gtz/Wave/DiamondFenceTwoRayObstruction.lean`:
+  `diamondFence_chamber_twoRay_false` and
+  `diamondFence_chamber_twoRay_overshoot_lt`.  In one symmetry-reduced chamber
+  of the diamond fence, the smaller of the two extreme KKT-ray overshoots and
+  two mixed-triple caps imply
+  `q(x+y) <= 3(x-y)^2` and
+  `9x^2 <= q^2 + 6y^2 - 2xy`.  Squaring and eliminating `q` factors the
+  residue as
+  `-y(7x-5y)(8x^2-xy+3y^2) >= 0`; hence `y=0`, then `q=3x`, where the required
+  strict pair inequality reads `45 < -26x^2`, impossible.  This is the exact
+  scalar core of the diamond-fence computation.  The finite symmetry and KKT
+  transport from `diamondDesign` remain separate [H] interfaces.  Full gate
+  green at 10,330 jobs; both audit pins show exactly
+  `[propext, Classical.choice, Quot.sound]`.
 
 ## Interior spike/disjoint laboratory (the disjoint route is now off-path)
 
@@ -449,6 +465,20 @@ primitive `(6,3)` tie.
   its other directed family contains a positive determinant.  Thus structural
   data alone, and even one complete refusal family, do not force positivity of
   any of these natural paired endpoints.
+- [M] Diamond-fence KKT test.  The `(5,3)` diamond has eight active dominators
+  and a two-dimensional multiplier cone.  Its two normalized extreme rays put
+  `2/15` on one opposite pair of spine dominators (the other pair gets zero)
+  and `11/60` on each of the four spine-free dominators; the second ray swaps
+  the opposite pair.  The two overshoot forms have eigenvalues
+  `(1/6,1/3,1/2)`.  Against all ten caps and strict new-atom pair minors, the
+  best common escape ratio is `21/41`; the cap radius is `122/41` while the
+  other ray needs `122/21`.  The exact chamber inequality is now kernel in
+  `DiamondFenceTwoRayObstruction`; only its finite coordinate transport is not.
+- [M] The weight-only erased-five mixture law does not close the diamond fence:
+  all 52 admissible sampled sixth atoms survived every erased-label LP (best
+  reported value `-0.022727`).  The fence is closed by the two-ray
+  atom-deformation KKT cone, not by a weight-covering average.  Do not spend a
+  proof lane on that mixture law.
 
 ## Boundary residuals
 
@@ -550,24 +580,23 @@ primitive `(6,3)` tie.
 
 ## Next action
 
-The main path now has exactly two named residuals:
-`PairMinorPositiveSixThree` and
-`NonblindSharedPairCoexistenceEmptySixThree`.  For the latter, use the exact
-source configuration: a dominator `{a,b,w}`, an independent enemy `{a,b,e}`,
-and a nonzero dominator null probe `u` with `g_e.u != 0`.  The global strict
-pair target already makes `{a,b,e,w}` positive definite and kills the blind
-branch.
+The main path still has two named residuals: `PairMinorPositiveSixThree` and
+`NonblindSharedPairCoexistenceEmptySixThree`; neither is implied by the new
+fence lemma.  For the latter, the next kernel target is the finite transport
+from the exact diamond KKT cone into
+`diamondFence_chamber_twoRay_overshoot_lt`: land the two extreme multipliers,
+their two quadratic overshoot forms, the canonical diamond coordinates, and
+the sign/order symmetry selection.  This will make the two-satellite diamond
+fence locally first-order closed rather than merely measured.
 
-Search the completion-matrix and pair-inverse sources before deriving any
-Lorentz identities.  Run the landed triple trichotomy on `{a,e,w}` and
-`{b,e,w}` inside the positive-definite four-set.  Test, on the full shared-pair
-chart, whether either the normalized determinant deficit or the completion
-score gives a strictly monotone replacement of the enemy/dominator pair.
-Dominating and enemy outcomes should produce a new shared-pair configuration;
-dependent outcomes must be discharged with the landed Cramer/parallel lemmas.
-Only after a full-chart falsification pass should the surviving finite case
-lemma be mechanized.  Claude's KKT/fence discussion and the order-four TSSOS
-run remain [H]/[M], not kernel facts.
+In parallel at the mathematical level, run the same two-ray test over the
+full four-parameter family of `(5,3)` ties.  Then return to the interior
+drop-one split: branch A inherits the exact `(5,3)` KKT cone; branch B, where
+the erased five-atom design has a strict weighted dominator, is the remaining
+new residual.  The existing direct shared-pair chart already approaches the
+target only at a zero-weight face; add strict four-set determinants (the
+pointwise form of strict pairs at `D#`) before interpreting any new terminus.
+The order-four term-sparse SDP stayed feasible and supplies no certificate.
 
 Keep the disjoint paired-endpoint counterexamples as closed-door fixtures
 only.  Do not return to PFL, determinant-sign heuristics, constant mixtures, a
