@@ -1645,6 +1645,7 @@ import Gtz.Wave.SpikeEndpointCirculation
 import Gtz.Wave.DisjointWeightTrace
 import Gtz.Wave.CorankOneSignedWedge
 import Gtz.Wave.DisjointSwapAggregate
+import Gtz.Wave.DisjointSwapCycle
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -43077,3 +43078,15 @@ and the primitive tie package. -/
 #print axioms Gtz.two_mul_compl_adjugateReading_le_cross_add_mass_mul_det
 #print axioms Gtz.two_mul_compl_adjugateReading_lt_cross_of_swapDet_nonpos_of_gapDet_neg
 #print axioms Gtz.two_mul_compl_adjugateReading_lt_cross_of_isTie_of_gapDet_neg
+
+-- Gtz/Wave/DisjointSwapCycle.lean: paired complementary swaps are a bipartite
+-- vertex-potential system, and four-cycle moves leave only cross costs.
+#print axioms Gtz.crossProduct_swap_quadForm
+#print axioms Gtz.pairedSwapDetSum_eq_potential_sub_cross
+#print axioms Gtz.pairedSwapDetSum_fourCycle
+#print axioms Gtz.subsetGap_add_complGap_eq_background
+#print axioms Gtz.pairedSwapDetSum_subsetGap_eq
+#print axioms Gtz.pairedSwapDetSum_subsetGap_fourCycle
+#print axioms Gtz.pairedSwapDetSum_nonpos_of_isTie
+#print axioms Gtz.pairedSwap_potential_le_cross_of_isTie
+#print axioms Gtz.pairedSwapCrossCost_pos_of_isPrimitiveDesign_of_isTie

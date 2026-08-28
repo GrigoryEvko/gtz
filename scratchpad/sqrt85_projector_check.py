@@ -58,6 +58,77 @@ def max_entry(matrix: mp.matrix) -> mp.mpf:
     return max(abs(matrix[i, j]) for i in range(matrix.rows) for j in range(matrix.cols))
 
 
+def kkt_projector() -> mp.matrix:
+    """The signed projector in the label order of Claude's KKT file.
+
+    The class order is L,H,M,H,M,L.  Every entry is the exact radical reported
+    in ``uni_exact.txt``; the decimal file is used only as an independent
+    referee for this reconstruction.
+    """
+    a = mp.mpf("0.5") - 6 / (5 * ROOT85)
+    b = mp.mpf("0.5") + 6 / (5 * ROOT85)
+    x = 7 / (10 * ROOT85)
+    y = 21 / (10 * ROOT85)
+    z = mp.sqrt(mp.mpf(21) / 340)
+    w = 1 / (2 * ROOT85)
+    return mp.matrix([
+        [a,  y, -z, -y,  z,  x],
+        [y,  b, -z, -x, -z, -y],
+        [-z, -z, mp.mpf("0.5"), -z, -w, -z],
+        [-y, -x, -z,  b, -z,  y],
+        [z, -z, -w, -z, mp.mpf("0.5"), z],
+        [x, -y, -z,  y,  z,  a],
+    ])
+
+
+def audit_rational_kkt() -> None:
+    """Verify the rational ten-active KKT certificate numerically at 100 dps.
+
+    For a rank-three projector, the tangent stationarity of a symmetric
+    ambient subgradient ``G`` is ``(I-P) G P = 0`` (equivalently ``[P,G]=0``).
+    The active eigenvectors are recomputed from the exact radical projector;
+    no decimal eigenvector from the source file is trusted.
+    """
+    projector = kkt_projector()
+    active_weights = {
+        (0, 1, 2): mp.mpf(213) / 3570,
+        (0, 1, 3): mp.mpf(335) / 3570,
+        (0, 3, 4): mp.mpf(213) / 3570,
+        (1, 2, 3): mp.mpf(689) / 3570,
+        (1, 2, 4): mp.mpf(335) / 3570,
+        (1, 3, 4): mp.mpf(689) / 3570,
+        (1, 3, 5): mp.mpf(335) / 3570,
+        (1, 4, 5): mp.mpf(213) / 3570,
+        (2, 3, 4): mp.mpf(335) / 3570,
+        (2, 3, 5): mp.mpf(213) / 3570,
+    }
+    multiplier_sum = sum(active_weights.values())
+    assert abs(multiplier_sum - 1) < mp.mpf("1e-95")
+    gradient = mp.matrix(6)
+    active_error = mp.mpf("0")
+    for triple, multiplier in active_weights.items():
+        block = mp.matrix([[projector[i, j] for j in triple] for i in triple])
+        values, vectors = mp.eigsy(block)
+        active_error = max(active_error, abs(values[0] - FSTAR))
+        lifted = mp.matrix(6, 1)
+        for local, label in enumerate(triple):
+            lifted[label] = vectors[local, 0]
+        gradient += multiplier * (lifted * lifted.T)
+    tangent = (mp.eye(6) - projector) * gradient * projector
+    commutator = projector * gradient - gradient * projector
+    print("\nrational KKT audit")
+    print("KKT projector idempotence:",
+          mp.nstr(max_entry(projector * projector - projector), 30))
+    print("KKT multiplier sum:", mp.nstr(multiplier_sum, 30))
+    print("KKT active eigenvalue error:", mp.nstr(active_error, 30))
+    print("KKT tangent residual:", mp.nstr(max_entry(tangent), 30))
+    print("KKT commutator residual:", mp.nstr(max_entry(commutator), 30))
+    assert max_entry(projector * projector - projector) < mp.mpf("1e-90")
+    assert active_error < mp.mpf("1e-90")
+    assert max_entry(tangent) < mp.mpf("1e-90")
+    assert max_entry(commutator) < mp.mpf("1e-90")
+
+
 def main() -> None:
     survivors: list[tuple[int, mp.matrix]] = []
     records: list[tuple[mp.mpf, int]] = []
@@ -111,6 +182,7 @@ def main() -> None:
     ]
     matches = sum(abs(value - claimed_inactive) < mp.mpf("1e-70") for value in all_inactive)
     print("inactive values equal to F* - 1/sqrt(340):", matches, "of", len(all_inactive))
+    audit_rational_kkt()
 
 
 if __name__ == "__main__":

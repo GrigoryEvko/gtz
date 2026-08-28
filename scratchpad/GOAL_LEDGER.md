@@ -104,6 +104,25 @@ primitive `(6,3)` tie.
   in `scratchpad/disjoint_reverse_verify.py` checks the identity to
   `5.8e-86`.  Full gate green at 10,317 jobs and all eight pins show exactly
   `[propext, Classical.choice, Quot.sound]`.
+- [K] `Gtz/Wave/DisjointSwapCycle.lean`:
+  `crossProduct_swap_quadForm`,
+  `pairedSwapDetSum_eq_potential_sub_cross`,
+  `pairedSwapDetSum_fourCycle`,
+  `subsetGap_add_complGap_eq_background`,
+  `pairedSwapDetSum_subsetGap_eq`,
+  `pairedSwapDetSum_subsetGap_fourCycle`,
+  `pairedSwapDetSum_nonpos_of_isTie`,
+  `pairedSwap_potential_le_cross_of_isTie`, and
+  `pairedSwapCrossCost_pos_of_isPrimitiveDesign_of_isTie`.  Pair the two
+  complementary directed swaps on an inside/outside edge.  Their determinant
+  sum is `det M + det N + phi_out - phi_in - crossCost`, with vertex potential
+  `phi_v = g_v^T(adj M-adj N)g_v` and common background
+  `S_univ-2I`.  Every alternating four-cycle cancels the base determinants and
+  all vertex potentials, leaving exactly the signed four-edge cross-cost
+  circulation.  At a primitive strict-minor tie every edge cost is strictly
+  positive and every paired determinant sum is nonpositive.  Full gate green
+  at 10,318 jobs and all nine pins show exactly
+  `[propext, Classical.choice, Quot.sound]`.
 - [H] Canonical limit: after outside sign normalization,
   `sum p_d k_d = 0`, `B = sum p_d k_d k_d^T`, `A + B = I_2`, and the outside
   whitening is the canonical weighted simplex.
@@ -159,6 +178,14 @@ primitive `(6,3)` tie.
   and four at `0.0986786530...` and `0.00123493647...`.  Script:
   `scratchpad/sqrt85_projector_check.py`.  Global optimality remains measured,
   not proved.
+- [M] The exact-radical `sqrt(85)` projector now has an independent rational
+  KKT audit in `scratchpad/sqrt85_projector_check.py`.  The ten active
+  multipliers are `213/3570` (four times), `335/3570` (four times), and
+  `689/3570` (twice), summing to one.  Recomputing every bottom eigenvector
+  from the radical projector gives active-eigenvalue error `2.3e-101`,
+  Grassmann tangent residual `(I-P)GP` `2.2e-102`, and commutator residual
+  `2.6e-102`.  This verifies the exact local KKT structure; it does not prove
+  global optimality of the uniform slice.
 - [M] Full disjoint complement-basis harness:
   `scratchpad/disjoint_chart_search.py`.  It enforces Parseval and a corank-one
   complementary dominator by construction, then checks all weights,
@@ -171,6 +198,11 @@ primitive `(6,3)` tie.
   `-0.0001000020`, largest second-family determinant `-0.0001000000219`, but
   `mixedCrossEnergy / (2 * e2 * outsideNormalMass) = 1.130409295...`.  Several
   first-family swaps are positive, so this is a negative control, not a tie.
+- [M] The same 90-decimal witness verifies the paired-edge potential law to
+  `2.6e-89` and the four-cycle law to `1.6e-89`.  Its nine four-cycle slopes
+  occur on both sides of zero (minimum `-20.57168...`, maximum `49.33586...`),
+  refuting any fixed Monge or anti-Monge orientation.  A valid circulation
+  proof must choose the cost-decreasing direction from the configuration.
 - [M] Joint 18-determinant epigraph mode in
   `scratchpad/disjoint_chart_search.py` keeps every mixed determinant
   separately.  On compact slices `(weight,pair,enemy floors) =
@@ -206,11 +238,15 @@ primitive `(6,3)` tie.
   `R = (K-Q)^{1/2} O P^{-1/2}` parametrizes every positive-weight point of this
   face.  The eighteen mixed tie refusals are the two determinant families
   obtained by replacing one column in either complementary triple.
-- [C] Disjoint isolator sign: the two mixed-refusal families, the negative
-  enemy determinant, and strict ordinary pair minors must produce an outside
-  isolator `F_i` with `tr(F_i (S_C-I)) >= 0`.  Kernel now identifies the same
-  pairing as `-t_i < 0`, so the new consumer gives
-  `DisjointCoexistenceEmptySixThree` immediately.
+- [C] Disjoint Cramer-weight sign: at a primitive six-atom configuration the
+  isolator `F_i` is unique; there is no second form to construct.  Its pairing
+  is the atom-determined Cramer coordinate
+  `tr(F_i(S_C-I)) = -t_i`.  The geometric content is to force, from the
+  eighteen refusals, strict ordinary pair minors, and the negative enemy
+  determinant, some Cramer weight to be nonpositive (equivalently some existing
+  isolator pairing to be nonnegative).  Kernel then contradicts positive
+  Parseval weight and gives `DisjointCoexistenceEmptySixThree`.  Equality is a
+  zero-weight locus, represented by the two-satellite fence family.
 - [H] Null-plane cancellation shape: the corank-one wedge balance supplies the
   exact common equality on the dominator's two-dimensional range.  It cannot
   reverse the isolator sign by itself (the balance is unconditional whereas
@@ -226,6 +262,13 @@ primitive `(6,3)` tie.
   information is precisely the deviation of the individual entries from
   their co-weight/weight aggregate; numerically the active deviations form
   sparse directed subgraphs of the `3 x 3` inside/outside swap grid.
+- [H] The paired swap grid is a transportation-potential system.  Fixing the
+  row and column marginals, every multiplier perturbation is generated by
+  alternating four-cycles; `pairedSwapDetSum_fourCycle` prices each move by its
+  cross-cost slope.  Since no slope orientation is fixed, an optimum must be
+  pushed in its configuration-dependent decreasing direction to a
+  transportation endpoint, whose support is a bipartite forest (at most five
+  edges on `3+3` vertices).  This endpoint reduction is not yet mechanized.
 - [C] Finite-`tau` stability: uniform error control away from the named faces.
 
 ## Closed doors
@@ -247,21 +290,19 @@ primitive `(6,3)` tie.
 
 ## Next action
 
-Build the genuinely joint, entrywise cancellation certificate for the
-disjoint isolator pairing.  Both natural nine-swap aggregates are now fully
-priced in kernel (`CorankOneSignedWedge` for the dominator and
-`DisjointSwapAggregate` for the enemy), and their separate scalar inequalities
-are compatible.  Work on the `3 x 3` directed swap grid: derive the exact
-paired-edge and cycle identities linking a first-family swap `C-c+i` to the
-complementary second-family swap `T-i+c`, then use an outside-dependent
-nonnegative circulation whose bracket/cross terms cancel via
-`wedgeBalance_of_unitNull_of_perp`.  The target residue remains
-`0 <= tr(F_i (S_C-I))` for one outside isolator; the exact kernel identity
-turns it into `0 <= -t_i` and closes the branch.  Falsify every proposed edge
-or cycle multiplier rule over the joint epigraph mode of
-`scratchpad/disjoint_chart_search.py`; the active escape has a four-atom
-`(4,3)` core and two weights tending to zero.  Separately, obtain the signed
-`sqrt(85)` Gram/KKT files and search for a global uniform-slice dual
-certificate using the corrected inactive census.  Do not return to PFL,
-determinant-sign, constant-mixture, a single probe, either one-sided family,
-or the false second-family reverse inequality.
+Finish the transportation endpoint reduction on the disjoint `3 x 3` swap
+grid.  The paired-edge potential and all four-cycle slopes are now kernel.
+Show that any nonnegative joint multiplier with fixed marginals can be moved,
+without increasing its certificate cost, to a bipartite-forest support of at
+most five edges; enumerate the forest types up to `S_3 x S_3`, and test the
+resulting configuration-dependent endpoint formulas over the exact disjoint
+chart.  The desired endpoint certificate forces some atom-determined Cramer
+weight nonpositive; equality must be handed to the already identified
+two-satellite/zero-weight collar locus rather than treated as an interior
+margin.  The shared-pair and shared-atom coexistence cases remain separate
+open Props and may be better sources of fresh structure if the forest formulas
+only reproduce the collar wall.  In parallel, use the verified rational
+`sqrt(85)` KKT data to seek a symmetry-reduced global uniform-slice certificate
+with the corrected inactive census.  Do not return to PFL, determinant-sign,
+constant-mixture, a single probe, either one-sided family, a fixed cycle
+orientation, or the false second-family reverse inequality.

@@ -7273,3 +7273,8 @@ import Gtz.Wave.CorankOneSignedWedge
 -- At a primitive strict-minor tie with negative enemy determinant this gives
 -- the strict adjugate/cross ceiling carried by the second mixed family.
 import Gtz.Wave.DisjointSwapAggregate
+-- The entrywise disjoint swap grid: each complementary edge pair is a common
+-- base determinant plus a vertex-potential difference minus one cross cost.
+-- Alternating four-cycles cancel all potentials and leave only the signed
+-- four-edge cross circulation; at primitive ties every edge cost is strict.
+import Gtz.Wave.DisjointSwapCycle
