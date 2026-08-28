@@ -23,6 +23,12 @@ primitive `(6,3)` tie.
   coexistence are not independent residuals.
 - [C] `Gtz.SharedPairCoexistenceEmptySixThree`: the sole coexistence residual
   for the co-minor family.
+- [K] `Gtz.gtzWeighted_six_three_of_pairMinorPositive_of_nonblind`: the cell
+  follows from the global strict pair target together with the strictly smaller
+  `NonblindSharedPairCoexistenceEmptySixThree` residual.  The blind branch is
+  kernel-empty under `PairMinorPositiveSixThree`.
+- [C] `Gtz.NonblindSharedPairCoexistenceEmptySixThree`: the sole branch of
+  shared-pair coexistence left after strict sharp transport.
 - [K] `Gtz.dominates_fourSet_of_pairMinorNonneg`: the weak pair family alone
   makes every four-set of a primitive `(6,3)` tie dominate.
 - [C] Exhaustion: every failure sequence of the pair/co-minor families enters
@@ -39,6 +45,35 @@ primitive `(6,3)` tie.
   pair or puts the enemy in one plane.  Therefore one Prop carries all three
   overlap cases.  Commit `213c40e`; reported full gate 10,327 jobs and the six
   audit pins show exactly `[propext, Classical.choice, Quot.sound]`.
+- [K] `Gtz/Wave/SharedPairNullCurrency.lean`:
+  `pairGapMinor_le_pairAdjForm_of_blind_sharedPair`,
+  `forall_compl_pairGapMinor_le_pairAdjForm_of_blind_sharedPair`,
+  `pairGapMinor_mul_complWeight_le_pairAdjForm_complBudget_of_blind_sharedPair`,
+  `pairAdjForm_enemyCompl_budget_eq_of_blind_sharedPair`,
+  `pairAdjForm_enemyCompl_budget_sub_pairGapMinor_mass_eq`,
+  `pairGapMinor_mul_complWeight_lt_pairAdjForm_complBudget_of_blind_sharedPair`,
+  and `exists_compl_pairGapMinor_lt_pairAdjForm_of_blind_sharedPair`.  The
+  proposed null-reading identities were already landed upstream; this module
+  composes them with four-set domination.  In the blind branch every enemy-
+  complement label obeys `m_ab <= pairAdjForm(a,b,w;f)`, and Parseval gives the
+  exact strict slack
+  `(1-t_a)m_bw + (1-t_b)m_aw + (t_a+t_b+t_e)m_ab > 0`, hence one strict
+  complementary label.  Full gate green at 10,329 jobs; all seven pins show
+  exactly `[propext, Classical.choice, Quot.sound]`.
+- [K] `Gtz/Wave/SharedPairBlindBranchKill.lean`:
+  `fourSetComplGapPositive_of_pairMinorPositive`,
+  `posDef_fourSet_of_pairMinorPositive`,
+  `false_of_blind_sharedPair_of_pairMinorPositive`,
+  `exists_nonblind_nullProbe_of_sharedPair_of_pairMinorPositive`,
+  `sharedPairCoexistenceEmpty_of_pairMinorPositive_of_nonblind`,
+  `coMinorNonnegSixThree_of_pairMinorPositive_of_nonblind`, and
+  `gtzWeighted_six_three_of_pairMinorPositive_of_nonblind`.  Global strict pair
+  positivity applies at the transported sharp tie and gives a positive
+  determinant for every original four-set; the weak half gives PSD, so every
+  four-set is positive definite.  A blind enemy preserves the dominator's
+  nonzero null probe after insertion and is impossible.  Thus only the
+  nonblind shared-pair branch remains.  Full gate green at 10,329 jobs; all
+  seven pins show exactly `[propext, Classical.choice, Quot.sound]`.
 
 ## Interior spike/disjoint laboratory (the disjoint route is now off-path)
 
@@ -515,19 +550,26 @@ primitive `(6,3)` tie.
 
 ## Next action
 
-Pivot foreground work to the sole co-minor residual
-`SharedPairCoexistenceEmptySixThree`; the disjoint transportation program is
-formally retired from the main path by `CoexistenceReduction`.  Start from the
-source's exact configuration: dominator `{a,b,w}`, enemy `{a,b,e}`, unit null
-probe `u`.  Search before deriving, then land the missing closed-form null
-readings
-`e2(M) * (g_a.u)^2 = m_bw`, cyclically (hence
-`(g_w.u)^2 = m_ab/e2(M)`).  Use these identities to replace the blind-branch
-probe deficit by pure pair data and test the first candidate floor/cap against
-the full shared-pair chart.  In the nonblind branch, run the triple trichotomy
-on the two remaining triples inside the strictly positive four-set and seek a
-strictly monotone shared-pair replacement; dependencies must be discharged by
-the landed Cramer/parallel lemmas.  Keep the disjoint paired-endpoint
-counterexamples as closed-door fixtures only.  Do not return to PFL,
-determinant-sign heuristics, constant mixtures, a single probe, either
-one-sided disjoint family, or the hollow-isolator construction wording.
+The main path now has exactly two named residuals:
+`PairMinorPositiveSixThree` and
+`NonblindSharedPairCoexistenceEmptySixThree`.  For the latter, use the exact
+source configuration: a dominator `{a,b,w}`, an independent enemy `{a,b,e}`,
+and a nonzero dominator null probe `u` with `g_e.u != 0`.  The global strict
+pair target already makes `{a,b,e,w}` positive definite and kills the blind
+branch.
+
+Search the completion-matrix and pair-inverse sources before deriving any
+Lorentz identities.  Run the landed triple trichotomy on `{a,e,w}` and
+`{b,e,w}` inside the positive-definite four-set.  Test, on the full shared-pair
+chart, whether either the normalized determinant deficit or the completion
+score gives a strictly monotone replacement of the enemy/dominator pair.
+Dominating and enemy outcomes should produce a new shared-pair configuration;
+dependent outcomes must be discharged with the landed Cramer/parallel lemmas.
+Only after a full-chart falsification pass should the surviving finite case
+lemma be mechanized.  Claude's KKT/fence discussion and the order-four TSSOS
+run remain [H]/[M], not kernel facts.
+
+Keep the disjoint paired-endpoint counterexamples as closed-door fixtures
+only.  Do not return to PFL, determinant-sign heuristics, constant mixtures, a
+single probe, either one-sided disjoint family, or the hollow-isolator
+construction wording.

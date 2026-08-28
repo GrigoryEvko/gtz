@@ -7317,3 +7317,10 @@ import Gtz.Wave.DisjointPairedMultiplierEndpoint
 -- from the shared-pair Prop by the triple trichotomy and two dependency
 -- arguments.  Target A is the shared-pair case alone.
 import Gtz.Wave.CoexistenceReduction
+-- Shared-pair null currency: the blind repair floor becomes a polynomial
+-- adjugate-form floor with an exact positive Parseval slack.
+import Gtz.Wave.SharedPairNullCurrency
+-- Under the global strict pair target, sharp transport makes every four-set
+-- positive definite; this kills the blind shared-pair branch and reduces the
+-- cell to the named nonblind shared-pair residual.
+import Gtz.Wave.SharedPairBlindBranchKill

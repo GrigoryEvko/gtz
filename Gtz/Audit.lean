@@ -1638,6 +1638,8 @@ import Gtz.Wave.CapturedPlaneProportionalKill
 import Gtz.Wave.CapturedPlaneAssembly
 import Gtz.Wave.CoexistenceSharedPair
 import Gtz.Wave.CoexistenceReduction
+import Gtz.Wave.SharedPairNullCurrency
+import Gtz.Wave.SharedPairBlindBranchKill
 import Gtz.Wave.PairFamilyBracketFloors
 import Gtz.Wave.BracketLayer
 import Gtz.Wave.FourSetPsdLayer
@@ -43205,3 +43207,23 @@ and the primitive tie package. -/
 #print axioms Gtz.disjointCoexistenceEmpty_of_sharedPair_of_sharedAtom
 #print axioms Gtz.disjointCoexistenceEmpty_of_sharedPair
 #print axioms Gtz.coMinorNonnegAt_of_sharedPairCoexistenceEmpty
+
+-- Gtz/Wave/SharedPairNullCurrency.lean: blind shared-pair floors and exact
+-- positive Parseval slack in probe-free pair currency.
+#print axioms Gtz.pairGapMinor_le_pairAdjForm_of_blind_sharedPair
+#print axioms Gtz.forall_compl_pairGapMinor_le_pairAdjForm_of_blind_sharedPair
+#print axioms Gtz.pairGapMinor_mul_complWeight_le_pairAdjForm_complBudget_of_blind_sharedPair
+#print axioms Gtz.pairAdjForm_enemyCompl_budget_eq_of_blind_sharedPair
+#print axioms Gtz.pairAdjForm_enemyCompl_budget_sub_pairGapMinor_mass_eq
+#print axioms Gtz.pairGapMinor_mul_complWeight_lt_pairAdjForm_complBudget_of_blind_sharedPair
+#print axioms Gtz.exists_compl_pairGapMinor_lt_pairAdjForm_of_blind_sharedPair
+
+-- Gtz/Wave/SharedPairBlindBranchKill.lean: strict four-set transport kills the
+-- blind branch; only the named nonblind residual remains.
+#print axioms Gtz.fourSetComplGapPositive_of_pairMinorPositive
+#print axioms Gtz.posDef_fourSet_of_pairMinorPositive
+#print axioms Gtz.false_of_blind_sharedPair_of_pairMinorPositive
+#print axioms Gtz.exists_nonblind_nullProbe_of_sharedPair_of_pairMinorPositive
+#print axioms Gtz.sharedPairCoexistenceEmpty_of_pairMinorPositive_of_nonblind
+#print axioms Gtz.coMinorNonnegSixThree_of_pairMinorPositive_of_nonblind
+#print axioms Gtz.gtzWeighted_six_three_of_pairMinorPositive_of_nonblind
