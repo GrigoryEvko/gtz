@@ -129,6 +129,28 @@ def audit_rational_kkt() -> None:
     assert max_entry(commutator) < mp.mpf("1e-90")
 
 
+def audit_pair_minor_matrix(projector: mp.matrix) -> None:
+    """Audit the squared-Gram/rank-one pair-minor decomposition."""
+    gram = 6 * projector
+    leverage = mp.matrix([gram[i, i] for i in range(6)])
+    excess = leverage - mp.matrix([1] * 6)
+    squared = mp.matrix([[gram[i, j] ** 2 for j in range(6)] for i in range(6)])
+    pair_grid = excess * excess.T - squared
+    inverse_norm = (excess.T * (squared ** -1) * excess)[0]
+    row_errors = []
+    for i in range(6):
+        off_sum = sum(pair_grid[i, j] for j in range(6) if j != i)
+        row_errors.append(abs(off_sum - (8 * excess[i] - 5)))
+    print("\npair-minor matrix audit")
+    print("inverse excess norm:", mp.nstr(inverse_norm, 30))
+    print("four-thirds slack:", mp.nstr(inverse_norm - mp.mpf(4) / 3, 30))
+    print("det(-pair grid):", mp.nstr(mp.det(-pair_grid), 30))
+    print("uniform row-law error:", mp.nstr(max(row_errors), 30))
+    assert inverse_norm >= mp.mpf(4) / 3
+    assert mp.det(-pair_grid) < 0
+    assert max(row_errors) < mp.mpf("1e-90")
+
+
 def main() -> None:
     survivors: list[tuple[int, mp.matrix]] = []
     records: list[tuple[mp.mpf, int]] = []
@@ -182,6 +204,7 @@ def main() -> None:
     ]
     matches = sum(abs(value - claimed_inactive) < mp.mpf("1e-70") for value in all_inactive)
     print("inactive values equal to F* - 1/sqrt(340):", matches, "of", len(all_inactive))
+    audit_pair_minor_matrix(projector)
     audit_rational_kkt()
 
 

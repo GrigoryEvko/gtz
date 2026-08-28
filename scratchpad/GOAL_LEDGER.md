@@ -143,6 +143,24 @@ primitive `(6,3)` tie.
   enough to force one component of this explicit adjugate row nonpositive.
   Full gate green at 10,319 jobs and all seven pins show exactly
   `[propext, Classical.choice, Quot.sound]`.
+- [K] `Gtz/Wave/UniformPairMinorFloor.lean`:
+  `squaredPairingGrid_eq_excess_outer_sub_pairGapMinorGrid`,
+  `pairGapMinorGrid_mulVec_weight`,
+  `sum_erase_pairGapMinor_eq_eight_mul_excess_sub_five_of_uniform`,
+  `five_eighths_le_leverageExcess_of_uniform_of_pairMinorNonneg`,
+  `squaredPairingGrid_posDef_of_stressFree`,
+  `four_thirds_le_excess_squaredPairingGrid_inv_form`, and
+  `det_neg_pairGapMinorGrid_lt_zero_of_stressFree`.  If `x_i = leverage_i-1`
+  and `Q` is the full pair-minor grid (including its negative diagonal), then
+  the squared Gram is exactly `x x^T - Q` and `Q * weight = leverage - 2`.
+  At uniform weight this gives
+  `sum_{j != i} m_ij = 8 (leverage_i - 1) - 5`, so the weak pair family forces
+  the pointwise excess floor `leverage_i - 1 >= 5/8`.  Off the conic locus the
+  squared Gram is positive definite, the excess has inverse squared-Gram norm
+  at least `4/3`, and consequently `det(-Q) < 0`.  This exposes the Gram-only
+  Cramer target as a rank-one downdate of the pair-minor matrix rather than an
+  unrelated adjugate expression.  Full gate green at 10,320 jobs and all seven
+  pins show exactly `[propext, Classical.choice, Quot.sound]`.
 - [H] Canonical limit: after outside sign normalization,
   `sum p_d k_d = 0`, `B = sum p_d k_d k_d^T`, `A + B = I_2`, and the outside
   whitening is the canonical weighted simplex.
@@ -206,6 +224,12 @@ primitive `(6,3)` tie.
   Grassmann tangent residual `(I-P)GP` `2.2e-102`, and commutator residual
   `2.6e-102`.  This verifies the exact local KKT structure; it does not prove
   global optimality of the uniform slice.
+- [M] The same exact-radical audit now checks the pair-minor matrix layer:
+  `x^T (G squared-entrywise)^-1 x = 1.406636123837290018...`, with slack
+  `0.07330279050395668...` above `4/3`; `det(-Q) =
+  -74522.19854580336...`; and the uniform off-diagonal row law holds to
+  `5.8e-101`.  These are fixture checks of the kernel identities, not evidence
+  for global optimality.
 - [M] Full disjoint complement-basis harness:
   `scratchpad/disjoint_chart_search.py`.  It enforces Parseval and a corank-one
   complementary dominator by construction, then checks all weights,
@@ -320,21 +344,23 @@ primitive `(6,3)` tie.
 
 ## Next action
 
-Finish the transportation endpoint reduction on the disjoint `3 x 3` swap
-grid with the Gram-only target now fixed.  Show that any nonnegative joint
-multiplier with the cancellation marginals can be moved, without increasing
-cost, to a bipartite-forest support of at most five edges; enumerate the forest
-types up to `S_3 x S_3`, and test which endpoint formula yields
-`(adj(squaredPairingGrid atoms) * leverage)_i <= 0` for some label (equivalently
-`det(veroneseGrid atoms) * veroneseWeightMinor atoms i <= 0`).
-The equality case must be handed to the two-satellite/zero-weight collar locus,
-where the Cramer product vanishes, rather than treated as an interior margin.
-If the endpoint formulas merely reproduce that collar wall, switch foreground
-work to the untouched shared-pair/shared-atom coexistence Props.  In parallel,
-use the verified rational `sqrt(85)` KKT data to seek a symmetry-reduced global
-uniform-slice certificate with the corrected inactive census; the reported
-low-degree SDP obstruction remains measured until its relaxation/duality
-certificate is independently audited.  Do not return to PFL,
-determinant-sign, constant-mixture, a single probe, either one-sided family, a
-fixed cycle orientation, the hollow-isolator construction wording, or the
-false second-family reverse inequality.
+Exploit the new pair-minor matrix factorization before returning to the full
+transportation enumeration.  Under the pair family, `-Q` is a symmetric
+Z-matrix; off the conic locus it is the positive-definite squared Gram minus
+one outer square, has negative determinant, and therefore has the exact
+one-negative-direction geometry expected of the disjoint Cramer wall.  Search
+the existing matrix/inertia library first, then land the precise inertia and
+adjugate-sign consequences that can be obtained without irreducibility.  Feed
+the two mixed-refusal families and the four-cycle identities into this
+Z-matrix vocabulary and try to force one component of
+`adj(squaredPairingGrid atoms) * leverage` nonpositive.  If the sign still
+requires endpoint selection, finish the `3 x 3` transportation reduction:
+move a joint cancellation multiplier to a bipartite-forest support of at most
+five edges, enumerate forest types up to `S_3 x S_3`, and hand equality to the
+two-satellite/zero-weight collar locus.  Keep the uniform slice as a separate
+positive-margin lane: the exact `5/8` floor and rational `sqrt(85)` KKT data
+are now its inputs, but globality and the claimed low-degree SDP obstruction
+remain measured.  Do not return to PFL, determinant-sign heuristics,
+constant mixtures, a single probe, either one-sided family, a fixed cycle
+orientation, the hollow-isolator construction wording, or the false
+second-family reverse inequality.

@@ -1647,6 +1647,7 @@ import Gtz.Wave.CorankOneSignedWedge
 import Gtz.Wave.DisjointSwapAggregate
 import Gtz.Wave.DisjointSwapCycle
 import Gtz.Wave.DisjointCramerBridge
+import Gtz.Wave.UniformPairMinorFloor
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -43101,3 +43102,13 @@ and the primitive tie package. -/
 #print axioms Gtz.eight_mul_cramerWeightProduct_eq_squaredPairingAdjugate_leverage
 #print axioms Gtz.cramerWeightProduct_nonpos_iff_squaredPairingAdjugate_leverage_nonpos
 #print axioms Gtz.false_of_squaredPairingAdjugate_leverage_nonpos_of_isPrimitiveDesign_of_isTie
+
+-- Gtz/Wave/UniformPairMinorFloor.lean: squared-Gram/pair-minor matrix
+-- decomposition and the exact pointwise five-eighths uniform excess floor.
+#print axioms Gtz.squaredPairingGrid_eq_excess_outer_sub_pairGapMinorGrid
+#print axioms Gtz.pairGapMinorGrid_mulVec_weight
+#print axioms Gtz.sum_erase_pairGapMinor_eq_eight_mul_excess_sub_five_of_uniform
+#print axioms Gtz.five_eighths_le_leverageExcess_of_uniform_of_pairMinorNonneg
+#print axioms Gtz.squaredPairingGrid_posDef_of_stressFree
+#print axioms Gtz.four_thirds_le_excess_squaredPairingGrid_inv_form
+#print axioms Gtz.det_neg_pairGapMinorGrid_lt_zero_of_stressFree

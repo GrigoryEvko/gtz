@@ -7283,3 +7283,8 @@ import Gtz.Wave.DisjointSwapCycle
 -- negative atom-only Cramer weight product.  At primitive ties every such
 -- product is strictly positive, so one nonpositive product closes the branch.
 import Gtz.Wave.DisjointCramerBridge
+-- The pair-minor matrix behind the Gram-only target: the entrywise-squared
+-- Gram is the excess outer square minus the full pair-minor grid.  Its weighted
+-- row law specializes at uniform weight to the exact off-diagonal identity
+-- `sum_{j != i} m_ij = 8 (l_i - 1) - 5` and the `5/8` excess floor.
+import Gtz.Wave.UniformPairMinorFloor
