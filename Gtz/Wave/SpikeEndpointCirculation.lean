@@ -16,6 +16,7 @@ All statements are scalar or planar ring identities.  No compactness, LP
 duality, or unproved selection rule enters this file.
 -/
 import Gtz.Planar.CertificateFrame
+import Gtz.Reduction.PrincipalMinorsThree
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -227,5 +228,77 @@ theorem nestedPair_doubleEquality_pairMinor_pos (u v R : ℝ)
   constructor
   · positivity
   constructor <;> positivity
+
+/-- **THE CANONICAL OUTSIDE TRIPLE WEAKLY DOMINATES.**  Positivity of the
+metric determinant makes the three diagonal entries and the three principal
+pair minors nonnegative; the preceding determinant identity supplies the
+seventh principal minor at zero.  This upgrades the double-equality chart from
+a determinant statement to the positive-semidefinite conclusion used by the
+disjoint-coexistence interface. -/
+theorem nestedPairOutsideGap_posSemidef (u v R : ℝ)
+    (hu : u ≠ 0) (hv : v ≠ 0) (hR : 0 < R)
+    (hdenom : 0 < 4 * R - u ^ 2 * v ^ 2) :
+    (nestedPairOutsideGap u v R).PosSemidef := by
+  have hpairs := nestedPair_doubleEquality_pairMinor_pos u v R hu hv hR hdenom
+  refine posSemidef_three_of_principalMinors ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
+  · ext i j
+    fin_cases i <;> fin_cases j <;> simp [nestedPairOutsideGap]
+  · simp [nestedPairOutsideGap]
+    positivity
+  · simp [nestedPairOutsideGap]
+    positivity
+  · simp [nestedPairOutsideGap]
+    positivity
+  · change 0 ≤
+      (2 * R / (u ^ 2 * (4 * R - u ^ 2 * v ^ 2)))
+          * (2 * R ^ 2 / (v ^ 2 * (4 * R - u ^ 2 * v ^ 2)))
+        - (R / (4 * R - u ^ 2 * v ^ 2)) ^ 2
+    rw [show
+      (2 * R / (u ^ 2 * (4 * R - u ^ 2 * v ^ 2)))
+          * (2 * R ^ 2 / (v ^ 2 * (4 * R - u ^ 2 * v ^ 2)))
+        - (R / (4 * R - u ^ 2 * v ^ 2)) ^ 2
+        = R ^ 2 / (u ^ 2 * v ^ 2 * (4 * R - u ^ 2 * v ^ 2)) by
+          field_simp [hu, hv, ne_of_gt hdenom]
+          ring_nf
+          rw [show -(R * u ^ 2 * v ^ 2 * 8) + R ^ 2 * 16 + u ^ 4 * v ^ 4
+            = (4 * R - u ^ 2 * v ^ 2) ^ 2 by ring]
+          field_simp [ne_of_gt hdenom]]
+    exact hpairs.1.le
+  · change 0 ≤
+      (2 * R / (u ^ 2 * (4 * R - u ^ 2 * v ^ 2)))
+          * (2 * (R * u ^ 2 + u ^ 2 * v ^ 2 + v ^ 2)
+            / (4 * R - u ^ 2 * v ^ 2))
+        - ((2 * R + v ^ 2) / (4 * R - u ^ 2 * v ^ 2)) ^ 2
+    rw [show
+      (2 * R / (u ^ 2 * (4 * R - u ^ 2 * v ^ 2)))
+          * (2 * (R * u ^ 2 + u ^ 2 * v ^ 2 + v ^ 2)
+            / (4 * R - u ^ 2 * v ^ 2))
+        - ((2 * R + v ^ 2) / (4 * R - u ^ 2 * v ^ 2)) ^ 2
+        = v ^ 2 / (u ^ 2 * (4 * R - u ^ 2 * v ^ 2)) by
+          field_simp [hu, hv, ne_of_gt hdenom]
+          ring_nf
+          rw [show -(R * u ^ 2 * v ^ 2 * 8) + R ^ 2 * 16 + u ^ 4 * v ^ 4
+            = (4 * R - u ^ 2 * v ^ 2) ^ 2 by ring]
+          field_simp [ne_of_gt hdenom]]
+    exact hpairs.2.1.le
+  · change 0 ≤
+      (2 * R ^ 2 / (v ^ 2 * (4 * R - u ^ 2 * v ^ 2)))
+          * (2 * (R * u ^ 2 + u ^ 2 * v ^ 2 + v ^ 2)
+            / (4 * R - u ^ 2 * v ^ 2))
+        - (R * (u ^ 2 + 2) / (4 * R - u ^ 2 * v ^ 2)) ^ 2
+    rw [show
+      (2 * R ^ 2 / (v ^ 2 * (4 * R - u ^ 2 * v ^ 2)))
+          * (2 * (R * u ^ 2 + u ^ 2 * v ^ 2 + v ^ 2)
+            / (4 * R - u ^ 2 * v ^ 2))
+        - (R * (u ^ 2 + 2) / (4 * R - u ^ 2 * v ^ 2)) ^ 2
+        = R ^ 2 * u ^ 2 / (v ^ 2 * (4 * R - u ^ 2 * v ^ 2)) by
+          field_simp [hu, hv, ne_of_gt hdenom]
+          ring_nf
+          rw [show -(u ^ 2 * R * v ^ 2 * 8) + u ^ 4 * v ^ 4 + R ^ 2 * 16
+            = (4 * R - u ^ 2 * v ^ 2) ^ 2 by ring]
+          field_simp [ne_of_gt hdenom]
+          ring]
+    exact hpairs.2.2.le
+  · rw [nestedPairOutsideGap_det_eq_zero u v R hu hv]
 
 end Gtz

@@ -43033,3 +43033,4 @@ and the primitive tie package. -/
 #print axioms Gtz.nestedPair_weighted_mixedCost_lt_one
 #print axioms Gtz.nestedPairOutsideGap_det_eq_zero
 #print axioms Gtz.nestedPair_doubleEquality_pairMinor_pos
+#print axioms Gtz.nestedPairOutsideGap_posSemidef

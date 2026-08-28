@@ -36,10 +36,12 @@ primitive `(6,3)` tie.
   `nestedPair_weighted_mixedCost_le_one`,
   `nestedPair_weighted_mixedCost_lt_one`,
   `nestedPairOutsideGap_det_eq_zero`, and
-  `nestedPair_doubleEquality_pairMinor_pos`.  The proportional-inside mixed
-  cost is strict off its double-equality locus; on that locus the canonical
-  outside gap has determinant zero while all three outside pair-minor formulas
-  are positive.
+  `nestedPair_doubleEquality_pairMinor_pos`, and
+  `nestedPairOutsideGap_posSemidef`.  The proportional-inside mixed cost is
+  strict off its double-equality locus; on that locus the canonical outside
+  gap is positive semidefinite and singular while all three outside pair-minor
+  formulas are positive.  Full gate green at 10,314 jobs; the new pin shows
+  exactly `[propext, Classical.choice, Quot.sound]`.
 - [H] Canonical limit: after outside sign normalization,
   `sum p_d k_d = 0`, `B = sum p_d k_d k_d^T`, `A + B = I_2`, and the outside
   whitening is the canonical weighted simplex.
@@ -100,6 +102,9 @@ primitive `(6,3)` tie.
   circulation derivative.
 - [C] `m_de -> 0`: pair-family / K1 boundary.
 - [C] `det X_out -> 0`: outside triple becomes a weak dominator.
+- [C] `Gtz.DisjointCoexistenceEmptySixThree`: exclude an independent failing
+  triple whose complementary triple is a weak dominator.  The nested-pair
+  double-equality face now lands exactly on this named residual.
 - [C] Finite-`tau` stability: uniform error control away from the named faces.
 
 ## Closed doors
@@ -117,8 +122,9 @@ primitive `(6,3)` tie.
 
 ## Next action
 
-Attack the `det X_out = 0` outside-dominator face reached by the nested-pair
-double equality.  Search the tree first for an existing disjoint-coexistence
-or bad-triangle consumer.  In parallel, keep the exact endpoint construction
-as the interior certificate and treat the remaining `p_d = 0` satellite face;
-do not return to PFL, determinant-sign, or constant-mixture bounds.
+Attack `Gtz.DisjointCoexistenceEmptySixThree` directly.  Extract the exact
+complementary-triple identities already in the tree and test any proposed
+scalar or sign consequence on the exact fixtures before proving it.  Keep the
+endpoint construction as the interior certificate and treat `p_d = 0` as the
+remaining satellite face; do not return to PFL, determinant-sign, or
+constant-mixture bounds.
