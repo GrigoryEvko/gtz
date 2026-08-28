@@ -7261,3 +7261,9 @@ import Gtz.Wave.SpikeEndpointCirculation
 -- isolating one atom has trace exactly equal to that atom's Parseval weight;
 -- at a primitive tie the prescription exists and its trace is positive.
 import Gtz.Wave.DisjointWeightTrace
+-- The corank-one signed-wedge law: a unit-null subset gap has signed wedge
+-- total `2 * e₂ * (probe · normal)²`; after splitting inside/outside
+-- coefficients this gives an exact wedge balance, and on the null plane the
+-- correction vanishes.  This extends the corner-only balance to every
+-- singular weak dominator.
+import Gtz.Wave.CorankOneSignedWedge

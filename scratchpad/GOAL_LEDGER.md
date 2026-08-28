@@ -65,6 +65,17 @@ primitive `(6,3)` tie.
   either vocabulary therefore kills the disjoint branch.  Full gate green at
   10,315 jobs and all pins show exactly
   `[propext, Classical.choice, Quot.sound]`.
+- [K] `Gtz/Wave/CorankOneSignedWedge.lean`:
+  `signedWedge_gapFamily_eq_secondInvariant_mul_sq_of_unitNull`,
+  `signedWedge_gapFamily_eq_zero_of_unitNull_of_perp`,
+  `wedgeBalance_of_unitNull`, `wedgeBalance_of_unitNull_of_perp`, and
+  `exists_unitNull_wedgeBalance_of_dominates_of_isTie`.  At every subset gap
+  killing a unit normal, the signed wedge total is exactly
+  `2 * e2(gap) * (probe dot normal)^2`; on the null plane it vanishes, so the
+  inside-inside plus outside-outside wedge mass equals twice the mixed mass.
+  Every weak dominator at a tie now supplies this balance automatically.  Full
+  gate green at 10,316 jobs and all five pins show exactly
+  `[propext, Classical.choice, Quot.sound]`.
 - [H] Canonical limit: after outside sign normalization,
   `sum p_d k_d = 0`, `B = sum p_d k_d k_d^T`, `A + B = I_2`, and the outside
   whitening is the canonical weighted simplex.
@@ -151,6 +162,14 @@ primitive `(6,3)` tie.
   isolator `F_i` with `tr(F_i (S_C-I)) >= 0`.  Kernel now identifies the same
   pairing as `-t_i < 0`, so the new consumer gives
   `DisjointCoexistenceEmptySixThree` immediately.
+- [H] Null-plane cancellation shape: the corank-one wedge balance supplies the
+  exact common equality on the dominator's two-dimensional range.  It cannot
+  reverse the isolator sign by itself (the balance is unconditional whereas
+  the isolator pairing is always `-t_i`).  The missing step is therefore an
+  outside- and probe-dependent nonnegative mixture of BOTH mixed-refusal
+  families whose squared-bracket terms cancel against this balance and whose
+  residue is `tr(F_i (S_C-I))` for one outside label.  A single probe,
+  one-sided refusal family, or constant outside multiplier cannot suffice.
 - [C] Finite-`tau` stability: uniform error control away from the named faces.
 
 ## Closed doors
@@ -168,12 +187,16 @@ primitive `(6,3)` tie.
 
 ## Next action
 
-Prove the disjoint isolator pairing: use both mixed-refusal families to derive
-`0 <= tr(F_i (S_C-I))` for one outside isolator.  The exact kernel identity says
-this is `0 <= -t_i`, and closes the branch.  In the basis chart this is the same
-as constructing a hollow dual form with nonnegative `tr(Q L)`.  The numerical
-search must keep the full outside-dependent mixture; the active escape has a
-four-atom `(4,3)` core and two weights tending to zero.  Separately, obtain the
-signed `sqrt(85)` Gram/KKT files and search for a global uniform-slice dual
-certificate using the corrected inactive census.  Do not return to PFL,
-determinant-sign, constant-mixture, or either one-sided refusal family.
+Build the null-plane cancellation certificate for the disjoint isolator
+pairing: expand both mixed-refusal families in squared brackets, choose
+probe- and outside-dependent nonnegative multipliers, and use
+`wedgeBalance_of_unitNull_of_perp` to cancel the common plane terms.  The target
+residue is `0 <= tr(F_i (S_C-I))` for one outside isolator; the exact kernel
+identity turns it into `0 <= -t_i` and closes the branch.  In the complement
+basis this is a hollow dual form with nonnegative `tr(Q L)`.  Falsify every
+proposed multiplier rule over the full disjoint chart before proving it; the
+active escape has a four-atom `(4,3)` core and two weights tending to zero.
+Separately, obtain the signed `sqrt(85)` Gram/KKT files and search for a global
+uniform-slice dual certificate using the corrected inactive census.  Do not
+return to PFL, determinant-sign, constant-mixture, a single probe, or either
+one-sided refusal family.

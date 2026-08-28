@@ -1643,6 +1643,7 @@ import Gtz.Wave.FourSetPsdLayer
 import Gtz.Wave.CapturedPlaneLineKill
 import Gtz.Wave.SpikeEndpointCirculation
 import Gtz.Wave.DisjointWeightTrace
+import Gtz.Wave.CorankOneSignedWedge
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -43050,3 +43051,11 @@ and the primitive tie package. -/
 #print axioms Gtz.false_of_isolating_quadric_subsetGap_pairing_nonneg
 #print axioms Gtz.exists_isolatingQuadric_trace_eq_weight_of_isPrimitiveDesign_of_isTie
 #print axioms Gtz.exists_isolatingQuadric_trace_pos_of_isPrimitiveDesign_of_isTie
+
+-- Gtz/Wave/CorankOneSignedWedge.lean: the exact signed-wedge conservation law
+-- at every unit-null subset gap, together with its null-plane balance.
+#print axioms Gtz.signedWedge_gapFamily_eq_secondInvariant_mul_sq_of_unitNull
+#print axioms Gtz.signedWedge_gapFamily_eq_zero_of_unitNull_of_perp
+#print axioms Gtz.wedgeBalance_of_unitNull
+#print axioms Gtz.wedgeBalance_of_unitNull_of_perp
+#print axioms Gtz.exists_unitNull_wedgeBalance_of_dominates_of_isTie
