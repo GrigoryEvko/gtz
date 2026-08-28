@@ -7183,3 +7183,44 @@ import Gtz.Wave.ShareWeightCoupler
 -- primitive (6,3) tie the two weak minor families force a dependent triple
 -- (a vanishing bracket), with no generic entry.
 import Gtz.Wave.WeightedDetCapture
+-- The tie sign law and its companions: at a no-strict design every
+-- completion of a strictly admissible heavy pair has nonpositive gap
+-- determinant (the landed inadmissibility producer, contraposed and read in
+-- determinant form), the Gram gap quadratic form in pair vocabulary, the
+-- cleared Jacobi split of that form, the equality companion (a zero
+-- determinant on such a triple IS weak domination, at any design), the
+-- exact criterion at a tie (det = 0 iff the triple dominates), the
+-- unconditional minor ceiling at a primitive (6,3) tie, and the four-set
+-- determinant split det(S_F - 1) = four triple determinants + six pair
+-- minors + leverage excess, with its ceiling at a tie.
+import Gtz.Wave.TieSignLaw
+-- The captured-plane frame: the plane normal of the dependent triple with
+-- its three zero readings, the nine mixed brackets that are not zero, the
+-- nine exactly singular mixed gaps, the criticality identity (the pair
+-- adjugate form of each in-pair at each out-atom equals the leverage excess
+-- times the pair minor, factor one), the shadow kill (every shadow is not
+-- zero), the oblique resolution with the cleared Cramer chart, the two
+-- conic chart forms with every shadow null on both, the two conic forms
+-- not zero, the shadow cross identity, and the trichotomy: all shadows
+-- pairwise parallel, or the second conic form is a multiple of the first
+-- at a ratio that is not zero.
+import Gtz.Wave.CapturedPlaneFrame
+-- The captured-plane line kill: on the collinear branch the outside triple
+-- is dependent, no inside atom is parallel to an outside shadow, every
+-- outside pair with an inside atom dominates, and the branch is empty --
+-- the collinear horn of the captured-plane trichotomy concludes False
+-- through the master pair relation and the sign trap.
+import Gtz.Wave.CapturedPlaneLineKill
+-- The captured-plane proportional kill: the twin conic chart matrices on
+-- raw vectors with their four entry values, the plane decomposition of a
+-- dependent third atom, the scalar frame system of the proportional branch
+-- with its Cramer resolution, the consistency quadratic with every real
+-- root negative, and the proportional horn of the captured-plane
+-- trichotomy concludes False through two disjoint sign windows.
+import Gtz.Wave.CapturedPlaneProportionalKill
+-- The captured-plane assembly: the conic bridge between the frame and the
+-- proportional module, the kill of a dependent triple at a primitive tie
+-- with the support law and strict pair minors, and the campaign theorem:
+-- the two weak minor families give the hinge, and with the landed
+-- reduction the cell. No stratum Prop, no selector, no generic entry.
+import Gtz.Wave.CapturedPlaneAssembly

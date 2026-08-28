@@ -1632,6 +1632,11 @@ import Gtz.Wave.ShareWeightPackageFence
 import Gtz.Wave.FourSetResolventCap
 import Gtz.Wave.ShareWeightCoupler
 import Gtz.Wave.WeightedDetCapture
+import Gtz.Wave.TieSignLaw
+import Gtz.Wave.CapturedPlaneFrame
+import Gtz.Wave.CapturedPlaneProportionalKill
+import Gtz.Wave.CapturedPlaneAssembly
+import Gtz.Wave.CapturedPlaneLineKill
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -42804,3 +42809,108 @@ and the primitive tie package. -/
 #print axioms Gtz.exists_dependent_triple_of_supportLawAt
 #print axioms Gtz.exists_dependent_triple_of_supportLaw
 #print axioms Gtz.exists_dependent_of_pairMinorNonneg_of_coMinorNonneg
+
+-- Gtz/Wave/TieSignLaw.lean: the tie sign law and its companions.  The
+-- nonpositive gap determinant of every completion of a strictly admissible
+-- heavy pair at a no-strict design, in polynomial form and in determinant
+-- form, the Gram gap quadratic form in pair vocabulary, the cleared Jacobi
+-- split of that form, the positive semidefinite zero case, the equality
+-- companion (a zero determinant on such a triple is weak domination, at any
+-- design), the exact criterion at a tie, the unconditional minor ceiling at
+-- a primitive (6,3) tie, the four-atom determinant split, its design-level
+-- four-set form, and the four-set ceiling at a tie.
+#print axioms Gtz.tripleGapDet_nonpos_of_pairGapMinor_pos
+#print axioms Gtz.gapDet_nonpos_of_pairGapMinor_pos
+#print axioms Gtz.tripleGram_gap_quadForm
+#print axioms Gtz.tripleGram_gap_jacobi_split
+#print axioms Gtz.posSemidef_tripleGram_sub_one_of_tripleGapDet_eq_zero
+#print axioms Gtz.dominates_of_gapDet_eq_zero_of_pairGapMinor_pos
+#print axioms Gtz.gapDet_eq_zero_iff_dominates_of_isTie
+#print axioms Gtz.pairComplBudget_nonpos_of_isTie_of_isPrimitiveDesign
+#print axioms Gtz.det_add_four_atomMatrix_sub_one
+#print axioms Gtz.subsetSum_fourSet_gapDet_split
+#print axioms Gtz.fourSet_gapDet_le_of_isTie_of_heavyFour
+
+-- Gtz/Wave/CapturedPlaneFrame.lean: the captured-plane frame.  The oblique
+-- resolution and the two cross-product combination laws, the pair adjugate
+-- polar with its chart matrix and chart evaluation, the universal identity
+-- tripleGapDet = (l - 1) pairGapMinor - pairAdjugateForm, the plane normal
+-- facts, the nine mixed brackets that are not zero (A1), the nine exactly
+-- singular mixed gaps (A2), the criticality identities at the atom and at
+-- the shadow (A4), the shadow kill (A3), the two conic chart forms with
+-- the null law at every shadow (A5), the two cross pairings that are not
+-- zero, the two conic forms that are not zero (A6), the null-pair lemma,
+-- the shadow cross identity, and the trichotomy (A7).
+#print axioms Gtz.crossProduct_pair_resolution
+#print axioms Gtz.crossProduct_smul_smul
+#print axioms Gtz.crossProduct_planeComb
+#print axioms Gtz.adjPolarForm
+#print axioms Gtz.adjPolarForm_self
+#print axioms Gtz.adjForm
+#print axioms Gtz.adjForm_quad_eval
+#print axioms Gtz.pairAdjugateForm_smul
+#print axioms Gtz.pairAdjugateForm_sub_orthogonal
+#print axioms Gtz.tripleGapDet_eq_pairGapMinor_mul_sub_pairAdjugateForm
+#print axioms Gtz.captured_normal_ne_zero
+#print axioms Gtz.captured_normal_dot_z
+#print axioms Gtz.captured_mixed_bracket_ne_zero
+#print axioms Gtz.captured_mixed_gapDet_eq_zero
+#print axioms Gtz.captured_criticality
+#print axioms Gtz.captured_shadow_ne_zero
+#print axioms Gtz.captured_shadow_reading_eq
+#print axioms Gtz.captured_shadow_leverage_split
+#print axioms Gtz.captured_criticality_shadow
+#print axioms Gtz.capturedConicOne
+#print axioms Gtz.capturedConicTwo
+#print axioms Gtz.capturedConicOne_quad_eval
+#print axioms Gtz.capturedConicTwo_quad_eval
+#print axioms Gtz.captured_shadow_on_conic_scalar
+#print axioms Gtz.capturedCoord
+#print axioms Gtz.capturedCoord_zero
+#print axioms Gtz.capturedCoord_one
+#print axioms Gtz.captured_shadow_resolution
+#print axioms Gtz.captured_shadow_on_conic
+#print axioms Gtz.captured_pairing_xz_ne_zero
+#print axioms Gtz.captured_pairing_yz_ne_zero
+#print axioms Gtz.captured_conic_ne_zero
+#print axioms Gtz.quadNullPair_smul_eq
+#print axioms Gtz.captured_shadow_cross_eq
+#print axioms Gtz.captured_line_or_proportional
+
+-- Gtz/Wave/CapturedPlaneLineKill.lean: the captured-plane line kill.  On
+-- the collinear branch the outside triple is dependent, no inside atom is
+-- parallel to an outside shadow, every outside pair with an inside atom
+-- dominates, and the branch is empty: the master pair relation and the
+-- sign trap conclude False.
+#print axioms Gtz.captured_line_outside_triple_dependent
+#print axioms Gtz.captured_line_inside_atom_off_line
+#print axioms Gtz.captured_line_mixed_triple_dominates
+#print axioms Gtz.captured_line_branch_false
+
+-- Gtz/Wave/CapturedPlaneProportionalKill.lean: the captured-plane
+-- proportional kill.  The twin conic chart matrices on raw vectors with
+-- their four entry values, the plane decomposition of a dependent third
+-- atom, the scalar frame system of the proportional branch, and the
+-- proportional horn of the captured-plane trichotomy concludes False.
+#print axioms Gtz.capturedAdjPolar
+#print axioms Gtz.capturedAdjChart
+#print axioms Gtz.capturedAdjChart_apply_zero_zero
+#print axioms Gtz.capturedAdjChart_apply_zero_one
+#print axioms Gtz.capturedAdjChart_apply_one_zero
+#print axioms Gtz.capturedAdjChart_apply_one_one
+#print axioms Gtz.capturedQOne
+#print axioms Gtz.capturedQTwo
+#print axioms Gtz.exists_planeCoeff_of_tripleBracket_eq_zero
+#print axioms Gtz.captured_proportional_frame_false
+#print axioms Gtz.captured_proportional_branch_false
+
+-- Gtz/Wave/CapturedPlaneAssembly.lean: the campaign theorem.  The conic
+-- bridge between the frame and the proportional module is definitional.
+-- The captured-plane kill composes the trichotomy with the two branch
+-- kills.  The two weak minor families give the hinge, and the cell.
+#print axioms Gtz.capturedQOne_eq_capturedConicOne
+#print axioms Gtz.capturedQTwo_eq_capturedConicTwo
+#print axioms Gtz.captured_plane_false
+#print axioms Gtz.not_isTie_isPrimitive_of_pairMinorNonneg_of_coMinorNonneg
+#print axioms Gtz.hingeHoldsAtSize_six_three_of_pairMinorNonneg_of_coMinorNonneg
+#print axioms Gtz.gtzWeighted_six_three_of_pairMinorNonneg_of_coMinorNonneg
