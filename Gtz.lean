@@ -7224,3 +7224,32 @@ import Gtz.Wave.CapturedPlaneProportionalKill
 -- the two weak minor families give the hinge, and with the landed
 -- reduction the cell. No stratum Prop, no selector, no generic entry.
 import Gtz.Wave.CapturedPlaneAssembly
+-- The bracket layer: the pair-normal Parseval budget in bracket letters,
+-- the strict three-completion floor at a primitive tie, the pairwise and
+-- singleton bracket laws of the four-set hypothesis, the cross-norm cap
+-- form of the triple gap determinant with its tie criterion, the
+-- six-vector two-slot exchange, and the reading covariance package.
+import Gtz.Wave.BracketLayer
+-- The coexistence reduction. At a heavy strict-minor design, a tie is one
+-- determinant statement. A failing triple at a tie forces a coexistent
+-- zero-determinant dominator with a nonzero bracket. The overlap
+-- trichotomy names three emptiness Props, and the three Props give the
+-- co-minor family at one design. The shared-pair frame carries the
+-- criticality equations, the null-probe reading laws, the kernel line,
+-- the adjugate exchange with its deficit floor, the complement-reading
+-- law, and the four-set dichotomy of the kill attempt.
+import Gtz.Wave.CoexistenceSharedPair
+-- The four-set PSD layer: the pair gap determinant in minor vocabulary,
+-- the strictly covered pair plane with its 2x2 form determinant, the
+-- sqrt-free Schur closure on a span frame, the tie-free workhorse (one
+-- heavy strict pair plus one determinant sign gives weak domination of
+-- the whole subset), the four-set domination theorems at a primitive
+-- (6,3) tie under the pair family, the inverse-free repair-region law,
+-- and the corner sign law with the corrected adjugate sign.
+import Gtz.Wave.FourSetPsdLayer
+-- The wave composition: the weak pair family alone makes every four-set
+-- of a primitive tie dominate, and the bracket floors, the repair
+-- reading, and the blind floor follow unconditionally. The pairwise
+-- bracket floor and the singleton floor at dependence are the first
+-- unconditional bracket laws of the campaign.
+import Gtz.Wave.PairFamilyBracketFloors

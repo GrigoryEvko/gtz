@@ -1636,6 +1636,10 @@ import Gtz.Wave.TieSignLaw
 import Gtz.Wave.CapturedPlaneFrame
 import Gtz.Wave.CapturedPlaneProportionalKill
 import Gtz.Wave.CapturedPlaneAssembly
+import Gtz.Wave.CoexistenceSharedPair
+import Gtz.Wave.PairFamilyBracketFloors
+import Gtz.Wave.BracketLayer
+import Gtz.Wave.FourSetPsdLayer
 import Gtz.Wave.CapturedPlaneLineKill
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
@@ -42914,3 +42918,102 @@ and the primitive tie package. -/
 #print axioms Gtz.not_isTie_isPrimitive_of_pairMinorNonneg_of_coMinorNonneg
 #print axioms Gtz.hingeHoldsAtSize_six_three_of_pairMinorNonneg_of_coMinorNonneg
 #print axioms Gtz.gtzWeighted_six_three_of_pairMinorNonneg_of_coMinorNonneg
+
+-- Gtz/Wave/BracketLayer.lean: the bracket layer.  The weighted squared
+-- brackets through a pair total the pair's squared area.  At a primitive
+-- tie the three completions that avoid one label beat the area strictly.
+-- Under four-set dominance two completions carry the area, and one alone
+-- does at a captured plane.  The triple gap determinant has a cross-norm
+-- cap form, with the cap attained exactly at the weak dominators of a tie.
+#print axioms Gtz.dotProduct_crossProduct_eq_bracket
+#print axioms Gtz.pairNormal_parseval_bracket
+#print axioms Gtz.threeCompletion_bracket_floor_of_isPrimitiveDesign_of_isTie
+#print axioms Gtz.crossNormSq_le_completion_brackets_of_fourSetDominance
+#print axioms Gtz.crossNormSq_le_completion_bracket_of_fourSetDominance_of_dependent
+#print axioms Gtz.subsetSum_gapDet_eq_bracket_cap_form
+#print axioms Gtz.sq_tripleBracket_le_bracketCap_of_no_strict
+#print axioms Gtz.sq_tripleBracket_eq_bracketCap_iff_dominates_of_isTie
+#print axioms Gtz.tripleBracket_mul_exchange
+#print axioms Gtz.parseval_bilinear_flip
+#print axioms Gtz.sum_weight_smul_atomMatrix_reading_eq_tripleGram
+-- The coexistence reduction: the tie equivalence, the extraction, the
+-- overlap glue, the consumer of the three emptiness Props, the shared-pair
+-- criticality frame, the null-probe laws, the repair floors, the adjugate
+-- exchange, the complement-reading law, and the four-set dichotomy.
+#print axioms Gtz.isTie_iff_forall_gapDet_nonpos_and_exists_gapDet_zero
+#print axioms Gtz.exists_zeroDet_dominator_labels_of_isTie
+#print axioms Gtz.coexistence_of_isTie_of_gapDet_neg
+#print axioms Gtz.exists_sharedPair_labels_of_inter_card_two
+#print axioms Gtz.exists_sharedAtom_labels_of_inter_card_one
+#print axioms Gtz.coMinorNonnegAt_of_coexistenceEmpty
+#print axioms Gtz.pairAdjugateForm_eq_excess_mul_pairGapMinor_sub_gapDet
+#print axioms Gtz.pairAdjugateForm_critical_of_gapDet_zero
+#print axioms Gtz.excess_mul_pairGapMinor_lt_pairAdjugateForm_of_gapDet_neg
+#print axioms Gtz.pairAdjugateForm_sharedPair_difference
+#print axioms Gtz.pairAdjugateForm_difference_of_coexistence
+#print axioms Gtz.exists_nullProbe_of_dominates_of_isTie
+#print axioms Gtz.subsetSum_mulVec_eq_self_of_gap_mulVec_zero
+#print axioms Gtz.nullProbe_package_of_dominates_of_isTie
+#print axioms Gtz.readings_ne_zero_of_nullProbe_of_pairGapMinor_pos
+#print axioms Gtz.nullSpace_line_of_pairGapMinor_pos
+#print axioms Gtz.quadForm_gap_split_of_subset
+#print axioms Gtz.complement_reads_nullProbe_of_erase
+#print axioms Gtz.exists_second_complement_reading_of_nullProbe
+#print axioms Gtz.sq_reading_ge_neg_gapForm_of_dominates_insert
+#print axioms Gtz.sq_reading_ge_neg_gapForm_of_dominates_sharedPair
+#print axioms Gtz.sharedPair_adjugate_exchange
+#print axioms Gtz.adjugateReading_nonneg_of_dominates_of_gapDet_zero
+#print axioms Gtz.neg_gapDet_le_adjugateReading_of_dominates_sharedPair
+#print axioms Gtz.adjugateReading_eq_neg_gapDet_add_of_coexistence
+#print axioms Gtz.gapForm_at_nullProbe_eq_sq_reading_sub
+#print axioms Gtz.enemy_reads_probe_or_gapForm_neg
+#print axioms Gtz.fourSet_posDef_of_enemy_reading_ne_zero
+#print axioms Gtz.sharedPair_fourSet_posDef_or_probe_negative
+#print axioms Gtz.blind_enemy_forces_complement_floor
+#print axioms Gtz.sharedPair_probe_structure
+
+-- The four-set PSD layer: the pair gap determinant, the covered pair plane,
+-- the span-frame Schur closure, the tie-free domination workhorse, the
+-- four-set theorems under the pair family, the repair-region law, and the
+-- corner sign law with the corrected adjugate sign.
+#print axioms Gtz.subsetSum_pair_sub_one
+#print axioms Gtz.det_pairGramShift_eq_neg_pairGapMinor
+#print axioms Gtz.det_subsetSum_pair_sub_one_eq_neg_pairGapMinor
+#print axioms Gtz.quadForm_plane_expand
+#print axioms Gtz.pairShift_planeForm_det
+#print axioms Gtz.one_lt_crossNormSq_of_pairGapMinor_pos
+#print axioms Gtz.crossProduct_ne_zero_of_pairGapMinor_pos
+#print axioms Gtz.pairShift_quadForm_pos_on_plane
+#print axioms Gtz.pair_gap_quadForm_pos_on_plane
+#print axioms Gtz.symThree_offDiag
+#print axioms Gtz.quadForm_symThree
+#print axioms Gtz.det_symThree
+#print axioms Gtz.jacobi_split_finThree
+#print axioms Gtz.posSemidef_finThree_of_leadingTwo_pos_of_det_nonneg
+#print axioms Gtz.columnFrame_conj_zero_zero
+#print axioms Gtz.columnFrame_conj_zero_one
+#print axioms Gtz.columnFrame_conj_one_one
+#print axioms Gtz.posSemidef_of_spanPlanePos_of_det_nonneg
+#print axioms Gtz.dominates_of_pairGapMinor_pos_of_gapDet_nonneg
+#print axioms Gtz.dominates_fourSet_of_pairMinorNonneg
+#print axioms Gtz.dominates_fourSet_of_pairMinorNonneg_of_strictMinors
+#print axioms Gtz.dominates_fourSet_of_pairMinorNonneg_of_coMinorNonneg
+#print axioms Gtz.neg_gapDet_le_adjugate_reading_of_dominates_insert
+#print axioms Gtz.columnFrame_conj_zero_two
+#print axioms Gtz.columnFrame_conj_one_two
+#print axioms Gtz.columnFrame_conj_two_two
+#print axioms Gtz.det_mul_det_columnFrame_inv_gram
+#print axioms Gtz.one_lt_sq_inv_cross_reading
+#print axioms Gtz.pairInv_reading_eq_neg_one_of_dominates_of_isTie
+#print axioms Gtz.posSemidef_pairShift_add_atom_of_dominates
+#print axioms Gtz.inv_cross_reading_product_lt_neg_one
+#print axioms Gtz.pairGapMinor_cube_lt_adjugate_cross_product
+#print axioms Gtz.sq_pairGapMinor_lt_sq_adjugate_cross_reading
+
+-- Gtz/Wave/PairFamilyBracketFloors.lean: the wave composition.  The weak
+-- pair family discharges the four-set hypothesis of the bracket floors,
+-- the repair reading, and the blind floor at every primitive tie.
+#print axioms Gtz.crossNormSq_le_completion_brackets_of_pairMinorNonneg
+#print axioms Gtz.crossNormSq_le_completion_bracket_of_pairMinorNonneg_of_dependent
+#print axioms Gtz.sq_reading_ge_neg_gapForm_of_pairMinorNonneg
+#print axioms Gtz.blind_floor_of_pairMinorNonneg
