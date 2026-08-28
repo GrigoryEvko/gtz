@@ -1638,6 +1638,7 @@ import Gtz.Wave.CapturedPlaneProportionalKill
 import Gtz.Wave.CapturedPlaneAssembly
 import Gtz.Wave.CoexistenceSharedPair
 import Gtz.Wave.CoexistenceReduction
+import Gtz.Wave.HeavyAtomDeflation
 import Gtz.Wave.SharedPairNullCurrency
 import Gtz.Wave.SharedPairBlindBranchKill
 import Gtz.Wave.DiamondFenceTwoRayObstruction
@@ -43234,3 +43235,15 @@ and the primitive tie package. -/
 -- strict pair minor.
 #print axioms Gtz.diamondFence_chamber_twoRay_false
 #print axioms Gtz.diamondFence_chamber_twoRay_overshoot_lt
+
+-- Gtz/Wave/HeavyAtomDeflation.lean: heavy-atom deflation, the erased
+-- dichotomy, and the weight-free four-set gap law.
+#print axioms Gtz.exists_weightedFourSetGap_posSemidef_of_isTie
+#print axioms Gtz.sq_reading_ge_of_weightedFourSetGap_posSemidef
+#print axioms Gtz.isTie_deflatedDesign_of_erasedTieAt
+#print axioms Gtz.isPrimitiveDesign_deflatedDesign
+#print axioms Gtz.weightedFourSetGap_posSemidef_of_erasedTieAt
+#print axioms Gtz.forall_weightedFourSet_or_exists_strict
+#print axioms Gtz.det_fourSetGap_eq
+#print axioms Gtz.det_fourSetGap_le_of_caps
+#print axioms Gtz.adjugateReading_le_of_isTie
