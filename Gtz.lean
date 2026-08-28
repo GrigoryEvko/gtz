@@ -7278,3 +7278,8 @@ import Gtz.Wave.DisjointSwapAggregate
 -- Alternating four-cycles cancel all potentials and leave only the signed
 -- four-edge cross circulation; at primitive ties every edge cost is strict.
 import Gtz.Wave.DisjointSwapCycle
+-- The corrected disjoint sign interface: the unique isolator pairing is,
+-- after multiplication by the squared Veronese determinant, exactly the
+-- negative atom-only Cramer weight product.  At primitive ties every such
+-- product is strictly positive, so one nonpositive product closes the branch.
+import Gtz.Wave.DisjointCramerBridge

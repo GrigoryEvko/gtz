@@ -123,6 +123,19 @@ primitive `(6,3)` tie.
   positive and every paired determinant sum is nonpositive.  Full gate green
   at 10,318 jobs and all nine pins show exactly
   `[propext, Classical.choice, Quot.sound]`.
+- [K] `Gtz/Wave/DisjointCramerBridge.lean`:
+  `sq_det_veroneseGrid_mul_isolator_subsetGap_pairing_eq`,
+  `isolator_subsetGap_pairing_nonneg_iff_cramerWeightProduct_nonpos`,
+  `det_mul_veroneseWeightMinor_pos_of_isPrimitiveDesign_of_isTie`, and
+  `false_of_cramerWeightProduct_nonpos_of_isPrimitiveDesign_of_isTie`.  For the
+  unique isolator of an outside label,
+  `(det V)^2 * tr(F_i(S_C-I)) = -det V * Delta_i`, where `V` is the Veronese
+  grid and `Delta_i` its atom-only Cramer weight minor.  Off the conic locus,
+  nonnegative isolator pairing is exactly a nonpositive Cramer product.  At a
+  primitive tie every product is strictly positive, so the corrected final
+  interface is: force `det V * Delta_i <= 0` for one label from the refusal
+  geometry.  Full gate green at 10,319 jobs and all four pins show exactly
+  `[propext, Classical.choice, Quot.sound]`.
 - [H] Canonical limit: after outside sign normalization,
   `sum p_d k_d = 0`, `B = sum p_d k_d k_d^T`, `A + B = I_2`, and the outside
   whitening is the canonical weighted simplex.
@@ -203,6 +216,9 @@ primitive `(6,3)` tie.
   occur on both sides of zero (minimum `-20.57168...`, maximum `49.33586...`),
   refuting any fixed Monge or anti-Monge orientation.  A valid circulation
   proof must choose the cost-decreasing direction from the configuration.
+- [M] On the same witness the atom-only Cramer products are all positive
+  (minimum `4990.48...`, scale-dependent) and the new polynomial
+  isolator/Cramer bridge holds to `4.0e-87`.
 - [M] Joint 18-determinant epigraph mode in
   `scratchpad/disjoint_chart_search.py` keeps every mixed determinant
   separately.  On compact slices `(weight,pair,enemy floors) =
@@ -247,6 +263,10 @@ primitive `(6,3)` tie.
   isolator pairing to be nonnegative).  Kernel then contradicts positive
   Parseval weight and gives `DisjointCoexistenceEmptySixThree`.  Equality is a
   zero-weight locus, represented by the two-satellite fence family.
+  The exact consumer is now
+  `false_of_cramerWeightProduct_nonpos_of_isPrimitiveDesign_of_isTie`; the
+  missing theorem has the concrete polynomial conclusion
+  `exists i, det(veroneseGrid atoms) * veroneseWeightMinor atoms i <= 0`.
 - [H] Null-plane cancellation shape: the corank-one wedge balance supplies the
   exact common equality on the dominator's two-dimensional range.  It cannot
   reverse the isolator sign by itself (the balance is unconditional whereas
@@ -291,18 +311,19 @@ primitive `(6,3)` tie.
 ## Next action
 
 Finish the transportation endpoint reduction on the disjoint `3 x 3` swap
-grid.  The paired-edge potential and all four-cycle slopes are now kernel.
-Show that any nonnegative joint multiplier with fixed marginals can be moved,
-without increasing its certificate cost, to a bipartite-forest support of at
-most five edges; enumerate the forest types up to `S_3 x S_3`, and test the
-resulting configuration-dependent endpoint formulas over the exact disjoint
-chart.  The desired endpoint certificate forces some atom-determined Cramer
-weight nonpositive; equality must be handed to the already identified
-two-satellite/zero-weight collar locus rather than treated as an interior
-margin.  The shared-pair and shared-atom coexistence cases remain separate
-open Props and may be better sources of fresh structure if the forest formulas
-only reproduce the collar wall.  In parallel, use the verified rational
-`sqrt(85)` KKT data to seek a symmetry-reduced global uniform-slice certificate
-with the corrected inactive census.  Do not return to PFL, determinant-sign,
-constant-mixture, a single probe, either one-sided family, a fixed cycle
-orientation, or the false second-family reverse inequality.
+grid with the atom-only target now fixed.  Show that any nonnegative joint
+multiplier with the cancellation marginals can be moved, without increasing
+cost, to a bipartite-forest support of at most five edges; enumerate the forest
+types up to `S_3 x S_3`, and test which endpoint formula yields
+`det(veroneseGrid atoms) * veroneseWeightMinor atoms i <= 0` for some label.
+The equality case must be handed to the two-satellite/zero-weight collar locus,
+where the Cramer product vanishes, rather than treated as an interior margin.
+If the endpoint formulas merely reproduce that collar wall, switch foreground
+work to the untouched shared-pair/shared-atom coexistence Props.  In parallel,
+use the verified rational `sqrt(85)` KKT data to seek a symmetry-reduced global
+uniform-slice certificate with the corrected inactive census; the reported
+low-degree SDP obstruction remains measured until its relaxation/duality
+certificate is independently audited.  Do not return to PFL,
+determinant-sign, constant-mixture, a single probe, either one-sided family, a
+fixed cycle orientation, the hollow-isolator construction wording, or the
+false second-family reverse inequality.

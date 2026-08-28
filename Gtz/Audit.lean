@@ -1646,6 +1646,7 @@ import Gtz.Wave.DisjointWeightTrace
 import Gtz.Wave.CorankOneSignedWedge
 import Gtz.Wave.DisjointSwapAggregate
 import Gtz.Wave.DisjointSwapCycle
+import Gtz.Wave.DisjointCramerBridge
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -43090,3 +43091,10 @@ and the primitive tie package. -/
 #print axioms Gtz.pairedSwapDetSum_nonpos_of_isTie
 #print axioms Gtz.pairedSwap_potential_le_cross_of_isTie
 #print axioms Gtz.pairedSwapCrossCost_pos_of_isPrimitiveDesign_of_isTie
+
+-- Gtz/Wave/DisjointCramerBridge.lean: exact equivalence of the unique
+-- isolator-pairing sign and the atom-only Cramer-weight product sign.
+#print axioms Gtz.sq_det_veroneseGrid_mul_isolator_subsetGap_pairing_eq
+#print axioms Gtz.isolator_subsetGap_pairing_nonneg_iff_cramerWeightProduct_nonpos
+#print axioms Gtz.det_mul_veroneseWeightMinor_pos_of_isPrimitiveDesign_of_isTie
+#print axioms Gtz.false_of_cramerWeightProduct_nonpos_of_isPrimitiveDesign_of_isTie
