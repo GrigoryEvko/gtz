@@ -1651,6 +1651,7 @@ import Gtz.Wave.UniformPairMinorFloor
 import Gtz.Wave.PairMinorLorentzWitness
 import Gtz.Wave.DisjointTransportationEndpoint
 import Gtz.Wave.DisjointTransportationSupport
+import Gtz.Wave.DisjointTransportationDescent
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -43155,3 +43156,16 @@ and the primitive tie package. -/
 #print axioms Gtz.hasTransportationSixCycle_positiveSupport_iff
 #print axioms Gtz.hasPositiveRectangle_or_hasPositiveSixCycle_of_six_le_supportCount
 #print axioms Gtz.positiveTransportationSupportCount_le_five_of_no_cycles
+
+-- Gtz/Wave/DisjointTransportationDescent.lean: global rectangle replacement
+-- and strict support-cardinality descent.
+#print axioms Gtz.mem_transportationSupportEdges_positive_iff
+#print axioms Gtz.positiveTransportationSupportCount_lt_of_pointwise
+#print axioms Gtz.sum_ite_two_fin_three
+#print axioms Gtz.replaceTransportationRectangle_nonnegative
+#print axioms Gtz.replaceTransportationRectangle_rowMarginal
+#print axioms Gtz.replaceTransportationRectangle_colMarginal
+#print axioms Gtz.replaceTransportationRectangle_linearCost
+#print axioms Gtz.replaceTransportationRectangle_positive_imp_old_positive
+#print axioms Gtz.exists_missing_positive_of_replaceTransportationRectangle
+#print axioms Gtz.exists_transportationDescent_of_positiveRectangle

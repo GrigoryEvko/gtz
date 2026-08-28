@@ -220,6 +220,24 @@ primitive `(6,3)` tie.
   landed cycle move has at most five positive entries.  No `native_decide` is
   used.  Full gate green at 10,323 jobs and all seven pins show exactly
   `[propext, Classical.choice, Quot.sound]`.
+- [K] `Gtz/Wave/DisjointTransportationDescent.lean`:
+  `mem_transportationSupportEdges_positive_iff`,
+  `positiveTransportationSupportCount_lt_of_pointwise`,
+  `sum_ite_two_fin_three`,
+  `replaceTransportationRectangle_nonnegative`,
+  `replaceTransportationRectangle_rowMarginal`,
+  `replaceTransportationRectangle_colMarginal`,
+  `replaceTransportationRectangle_linearCost`,
+  `replaceTransportationRectangle_positive_imp_old_positive`,
+  `exists_missing_positive_of_replaceTransportationRectangle`, and
+  `exists_transportationDescent_of_positiveRectangle`.  The scalar rectangle
+  move is now lifted to a complete real `3 x 3` successor grid.  All nine new
+  entries are nonnegative, all three row and three column marginals agree with
+  the original grid, the total linear cost does not increase, and the positive
+  support cardinality strictly decreases.  The support-cardinality lemma is
+  label-independent and is the common induction interface for the six-cycle
+  lift.  Full gate green at 10,324 jobs and all ten pins show exactly
+  `[propext, Classical.choice, Quot.sound]`.
 - [H] Canonical limit: after outside sign normalization,
   `sum p_d k_d = 0`, `B = sum p_d k_d k_d^T`, `A + B = I_2`, and the outside
   whitening is the canonical weighted simplex.
@@ -393,10 +411,10 @@ primitive `(6,3)` tie.
   four-cycles” was incomplete on sparse support: a chordless six-cycle has no
   supported rectangle.  The finite support theorem is now kernel too: six
   positive edges force one of the two moves, and no-cycle support has at most
-  five edges.  What remains [H] is to bundle each scalar move into a global
-  `3 x 3` grid update, prove strict support-cardinality descent, iterate to the
-  endpoint, and apply it to the exact cancellation marginals of the joint
-  two-family certificate.
+  five edges.  The rectangle scalar move is now bundled globally with strict
+  support descent.  What remains [H] is its six-cycle sibling, the
+  support-cardinality induction to an endpoint, and application to the exact
+  cancellation marginals of the joint two-family certificate.
 - [C] Finite-`tau` stability: uniform error control away from the named faces.
 
 ## Closed doors
@@ -423,12 +441,12 @@ primitive `(6,3)` tie.
 
 ## Next action
 
-Finish the now-concrete `3 x 3` transportation reduction.  Bundle a real
-`3 x 3` mass grid with its row marginals, column marginals and linear cost.
-Lift the two scalar moves to global grid updates, prove nonnegativity, unchanged
-marginals, nonincreasing cost and strict positive-support-cardinality descent,
-then iterate by well-founded induction until the landed support theorem gives
-at most five edges.  Next state the exact row/column cancellation
+Finish the now-concrete `3 x 3` transportation reduction.  Lift the landed
+six-cycle scalar move through the same global `IsTransportationDescent`
+interface as the rectangle.  Then combine the real support dichotomy with the
+two global moves and iterate by well-founded induction on
+`positiveTransportationSupportCount` until at most five edges remain.  Next
+state the exact row/column cancellation
 marginals of the joint two-family disjoint certificate, enumerate the forest
 types up to `S_3 x S_3`, and test the resulting endpoint formulas against the
 full complement-basis chart.  The first endpoint formula that survives

@@ -7301,3 +7301,7 @@ import Gtz.Wave.DisjointTransportationEndpoint
 -- rectangle or a six-cycle, so a support with neither landed move has at most
 -- five edges.
 import Gtz.Wave.DisjointTransportationSupport
+-- The local rectangle move lifted to a complete real `3 x 3` grid: global
+-- nonnegativity, six preserved marginals, nonincreasing cost, and strict
+-- positive-support descent.
+import Gtz.Wave.DisjointTransportationDescent
