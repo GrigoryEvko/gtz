@@ -7253,3 +7253,7 @@ import Gtz.Wave.FourSetPsdLayer
 -- bracket floor and the singleton floor at dependence are the first
 -- unconditional bracket laws of the campaign.
 import Gtz.Wave.PairFamilyBracketFloors
+-- Scalar algebra for the first-order spike endpoint: the refusal product
+-- identity, the cleared lone-sign concentration law, and the per-column
+-- circulation's mass, balance, and common cubic cost slope.
+import Gtz.Wave.SpikeEndpointCirculation

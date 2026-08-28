@@ -1641,6 +1641,7 @@ import Gtz.Wave.PairFamilyBracketFloors
 import Gtz.Wave.BracketLayer
 import Gtz.Wave.FourSetPsdLayer
 import Gtz.Wave.CapturedPlaneLineKill
+import Gtz.Wave.SpikeEndpointCirculation
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -43017,3 +43018,14 @@ and the primitive tie package. -/
 #print axioms Gtz.crossNormSq_le_completion_bracket_of_pairMinorNonneg_of_dependent
 #print axioms Gtz.sq_reading_ge_neg_gapForm_of_pairMinorNonneg
 #print axioms Gtz.blind_floor_of_pairMinorNonneg
+
+-- Gtz/Wave/SpikeEndpointCirculation.lean: denominator-free scalar algebra
+-- for the first-order spike endpoint.  The open endpoint-selection
+-- inequality is deliberately absent; only the refusal, concentration, and
+-- circulation identities are pinned here.
+#print axioms Gtz.planarRefusalForm_eq_norm_add_two_det_mul
+#print axioms Gtz.cleared_loneSign_refusal_identity
+#print axioms Gtz.weighted_shadow_sq_le_half_norm_of_loneSign
+#print axioms Gtz.shadowCirculation_column_sum_zero
+#print axioms Gtz.shadowCirculation_pairLift_balance_zero
+#print axioms Gtz.shadowCirculation_costSlope
