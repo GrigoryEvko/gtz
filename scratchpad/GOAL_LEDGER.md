@@ -49,12 +49,22 @@ primitive `(6,3)` tie.
 - [K] `Gtz/Wave/DisjointWeightTrace.lean`:
   `trace_eq_weight_of_isolating_quadric`,
   `false_of_isolating_quadric_trace_nonpos`,
+  `trace_eq_neg_trace_basisCongr_mul_defect`,
+  `false_of_isolating_quadric_of_basisDefect_pairing_nonneg`,
+  `false_of_isolating_quadric_of_complementBasis_pairing_nonneg`,
+  `trace_mul_subsetGap_eq_indicator_sub_weight_of_isolating_quadric`,
+  `trace_mul_subsetGap_eq_neg_weight_of_isolating_quadric`,
+  `false_of_isolating_quadric_subsetGap_pairing_nonneg`,
   `exists_isolatingQuadric_trace_eq_weight_of_isPrimitiveDesign_of_isTie`, and
   `exists_isolatingQuadric_trace_pos_of_isPrimitiveDesign_of_isTie`.  A
   quadratic form reading one at one atom and zero at the other five has trace
-  exactly equal to the isolated Parseval weight; a nonpositive-trace isolator
-  therefore kills the disjoint branch.  Full gate green at 10,315 jobs and all
-  pins show exactly `[propext, Classical.choice, Quot.sound]`.
+  exactly equal to the isolated Parseval weight.  Against every subset gap it
+  reads `1_{i in C} - t_i`; in particular, against a disjoint complementary
+  gap it reads `-t_i < 0`.  In a complement basis this is the cyclic-trace law
+  `tr F = -tr((H^T F H)(I-H^{-1}(H^T)^{-1}))`.  A nonnegative pairing in
+  either vocabulary therefore kills the disjoint branch.  Full gate green at
+  10,315 jobs and all pins show exactly
+  `[propext, Classical.choice, Quot.sound]`.
 - [H] Canonical limit: after outside sign normalization,
   `sum p_d k_d = 0`, `B = sum p_d k_d k_d^T`, `A + B = I_2`, and the outside
   whitening is the canonical weighted simplex.
@@ -100,6 +110,16 @@ primitive `(6,3)` tie.
   `0.9711` (bijective), `0.9478` (`2+1`), and `0.9769` (`3-to-1`).  Every
   record approached `p_d = 0`, `D_ij = 0`, or `Delta_id = 0`; no value at or
   above one was found.  Script: `scratchpad/spike_endpoint_search.py`.
+- [M] The proposed uniform-slice `sqrt(85)` projector was reconstructed from
+  its squared Gram magnitudes by enumerating all `2^10` switching classes at
+  100 decimal digits.  Exactly two gauge representatives (`732`, `828`) are
+  idempotent (error `3.6e-102`), the pair-minor floor is
+  `0.2145712919409696...`, and exactly ten triples attain
+  `F* = 1/2 - 3/sqrt(85)`.  The reported claim that all ten inactive triples
+  equal `F* - 1/sqrt(340)` is false: only two do; the other eight split four
+  and four at `0.0986786530...` and `0.00123493647...`.  Script:
+  `scratchpad/sqrt85_projector_check.py`.  Global optimality remains measured,
+  not proved.
 
 ## Boundary residuals
 
@@ -127,8 +147,9 @@ primitive `(6,3)` tie.
   face.  The eighteen mixed tie refusals are the two determinant families
   obtained by replacing one column in either complementary triple.
 - [C] Disjoint isolator sign: the two mixed-refusal families, the negative
-  enemy determinant, and strict ordinary pair minors must produce one
-  isolating quadric of nonpositive trace.  The new kernel consumer then gives
+  enemy determinant, and strict ordinary pair minors must produce an outside
+  isolator `F_i` with `tr(F_i (S_C-I)) >= 0`.  Kernel now identifies the same
+  pairing as `-t_i < 0`, so the new consumer gives
   `DisjointCoexistenceEmptySixThree` immediately.
 - [C] Finite-`tau` stability: uniform error control away from the named faces.
 
@@ -147,10 +168,12 @@ primitive `(6,3)` tie.
 
 ## Next action
 
-Prove the disjoint isolator sign in the exact chart: use both mixed-refusal
-families to construct a hollow dual quadratic form with nonnegative pairing
-against `L`, hence an isolator of trace `-tr(Q L) <= 0`.  The kernel theorem
-`false_of_isolating_quadric_trace_nonpos` then closes the branch.  The numerical
+Prove the disjoint isolator pairing: use both mixed-refusal families to derive
+`0 <= tr(F_i (S_C-I))` for one outside isolator.  The exact kernel identity says
+this is `0 <= -t_i`, and closes the branch.  In the basis chart this is the same
+as constructing a hollow dual form with nonnegative `tr(Q L)`.  The numerical
 search must keep the full outside-dependent mixture; the active escape has a
-four-atom `(4,3)` core and two weights tending to zero.  Do not return to PFL,
+four-atom `(4,3)` core and two weights tending to zero.  Separately, obtain the
+signed `sqrt(85)` Gram/KKT files and search for a global uniform-slice dual
+certificate using the corrected inactive census.  Do not return to PFL,
 determinant-sign, constant-mixture, or either one-sided refusal family.

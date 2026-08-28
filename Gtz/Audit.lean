@@ -43042,5 +43042,11 @@ and the primitive tie package. -/
 -- the six-dimensional quadric prescription.
 #print axioms Gtz.trace_eq_weight_of_isolating_quadric
 #print axioms Gtz.false_of_isolating_quadric_trace_nonpos
+#print axioms Gtz.trace_eq_neg_trace_basisCongr_mul_defect
+#print axioms Gtz.false_of_isolating_quadric_of_basisDefect_pairing_nonneg
+#print axioms Gtz.false_of_isolating_quadric_of_complementBasis_pairing_nonneg
+#print axioms Gtz.trace_mul_subsetGap_eq_indicator_sub_weight_of_isolating_quadric
+#print axioms Gtz.trace_mul_subsetGap_eq_neg_weight_of_isolating_quadric
+#print axioms Gtz.false_of_isolating_quadric_subsetGap_pairing_nonneg
 #print axioms Gtz.exists_isolatingQuadric_trace_eq_weight_of_isPrimitiveDesign_of_isTie
 #print axioms Gtz.exists_isolatingQuadric_trace_pos_of_isPrimitiveDesign_of_isTie
