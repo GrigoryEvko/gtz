@@ -1649,6 +1649,7 @@ import Gtz.Wave.DisjointSwapCycle
 import Gtz.Wave.DisjointCramerBridge
 import Gtz.Wave.UniformPairMinorFloor
 import Gtz.Wave.PairMinorLorentzWitness
+import Gtz.Wave.DisjointTransportationEndpoint
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -43132,3 +43133,14 @@ and the primitive tie package. -/
 #print axioms Gtz.abs_pairMinorNegativeDirection_form_neg
 #print axioms Gtz.exists_pos_absNegativeDirection_and_mulVec_neg
 #print axioms Gtz.exists_pairMinor_neighbor_overload
+
+-- Gtz/Wave/DisjointTransportationEndpoint.lean: exact cost-decreasing support
+-- elimination on every possible cycle length of a `3 x 3` transportation grid.
+#print axioms Gtz.exists_nonincreasing_transportation_fourCycle_move
+#print axioms Gtz.exists_nonincreasing_pairedSwap_fourCycle_move
+#print axioms Gtz.transportationMinThree_le_first
+#print axioms Gtz.transportationMinThree_le_second
+#print axioms Gtz.transportationMinThree_le_third
+#print axioms Gtz.transportationMinThree_nonneg
+#print axioms Gtz.transportationMinThree_eq_one
+#print axioms Gtz.exists_nonincreasing_transportation_sixCycle_move

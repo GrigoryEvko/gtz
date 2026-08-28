@@ -7293,3 +7293,7 @@ import Gtz.Wave.UniformPairMinorFloor
 -- that direction's bilinear orthogonal complement.  Under the pair family its
 -- negative cone meets the nonnegative orthant and exposes a negative row.
 import Gtz.Wave.PairMinorLorentzWitness
+-- Exact transportation endpoint moves for the disjoint swap multipliers:
+-- both alternating rectangles and chordless six-cycles preserve all marginals,
+-- kill a support edge, and can be oriented to avoid increasing any linear cost.
+import Gtz.Wave.DisjointTransportationEndpoint
