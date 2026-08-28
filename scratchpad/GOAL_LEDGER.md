@@ -86,9 +86,36 @@ primitive `(6,3)` tie.
   residue as
   `-y(7x-5y)(8x^2-xy+3y^2) >= 0`; hence `y=0`, then `q=3x`, where the required
   strict pair inequality reads `45 < -26x^2`, impossible.  This is the exact
-  scalar core of the diamond-fence computation.  The finite symmetry and KKT
-  transport from `diamondDesign` remain separate [H] interfaces.  Full gate
-  green at 10,330 jobs; both audit pins show exactly
+  scalar core of the diamond-fence computation.  The same module now also
+  lands the complete finite sign/order transport
+  (`diamondFence_overshoot_abs_of_two`, `diamondFence_pair_abs_of_two`,
+  `diamondFence_cross_abs_of_four`, and
+  `diamondFence_canonical_twoRay_false`): all coordinate chambers reduce to
+  this one.  The differential KKT necessity remains a separate [H] interface.
+  Combined full gate green at 10,332 jobs; all six audit pins show exactly
+  `[propext, Classical.choice, Quot.sound]`.
+- [K] `Gtz/Wave/DiamondFenceCanonicalFrame.lean`: the explicit uniform
+  Parseval diamond representative `diamondFenceDesign`, five exact pair-minor
+  coordinate identities, six exact mixed-triple cap identities, and the two
+  extreme-ray matrices `diamondFenceRayPlus/Minus`.  The headline
+  `diamondFenceAtom_no_twoRay_escape_of_rayForms` says that no sixth vector can
+  simultaneously overshoot both ray forms, satisfy the six required
+  mixed-triple refusals, and have strict pair minors against all five diamond
+  atoms.  Thus the complete static diamond-fence obstruction is kernel; only
+  the differential statement that an escaping tie must overshoot every KKT
+  extreme ray remains outside the kernel.  Combined full gate green at 10,332
+  jobs; all seventeen audit pins show exactly
+  `[propext, Classical.choice, Quot.sound]`.
+- [K] `Gtz/Wave/HeavyAtomDeflation.lean` (commit `bf8c35e`):
+  `exists_weightedFourSetGap_posSemidef_of_isTie` gives every erased atom a
+  weighted four-set dominator; `forall_weightedFourSet_or_exists_strict`
+  lands the erased dichotomy.  Branch A (`ErasedTieAt`) makes the deflated
+  `(5,3)` design a primitive tie and lifts its full support law through
+  `weightedFourSetGap_posSemidef_of_erasedTieAt`; branch B is an explicit
+  strict weighted dominator.  The same module lands the weight-free four-set
+  determinant expansion and `adjugateReading_le_of_isTie`, the exact cap used
+  by the nonblind program.  Reported gate is green with standard pins; this
+  turn's combined 10,332-job gate rechecks all nine pins at exactly
   `[propext, Classical.choice, Quot.sound]`.
 
 ## Interior spike/disjoint laboratory (the disjoint route is now off-path)
@@ -581,22 +608,23 @@ primitive `(6,3)` tie.
 ## Next action
 
 The main path still has two named residuals: `PairMinorPositiveSixThree` and
-`NonblindSharedPairCoexistenceEmptySixThree`; neither is implied by the new
-fence lemma.  For the latter, the next kernel target is the finite transport
-from the exact diamond KKT cone into
-`diamondFence_chamber_twoRay_overshoot_lt`: land the two extreme multipliers,
-their two quadratic overshoot forms, the canonical diamond coordinates, and
-the sign/order symmetry selection.  This will make the two-satellite diamond
-fence locally first-order closed rather than merely measured.
+`NonblindSharedPairCoexistenceEmptySixThree`.  The diamond fence's static
+two-ray obstruction is now completely kernel; the next local target is the
+first-order interface: prove that every positive-weight tie curve leaving a
+regular `(5,3)` fence must overshoot every extreme ray of that fence's KKT
+cone.  At the diamond this composes immediately with
+`diamondFenceAtom_no_twoRay_escape_of_rayForms`.
 
-In parallel at the mathematical level, run the same two-ray test over the
-full four-parameter family of `(5,3)` ties.  Then return to the interior
-drop-one split: branch A inherits the exact `(5,3)` KKT cone; branch B, where
-the erased five-atom design has a strict weighted dominator, is the remaining
-new residual.  The existing direct shared-pair chart already approaches the
-target only at a zero-weight face; add strict four-set determinants (the
-pointwise form of strict pairs at `D#`) before interpreting any new terminus.
-The order-four term-sparse SDP stayed feasible and supplies no certificate.
+For the interior, use the new kernel erased dichotomy.  Branch A reduces to a
+primitive `(5,3)` tie and should carry the full KKT-cone collision exactly;
+test and then prove the same two-ray obstruction over the full four-parameter
+family of `(5,3)` ties.  Branch B—an erased design with a strict weighted
+dominator—is now the sole new interior residual and must be attacked with the
+landed four-set determinant/adjugate cap, not with the refuted weight-only
+mixture.  The direct shared-pair chart approaches the target only at a
+zero-weight face; enforce strict four-set determinants (strict pairs at `D#`)
+before interpreting a terminus.  The order-four term-sparse SDP stayed
+feasible and supplies no certificate.
 
 Keep the disjoint paired-endpoint counterexamples as closed-door fixtures
 only.  Do not return to PFL, determinant-sign heuristics, constant mixtures, a

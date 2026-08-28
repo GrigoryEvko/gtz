@@ -7327,6 +7327,9 @@ import Gtz.Wave.SharedPairBlindBranchKill
 -- Exact scalar obstruction for one symmetry chamber of the diamond-fence
 -- two-ray KKT escape test.
 import Gtz.Wave.DiamondFenceTwoRayObstruction
+-- The canonical uniform diamond frame: exact pair/cap coordinates, the two
+-- extreme-ray forms, and the full static no-escape assembly.
+import Gtz.Wave.DiamondFenceCanonicalFrame
 -- Heavy-atom deflation at a tie: every atom has a weighted four-set dominator,
 -- the erased dichotomy (branch A: the deflated design is a tie and the (5,3)
 -- support law lifts; branch B: a strict weighted dominator), and the

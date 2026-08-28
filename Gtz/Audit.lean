@@ -1642,6 +1642,7 @@ import Gtz.Wave.HeavyAtomDeflation
 import Gtz.Wave.SharedPairNullCurrency
 import Gtz.Wave.SharedPairBlindBranchKill
 import Gtz.Wave.DiamondFenceTwoRayObstruction
+import Gtz.Wave.DiamondFenceCanonicalFrame
 import Gtz.Wave.PairFamilyBracketFloors
 import Gtz.Wave.BracketLayer
 import Gtz.Wave.FourSetPsdLayer
@@ -43235,6 +43236,30 @@ and the primitive tie package. -/
 -- strict pair minor.
 #print axioms Gtz.diamondFence_chamber_twoRay_false
 #print axioms Gtz.diamondFence_chamber_twoRay_overshoot_lt
+#print axioms Gtz.diamondFence_overshoot_abs_of_two
+#print axioms Gtz.diamondFence_pair_abs_of_two
+#print axioms Gtz.diamondFence_cross_abs_of_four
+#print axioms Gtz.diamondFence_canonical_twoRay_false
+
+-- Gtz/Wave/DiamondFenceCanonicalFrame.lean: the exact orthogonal diamond
+-- fixture, cap/pair coordinates, extreme-ray forms, and static no-escape.
+#print axioms Gtz.diamondFenceAtom_uniform_parseval
+#print axioms Gtz.diamondFenceNormalCoord_sq
+#print axioms Gtz.thirty_mul_pairGapMinor_diamondFence_spine
+#print axioms Gtz.twenty_mul_pairGapMinor_diamondFence_one
+#print axioms Gtz.twenty_mul_pairGapMinor_diamondFence_two
+#print axioms Gtz.twenty_mul_pairGapMinor_diamondFence_three
+#print axioms Gtz.twenty_mul_pairGapMinor_diamondFence_four
+#print axioms Gtz.thirty_mul_tripleGapDet_diamondFence_two_four
+#print axioms Gtz.thirty_mul_tripleGapDet_diamondFence_one_three
+#print axioms Gtz.forty_mul_tripleGapDet_diamondFence_one_two
+#print axioms Gtz.forty_mul_tripleGapDet_diamondFence_one_four
+#print axioms Gtz.forty_mul_tripleGapDet_diamondFence_two_three
+#print axioms Gtz.forty_mul_tripleGapDet_diamondFence_three_four
+#print axioms Gtz.sixty_mul_diamondFenceRayPlus_form
+#print axioms Gtz.sixty_mul_diamondFenceRayMinus_form
+#print axioms Gtz.diamondFenceAtom_no_twoRay_escape
+#print axioms Gtz.diamondFenceAtom_no_twoRay_escape_of_rayForms
 
 -- Gtz/Wave/HeavyAtomDeflation.lean: heavy-atom deflation, the erased
 -- dichotomy, and the weight-free four-set gap law.
