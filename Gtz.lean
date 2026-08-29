@@ -7509,3 +7509,6 @@ import Gtz.Wave.SelectionShiftedFinish
 -- The explicit five-atom Gram semantics: the weak, mirror, and four
 -- one-of-each chart determinants feed the closed scalar stratum directly.
 import Gtz.Wave.SelectionStratumSemantic
+-- Canonical sign orientation of the three classified planar classes from
+-- their pairing squares and negative pairing product.
+import Gtz.Wave.SelectionClassOrientation

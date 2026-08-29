@@ -1971,6 +1971,26 @@ and internal splits), identify its product-multiplier cost with this `F`, and
 relabel/handle the other two W-incidence patterns.  The optimization
 inequality itself is no longer open in this stratum.
 
+## 2026-08-29 (nineteenth entry): the class sign gauge is kernel
+
+`Gtz.exists_selectionClass_orientation`, full gate 10,449, standard pin.
+Given positive square-root excesses `a,b,g`, pairing squares
+`c12^2=a^2b^2`, `c13^2=a^2g^2`, and the oriented rank-two product
+`c12 c13 c23 = -a^2b^2g^2`, choose explicitly
+
+    signBeta  = c12/(ab),
+    signGamma = c13/(ag).
+
+Kernel proves both signs square to one and the flipped pairings are exactly
+`ab`, `ag`, `-bg`.  Thus the sign orientation consumed by
+`SelectionStratumSemantic` is canonical and requires neither a choice axiom
+at the mathematical level nor a case split.
+
+Remaining orientation work is now limited to: choose square roots of the
+three positive class excesses; flip the two paired class representatives and
+their readings by these signs; express the internal positive weights as
+splits `r1,r3`; and obtain the common moment scale `k` from cross Parseval.
+
 ## 2026-08-29 (seventeenth entry): the binding curve is closed in kernel
 
 `stratumCurveForm_sub_one_factor` and `stratumCurveForm_le_one`
