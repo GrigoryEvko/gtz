@@ -1851,3 +1851,29 @@ bilinear line refusals (each `2k (g d_i + b delta_j) - d_i delta_j
 >= b g (3k^2 - 1)`), with the variance-law product and the mirror
 product available.  The merge branch is the `delta = 0` slice and is
 closed with equality exactly at the active floor.
+
+## 2026-08-29 (sixteenth entry): the shifted chart — hyperbolas and caps
+
+`stratum_line_product_form`, `stratum_variance_shifted`,
+`stratum_mirror_shifted` (gate 10444, pins standard).  In the shifted
+variables `u_i = 2kb - d_i`, `v_j = 2kg - delta_j` and with
+`c = (k^2+1)/2`:
+
+- the four one-of-each refusals are the product caps
+  `u_i v_j <= 2 b g c`
+- the W variance law is `u_1 u_2 = -c` — the class data cancels
+  ENTIRELY: a universal hyperbola
+- the mirror refusal is `v_3 v_4 >= -c`.
+
+The moment cap that closes the stratum, rewritten in shifted sums
+(`16 k^2 b^2 T2 = 8 k^2 (1 - T2)` and cyclic), is
+
+    4 k ( b T2 U + g T3 V )  <=  T1 (1 + 5 k^2) .
+
+The final optimization is compact and fully explicit: maximize the
+weighted shifted sums over one hyperbola equality, one hyperbola bound,
+four product caps, and the defect-mass bound `J < 1`.  The mass bound
+is essential — without it `u_1` escapes to infinity along the
+degenerate hyperbola branch, which is the split-collapse chamber that
+Codex's family search kept hitting at the artificial floors.  The
+collapse escapes and the mass boundary are the same face.
