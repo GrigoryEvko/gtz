@@ -1435,3 +1435,35 @@ The amplitude `A` is quadratic in the three class read-sums alone, which
 the cross-Parseval law pins to the Cramer ray.  The kills of the equality
 stratum (triple activation, `posDef_smul_sub_one_of_weak` landed) and
 these two scalars are now the complete spike-face program.
+
+## 2026-08-29 (sixth entry): the equality stratum is the collapse locus
+
+The `F = 1` maximizers are fully rigid.  At each one, EVERY base triple is
+either weak (`lam_min = 0` exactly) or dependent (`bracket = 0` and
+`lam_min = -1` exactly).  The dependencies decode as atom collapses:
+
+- `best_3` maximizer: the two class-two atoms have opposite equal
+  readings (`s_4 = -s_1`) and merge antipodally — the design degenerates
+  to a `(5,3)` configuration with one doubled atom.
+- `worst_7` maximizer: the two class-three atoms have equal readings
+  (`s_3 = s_4`) and merge, and the four atoms `{0,2,3,4}` become
+  coplanar.
+
+A primitive `(6,3)` tie carries at most three coplanar atoms (kernel,
+the coplanar bridge) and no merged pair.  The collapse loci are exactly
+the configurations that the primitive-tie laws and the banked `(5,3)`
+family results already exclude or govern.  So the spike-face program
+decomposes with nothing new left dangling:
+
+- Open stratum: the product multiplier with `A < sigma - 1/2`
+  (measured factor-two margin), pairing strictly positive.
+- Equality stratum: the collapse locus — atom merges and four-atom
+  coplanarity — excluded for primitive resolved ties by landed kernel
+  results, and killed along the canonical resolution by triple
+  activation (`posDef_smul_sub_one_of_weak`).
+
+The remaining mathematics of the spike face is the QUANTITATIVE splice:
+a pairing floor in terms of the distance to the collapse locus, matched
+against the primitive-tie laws near collapse.  This is the same
+margin-law shape as the interior program (`log-gap ~ -(l_e-1)^2` at the
+family collapse), now with named endpoints on both sides.
