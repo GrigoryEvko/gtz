@@ -305,6 +305,66 @@ primitive `(6,3)` tie.
   Naimark sharp frame.  Thus the measured `(3,1,1)` branch is kernel-empty.
   Full gate green at 10,337 jobs; all four pins show exactly
   `[propext, Classical.choice, Quot.sound]`.
+- [K] `Gtz/Wave/StrictPairLeverageFloor.lean` (commit `e80593e`): the weighted
+  leverage floor.  `two_add_weight_lt_leverage_mul_of_strictPairs`: positive
+  pair minors at one atom force `l_a (1 + 2 t_a) > 2 + t_a`, from the landed
+  row law with its diagonal, at every `(m,3)` design with `m >= 2`.
+  `leverage_dropped_eq_deflated_ratio` reads the erased leverage as
+  `|v|^2 / ((1-t) + t |v|^2)`, and
+  `two_add_weight_lt_deflatedLeverage_mul_of_strictPairs` transports the
+  floor to `|v|^2 (1 + t) > 2 + t`.
+  `smul_congr_tripleGap_eq_mixedGap_add_atom_sub_atom` lands the shared-pair
+  identity of the deflated frame: the image of a triple gap through a pair is
+  the mixed pair gap plus the third atom matrix minus the erased atom matrix
+  (the `M = N + w w^T - v v^T` form).  Full gate green at 10,413 jobs; all six
+  pins show exactly `[propext, Classical.choice, Quot.sound]`.  Consequence:
+  every relaxed branch-A corner with `|v|^2 -> 1` at bounded `t` violates the
+  strict pair family.
+- [M] Lightest-atom and half-weight strict scans
+  (`finite_fence_lightest.py`, `finite_fence_half.py`, 2 seeds x 800 members
+  x 6000 directions + 60 hops each): with all five inserted pair floors, the
+  strict branch-A system is empty with worst log-gap `-0.48` under
+  `t <= t'_min/(1+t'_min)` (factor 1.6, worst corner: singleton class total
+  `C -> 0` with `t -> 0`) and `-0.17` under `t <= 1/2` (factor 1.19, worst
+  corner: `t` on the cap, `C -> 0`).  The sharp involution swaps the two
+  private atoms of a shared-pair coexistence, so the erased private atom can
+  always be taken with `t <= 1/2`.  These are measured margins, not proofs.
+- [M] Target-A max-min search at the enemy's private atom
+  (`targetA_scan.py`, 22 parameters, `t <= 1/2`, `W` weak by construction,
+  enemy strict, all twenty triples non-strict, fifteen strict pairs,
+  heaviness, nonblind): without floors the supremum is `0` at the two-atom
+  collapse (four weights `-> 0`, leverages `1e10`).  With weight floor `0.01`
+  and leverage cap `60` the best values are `-0.00081` and `-0.0026`; at both
+  records the active set is a cluster of five or six EQUAL slacks (the enemy,
+  two base triples, three mixed triples), and the strict downstairs dominators
+  have EQUAL margins (three at `0.0765`, five at `0.1053`).  The
+  second-dominator funding is a cluster balance, not one triple.
+- [K] `Gtz/Wave/SharedPairSharpPrivateSwap.lean`:
+  `tripleBracket_naimarkSharp_compl_ne_zero` transports independence to the
+  complementary sharp triple; `sharedPair_private_swap_naimarkSharp`
+  transports a shared-pair dominator/enemy coexistence and swaps its two
+  private atoms; and `private_weight_le_half_or_sharp_swapped` orients Target A
+  so that the enemy-private atom being erased has weight at most `1/2`.
+  The proof consumes the named sharp design, not the plain Gale dual, and
+  reapplies the global strict pair target at the transported primitive tie.
+  Full gate green at 10,415 jobs; all four pins show exactly
+  `[propext, Classical.choice, Quot.sound]`.
+- [K] `Gtz/Wave/SharedPairEnemyBudgets.lean`: the pair-complement row itself
+  was already kernel as `weighted_tripleGapDet_pairCompl`.  The new consumers
+  define its nonnegative debt and prove that an enemy's weighted determinant
+  depth is charged simultaneously to each of its three pairs:
+  `enemy_three_pairGapDetDebts` gives the coefficients `t_e`, `t_b`, and `t_a`
+  against the `{a,b}`, `{a,e}`, and `{b,e}` debts respectively.  Full gate
+  green at 10,415 jobs; all three pins show exactly
+  `[propext, Classical.choice, Quot.sound]`.
+- [H] Finite transverse enemy budget.  In the deflated shared-pair frame, put
+  `M = N + w w^T - v v^T`, let `M >= 0` have unit null vector `u`, and set
+  `alpha = v.u`, `beta = w.u`.  In the nonblind branch `alpha != 0`, the
+  enemy downdate `N = (M+vv^T)-ww^T` requires
+  `|beta v' - alpha w'|^2_(M^+) > alpha^2-beta^2`.  The null equation gives
+  `alpha^2-beta^2 = (1-t)(alpha^2-1)+(a.u)^2+(b.u)^2`.
+  This is an exact hand derivation, not yet a Lean theorem; it must be checked
+  on the full finite Target-A chart before being used as an inequality lane.
 - [K] `Gtz/Wave/FiveThreeTieClassGram.lean`: the coordinate-free Gram normal
   form of the `(2,2,1)` sharp classes.  `leverage_eq_of_mem_tieClass` and
   `atomMatrix_eq_of_mem_tieClass` show that members of one class have equal
@@ -937,51 +997,24 @@ primitive `(6,3)` tie.
 ## Next action
 
 The main path still has two named residuals: `PairMinorPositiveSixThree` and
-`NonblindSharedPairCoexistenceEmptySixThree`.  Branch A of heavy-atom deflation
-is now a FINITE problem, not a differential one, and the class partition is
-kernel-reduced to `(2,2,1)`.  The class-adapted chart and its finite scan are
-now reproduced locally, and the missing strict pair constraint is kernel.
-The next action is the single endpoint `Q=B`.  Work in the explicit collar
-`0<A<=1/2`, `0<B<=A/10`.  For nonnegative horizontal/vertical product choose
-the B label with negative cross entry for the large-regime mixed cap and the
-opposite B label for its complementary rho floor; reverse both choices when
-the product is negative.  In the small regime use the opposite B label for the
-strict inserted-pair floor.  Clear the positive denominators at `Q=B`; each
-selected residue is a rational base plus one positive square-root term.
-The cross-free base is explicitly false, so use
-`base_add_mul_sqrt_pos_iff`: either discharge its positive-base branch or prove
-the squared residual.  The symmetric large endpoint's 1,071 coefficients,
-uniform Bernstein floor, Bernstein-to-power weld, semantic factor identity,
-coefficient sign, and unsquared positivity are now kernel.  The arbitrary-split
-large endpoint's 40,425-entry tensor, five-variable floor, nested power-value
-reconstruction, and all 21 signed inner-power collisions are kernel too.  Do
-not continue with a giant final outer collision.  Instead prove, directly from
-the normalized rational/matrix endpoint formulas, that the cleared core is
-nonincreasing in the proportional collar scale `x` and in the ratio.  This
-reduces the semantic bridge to the 125-term boundary at `x=ratio=1`, where a
-small three-variable Bernstein or direct matrix certificate is sufficient.
-In parallel, land the algebraic bridge from the class-adapted finite-deflation
-chart to the normalized endpoint formulas.
-The small endpoint must retain the base-positive/squared
-disjunction.  Once the shared endpoint and trivial axis endpoints land, the
-chord consumers close the finite Branch-A collar.  The remaining compact
-interior has `A>=1/2` or `B>=A/10`.  Do not return to fixed averages, cross
-deletion, or compensated slopes.
+`NonblindSharedPairCoexistenceEmptySixThree`.  For Target A, sharp transport
+now removes every `t -> 1` private-atom corner: erase the lighter private atom,
+so `t <= 1/2`.  Branch A at this bound is measured empty with a factor about
+`1.19`; it is certificate work, not the present idea frontier.
 
-For the interior, use the new kernel erased dichotomy.  Branch A reduces to a
-primitive `(5,3)` tie and should carry the full KKT-cone collision exactly;
-test and then prove the same two-ray obstruction over the full four-parameter
-family of `(5,3)` ties.  Branch B—an erased design with a strict weighted
-dominator—is the sole new interior residual, but its one-dominator path is
-cell-equivalent.  Search instead for the exact second-dominator/cap funding
-identity, using the landed four-set determinant/adjugate cap and the full
-active family, not the refuted weight-only mixture.  The direct shared-pair
-chart approaches the target only at a
-zero-weight face; enforce strict four-set determinants (strict pairs at `D#`)
-before interpreting a terminus.  The order-four term-sparse SDP stayed
-feasible and supplies no certificate.
+The next action is branch B.  First falsify the hand transverse enemy budget
+against the full finite Target-A chart and the exact fixtures.  If it survives,
+land its two algebraic parts separately: (1) the corank-one rank-one-downdate
+identity for `M+vv^T-ww^T`, preferably without introducing a global
+pseudoinverse API; (2) the null-equation conversion of `alpha^2-beta^2` to the
+overshoot excess plus the shared-pair readings.  Then combine this lower bound
+with the already-landed finite dominator caps and the three pair-row debts.
+The Target-A search says the worst points have a cluster of five or six equal
+active slacks and several equal strict downstairs dominators, so the sought
+consumer must select a configuration-dependent cluster; one dominator, one
+ray average, or a fixed mixture is already a closed door.
 
-Keep the disjoint paired-endpoint counterexamples as closed-door fixtures
-only.  Do not return to PFL, determinant-sign heuristics, constant mixtures, a
-single probe, either one-sided disjoint family, or the hollow-isolator
-construction wording.
+Keep the branch-A collar and disjoint transportation machinery as libraries,
+not current lanes.  Do not return to the `t -> 1` collar, PFL, determinant-sign
+heuristics, constant mixtures, a single probe, either one-sided disjoint
+family, or the hollow-isolator wording.

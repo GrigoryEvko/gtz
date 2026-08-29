@@ -7389,3 +7389,9 @@ import Gtz.Wave.FiniteDeflationAsymmetricMiddle
 -- The weighted leverage floor from strict pair minors, its transport to the
 -- deflated radius, and the shared-pair identity of the deflated frame.
 import Gtz.Wave.StrictPairLeverageFloor
+-- Sharp duality swaps the two private atoms of a shared-pair coexistence, so
+-- the enemy may be oriented at a private weight at most one half.
+import Gtz.Wave.SharedPairSharpPrivateSwap
+-- The landed pair-complement determinant row, packaged as three explicit
+-- weighted enemy-depth budgets for the three pairs of an enemy triple.
+import Gtz.Wave.SharedPairEnemyBudgets

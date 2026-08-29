@@ -1677,6 +1677,8 @@ import Gtz.Wave.DisjointTransportationDescent
 import Gtz.Wave.DisjointTransportationSixCycleDescent
 import Gtz.Wave.DisjointPairedMultiplierEndpoint
 import Gtz.Wave.StrictPairLeverageFloor
+import Gtz.Wave.SharedPairSharpPrivateSwap
+import Gtz.Wave.SharedPairEnemyBudgets
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -43607,3 +43609,18 @@ and the primitive tie package. -/
 #print axioms Gtz.leverage_dropped_eq_deflated_ratio
 #print axioms Gtz.two_add_weight_lt_deflatedLeverage_mul_of_strictPairs
 #print axioms Gtz.smul_congr_tripleGap_eq_mixedGap_add_atom_sub_atom
+
+-- Gtz/Wave/SharedPairSharpPrivateSwap.lean: complementary independence and
+-- coexistence transport under the named sharp dual, orienting Target A at a
+-- private atom of weight at most one half.
+#print axioms Gtz.tripleBracket_naimarkSharp_compl_ne_zero
+#print axioms Gtz.min_pair_weight_le_half
+#print axioms Gtz.sharedPair_private_swap_naimarkSharp
+#print axioms Gtz.private_weight_le_half_or_sharp_swapped
+
+-- Gtz/Wave/SharedPairEnemyBudgets.lean: the existing weighted determinant row
+-- consumed as one budget per pair, then as the three simultaneous debts of an
+-- enemy triple at a primitive strict-pair tie.
+#print axioms Gtz.weight_mul_neg_tripleGapDet_le_pairGapDetDebt
+#print axioms Gtz.enemy_weightedDepth_le_pairGapDetDebt_of_primitiveTie
+#print axioms Gtz.enemy_three_pairGapDetDebts
