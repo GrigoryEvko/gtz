@@ -1724,6 +1724,7 @@ import Gtz.Wave.SelectionAxisSignSymmetry
 import Gtz.Wave.SelectionDefectPositiveBoundary
 import Gtz.Wave.SelectionDefectShadowTie
 import Gtz.Wave.SelectionDefectBoundaryAssembly
+import Gtz.Wave.SelectionThreeOneOneJaw
 import Gtz.Wave.SelectionMergeBranch
 import Gtz.Wave.TwoByTwoTransportationEndpoints
 import Gtz.Wave.ClassPairProductTransportation
@@ -44112,3 +44113,11 @@ and the primitive tie package. -/
 -- refusals and no-three-parallel-shadow condition discharge the shadow
 -- tie/class-cap inputs of the strict positive-boundary margin theorem.
 #print axioms Gtz.exists_selectionDefect_momentMargin_of_perpRefusals
+
+-- Gtz/Wave/SelectionThreeOneOneJaw.lean: strict three-point
+-- Bhatia--Davis and the exact pair-floor/ceiling factorization close the
+-- positive `(3,1,1)` scalar certificate.
+#print axioms Gtz.exists_fin_three_ne_both
+#print axioms Gtz.weighted_fin_three_variance_lt_extreme_product
+#print axioms Gtz.threeOneOne_selection_certificate_lt_one
+#print axioms Gtz.threeOneOne_selection_certificate_lt_one_of_refusals

@@ -7573,3 +7573,7 @@ import Gtz.Wave.SelectionDefectShadowTie
 -- excluding a three-member shadow class supplies the cap, so the positive
 -- boundary margin now has no abstract classification hypotheses.
 import Gtz.Wave.SelectionDefectBoundaryAssembly
+-- The separate `(3,1,1)` shadow face: strict three-point Bhatia--Davis,
+-- doubled-class product floors, and the one-of-each ceiling close its
+-- product certificate without the `(2,2,1)` class cap.
+import Gtz.Wave.SelectionThreeOneOneJaw

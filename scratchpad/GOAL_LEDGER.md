@@ -2709,3 +2709,38 @@ sequence forces the corresponding product multiplier cost to be at least
 `sigma` up to an error smaller than this strict boundary margin.  Upstream,
 the perpendicular-refusal limit and `(3,1,1)` shadow face remain as stated in
 entry thirty-eight.  Interior branch B and the global pair family remain open.
+
+## 2026-08-29 (fortieth entry): the positive `(3,1,1)` scalar face is strictly closed
+
+Falsification first: `scratchpad/selection_311_search.py` maximized the exact
+certificate over all ten triple refusals, all ten pair minors, positive class
+totals/internal weights, and the defect-energy interval.  Eight global runs
+found no positive defect.  The best feasible value was
+`F = 0.9999998382202302`; every approach to one sent a class total and an
+internal weight to zero.  Thus there is no uniform margin on the closure, but
+the positive interior survived.
+
+`Gtz/Wave/SelectionThreeOneOneJaw.lean` proves the surviving statement exactly.
+
+- `weighted_fin_three_variance_lt_extreme_product`: three pairwise-distinct
+  readings with positive weights have STRICT Bhatia--Davis variance, because
+  the third reading lies strictly between the minimum and maximum.
+- Shift each reading in the three-member class by `a*k`.  Every
+  two-class-plus-singleton refusal becomes
+  `u_i u_j >= -(k^2+1)/2`; every one-of-each refusal becomes
+  `2k u_i <= a(1+k^2)`.
+- With `U=max u_i`, Bhatia--Davis gives
+  `V < (U-2ak)(2ak+(k^2+1)/(2U))`.  The exact endpoint factorization is
+
+      F_cap - 1 =
+        -2 (aU+k) (a(1+k^2)-2kU) / (U(2a^2+1)) <= 0.
+
+  At `k=0`, the extreme-pair floor gives `V<1/2` directly.
+- `threeOneOne_selection_certificate_lt_one_of_refusals` consumes the actual
+  determinant-shaped quadratics and concludes the strict certificate.
+
+Therefore the `(3,1,1)` face is not a counterexample and does not need to be
+excluded merely to obtain the scalar product-cost margin.  Remaining on this
+face is semantic extraction of its three-member class data and the same
+finite-weight wedge/zero-weight splice as for `(2,2,1)`.  Interior branch B and
+the global pair family remain open.
