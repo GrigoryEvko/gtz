@@ -1693,8 +1693,10 @@ import Gtz.Wave.SharedPairEnemyDeflationBridge
 import Gtz.Wave.SharedPairEnemyProbeTransport
 import Gtz.Wave.SpikeCompressionInvariance
 import Gtz.Wave.SpikeDominationBridge
+import Gtz.Wave.WeakInflationStrict
 import Gtz.Wave.TwoByTwoTransportationEndpoints
 import Gtz.Wave.ClassPairProductTransportation
+import Gtz.Wave.SpikeProductMultiplierIdentity
 import Gtz.Wave.RankTwoClassTangentAnnihilation
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
@@ -43785,3 +43787,14 @@ and the primitive tie package. -/
 #print axioms Gtz.classPairProductTransportation_hasMarginals
 #print axioms Gtz.classPairProductMarginals_total
 #print axioms Gtz.classPairProductCost_le_endpoint_max
+
+-- Gtz/Wave/SpikeProductMultiplierIdentity.lean: the cyclic cross correction
+-- equals twice the one-dimensional class-moment amplitude.
+#print axioms Gtz.spikeProductCrossCorrection_eq_two_mul_amplitude
+#print axioms Gtz.spikeProductCrossCost_eq_one_sub_sigma_add_two_mul_amplitude
+#print axioms Gtz.spikeProductCrossCost_lt_sigma_of_amplitude_lt
+
+-- Gtz/Wave/WeakInflationStrict.lean: a weak set inflates to strict
+-- domination.  If `S - 1` is positive semidefinite and `1 < c`, then
+-- `c * S - 1` is positive definite.
+#print axioms Gtz.posDef_smul_sub_one_of_weak

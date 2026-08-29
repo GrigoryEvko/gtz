@@ -525,6 +525,17 @@ primitive `(6,3)` tie.
   `sum mu_prod q_ij < sigma`; endpoint selection then fires automatically.
   Full gate green at 10,432 jobs; all four pins show exactly
   `[propext, Classical.choice, Quot.sound]`.
+- [K/M] `Gtz/Wave/SpikeProductMultiplierIdentity.lean`: the symmetric product
+  pairing has collapsed to one scalar amplitude.  If the three class cross
+  moments span the one-dimensional Gram kernel with squared amplitude `k^2`,
+  then `m_i m_j=-2 k^2 T_i T_j c_ij`.  The cyclic product-multiplier cross
+  correction is exactly `2 k^2`, hence the complete Schur numerator is
+  `1-sigma+2k^2`.  Therefore the product certificate—and consequently the
+  better transportation endpoint—fires whenever
+  `k^2 < sigma - 1/2`.  The saved records satisfy this with positive room;
+  the adversarial product record has `sigma≈0.53693`, `k^2≈0.0188`, and
+  positive product pairing `≈0.0675`.  Full gate green at 10,433 jobs; all
+  three pins show exactly `[propext, Classical.choice, Quot.sound]`.
 - [K] `Gtz/Wave/SharedPairEnemyBudgets.lean`: the pair-complement row itself
   was already kernel as `weighted_tripleGapDet_pairCompl`.  The new consumers
   define its nonnegative debt and prove that an enemy's weighted determinant
@@ -1228,10 +1239,11 @@ construction and concrete three-class normalizer assembly are now kernel.
 The class-level tangent contraction and the complete `2 x 2` endpoint
 selection are now kernel.  The remaining first-order boundary step is exactly
 two scalar inequalities per attained class stratum: prove that the larger
-greedy endpoint value of the closed-form Schur slope
-`1-(u_ij.P S_ij d)^2/sigma` is positive.  By the product-transport theorem it
-is enough, and may be simpler, to prove the weight-product pairing
-`sum mu_prod (u_ij.P S_ij d)^2 < sigma` on the attained family.  The selected
+greedy endpoint value of the closed-form Schur slope is positive.  The
+product-transport and product-cost identities reduce this to the single
+amplitude bound `k^2 < sigma - 1/2` on the attained family.  Derive that bound
+from the weak-dominator pin and enemy condition in each class stratum; if one
+stratum only reaches equality, use the stronger greedy endpoint there.  The selected
 positive unit multiplier then
 makes the multiplier-weighted sum of the eight compression slopes zero; the
 positive unit multiplier cannot coexist with all eight required slopes at

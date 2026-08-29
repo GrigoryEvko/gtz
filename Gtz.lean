@@ -7450,3 +7450,9 @@ import Gtz.Wave.TwoByTwoTransportationEndpoints
 -- The natural weight-product distribution lies in the paired-class
 -- transportation cone, so the better endpoint dominates its slope cost.
 import Gtz.Wave.ClassPairProductTransportation
+-- The product-multiplier Schur numerator collapses to
+-- `1 - sigma + 2 * kernelAmplitude`.
+import Gtz.Wave.SpikeProductMultiplierIdentity
+-- Inflation makes a weak set strict: the engine of the zeroth-order kill at
+-- the equality stratum of the spike face.
+import Gtz.Wave.WeakInflationStrict
