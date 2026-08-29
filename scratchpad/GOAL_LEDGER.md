@@ -3101,3 +3101,56 @@ ceiling (the multiplier average of the same cross energies is strictly below
 the share) lives at the limit object.  The sensitivity bound of entry
 forty-three is what compares them.  Interior branch B and the global pair
 family remain open.
+
+## 2026-08-29 (forty-eighth entry): the all-triple refusal was vacuous
+
+`Gtz/Wave/DefectBoundaryVacuity.lean`, commit 664f6455, full gate 10,479; all
+five pins show exactly `[propext, Classical.choice, Quot.sound]`.
+
+A full read of every module of this session, by four parallel agents, found
+one defect that empties three capstones.  The positive defect boundary asked
+for
+
+    forall first second third : Fin 5,
+      tripleGapDet (atom first) (atom second) (atom third) <= 0 ,
+
+with no distinctness.  At one repeated label the Sylvester polynomial
+collapses:
+
+- `tripleGapDet_self_self_self`: `tripleGapDet a a a = 3 * leverageOf a - 1`.
+
+So the hypothesis caps every leverage at `1/3`.  A tie shadow gives the
+opposite:
+
+- `leverage_shadow_le_leverage`: the full leverage of a raw atom is at least
+  the leverage of its plane shadow, by the frame split;
+- `leverage_one_le_of_shadow_isTie`: a tie shadow therefore makes every raw
+  atom heavy;
+- `not_forall_tripleGapDet_nonpos_of_shadow_isTie`: the two clauses cannot
+  hold together.  The hypothesis set has no model;
+- `not_forall_tripleGapDet_nonpos_of_heavy`: one heavy atom alone refutes the
+  all-triple form.  No tie and no Parseval law is needed.
+
+The affected capstones were `exists_selectionDefect_momentMargin`
+(`SelectionDefectPositiveBoundary`), `exists_selectionDefect_momentMargin_of_perpRefusals`
+(`SelectionDefectBoundaryAssembly`), and
+`exists_threeOneOneDefect_certificate_lt_one`
+(`SelectionThreeOneOnePositiveBoundary`).  Every one was vacuously true.  The
+module supplies the repair, `DistinctTripleRefusal`, and the one-way bridge
+`distinctTripleRefusal_of_forall`.  The three capstones now consume the
+distinct form.
+
+Three further audit findings, recorded here without a landing:
+
+- the interface gap.  `exists_spikeFace_limit_shadow_isTie` produces exactly
+  the `hshadowTie` of `exists_selectionDefect_momentMargin`.  The assembly
+  replaced that clause by `hperpRefusal`, which no theorem produces, so the
+  landed producer and the assembly do not connect.  The pre-assembly
+  capstone is the one to compose with.
+- `hprimitive` is FREE at every boundary capstone.  No theorem transports
+  primitivity to a limit base or to `normalizedBaseAtom` (the limit of
+  primitive designs is not primitive).
+- `hclassCap` and `hclassCard = 3` are FREE.  `card_tieClass_le` caps the
+  card at three, so the split is exhaustive, but no theorem performs it.
+
+Interior branch B and the global pair family remain open.
