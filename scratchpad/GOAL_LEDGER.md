@@ -491,6 +491,21 @@ primitive `(6,3)` tie.
   `Lambda*x_i=(2e_i+1)F_i=F_i/T_i` for all three classes.  Full gate green at
   10,427 jobs; all three pins show exactly
   `[propext, Classical.choice, Quot.sound]`.
+- [K] `Gtz/Wave/SpikeTripleSchur.lean` and
+  `Gtz/Wave/SpikeCompressionInvariance.lean`: the finite spike-triple error is
+  kernel.  `spikeGap_form_split` gives the exact completed-square split;
+  non-strict domination supplies an orthogonal refusal whose compression form
+  is at most `(x^T S d)^2/(d^T S d+L-1)`.  The defect whitener acts identically
+  on `d^perp`, so this compression is independent of the defect mass.  Full
+  10,429-job gate; all five pins show exactly
+  `[propext, Classical.choice, Quot.sound]`.
+- [K] `Gtz/Wave/RankTwoClassTangentAnnihilation.lean`: the class-level KKT
+  differential identity is complete.  `rankTwoExcessClassForce_self_pairing`
+  proves `x_i.F_i=T_i`, so the assembled normalizer reads one on every class
+  line.  `sum_rankTwoExcessClassForce_dot_tangent_eq_zero` then contracts the
+  explicit normalizer with the full linearized Parseval matrix equation and
+  proves `sum_i F_i.dx_i=0`.  Full gate green at 10,429 jobs; all four pins
+  show exactly `[propext, Classical.choice, Quot.sound]`.
 - [K] `Gtz/Wave/SharedPairEnemyBudgets.lean`: the pair-complement row itself
   was already kernel as `weighted_tripleGapDet_pairCompl`.  The new consumers
   define its nonnegative debt and prove that an enemy's weighted determinant
@@ -1191,10 +1206,14 @@ dominator has margin at most `t * (|v|^2 - 1)`.
 At the spike boundary, the individual null force and all scalar multipliers
 all three force cross-compatibilities, and the compatible-normalizer
 construction and concrete three-class normalizer assembly are now kernel.
-The remaining spike-specific identity is to pair the three relations
-`F_i=T_i*Lambda*x_i` with the linearized Parseval equation.
-This makes the multiplier-weighted slope sum zero; the positive unit
-multiplier then
+The class-level tangent contraction is now kernel too.  The remaining
+first-order boundary step is discrete: lift the three class-pair totals to a
+nonnegative individual-edge multiplier.  Edges to the singleton are forced;
+the two paired classes leave one `2 x 2` transportation interval whose
+endpoints are the two measured extreme rays.  Choose the endpoint maximizing
+the closed-form Schur slope
+`1-(u_ij.P S_ij d)^2/sigma` and prove that maximum positive over each attained
+class stratum.  The positive unit multiplier then
 makes the multiplier-weighted sum of the eight compression slopes zero; the
 positive unit multiplier cannot coexist with all eight required slopes at
 most `-1`.  This closes first-order escape across the classified boundary.

@@ -1692,6 +1692,8 @@ import Gtz.Wave.PlanarCompatibleNormalizer
 import Gtz.Wave.SharedPairEnemyDeflationBridge
 import Gtz.Wave.SharedPairEnemyProbeTransport
 import Gtz.Wave.SpikeCompressionInvariance
+import Gtz.Wave.SpikeDominationBridge
+import Gtz.Wave.RankTwoClassTangentAnnihilation
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -43746,3 +43748,21 @@ and the primitive tie package. -/
 #print axioms Gtz.defectWhitener_mulVec_of_perp
 #print axioms Gtz.compression_form_defectWhitener_invariant
 #print axioms Gtz.compression_form_le_of_spike_refusal
+
+-- Gtz/Wave/RankTwoClassTangentAnnihilation.lean: rank-one trace pairing,
+-- conic self-readings, generic tangent contraction, and the classified spike
+-- class-force annihilation theorem.
+#print axioms Gtz.trace_mul_vecMulVec_pair_planar
+#print axioms Gtz.rankTwoExcessClassForce_self_pairing
+#print axioms Gtz.sum_classForce_dot_tangent_eq_zero
+#print axioms Gtz.sum_rankTwoExcessClassForce_dot_tangent_eq_zero
+
+-- Gtz/Wave/SpikeDominationBridge.lean: the exact finite criterion of the
+-- spike face.  Strict domination of a spiked set at a design is equivalent
+-- to the strict Schur condition of the base set on the plane orthogonal to
+-- the defect direction.  No epsilon and no limit appears.
+#print axioms Gtz.perp_schur_strict_of_posDef
+#print axioms Gtz.spike_posDef_iff_perp_schur_strict
+#print axioms Gtz.subsetSum_insert_spike
+#print axioms Gtz.dominatesStrict_insert_spike_iff
+#print axioms Gtz.exists_compression_bound_of_spike_not_posDef

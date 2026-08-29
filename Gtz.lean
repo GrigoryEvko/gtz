@@ -7437,3 +7437,10 @@ import Gtz.Wave.RankTwoClassNormalizerAssembly
 -- defect-free, and a non-strict spike triple bounds its compression by the
 -- squared cross reading over the defect entry.
 import Gtz.Wave.SpikeCompressionInvariance
+-- The common class normalizer annihilates every linearized Parseval tangent;
+-- the headline composes this with the explicit `(2,2,1)` class forces.
+import Gtz.Wave.RankTwoClassTangentAnnihilation
+-- The spike domination bridge: a spike atom adds one rank-one defect term to
+-- the subset sum, and strict domination of the spiked set is the strict
+-- Schur condition of the base set on the orthogonal plane.
+import Gtz.Wave.SpikeDominationBridge
