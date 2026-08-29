@@ -443,6 +443,19 @@ primitive `(6,3)` tie.
   removes every eigenvector-sign choice from the KKT assembly.  Full gate
   green at 10,423 jobs; both pins show exactly
   `[propext, Classical.choice, Quot.sound]`.
+- [H/M] Excess-coordinate assembly of the class forces.  Put
+  `e_i = l_i-1` and `c_ij=x_i.x_j`.  The class law gives
+  `T_i=1/(2e_i+1)`; `sum T_i=1` clears to
+  `4e_1e_2e_3=e_1+e_2+e_3+1`.  Rank two of the three-line Gram, together with
+  `c_ij^2=e_i e_j`, then gives
+  `c_12 c_13 c_23=-e_1e_2e_3`, hence
+  `c_13 c_23=-e_3 c_12` cyclically.  Exact symbolic reduction of
+  `(F_i/T_i).x_j-(F_j/T_j).x_i` factors by these zero cross-products; all
+  three cross-symmetry defects vanish.  This was derived by hand and checked
+  exactly in `scratchpad/solve_ranktwo_spike_kkt.py`; the next kernel module
+  should land the product identities and the three force compatibilities,
+  then construct the common symmetric normalizer from two independent class
+  lines.
 - [K] `Gtz/Wave/SharedPairEnemyBudgets.lean`: the pair-complement row itself
   was already kernel as `weighted_tripleGapDet_pairCompl`.  The new consumers
   define its nonnegative debt and prove that an enemy's weighted determinant
@@ -1144,6 +1157,8 @@ At the spike boundary, the individual null force and all scalar multipliers
 are now kernel.  The residual is the finite class-level assembly: sum the two
 incident force formulas at each class and prove that the result equals
 `T_i * Lambda * x_i` for one common symmetric conic normalizer `Lambda`.
+The excess-coordinate product identities above reduce this to three explicit
+cross-symmetry equalities plus a two-vector basis construction.
 Parseval tangency then
 makes the multiplier-weighted sum of the eight compression slopes zero; the
 positive unit multiplier cannot coexist with all eight required slopes at
