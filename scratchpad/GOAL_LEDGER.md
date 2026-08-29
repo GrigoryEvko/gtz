@@ -3190,3 +3190,27 @@ forty-eight.  Each is a face of the classified family, not a chart parameter:
 The wedge is unchanged: the sensitivity bound of entry forty-three still
 compares the finite floor of entry forty-seven with this ceiling.  Interior
 branch B and the global pair family remain open.
+
+## 2026-08-29 (fiftieth entry): the positive shadow class patterns are exhausted
+
+`Gtz/Wave/SelectionDefectPatternAssembly.lean`, full gate 10,480; both new
+pins show exactly `[propext, Classical.choice, Quot.sound]`.
+
+- [K] `tieClassCap_or_exists_card_three`: at a five-atom rank-two tie, either
+  every tie class has cardinality at most two, or some class has cardinality
+  exactly three.  The upper bound is the landed `card_tieClass_le`; no class
+  pattern is supplied by the caller.
+- [K] `exists_selectionDefect_productCost_lt_sigma_by_classPattern`: from one
+  positive raw defect object with an `IsTie` shadow, raw primitivity, and
+  `DistinctTripleRefusal`, the theorem dispatches the exhaustive split.  The
+  `(2,2,1)` branch returns its actual product cost below `sigma`; the
+  `(3,1,1)` branch returns its actual product cost below `sigma` through the
+  repaired, strengthened capstone.
+
+This removes both free class hypotheses identified in entry forty-eight.
+The positive boundary consumer now has only two substantive geometric inputs
+beyond the defect/tie object: raw primitivity and the distinct-label refusal.
+The former is lost precisely on merge limits; the latter must be transported
+from the finite strict-pair tie sign law by continuity.  Those are the next
+two boundary pieces before the uniform sensitivity bound.  Interior branch B
+and the global pair family remain open.
