@@ -7373,3 +7373,6 @@ import Gtz.Wave.FiniteDeflationCollarRadical
 -- Exact 17×9×7 Bernstein coefficient replay for the symmetric large endpoint;
 -- its tensor value is uniformly at least 23 on the collar cube.
 import Gtz.Wave.FiniteDeflationSymmetricBernstein
+-- The exact Bernstein tensor is algebraically identical to its explicit
+-- power-basis core, hence that core is uniformly positive on the collar cube.
+import Gtz.Wave.FiniteDeflationSymmetricWeld

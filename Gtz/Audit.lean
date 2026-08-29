@@ -1655,6 +1655,7 @@ import Gtz.Wave.FiniteDeflationZeroClassCollar
 import Gtz.Wave.FiniteDeflationCollarDirection
 import Gtz.Wave.FiniteDeflationCollarRadical
 import Gtz.Wave.FiniteDeflationSymmetricBernstein
+import Gtz.Wave.FiniteDeflationSymmetricWeld
 import Gtz.Wave.PairFamilyBracketFloors
 import Gtz.Wave.BracketLayer
 import Gtz.Wave.FourSetPsdLayer
@@ -43417,3 +43418,103 @@ and the primitive tie package. -/
 #print axioms Gtz.symmetricLargeEndpointBernsteinCoeff_ge_twentyThree
 #print axioms Gtz.twentyThree_le_symmetricLargeEndpointBernsteinValue
 #print axioms Gtz.symmetricLargeEndpointBernsteinValue_pos
+
+-- Gtz/Wave/FiniteDeflationSymmetricWeld*.lean: finite-index lookup replay,
+-- staged Bernstein-to-power conversion, and positivity of the explicit core.
+#print axioms Gtz.bernstein_coeff_floor_fin
+#print axioms Gtz.bernstein_sum_fin_eval
+#print axioms Gtz.finiteCollarFinNine_apply_0
+#print axioms Gtz.finiteCollarFinNine_apply_1
+#print axioms Gtz.finiteCollarFinNine_apply_2
+#print axioms Gtz.finiteCollarFinNine_apply_3
+#print axioms Gtz.finiteCollarFinNine_apply_4
+#print axioms Gtz.finiteCollarFinNine_apply_5
+#print axioms Gtz.finiteCollarFinNine_apply_6
+#print axioms Gtz.finiteCollarFinNine_apply_7
+#print axioms Gtz.finiteCollarFinNine_apply_8
+#print axioms Gtz.finiteCollarFinNine_numeral_0
+#print axioms Gtz.finiteCollarFinNine_numeral_1
+#print axioms Gtz.finiteCollarFinNine_numeral_2
+#print axioms Gtz.finiteCollarFinNine_numeral_3
+#print axioms Gtz.finiteCollarFinNine_numeral_4
+#print axioms Gtz.finiteCollarFinNine_numeral_5
+#print axioms Gtz.finiteCollarFinNine_numeral_6
+#print axioms Gtz.finiteCollarFinNine_numeral_7
+#print axioms Gtz.finiteCollarFinNine_numeral_8
+#print axioms Gtz.finiteCollarFinSeven_apply_0
+#print axioms Gtz.finiteCollarFinSeven_apply_1
+#print axioms Gtz.finiteCollarFinSeven_apply_2
+#print axioms Gtz.finiteCollarFinSeven_apply_3
+#print axioms Gtz.finiteCollarFinSeven_apply_4
+#print axioms Gtz.finiteCollarFinSeven_apply_5
+#print axioms Gtz.finiteCollarFinSeven_apply_6
+#print axioms Gtz.finiteCollarFinSeven_numeral_0
+#print axioms Gtz.finiteCollarFinSeven_numeral_1
+#print axioms Gtz.finiteCollarFinSeven_numeral_2
+#print axioms Gtz.finiteCollarFinSeven_numeral_3
+#print axioms Gtz.finiteCollarFinSeven_numeral_4
+#print axioms Gtz.finiteCollarFinSeven_numeral_5
+#print axioms Gtz.finiteCollarFinSeven_numeral_6
+#print axioms Gtz.finiteCollarFinSeventeen_apply_0
+#print axioms Gtz.finiteCollarFinSeventeen_apply_1
+#print axioms Gtz.finiteCollarFinSeventeen_apply_10
+#print axioms Gtz.finiteCollarFinSeventeen_apply_11
+#print axioms Gtz.finiteCollarFinSeventeen_apply_12
+#print axioms Gtz.finiteCollarFinSeventeen_apply_13
+#print axioms Gtz.finiteCollarFinSeventeen_apply_14
+#print axioms Gtz.finiteCollarFinSeventeen_apply_15
+#print axioms Gtz.finiteCollarFinSeventeen_apply_16
+#print axioms Gtz.finiteCollarFinSeventeen_apply_2
+#print axioms Gtz.finiteCollarFinSeventeen_apply_3
+#print axioms Gtz.finiteCollarFinSeventeen_apply_4
+#print axioms Gtz.finiteCollarFinSeventeen_apply_5
+#print axioms Gtz.finiteCollarFinSeventeen_apply_6
+#print axioms Gtz.finiteCollarFinSeventeen_apply_7
+#print axioms Gtz.finiteCollarFinSeventeen_apply_8
+#print axioms Gtz.finiteCollarFinSeventeen_apply_9
+#print axioms Gtz.finiteCollarFinSeventeen_numeral_0
+#print axioms Gtz.finiteCollarFinSeventeen_numeral_1
+#print axioms Gtz.finiteCollarFinSeventeen_numeral_10
+#print axioms Gtz.finiteCollarFinSeventeen_numeral_11
+#print axioms Gtz.finiteCollarFinSeventeen_numeral_12
+#print axioms Gtz.finiteCollarFinSeventeen_numeral_13
+#print axioms Gtz.finiteCollarFinSeventeen_numeral_14
+#print axioms Gtz.finiteCollarFinSeventeen_numeral_15
+#print axioms Gtz.finiteCollarFinSeventeen_numeral_16
+#print axioms Gtz.finiteCollarFinSeventeen_numeral_2
+#print axioms Gtz.finiteCollarFinSeventeen_numeral_3
+#print axioms Gtz.finiteCollarFinSeventeen_numeral_4
+#print axioms Gtz.finiteCollarFinSeventeen_numeral_5
+#print axioms Gtz.finiteCollarFinSeventeen_numeral_6
+#print axioms Gtz.finiteCollarFinSeventeen_numeral_7
+#print axioms Gtz.finiteCollarFinSeventeen_numeral_8
+#print axioms Gtz.finiteCollarFinSeventeen_numeral_9
+#print axioms Gtz.finiteCollar_sum_fin_nine
+#print axioms Gtz.finiteCollar_sum_fin_seven
+#print axioms Gtz.middleBernstein0_eq
+#print axioms Gtz.middleBernstein10_eq
+#print axioms Gtz.middleBernstein11_eq
+#print axioms Gtz.middleBernstein12_eq
+#print axioms Gtz.middleBernstein13_eq
+#print axioms Gtz.middleBernstein14_eq
+#print axioms Gtz.middleBernstein15_eq
+#print axioms Gtz.middleBernstein16_eq
+#print axioms Gtz.middleBernstein1_eq
+#print axioms Gtz.middleBernstein2_eq
+#print axioms Gtz.middleBernstein3_eq
+#print axioms Gtz.middleBernstein4_eq
+#print axioms Gtz.middleBernstein5_eq
+#print axioms Gtz.middleBernstein6_eq
+#print axioms Gtz.middleBernstein7_eq
+#print axioms Gtz.middleBernstein8_eq
+#print axioms Gtz.middleBernstein9_eq
+#print axioms Gtz.outerBernstein0_eq
+#print axioms Gtz.outerBernstein1_eq
+#print axioms Gtz.outerBernstein2_eq
+#print axioms Gtz.outerBernstein3_eq
+#print axioms Gtz.outerBernstein4_eq
+#print axioms Gtz.outerBernstein5_eq
+#print axioms Gtz.outerBernstein6_eq
+#print axioms Gtz.symmetricLargeEndpointBernsteinCoeffFin_ge_twentyThree
+#print axioms Gtz.symmetricLargeEndpointBernsteinValue_eq_core
+#print axioms Gtz.symmetricLargeEndpointCore_pos
