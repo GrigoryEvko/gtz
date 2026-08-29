@@ -1718,6 +1718,7 @@ import Gtz.Wave.SelectionClassMemberSigns
 import Gtz.Wave.SelectionAxisMomentData
 import Gtz.Wave.SelectionDefectParseval
 import Gtz.Wave.SelectionDefectMomentData
+import Gtz.Wave.SelectionDeterminantTransport
 import Gtz.Wave.SelectionMergeBranch
 import Gtz.Wave.TwoByTwoTransportationEndpoints
 import Gtz.Wave.ClassPairProductTransportation
@@ -44037,6 +44038,17 @@ and the primitive tie package. -/
 #print axioms Gtz.selectionDefect_oriented_classMoment_vector_eq_zero
 #print axioms Gtz.selectionRaw_oriented_classMoment_kernel
 #print axioms Gtz.selectionDefect_oriented_classMoment_kernel
+
+-- Gtz/Wave/SelectionDeterminantTransport.lean: canonical square-one signs
+-- preserve raw triple determinants, whose excesses and pairings are exactly
+-- the fixed selection-chart data; the six raw refusals close the strict jaw.
+#print axioms Gtz.AxisFrame.dotProduct_split
+#print axioms Gtz.tripleGapDet_smul_sq_one
+#print axioms Gtz.selectionRawOrientationSign_sq
+#print axioms Gtz.selectionRawOriented_fullExcess_eq
+#print axioms Gtz.selectionRawOriented_fullPairing_eq
+#print axioms Gtz.tripleGapDet_eq_selectionStratumTripleDet
+#print axioms Gtz.selectionRaw_sixJaw_certificate_lt_one
 
 -- Gtz/Wave/SelectionSecondStratumCurves.lean: the two binding curves of
 -- the second selection stratum.  The double-root cap identity cancels the

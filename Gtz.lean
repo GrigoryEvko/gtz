@@ -7545,6 +7545,10 @@ import Gtz.Wave.SelectionDefectParseval
 -- Regroup the raw defect cross moments through the member/class signs and
 -- read the resulting vector against the fixed selection Gram.
 import Gtz.Wave.SelectionDefectMomentData
+-- Raw full-atom excesses, pairings, and triple determinants transport through
+-- the canonical signs into the fixed selection chart; six raw refusals then
+-- close the strict six-jaw certificate directly.
+import Gtz.Wave.SelectionDeterminantTransport
 -- The curves of the second selection stratum: the double-root cap identity
 -- (the gamma data cancels, the bound is the merge-branch inequality) and
 -- the line-floor factorization (the feasibility factor carries the sign).

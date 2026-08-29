@@ -2517,3 +2517,38 @@ six raw limiting triple gap determinants with the six
 `selectionStratumTripleDet` entries and import their nonpositive signs.  The
 coordinate, sign, strictness, share, and moment equations are all kernel.
 Zero-weight faces, interior branch B, and the global pair family remain open.
+
+## 2026-08-29 (thirty-fifth entry): raw determinant refusals close the strict jaw
+
+`Gtz/Wave/SelectionDeterminantTransport.lean`, full gate 10,462; all seven
+pins show exactly `[propext, Classical.choice, Quot.sound]`.
+
+- `AxisFrame.dotProduct_split` polarizes the landed orthonormal-frame
+  resolution, so every raw full pairing is its planar-shadow pairing plus the
+  product of its axis readings.
+- `tripleGapDet_smul_sq_one` proves that independent square-one orientation
+  signs leave a raw triple gap determinant unchanged.
+- `selectionRawOriented_fullExcess_eq` and
+  `selectionRawOriented_fullPairing_eq` identify the full oriented raw Gram
+  data with `selectionStratumFullExcess` and
+  `selectionStratumFullPairing` once the canonical shadow Gram and readings
+  have been extracted.
+- `tripleGapDet_eq_selectionStratumTripleDet` transports ANY raw triple, not
+  only the six selected ones, into the fixed semantic chart.
+- `selectionRaw_sixJaw_certificate_lt_one` is the direct design-facing
+  consumer: the six actual raw inequalities `tripleGapDet <= 0`, together
+  with positive internal splits and nonzero contrasts, imply the strict
+  six-jaw certificate.  No separate scalar line/parabola hypotheses remain.
+
+This completes the determinant-sign component named in entries thirty-three
+and thirty-four.  Claude's shape and stratum-budget identities remain useful
+explanations of the extremal geometry, but their proposed `V_gamma = 0`
+case split is subsumed by the already-kernel incidence-free six-jaw theorem,
+which handles both zero and positive gamma variance.
+
+The remaining positive-weight boundary composition is now only extraction:
+assemble, in one theorem, the existing canonical orientation, raw defect
+moment scale/readings, strict primitive splits, and six limiting tie signs,
+then invoke `selectionRaw_sixJaw_certificate_lt_one`.  After that, the true
+boundary residual is the zero-internal-weight/finite-weight wedge.  Interior
+branch B and the global pair family remain open.
