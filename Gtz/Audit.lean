@@ -1685,6 +1685,7 @@ import Gtz.Wave.LightestAtomBounds
 import Gtz.Wave.StrictMarginResolventBound
 import Gtz.Wave.RankTwoClassPairMultiplier
 import Gtz.Wave.RankTwoClassPairForce
+import Gtz.Wave.RankTwoClassForceCompatibility
 import Gtz.Wave.SharedPairEnemyDeflationBridge
 import Gtz.Wave.SharedPairEnemyProbeTransport
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
@@ -43702,3 +43703,10 @@ and the primitive tie package. -/
 -- determine a vector, and the resulting closed form for one active null force.
 #print axioms Gtz.eq_zero_of_two_dotProduct_eq_zero_of_planeWedge_ne_zero
 #print axioms Gtz.rankTwoClassPair_nullForce_eq
+
+-- Gtz/Wave/RankTwoClassForceCompatibility.lean: cubic excess and pairing
+-- products, followed by the generic cross-symmetry of two class forces.
+#print axioms Gtz.rankTwoClass_excess_relation
+#print axioms Gtz.rankTwoClass_pairing_product
+#print axioms Gtz.rankTwoClass_pairing_pair_product
+#print axioms Gtz.rankTwoExcessClassForce_cross_compatibility

@@ -7421,3 +7421,6 @@ import Gtz.Wave.RankTwoClassPairMultiplier
 -- The vector force carried by one active cross-class pair, reconstructed from
 -- its scalar kernel readings and nonzero planar wedge.
 import Gtz.Wave.RankTwoClassPairForce
+-- The cubic excess relation, oriented Gram pairing products, and the three
+-- cross-compatibility equations of the aggregated class forces.
+import Gtz.Wave.RankTwoClassForceCompatibility
