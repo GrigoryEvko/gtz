@@ -7496,3 +7496,7 @@ import Gtz.Wave.SelectionMirrorReduction
 -- law is the universal constant -(k^2+1)/2, and the mirror refusal floors
 -- the gamma product by the same constant.
 import Gtz.Wave.SelectionShiftedChart
+-- The binding curve of the selection stratum is closed: the certificate
+-- form minus one factors with exactly one nonpositive factor on the
+-- feasible interval, and equality sits at the two split collapses.
+import Gtz.Wave.SelectionCurveClosed

@@ -1701,6 +1701,7 @@ import Gtz.Wave.ClassifiedRefusalShapes
 import Gtz.Wave.SelectionStratumBudget
 import Gtz.Wave.SelectionMirrorReduction
 import Gtz.Wave.SelectionShiftedChart
+import Gtz.Wave.SelectionCurveClosed
 import Gtz.Wave.SelectionMergeBranch
 import Gtz.Wave.TwoByTwoTransportationEndpoints
 import Gtz.Wave.ClassPairProductTransportation
@@ -43899,3 +43900,10 @@ and the primitive tie package. -/
 #print axioms Gtz.stratum_line_product_form
 #print axioms Gtz.stratum_variance_shifted
 #print axioms Gtz.stratum_mirror_shifted
+
+-- Gtz/Wave/SelectionCurveClosed.lean: the binding curve of the selection
+-- stratum is closed.  The exact factorization of the certificate form
+-- minus one, and the interval bound with equality at the two split
+-- collapses.
+#print axioms Gtz.stratumCurveForm_sub_one_factor
+#print axioms Gtz.stratumCurveForm_le_one
