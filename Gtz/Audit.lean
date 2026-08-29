@@ -1699,6 +1699,7 @@ import Gtz.Wave.SameClassReadingGap
 import Gtz.Wave.DiamondSplitObstruction
 import Gtz.Wave.ClassifiedRefusalShapes
 import Gtz.Wave.SelectionStratumBudget
+import Gtz.Wave.SelectionMergeBranch
 import Gtz.Wave.TwoByTwoTransportationEndpoints
 import Gtz.Wave.ClassPairProductTransportation
 import Gtz.Wave.SpikeProductMultiplierIdentity
@@ -43875,3 +43876,10 @@ and the primitive tie package. -/
 #print axioms Gtz.stratum_variance_law
 #print axioms Gtz.stratum_mean_reciprocity
 #print axioms Gtz.bothBeta_root_at_gammaMean
+
+-- Gtz/Wave/SelectionMergeBranch.lean: the merge branch of the selection
+-- theorem.  On the merged slice, W-weakness (the variance law), the
+-- one-of-each floor, and the deviation sign give `F <= 1`, through one
+-- exact factorization with both factors nonnegative on the feasible
+-- interval.  Equality holds exactly at the active floor.
+#print axioms Gtz.stratum_merge_branch_bound

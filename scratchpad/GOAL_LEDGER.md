@@ -1765,3 +1765,53 @@ cap the far readings) and caps `m` from above, inside the budget.  At
 the equality maximizer `V_gamma = 0` (the merge) and `m` sits exactly
 at its cap.  The remaining work is the two caps — both now questions
 about explicit lines and one parabola with known coefficients.
+
+## 2026-08-29 (fifteenth entry): merge branch kernel, jaw support isolated
+
+Kernel landings, combined gate 10,442 and standard pins:
+
+- `Gtz.productSpikeClassForcePairing_eq_zero` and its four supporting
+  theorems are now present in the committed tree rather than only imported
+  from an untracked K1 source.  The individual weight-product multiplier
+  therefore annihilates every classified Parseval tangent in kernel.
+- `Gtz.stratum_merge_branch_bound`: on the merged-gamma slice, positivity of
+  `b,k`, the ordered deviation, the one-of-each floor, and the exact W-law
+  imply the certificate form is at most one.  The proof is the exact
+  two-factor identity
+  `4(2kd1+b(1-3k^2))(k(2b^2+1)-bd1)` divided only by a strictly positive
+  factor.  This closes the scalar `V_gamma = 0` branch; the semantic chart
+  bridge and the positive-variance branch remain.
+
+The two negative controls are now self-contained in
+`scratchpad/verify_variance_floor_counterexample.py`; no transient `.npy`
+or external Claude scratch file is needed.  At 110 decimal digits it checks:
+
+- full no-dominator witness: equation residual `1.87e-100`, plane Parseval
+  `4.16e-112`, minimum pair minor `0.1106`, enemy determinant `-4.4039`,
+  but the universal variance-floor comparison fails by `+0.0783273`;
+- strict-pair + W witness: equation residual `4.76e-97`, minimum pair minor
+  `0.000999999998`, `sigma = 0.52`, amplitude violation `+0.0527409`, and
+  one omitted determinant `+1.37891`.
+
+Further full-hypothesis falsification in the `(alpha)(beta beta)(gamma gamma)`
+stratum (`scratchpad/spike_jaw_stratum_search.py`):
+
+- complement-weighted cross-pair rows are insufficient (`J=+0.02920`);
+- the equality four-cluster is not a chamber-wide certificate
+  (`J=+0.02998`);
+- the four one-of-each rectangle alone is insufficient (`J=+0.09717`),
+  with the omitted `alpha-gamma-gamma` parabola positive;
+- the FIVE-JAW set — all four one-of-each lines plus the
+  `alpha-gamma-gamma` parabola — survived four global differential-evolution
+  starts and 123 seeded/local constrained basins down to class/split floors
+  `0.002`.  Best defect `-2.629e-6`, W residual `3.68e-14`; both internal
+  splits were at the floor and two jaw determinants were zero to `4e-13`.
+  This is [M], not a proof, but it identifies exactly the line/parabola system
+  consumed by the stratum engine and localizes equality to the split-collapse
+  collar.
+
+Named next residual: the positive-`V_gamma` branch of the five-jaw system.
+Use `bothBeta_root_at_gammaMean` to force the two gamma readings across the
+parabola tooth, then use the four one-of-each affine refusals to cap the far
+roots and pay the `2 V_gamma` term in the verified budget identity.  Do not
+return to row averages or fixed equality active sets; both are now refuted.

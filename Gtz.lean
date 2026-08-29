@@ -7483,3 +7483,7 @@ import Gtz.Wave.ClassifiedRefusalShapes
 -- The budget laws of the selection stratum: the variance law of W-weakness
 -- and the mean reciprocity, whose corollary is the tooth of the jaw.
 import Gtz.Wave.SelectionStratumBudget
+-- The merge branch of the selection theorem: W-weakness, the one-of-each
+-- floor at the merged reading, and the deviation sign force the
+-- certificate form below one, with equality at the active floor.
+import Gtz.Wave.SelectionMergeBranch
