@@ -7348,3 +7348,6 @@ import Gtz.Wave.DiamondFenceBlockCoercivity
 -- The finite, non-asymptotic heavy-atom deflation criteria for surviving
 -- triples and triples containing the erased atom.
 import Gtz.Wave.FiniteDeflationCriterion
+-- A primitive five-three tie has a sharp rank-two dual whose three parallel
+-- classes are exactly of sizes (2,2,1); the (3,1,1) measured branch is empty.
+import Gtz.Wave.FiveThreeTieClassPattern

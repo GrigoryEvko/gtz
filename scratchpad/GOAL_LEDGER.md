@@ -175,6 +175,18 @@ primitive `(6,3)` tie.
   `u=(1,0,0)`, `v=(0,2,0)`, where `rho=4/3` but `(v.u)^2=0`.  Full gate and
   seventeen pins: full gate green at 10,336 jobs, each showing exactly
   `[propext, Classical.choice, Quot.sound]`.
+- [K] `Gtz/Wave/FiveThreeTieClassPattern.lean`: the sharp rank-two dual of
+  every primitive `(5,3)` tie has class pattern exactly `(2,2,1)`.
+  `card_tieClass_naimarkSharp_le_two` wraps the landed complementary-triple
+  obstruction: three labels in one sharp class would give three dependent
+  complements through one pair upstairs, contradicting primitivity.
+  `sum_card_tieClasses_eq_size` and `exists_tieClasses_two_two_one` then turn
+  exactly three nonempty classes, each of size at most two and totaling five,
+  into two pair classes and one singleton.  The headline
+  `exists_two_two_one_tieClasses_naimarkSharp` applies this to every chosen
+  Naimark sharp frame.  Thus the measured `(3,1,1)` branch is kernel-empty.
+  Full gate green at 10,337 jobs; all four pins show exactly
+  `[propext, Classical.choice, Quot.sound]`.
 
 ## Interior spike/disjoint laboratory (the disjoint route is now off-path)
 
@@ -580,9 +592,10 @@ primitive `(6,3)` tie.
   weights, the exact finite system had no feasible point.  The worst margin
   approached zero only at the degenerate corner `t -> 1`, class totals about
   `(0.087,0.097,0.817)`, with one base weight `0.0023` and leverage about 217.
-  The `(3,1,1)` class was always nonprimitive.  This is a measured routing
-  result, not a proof; reproduce the family normal form locally before using
-  any constant from it.
+  The `(3,1,1)` class was always nonprimitive; that portion is now kernel in
+  `FiveThreeTieClassPattern`.  Emptiness of the finite `(2,2,1)` system and its
+  quoted numerical margin remain measured; reproduce the coordinate normal
+  form locally before using any constant from the scan.
 - [M] The weight-only erased-five mixture law does not close the diamond fence:
   all 52 admissible sampled sixth atoms survived every erased-label LP (best
   reported value `-0.022727`).  The fence is closed by the two-ray
@@ -704,17 +717,21 @@ primitive `(6,3)` tie.
 
 The main path still has two named residuals: `PairMinorPositiveSixThree` and
 `NonblindSharedPairCoexistenceEmptySixThree`.  Branch A of heavy-atom deflation
-is now a FINITE problem, not a differential one.  The next action is to ground
-the primitive `(5,3)` tie classification already latent in the sharp `(5,2)`
-three-class sources and write its `(2,2,1)` normal form locally.  Feed that
-normal form into the two new kernel consumers: all eight deflated dominators
-must satisfy `finiteDeflationRho >= 1`, and all ten erased-atom triples must
-fail `finiteDeflationMixedGap.PosDef`, together with transformed heaviness and
-strict pair minors.  Falsify the resulting seven-parameter system globally.
-The reported scan says its only escape is the corner `t -> 1` with one base
-weight tending to zero; prove the compact interior first, then blow up that
-single corner.  Do not return to compensated fixed-weight slopes: the kernel
-counterexample closes that door.
+is now a FINITE problem, not a differential one, and the class partition is
+kernel-reduced to `(2,2,1)`.  The next action is the coordinate delta: choose
+the two pair classes and singleton, use `(2 l_A-1)T_A=1` and the cross-class
+zero pair gaps to write the rank-two class Gram, then use the landed identity
+`chartGapOfDesign_sharpDual_eq_sharpDesign` to obtain the sharp `(5,3)` chart.
+Do this in the class-adapted `3+2` basis (two within-class difference vectors
+plus three class means); a raw symbolic `5x5` inversion expands uselessly.
+The expected result is rational in the two class totals and two within-pair
+weight splits after harmless row-switching.  Feed that chart into the kernel
+finite consumers: all eight deflated dominators require
+`finiteDeflationRho >= 1`, and all ten erased-atom triples must fail
+`finiteDeflationMixedGap.PosDef`.  Reproduce the seven-parameter scan locally,
+prove compact-interior emptiness, then blow up its sole observed corner
+`t -> 1` with one base weight tending to zero.  Do not return to compensated
+fixed-weight slopes: the kernel counterexample closes that door.
 
 For the interior, use the new kernel erased dichotomy.  Branch A reduces to a
 primitive `(5,3)` tie and should carry the full KKT-cone collision exactly;

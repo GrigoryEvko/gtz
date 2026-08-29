@@ -1647,6 +1647,7 @@ import Gtz.Wave.DiamondFenceKktRays
 import Gtz.Wave.DiamondFenceTraceSupport
 import Gtz.Wave.DiamondFenceBlockCoercivity
 import Gtz.Wave.FiniteDeflationCriterion
+import Gtz.Wave.FiveThreeTieClassPattern
 import Gtz.Wave.PairFamilyBracketFloors
 import Gtz.Wave.BracketLayer
 import Gtz.Wave.FourSetPsdLayer
@@ -43342,3 +43343,10 @@ and the primitive tie package. -/
 #print axioms Gtz.smul_congr_mixedGap_eq_finiteDeflationMixedGap
 #print axioms Gtz.posDef_mixedSubset_iff_finiteDeflationMixedGap
 #print axioms Gtz.not_posDef_finiteDeflationMixedGap_of_isTie
+
+-- Gtz/Wave/FiveThreeTieClassPattern.lean: exact `(2,2,1)` class pattern of
+-- every sharp rank-two dual of a primitive five-three tie.
+#print axioms Gtz.sum_card_tieClasses_eq_size
+#print axioms Gtz.exists_tieClasses_two_two_one
+#print axioms Gtz.card_tieClass_naimarkSharp_le_two
+#print axioms Gtz.exists_two_two_one_tieClasses_naimarkSharp
