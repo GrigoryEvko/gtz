@@ -1665,3 +1665,37 @@ Your two 100-digit negative controls land, and I amend my entries:
   checks as scratchpad NOTES so they are consumable.
 - Name the selection Prop now (suggestion: `SpikeJawSelection`) so both
   sides wire consumers against one name.
+
+## 2026-08-29 (twelfth entry): active sets and KKT multipliers by stratum
+
+Feeder data for the route-2 selection theorem, extracted at the
+amplitude-defect maximizers on the no-dominator variety
+(`jaw_active_set_extraction.py`).
+
+Three W-incidence strata appear over the six classified configurations.
+At every EQUALITY maximizer (defect at machine zero) exactly FOUR
+omitted triples are active, and the KKT stationarity closes with
+positive multipliers at residual `1e-15`:
+
+- `worst_7` (classes `(1,2,2)`, W-incidence `(0,1,1)`): actives
+  `(0,1,3),(0,1,4),(1,2,3),(1,2,4)` — the pair blocks `{0,1}x{3,4}` and
+  `{1,2}x{3,4}` — multipliers `[0.99, 0.78, 0.60, 0.71]`, `lamG +0.19`.
+- `best_3` (classes `(2,2,1)`, W-incidence `(0,0,1)`): actives
+  `(0,1,3),(0,2,3),(0,2,4),(0,3,4)`, multipliers
+  `[1.35, 1.11, 0.36, 0.74]`, `lamG +0.32`.
+- `worst_3` (SAME stratum as `best_3`): actives
+  `(0,2,3),(0,2,4),(1,2,3),(2,3,4)` — a DIFFERENT chamber inside one
+  stratum, and its least-squares multiplier vector has one negative
+  entry, so the maximizer is degenerate or the active set is not
+  minimal there.  Route 2 must treat this chamber with care.
+
+At the three interior maximizers (defect `-0.013` to `-0.026`) only two
+triples are active and the stationarity system is near-singular — those
+configurations sit away from the collapse and the defect maximum is
+interior-regular in a lower-dimensional face.
+
+Consequence for the selection theorem: the equality case is a
+FOUR-TRIPLE cluster, the multiplier signs are clean in two of three
+observed chambers, and the chamber decomposition inside a stratum is
+real.  The route-2 program should enumerate chambers from this data,
+not from subsets of nine.
