@@ -1702,6 +1702,7 @@ import Gtz.Wave.SelectionStratumBudget
 import Gtz.Wave.SelectionMirrorReduction
 import Gtz.Wave.SelectionShiftedChart
 import Gtz.Wave.SelectionCurveClosed
+import Gtz.Wave.SelectionSecondStratumCurves
 import Gtz.Wave.SelectionLineRectangle
 import Gtz.Wave.SelectionShiftedFinish
 import Gtz.Wave.SelectionStratumSemantic
@@ -43952,3 +43953,12 @@ and the primitive tie package. -/
 #print axioms Gtz.selectionMomentRatio_to_meanRatio
 #print axioms Gtz.exists_selectionMomentScale
 #print axioms Gtz.exists_twoWeight_readingSplit
+
+-- Gtz/Wave/SelectionSecondStratumCurves.lean: the two binding curves of
+-- the second selection stratum.  The double-root cap identity cancels the
+-- gamma data and reduces to the merge-branch inequality; the line-floor
+-- curve factors through the feasibility factor.
+#print axioms Gtz.secondStratum_doubleRoot_cap_identity
+#print axioms Gtz.secondStratum_doubleRoot_bound
+#print axioms Gtz.secondStratum_lineFloor_factorization
+#print axioms Gtz.secondStratum_lineFloor_bound

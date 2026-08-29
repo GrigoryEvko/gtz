@@ -7515,3 +7515,7 @@ import Gtz.Wave.SelectionClassOrientation
 -- Extraction of positive square-root excesses, the canonical class-moment
 -- scale, and the unique two-weight split/contrast coordinates.
 import Gtz.Wave.SelectionChartExtraction
+-- The curves of the second selection stratum: the double-root cap identity
+-- (the gamma data cancels, the bound is the merge-branch inequality) and
+-- the line-floor factorization (the feasibility factor carries the sign).
+import Gtz.Wave.SelectionSecondStratumCurves
