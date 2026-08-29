@@ -1762,6 +1762,7 @@ import Gtz.Wave.SpikeFaceHalfShareExclusion
 import Gtz.Quantitative.PositiveBalanceFiniteWedge
 import Gtz.Wave.ErasedTripleAdjugateResolution
 import Gtz.Wave.SpikeProductMultiplierProbability
+import Gtz.Wave.ComplementAdmissiblePair
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -44401,3 +44402,15 @@ and the primitive tie package. -/
 #print axioms Gtz.productSpikeMultiplier_probability
 #print axioms Gtz.weightedResolutionSlopeAverage_eq
 #print axioms Gtz.weightedResolutionSlopeAverage_pos_of_cost_lt_share
+
+-- Gtz/Wave/ComplementAdmissiblePair.lean: rank-two projection of every
+-- normalized five-atom complement yields a strictly positive original pair
+-- minor; its graph has no one-vertex cover and contains a matching or triangle.
+#print axioms Gtz.normalizedBase_pair_quadForm
+#print axioms Gtz.planeStrictPair_of_normalizedBase_shadow_dominates
+#print axioms Gtz.exists_pair_away_pairGapMinor_pos_of_axisFrame
+#print axioms Gtz.exists_pair_away_pairGapMinor_pos
+#print axioms Gtz.exists_pairGapMinor_pos_avoiding
+#print axioms Gtz.not_exists_pairGapMinorPositive_vertexCover
+#print axioms Gtz.matching_or_triangle_of_edge_avoiding_every_vertex_six
+#print axioms Gtz.exists_pairGapMinorPositive_matching_or_triangle

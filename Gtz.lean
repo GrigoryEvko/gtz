@@ -7684,3 +7684,7 @@ import Gtz.Wave.ErasedTripleAdjugateResolution
 -- The individual weight-product KKT coefficients are a strict probability
 -- distribution; product cost below the share gives positive mean slope.
 import Gtz.Wave.SpikeProductMultiplierProbability
+-- Every prescribed atom has a strictly admissible pair in its five-label
+-- complement; globally the positive-minor graph contains a matching or a
+-- triangle and is never covered by one vertex.
+import Gtz.Wave.ComplementAdmissiblePair

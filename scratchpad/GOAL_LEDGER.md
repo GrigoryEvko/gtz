@@ -3703,3 +3703,69 @@ and force a small explicit weight pattern.  In parallel, the finite spike
 wedge now lacks only the individual finite-cost/Taylor dictionary.  Interior
 branch B and `PairMinorPositiveSixThree` remain open; the final cell is not yet
 proved.
+
+## 2026-08-30 (sixty-first entry): every five-atom complement has a positive pair
+
+`Gtz/Wave/ComplementAdmissiblePair.lean`, full
+`lake build Gtz Gtz.Audit` green at 10,499 jobs.  All eight pins show exactly
+`[propext, Classical.choice, Quot.sound]`.
+
+- [K] `normalizedBase_pair_quadForm` and
+  `planeStrictPair_of_normalizedBase_shadow_dominates` are the exact bridge.
+  Erase `e`, scale the other five atoms by `sqrt(1-t_e)`, and project them to
+  the plane perpendicular to `g_e`.  The normalized plane shadow is a genuine
+  `(5,2)` design.  If a shadow pair dominates weakly, then
+
+      |x|^2 <= (1-t_e) ((g_i.x)^2 + (g_j.x)^2)
+
+  on the perpendicular plane.  Since `0 < 1-t_e < 1`, the corresponding
+  original pair is STRICT on that plane.
+- [K] `exists_pair_away_pairGapMinor_pos_of_axisFrame` applies
+  `gtz_rank_two 5` to that exact shadow.  Plane strictness makes the original
+  rank-three pair-gap determinant negative; the landed identity
+  `det(pair gap) = -pairGapMinor` makes its original pair minor positive.
+- [K] `exists_pair_away_pairGapMinor_pos` removes the axis representation,
+  including the zero-atom case.  The headline is unconditional:
+
+      for every D : WeightedDesign 6 3 and every e,
+      there are distinct i,j != e with pairGapMinor(g_i,g_j) > 0.
+
+  This strictly supersedes the weight-union alternative of entry sixty: the
+  positive branch always occurs, though the quantitative margin can vanish at
+  the rank-two boundary.
+- [K] `exists_pairGapMinor_pos_avoiding` is the original-label interface, and
+  `not_exists_pairGapMinorPositive_vertexCover` says the positive-minor graph
+  of any `(6,3)` design is never covered by one vertex.
+- [K] `matching_or_triangle_of_edge_avoiding_every_vertex_six` is the exact
+  graph spend: a symmetric six-vertex relation with an edge avoiding every
+  vertex contains either two disjoint edges or a triangle.  Therefore
+  `exists_pairGapMinorPositive_matching_or_triangle` proves that EVERY
+  weighted `(6,3)` design carries either two disjoint positive-minor pairs or
+  three pairwise positive-minor atoms.
+
+Falsification and the closed door:
+
+- [M, refuted] The tempting averaged statement “the total complementary
+  off-diagonal pair-minor budget is positive” is false.  A full Parseval
+  sample has complement budget `-0.4824913741...` while still carrying a
+  positive complement edge of minor `392.925...`.  Selection, not averaging,
+  is essential.
+- [M] 120,000 random Parseval designs found no complement without a positive
+  pair; the worst sampled complement maximum was `+0.64879`.
+- [M] A 256-start differentiable Stiefel/simplex optimization pushed the
+  maximum complementary minor down only to `+0.0017635`.  The minimizing
+  sequence had erased share `0.9999999` and erased weight `1.31e-4`, matching
+  the proof: strictness is exactly the positive normalization gain
+  `1-(1-t_e)=t_e`, and can collapse only on the zero-weight/rank-two boundary.
+
+This is real progress on the global pair-family lane: existence is now local
+to EVERY complement, and the positive graph has a forced matching/triangle
+shape.  It does not prove `PairMinorPositiveSixThree`, which asks positivity of
+all fifteen pairs at a primitive tie.
+
+Next action: spend the matching/triangle dichotomy at a primitive tie.  In the
+triangle branch, combine the three positive pair minors with the tie sign law
+and bracket trichotomy; in the matching branch, apply sharp complement
+transport to the two disjoint positive edges.  Falsify first whether either
+branch alone forces a generic dominator.  The finite spike Taylor dictionary,
+interior branch B, and the remaining nonpositive pair edges stay open.
