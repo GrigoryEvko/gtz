@@ -44360,3 +44360,5 @@ and the primitive tie package. -/
 -- Gtz/Wave/SpikeFaceHalfShareExclusion.lean: the merge-closed compact limit
 -- excludes every floored spike sequence whose share remains at most one half.
 #print axioms Gtz.false_of_floored_spikeFace_of_pairMinorPositive_of_share_le_half
+#print axioms Gtz.eventually_spikeShare_gt_half_of_pairMinorPositive
+#print axioms Gtz.exists_second_light_of_spike_of_pairMinorPositive_of_share_le_half

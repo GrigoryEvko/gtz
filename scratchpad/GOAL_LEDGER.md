@@ -3492,7 +3492,13 @@ pin shows exactly `[propext, Classical.choice, Quot.sound]`.
   the strict pair family, there is no floored sequence of primitive `(6,3)`
   ties with vanishing spike weight, unbounded spike leverage, and spike share
   at most one half.  This is a direct compactness exclusion, not a named
-  asymptotic residual.
+  asymptotic residual.  Two unconditional consumers sharpen it:
+  `eventually_spikeShare_gt_half_of_pairMinorPositive` says every floored
+  spike sequence eventually has share above one half; and
+  `exists_second_light_of_spike_of_pairMinorPositive_of_share_le_half` says a
+  spike whose share stays at most one half forces some OTHER atom below every
+  prescribed positive weight scale.  The single-spike face therefore feeds
+  the two-light-atom recursion explicitly.
 - [K] `finiteDeflationDominator_member_clearedCap_of_isTie`: at an actual
   `(6,3)` tie, every member of every weak deflated dominator automatically
   satisfies the exact finite repaired-inverse cap.  It consumes only the tie,
