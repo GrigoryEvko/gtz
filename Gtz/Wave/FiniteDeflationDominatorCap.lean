@@ -171,4 +171,57 @@ theorem not_posDef_finiteDeflationMixedGap_erase_member_iff_clearedCap
     have hcap' := hcap
     simpa only [base, scale] using (not_lt_of_ge hcap' hmul)
 
+/-- **EVERY MEMBER OF A DEFLATED DOMINATOR CARRIES THE FINITE CAP.**
+
+At an actual `(6,3)` tie, deleting any member from any weakly dominating
+deflated triple produces a refused mixed triple upstairs.  The exact iff above
+therefore supplies its cleared repaired-inverse cap, simultaneously for all
+three members.  No enemy, coexistence pattern, or open family hypothesis is
+used. -/
+theorem finiteDeflationDominator_member_clearedCap_of_isTie
+    (design : WeightedDesign 6 3) (htie : IsTie design) (dropped : Fin 6)
+    (congruence : Matrix (Fin 3) (Fin 3) ℝ) (hunit : IsUnit congruence.det)
+    (hslack : (0 : ℝ) < 1 - design.weight dropped)
+    (hcongruence : congruenceᵀ
+      * (1 - design.weight dropped • atomMatrix (design.atom dropped))
+      * congruence = 1)
+    {dominator : Finset (Fin 5)} (hcard : dominator.card = 3)
+    (hdom : (subsetSum
+      (deflatedDesign design dropped congruence hslack hcongruence) dominator - 1).PosSemidef)
+    {member : Fin 5} (hmember : member ∈ dominator) :
+    1 + (1 - design.weight dropped) *
+          (deflatedDroppedAtom design dropped congruence ⬝ᵥ
+            ((finiteDeflationDominatorBase
+              (deflatedDesign design dropped congruence hslack hcongruence)
+              dominator (design.weight dropped))⁻¹ *ᵥ
+                deflatedDroppedAtom design dropped congruence))
+      ≤ (1 + (1 - design.weight dropped) *
+            (deflatedDroppedAtom design dropped congruence ⬝ᵥ
+              ((finiteDeflationDominatorBase
+                (deflatedDesign design dropped congruence hslack hcongruence)
+                dominator (design.weight dropped))⁻¹ *ᵥ
+                  deflatedDroppedAtom design dropped congruence)))
+          * ((deflatedDesign design dropped congruence hslack hcongruence).atom member
+              ⬝ᵥ ((finiteDeflationDominatorBase
+                (deflatedDesign design dropped congruence hslack hcongruence)
+                dominator (design.weight dropped))⁻¹ *ᵥ
+                  (deflatedDesign design dropped congruence hslack hcongruence).atom member))
+        - (1 - design.weight dropped) *
+            ((deflatedDesign design dropped congruence hslack hcongruence).atom member
+              ⬝ᵥ ((finiteDeflationDominatorBase
+                (deflatedDesign design dropped congruence hslack hcongruence)
+                dominator (design.weight dropped))⁻¹ *ᵥ
+                  deflatedDroppedAtom design dropped congruence)) ^ 2 := by
+  have hweightPos : 0 < design.weight dropped := design.weight_pos dropped
+  have hweightLt : design.weight dropped < 1 := by linarith
+  have heraseCard : (dominator.erase member).card = 2 := by
+    rw [Finset.card_erase_of_mem hmember, hcard]
+  have hnot := not_posDef_finiteDeflationMixedGap_of_isTie
+    design htie dropped congruence hunit hslack hcongruence
+      (dominator.erase member) heraseCard
+  exact (not_posDef_finiteDeflationMixedGap_erase_member_iff_clearedCap
+    (deflatedDesign design dropped congruence hslack hcongruence)
+    hmember hweightPos hweightLt (deflatedDroppedAtom design dropped congruence)
+    hdom).mp hnot
+
 end Gtz

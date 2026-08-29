@@ -81,7 +81,7 @@ theorem exists_spikeFace_limit_momentMargin
           ∃ a b gg betaMemberSign gammaMemberSign betaClassSign gammaClassSign k : ℝ,
             0 < a ∧ 0 < b ∧ 0 < gg
               ∧ k^2/2 < σlim-1/2) := by
-  obtain ⟨φ, g, t, dlim, σlim, hφ, hg, ht, hd, hdunit, hσmem, hfloorLim,
+  obtain ⟨φ, g, t, dlim, σlim, hφ, hg, ht, hd, hdunit, _hσlim, hσmem, hfloorLim,
       hsumBase, hpars, htieShadow⟩ :=
     exists_spikeFace_limit_shadow_isTie D e hlevNonneg hlev hunit hatom htie
       hlight hw₀ hfloor

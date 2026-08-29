@@ -1,15 +1,16 @@
 /-
-# The floored spike-face limit, reduced to the merge obstruction
+# The floored spike-face limit, including the merge face
 
 Under the global strict pair family, every finite primitive tie supplies its
 distinct determinant refusals before the limit is taken.  Compactness gives a
-raw defect limit with a tie shadow, and the exhaustive class-pattern assembly
-forces the limit share above one half whenever the raw limit atoms remain
-primitive.  Thus merge is the only qualitative limit obstruction on a floored
-spike face.
+raw defect limit with a tie shadow.  Primitive raw limits fire the positive
+five-atom boundary certificate.  Nonprimitive limits merge exactly to four
+raw atoms; the determinant refusals survive as positive-weight barycenters,
+and the four-jaw fires there.  Hence every floored limit has share above one
+half.
 -/
 import Gtz.Wave.SpikeFaceDistinctRefusal
-import Gtz.Wave.SelectionDefectPatternAssembly
+import Gtz.Wave.SelectionDefectMergeClosure
 import Gtz.Wave.SpikeFaceMomentMargin
 
 set_option autoImplicit false
@@ -19,8 +20,7 @@ namespace Gtz
 
 open Matrix Filter Topology
 
-/-- **A FLOORED PRIMITIVE STRICT-PAIR TIE LIMIT HAS SHARE ABOVE ONE HALF
-UNLESS ITS BASE ATOMS MERGE.** -/
+/-- **A FLOORED PRIMITIVE STRICT-PAIR TIE LIMIT HAS SHARE ABOVE ONE HALF.** -/
 theorem exists_spikeFace_limit_share_gt_half_of_pairMinorPositive
     (D : ℕ → WeightedDesign 6 3) (e : Fin 6)
     {spikeLev : ℕ → ℝ} (hlevNonneg : ∀ n, 0 ≤ spikeLev n)
@@ -38,16 +38,15 @@ theorem exists_spikeFace_limit_share_gt_half_of_pairMinorPositive
       ∧ (∀ i, i ≠ e → Tendsto (fun n => (D (φ n)).atom i) atTop (𝓝 (g i)))
       ∧ (∀ i, Tendsto (fun n => (D (φ n)).weight i) atTop (𝓝 (t i)))
       ∧ Tendsto (d ∘ φ) atTop (𝓝 frame.axis)
+      ∧ Tendsto (fun n => (D (φ n)).weight e * spikeLev (φ n))
+          atTop (nhds σlim)
       ∧ σlim ∈ Set.Icc (0 : ℝ) 1
       ∧ (∀ j : Fin 5, w₀ ≤ t (e.succAbove j))
       ∧ (∑ j : Fin 5, t (e.succAbove j) = 1)
       ∧ (∑ j : Fin 5, t (e.succAbove j) • atomMatrix (g (e.succAbove j))
           = 1 - σlim • atomMatrix frame.axis)
-      ∧ ((∀ (keptLabel dropLabel : Fin 5) (ratio : ℝ),
-            keptLabel ≠ dropLabel →
-            g (e.succAbove dropLabel) ≠ ratio • g (e.succAbove keptLabel)) →
-          1/2 < σlim) := by
-  obtain ⟨φ, g, t, dlim, σlim, hφ, hg, ht, hd, hdunit, hσmem,
+      ∧ 1/2 < σlim := by
+  obtain ⟨φ, g, t, dlim, σlim, hφ, hg, ht, hd, hdunit, hσlim, hσmem,
       hfloorLim, hsumBase, hpars, htieShadow⟩ :=
     exists_spikeFace_limit_shadow_isTie D e hlevNonneg hlev hunit hatom htie
       hlight hw₀ hfloor
@@ -62,13 +61,12 @@ theorem exists_spikeFace_limit_share_gt_half_of_pairMinorPositive
   have hrefusal : DistinctTripleRefusal (fun j : Fin 5 => g (e.succAbove j)) :=
     distinctTripleRefusal_of_tendsto_primitive_ties
       D e φ hg htie hprimitive hpair
-  refine ⟨φ, g, t, frame, σlim, hφ, hg, ht, ?_, hσmem, hfloorLim,
+  refine ⟨φ, g, t, frame, σlim, hφ, hg, ht, ?_, hσlim, hσmem, hfloorLim,
     hsumBase, hparsFrame, ?_⟩
   · rw [haxis]
     exact hd
-  · intro hlimitPrimitive
-    exact selectionDefect_share_gt_half_by_classPattern
+  · exact selectionDefect_share_gt_half_without_primitivity
       (fun j => g (e.succAbove j)) (fun j => t (e.succAbove j)) frame σlim
-      hpos hsumBase hparsFrame hlimitPrimitive hshadowTie hrefusal
+      hpos hsumBase hparsFrame hshadowTie hrefusal
 
 end Gtz

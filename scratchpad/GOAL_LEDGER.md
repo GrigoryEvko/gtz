@@ -3454,3 +3454,69 @@ The next actions are therefore:
 
 The final goal is not closed.  Interior branch B and the global pair family
 remain open, as does the quantitative finite-weight wedge.
+
+## 2026-08-30 (fifty-seventh entry): the qualitative merge face is closed
+
+The proposed `FourRawDefectShareGtHalf` residual of entry fifty-six is now a
+theorem, and it is composed through the compactness lane.  Full
+`lake build Gtz Gtz.Audit` is green at 10,495 jobs; every new and strengthened
+pin shows exactly `[propext, Classical.choice, Quot.sound]`.
+
+- [K] `Gtz/Wave/SelectionFourClassData.lean`:
+  `exists_tieClass_card_two_four`,
+  `exists_two_singleton_tieClasses_of_card_two_four`, and
+  `exists_one_two_one_tieClassPermutation`.  Every four-atom rank-two tie has
+  exactly the canonical `(alpha)(beta beta)(gamma)` class pattern.  This is a
+  size-four theorem from the three-class classification, not a chart
+  assumption.
+- [K] `Gtz/Wave/SelectionFourRawDefect.lean`:
+  `fourRawDefect_share_gt_half`.  A positive four-atom raw defect object with
+  an `IsTie` plane shadow and four nonpositive distinct triple determinants
+  has `1/2 < sigma`, with NO raw primitivity.  The proof extracts the full
+  class orientation, the one-dimensional axis-moment scale, and the actual
+  two-weight contrast, transports the three required determinants to the
+  scalar four-jaw, and reads the share from defect Parseval.
+- [K] `Gtz/Wave/SelectionDefectMergeClosure.lean`:
+  `selectionDefect_share_gt_half_without_primitivity`.  Primitive five-atom
+  raw faces use the existing exhaustive capstone.  Nonprimitive faces merge
+  one proportional pair; moment, tie shadow, and every distinct refusal
+  survive, and the four-atom theorem fires.  **Raw primitivity is removed
+  completely from the qualitative boundary theorem.**
+- [K, strengthened] `exists_spikeFace_limit_shadow_isTie` now exposes the
+  actual convergence of the spike shares along its subsequence.  The stronger
+  `exists_spikeFace_limit_share_gt_half_of_pairMinorPositive` returns
+  `1/2 < sigma_lim` outright; the former implication from limit primitivity is
+  gone.
+- [K] `Gtz/Wave/SpikeFaceHalfShareExclusion.lean`:
+  `false_of_floored_spikeFace_of_pairMinorPositive_of_share_le_half`.  Under
+  the strict pair family, there is no floored sequence of primitive `(6,3)`
+  ties with vanishing spike weight, unbounded spike leverage, and spike share
+  at most one half.  This is a direct compactness exclusion, not a named
+  asymptotic residual.
+- [K] `finiteDeflationDominator_member_clearedCap_of_isTie`: at an actual
+  `(6,3)` tie, every member of every weak deflated dominator automatically
+  satisfies the exact finite repaired-inverse cap.  It consumes only the tie,
+  the deflation data, and weak domination; no enemy or open family occurs.
+
+Nonvacuity/falsification:
+
+- [exact computation] The four-atom capstone has the explicit algebraic
+  fixture with weights `(1/3,1/6,1/6,1/3)`, axis `e_3`, plane representatives
+  `A=(sqrt 2,0)`, `B=(1/sqrt 2,sqrt(3/2))`,
+  `G=(1/sqrt 2,-sqrt(3/2))`, and beta heights
+  `(+1/sqrt 2,-1/sqrt 2)`.  Its raw moment is exactly
+  `diag(1,1,1/6)`, hence `sigma=5/6`; its four triple determinants are
+  `(0,-4,-4,0)`, and its shadow has the `(1,2,1)` tie pattern.  The theorem's
+  hypotheses are therefore consistent and its conclusion is nonvacuous.
+- [M] The full scalar four-jaw scan of entry fifty-six remains the
+  falsification evidence; the exact semantic proof now removes all floating
+  dependence from the conclusion.
+
+The next boundary residual is no longer merge or class-pattern selection.  It
+is purely quantitative: instantiate
+`exists_uniform_oneSided_coercivity_of_positive_balance` on the compact
+classified family, obtain uniform Taylor remainders for the individual finite
+refusals, and prove the value-function wedge.  On the interior shared-pair
+branch, the next falsification target is
+`HalfWeightErasedStrictSharedPairCurrencyCapSixThree`, now supplied with all
+three exact per-member dominator caps.  The global pair family remains open.

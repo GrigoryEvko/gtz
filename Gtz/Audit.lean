@@ -1755,6 +1755,10 @@ import Gtz.Wave.SelectionFourJaw
 import Gtz.Wave.SelectionMergeEquality
 import Gtz.Quantitative.PositiveBalanceCoercivity
 import Gtz.Wave.FiniteDeflationDominatorCap
+import Gtz.Wave.SelectionFourClassData
+import Gtz.Wave.SelectionFourRawDefect
+import Gtz.Wave.SelectionDefectMergeClosure
+import Gtz.Wave.SpikeFaceHalfShareExclusion
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -44333,3 +44337,26 @@ and the primitive tie package. -/
 -- weak deflated dominator is exactly one cleared repaired-inverse cap.
 #print axioms Gtz.finiteDeflationMixedGap_erase_eq_dominatorBase_add_sub
 #print axioms Gtz.not_posDef_finiteDeflationMixedGap_erase_member_iff_clearedCap
+#print axioms Gtz.finiteDeflationDominator_member_clearedCap_of_isTie
+
+-- Gtz/Wave/SelectionFourClassData.lean: a four-atom rank-two tie has class
+-- pattern `(1,2,1)` and admits the fixed canonical permutation.
+#print axioms Gtz.exists_tieClass_card_two_four
+#print axioms Gtz.exists_two_singleton_tieClasses_of_card_two_four
+#print axioms Gtz.exists_one_two_one_tieClassPermutation
+
+-- Gtz/Wave/SelectionFourRawDefect.lean: generic raw cross moment, exact
+-- two-weight chart, the repeated-representative Gram helper, and the semantic
+-- four-jaw share theorem.
+#print axioms Gtz.defectParseval_rawPlaneShadow_cross
+#print axioms Gtz.exists_twoWeight_readingSplit_with_weights
+#print axioms Gtz.selectionShadowGram_of_representatives
+#print axioms Gtz.fourRawDefect_share_gt_half
+
+-- Gtz/Wave/SelectionDefectMergeClosure.lean: the positive five-atom raw
+-- boundary has share above one half even when its full atoms are nonprimitive.
+#print axioms Gtz.selectionDefect_share_gt_half_without_primitivity
+
+-- Gtz/Wave/SpikeFaceHalfShareExclusion.lean: the merge-closed compact limit
+-- excludes every floored spike sequence whose share remains at most one half.
+#print axioms Gtz.false_of_floored_spikeFace_of_pairMinorPositive_of_share_le_half

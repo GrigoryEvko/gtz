@@ -60,6 +60,8 @@ theorem exists_spikeFace_limit_shadow_isTie
       ∧ (∀ i, i ≠ e → Tendsto (fun n => (D (φ n)).atom i) atTop (𝓝 (g i)))
       ∧ (∀ i, Tendsto (fun n => (D (φ n)).weight i) atTop (𝓝 (t i)))
       ∧ Tendsto (d ∘ φ) atTop (𝓝 dlim) ∧ dlim ⬝ᵥ dlim = 1
+      ∧ Tendsto (fun n => (D (φ n)).weight e * spikeLev (φ n))
+          atTop (nhds σlim)
       ∧ σlim ∈ Set.Icc (0 : ℝ) 1
       ∧ (∀ j : Fin 5, w₀ ≤ t (e.succAbove j))
       ∧ (∑ j : Fin 5, t (e.succAbove j) = 1)
@@ -91,8 +93,9 @@ theorem exists_spikeFace_limit_shadow_isTie
     rw [← sum_erase_eq_sum_succAbove (fun i => t i • atomMatrix (g i)) e]
     exact defectParseval_of_tendsto (fun n => D (φ n)) e (fun n => hlevNonneg (φ n))
       (fun n => hatom (φ n)) hg ht hd hσlim
-  refine ⟨φ, g, t, dlim, σlim, hφ, hg, ht, hd, hdunit, hσmem,
+  refine ⟨φ, g, t, dlim, σlim, hφ, hg, ht, hd, hdunit, ?_, hσmem,
     fun j => hfloorLim _ (Fin.succAbove_ne e j), hsumBase, hpars, ?_⟩
+  · simpa [Function.comp_def] using hσlim
   intro frame haxis hpos hsum hparsFrame
   refine isTie_of_perpRefusals (fun j => g (e.succAbove j)) frame _ (fun _ => rfl) ?_
   intro j k hjk

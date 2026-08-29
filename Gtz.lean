@@ -7661,3 +7661,16 @@ import Gtz.Quantitative.PositiveBalanceCoercivity
 -- Exact finite cap through a weak deflated dominator, obtained by one
 -- rank-one update and one rank-one downdate with cleared denominators.
 import Gtz.Wave.FiniteDeflationDominatorCap
+-- Four-atom tie shadows have the forced `(1,2,1)` class pattern and a
+-- canonical label order.
+import Gtz.Wave.SelectionFourClassData
+-- Semantic four-atom raw-defect capstone: the four distinct refusals and the
+-- tie shadow force the spike share above one half without primitivity.
+import Gtz.Wave.SelectionFourRawDefect
+-- Primitive five-atom raw limits use the existing capstone; nonprimitive
+-- ones merge to the four-atom capstone, so the qualitative merge face closes.
+import Gtz.Wave.SelectionDefectMergeClosure
+-- The merge-closed limit exposes convergence of the spike share and excludes
+-- every floored primitive-tie spike sequence whose share stays at most one
+-- half.
+import Gtz.Wave.SpikeFaceHalfShareExclusion
