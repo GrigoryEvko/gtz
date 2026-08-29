@@ -1351,3 +1351,34 @@ split collapses block sums to `mu_AB t_i / T_A`, and the class law
 `T = (2e+1)^{-1}` gives the per-atom force `t_i Lambda g_i`; the
 annihilation then follows the landed class-force route).
 Script: `k2_refined_relax.py`.
+
+## 2026-08-29 (third entry): K2 lives on the full no-dominator variety
+
+Two falsifications and one exact structure, all at fixed classified
+downstairs data with the readings free.
+
+- W-weakness has one clean aggregate form: in the plane-plus-defect split,
+  `G(s) = sum_W s_i^2 - w(s)^T (P_W - I)^{-1} w(s) = 1`, verified to
+  1e-6 at the true readings of every saved point.  On `null(L)` the form
+  `G` is singular with signature `(+,0,-)`.
+- The W-slice with positive defect mass does NOT close K2: the maximum of
+  `F` runs to `sigma -> 0` and reaches 2.4-2.8, and at the maximizer other
+  triples strictly dominate (margins up to +0.98).  The boundary wall is
+  the SAME dominator-cap cluster as the interior wall.
+- On the FULL no-dominator variety (all nine other triples held
+  non-dominating), the supremum of `F` is EXACTLY 1.00000, attained where
+  two to four more triples become weak at the same time.  The first-order
+  fence is exact, with a strictly positive margin on the open stratum and
+  zero margin only at deeper degenerations.
+
+At the `worst_7` maximizer the active set contains the enemy `(0,1,4)`
+itself, so the coexistence's strict-enemy requirement excludes that
+degeneration.  At the `best_3` maximizer the active set is
+`(0,1,3),(0,2,3),(0,2,4),(0,3,4)` and the enemy stays strict, so enemy
+strictness alone does not excuse every equality point.  THE NAMED
+QUESTION: classify the `F = 1` configurations of the variety and match
+each against the coexistence requirements (strict enemy, primitivity,
+required non-dominators).  If each is excluded, the spike-face fence
+closes strictly on the physical set.  If one survives, it names the
+second-order residual.  Scripts: `k2_pencil_test.py`, `k2_wslice_opt.py`,
+`k2_fullvariety_opt.py`.
