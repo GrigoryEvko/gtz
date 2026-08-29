@@ -240,6 +240,16 @@ primitive `(6,3)` tie.
   three-variable tensor theorem to give a uniform value floor of `23` on the
   whole cube.  Standalone compile and full 10,344-job gate are green; all four
   pins show exactly `[propext, Classical.choice, Quot.sound]`.
+- [K] `Gtz/Wave/FiniteDeflationSymmetricWeld*.lean`: the detached Bernstein
+  table is welded to one explicit power-basis polynomial.  Seventeen
+  separately compiled middle conversions and seven outer conversions prove
+  `symmetricLargeEndpointBernsteinValue_eq_core`; consequently
+  `symmetricLargeEndpointCore_pos` gives strict positivity of that core on
+  `[0,1]^3`.  Splitting the conversions keeps the 1,071-coefficient replay
+  within bounded memory.  Full gate green at 10,363 jobs; every new pin has
+  only `[propext, Classical.choice, Quot.sound]` (the lookup equalities need
+  only `propext`).  The semantic weld to the original rational rho/cap
+  formulas is not claimed here.
 - [K] `Gtz/Wave/FiveThreeTieClassPattern.lean`: the sharp rank-two dual of
   every primitive `(5,3)` tie has class pattern exactly `(2,2,1)`.
   `card_tieClass_naimarkSharp_le_two` wraps the landed complementary-triple
@@ -728,9 +738,11 @@ primitive `(6,3)` tie.
   three-variable Bernstein grid has 1,071 coefficients: zero negative, zero
   zero, with smallest coefficient
   `153060174627039/6553600000000 > 23`.  This is an exact rational
-  computation; its finite coefficient table and uniform function floor are
-  now kernel above.  The remaining [H] step is the algebraic identity between
-  that Bernstein value and the denominator-cleared squared-residual core.
+  computation; its finite coefficient table, uniform function floor, and
+  equality with the explicit power-basis core are now kernel above.  The
+  remaining [H] step is the semantic factor identity between that explicit
+  core and the denominator-cleared squared residual built from the original
+  rational endpoint base, coefficient, and radicand.
   The small-regime squared residual is not uniformly positive because its
   rational base is often already positive; it must use the kernel disjunction
   above rather than unconditional squaring.
@@ -867,11 +879,12 @@ strict inserted-pair floor.  Clear the positive denominators at `Q=B`; each
 selected residue is a rational base plus one positive square-root term.
 The cross-free base is explicitly false, so use
 `base_add_mul_sqrt_pos_iff`: either discharge its positive-base branch or prove
-the squared residual.  The symmetric large endpoint's 1,071 coefficients and
-uniform Bernstein floor are now kernel.  Land the algebraic weld identifying
-the denominator-cleared squared core at `A=x/2`, `B=x*r/20` with the certified
-Bernstein value times its explicit positive prefactor; `ring`/finite-sum
-normalization is the remaining task, not another sign search.  Then extend the
+the squared residual.  The symmetric large endpoint's 1,071 coefficients,
+uniform Bernstein floor, and Bernstein-to-power weld are now kernel.  Define
+the semantic rational endpoint base, square-root coefficient, and radicand in
+Lean, clear their proved-positive denominators, and land the remaining factor
+identity expressing their squared residual as
+`symmetricLargeEndpointCore` times explicit positive prefactors.  Then extend the
 endpoint calculation to asymmetric splits using the deterministic sign
 selector.  The small endpoint must retain the base-positive/squared
 disjunction.  Once the shared endpoint and trivial axis endpoints land, the
