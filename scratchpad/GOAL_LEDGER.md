@@ -1417,3 +1417,21 @@ general exclusion at the equality stratum is the enlarged Farkas system
 over all approach directions — the same stratified-descent shape as the
 interior deflation program, with dimension dropping at each level.
 Script: `k2_equality_stratum.py`.
+
+## 2026-08-29 (fifth entry): the open stratum is two scalar claims
+
+With the kernel identity `cost = 1 - sigma + 2 * amplitude`
+(`SpikeProductMultiplierIdentity`) the open-stratum positivity is exactly
+`A < sigma - 1/2`.  Measured over the eight saved attaining points: the
+ratio `A / (sigma - 1/2)` is between 0 and 0.509 (maximum at the
+adversarial point, `A = 0.0188` against margin `0.0369`), and `A` is
+exactly zero at some strata.  The open stratum therefore rests on two
+named scalar claims on the physical variety:
+
+- (S1) `sigma > 1/2` — measured minimum 0.537
+- (S2) `A < sigma - 1/2` — measured factor-two margin.
+
+The amplitude `A` is quadratic in the three class read-sums alone, which
+the cross-Parseval law pins to the Cramer ray.  The kills of the equality
+stratum (triple activation, `posDef_smul_sub_one_of_weak` landed) and
+these two scalars are now the complete spike-face program.
