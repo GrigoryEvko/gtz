@@ -7487,3 +7487,12 @@ import Gtz.Wave.SelectionStratumBudget
 -- floor at the merged reading, and the deviation sign force the
 -- certificate form below one, with equality at the active floor.
 import Gtz.Wave.SelectionMergeBranch
+-- The mirror reduction: the alpha-gamma-gamma refusal caps the gamma
+-- variance by the mirrored variance law, the one-of-each line is a
+-- symmetric bilinear form of the two deviations, and the whole stratum
+-- reduces to one moment-combination cap.
+import Gtz.Wave.SelectionMirrorReduction
+-- The shifted chart: the one-of-each line is a product cap, the variance
+-- law is the universal constant -(k^2+1)/2, and the mirror refusal floors
+-- the gamma product by the same constant.
+import Gtz.Wave.SelectionShiftedChart

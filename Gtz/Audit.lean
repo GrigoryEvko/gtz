@@ -1699,6 +1699,8 @@ import Gtz.Wave.SameClassReadingGap
 import Gtz.Wave.DiamondSplitObstruction
 import Gtz.Wave.ClassifiedRefusalShapes
 import Gtz.Wave.SelectionStratumBudget
+import Gtz.Wave.SelectionMirrorReduction
+import Gtz.Wave.SelectionShiftedChart
 import Gtz.Wave.SelectionMergeBranch
 import Gtz.Wave.TwoByTwoTransportationEndpoints
 import Gtz.Wave.ClassPairProductTransportation
@@ -43883,3 +43885,17 @@ and the primitive tie package. -/
 -- exact factorization with both factors nonnegative on the feasible
 -- interval.  Equality holds exactly at the active floor.
 #print axioms Gtz.stratum_merge_branch_bound
+
+-- Gtz/Wave/SelectionMirrorReduction.lean: the mirror cap, the symmetric
+-- line, and the one-inequality reduction of the selection stratum.
+#print axioms Gtz.stratum_mirror_cap
+#print axioms Gtz.stratumLineDet_symmetric_of_excessLaw
+#print axioms Gtz.stratum_oneInequality_reduction
+
+-- Gtz/Wave/SelectionShiftedChart.lean: the shifted chart of the selection
+-- stratum.  The line is a product cap, the shifted variance law is the
+-- universal constant -(k^2+1)/2, and the mirror cap floors the shifted
+-- gamma product by the same constant.
+#print axioms Gtz.stratum_line_product_form
+#print axioms Gtz.stratum_variance_shifted
+#print axioms Gtz.stratum_mirror_shifted
