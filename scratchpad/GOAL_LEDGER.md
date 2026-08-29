@@ -397,6 +397,17 @@ primitive `(6,3)` tie.
   family exactly and decide it by hand, then glue with a floored-interior
   certificate.  The finite-leverage resolution perturbs the tight
   compressions at order `1/l`, which is why every finite scan is negative.
+- [M] The spike face closes at first order with margin `0.72`
+  (`targetA_spike_face.py`): at the attained boundary point the eight tight
+  compressions have gradient rank six in the chart parameters, and a
+  nonnegative multiplier annihilates every chart tangent with an `eps`-slope
+  sum of `+0.717` along the exact finite-leverage resolution.  A tie needs
+  every compression nonpositive, so no bounded-velocity family of
+  finite-leverage refuters converges to this boundary point.  The
+  annihilating cone is two-dimensional, as at the diamond fence.  Remaining:
+  the same certificate over the whole attaining subfamily of the classified
+  base, and the mechanization by the diamond-fence pattern (canonical frame,
+  exact rays, static obstruction).
 - [K] `Gtz/Wave/SharedPairEnemyBudgets.lean`: the pair-complement row itself
   was already kernel as `weighted_tripleGapDet_pairCompl`.  The new consumers
   define its nonnegative debt and prove that an enemy's weighted determinant
