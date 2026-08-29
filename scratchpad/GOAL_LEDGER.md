@@ -1735,3 +1735,33 @@ target in pure invariants `F = 6A + 2V <= 1`, and `F = 0.963740`
 matching at the attaining point.  The moment gauge is fixed by the
 orientation law with one global sign, and the chart covers both
 measured moment-sign gauges through the sign of the contrast.
+
+## 2026-08-29 (fourteenth entry): the stratum proof engine is assembled
+
+Four exact laws now hold on the `(alpha)(beta beta)(gamma gamma)`
+stratum, three kernel and one verified to six decimals at the attaining
+point AND the equality maximizer:
+
+- VARIANCE LAW (kernel, `stratum_variance_law`): W-weakness gives
+  `2 r1 (1-r1) dl^2 = k^2(1+8b^2) + 4bk m + 1` with `m := (2r1-1) dl`,
+  so `V_beta = T2 [k^2(1+8b^2) + 4bk m + 1] / 2` exactly.
+- MEAN RECIPROCITY (kernel, `stratum_mean_reciprocity`):
+  `a^2 P(-kg) = g^2 d_W` IDENTICALLY, so at a weak W the both-beta
+  parabola has a root exactly at the gamma mean
+  (`bothBeta_root_at_gammaMean`, the tooth of the jaw).  The other root
+  is `x+ = g [k(1+6b^2) + 2bm] / (1+2b^2)`, and every gamma spread must
+  jump the interval between the mean and `x+`.
+- GAP PRODUCT (verified): `V_gamma = T3 (s3 - mu)(mu - s4)` — the
+  weighted mean pins the split, and the variance is the product of the
+  two gaps around the mean.
+- BUDGET IDENTITY (verified, slack equals `1 - F` to six decimals at
+  both points): `F <= 1` on this stratum is EXACTLY
+
+      2 V_gamma + 4 b k T2 m  <=  T2 [ 2 b^2 - (14 b^2 + 4) k^2 ].
+
+The selection theorem for the stratum is now: the refusal geometry caps
+`V_gamma` (the tooth forces the jump past `x+`, the one-of-each lines
+cap the far readings) and caps `m` from above, inside the budget.  At
+the equality maximizer `V_gamma = 0` (the merge) and `m` sits exactly
+at its cap.  The remaining work is the two caps — both now questions
+about explicit lines and one parabola with known coefficients.
