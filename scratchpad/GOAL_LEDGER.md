@@ -230,6 +230,16 @@ primitive `(6,3)` tie.
   `bernstein_coeff_pos_three`.  Standalone compile and full 10,343-job gate
   are green; all four pins show exactly
   `[propext, Classical.choice, Quot.sound]`.
+- [K] `Gtz/Wave/FiniteDeflationSymmetricBernstein.lean`: the measured
+  symmetric large-endpoint certificate is now a kernel object.  The exact
+  `17 x 9 x 7` rational table is stored as `23 + slack` with
+  `slack : NNRat`, so coefficient nonnegativity is structural rather than an
+  external decision.  `symmetricLargeEndpointBernsteinData_ge_twentyThree`
+  certifies every one of the 1,071 entries, and
+  `twentyThree_le_symmetricLargeEndpointBernsteinValue` applies the landed
+  three-variable tensor theorem to give a uniform value floor of `23` on the
+  whole cube.  Standalone compile and full 10,344-job gate are green; all four
+  pins show exactly `[propext, Classical.choice, Quot.sound]`.
 - [K] `Gtz/Wave/FiveThreeTieClassPattern.lean`: the sharp rank-two dual of
   every primitive `(5,3)` tie has class pattern exactly `(2,2,1)`.
   `card_tieClass_naimarkSharp_le_two` wraps the landed complementary-triple
@@ -718,7 +728,9 @@ primitive `(6,3)` tie.
   three-variable Bernstein grid has 1,071 coefficients: zero negative, zero
   zero, with smallest coefficient
   `153060174627039/6553600000000 > 23`.  This is an exact rational
-  computation, but its finite coefficient table is not yet replayed in Lean.
+  computation; its finite coefficient table and uniform function floor are
+  now kernel above.  The remaining [H] step is the algebraic identity between
+  that Bernstein value and the denominator-cleared squared-residual core.
   The small-regime squared residual is not uniformly positive because its
   rational base is often already positive; it must use the kernel disjunction
   above rather than unconditional squaring.
@@ -855,15 +867,17 @@ strict inserted-pair floor.  Clear the positive denominators at `Q=B`; each
 selected residue is a rational base plus one positive square-root term.
 The cross-free base is explicitly false, so use
 `base_add_mul_sqrt_pos_iff`: either discharge its positive-base branch or prove
-the squared residual.  For the symmetric large endpoint, replay the measured
-1,071 positive Bernstein coefficients through
-`bernstein_coeff_pos_three`; this closes that whole collar subcase.  Then
-extend the endpoint calculation to asymmetric splits, using the deterministic
-sign selector rather than an average.  The small endpoint must retain the
-base-positive/squared disjunction.  Once the shared endpoint and trivial axis
-endpoints land, the chord consumers close the finite Branch-A collar.  The
-remaining compact interior has `A>=1/2` or `B>=A/10`.  Do not return to fixed
-averages, cross deletion, or compensated slopes.
+the squared residual.  The symmetric large endpoint's 1,071 coefficients and
+uniform Bernstein floor are now kernel.  Land the algebraic weld identifying
+the denominator-cleared squared core at `A=x/2`, `B=x*r/20` with the certified
+Bernstein value times its explicit positive prefactor; `ring`/finite-sum
+normalization is the remaining task, not another sign search.  Then extend the
+endpoint calculation to asymmetric splits using the deterministic sign
+selector.  The small endpoint must retain the base-positive/squared
+disjunction.  Once the shared endpoint and trivial axis endpoints land, the
+chord consumers close the finite Branch-A collar.  The remaining compact
+interior has `A>=1/2` or `B>=A/10`.  Do not return to fixed averages, cross
+deletion, or compensated slopes.
 
 For the interior, use the new kernel erased dichotomy.  Branch A reduces to a
 primitive `(5,3)` tie and should carry the full KKT-cone collision exactly;

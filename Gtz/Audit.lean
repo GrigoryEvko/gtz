@@ -1654,6 +1654,7 @@ import Gtz.Wave.FiniteDeflationZeroClassBoundary
 import Gtz.Wave.FiniteDeflationZeroClassCollar
 import Gtz.Wave.FiniteDeflationCollarDirection
 import Gtz.Wave.FiniteDeflationCollarRadical
+import Gtz.Wave.FiniteDeflationSymmetricBernstein
 import Gtz.Wave.PairFamilyBracketFloors
 import Gtz.Wave.BracketLayer
 import Gtz.Wave.FourSetPsdLayer
@@ -43409,3 +43410,10 @@ and the primitive tie package. -/
 #print axioms Gtz.base_add_mul_sqrt_pos_of_sq_lt
 #print axioms Gtz.bernstein_coeff_floor_three
 #print axioms Gtz.bernstein_coeff_pos_three
+
+-- Gtz/Wave/FiniteDeflationSymmetricBernstein.lean: exact finite replay of all
+-- 1,071 symmetric large-endpoint Bernstein coefficients.
+#print axioms Gtz.symmetricLargeEndpointBernsteinData_ge_twentyThree
+#print axioms Gtz.symmetricLargeEndpointBernsteinCoeff_ge_twentyThree
+#print axioms Gtz.twentyThree_le_symmetricLargeEndpointBernsteinValue
+#print axioms Gtz.symmetricLargeEndpointBernsteinValue_pos

@@ -7370,3 +7370,6 @@ import Gtz.Wave.FiniteDeflationCollarDirection
 -- Safe radical squaring at `Q = B` and the missing three-variable Bernstein
 -- tensor bridge for the finite endpoint certificate.
 import Gtz.Wave.FiniteDeflationCollarRadical
+-- Exact 17×9×7 Bernstein coefficient replay for the symmetric large endpoint;
+-- its tensor value is uniformly at least 23 on the collar cube.
+import Gtz.Wave.FiniteDeflationSymmetricBernstein
