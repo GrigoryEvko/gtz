@@ -44362,3 +44362,5 @@ and the primitive tie package. -/
 #print axioms Gtz.false_of_floored_spikeFace_of_pairMinorPositive_of_share_le_half
 #print axioms Gtz.eventually_spikeShare_gt_half_of_pairMinorPositive
 #print axioms Gtz.exists_second_light_of_spike_of_pairMinorPositive_of_share_le_half
+#print axioms Gtz.exists_eventually_half_add_lt_spikeShare_of_pairMinorPositive
+#print axioms Gtz.exists_second_light_of_spikeShare_tendsto_half

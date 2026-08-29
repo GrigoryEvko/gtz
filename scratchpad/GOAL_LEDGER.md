@@ -3526,3 +3526,38 @@ refusals, and prove the value-function wedge.  On the interior shared-pair
 branch, the next falsification target is
 `HalfWeightErasedStrictSharedPairCurrencyCapSixThree`, now supplied with all
 three exact per-member dominator caps.  The global pair family remains open.
+
+## 2026-08-30 (fifty-eighth entry): the single-spike face has a sequence-level modulus
+
+`Gtz/Wave/SpikeFaceHalfShareExclusion.lean`, full gate 10,495; both new pins
+show exactly `[propext, Classical.choice, Quot.sound]`.
+
+- [K] `exists_eventually_half_add_lt_spikeShare_of_pairMinorPositive`: for
+  every ONE floored primitive-tie spike sequence under the strict pair family,
+  there is a fixed `margin > 0` such that eventually
+
+      `1/2 + margin <= weight_e * leverage_e`.
+
+  This is stronger than eventual strictness.  The proof is a diagonal
+  compactness argument: without a margin, extract points below
+  `1/2 + 1/(n+1)`; the merge-closed limit theorem gives a further subsequence
+  converging strictly above one half, while the upper bounds converge to one
+  half.
+- [K] `exists_second_light_of_spikeShare_tendsto_half`: if the spike share
+  itself tends to one half, then for every positive weight scale some OTHER
+  atom falls below that scale.  A hypothetical floor would supply the fixed
+  margin above, contradicting convergence.  This is the exact two-light-atom
+  recursion statement at the vanishing-margin face.
+
+Search result: `TwoVanishedRigidBottomDominationSixThree` is NOT open.  Its
+full consumer `twoVanishedRigidBottomDomination_holds` and the endpoint-gauge
+assembly `balancedStratumSelection_six_holds` are already kernel.  The next
+delta is therefore not to reprove the two-zero algebra, but to connect the
+new sequence-level second-light limit to the finite sensitivity wedge (or to
+the endpoint gauge when its stress hypotheses are present).
+
+The qualitative single-spike atlas is now complete under
+`PairMinorPositiveSixThree`: merge, `(3,1,1)`, and half-share degenerations all
+have kernel consumers.  Remaining boundary work is the finite Taylor/value-
+function comparison; interior branch B and the global pair family remain
+open.
