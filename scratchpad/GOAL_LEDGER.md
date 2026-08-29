@@ -3325,6 +3325,29 @@ lower-size recursion data.  The quantitative near-merge stability, floored
 sensitivity bound, zero-weight recursion, interior branch B, and global pair
 family remain open.
 
+## 2026-08-29 (fifty-fifth entry): raw merge commutes with tie-shadow descent
+
+`Gtz/Wave/SelectionDefectRawMergeShadow.lean`, full gate 10,486; all four
+pins show exactly `[propext, Classical.choice, Quot.sound]`.
+
+- [K] `defectParseval_rawPlaneShadow` introduces the size-generic raw plane
+  shadow required after the label count drops from five to four.
+- [K] `selectionRawShadow_smul` and
+  `selectionRawShadow_mergedRawAtom_eq`: projecting after raw full-atom merge
+  agrees pointwise with merging the original five-atom shadow design.
+- [K] `exists_mergedRawDefect_shadow_isTie`: the four-atom raw defect object
+  of entry fifty-four has a shadow equal to `mergedParallelDesign` of the
+  original tie shadow.  Since `GtzWeighted 4 2` is the landed rank-two cell,
+  `isTie_mergedParallelDesign` makes this four-atom shadow an exact tie.
+
+The merge obstruction is therefore converted into a lower-size raw defect
+tie with positive weights, the same share and defect moment, and a classified
+four-atom shadow.  Remaining on this face is the axis/split obstruction: prove
+that a finite primitive six-atom tie cannot approach a nonprimitive limit
+whose exact merge is this four-atom object.  Quantitative near-merge stability,
+the floored sensitivity bound, zero-weight recursion, interior branch B, and
+the global pair family remain open.
+
 ## 2026-08-29 (fifty-fourth entry): the merged raw defect has a four-atom tie shadow
 
 `Gtz/Wave/SelectionDefectRawMergeShadow.lean`, full gate 10,486; all four
