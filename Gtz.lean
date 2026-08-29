@@ -7630,3 +7630,6 @@ import Gtz.Wave.SpikeFaceMomentMargin
 -- no extra hypothesis.  The pair criterion then turns it into the
 -- determinant sign, so the limit refusal follows from the pair family.
 import Gtz.Wave.SpikeFaceTripleRefusal
+-- The stronger distinct-refusal transport: apply the finite primitive-tie
+-- sign law before taking the limit, so zero limiting pair minors cause no gap.
+import Gtz.Wave.SpikeFaceDistinctRefusal

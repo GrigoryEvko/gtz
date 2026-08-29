@@ -1726,6 +1726,7 @@ import Gtz.Wave.SelectionDefectShadowTie
 import Gtz.Wave.DefectBoundaryVacuity
 import Gtz.Wave.SpikeFaceMomentMargin
 import Gtz.Wave.SpikeFaceTripleRefusal
+import Gtz.Wave.SpikeFaceDistinctRefusal
 import Gtz.Wave.SelectionDefectPatternAssembly
 import Gtz.Wave.SpikeRefusalLimit
 import Gtz.Wave.SpikeFaceExtraction
@@ -44266,3 +44267,10 @@ and the primitive tie package. -/
 #print axioms Gtz.continuous_tripleGram
 #print axioms Gtz.not_posDef_tripleGram_of_tendsto
 #print axioms Gtz.distinctTripleRefusal_of_limit_pairFamily
+
+-- Gtz/Wave/SpikeFaceDistinctRefusal.lean: tripleGapDet is continuous, and
+-- the finite primitive strict-pair tie sign law survives a convergent
+-- subsequence even when strict limit minors degenerate to zero.
+#print axioms Gtz.continuous_tripleGapDet
+#print axioms Gtz.tendsto_tripleGapDet
+#print axioms Gtz.distinctTripleRefusal_of_tendsto_primitive_ties

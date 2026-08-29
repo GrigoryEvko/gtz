@@ -3247,3 +3247,30 @@ residual are the same question on this face.
 Two hypotheses remain at the join: primitivity of the limit base, and the
 exclusion of a parallel limit shadow triple.  Interior branch B and the
 global pair family remain open.
+
+## 2026-08-29 (fifty-first entry): finite strict-pair refusals survive degeneration
+
+`Gtz/Wave/SpikeFaceDistinctRefusal.lean`, full gate 10,483; all three pins
+show exactly `[propext, Classical.choice, Quot.sound]`.
+
+Scope correction to entry fifty: `distinctTripleRefusal_of_limit_pairFamily`
+is correct, but assumes strict heaviness and strict pair minors already at the
+limit.  Finite strict positivity need not remain strict under convergence, so
+that theorem alone did not transport `PairMinorPositiveSixThree` through a
+degenerate face.
+
+- [K] `continuous_tripleGapDet` and `tendsto_tripleGapDet`: the determinant is
+  the continuous determinant of the continuous triple Gram gap.
+- [K] `distinctTripleRefusal_of_tendsto_primitive_ties`: if every finite
+  design is a primitive `(6,3)` tie and the global
+  `PairMinorPositiveSixThree` holds, the finite tie sign law first gives every
+  distinct base determinant `<= 0`; direct polynomial continuity then gives
+  `DistinctTripleRefusal` on any convergent base subsequence.  No strict
+  heaviness or pair-minor hypothesis is required at the limit.
+
+This is the actual producer needed by the repaired positive-boundary
+capstones, including pair-minor-zero limit points.  Together with the
+exhaustive class-pattern assembly, the only remaining qualitative limit
+hypothesis is raw primitivity; its failure is exactly the merge layer.  The
+quantitative finite-weight sensitivity bound and merge/zero-weight recursion
+remain open.  Interior branch B and the global pair family remain open.
