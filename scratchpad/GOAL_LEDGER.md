@@ -2151,3 +2151,30 @@ deviation with the far side capped by the lines through the larger
 shifted beta deviation, and the fold must land every configuration on
 the merge slice or on a refusal boundary.  The chamber pairing of the
 lines is the one genuinely new feature relative to the first stratum.
+
+## 2026-08-29 (twenty-second entry): the off-merge fold, fully specified
+
+The corrected line direction: each one-of-each line FLOORS a gamma
+deviation, `delta_j >= L := 2kg - 2bgc/u'_max`, with `u'_max` the
+larger shifted beta deviation.  The W quadratic PINS the in-W gamma
+deviation `delta_3` given `(k, u1', u2')` (two branches).  The
+remaining freedom is `delta_4`, and the two sign cases fold:
+
+- CASE P (`delta_3 > 0 > delta_4`, feasible only when
+  `u'_max < bc/k`): `dF/d delta_4 = -2 T3 delta_3 < 0`, so `delta_4`
+  folds DOWN to the line floor `L`.  Remaining: a two-variable
+  optimization in `(u1', u2')` at fixed `k`, with the alpha-beta-beta
+  root-sign interval and the beta-beta-gamma-2 parabola as the binding
+  candidates — exactly the observed active pattern.
+- CASE N (`delta_3 < 0 < delta_4`): `dF/d delta_4 > 0`, and the
+  alpha-gamma-gamma mirror caps it: `delta_4 <= 2kg + c/v3` with
+  `v3 = 2kg - delta_3`.  This is stratum (a)'s fold with the roles
+  turned: mirror cap on the positive side, line floor on the negative
+  side, W pinning the third coordinate.
+
+Both cases end in explicit two-to-three-variable factorization
+problems of the kind that closed stratum (a) on first attempt.  The
+merge slice (`delta_3 = 0`) is the kernel merge branch.  This is the
+complete executable specification of the second stratum's closure; the
+engine, the charts, and the expected equality faces (the merge and the
+split collapses) are all known.
