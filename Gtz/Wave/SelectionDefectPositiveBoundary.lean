@@ -4,12 +4,13 @@
 This module composes the extraction stack into one statement about an actual
 raw five-atom defect object.  If its genuine plane shadow is a classified
 rank-two tie, all five raw weights are positive, the full raw atoms are
-primitive, and all triple gap determinants are nonpositive, then the canonical
+primitive, and all distinct-label triple gap determinants are nonpositive, then the canonical
 product amplitude is strictly below the spike share margin.  The zero-moment
 case is included: there the two doubled-class refusals and the reciprocal
 class-weight sum give the strict margin directly.
 -/
 import Gtz.Wave.SelectionAxisSignSymmetry
+import Gtz.Wave.DefectBoundaryVacuity
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -54,8 +55,7 @@ theorem exists_selectionDefect_momentMargin
     (hclassCap : ∀ pivot : Fin 5,
       (tieClass (selectionDefectShadowDesign atom weight frame sigma
         hweightPos hweightSum hparseval) pivot).card ≤ 2)
-    (hrefusal : ∀ first second third : Fin 5,
-      tripleGapDet (atom first) (atom second) (atom third) ≤ 0) :
+    (hrefusal : DistinctTripleRefusal atom) :
     ∃ relabel : Equiv.Perm (Fin 5),
       ∃ a b g betaMemberSign gammaMemberSign betaClassSign gammaClassSign k : ℝ,
         0 < a ∧ 0 < b ∧ 0 < g
@@ -216,24 +216,32 @@ theorem exists_selectionDefect_momentMargin
     betaMemberSign gammaMemberSign betaClassSign gammaClassSign
     a b g k dl et r1 r3 hbetaMemberSq hgammaMemberSq
     hbetaClassSq hgammaClassSq hgram hreading
+  have hrelabelNe : ∀ {first second : Fin 5}, first ≠ second →
+      relabel first ≠ relabel second := fun hne => relabel.injective.ne hne
   have hbetaChart : selectionStratumTripleDet a b g k dl et r1 r3 0 1 2 ≤ 0 := by
     rw [← htransport 0 1 2]
     exact hrefusal (relabel 0) (relabel 1) (relabel 2)
+      (hrelabelNe (by decide)) (hrelabelNe (by decide)) (hrelabelNe (by decide))
   have hgammaChart : selectionStratumTripleDet a b g k dl et r1 r3 0 3 4 ≤ 0 := by
     rw [← htransport 0 3 4]
     exact hrefusal (relabel 0) (relabel 3) (relabel 4)
+      (hrelabelNe (by decide)) (hrelabelNe (by decide)) (hrelabelNe (by decide))
   have h11Chart : selectionStratumTripleDet a b g k dl et r1 r3 0 1 3 ≤ 0 := by
     rw [← htransport 0 1 3]
     exact hrefusal (relabel 0) (relabel 1) (relabel 3)
+      (hrelabelNe (by decide)) (hrelabelNe (by decide)) (hrelabelNe (by decide))
   have h12Chart : selectionStratumTripleDet a b g k dl et r1 r3 0 1 4 ≤ 0 := by
     rw [← htransport 0 1 4]
     exact hrefusal (relabel 0) (relabel 1) (relabel 4)
+      (hrelabelNe (by decide)) (hrelabelNe (by decide)) (hrelabelNe (by decide))
   have h21Chart : selectionStratumTripleDet a b g k dl et r1 r3 0 2 3 ≤ 0 := by
     rw [← htransport 0 2 3]
     exact hrefusal (relabel 0) (relabel 2) (relabel 3)
+      (hrelabelNe (by decide)) (hrelabelNe (by decide)) (hrelabelNe (by decide))
   have h22Chart : selectionStratumTripleDet a b g k dl et r1 r3 0 2 4 ≤ 0 := by
     rw [← htransport 0 2 4]
     exact hrefusal (relabel 0) (relabel 2) (relabel 4)
+      (hrelabelNe (by decide)) (hrelabelNe (by decide)) (hrelabelNe (by decide))
   have hcertificate := selectionStratum_sixJaw_certificate_lt_one_all_k
     ha hb hg hdl het hr1zero hr1one hr3zero hr3one hexcess
     hbetaChart hgammaChart h11Chart h12Chart h21Chart h22Chart

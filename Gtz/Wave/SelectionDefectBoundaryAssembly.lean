@@ -37,8 +37,7 @@ theorem exists_selectionDefect_momentMargin_of_perpRefusals
             = firstSign • selectionRawShadow atom frame pivot →
         selectionRawShadow atom frame second
             = secondSign • selectionRawShadow atom frame pivot → False)
-    (hrefusal : ∀ first second third : Fin 5,
-      tripleGapDet (atom first) (atom second) (atom third) ≤ 0) :
+    (hrefusal : DistinctTripleRefusal atom) :
     ∃ relabel : Equiv.Perm (Fin 5),
       ∃ a b g betaMemberSign gammaMemberSign betaClassSign gammaClassSign k : ℝ,
         0 < a ∧ 0 < b ∧ 0 < g

@@ -4,10 +4,11 @@
 This module composes the class permutation, canonical rank-two geometry,
 defect moments, primitive reading separation, determinant transport, and the
 strict three-point jaw.  Its conclusion concerns an actual raw five-atom
-defect object: a three-member shadow class and all raw triple refusals force
+defect object: a three-member shadow class and all distinct-label raw triple refusals force
 the intrinsic `(3,1,1)` certificate strictly below one.
 -/
 import Gtz.Wave.SelectionThreeOneOneDeterminantTransport
+import Gtz.Wave.DefectBoundaryVacuity
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -26,6 +27,70 @@ noncomputable def threeOneOneRawCertificate
       * (threeOneOneAlphaShiftedValue atom frame relabel
           alphaOneSign alphaTwoSign a k index-2*a*k)^2)/(2*a^2+1)
 
+noncomputable def threeOneOneRawAlphaEnergy
+    (atom : Fin 5 → (Fin 3 → ℝ)) (weight : Fin 5 → ℝ) (frame : AxisFrame)
+    (relabel : Equiv.Perm (Fin 5)) : ℝ :=
+  ∑ index : Fin 3, weight (relabel (threeOneOneAlphaLabel index))
+    * (atom (relabel (threeOneOneAlphaLabel index)) ⬝ᵥ frame.axis)^2
+
+noncomputable def threeOneOneRawBetaEnergy
+    (atom : Fin 5 → (Fin 3 → ℝ)) (weight : Fin 5 → ℝ) (frame : AxisFrame)
+    (relabel : Equiv.Perm (Fin 5)) : ℝ :=
+  weight (relabel 3)*(atom (relabel 3) ⬝ᵥ frame.axis)^2
+
+noncomputable def threeOneOneRawGammaEnergy
+    (atom : Fin 5 → (Fin 3 → ℝ)) (weight : Fin 5 → ℝ) (frame : AxisFrame)
+    (relabel : Equiv.Perm (Fin 5)) : ℝ :=
+  weight (relabel 4)*(atom (relabel 4) ⬝ᵥ frame.axis)^2
+
+noncomputable def threeOneOneRawProductCost
+    (atom : Fin 5 → (Fin 3 → ℝ)) (weight : Fin 5 → ℝ) (frame : AxisFrame)
+    (relabel : Equiv.Perm (Fin 5))
+    (alphaOneSign alphaTwoSign betaClassSign gammaClassSign a b g : ℝ) : ℝ :=
+  spikeProductCrossCost
+    (threeOneOneRawAlphaEnergy atom weight frame relabel)
+    (threeOneOneRawBetaEnergy atom weight frame relabel)
+    (threeOneOneRawGammaEnergy atom weight frame relabel)
+    (weight (relabel 0)+weight (relabel 1)+weight (relabel 2))
+    (weight (relabel 3)) (weight (relabel 4))
+    (a^2) (b^2) (g^2) (a*b) (a*g) (-(b*g))
+    (threeOneOneRawAlphaMoment weight
+      (fun label => atom label ⬝ᵥ frame.axis) relabel alphaOneSign alphaTwoSign)
+    (threeOneOneRawBetaMoment weight
+      (fun label => atom label ⬝ᵥ frame.axis) relabel betaClassSign)
+    (threeOneOneRawGammaMoment weight
+      (fun label => atom label ⬝ᵥ frame.axis) relabel gammaClassSign)
+
+/-- Energy decomposition for a three-member first class and two singleton
+classes. -/
+theorem threeOneOne_axisEnergy_eq
+    {firstWeight secondWeight thirdWeight a b g k : ℝ}
+    (weight value : Fin 3 → ℝ)
+    (hweightSum : ∑ index, weight index = 1)
+    (hmean : ∑ index, weight index*value index = 2*a*k)
+    (hfirstClass : (2*a^2+1)*firstWeight = 1)
+    (hsecondClass : (2*b^2+1)*secondWeight = 1)
+    (hthirdClass : (2*g^2+1)*thirdWeight = 1)
+    (hclassSum : firstWeight+secondWeight+thirdWeight = 1) :
+    firstWeight*(∑ index, weight index*(value index-a*k)^2)
+        + secondWeight*(-(b*k))^2 + thirdWeight*(-(g*k))^2
+      = k^2 + firstWeight*(∑ index, weight index*(value index-2*a*k)^2) := by
+  have hmeanCoefficient :
+      firstWeight*a^2 + secondWeight*b^2 + thirdWeight*g^2 = 1 := by
+    nlinarith [hfirstClass, hsecondClass, hthirdClass, hclassSum]
+  have hshift :
+      ∑ index, weight index*(value index-a*k)^2
+        = (∑ index, weight index*(value index-2*a*k)^2) + (a*k)^2 := by
+    have hm := congrArg (fun scalar : ℝ => 2*a*k*scalar) hmean
+    have hw := congrArg (fun scalar : ℝ => 3*a^2*k^2*scalar) hweightSum
+    simp only [Fin.sum_univ_three] at hm hw ⊢
+    ring_nf at hm hw ⊢
+    nlinarith
+  rw [hshift]
+  have hc := congrArg (fun scalar : ℝ => k^2*scalar) hmeanCoefficient
+  ring_nf at hc ⊢
+  nlinarith
+
 /-- **THE POSITIVE RAW `(3,1,1)` FACE FIRES THE STRICT CERTIFICATE.** -/
 theorem exists_threeOneOneDefect_certificate_lt_one
     (atom : Fin 5 → (Fin 3 → ℝ)) (weight : Fin 5 → ℝ)
@@ -41,15 +106,18 @@ theorem exists_threeOneOneDefect_certificate_lt_one
     (pivot : Fin 5)
     (hclassCard : (tieClass (selectionDefectShadowDesign atom weight frame sigma
       hweightPos hweightSum hparseval) pivot).card = 3)
-    (hrefusal : ∀ first second third : Fin 5,
-      tripleGapDet (atom first) (atom second) (atom third) ≤ 0) :
+    (hrefusal : DistinctTripleRefusal atom) :
     ∃ relabel : Equiv.Perm (Fin 5),
       ∃ a b g alphaOneSign alphaTwoSign betaClassSign gammaClassSign k : ℝ,
         0 < a ∧ 0 < b ∧ 0 < g
           ∧ alphaOneSign^2 = 1 ∧ alphaTwoSign^2 = 1
           ∧ betaClassSign^2 = 1 ∧ gammaClassSign^2 = 1
           ∧ threeOneOneRawCertificate atom weight frame relabel
-              alphaOneSign alphaTwoSign a k < 1 := by
+              alphaOneSign alphaTwoSign a k < 1
+          ∧ k^2/2 < sigma-1/2
+          ∧ threeOneOneRawProductCost atom weight frame relabel
+              alphaOneSign alphaTwoSign betaClassSign gammaClassSign a b g
+                < sigma := by
   let shadow := selectionDefectShadowDesign atom weight frame sigma
     hweightPos hweightSum hparseval
   have hshadowHeavy := heavy_of_isTie shadow hshadowTie
@@ -206,25 +274,179 @@ theorem exists_threeOneOneDefect_certificate_lt_one
     alphaOneSign alphaTwoSign betaClassSign gammaClassSign a b g k value
     halphaOneSignSq halphaTwoSignSq hbetaClassSignSq hgammaClassSignSq
     hshadowGram hreading
+  have hAlphaLabelInjective : Function.Injective threeOneOneAlphaLabel := by
+    intro first second heq
+    apply Fin.ext
+    simpa [threeOneOneAlphaLabel] using congrArg Fin.val heq
+  have hAlphaNeThree : ∀ index : Fin 3,
+      threeOneOneAlphaLabel index ≠ (3 : Fin 5) := by
+    intro index heq
+    have hval := congrArg Fin.val heq
+    simp [threeOneOneAlphaLabel] at hval
+    omega
+  have hAlphaNeFour : ∀ index : Fin 3,
+      threeOneOneAlphaLabel index ≠ (4 : Fin 5) := by
+    intro index heq
+    have hval := congrArg Fin.val heq
+    simp [threeOneOneAlphaLabel] at hval
+    omega
+  have hrelabelNe : ∀ {first second : Fin 5}, first ≠ second →
+      relabel first ≠ relabel second := fun hne => relabel.injective.ne hne
   have hdoubled : ∀ first second, first ≠ second →
       threeOneOneTripleDet a b g k value
         (threeOneOneAlphaLabel first) (threeOneOneAlphaLabel second) 3 ≤ 0 := by
-    intro first second _hne
+    intro first second hne
     rw [← htransport (threeOneOneAlphaLabel first)
       (threeOneOneAlphaLabel second) 3]
     exact hrefusal _ _ _
+      (hrelabelNe (hAlphaLabelInjective.ne hne))
+      (hrelabelNe (hAlphaNeThree first))
+      (hrelabelNe (hAlphaNeThree second))
   have honeEach : ∀ index,
       threeOneOneTripleDet a b g k value
         (threeOneOneAlphaLabel index) 3 4 ≤ 0 := by
     intro index
     rw [← htransport (threeOneOneAlphaLabel index) 3 4]
     exact hrefusal _ _ _
+      (hrelabelNe (hAlphaNeThree index))
+      (hrelabelNe (hAlphaNeFour index))
+      (hrelabelNe (by decide))
   have hcertificate := threeOneOne_semantic_certificate_lt_one_all_k
     internalWeight value ha hb hg hinternalPos hinternalSum hmeanValue
     hvalueDistinct hdoubled honeEach
+  have hclassSum :
+      (weight (relabel 0)+weight (relabel 1)+weight (relabel 2))
+        + weight (relabel 3) + weight (relabel 4) = 1 := by
+    have h := threeOneOneClassWeights_sum_one shadow relabel
+    simpa [threeOneOneAlphaClassWeight, threeOneOneBetaClassWeight,
+      threeOneOneGammaClassWeight, shadow] using h
+  have hreadingSq : ∀ index : Fin 5,
+      (atom (relabel index) ⬝ᵥ frame.axis)^2
+        = (threeOneOneReading a b g k value index)^2 := by
+    intro index
+    have hsign := threeOneOneRawOrientationSign_sq
+      halphaOneSignSq halphaTwoSignSq hbetaClassSignSq hgammaClassSignSq index
+    have hsquare := congrArg (fun scalar : ℝ => scalar^2) (hreading index)
+    simpa only [mul_pow, hsign, one_mul] using hsquare
+  have hAlphaLabelZero : threeOneOneAlphaLabel 0 = (0 : Fin 5) := by rfl
+  have hAlphaLabelOne : threeOneOneAlphaLabel 1 = (1 : Fin 5) := by rfl
+  have hAlphaLabelTwo : threeOneOneAlphaLabel 2 = (2 : Fin 5) := by rfl
+  have hclassEnergyChart :
+      threeOneOneRawAlphaEnergy atom weight frame relabel
+          + threeOneOneRawBetaEnergy atom weight frame relabel
+          + threeOneOneRawGammaEnergy atom weight frame relabel
+        = (weight (relabel 0)+weight (relabel 1)+weight (relabel 2))
+            * (∑ index, internalWeight index*(value index-a*k)^2)
+          + weight (relabel 3)*(-(b*k))^2
+          + weight (relabel 4)*(-(g*k))^2 := by
+    rw [threeOneOneRawAlphaEnergy, threeOneOneRawBetaEnergy,
+      threeOneOneRawGammaEnergy, Fin.sum_univ_three]
+    rw [hAlphaLabelZero, hAlphaLabelOne, hAlphaLabelTwo,
+      hreadingSq 0, hreadingSq 1, hreadingSq 2, hreadingSq 3, hreadingSq 4]
+    simp [threeOneOneReading]
+    dsimp [internalWeight, threeOneOneAlphaInternalWeight]
+    simp only [Fin.sum_univ_three]
+    rw [hAlphaLabelZero, hAlphaLabelOne, hAlphaLabelTwo]
+    field_simp [ne_of_gt hAlphaWeightPos]
+  have hclassEnergy :
+      threeOneOneRawAlphaEnergy atom weight frame relabel
+          + threeOneOneRawBetaEnergy atom weight frame relabel
+          + threeOneOneRawGammaEnergy atom weight frame relabel = 1-sigma := by
+    have hraw := defectParseval_axisEnergy atom weight frame.axisAxis sigma hparseval
+    have hrelabel : ∑ index : Fin 5,
+        weight (relabel index)*(atom (relabel index) ⬝ᵥ frame.axis)^2
+          = 1-sigma := by
+      calc
+        _ = ∑ label : Fin 5, weight label*(atom label ⬝ᵥ frame.axis)^2 :=
+          Equiv.sum_comp relabel
+            (fun label => weight label*(atom label ⬝ᵥ frame.axis)^2)
+        _ = 1-sigma := hraw
+    simpa [threeOneOneRawAlphaEnergy, threeOneOneRawBetaEnergy,
+      threeOneOneRawGammaEnergy, Fin.sum_univ_three,
+      threeOneOneAlphaLabel, Fin.sum_univ_five, add_assoc] using hrelabel
+  have haxisEnergy := threeOneOne_axisEnergy_eq internalWeight value
+    hinternalSum hmeanValue hclassAlpha hclassBeta hclassGamma hclassSum
+  let variance : ℝ := ∑ index, internalWeight index*(value index-2*a*k)^2
+  have henergyShort : k^2
+      + (weight (relabel 0)+weight (relabel 1)+weight (relabel 2))*variance
+        = 1-sigma := by
+    calc
+      _ = (weight (relabel 0)+weight (relabel 1)+weight (relabel 2))
+            * (∑ index, internalWeight index*(value index-a*k)^2)
+          + weight (relabel 3)*(-(b*k))^2
+          + weight (relabel 4)*(-(g*k))^2 := by
+            simpa [variance] using haxisEnergy.symm
+      _ = threeOneOneRawAlphaEnergy atom weight frame relabel
+          + threeOneOneRawBetaEnergy atom weight frame relabel
+          + threeOneOneRawGammaEnergy atom weight frame relabel :=
+            hclassEnergyChart.symm
+      _ = 1-sigma := hclassEnergy
+  have hdenom : 0 < 2*a^2+1 := by positivity
+  have hAlphaWeightEq :
+      weight (relabel 0)+weight (relabel 1)+weight (relabel 2)
+        = 1/(2*a^2+1) := by
+    rw [eq_div_iff (ne_of_gt hdenom)]
+    calc
+      (weight (relabel 0)+weight (relabel 1)+weight (relabel 2))*(2*a^2+1)
+          = (2*a^2+1)
+              *(weight (relabel 0)+weight (relabel 1)+weight (relabel 2)) := by ring
+      _ = 1 := hclassAlpha
+  have hcertificateShort :
+      3*k^2
+        + 2*(weight (relabel 0)+weight (relabel 1)+weight (relabel 2))*variance
+          < 1 := by
+    rw [hAlphaWeightEq]
+    simpa [variance, div_eq_mul_inv, mul_assoc, mul_left_comm, mul_comm]
+      using hcertificate
+  have hmargin : k^2/2 < sigma-1/2 := by
+    linarith
+  have hAlphaCleared := (div_eq_iff (ne_of_gt hAlphaWeightPos)).mp hmeanAlpha
+  have hBetaCleared := (div_eq_iff (ne_of_gt hBetaWeightPos)).mp hmeanBeta
+  have hGammaCleared := (div_eq_iff (ne_of_gt hGammaWeightPos)).mp hmeanGamma
+  have hmomentAlphaBeta :
+      threeOneOneRawAlphaMoment weight
+          (fun label => atom label ⬝ᵥ frame.axis) relabel
+          alphaOneSign alphaTwoSign
+        * threeOneOneRawBetaMoment weight
+          (fun label => atom label ⬝ᵥ frame.axis) relabel betaClassSign
+      = -2*(k^2/2)
+          *(weight (relabel 0)+weight (relabel 1)+weight (relabel 2))
+          * weight (relabel 3)*(a*b) := by
+    rw [hAlphaCleared, hBetaCleared]
+    ring
+  have hmomentAlphaGamma :
+      threeOneOneRawAlphaMoment weight
+          (fun label => atom label ⬝ᵥ frame.axis) relabel
+          alphaOneSign alphaTwoSign
+        * threeOneOneRawGammaMoment weight
+          (fun label => atom label ⬝ᵥ frame.axis) relabel gammaClassSign
+      = -2*(k^2/2)
+          *(weight (relabel 0)+weight (relabel 1)+weight (relabel 2))
+          * weight (relabel 4)*(a*g) := by
+    rw [hAlphaCleared, hGammaCleared]
+    ring
+  have hmomentBetaGamma :
+      threeOneOneRawBetaMoment weight
+          (fun label => atom label ⬝ᵥ frame.axis) relabel betaClassSign
+        * threeOneOneRawGammaMoment weight
+          (fun label => atom label ⬝ᵥ frame.axis) relabel gammaClassSign
+      = -2*(k^2/2)*weight (relabel 3)*weight (relabel 4)*(-(b*g)) := by
+    rw [hBetaCleared, hGammaCleared]
+    ring
+  have hcorrection := spikeProductCrossCorrection_eq_two_mul_amplitude
+    hAlphaWeightPos hBetaWeightPos hGammaWeightPos
+    (sq_pos_of_pos ha) (sq_pos_of_pos hb) (sq_pos_of_pos hg)
+    hclassSum (by ring) (by ring) (by ring)
+    hmomentAlphaBeta hmomentAlphaGamma hmomentBetaGamma
+  have hcost := spikeProductCrossCost_eq_one_sub_sigma_add_two_mul_amplitude
+    hclassEnergy hcorrection
+  have hcostLt : threeOneOneRawProductCost atom weight frame relabel
+      alphaOneSign alphaTwoSign betaClassSign gammaClassSign a b g < sigma := by
+    exact spikeProductCrossCost_lt_sigma_of_amplitude_lt hcost hmargin
   refine ⟨relabel, a, b, g, alphaOneSign, alphaTwoSign, betaClassSign,
     gammaClassSign, k, ha, hb, hg, halphaOneSignSq, halphaTwoSignSq,
-    hbetaClassSignSq, hgammaClassSignSq, ?_⟩
-  exact hcertificate
+    hbetaClassSignSq, hgammaClassSignSq, ?_, hmargin, ?_⟩
+  · exact hcertificate
+  · exact hcostLt
 
 end Gtz
