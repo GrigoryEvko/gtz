@@ -198,6 +198,17 @@ primitive `(6,3)` tie.
   only its finite positive-class collar remains.  Standalone module compile
   and full 10,340-job gate are green; all six pins show exactly
   `[propext, Classical.choice, Quot.sound]`.
+- [K/H] `Gtz/Wave/FiniteDeflationZeroClassCollar.lean`: in the symmetric
+  active chamber, put the second class total equal to `delta^2`.  Symbolic
+  expansion [H] identifies the coefficient of `delta` in the selected
+  rho-minus-cap gap with positive geometric factors times
+  `4*A^2*e - A^2 - 4*A*e - 2*A + 4`.  Kernel proves the exact decomposition
+  `1 + 3*(A-1)^2 + 4*A*(1-A)*(1-e)`, hence the numerator is at least one and
+  the full displayed first-correction coefficient is strictly positive for
+  interior class/direction data.  Thus the finite class initially widens,
+  rather than reverses, the zero-class moat.  Standalone compile and full
+  10,341-job gate are green; all four pins show exactly
+  `[propext, Classical.choice, Quot.sound]`.
 - [K] `Gtz/Wave/FiveThreeTieClassPattern.lean`: the sharp rank-two dual of
   every primitive `(5,3)` tie has class pattern exactly `(2,2,1)`.
   `card_tieClass_naimarkSharp_le_two` wraps the landed complementary-triple
@@ -658,6 +669,19 @@ primitive `(6,3)` tie.
   active rho/cap pair produced the exact kernel identity above.  The numerical
   data establish neither compact-interior emptiness nor finite-class collar
   stability.
+- [M] Two-regime finite-collar test:
+  `scratchpad/finite_collar_selected_gap.py`.  A selected rho/cap comparison
+  alone is FALSE: at the exact rational symmetric point
+  `A=1/10`, `B=10^-6`, `t=1/2`, horizontal inserted direction, its gap is
+  `-346556986775999518/481999759 = -7.1899825737e8`.  The complementary
+  strict-B-pair/singleton-cap gap there is the positive exact rational
+  `71999926000000/1999999`.  Taking the maximum of these two certificates
+  produced zero nonpositive samples over 500,000 collar points and 600,000
+  full-simplex points.  A further two-million-point regime test found the
+  selected rho/cap certificate positive whenever vertical energy `Q >= B`,
+  and the strict-pair/singleton-cap certificate positive whenever `Q < B`.
+  These are Float64 falsification/search results; the two-regime implication
+  is the next conjecture, not a proof.
 - [M] The weight-only erased-five mixture law does not close the diamond fence:
   all 52 admissible sampled sixth atoms survived every erased-label LP (best
   reported value `-0.022727`).  The fence is closed by the two-ray
@@ -785,15 +809,19 @@ now reproduced locally, and the missing strict pair constraint is kernel.
 The next action is the positive-collar delta.  The zero-class limit itself is
 kernel-empty with exact separation
 `A / (2*(1-A)*(X-(1-t)))`, asymptotic to `A^2/2` in the optimized chamber.
-Derive the finite second-class correction to the same chosen rho floor and
-mixed cap in the explicit `(2,2,1)` frame.  Prove that when the second class
-total `B` is sufficiently small relative to the displayed separation, its
-correction cannot reverse the sign; the 100-digit scaling indicates the worst
-case is `B=o(A^N)` and therefore the zero-class term controls.  Away from this
-collar, eliminate row-switching signs and write all eight rho inequalities,
-ten mixed refusals, and five cleared pair floors as rational polynomials to
-prove compact-interior emptiness.  Do not return to compensated fixed-weight
-slopes: the kernel counterexample closes that door.
+The first `sqrt(B)` correction in the symmetric active chamber is now kernel-
+positive.  The named residual is the two-regime collar minimax.  In the
+explicit class frame, clear denominators in the product-weighted inequalities:
+for vertical energy `Q >= B`, combine the two complementary B-label rho/cap
+constraints (their cross terms cancel); for `Q < B`, combine the strict
+inserted/B pair floors with the two inserted/A/singleton mixed caps.  The
+single rho/cap certificate is exactly refuted above, so both regimes are
+mandatory.  Prove the two resulting affine-in-`Q` residues positive under
+`A,B,C>0`, both within-class splits positive, and `0<t<1`.  This closes the
+entire finite Branch-A collar; away from it, clear all eight rho inequalities,
+ten mixed refusals, and five pair floors to prove compact-interior emptiness.
+Do not return to compensated fixed-weight slopes: the kernel counterexample
+closes that door.
 
 For the interior, use the new kernel erased dichotomy.  Branch A reduces to a
 primitive `(5,3)` tie and should carry the full KKT-cone collision exactly;

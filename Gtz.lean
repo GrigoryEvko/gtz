@@ -7361,3 +7361,6 @@ import Gtz.Wave.FiniteDeflationPairMinor
 -- rho floor exceeds the corresponding mixed-triple cap by an exact positive
 -- rational gap.
 import Gtz.Wave.FiniteDeflationZeroClassBoundary
+-- The first finite-class correction to the zero-class rho/cap moat is
+-- strictly positive in the symmetric active chamber.
+import Gtz.Wave.FiniteDeflationZeroClassCollar

@@ -1651,6 +1651,7 @@ import Gtz.Wave.FiveThreeTieClassPattern
 import Gtz.Wave.FiveThreeTieClassGram
 import Gtz.Wave.FiniteDeflationPairMinor
 import Gtz.Wave.FiniteDeflationZeroClassBoundary
+import Gtz.Wave.FiniteDeflationZeroClassCollar
 import Gtz.Wave.PairFamilyBracketFloors
 import Gtz.Wave.BracketLayer
 import Gtz.Wave.FourSetPsdLayer
@@ -43385,3 +43386,10 @@ and the primitive tie package. -/
 #print axioms Gtz.zeroClassRhoThreshold_sub_mixedCap_eq
 #print axioms Gtz.zeroClassMixedCapThreshold_lt_rhoThreshold
 #print axioms Gtz.not_exists_zeroClassRadial_between_rho_and_cap
+
+-- Gtz/Wave/FiniteDeflationZeroClassCollar.lean: positivity of the exact first
+-- sqrt-class correction to the zero-class rho/cap separation.
+#print axioms Gtz.zeroClassSymmetricCorrectionNumerator_eq_sum
+#print axioms Gtz.one_le_zeroClassSymmetricCorrectionNumerator
+#print axioms Gtz.zeroClassSymmetricCorrectionNumerator_pos
+#print axioms Gtz.zeroClassSymmetricFirstCorrection_pos
