@@ -2817,3 +2817,45 @@ thirty-six supplies the tie shadow from the limit refusals), plus the
 second-order Farkas bound with the six-jaw margin.  Both parts are analytic.
 No exact finite identity replaces them at this time.  Interior branch B and
 the global pair family remain open.
+
+## 2026-08-29 (forty-third entry): the wedge is a value-function sensitivity statement
+
+Scripts `spike_transversal_hessian.py`, `spike_directed_escape.py` in the
+session scratchpad.  Two measurements sharpen entry forty-two.
+
+**The aggregated second-order form is indefinite.**  At both saved attaining
+points the eight tight compressions have gradient rank six.  For the
+Farkas-optimal multiplier and for the other extreme ray of the annihilating
+cone, the Hessian of `f = sum_p mu_p lambda_p` on the normal space of the
+attaining family has eigenvalues
+
+    seed 3:  -1.53, -1.12, -0.67, +0.02, +0.15, +1.85
+    seed 11: -9.40, -3.00, -0.78, -0.06, +0.02, +0.34.
+
+So no single aggregated inequality `f >= 0` near the family is available.
+A `sqrt(tau)` escape along the negative directions satisfies the necessary
+averaged condition, but the directed test along each of the three most
+negative eigenvectors gives a line optimum at step zero and a polished local
+optimum at exactly the Farkas value:
+
+    seed 3:  best/tau = -0.7176   (pairing +0.7171)
+    seed 11: best/tau = -0.5605   (pairing +0.5610).
+
+The individual refusals, not their average, block the escape: a normal move
+of size `eta` changes some individual compression at first order, and the
+linear program `min_delta max_p ((G delta)_p + eps slope_p)` has value
+`eps * pairing` for EVERY `delta`, because the cone average of the bracket is
+`eps * pairing` regardless of `delta`.
+
+**The exact shape of the wedge.**  Let `V(eps)` be the maximum over
+six-atom designs with spike weight `eps` of the smallest tie slack.  Then
+`V(0) = 0`, attained exactly on the classified family (entry thirty-six plus
+the rank-two classification make this kernel-adjacent), and the measured
+value function obeys `V(eps) / eps -> -pairing` to four digits over two
+decades.  The wedge is the parametric sensitivity theorem
+`V(eps) <= -c eps + o(eps)` with `c = min over the family of the Farkas
+pairing`, which the strict six-jaw margin makes positive.  Its proof needs
+uniform second-order remainders of the slack functions over the compact
+family and the compactness of tie sequences.  This is the named analytic
+residual of the boundary lane.  Interior branch B and the global pair family
+remain open.
