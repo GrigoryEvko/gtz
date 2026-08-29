@@ -186,6 +186,18 @@ primitive `(6,3)` tie.
   readings, with the actual-design bridge checked through the deflation
   congruence.  Full gate green at 10,339 jobs; all twelve pins show exactly
   `[propext, Classical.choice, Quot.sound]`.
+- [K] `Gtz/Wave/FiniteDeflationZeroClassBoundary.lean`: the zero-total limit
+  of one sharp `(2,2,1)` class is now excluded exactly.  For the remaining
+  pair-class total `A`, split `alpha`, and erased weight `t`, the chart gives
+  horizontal square `X`, vertical square `Z`, and singleton square `H`.  The
+  complementary base dominator requires the radial threshold `R`, while the
+  mixed triple supplies cap `C`.  The headline identity is
+  `R-C = A / (2*(1-A)*(X-(1-t)))`; every factor is positive for
+  `0<A<1`, `0<alpha<1`, `0<t`, so `C<R` and no radial square lies between
+  them.  This proves the limiting face is empty rather than merely tangent;
+  only its finite positive-class collar remains.  Standalone module compile
+  and full 10,340-job gate are green; all six pins show exactly
+  `[propext, Classical.choice, Quot.sound]`.
 - [K] `Gtz/Wave/FiveThreeTieClassPattern.lean`: the sharp rank-two dual of
   every primitive `(5,3)` tie has class pattern exactly `(2,2,1)`.
   `card_tieClass_naimarkSharp_le_two` wraps the landed complementary-triple
@@ -636,11 +648,16 @@ primitive `(6,3)` tie.
   `7.7437303`.  Equality is approached only by leaving the positive base
   simplex: one sharp class total is `7.52e-12`, two individual base weights
   are `4.71e-12` and `2.81e-12`, and the associated leverages diverge to
-  `1.06e11` and `1.78e11`.  This corrects the earlier apparent `t -> 1`
-  corner: once strict pair positivity is retained, the sharpest observed
-  escape is a zero-base-weight face at finite `t = 0.1481`.  These are
-  Float64 optimization data and establish neither global emptiness nor the
-  boundary limit theorem.
+  `1.06e11` and `1.78e11`.  That finite-`t` terminus is only a local basin.
+  The 100-digit explicit-frame blow-up in
+  `scratchpad/finite_family_boundary_mp.py`, which sends the smaller class
+  total below all retained orders and re-optimizes the surviving chart, finds
+  the true supremal regime `t -> 1`, surviving split `alpha -> 1/2`, and
+  `log(ceiling/floor) / A^2 -> -1/2`.  At `A=0.0035` the 100-digit gap is
+  `-6.1363070389e-6` (`-0.5009230 A^2`).  Symbolic elimination of its stable
+  active rho/cap pair produced the exact kernel identity above.  The numerical
+  data establish neither compact-interior emptiness nor finite-class collar
+  stability.
 - [M] The weight-only erased-five mixture law does not close the diamond fence:
   all 52 admissible sampled sixth atoms survived every erased-label LP (best
   reported value `-0.022727`).  The fence is closed by the two-ray
@@ -765,16 +782,17 @@ The main path still has two named residuals: `PairMinorPositiveSixThree` and
 is now a FINITE problem, not a differential one, and the class partition is
 kernel-reduced to `(2,2,1)`.  The class-adapted chart and its finite scan are
 now reproduced locally, and the missing strict pair constraint is kernel.
-The next action is the boundary delta: eliminate the harmless row-switching
-signs and write all eight `finiteDeflationRho >= 1`, ten mixed-gap refusals,
-and five cleared pair floors as rational polynomials in the two class totals,
-the two within-class splits, `t`, and a projective inserted direction.  First
-prove compact-interior emptiness with explicit positive lower bounds on all
-five base weights.  Then blow up the sole observed escape, where an entire
-pair class and one member of the other pair class tend to zero at finite `t`;
-identify which rho floor, mixed cap, and cleared pair floor are equalities in
-the normalized limit.  Do not use the earlier `t -> 1` description after the
-strict pair floors are imposed, and do not return to compensated fixed-weight
+The next action is the positive-collar delta.  The zero-class limit itself is
+kernel-empty with exact separation
+`A / (2*(1-A)*(X-(1-t)))`, asymptotic to `A^2/2` in the optimized chamber.
+Derive the finite second-class correction to the same chosen rho floor and
+mixed cap in the explicit `(2,2,1)` frame.  Prove that when the second class
+total `B` is sufficiently small relative to the displayed separation, its
+correction cannot reverse the sign; the 100-digit scaling indicates the worst
+case is `B=o(A^N)` and therefore the zero-class term controls.  Away from this
+collar, eliminate row-switching signs and write all eight rho inequalities,
+ten mixed refusals, and five cleared pair floors as rational polynomials to
+prove compact-interior emptiness.  Do not return to compensated fixed-weight
 slopes: the kernel counterexample closes that door.
 
 For the interior, use the new kernel erased dichotomy.  Branch A reduces to a

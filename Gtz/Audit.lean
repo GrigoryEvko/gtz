@@ -1650,6 +1650,7 @@ import Gtz.Wave.FiniteDeflationCriterion
 import Gtz.Wave.FiveThreeTieClassPattern
 import Gtz.Wave.FiveThreeTieClassGram
 import Gtz.Wave.FiniteDeflationPairMinor
+import Gtz.Wave.FiniteDeflationZeroClassBoundary
 import Gtz.Wave.PairFamilyBracketFloors
 import Gtz.Wave.BracketLayer
 import Gtz.Wave.FourSetPsdLayer
@@ -43375,3 +43376,12 @@ and the primitive tie package. -/
 #print axioms Gtz.finiteDeflationMetricPairMinor_eq_original
 #print axioms Gtz.finiteDeflation_pairGapMinor_cleared
 #print axioms Gtz.finiteDeflation_pairGapMinor_pos_iff
+
+-- Gtz/Wave/FiniteDeflationZeroClassBoundary.lean: exact positive separation
+-- of the finite-rho floor from the mixed-triple cap at the zero-class face.
+#print axioms Gtz.zeroClassHorizontalSq_sub_one_eq
+#print axioms Gtz.one_lt_zeroClassHorizontalSq
+#print axioms Gtz.zeroClassHorizontalSq_sub_surviving_pos
+#print axioms Gtz.zeroClassRhoThreshold_sub_mixedCap_eq
+#print axioms Gtz.zeroClassMixedCapThreshold_lt_rhoThreshold
+#print axioms Gtz.not_exists_zeroClassRadial_between_rho_and_cap

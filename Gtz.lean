@@ -7357,3 +7357,7 @@ import Gtz.Wave.FiveThreeTieClassGram
 -- The strict pair family in finite-deflation coordinates: inverse-metric
 -- transport and the exact cleared numerator for an inserted/surviving pair.
 import Gtz.Wave.FiniteDeflationPairMinor
+-- The zero-class boundary of the finite `(5,3)` deflation chart: its finite
+-- rho floor exceeds the corresponding mixed-triple cap by an exact positive
+-- rational gap.
+import Gtz.Wave.FiniteDeflationZeroClassBoundary
