@@ -220,6 +220,16 @@ primitive `(6,3)` tie.
   scalar endpoint `Q=B`; `Q=0,1` are separate axis endpoints.  Standalone
   compile and full 10,342-job gate are green; all four pins show exactly
   `[propext, Classical.choice, Quot.sound]`.
+- [K] `Gtz/Wave/FiniteDeflationCollarRadical.lean`: the shared endpoint
+  radical is safely eliminated.  For `radicand>=0` and `coefficient>0`,
+  `base_add_mul_sqrt_pos_iff` proves
+  `0 < base + coefficient*sqrt(radicand)` iff
+  `0 < base` or `base^2 < coefficient^2*radicand`; no unsafe squaring or sign
+  loss remains.  The same module extends the repository's previously orphaned
+  Bernstein core to three variables via `bernstein_coeff_floor_three` and
+  `bernstein_coeff_pos_three`.  Standalone compile and full 10,343-job gate
+  are green; all four pins show exactly
+  `[propext, Classical.choice, Quot.sound]`.
 - [K] `Gtz/Wave/FiveThreeTieClassPattern.lean`: the sharp rank-two dual of
   every primitive `(5,3)` tie has class pattern exactly `(2,2,1)`.
   `card_tieClass_naimarkSharp_le_two` wraps the landed complementary-triple
@@ -701,6 +711,17 @@ primitive `(6,3)` tie.
   The cross term is structurally essential.  The direction interpolation is
   now kernel above; positivity of the sign-selected endpoint `Q=B` remains
   conjectural.
+- [M] Exact symmetric `Q=B` radical audit:
+  `scratchpad/finite_collar_bernstein.py` and the symbolic endpoint calculation.
+  On `A=x/2`, `B=x*r/20`, `x,r,e in [0,1]`, the large-regime squared residual
+  factors into manifestly positive prefactors times a polynomial whose
+  three-variable Bernstein grid has 1,071 coefficients: zero negative, zero
+  zero, with smallest coefficient
+  `153060174627039/6553600000000 > 23`.  This is an exact rational
+  computation, but its finite coefficient table is not yet replayed in Lean.
+  The small-regime squared residual is not uniformly positive because its
+  rational base is often already positive; it must use the kernel disjunction
+  above rather than unconditional squaring.
 - [M] The weight-only erased-five mixture law does not close the diamond fence:
   all 52 admissible sampled sixth atoms survived every erased-label LP (best
   reported value `-0.022727`).  The fence is closed by the two-ray
@@ -832,13 +853,17 @@ opposite B label for its complementary rho floor; reverse both choices when
 the product is negative.  In the small regime use the opposite B label for the
 strict inserted-pair floor.  Clear the positive denominators at `Q=B`; each
 selected residue is a rational base plus one positive square-root term.
-The cross-free base is explicitly false, so prove the endpoint by isolating
-the radical and squaring, retaining its sign.  The exact Bernstein audit of
-the cross-free polynomial is a closed door (most coefficients are negative).
-Once the shared endpoint and the trivial `Q=0,1` endpoints land, the two chord
-consumers close the entire finite Branch-A collar.  The remaining compact
-interior then has `A>=1/2` or `B>=A/10` and is separated from every named
-weight face.  Do not return to fixed averages or compensated slopes.
+The cross-free base is explicitly false, so use
+`base_add_mul_sqrt_pos_iff`: either discharge its positive-base branch or prove
+the squared residual.  For the symmetric large endpoint, replay the measured
+1,071 positive Bernstein coefficients through
+`bernstein_coeff_pos_three`; this closes that whole collar subcase.  Then
+extend the endpoint calculation to asymmetric splits, using the deterministic
+sign selector rather than an average.  The small endpoint must retain the
+base-positive/squared disjunction.  Once the shared endpoint and trivial axis
+endpoints land, the chord consumers close the finite Branch-A collar.  The
+remaining compact interior has `A>=1/2` or `B>=A/10`.  Do not return to fixed
+averages, cross deletion, or compensated slopes.
 
 For the interior, use the new kernel erased dichotomy.  Branch A reduces to a
 primitive `(5,3)` tie and should carry the full KKT-cone collision exactly;

@@ -1653,6 +1653,7 @@ import Gtz.Wave.FiniteDeflationPairMinor
 import Gtz.Wave.FiniteDeflationZeroClassBoundary
 import Gtz.Wave.FiniteDeflationZeroClassCollar
 import Gtz.Wave.FiniteDeflationCollarDirection
+import Gtz.Wave.FiniteDeflationCollarRadical
 import Gtz.Wave.PairFamilyBracketFloors
 import Gtz.Wave.BracketLayer
 import Gtz.Wave.FourSetPsdLayer
@@ -43401,3 +43402,10 @@ and the primitive tie package. -/
 #print axioms Gtz.collarSemicircle_chord_from_zero
 #print axioms Gtz.affine_add_semicircle_pos_on_to_one
 #print axioms Gtz.affine_add_semicircle_pos_on_from_zero
+
+-- Gtz/Wave/FiniteDeflationCollarRadical.lean: safe radical elimination and
+-- three-variable Bernstein coefficient transfer.
+#print axioms Gtz.base_add_mul_sqrt_pos_iff
+#print axioms Gtz.base_add_mul_sqrt_pos_of_sq_lt
+#print axioms Gtz.bernstein_coeff_floor_three
+#print axioms Gtz.bernstein_coeff_pos_three

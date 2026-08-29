@@ -7367,3 +7367,6 @@ import Gtz.Wave.FiniteDeflationZeroClassCollar
 -- Exact semicircle chord bounds reduce both finite-collar direction regimes
 -- to their endpoints; the only shared nontrivial endpoint is `Q = B`.
 import Gtz.Wave.FiniteDeflationCollarDirection
+-- Safe radical squaring at `Q = B` and the missing three-variable Bernstein
+-- tensor bridge for the finite endpoint certificate.
+import Gtz.Wave.FiniteDeflationCollarRadical
