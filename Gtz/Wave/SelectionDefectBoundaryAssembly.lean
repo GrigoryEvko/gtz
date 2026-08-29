@@ -55,7 +55,23 @@ theorem exists_selectionDefect_momentMargin_of_perpRefusals
               (fun label => atom label ⬝ᵥ frame.axis) relabel
                 gammaMemberSign gammaClassSign
                 / (weight (relabel 3)+weight (relabel 4)) = -(k*g)
-          ∧ k^2/2 < sigma-1/2 := by
+          ∧ k^2/2 < sigma-1/2
+          ∧ spikeProductCrossCost
+              (selectionRawAlphaEnergy atom weight frame relabel)
+              (selectionRawBetaEnergy atom weight frame relabel)
+              (selectionRawGammaEnergy atom weight frame relabel)
+              (weight (relabel 0))
+              (weight (relabel 1)+weight (relabel 2))
+              (weight (relabel 3)+weight (relabel 4))
+              (a^2) (b^2) (g^2) (a*b) (a*g) (-(b*g))
+              (selectionRawAlphaMoment weight
+                (fun label => atom label ⬝ᵥ frame.axis) relabel)
+              (selectionRawBetaMoment weight
+                (fun label => atom label ⬝ᵥ frame.axis) relabel
+                betaMemberSign betaClassSign)
+              (selectionRawGammaMoment weight
+                (fun label => atom label ⬝ᵥ frame.axis) relabel
+                gammaMemberSign gammaClassSign) < sigma := by
   let shadow := selectionDefectShadowDesign atom weight frame sigma
     hweightPos hweightSum hparseval
   have hshadowAtoms : ∀ label : Fin 5,

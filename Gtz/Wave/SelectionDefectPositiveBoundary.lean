@@ -19,6 +19,26 @@ namespace Gtz
 
 open Matrix
 
+/-- Axis energy of the canonical singleton class. -/
+noncomputable def selectionRawAlphaEnergy
+    (atom : Fin 5 → (Fin 3 → ℝ)) (weight : Fin 5 → ℝ)
+    (frame : AxisFrame) (relabel : Equiv.Perm (Fin 5)) : ℝ :=
+  weight (relabel 0)*(atom (relabel 0) ⬝ᵥ frame.axis)^2
+
+/-- Axis energy of the canonical beta pair class. -/
+noncomputable def selectionRawBetaEnergy
+    (atom : Fin 5 → (Fin 3 → ℝ)) (weight : Fin 5 → ℝ)
+    (frame : AxisFrame) (relabel : Equiv.Perm (Fin 5)) : ℝ :=
+  weight (relabel 1)*(atom (relabel 1) ⬝ᵥ frame.axis)^2
+    + weight (relabel 2)*(atom (relabel 2) ⬝ᵥ frame.axis)^2
+
+/-- Axis energy of the canonical gamma pair class. -/
+noncomputable def selectionRawGammaEnergy
+    (atom : Fin 5 → (Fin 3 → ℝ)) (weight : Fin 5 → ℝ)
+    (frame : AxisFrame) (relabel : Equiv.Perm (Fin 5)) : ℝ :=
+  weight (relabel 3)*(atom (relabel 3) ⬝ᵥ frame.axis)^2
+    + weight (relabel 4)*(atom (relabel 4) ⬝ᵥ frame.axis)^2
+
 /-- **THE POSITIVE CLASSIFIED DEFECT BOUNDARY FIRES STRICTLY.** -/
 theorem exists_selectionDefect_momentMargin
     (atom : Fin 5 → (Fin 3 → ℝ)) (weight : Fin 5 → ℝ)
@@ -52,7 +72,23 @@ theorem exists_selectionDefect_momentMargin
               (fun label => atom label ⬝ᵥ frame.axis) relabel
                 gammaMemberSign gammaClassSign
                 / (weight (relabel 3)+weight (relabel 4)) = -(k*g)
-          ∧ k^2/2 < sigma-1/2 := by
+          ∧ k^2/2 < sigma-1/2
+          ∧ spikeProductCrossCost
+              (selectionRawAlphaEnergy atom weight frame relabel)
+              (selectionRawBetaEnergy atom weight frame relabel)
+              (selectionRawGammaEnergy atom weight frame relabel)
+              (weight (relabel 0))
+              (weight (relabel 1)+weight (relabel 2))
+              (weight (relabel 3)+weight (relabel 4))
+              (a^2) (b^2) (g^2) (a*b) (a*g) (-(b*g))
+              (selectionRawAlphaMoment weight
+                (fun label => atom label ⬝ᵥ frame.axis) relabel)
+              (selectionRawBetaMoment weight
+                (fun label => atom label ⬝ᵥ frame.axis) relabel
+                betaMemberSign betaClassSign)
+              (selectionRawGammaMoment weight
+                (fun label => atom label ⬝ᵥ frame.axis) relabel
+                gammaMemberSign gammaClassSign) < sigma := by
   obtain ⟨relabel, a, b, g, betaMemberSign, gammaMemberSign,
       betaClassSign, gammaClassSign, ha, hb, hg, hexcess,
       hbetaMemberSq, hgammaMemberSq, hbetaClassSq, hgammaClassSq,
@@ -290,6 +326,62 @@ theorem exists_selectionDefect_momentMargin
     simpa [betaVariance, gammaVariance] using henergy
   have hcertificateShort : 3*k^2+2*betaVariance+2*gammaVariance < 1 := by
     simpa [betaVariance, gammaVariance] using hweightedCertificate
-  linarith
+  have hmargin : k^2/2 < sigma-1/2 := by
+    linarith
+  refine ⟨hmargin, ?_⟩
+  have hclassEnergy :
+      selectionRawAlphaEnergy atom weight frame relabel
+        + selectionRawBetaEnergy atom weight frame relabel
+        + selectionRawGammaEnergy atom weight frame relabel = 1-sigma := by
+    have hraw := defectParseval_axisEnergy atom weight frame.axisAxis sigma hparseval
+    have hrelabel : ∑ index : Fin 5,
+        weight (relabel index)*(atom (relabel index) ⬝ᵥ frame.axis)^2
+          = 1-sigma := by
+      calc
+        _ = ∑ label : Fin 5, weight label*(atom label ⬝ᵥ frame.axis)^2 :=
+          Equiv.sum_comp relabel
+            (fun label => weight label*(atom label ⬝ᵥ frame.axis)^2)
+        _ = 1-sigma := hraw
+    simpa [selectionRawAlphaEnergy, selectionRawBetaEnergy,
+      selectionRawGammaEnergy, Fin.sum_univ_five, add_assoc] using hrelabel
+  have hmomentAlphaBeta :
+      selectionRawAlphaMoment weight
+          (fun label => atom label ⬝ᵥ frame.axis) relabel
+        * selectionRawBetaMoment weight
+          (fun label => atom label ⬝ᵥ frame.axis) relabel
+          betaMemberSign betaClassSign
+      = -2*(k^2/2)*weight (relabel 0)
+          *(weight (relabel 1)+weight (relabel 2))*(a*b) := by
+    rw [hAlphaCleared, hBetaCleared]
+    ring
+  have hmomentAlphaGamma :
+      selectionRawAlphaMoment weight
+          (fun label => atom label ⬝ᵥ frame.axis) relabel
+        * selectionRawGammaMoment weight
+          (fun label => atom label ⬝ᵥ frame.axis) relabel
+          gammaMemberSign gammaClassSign
+      = -2*(k^2/2)*weight (relabel 0)
+          *(weight (relabel 3)+weight (relabel 4))*(a*g) := by
+    rw [hAlphaCleared, hGammaCleared]
+    ring
+  have hmomentBetaGamma :
+      selectionRawBetaMoment weight
+          (fun label => atom label ⬝ᵥ frame.axis) relabel
+          betaMemberSign betaClassSign
+        * selectionRawGammaMoment weight
+          (fun label => atom label ⬝ᵥ frame.axis) relabel
+          gammaMemberSign gammaClassSign
+      = -2*(k^2/2)*(weight (relabel 1)+weight (relabel 2))
+          *(weight (relabel 3)+weight (relabel 4))*(-(b*g)) := by
+    rw [hBetaCleared, hGammaCleared]
+    ring
+  have hcorrection := spikeProductCrossCorrection_eq_two_mul_amplitude
+    hfirstWeightPos hsecondWeightPos hthirdWeightPos
+    (sq_pos_of_pos ha) (sq_pos_of_pos hb) (sq_pos_of_pos hg)
+    hclassSum (by ring) (by ring) (by ring)
+    hmomentAlphaBeta hmomentAlphaGamma hmomentBetaGamma
+  have hcost := spikeProductCrossCost_eq_one_sub_sigma_add_two_mul_amplitude
+    hclassEnergy hcorrection
+  exact spikeProductCrossCost_lt_sigma_of_amplitude_lt hcost hmargin
 
 end Gtz

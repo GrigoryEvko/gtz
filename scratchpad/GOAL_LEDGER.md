@@ -2684,3 +2684,28 @@ finite failure sequence, or analyze that `(3,1,1)` face separately.  After
 that, collide the strict margin with the finite-weight product-multiplier lower
 bound (the quantitative wedge described in entry thirty-six).  Interior branch
 B and the global pair family remain open.
+
+## 2026-08-29 (thirty-ninth entry): the actual product cost is strictly below the share
+
+The capstones in `SelectionDefectPositiveBoundary.lean` and
+`SelectionDefectBoundaryAssembly.lean` now return the assembled product cost,
+not only its amplitude input.  The three new raw class-energy definitions
+partition the defect axis energy exactly.  The extracted moment ray gives the
+three identities
+
+    M_alpha M_beta  = -2 A T_alpha T_beta  (ab),
+    M_alpha M_gamma = -2 A T_alpha T_gamma (ag),
+    M_beta M_gamma  = -2 A T_beta T_gamma  (-bg),
+
+with `A = k^2/2`.  Feeding them to the landed cross-correction theorem gives
+`correction = 2A`; the defect energy gives the diagonal cost `1-sigma`.
+Therefore the already-proved strict amplitude margin yields, in kernel,
+
+    spikeProductCrossCost < sigma.
+
+This is the exact strict half of the finite-weight wedge collision.  What
+remains downstream is no longer cost algebra: prove that a finite failure
+sequence forces the corresponding product multiplier cost to be at least
+`sigma` up to an error smaller than this strict boundary margin.  Upstream,
+the perpendicular-refusal limit and `(3,1,1)` shadow face remain as stated in
+entry thirty-eight.  Interior branch B and the global pair family remain open.

@@ -7558,7 +7558,8 @@ import Gtz.Wave.SelectionDefectShadowDesign
 -- so the strict six-jaw theorem holds for every real moment scale.
 import Gtz.Wave.SelectionAxisSignSymmetry
 -- Complete positive-boundary composition: classified raw defect data and the
--- actual triple refusals force the intrinsic moment amplitude below sigma-1/2.
+-- actual triple refusals force both the intrinsic amplitude and the assembled
+-- product-multiplier cost strictly below their spike-share thresholds.
 import Gtz.Wave.SelectionDefectPositiveBoundary
 -- The curves of the second selection stratum: the double-root cap identity
 -- (the gamma data cancels, the bound is the merge-branch inequality) and

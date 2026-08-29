@@ -44082,7 +44082,11 @@ and the primitive tie package. -/
 #print axioms Gtz.selectionStratum_sixJaw_certificate_lt_one_all_k
 
 -- Gtz/Wave/SelectionDefectPositiveBoundary.lean: the entire positive
--- classified raw defect object fires the strict intrinsic amplitude margin.
+-- classified raw defect object fires both the strict intrinsic amplitude
+-- margin and the actual product-multiplier cost bound.
+#print axioms Gtz.selectionRawAlphaEnergy
+#print axioms Gtz.selectionRawBetaEnergy
+#print axioms Gtz.selectionRawGammaEnergy
 #print axioms Gtz.exists_selectionDefect_momentMargin
 
 -- Gtz/Wave/SelectionSecondStratumCurves.lean: the two binding curves of
