@@ -515,6 +515,16 @@ primitive `(6,3)` tie.
   problem is therefore exactly two scalar endpoint inequalities.  Full gate
   green at 10,431 jobs; all seven pins show exactly
   `[propext, Classical.choice, Quot.sound]`.
+- [K] `Gtz/Wave/ClassPairProductTransportation.lean`: the natural symmetric
+  weight-product multiplier lies inside every paired-class transportation
+  interval.  Its four entries are
+  `L*a_i*b_j/(A*B)`; they are nonnegative and have the required proportional
+  row/column marginals.  `classPairProductCost_le_endpoint_max` proves the
+  better greedy endpoint slope is at least the product-multiplier slope.
+  Hence it is sufficient to prove the symmetric inequality
+  `sum mu_prod q_ij < sigma`; endpoint selection then fires automatically.
+  Full gate green at 10,432 jobs; all four pins show exactly
+  `[propext, Classical.choice, Quot.sound]`.
 - [K] `Gtz/Wave/SharedPairEnemyBudgets.lean`: the pair-complement row itself
   was already kernel as `weighted_tripleGapDet_pairCompl`.  The new consumers
   define its nonnegative debt and prove that an enemy's weighted determinant
@@ -1219,7 +1229,10 @@ The class-level tangent contraction and the complete `2 x 2` endpoint
 selection are now kernel.  The remaining first-order boundary step is exactly
 two scalar inequalities per attained class stratum: prove that the larger
 greedy endpoint value of the closed-form Schur slope
-`1-(u_ij.P S_ij d)^2/sigma` is positive.  The selected positive unit multiplier then
+`1-(u_ij.P S_ij d)^2/sigma` is positive.  By the product-transport theorem it
+is enough, and may be simpler, to prove the weight-product pairing
+`sum mu_prod (u_ij.P S_ij d)^2 < sigma` on the attained family.  The selected
+positive unit multiplier then
 makes the multiplier-weighted sum of the eight compression slopes zero; the
 positive unit multiplier cannot coexist with all eight required slopes at
 most `-1`.  This closes first-order escape across the classified boundary.

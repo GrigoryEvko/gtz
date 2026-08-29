@@ -7447,3 +7447,6 @@ import Gtz.Wave.SpikeDominationBridge
 -- The one-dimensional `2 x 2` transportation cone between the paired spike
 -- classes: two explicit endpoints, and every linear cost maximized at one.
 import Gtz.Wave.TwoByTwoTransportationEndpoints
+-- The natural weight-product distribution lies in the paired-class
+-- transportation cone, so the better endpoint dominates its slope cost.
+import Gtz.Wave.ClassPairProductTransportation

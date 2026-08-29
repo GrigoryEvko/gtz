@@ -1694,6 +1694,7 @@ import Gtz.Wave.SharedPairEnemyProbeTransport
 import Gtz.Wave.SpikeCompressionInvariance
 import Gtz.Wave.SpikeDominationBridge
 import Gtz.Wave.TwoByTwoTransportationEndpoints
+import Gtz.Wave.ClassPairProductTransportation
 import Gtz.Wave.RankTwoClassTangentAnnihilation
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
@@ -43777,3 +43778,10 @@ and the primitive tie package. -/
 #print axioms Gtz.transportationTwo_linearCost_affine
 #print axioms Gtz.transportationTwo_northwest_between_endpoints
 #print axioms Gtz.transportationTwo_linearCost_le_endpoint_max
+
+-- Gtz/Wave/ClassPairProductTransportation.lean: the class weight-product
+-- multiplier, its marginals, and comparison with the better endpoint.
+#print axioms Gtz.classPairProductTransportation_nonnegative
+#print axioms Gtz.classPairProductTransportation_hasMarginals
+#print axioms Gtz.classPairProductMarginals_total
+#print axioms Gtz.classPairProductCost_le_endpoint_max
