@@ -1496,3 +1496,23 @@ the amplitude bound `A < sigma - 1/2` on the open stratum, and the
 eps-delta wedge that splices the linear pairing floor against the
 primitive-tie laws near collapse.  The wedge is the one genuinely
 analytic statement left on this face.
+
+## 2026-08-29 (eighth entry): the half-mass bound is kernel
+
+`Gtz.classAmplitude_le_half_mass` (with `rankTwoClassPairMultiplier_mul_readingSq`,
+both pins standard, gate 10436): the amplitude of the product multiplier
+is at most half the total reading mass.  The proof is one
+arithmetic-geometric step per class pair, the class collapse
+`mu * a^2 * (1 - T_A) = T_A * T_C` from the unit-null reading law and the
+closed form of the multiplier, and the per-class marginal sums
+`mu_AB a^2 + mu_AC a^2 = T_A` (the marginal law, re-proved inside in
+cleared form).  Consumers discharge the reading hypotheses with the
+kernel null-reading laws and the Cauchy-Schwarz floors with the class
+read-sum bounds.
+
+Consequence at the spike face: `A <= (1 - sigma) / 2`, so the pairing is
+strictly positive whenever `sigma > 2/3`.  The open-stratum residual is
+now the WINDOW `1/2 < sigma <= 2/3`, where the Cauchy-Schwarz floors are
+not saturated by the physical variety and the jaw (the no-dominator
+caps) must supply the missing factor — measured factor two at the
+adversarial point (`A/(sigma - 1/2) = 0.509`).
