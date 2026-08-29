@@ -1648,6 +1648,7 @@ import Gtz.Wave.DiamondFenceTraceSupport
 import Gtz.Wave.DiamondFenceBlockCoercivity
 import Gtz.Wave.FiniteDeflationCriterion
 import Gtz.Wave.FiveThreeTieClassPattern
+import Gtz.Wave.FiveThreeTieClassGram
 import Gtz.Wave.PairFamilyBracketFloors
 import Gtz.Wave.BracketLayer
 import Gtz.Wave.FourSetPsdLayer
@@ -43350,3 +43351,11 @@ and the primitive tie package. -/
 #print axioms Gtz.exists_tieClasses_two_two_one
 #print axioms Gtz.card_tieClass_naimarkSharp_le_two
 #print axioms Gtz.exists_two_two_one_tieClasses_naimarkSharp
+
+-- Gtz/Wave/FiveThreeTieClassGram.lean: coordinate-free Gram normal form of
+-- the `(2,2,1)` sharp classes.
+#print axioms Gtz.leverage_eq_of_mem_tieClass
+#print axioms Gtz.atomMatrix_eq_of_mem_tieClass
+#print axioms Gtz.sum_weight_smul_atomMatrix_tieClass_eq
+#print axioms Gtz.sq_pairing_eq_excess_mul_excess_of_not_mem_tieClass
+#print axioms Gtz.sum_tieClass_atomMatrix_blocks_eq_one

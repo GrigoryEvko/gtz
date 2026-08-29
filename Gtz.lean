@@ -7351,3 +7351,6 @@ import Gtz.Wave.FiniteDeflationCriterion
 -- A primitive five-three tie has a sharp rank-two dual whose three parallel
 -- classes are exactly of sizes (2,2,1); the (3,1,1) measured branch is empty.
 import Gtz.Wave.FiveThreeTieClassPattern
+-- The class-adapted Gram laws: each class collapses to one atom matrix,
+-- cross-class pairing squares are fixed, and Parseval regroups by classes.
+import Gtz.Wave.FiveThreeTieClassGram

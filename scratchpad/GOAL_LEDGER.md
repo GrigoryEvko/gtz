@@ -187,6 +187,16 @@ primitive `(6,3)` tie.
   Naimark sharp frame.  Thus the measured `(3,1,1)` branch is kernel-empty.
   Full gate green at 10,337 jobs; all four pins show exactly
   `[propext, Classical.choice, Quot.sound]`.
+- [K] `Gtz/Wave/FiveThreeTieClassGram.lean`: the coordinate-free Gram normal
+  form of the `(2,2,1)` sharp classes.  `leverage_eq_of_mem_tieClass` and
+  `atomMatrix_eq_of_mem_tieClass` show that members of one class have equal
+  leverage and differ only by sign, so each pair class is one rank-one atom
+  matrix.  `sq_pairing_eq_excess_mul_excess_of_not_mem_tieClass` gives the
+  exact cross-class pairing square
+  `(g_A.g_B)^2 = (l_A-1)(l_B-1)`, and the two sum theorems collapse every class
+  to its total weight and regroup Parseval into the three class blocks.  Full
+  gate green at 10,338 jobs; all five pins show exactly
+  `[propext, Classical.choice, Quot.sound]`.
 
 ## Interior spike/disjoint laboratory (the disjoint route is now off-path)
 
@@ -596,6 +606,15 @@ primitive `(6,3)` tie.
   `FiveThreeTieClassPattern`.  Emptiness of the finite `(2,2,1)` system and its
   quoted numerical margin remain measured; reproduce the coordinate normal
   form locally before using any constant from the scan.
+- [M] Local class-adapted sharp-chart cross-check:
+  `scratchpad/finite_family_class_chart.py`.  It builds the three rank-two
+  class representatives from the kernel Gram laws, duplicates them in pattern
+  `(2,2,1)`, and evaluates the already-landed sharp-hat formula through only
+  the `2x2` inverse
+  `Psharp = I - C H (H^T H-I)^-1 H^T C`.  Across 200 random members it agrees
+  with the older trigonometric plus `5x5`-inverse construction, up to row
+  switching, with worst error `3.8e-15`.  This validates the four-parameter
+  coordinate chart; it is not an emptiness proof.
 - [M] The weight-only erased-five mixture law does not close the diamond fence:
   all 52 admissible sampled sixth atoms survived every erased-label LP (best
   reported value `-0.022727`).  The fence is closed by the two-ray
@@ -720,12 +739,14 @@ The main path still has two named residuals: `PairMinorPositiveSixThree` and
 is now a FINITE problem, not a differential one, and the class partition is
 kernel-reduced to `(2,2,1)`.  The next action is the coordinate delta: choose
 the two pair classes and singleton, use `(2 l_A-1)T_A=1` and the cross-class
-zero pair gaps to write the rank-two class Gram, then use the landed identity
-`chartGapOfDesign_sharpDual_eq_sharpDesign` to obtain the sharp `(5,3)` chart.
-Do this in the class-adapted `3+2` basis (two within-class difference vectors
-plus three class means); a raw symbolic `5x5` inversion expands uselessly.
-The expected result is rational in the two class totals and two within-pair
-weight splits after harmless row-switching.  Feed that chart into the kernel
+zero pair gaps to write the rank-two class Gram; those laws are now kernel in
+`FiveThreeTieClassGram`.  Use the landed identity
+`projectionOfDesign_naimarkSharpDesign = sharpHat` in the verified
+class-adapted formula `Psharp = I-C H(H^T H-I)^-1H^T C`.  Only a `2x2` inverse
+remains; a raw symbolic `5x5` inversion expands uselessly.  Reproduce the
+finite-family scan locally from this four-parameter chart, then eliminate the
+harmless row-switching signs so the constraints are polynomial.  Feed the
+result into the kernel
 finite consumers: all eight deflated dominators require
 `finiteDeflationRho >= 1`, and all ten erased-atom triples must fail
 `finiteDeflationMixedGap.PosDef`.  Reproduce the seven-parameter scan locally,
