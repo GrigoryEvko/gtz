@@ -7678,3 +7678,9 @@ import Gtz.Wave.SpikeFaceHalfShareExclusion
 -- coercivity, and quadratic Taylor control exclude all sufficiently small
 -- families of individual refusals.
 import Gtz.Quantitative.PositiveBalanceFiniteWedge
+-- Exact anisotropic resolution of the ten weighted triples avoiding a fixed
+-- atom, and its three-tenths directional/second-invariant selections.
+import Gtz.Wave.ErasedTripleAdjugateResolution
+-- The individual weight-product KKT coefficients are a strict probability
+-- distribution; product cost below the share gives positive mean slope.
+import Gtz.Wave.SpikeProductMultiplierProbability

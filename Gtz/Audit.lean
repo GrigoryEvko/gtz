@@ -1760,6 +1760,8 @@ import Gtz.Wave.SelectionFourRawDefect
 import Gtz.Wave.SelectionDefectMergeClosure
 import Gtz.Wave.SpikeFaceHalfShareExclusion
 import Gtz.Quantitative.PositiveBalanceFiniteWedge
+import Gtz.Wave.ErasedTripleAdjugateResolution
+import Gtz.Wave.SpikeProductMultiplierProbability
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -44370,3 +44372,32 @@ and the primitive tie package. -/
 -- weight value-function wedge from balanced slopes, a one-sided rate, and
 -- quadratic remainders.
 #print axioms Gtz.false_of_positiveBalance_oneSidedRate_quadraticRefusals
+
+-- Gtz/Wave/ErasedTripleAdjugateResolution.lean: arbitrary-family compound
+-- counting, the rank-one adjugate, and the anisotropic erased `(6,3)`
+-- resolution with directional and trace selections.
+#print axioms Gtz.sum_adjugate_powersetCard_three_atomFamily
+#print axioms Gtz.adjugate_one_sub_smul_atomMatrix
+#print axioms Gtz.sum_weightedAtom_away_six_three
+#print axioms Gtz.sum_adjugate_weightedTriple_away_six_three
+#print axioms Gtz.sum_dotProduct_adjugate_weightedTriple_away_six_three
+#print axioms Gtz.exists_triple_away_adjugate_reading_ge_six_three
+#print axioms Gtz.sum_trace_adjugate_weightedTriple_away_six_three
+#print axioms Gtz.exists_triple_away_trace_adjugate_ge_six_three
+#print axioms Gtz.card_erasedOrderedOffDiagonalPairs
+#print axioms Gtz.sum_erasedPairWedgeEnergy_six_three
+#print axioms Gtz.exists_pair_away_weighted_wedgeEnergy_ge_tenth
+#print axioms Gtz.leverageOf_atomWedge_eq
+#print axioms Gtz.leverageOf_atomWedge_eq_pairGapMinor_add
+#print axioms Gtz.exists_pair_away_weighted_pairGapMinor_sharp_floor
+#print axioms Gtz.exists_pair_away_weighted_pairGapMinor_floor
+#print axioms Gtz.exists_pair_away_pairGapMinor_pos_or_weightUnion_ge_tenth
+
+-- Gtz/Wave/SpikeProductMultiplierProbability.lean: individual product
+-- coefficients are strictly positive and have mass one; weighted cost below
+-- a positive share is exactly a positive averaged resolution slope.
+#print axioms Gtz.productClassPairCoefficient_pos
+#print axioms Gtz.sum_productClassPairCoefficient
+#print axioms Gtz.productSpikeMultiplier_probability
+#print axioms Gtz.weightedResolutionSlopeAverage_eq
+#print axioms Gtz.weightedResolutionSlopeAverage_pos_of_cost_lt_share

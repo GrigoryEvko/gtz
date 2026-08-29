@@ -3607,3 +3607,99 @@ No second-order sign of one averaged Hessian is requested—the numerical
 Hessian is indefinite and that door stays closed.  The theorem consumes the
 individual refusals and their one-sided maximum, exactly as the directed
 tests required.  Interior branch B and the global pair family remain open.
+
+## 2026-08-30 (sixtieth entry): anisotropic erased resolution and a complementary pair-minor floor
+
+Two unconditional modules landed together; full `lake build Gtz Gtz.Audit`
+is green at 10,498 jobs.  Every new pin shows exactly
+`[propext, Classical.choice, Quot.sound]`.
+
+### The erased compound resolution
+
+- [K] `Gtz/Wave/ErasedTripleAdjugateResolution.lean` first removes Parseval
+  from the compound count:
+  `sum_adjugate_powersetCard_three_atomFamily` proves, for arbitrary real
+  coefficients and arbitrary rank-three vectors,
+
+      sum_{|T|=3} adj(sum_{i in T} s_i g_i g_i^T)
+        = (m-2) adj(sum_i s_i g_i g_i^T).
+
+- [K] `adjugate_one_sub_smul_atomMatrix` gives the exact rank-one formula
+
+      adj(I - t gg^T) = (1-t|g|^2) I + t gg^T.
+
+  Composing the two with Parseval yields
+  `sum_adjugate_weightedTriple_away_six_three`: for every `(6,3)` design and
+  every prescribed atom `e`, the ten weighted triples avoiding `e` resolve
+
+      3 ((1-t_e l_e) I + t_e g_e g_e^T).
+
+  There is no tie, primitive, heavy, or minor hypothesis.
+
+- [K] The directional and trace selections are
+  `exists_triple_away_adjugate_reading_ge_six_three` and
+  `exists_triple_away_trace_adjugate_ge_six_three`.  Some triple avoiding `e`
+  reads at least three tenths of the anisotropic quadratic form; some such
+  triple has second invariant at least
+  `(3/10)(3-2t_e l_e)`, hence at least `3/10`.
+
+### The complementary pair consequence
+
+- [K] `sum_erasedPairWedgeEnergy_six_three` is the exact pair-area total:
+  the twenty ordered pairs among the five survivors have weighted squared
+  wedge total `2(3-2t_e l_e)`.  Hence
+  `exists_pair_away_weighted_wedgeEnergy_ge_tenth` finds a pair away from
+  every prescribed `e` with energy at least
+  `(3-2t_e l_e)/10`, and therefore at least `1/10`.
+- [K] Spending the two universal share ceilings on that SAME pair gives the
+  genuinely pair-family-facing theorem
+  `exists_pair_away_weighted_pairGapMinor_sharp_floor`:
+
+      t_i t_j m_ij
+        >= (3-2t_e l_e)/10 - t_i - t_j + t_i t_j,
+
+  with `i,j != e`.  Its uniform corollary replaces the first term by `1/10`.
+  `exists_pair_away_pairGapMinor_pos_or_weightUnion_ge_tenth` records the
+  immediate dichotomy: either this complementary pair has positive minor or
+  `1/10 <= t_i+t_j-t_i t_j`.  This is stronger in support than the old global
+  `exists_offDiag_pairMinor_gt_one`, which could select a pair through the
+  prescribed atom.
+
+### The individual product multiplier
+
+- [K] `Gtz/Wave/SpikeProductMultiplierProbability.lean` proves that the
+  individual coefficient `mu_AB t_i t_j/(T_A T_B)` is strictly positive,
+  that each product block has exactly its class-pair mass, and that all three
+  blocks have total mass one (`productSpikeMultiplier_probability`).
+- [K] `weightedResolutionSlopeAverage_eq` and
+  `weightedResolutionSlopeAverage_pos_of_cost_lt_share` give the exact scalar
+  dictionary
+
+      sum mu_i (1-q_i/sigma) = 1 - (sum mu_i q_i)/sigma,
+
+  so product cost below a positive share supplies a positive averaged finite
+  slope.  Together with the already-kernel tangent annihilation, positivity
+  and unit mass are no longer free hypotheses of the spike wedge.  The
+  remaining semantic work is the individual-cost dictionary and uniform
+  Taylor/common-kernel control.
+
+Falsification/nonvacuity:
+
+- [M] 20,000 random Parseval designs gave maximum erased-resolution matrix
+  residual `5.77e-13`; the smallest directional covering slack was
+  `+3.71e-4`.
+- [exact] The duplicated orthogonal-basis design (six atoms, weights `1/6`,
+  two copies of each `sqrt(3)e_i`) gives erased resolution exactly
+  `diag(3,3/2,3/2)` and zero symbolic residual.
+- [M] A further 30,000 random Parseval designs gave maximum ordered pair-total
+  residual `1.33e-12`; the smallest sharp pair-floor slack was `+0.0442`.
+
+Next action: consume the sharp complementary pair-minor floor in a hypothetical
+primitive tie.  The most concrete route is to combine it for all six erasures
+with the per-row pair-minor law and the strict share floor, producing a finite
+weight-graph alternative: either enough complementary positive edges exist to
+feed the support-law selector, or several pair-union masses exceed one tenth
+and force a small explicit weight pattern.  In parallel, the finite spike
+wedge now lacks only the individual finite-cost/Taylor dictionary.  Interior
+branch B and `PairMinorPositiveSixThree` remain open; the final cell is not yet
+proved.
