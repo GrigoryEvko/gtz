@@ -7600,3 +7600,18 @@ import Gtz.Wave.SpikeFaceExtraction
 -- Every floored spike-face limit of ties is a raw defect object whose plane
 -- shadow is a rank-two tie, for every frame with the limit direction as axis.
 import Gtz.Wave.SpikeFaceLimitTie
+-- Raw `(3,1,1)` defect moments: class-moment regrouping, common scale,
+-- normalized alpha distribution, and primitive pairwise reading separation.
+import Gtz.Wave.SelectionThreeOneOneMomentData
+-- Full raw determinant transport for `(3,1,1)`, including invariance under
+-- reversal of the defect axis and the strict semantic jaw for either sign.
+import Gtz.Wave.SelectionThreeOneOneDeterminantTransport
+-- Actual-object capstone for the positive `(3,1,1)` boundary: raw defect
+-- Parseval, primitivity, a three-member shadow class, and raw refusals imply
+-- the strict intrinsic certificate with no remaining chart hypotheses.
+import Gtz.Wave.SelectionThreeOneOnePositiveBoundary
+-- The normalized base of a spike-carrying design is a raw defect object at
+-- every finite design.  The normalized refusal is the exact finite form of
+-- the resolution slope, and the rank-two theorem gives the finite
+-- cross-energy floor at a dominating normalized shadow pair.
+import Gtz.Wave.SpikeFiniteNormalization

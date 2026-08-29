@@ -3030,3 +3030,44 @@ sensitivity bound: the finite tie system at spike weight `tau` has smallest
 slack at most `-c tau + o(tau)` near the classified family.  The recursion
 faces (a base weight tending to zero) are outside the floored statement.
 Interior branch B and the global pair family remain open.
+
+## 2026-08-29 (forty-sixth entry): the positive raw `(3,1,1)` face is closed
+
+Three modules, full gate 10,477; all eighteen new pins, including the final
+capstone, show exactly `[propext, Classical.choice, Quot.sound]`.
+
+`Gtz/Wave/SelectionThreeOneOneMomentData.lean`:
+
+- [K] Defect Parseval regroups into the oriented alpha/beta/gamma class
+  moments, and their three scalar Gram-kernel equations are exact.
+- [K] The three positive alpha weights normalize to a probability vector;
+  after shifting the oriented heights by `a*k`, their mean is `2*a*k`.
+  Raw primitivity makes the three shifted readings pairwise distinct.
+
+`Gtz/Wave/SelectionThreeOneOneDeterminantTransport.lean`:
+
+- [K] The complete oriented shadow Gram and shifted readings transport every
+  raw triple determinant to `threeOneOneTripleDet`.
+- [K] Simultaneous axis reversal `(k,value) -> (-k,-value)` preserves every
+  semantic determinant and the certificate.  Thus
+  `threeOneOne_semantic_certificate_lt_one_all_k` removes the artificial
+  nonnegative-scale hypothesis.
+
+`Gtz/Wave/SelectionThreeOneOnePositiveBoundary.lean`:
+
+- [K] `exists_threeOneOneDefect_certificate_lt_one` starts from the actual
+  positive raw five-atom defect equation, raw no-parallelness, an `IsTie`
+  shadow with a specified three-member class, and all raw triple determinant
+  refusals.  It performs the permutation, orientation, moment extraction,
+  normalized strict three-point construction, and determinant transport
+  internally, and concludes the intrinsic `(3,1,1)` certificate is strictly
+  below one.
+
+Therefore the positive `(3,1,1)` limit face has no remaining semantic/chart
+residual.  On a floored spike-face sequence, entry forty-five now dispatches
+both possible shadow class patterns: `(2,2,1)` through the strict six-jaw
+capstone and `(3,1,1)` through this theorem.  The common open boundary theorem
+is the finite-weight normal/sensitivity bound converting either strict limit
+certificate into exclusion for small positive spike weight.  Zero base-weight
+recursion faces remain separate; interior branch B and the global pair family
+remain open.

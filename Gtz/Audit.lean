@@ -1726,6 +1726,10 @@ import Gtz.Wave.SelectionDefectShadowTie
 import Gtz.Wave.SpikeRefusalLimit
 import Gtz.Wave.SpikeFaceExtraction
 import Gtz.Wave.SpikeFaceLimitTie
+import Gtz.Wave.SpikeFiniteNormalization
+import Gtz.Wave.SelectionThreeOneOneMomentData
+import Gtz.Wave.SelectionThreeOneOneDeterminantTransport
+import Gtz.Wave.SelectionThreeOneOnePositiveBoundary
 import Gtz.Wave.SelectionThreeOneOneClassData
 import Gtz.Wave.SelectionDefectBoundaryAssembly
 import Gtz.Wave.SelectionThreeOneOneJaw
@@ -44185,3 +44189,40 @@ and the primitive tie package. -/
 #print axioms Gtz.sum_erase_eq_sum_succAbove
 #print axioms Gtz.spikeShare_mem_Icc
 #print axioms Gtz.exists_spikeFace_limit_shadow_isTie
+
+-- Gtz/Wave/SelectionThreeOneOneMomentData.lean: defect Parseval regroups into
+-- the three oriented class moments; their means share one scale, and the
+-- positive alpha class becomes a strict three-point probability distribution.
+#print axioms Gtz.threeOneOneRaw_oriented_classMoment_vector_eq_zero
+#print axioms Gtz.threeOneOneDefect_oriented_classMoment_vector_eq_zero
+#print axioms Gtz.threeOneOneRaw_oriented_classMoment_kernel
+#print axioms Gtz.threeOneOneDefect_oriented_classMoment_kernel
+#print axioms Gtz.threeOneOneAlphaInternalWeight_pos
+#print axioms Gtz.threeOneOneAlphaInternalWeight_sum_one
+#print axioms Gtz.threeOneOneAlphaShiftedValue_mean
+#print axioms Gtz.orientedAxisReading_ne_of_orientedRawShadow_eq
+#print axioms Gtz.threeOneOneAlphaShiftedValue_pairwise_ne
+
+-- Gtz/Wave/SelectionThreeOneOneDeterminantTransport.lean: the complete raw
+-- Gram transports every determinant to the semantic chart; axis reversal
+-- removes the sign restriction on the moment scale.
+#print axioms Gtz.threeOneOneRawOriented_fullExcess_eq
+#print axioms Gtz.threeOneOneRawOriented_fullPairing_eq
+#print axioms Gtz.tripleGapDet_eq_threeOneOneTripleDet
+#print axioms Gtz.threeOneOneReading_neg_axis
+#print axioms Gtz.threeOneOneFullExcess_neg_axis
+#print axioms Gtz.threeOneOneFullPairing_neg_axis
+#print axioms Gtz.threeOneOneTripleDet_neg_axis
+#print axioms Gtz.threeOneOne_semantic_certificate_lt_one_all_k
+
+-- Gtz/Wave/SelectionThreeOneOnePositiveBoundary.lean: the entire positive
+-- raw `(3,1,1)` defect object fires the strict intrinsic certificate.
+#print axioms Gtz.exists_threeOneOneDefect_certificate_lt_one
+
+-- Gtz/Wave/SpikeFiniteNormalization.lean: the normalized base is a raw defect
+-- object at every finite design; the normalized refusal at a tie; the finite
+-- cross-energy floor at the dominating normalized shadow pair.
+#print axioms Gtz.spike_weight_lt_one
+#print axioms Gtz.normalizedBase_parseval
+#print axioms Gtz.exists_normalized_refusal_of_spike_isTie
+#print axioms Gtz.exists_pair_crossEnergy_floor_of_spike_isTie
