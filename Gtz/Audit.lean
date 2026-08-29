@@ -1684,6 +1684,7 @@ import Gtz.Wave.SharedPairEnemyTransverseBudget
 import Gtz.Wave.LightestAtomBounds
 import Gtz.Wave.StrictMarginResolventBound
 import Gtz.Wave.RankTwoClassPairMultiplier
+import Gtz.Wave.RankTwoClassPairForce
 import Gtz.Wave.SharedPairEnemyDeflationBridge
 import Gtz.Wave.SharedPairEnemyProbeTransport
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
@@ -43696,3 +43697,8 @@ and the primitive tie package. -/
 #print axioms Gtz.rankTwoClassPair_secondNullReading_sq
 #print axioms Gtz.rankTwoClassPairMultiplier_marginals
 #print axioms Gtz.sum_rankTwoClassPairMultiplier_eq_one
+
+-- Gtz/Wave/RankTwoClassPairForce.lean: two independent planar pairings
+-- determine a vector, and the resulting closed form for one active null force.
+#print axioms Gtz.eq_zero_of_two_dotProduct_eq_zero_of_planeWedge_ne_zero
+#print axioms Gtz.rankTwoClassPair_nullForce_eq

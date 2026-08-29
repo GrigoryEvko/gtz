@@ -435,6 +435,14 @@ primitive `(6,3)` tie.
   by a four-cycle transportation move and have these same class-pair totals.
   Full gate green at 10,422 jobs; all eleven pins show exactly
   `[propext, Classical.choice, Quot.sound]`.
+- [K] `Gtz/Wave/RankTwoClassPairForce.lean`: the vector dictionary for one
+  active cross-class compression is kernel.  Two independent planar pairings
+  determine a vector, and `rankTwoClassPair_nullForce_eq` proves
+  `(x.u)u = (e_x+e_y)^-1 * (e_y x - (x.y)y)` from the two scalar kernel
+  equations, unit-null readings, and the cross-class pairing square.  This
+  removes every eigenvector-sign choice from the KKT assembly.  Full gate
+  green at 10,423 jobs; both pins show exactly
+  `[propext, Classical.choice, Quot.sound]`.
 - [K] `Gtz/Wave/SharedPairEnemyBudgets.lean`: the pair-complement row itself
   was already kernel as `weighted_tripleGapDet_pairCompl`.  The new consumers
   define its nonnegative debt and prove that an enemy's weighted determinant
@@ -1132,9 +1140,11 @@ finite-deflation chart bridge, and the complete original-probe/sign transport
 are now kernel.  The resolvent bound also shows every strict downstairs
 dominator has margin at most `t * (|v|^2 - 1)`.
 
-At the spike boundary, the residual is now one exact vector identity: prove
-that the class-pair multiplier-weighted null forces equal
-`T_i * Lambda * x_i` for the conic normalizer `Lambda`.  Parseval tangency then
+At the spike boundary, the individual null force and all scalar multipliers
+are now kernel.  The residual is the finite class-level assembly: sum the two
+incident force formulas at each class and prove that the result equals
+`T_i * Lambda * x_i` for one common symmetric conic normalizer `Lambda`.
+Parseval tangency then
 makes the multiplier-weighted sum of the eight compression slopes zero; the
 positive unit multiplier cannot coexist with all eight required slopes at
 most `-1`.  This closes first-order escape across the classified boundary.

@@ -7418,3 +7418,6 @@ import Gtz.Wave.StrictMarginResolventBound
 -- Closed-form class-pair KKT masses and unit-null readings for the `(2,2,1)`
 -- rank-two shadow at the Target-A spike boundary.
 import Gtz.Wave.RankTwoClassPairMultiplier
+-- The vector force carried by one active cross-class pair, reconstructed from
+-- its scalar kernel readings and nonzero planar wedge.
+import Gtz.Wave.RankTwoClassPairForce
