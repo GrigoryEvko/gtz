@@ -424,7 +424,12 @@ primitive `(6,3)` tie.
   `[-0.028, +0.128]`: the whole-cone-positive property fails there, but the
   cone maximum stays positive, so the certificate must be a chosen
   multiplier, not an arbitrary cone element.  Both certificate ingredients
-  are closed-form on the classified family.
+  are closed-form on the classified family.  The cone-maximum
+  infimum is measured: over all visited attaining points the maximum of the
+  `eps`-slope over the annihilating cone never drops below `+0.128` (weak
+  stratum) and is at least `+0.55` elsewhere, so the chosen-multiplier
+  certificate has a uniform measured floor of about `0.13` on the sampled
+  family.
 - [M] The saved spike records were independently reconstructed in the defect
   basis by `scratchpad/analyze_targetA_spike_boundary.py`.  The genuine zero
   records have two parallel classes and one singleton; all eight cross-class
