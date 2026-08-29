@@ -1645,6 +1645,8 @@ import Gtz.Wave.DiamondFenceTwoRayObstruction
 import Gtz.Wave.DiamondFenceCanonicalFrame
 import Gtz.Wave.DiamondFenceKktRays
 import Gtz.Wave.DiamondFenceTraceSupport
+import Gtz.Wave.DiamondFenceBlockCoercivity
+import Gtz.Wave.FiniteDeflationCriterion
 import Gtz.Wave.PairFamilyBracketFloors
 import Gtz.Wave.BracketLayer
 import Gtz.Wave.FourSetPsdLayer
@@ -43308,3 +43310,35 @@ and the primitive tie package. -/
 #print axioms Gtz.sixth_mul_diamondKernelLeak_le_sum_rayPlus_design
 #print axioms Gtz.sixth_mul_diamondKernelLeak_le_sum_rayMinus_design
 #print axioms Gtz.designChart_eq_diamond_of_forall_diamondTightSlope_nonpos
+
+-- Gtz/Wave/DiamondFenceBlockCoercivity.lean: exact transverse spectra and
+-- the moving-eigenvector pinch with all diamond constants discharged.
+#print axioms Gtz.diamondChartActivePick_injective
+#print axioms Gtz.diamondChartActiveBlock_eq_submatrix
+#print axioms Gtz.diamondChartActiveTightDir_dot_self
+#print axioms Gtz.diamondChartActiveBlock_sub_floor_eq
+#print axioms Gtz.diamondChartActiveBlock_coercive
+#print axioms Gtz.diamondChartBlockAt_coercive_of_perturbation
+#print axioms Gtz.diamondChartBlockAt_fixedProbe_pinch
+#print axioms Gtz.not_posDef_diamondChartBlockAt_of_isTie
+#print axioms Gtz.diamondTie_fixedProbe_pinch
+
+-- Gtz/Wave/FiniteDeflationCriterion.lean: the exact finite replacement for
+-- the false fixed-weight compensated-slope claim.
+#print axioms Gtz.posDef_add_weight_smul_one_sub_atomMatrix_iff
+#print axioms Gtz.one_le_finiteDeflationRho_of_not_posDef
+#print axioms Gtz.sq_nullReading_le_finiteDeflationRho
+#print axioms Gtz.finiteRhoCounterGap_posSemidef
+#print axioms Gtz.finiteRhoCounterNull_unit
+#print axioms Gtz.finiteRhoCounterGap_mulVec_null
+#print axioms Gtz.finiteRhoCounter_reading_sq
+#print axioms Gtz.finiteRhoCounter_value
+#print axioms Gtz.atomMatrix_deflatedDroppedAtom
+#print axioms Gtz.smul_transpose_mul_congruence_eq_deflatedMetric
+#print axioms Gtz.subsetSum_deflatedDesign_eq_congr
+#print axioms Gtz.smul_congr_originalGap_eq_deflatedGap_add_rankOneDefect
+#print axioms Gtz.posDef_liftedSubset_iff_finiteDeflationRho_lt_one
+#print axioms Gtz.one_le_finiteDeflationRho_of_isTie
+#print axioms Gtz.smul_congr_mixedGap_eq_finiteDeflationMixedGap
+#print axioms Gtz.posDef_mixedSubset_iff_finiteDeflationMixedGap
+#print axioms Gtz.not_posDef_finiteDeflationMixedGap_of_isTie

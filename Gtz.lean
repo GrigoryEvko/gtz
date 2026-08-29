@@ -7342,3 +7342,9 @@ import Gtz.Wave.HeavyAtomDeflation
 -- Grassmannian with spectral gap 1/6; nonpositive frozen-direction forms force
 -- both the projection and weights to be exactly the diamond point.
 import Gtz.Wave.DiamondFenceTraceSupport
+-- Exact transverse floors (3/10 and 11/20) for the eight diamond blocks and
+-- their composition with the already-landed fixed-probe pinch.
+import Gtz.Wave.DiamondFenceBlockCoercivity
+-- The finite, non-asymptotic heavy-atom deflation criteria for surviving
+-- triples and triples containing the erased atom.
+import Gtz.Wave.FiniteDeflationCriterion

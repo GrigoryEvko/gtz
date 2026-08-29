@@ -130,8 +130,9 @@ primitive `(6,3)` tie.
   implication: compensated active slopes force multiplier-average overshoot.
   Full gate green at 10,333 jobs; all thirteen new audit pins show exactly
   `[propext, Classical.choice, Quot.sound]`.
-  The sole local analytic residue is now producing those compensated slope
-  inequalities from an actual positive-weight tie path.
+  The compensated-slope implication remains a correct limiting Farkas step,
+  but it is NOT the finite positive-weight criterion; the exact finite
+  replacement is now kernel below.
 - [K] `Gtz/Wave/DiamondFenceTraceSupport.lean`: both extreme assemblies have
   exact spectrum `(1/30, 1/15, 1/10, 4/15, 8/15)` (the first two entries swap
   between the rays).  Thus the diamond range is the three-dimensional bottom
@@ -149,6 +150,31 @@ primitive `(6,3)` tie.
   its design-side corollary eliminate all hidden Grassmannian and weight drift
   from the frozen diamond system.  Full gate green at 10,334 jobs; all fifteen
   new pins show exactly `[propext, Classical.choice, Quot.sound]`.
+- [K] `Gtz/Wave/DiamondFenceBlockCoercivity.lean`: the eight active diamond
+  blocks now have exact transverse floors.  The four spine blocks have
+  coercivity `3/10`, the four rim blocks `11/20`; after subtracting
+  `mu * (I-uu^T)` the remainder is one explicit positive rank-one form.
+  `diamondChartBlockAt_coercive_of_perturbation` spends a caller-supplied
+  quadratic error `eta`, and `diamondChartBlockAt_fixedProbe_pinch` composes
+  the result with the already-landed `probe_coercivity_pinch`.  The design-side
+  theorem `diamondTie_fixedProbe_pinch` discharges non-positive-definiteness
+  from a `(5,3)` tie automatically.  Full gate green at 10,336 jobs; all nine
+  pins show exactly `[propext, Classical.choice, Quot.sound]`.
+- [K] `Gtz/Wave/FiniteDeflationCriterion.lean`: the exact finite replacement
+  for the false fixed-weight slope condition.  In the erased frame put
+  `v = sqrt(1-t) R^T g_d`.  For every weakly dominating deflated triple with
+  gap `Gamma`,
+  `S_T(D)-I > 0 iff finiteDeflationRho Gamma t v < 1`, where
+  `finiteDeflationRho = t * v^T (Gamma+tI)^-1 v`; hence a `(6,3)` tie forces
+  `rho >= 1`.  For every deflated pair, the triple containing `d` is strict iff
+  `finiteDeflationMixedGap = S_pair' + (1-t)(vv^T-I)` is positive definite;
+  a tie refuses all ten such pair conditions.  Both statements follow from
+  exact congruence identities, not limits.  Also kernel:
+  `(v.u)^2 <= rho` at every unit null vector, and the strictness of that
+  comparison is witnessed exactly by `Gamma=diag(0,1,1)`, `t=1/2`,
+  `u=(1,0,0)`, `v=(0,2,0)`, where `rho=4/3` but `(v.u)^2=0`.  Full gate and
+  seventeen pins: full gate green at 10,336 jobs, each showing exactly
+  `[propext, Classical.choice, Quot.sound]`.
 
 ## Interior spike/disjoint laboratory (the disjoint route is now off-path)
 
@@ -542,6 +568,21 @@ primitive `(6,3)` tie.
   the diamond itself attained zero to `7e-17`, and the 100-digit spectral gap
   was exactly `1/6`.  The decision is kernel in `DiamondFenceTraceSupport`;
   these numbers are only the pre-proof negative control.
+- [M] Exact symbolic first-order audit in
+  `scratchpad/diamond_flat_space_exact.py`: the eight active diamond slope
+  rows have rank exactly six in the ten-dimensional Grassmann/simplex tangent
+  space, hence a four-dimensional common kernel.  The script prints a radical
+  basis over `sqrt(6), sqrt(10), sqrt(15)`.  Thus no first-order spanning
+  argument can make the KKT support strict; those four directions are the
+  tangent shadow of the `(5,3)` tie family.
+- [M] External finite-family scan reported 2026-08-29: over 895 primitive
+  `(2,2,1)` members of the sharp-dual three-class `(5,2)` family and 29 erased
+  weights, the exact finite system had no feasible point.  The worst margin
+  approached zero only at the degenerate corner `t -> 1`, class totals about
+  `(0.087,0.097,0.817)`, with one base weight `0.0023` and leverage about 217.
+  The `(3,1,1)` class was always nonprimitive.  This is a measured routing
+  result, not a proof; reproduce the family normal form locally before using
+  any constant from it.
 - [M] The weight-only erased-five mixture law does not close the diamond fence:
   all 52 admissible sampled sixth atoms survived every erased-label LP (best
   reported value `-0.022727`).  The fence is closed by the two-ray
@@ -651,24 +692,29 @@ primitive `(6,3)` tie.
   tiehood must therefore be funded by a second dominator or a triple through
   the erased atom at cap.  Producing that replacement is the cell in local
   form.  Do not schedule another single-dominator derivative argument.
+- [K] A finite refusal does not imply null-line overshoot.  The exact rational
+  counterexample in `FiniteDeflationCriterion` has `rho=4/3` and squared null
+  reading zero.  Do not try to derive `1 <= (v.u)^2` from `1 <= rho` at positive
+  erased weight; equality emerges only in the `t -> 0` limit.
+- [M] The eight first-order diamond slopes do not span the tangent space:
+  exact rank six, nullity four.  Do not try to close the finite family by
+  first-order KKT rank alone.
 
 ## Next action
 
 The main path still has two named residuals: `PairMinorPositiveSixThree` and
-`NonblindSharedPairCoexistenceEmptySixThree`.  The diamond fence's static
-two-ray obstruction, both balanced KKT rays, and the global `1/6` trace support
-are now kernel.  The fixed-direction system is globally rigid, so the next
-local target is no longer uncontrolled chart/weight drift.  Derive and falsify
-the exact moving-eigenvector comparison for one active diamond block: a
-perturbed symmetric `3 x 3` block with a simple zero mode and positive
-two-dimensional gap, whose least eigenvalue is nonpositive, must bound the
-FROZEN null form by its squared off-kernel coupling divided by the gap.  Compose
-the eight copies with the `1/6` ray trace floor and the rank-one deflation
-identity.  If its sharp coefficient fits below `1/6`, the moving weak
-directions freeze and `eq_diamondChartPoint_of_forall_diamondTightSlope_nonpos`
-closes the fence; otherwise the optimizing witness is the required refutation
-before any further differentiation work.  The older per-active compensated
-inequalities remain a sufficient route, but are no longer the only one.
+`NonblindSharedPairCoexistenceEmptySixThree`.  Branch A of heavy-atom deflation
+is now a FINITE problem, not a differential one.  The next action is to ground
+the primitive `(5,3)` tie classification already latent in the sharp `(5,2)`
+three-class sources and write its `(2,2,1)` normal form locally.  Feed that
+normal form into the two new kernel consumers: all eight deflated dominators
+must satisfy `finiteDeflationRho >= 1`, and all ten erased-atom triples must
+fail `finiteDeflationMixedGap.PosDef`, together with transformed heaviness and
+strict pair minors.  Falsify the resulting seven-parameter system globally.
+The reported scan says its only escape is the corner `t -> 1` with one base
+weight tending to zero; prove the compact interior first, then blow up that
+single corner.  Do not return to compensated fixed-weight slopes: the kernel
+counterexample closes that door.
 
 For the interior, use the new kernel erased dichotomy.  Branch A reduces to a
 primitive `(5,3)` tie and should carry the full KKT-cone collision exactly;
