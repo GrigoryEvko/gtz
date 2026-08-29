@@ -1382,3 +1382,26 @@ required non-dominators).  If each is excluded, the spike-face fence
 closes strictly on the physical set.  If one survives, it names the
 second-order residual.  Scripts: `k2_pencil_test.py`, `k2_wslice_opt.py`,
 `k2_fullvariety_opt.py`.
+
+## 2026-08-29 (fourth entry): the equality stratum dies by activation
+
+At each `F = 1` maximizer of the no-dominator variety, the extra weak
+triples were resolved at finite eps with `sigma` re-pinned to keep W
+exactly weak.  At the `best_3` equality point the triple `(0,2,3)` has
+pinned eps-slope `+0.126`.  At the `worst_7` equality point the triples
+`(1,2,3)` and `(1,2,4)` have slopes `+0.436` and `+0.435`.  In each case
+a formerly weak base triple becomes a STRICT DOMINATOR at every positive
+eps along the canonical resolution.  A resolved tie cannot approach the
+equality stratum that way.  One slope at `best_3` is `+0.00000` — a
+deeper degeneracy chain is possible, but one positive slope per point
+suffices for the canonical direction.
+
+The spike-face fence now has this measured shape, complete on all sampled
+data: on the open attaining stratum the product multiplier gives pairing
+at least `+0.0675`.  The pairing degenerates to zero only where more
+triples become weak.  There, the activated triples join the system with
+their own slopes, and the computed points die at zeroth order.  The
+general exclusion at the equality stratum is the enlarged Farkas system
+over all approach directions — the same stratified-descent shape as the
+interior deflation program, with dimension dropping at each level.
+Script: `k2_equality_stratum.py`.
