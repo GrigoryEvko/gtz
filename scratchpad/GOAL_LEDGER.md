@@ -2963,3 +2963,30 @@ bounded below (leverage at most the reciprocal weight), so the extraction
 holds on every floored face.  After that the wedge is the uniform sensitivity
 bound of entry forty-three.  Interior branch B and the global pair family
 remain open.
+
+## 2026-08-29 (forty-fifth entry): canonical `(3,1,1)` class geometry is kernel
+
+`Gtz/Wave/SelectionThreeOneOneClassData.lean`, full gate 10,472; all eleven
+new pins show exactly `[propext, Classical.choice, Quot.sound]`.
+
+- [K] The relabeled class weights `(t0+t1+t2,t3,t4)` are positive and sum to
+  one.  Their representative excesses satisfy all three leverage laws and the
+  universal cubic
+  `4 e_alpha e_beta e_gamma = e_alpha+e_beta+e_gamma+1`.
+- [K] The three cross-pairing squares are the excess products and their signed
+  product is negative.  `exists_threeOneOneCanonicalClass_orientation`
+  therefore supplies positive `a,b,g` and the fixed representative Gram gauge
+  `(ab,ag,-bg)`.
+- [K] `exists_threeOneOneAlpha_memberSigns` extracts both square-one signs in
+  the three-member class.  `threeOneOneRawOrientedShadow_gram_of_classData`
+  propagates the representative gauge through those signs to all twenty-five
+  entries in the fixed `(alpha alpha alpha)(beta)(gamma)` order.
+
+This removes the class-geometry half of the raw semantic residual without a
+new inequality.  What remains on the positive `(3,1,1)` face is exactly:
+regroup the defect cross moment with three alpha members, extract the common
+moment scale, normalize the three internal alpha weights/readings, and
+transport the nine raw determinant refusals into
+`threeOneOne_semantic_certificate_lt_one`.  The finite-weight normal error
+bound and zero-weight recursion splice remain downstream; interior branch B
+and the global pair family remain open.

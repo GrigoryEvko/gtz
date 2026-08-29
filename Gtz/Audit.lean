@@ -1724,6 +1724,8 @@ import Gtz.Wave.SelectionAxisSignSymmetry
 import Gtz.Wave.SelectionDefectPositiveBoundary
 import Gtz.Wave.SelectionDefectShadowTie
 import Gtz.Wave.SpikeRefusalLimit
+import Gtz.Wave.SpikeFaceExtraction
+import Gtz.Wave.SelectionThreeOneOneClassData
 import Gtz.Wave.SelectionDefectBoundaryAssembly
 import Gtz.Wave.SelectionThreeOneOneJaw
 import Gtz.Wave.SelectionThreeOneOneSemantic
@@ -44149,3 +44151,28 @@ and the primitive tie package. -/
 #print axioms Gtz.exists_perp_refusal_of_spikeBounds
 #print axioms Gtz.exists_unit_probe_of_refusal_probe
 #print axioms Gtz.exists_perp_refusal_of_spike_isTie_seq
+
+-- Gtz/Wave/SelectionThreeOneOneClassData.lean: the `(3,1,1)` partition has
+-- the same universal three-class excess geometry, two square-one alpha-member
+-- signs, a canonical representative orientation, and a complete oriented Gram.
+#print axioms Gtz.threeOneOneClassWeights_sum_one
+#print axioms Gtz.threeOneOneClassWeights_pos
+#print axioms Gtz.threeOneOneClass_leverage_laws
+#print axioms Gtz.threeOneOneClassExcesses_pos
+#print axioms Gtz.threeOneOneClass_pairing_squares
+#print axioms Gtz.threeOneOneClass_excess_relation
+#print axioms Gtz.threeOneOneClass_pairing_product
+#print axioms Gtz.exists_threeOneOneCanonicalClass_orientation
+#print axioms Gtz.exists_threeOneOneAlpha_memberSigns
+#print axioms Gtz.threeOneOneRawOrientationSign_sq
+#print axioms Gtz.threeOneOneRawOrientedShadow_gram_of_classData
+
+-- Gtz/Wave/SpikeFaceExtraction.lean: base atoms of a floored face are bounded;
+-- the base data have a convergent subsequence; the limit inherits the defect
+-- Parseval equation and the weight laws.
+#print axioms Gtz.abs_atom_coord_le_of_weight_floor
+#print axioms Gtz.isCompact_spikeFaceBox
+#print axioms Gtz.exists_convergent_subseq_of_weight_floor
+#print axioms Gtz.defectParseval_of_spike
+#print axioms Gtz.defectParseval_of_tendsto
+#print axioms Gtz.limit_weights_of_tendsto

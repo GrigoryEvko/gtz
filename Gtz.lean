@@ -7589,3 +7589,11 @@ import Gtz.Wave.SelectionThreeOneOneClassRelabel
 -- probe of the limit pair.  Limits of spike-carrying ties satisfy the
 -- refusal hypothesis of the face shadow tie theorem.
 import Gtz.Wave.SpikeRefusalLimit
+-- The full scalar geometry of the `(3,1,1)` shadow partition: class totals,
+-- excess/pairing laws, member signs, canonical orientation, and all twenty-five
+-- entries of the oriented shadow Gram.
+import Gtz.Wave.SelectionThreeOneOneClassData
+-- Extraction of the limit object on a floored spike face: bounded base
+-- atoms, a convergent subsequence, the defect Parseval equation and the
+-- weight laws of the limit.
+import Gtz.Wave.SpikeFaceExtraction
