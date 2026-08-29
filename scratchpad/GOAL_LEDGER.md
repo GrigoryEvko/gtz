@@ -1467,3 +1467,32 @@ a pairing floor in terms of the distance to the collapse locus, matched
 against the primitive-tie laws near collapse.  This is the same
 margin-law shape as the interior program (`log-gap ~ -(l_e-1)^2` at the
 family collapse), now with named endpoints on both sides.
+
+## 2026-08-29 (seventh entry): the pairing decays LINEARLY at the collapse
+
+Along variety paths into each collapse point, `1 - F` vanishes linearly in
+the distance: slope 0.73-0.78 at the `worst_7` collapse and 0.62-0.64 at
+the `best_3` collapse, stable over two decades of distance.  With the
+exact algebra `pairing = (1 - F) / sigma`, the product-multiplier pairing
+has a LINEAR floor in the distance to the collapse locus.  Linear, not
+quadratic: the strong case for the splice.
+
+The engine inventory for the whole spike-face program is already kernel:
+
+- `IsPrimitiveDesign` is literally "no parallel pair", so the atom-merge
+  collapse is definitionally excluded at any primitive design
+- the coplanar bridge caps a primitive tie at three coplanar atoms,
+  which excludes the four-coplanar collapse
+- `not_dominates_of_commonOrthogonal` handles every dependent triple
+- `frameDet_eq_blockDet_mul_sub_schurLoad` is the inverse-free Schur
+  determinant identity behind the W-weak aggregate law `G(s) = 1`
+- `posDef_smul_sub_one_of_weak` is the activation kill
+- `SpikeProductMultiplierIdentity` is the cost-amplitude collapse
+- `dominatesStrict_insert_spike_iff` is the exact finite criterion.
+
+What is NOT yet kernel: K1 (the product distribution annihilates the
+Parseval tangents — one line on the class normalizer, Codex's corridor),
+the amplitude bound `A < sigma - 1/2` on the open stratum, and the
+eps-delta wedge that splices the linear pairing floor against the
+primitive-tie laws near collapse.  The wedge is the one genuinely
+analytic statement left on this face.
