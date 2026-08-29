@@ -2886,3 +2886,45 @@ uniform second-order remainders of the slack functions over the compact
 family and the compactness of tie sequences.  This is the named analytic
 residual of the boundary lane.  Interior branch B and the global pair family
 remain open.
+
+## 2026-08-29 (forty-fourth entry): audit correction for the second-order wedge
+
+Independent rerun and source audit of entries forty-two/forty-three.
+
+- [M] The eight-compression gradient has numerical rank six at saved seeds 3
+  and 11.  The displayed transversal Hessian eigenvalues are reproducible and
+  stable when the finite-difference step is varied from `4e-3` to `5e-4`.
+  Both extreme annihilating multipliers give genuinely indefinite normal
+  Hessians.  This **refutes** the proposed fixed aggregate inequality
+  `sum mu_p lambda_p >= 0` in a neighborhood of the face.
+- [M] The directed and local Nelder--Mead searches return to deficits about
+  `-0.7176 tau` and `-0.5605 tau`.  These are Float64 local-search readings,
+  not exact or exhaustive certificates.  The phrase "the fence survives
+  second order" is therefore evidence, not a proved conclusion.
+- [M, scope correction] The `(3,1,1)` floor scans tested floors `0.02` and
+  `0.05` (plus finitely many seeds).  They do not establish emptiness for
+  *every* positive floor, nor that feasibility occurs only at exactly zero
+  class weight.  The kernel scalar jaw remains valid independently.
+- [C, not yet a theorem] `V(0)=0` exactly on the classified family and
+  `V(tau) <= -c tau + o(tau)` are not consequences currently present in the
+  tree.  The varying domain, attainment, compactness, and merge/zero-weight
+  faces all require proofs.  A displacement of size `sqrt(tau)` has a
+  quadratic contribution of order `tau`, so a generic uniform Taylor
+  remainder alone cannot be called `o(tau)`.
+
+The corrected high-potential residual is `SpikeFaceNormalErrorBound`: on a
+positive-weight compact stratum, the individual active refusal gradients,
+modulo the tangent space of the classified family, must positively span the
+normal space with a uniform constant.  A strictly positive annihilating
+multiplier plus full normal rank gives the pointwise linear error bound
+
+    c * dist(chart, tieFamily) <= max_p linearRefusal_p(chart).
+
+It forces any finite failure sequence to have normal distance `O(tau)`, not
+`O(sqrt(tau))`; only then are normal quadratic remainders `O(tau^2)`, and the
+six-jaw first-order margin can control the wedge after recentering along the
+tie family.  The constant degenerates at merge/zero-weight faces, which remain
+the separate recursion splice.  `SpikeRefusalLimit.lean` is presently
+untracked and does not compile (the denominator-atTop addition at line 120);
+it also still needs the homogeneous normalization bridge from the finite
+nonzero probes to its assumed unit probes.
