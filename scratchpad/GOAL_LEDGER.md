@@ -2990,3 +2990,43 @@ transport the nine raw determinant refusals into
 `threeOneOne_semantic_certificate_lt_one`.  The finite-weight normal error
 bound and zero-weight recursion splice remain downstream; interior branch B
 and the global pair family remain open.
+
+## 2026-08-29 (forty-fifth entry): the compactness half of the wedge is kernel
+
+Two modules, commits bbebde29 and the classification commit that follows
+it, full gate 10,474; all nine pins show exactly
+`[propext, Classical.choice, Quot.sound]`.
+
+`Gtz/Wave/SpikeFaceExtraction.lean`:
+
+- `abs_atom_coord_le_of_weight_floor`: the weighted leverage of an atom is at
+  most one, so an atom of weight at least `w₀` has every coordinate bounded
+  by `sqrt (1 / w₀)`.
+- `isCompact_spikeFaceBox`, `exists_convergent_subseq_of_weight_floor`: the
+  base atoms, weights, unit spike directions, and shares of a floored
+  sequence lie in a compact box and have a convergent subsequence.
+- `defectParseval_of_spike`: the base of a design with spike atom
+  `sqrt(L) d` satisfies `sum_{i != e} t_i g_i g_i^T = 1 - (t_e L) d d^T`
+  exactly, at every finite design.
+- `defectParseval_of_tendsto`, `limit_weights_of_tendsto`: the limit inherits
+  the defect Parseval equation, the weight sum, the floor, and the zero spike
+  weight.
+
+`Gtz/Wave/SpikeFaceLimitTie.lean`:
+
+- `exists_spikeFace_limit_shadow_isTie`: along a sequence of spike-carrying
+  ties with vanishing spike weight and floored base weights, a subsequence
+  converges to a raw defect object (base labels enumerated by
+  `Fin.succAbove e`) with positive weights that sum to one and the defect
+  Parseval equation, whose `selectionDefectShadowDesign` is `IsTie` for every
+  frame with the limit direction as axis.
+
+This closes the compactness component named in entries forty-three and
+forty-four on every floored face: the limit object of a tie sequence IS a
+classified object, with no measured input.  Together with Codex's
+extraction capstone, the limit object carries the strict six-jaw margin
+(class cap or the `(3,1,1)` jaw).  What remains of the wedge is the uniform
+sensitivity bound: the finite tie system at spike weight `tau` has smallest
+slack at most `-c tau + o(tau)` near the classified family.  The recursion
+faces (a base weight tending to zero) are outside the floored statement.
+Interior branch B and the global pair family remain open.
