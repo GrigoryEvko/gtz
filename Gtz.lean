@@ -7389,6 +7389,9 @@ import Gtz.Wave.FiniteDeflationAsymmetricMiddle
 -- The weighted leverage floor from strict pair minors, its transport to the
 -- deflated radius, and the shared-pair identity of the deflated frame.
 import Gtz.Wave.StrictPairLeverageFloor
+-- The sharp swap of a shared-pair coexistence: the bracket transport through
+-- the complement, and the half-weight reduction of the nonblind residual.
+import Gtz.Wave.SharpCoexistenceSwap
 -- Sharp duality swaps the two private atoms of a shared-pair coexistence, so
 -- the enemy may be oriented at a private weight at most one half.
 import Gtz.Wave.SharedPairSharpPrivateSwap

@@ -1677,6 +1677,7 @@ import Gtz.Wave.DisjointTransportationDescent
 import Gtz.Wave.DisjointTransportationSixCycleDescent
 import Gtz.Wave.DisjointPairedMultiplierEndpoint
 import Gtz.Wave.StrictPairLeverageFloor
+import Gtz.Wave.SharpCoexistenceSwap
 import Gtz.Wave.SharedPairSharpPrivateSwap
 import Gtz.Wave.SharedPairEnemyBudgets
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
@@ -43609,6 +43610,15 @@ and the primitive tie package. -/
 #print axioms Gtz.leverage_dropped_eq_deflated_ratio
 #print axioms Gtz.two_add_weight_lt_deflatedLeverage_mul_of_strictPairs
 #print axioms Gtz.smul_congr_tripleGap_eq_mixedGap_add_atom_sub_atom
+
+-- Gtz/Wave/SharpCoexistenceSwap.lean: the bracket transport (a dependent
+-- sharp triple forces a dependent complementary triple, through a common
+-- normal, the dependency law, and the dual Parseval law), the half-weight
+-- nonblind residual, and the sharp swap: under the global strict pair target
+-- the half-weight residual gives the full nonblind residual, because the
+-- involution interchanges the two private atoms of a shared-pair coexistence.
+#print axioms Gtz.tripleBracket_compl_eq_zero_of_naimarkSharp_bracket_eq_zero
+#print axioms Gtz.nonblindSharedPairCoexistenceEmpty_of_halfWeight
 
 -- Gtz/Wave/SharedPairSharpPrivateSwap.lean: complementary independence and
 -- coexistence transport under the named sharp dual, orienting Target A at a

@@ -349,6 +349,21 @@ primitive `(6,3)` tie.
   reapplies the global strict pair target at the transported primitive tie.
   Full gate green at 10,415 jobs; all four pins show exactly
   `[propext, Classical.choice, Quot.sound]`.
+- [K] `Gtz/Wave/SharpCoexistenceSwap.lean`: the Prop-level half-weight
+  reduction on top of the pointwise swap above.
+  `HalfWeightNonblindSharedPairCoexistenceEmptySixThree` is the nonblind
+  shared-pair residual with the extra hypothesis `2 t_e <= 1`, and
+  `nonblindSharedPairCoexistenceEmpty_of_halfWeight` proves that, under the
+  global strict pair target, the half-weight Prop gives the full nonblind
+  Prop.  The proof transports the tie, primitivity, the strict pair family,
+  the dominator, the enemy, and the nonblind probe to the sharp design, where
+  the two private atoms interchange and the erased one is the lighter.
+  **The residual of Target A is now the half-weight Prop: the enemy-private
+  weight is at most one half, and the `t -> 1` regime is off the Target-A
+  path.**  The module also carries
+  `tripleBracket_compl_eq_zero_of_naimarkSharp_bracket_eq_zero`, a
+  null-vector proof of the complement bracket transport; its content overlaps
+  the landed `naimark_bracket_law`, and a later cleanup can merge the two.
 - [K] `Gtz/Wave/SharedPairEnemyBudgets.lean`: the pair-complement row itself
   was already kernel as `weighted_tripleGapDet_pairCompl`.  The new consumers
   define its nonnegative debt and prove that an enemy's weighted determinant
