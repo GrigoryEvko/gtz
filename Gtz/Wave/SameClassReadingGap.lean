@@ -62,4 +62,20 @@ theorem sameClassPair_variance_floor
   nlinarith [mul_nonneg (mul_nonneg hprod.le
     (by linarith : (0:ℝ) ≤ (readFirst - readSecond) ^ 2 - 2)) htotalPos.le]
 
+/-- **THE QUANTIFIED READING GAP.**  A pair-minor excess of `delta`
+widens the reading gap to `2 + delta / (e + 1/2)`.  This transports the
+strictness of the pair family into the sigma window with an explicit
+rate. -/
+theorem sameClassPair_reading_gap_sq_ge_of_excess
+    {excess readFirst readSecond slack : ℝ} (hexcess : 0 < excess)
+    (hpair : 2 * excess + 1 + slack
+      ≤ excess * (readFirst - readSecond) ^ 2 - 2 * (readFirst * readSecond)) :
+    2 + slack / (excess + 1 / 2) ≤ (readFirst - readSecond) ^ 2 := by
+  have hpos : (0:ℝ) < excess + 1 / 2 := by linarith
+  have hform : 2 + slack / (excess + 1 / 2)
+      = (2 * excess + 1 + slack) / (excess + 1 / 2) := by
+    field_simp
+  rw [hform, div_le_iff₀ hpos]
+  nlinarith [sq_nonneg (readFirst + readSecond), hpair]
+
 end Gtz
