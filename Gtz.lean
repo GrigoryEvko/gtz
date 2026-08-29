@@ -7402,3 +7402,9 @@ import Gtz.Wave.SharedPairEnemyBudgets
 -- transverse solve, and rank-one Schur prices an enemy by the overshoot excess
 -- plus the two shared-pair null readings.
 import Gtz.Wave.SharedPairEnemyTransverseBudget
+-- The finite-deflation chart identification: its mixed four-set and mixed
+-- enemy matrices are exactly the repair/downdate consumed by the enemy budget.
+import Gtz.Wave.SharedPairEnemyDeflationBridge
+-- The lightest atom has weight at most the reciprocal size, and its
+-- deflation keeps every survivor weight at least t/(1-t).
+import Gtz.Wave.LightestAtomBounds

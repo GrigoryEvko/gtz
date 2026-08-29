@@ -1681,6 +1681,8 @@ import Gtz.Wave.SharpCoexistenceSwap
 import Gtz.Wave.SharedPairSharpPrivateSwap
 import Gtz.Wave.SharedPairEnemyBudgets
 import Gtz.Wave.SharedPairEnemyTransverseBudget
+import Gtz.Wave.LightestAtomBounds
+import Gtz.Wave.SharedPairEnemyDeflationBridge
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -43645,3 +43647,18 @@ and the primitive tie package. -/
 #print axioms Gtz.nullReading_sq_sub_sq_eq_overshootExcess_add_pairReadings
 #print axioms Gtz.overshootExcess_add_pairReadings_lt_transverse_of_enemy_downdate
 #print axioms Gtz.overshootExcess_add_pairReadings_lt_repairedInverseCurrency
+
+-- Gtz/Wave/SharedPairEnemyDeflationBridge.lean: identification of the
+-- abstract repair/downdate with the exact finite mixed triple and pair forms.
+#print axioms Gtz.finiteSharedPairDominatorGap_add_inserted_eq_mixedTriple
+#print axioms Gtz.finiteSharedPairDominatorGap_add_inserted_sub_private_eq_mixedPair
+#print axioms Gtz.finiteSharedPairDominatorGap_transpose
+#print axioms Gtz.finiteSharedPair_enemyBudget
+
+-- Gtz/Wave/LightestAtomBounds.lean: the lightest atom has weight at most the
+-- reciprocal size, and, when the deflation erases it, every deflated weight
+-- is at least `t / (1 - t)`.  The regime `t -> 1` is out of reach for the
+-- lightest-atom deflation program.
+#print axioms Gtz.exists_lightest_weight
+#print axioms Gtz.exists_lightest_weight_sixThree
+#print axioms Gtz.deflatedDesign_weight_floor_of_lightest

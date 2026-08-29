@@ -364,6 +364,21 @@ primitive `(6,3)` tie.
   `tripleBracket_compl_eq_zero_of_naimarkSharp_bracket_eq_zero`, a
   null-vector proof of the complement bracket transport; its content overlaps
   the landed `naimark_bracket_law`, and a later cleanup can merge the two.
+- [M] Target-A weight-floor scaling (`targetA_scan.py`, `targetA_polish.py`):
+  the max-min value of the full Target-A system at the lighter private atom
+  is LINEAR in the weight floor (`-0.0028` at floor `0.03`, `-0.0005` at
+  `0.01`, `-0.0002` at `0.003`), with the floor constraint inside the
+  equal-slack active cluster at every polished record.  The supremum is zero
+  and is approached only as one weight vanishes; the vanishing atom lies
+  outside both triples of the coexistence, so the limit object is a `(5,3)`
+  design that carries the coexistence, which the kernel `(5,3)` support law
+  forbids.  The records also show two exactly coplanar erased-design triples
+  that share one atom (the `(2,2,1)` family shadow) and three strict
+  downstairs dominators of equal margin.  Named structure of the kill:
+  (i) Target A on a weight-floored region, margin linear in the floor;
+  (ii) the zero-weight boundary through the corank ladder and the `(5,3)`
+  support law, with the pair minors that involve the vanishing atom as the
+  degrading hypotheses.
 - [K] `Gtz/Wave/SharedPairEnemyBudgets.lean`: the pair-complement row itself
   was already kernel as `weighted_tripleGapDet_pairCompl`.  The new consumers
   define its nonnegative debt and prove that an enemy's weighted determinant
@@ -389,6 +404,16 @@ primitive `(6,3)` tie.
   and repaired determinant were re-evaluated at 100 decimal digits.  This is
   a structural test of the exact local block, not a scan of the missing global
   outer-triple collision.
+- [K] `Gtz/Wave/SharedPairEnemyDeflationBridge.lean`: the abstract enemy
+  budget is now identified with the exact finite-deflation chart.
+  `finiteSharedPairDominatorGap_add_inserted_eq_mixedTriple` proves that the
+  repaired dominator is the mixed four-set matrix;
+  `finiteSharedPairDominatorGap_add_inserted_sub_private_eq_mixedPair` proves
+  that its private-atom downdate is the mixed enemy matrix; and
+  `finiteSharedPair_enemyBudget` consumes four-set positivity, enemy
+  non-PSDness, and a nonblind unit null probe to expose the repaired-inverse
+  currency in deflated-design vocabulary.  Full gate green at 10,418 jobs;
+  all four pins show exactly `[propext, Classical.choice, Quot.sound]`.
 - [K] `Gtz/Wave/FiveThreeTieClassGram.lean`: the coordinate-free Gram normal
   form of the `(2,2,1)` sharp classes.  `leverage_eq_of_mem_tieClass` and
   `atomMatrix_eq_of_mem_tieClass` show that members of one class have equal
@@ -1026,14 +1051,15 @@ now removes every `t -> 1` private-atom corner: erase the lighter private atom,
 so `t <= 1/2`.  Branch A at this bound is measured empty with a factor about
 `1.19`; it is certificate work, not the present idea frontier.
 
-The next action is branch B.  The transverse lower bound is now kernel.  Land
-the design-side bridge that instantiates it from a half-weight nonblind
-shared-pair coexistence after erasing the enemy-private atom: use the existing
-shared-pair deflation identity for the block shape, strict four-set positivity
-for `M+vv^T`, and the enemy signature for failure of the downdate.  This bridge
-must expose the exact repaired-inverse currency to the sixteen outer triples.
+The next action is branch B.  The transverse lower bound and its exact
+finite-deflation chart bridge are now kernel.  The remaining bookkeeping
+bridge transports the original dominator's nonblind null probe through the
+deflation congruence and supplies mixed four-set positivity / mixed enemy
+non-PSDness from the half-weight Target-A hypotheses; no new inequality is
+hidden in that step.
 
-Then seek an UPPER bound for that same currency from a
+The actual mathematical residual is an UPPER bound for the repaired-inverse
+currency from a
 configuration-dependent cluster of finite dominator caps and the three
 pair-row debts.  The Target-A search says the worst points have five or six
 equal active slacks and several equal strict downstairs dominators; that
