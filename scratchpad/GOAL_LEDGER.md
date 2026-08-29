@@ -414,6 +414,17 @@ primitive `(6,3)` tie.
   The mechanization target is one annihilating multiplier with positive
   `eps`-slope per stratum, as a rational function of the classified family
   parameters.
+- [H/M] The exact `eps`-slope of a tight compression at the spike face is
+  `slope_ij = 1 - (u_ij . P S_ij d)^2 / sigma`, verified to five decimals at
+  all eight tight compressions of the seed-3 attaining point.  The
+  compression is `sigma`-free because `P R(sigma) = P`, so the `W`-pin drift
+  drops at first order, and the block form gives the rank-one correction
+  `-(eps/sigma) r r^T` with `r = P S_ij d`.  A later sweep found one
+  attaining point in the `{b,w},{f,e}` stratum with cone range
+  `[-0.028, +0.128]`: the whole-cone-positive property fails there, but the
+  cone maximum stays positive, so the certificate must be a chosen
+  multiplier, not an arbitrary cone element.  Both certificate ingredients
+  are closed-form on the classified family.
 - [M] The saved spike records were independently reconstructed in the defect
   basis by `scratchpad/analyze_targetA_spike_boundary.py`.  The genuine zero
   records have two parallel classes and one singleton; all eight cross-class
