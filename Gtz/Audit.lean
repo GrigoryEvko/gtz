@@ -1727,6 +1727,7 @@ import Gtz.Wave.DefectBoundaryVacuity
 import Gtz.Wave.SpikeFaceMomentMargin
 import Gtz.Wave.SpikeFaceTripleRefusal
 import Gtz.Wave.SpikeFaceDistinctRefusal
+import Gtz.Wave.SpikeFacePrimitiveLimit
 import Gtz.Wave.SelectionDefectPatternAssembly
 import Gtz.Wave.SpikeRefusalLimit
 import Gtz.Wave.SpikeFaceExtraction
@@ -44250,6 +44251,7 @@ and the primitive tie package. -/
 -- then return the corresponding actual product cost below the share.
 #print axioms Gtz.tieClassCap_or_exists_card_three
 #print axioms Gtz.exists_selectionDefect_productCost_lt_sigma_by_classPattern
+#print axioms Gtz.selectionDefect_share_gt_half_by_classPattern
 
 -- Gtz/Wave/SpikeFaceMomentMargin.lean: a unit axis carries a frame; the
 -- floored spike-face limit fires the strict moment margin; its share is
@@ -44274,3 +44276,8 @@ and the primitive tie package. -/
 #print axioms Gtz.continuous_tripleGapDet
 #print axioms Gtz.tendsto_tripleGapDet
 #print axioms Gtz.distinctTripleRefusal_of_tendsto_primitive_ties
+
+-- Gtz/Wave/SpikeFacePrimitiveLimit.lean: compactness plus the finite
+-- strict-pair tie sign law and exhaustive class patterns leave only loss of
+-- raw primitivity (the merge locus) on a floored spike-face limit.
+#print axioms Gtz.exists_spikeFace_limit_share_gt_half_of_pairMinorPositive

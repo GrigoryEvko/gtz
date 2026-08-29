@@ -100,4 +100,31 @@ theorem exists_selectionDefect_productCost_lt_sigma_by_classPattern
       betaClassSign, gammaClassSign, ha, hb, hg, halphaOneSq, halphaTwoSq,
       hbetaSq, hgammaSq, hcost⟩
 
+/-- Both positive class patterns force the spike share above one half. -/
+theorem selectionDefect_share_gt_half_by_classPattern
+    (atom : Fin 5 → (Fin 3 → ℝ)) (weight : Fin 5 → ℝ)
+    (frame : AxisFrame) (sigma : ℝ)
+    (hweightPos : ∀ label, 0 < weight label)
+    (hweightSum : ∑ label, weight label = 1)
+    (hparseval : ∑ label, weight label • atomMatrix (atom label)
+      = 1 - sigma • atomMatrix frame.axis)
+    (hprimitive : ∀ (keptLabel dropLabel : Fin 5) (ratio : ℝ),
+      keptLabel ≠ dropLabel → atom dropLabel ≠ ratio • atom keptLabel)
+    (hshadowTie : IsTie (selectionDefectShadowDesign atom weight frame sigma
+      hweightPos hweightSum hparseval))
+    (hrefusal : DistinctTripleRefusal atom) :
+    1/2 < sigma := by
+  let shadow := selectionDefectShadowDesign atom weight frame sigma
+    hweightPos hweightSum hparseval
+  rcases tieClassCap_or_exists_card_three shadow hshadowTie with hcap | hthree
+  · obtain ⟨-, -, -, -, -, -, -, -, k, -, -, -, -, -, -, -, -, -, -, hmargin, -⟩ :=
+      exists_selectionDefect_momentMargin atom weight frame sigma
+        hweightPos hweightSum hparseval hprimitive hshadowTie hcap hrefusal
+    nlinarith [sq_nonneg k]
+  · obtain ⟨pivot, hpivot⟩ := hthree
+    obtain ⟨-, -, -, -, -, -, -, -, k, -, -, -, -, -, -, -, -, hmargin, -⟩ :=
+      exists_threeOneOneDefect_certificate_lt_one atom weight frame sigma
+        hweightPos hweightSum hparseval hprimitive hshadowTie pivot hpivot hrefusal
+    nlinarith [sq_nonneg k]
+
 end Gtz

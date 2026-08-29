@@ -7633,3 +7633,7 @@ import Gtz.Wave.SpikeFaceTripleRefusal
 -- The stronger distinct-refusal transport: apply the finite primitive-tie
 -- sign law before taking the limit, so zero limiting pair minors cause no gap.
 import Gtz.Wave.SpikeFaceDistinctRefusal
+-- Compose compactness, the finite strict-pair sign law, and exhaustive shadow
+-- classes: on a floored spike face, only a raw atom merge can prevent the
+-- limit share from exceeding one half.
+import Gtz.Wave.SpikeFacePrimitiveLimit

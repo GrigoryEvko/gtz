@@ -3274,3 +3274,28 @@ exhaustive class-pattern assembly, the only remaining qualitative limit
 hypothesis is raw primitivity; its failure is exactly the merge layer.  The
 quantitative finite-weight sensitivity bound and merge/zero-weight recursion
 remain open.  Interior branch B and the global pair family remain open.
+
+## 2026-08-29 (fifty-second entry): the floored limit is reduced to merge
+
+`Gtz/Wave/SelectionDefectPatternAssembly.lean` and
+`Gtz/Wave/SpikeFacePrimitiveLimit.lean`, full gate 10,484; both new pins show
+exactly `[propext, Classical.choice, Quot.sound]`.
+
+- [K] `selectionDefect_share_gt_half_by_classPattern`: a positive raw defect
+  object with a tie shadow, raw primitivity, and `DistinctTripleRefusal` has
+  share above one half in either exhaustive shadow class pattern.
+- [K] `exists_spikeFace_limit_share_gt_half_of_pairMinorPositive`: for a
+  floored spike-face sequence of primitive `(6,3)` ties under the global
+  strict pair family, compactness supplies a subsequential raw defect limit;
+  the finite sign law supplies its distinct refusal even through degenerate
+  limit minors; exhaustive class dispatch then proves `1/2 < sigma_lim`
+  conditional only on raw primitivity of that limit.
+
+Thus class choice, perpendicular-refusal production, and determinant-sign
+transport are no longer qualitative hypotheses of the floored limit.  The
+sole qualitative boundary obstruction is atom merge, where raw primitivity
+is lost and the strict certificate reaches its equality locus.  After the
+merge splice, the remaining floored boundary task is quantitative: compare
+the exact finite normalized refusals with the strict limit product cost via a
+uniform normal/sensitivity bound.  Zero base-weight recursion, interior
+branch B, and the global pair family remain open.
