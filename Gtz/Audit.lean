@@ -1728,6 +1728,7 @@ import Gtz.Wave.SpikeFaceMomentMargin
 import Gtz.Wave.SpikeFaceTripleRefusal
 import Gtz.Wave.SpikeFaceDistinctRefusal
 import Gtz.Wave.SpikeFacePrimitiveLimit
+import Gtz.Wave.SelectionDefectRawMerge
 import Gtz.Wave.SelectionDefectPatternAssembly
 import Gtz.Wave.SpikeRefusalLimit
 import Gtz.Wave.SpikeFaceExtraction
@@ -44281,3 +44282,11 @@ and the primitive tie package. -/
 -- strict-pair tie sign law and exhaustive class patterns leave only loss of
 -- raw primitivity (the merge locus) on a floored spike-face limit.
 #print axioms Gtz.exists_spikeFace_limit_share_gt_half_of_pairMinorPositive
+
+-- Gtz/Wave/SelectionDefectRawMerge.lean: target-independent rank-one merge
+-- algebra and the four-atom raw defect object at a proportional pair.
+#print axioms Gtz.weighted_atomMatrix_mergedRaw_eq
+#print axioms Gtz.mergedRawWeight_pos
+#print axioms Gtz.sum_mergedRawWeight
+#print axioms Gtz.sum_mergedRawMoment
+#print axioms Gtz.exists_mergedRawDefect_of_parallel

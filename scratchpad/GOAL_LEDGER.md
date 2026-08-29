@@ -3299,3 +3299,28 @@ merge splice, the remaining floored boundary task is quantitative: compare
 the exact finite normalized refusals with the strict limit product cost via a
 uniform normal/sensitivity bound.  Zero base-weight recursion, interior
 branch B, and the global pair family remain open.
+
+## 2026-08-29 (fifty-third entry): an atom merge preserves the raw defect object
+
+`Gtz/Wave/SelectionDefectRawMerge.lean`, full gate 10,485; all five pins show
+exactly `[propext, Classical.choice, Quot.sound]`.
+
+- [K] `weighted_atomMatrix_mergedRaw_eq`: two positive weighted proportional
+  rank-one atoms merge into the canonical rescaled atom with exactly the same
+  matrix contribution.
+- [K] `mergedRawWeight_pos`, `sum_mergedRawWeight`, and
+  `sum_mergedRawMoment`: after deleting one label and updating the survivor,
+  all four weights remain positive, still sum to one, and preserve an
+  arbitrary matrix target—not merely the identity.
+- [K] `exists_mergedRawDefect_of_parallel`: any nonprimitive positive raw
+  five-atom defect object therefore descends to four positive raw atoms with
+  the same defect Parseval matrix `I-sigma dd^T`.
+
+This is the first exact merge-splice brick and deliberately does not package
+the raw rank-three base as a `WeightedDesign`.  The next consumer must identify
+the plane shadow of this four-atom raw object with the existing
+`mergedParallelDesign` of the five-atom tie shadow; then
+`isTie_mergedParallelDesign` supplies a four-atom tie shadow and exposes the
+lower-size recursion data.  The quantitative near-merge stability, floored
+sensitivity bound, zero-weight recursion, interior branch B, and global pair
+family remain open.
