@@ -1702,6 +1702,8 @@ import Gtz.Wave.SelectionStratumBudget
 import Gtz.Wave.SelectionMirrorReduction
 import Gtz.Wave.SelectionShiftedChart
 import Gtz.Wave.SelectionCurveClosed
+import Gtz.Wave.SelectionLineRectangle
+import Gtz.Wave.SelectionShiftedFinish
 import Gtz.Wave.SelectionMergeBranch
 import Gtz.Wave.TwoByTwoTransportationEndpoints
 import Gtz.Wave.ClassPairProductTransportation
@@ -43907,3 +43909,21 @@ and the primitive tie package. -/
 -- collapses.
 #print axioms Gtz.stratumCurveForm_sub_one_factor
 #print axioms Gtz.stratumCurveForm_le_one
+
+-- Gtz/Wave/SelectionLineRectangle.lean: exact global consequences of the
+-- four one-of-each refusal lines.
+#print axioms Gtz.stratum_lineRectangle_three_mul_k_sq_le_one
+#print axioms Gtz.stratum_lineRectangle_momentProduct_cap
+#print axioms Gtz.stratum_linePair_beta_floor
+#print axioms Gtz.stratum_linePair_gamma_floor
+#print axioms Gtz.stratum_merge_branch_bound_of_lineRefusal
+
+-- Gtz/Wave/SelectionShiftedFinish.lean: the gamma variance fold, the exact
+-- endpoint factorization, and the complete scalar selection stratum.
+#print axioms Gtz.stratum_shifted_beta_variance_of_positive_root
+#print axioms Gtz.stratum_shifted_gamma_variance_le_cap
+#print axioms Gtz.stratum_shifted_selection_finish
+#print axioms Gtz.stratum_shifted_selection_finish_oriented
+#print axioms Gtz.stratum_shifted_selection_finish_symmetric
+#print axioms Gtz.stratum_line_refusal_product_cap
+#print axioms Gtz.stratum_selection_closed

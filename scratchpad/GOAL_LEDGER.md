@@ -1878,6 +1878,64 @@ degenerate hyperbola branch, which is the split-collapse chamber that
 Codex's family search kept hitting at the artificial floors.  The
 collapse escapes and the mass boundary are the same face.
 
+## 2026-08-29 (seventeenth entry): the full scalar selection stratum is kernel
+
+`Gtz/Wave/SelectionLineRectangle.lean` and
+`Gtz/Wave/SelectionShiftedFinish.lean`, full gate 10,447, every pin exactly
+`[propext, Classical.choice, Quot.sound]`.
+
+The four one-of-each lines now give, in kernel:
+
+- `stratum_lineRectangle_three_mul_k_sq_le_one`: product weighting by the
+  internal class splits cancels every deviation and forces `3 k^2 <= 1`;
+- `stratum_lineRectangle_momentProduct_cap`: the unweighted rectangle gives
+  the exact bilinear cap on the two deviation sums;
+- `stratum_linePair_beta_floor` / `_gamma_floor`: split-weighting one row or
+  column gives every individual deviation the floor
+  `2 k d >= -b(1-3k^2)` (and its gamma mirror);
+- `stratum_merge_branch_bound_of_lineRefusal`: W plus one actual line refusal
+  feeds the already-landed merge certificate directly.
+
+The shifted finish is complete, not merely the binding curve:
+
+- beta shifted roots have product `-c`, `c=(1+k^2)/2`; exactly one is
+  positive, call it `x`;
+- the beta weighted mean gives `2kb <= x`;
+- the two line caps at `x` bound both gamma roots by
+  `M=bg(1+k^2)/x`; their positive weighted mean gives
+  `2kx <= b(1+k^2)`;
+- the mirror product floor and `(M-v1)(M-v2)>=0` give the SHARP gamma
+  variance cap, attained on Claude's binding curve;
+- the total certificate factors exactly as
+
+      F - 1 =
+        (4b^2g^2-1)(x-2bk)(2kx-b(1+k^2))
+          / [b x (2b^2+1)(2g^2+1)] <= 0.
+
+`4b^2g^2>1` follows from the excess law and `a>0`; the other two factors
+have opposite signs.  `stratum_shifted_selection_finish_symmetric` handles
+both choices of the positive beta root.  The headline
+`stratum_selection_closed` consumes the ORIGINAL chart hypotheses:
+`stratumWDet=0`, `stratumMirrorDet<=0`, all four
+`stratumLineDet<=0`, positive parameters, split bounds, and the excess law,
+and proves
+
+    3k^2 + 2 T_beta r1(1-r1) dl^2
+         + 2 T_gamma r3(1-r3) et^2 <= 1.
+
+This disproves the prior ledger sentence that a separate defect-mass bound
+was essential: the positive gamma mean plus the two line caps already bound
+the beta root above.  Claude's `SelectionCurveClosed` is the equality curve;
+the new gamma fold proves every feasible point lies below it.
+
+The open spike task has strictly changed category.  The scalar jaw for the
+`(alpha)(beta beta)(gamma gamma)`, `W=(alpha,beta,beta)` incidence stratum is
+DONE.  Remaining: land the semantic bridge identifying an actual classified
+boundary design's determinants with `stratumWDet`, `stratumMirrorDet`, and
+the four `stratumLineDet`; identify its certificate form with the product
+multiplier cost; then relabel/handle the other two W-incidence strata.  No
+further optimization inequality remains in this stratum.
+
 ## 2026-08-29 (seventeenth entry): the binding curve is closed in kernel
 
 `stratumCurveForm_sub_one_factor` and `stratumCurveForm_le_one`

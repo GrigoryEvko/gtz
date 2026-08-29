@@ -7500,3 +7500,9 @@ import Gtz.Wave.SelectionShiftedChart
 -- form minus one factors with exactly one nonpositive factor on the
 -- feasible interval, and equality sits at the two split collapses.
 import Gtz.Wave.SelectionCurveClosed
+-- The four one-of-each lines as a weighted rectangle: amplitude sign,
+-- moment-product cap, row/column floors, and the direct merge consumer.
+import Gtz.Wave.SelectionLineRectangle
+-- The sharp gamma fold and shifted factorization close both signs of the
+-- full scalar `(alpha)(beta beta)(gamma gamma)` selection stratum.
+import Gtz.Wave.SelectionShiftedFinish
