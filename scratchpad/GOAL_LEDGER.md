@@ -506,6 +506,15 @@ primitive `(6,3)` tie.
   explicit normalizer with the full linearized Parseval matrix equation and
   proves `sum_i F_i.dx_i=0`.  Full gate green at 10,429 jobs; all four pins
   show exactly `[propext, Classical.choice, Quot.sound]`.
+- [K] `Gtz/Wave/TwoByTwoTransportationEndpoints.lean`: the individual-label
+  KKT cone is reduced to two explicit endpoints.  A nonnegative `2 x 2` table
+  with fixed row and column marginals is parameterized by its northwest entry;
+  `transportationTwo_northwest_between_endpoints` bounds it between the two
+  greedy tables, and `transportationTwo_linearCost_le_endpoint_max` proves
+  every linear slope cost is at most the larger endpoint cost.  The chosen-ray
+  problem is therefore exactly two scalar endpoint inequalities.  Full gate
+  green at 10,431 jobs; all seven pins show exactly
+  `[propext, Classical.choice, Quot.sound]`.
 - [K] `Gtz/Wave/SharedPairEnemyBudgets.lean`: the pair-complement row itself
   was already kernel as `weighted_tripleGapDet_pairCompl`.  The new consumers
   define its nonnegative debt and prove that an enemy's weighted determinant
@@ -1206,14 +1215,11 @@ dominator has margin at most `t * (|v|^2 - 1)`.
 At the spike boundary, the individual null force and all scalar multipliers
 all three force cross-compatibilities, and the compatible-normalizer
 construction and concrete three-class normalizer assembly are now kernel.
-The class-level tangent contraction is now kernel too.  The remaining
-first-order boundary step is discrete: lift the three class-pair totals to a
-nonnegative individual-edge multiplier.  Edges to the singleton are forced;
-the two paired classes leave one `2 x 2` transportation interval whose
-endpoints are the two measured extreme rays.  Choose the endpoint maximizing
-the closed-form Schur slope
-`1-(u_ij.P S_ij d)^2/sigma` and prove that maximum positive over each attained
-class stratum.  The positive unit multiplier then
+The class-level tangent contraction and the complete `2 x 2` endpoint
+selection are now kernel.  The remaining first-order boundary step is exactly
+two scalar inequalities per attained class stratum: prove that the larger
+greedy endpoint value of the closed-form Schur slope
+`1-(u_ij.P S_ij d)^2/sigma` is positive.  The selected positive unit multiplier then
 makes the multiplier-weighted sum of the eight compression slopes zero; the
 positive unit multiplier cannot coexist with all eight required slopes at
 most `-1`.  This closes first-order escape across the classified boundary.

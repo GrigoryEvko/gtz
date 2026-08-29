@@ -7444,3 +7444,6 @@ import Gtz.Wave.RankTwoClassTangentAnnihilation
 -- the subset sum, and strict domination of the spiked set is the strict
 -- Schur condition of the base set on the orthogonal plane.
 import Gtz.Wave.SpikeDominationBridge
+-- The one-dimensional `2 x 2` transportation cone between the paired spike
+-- classes: two explicit endpoints, and every linear cost maximized at one.
+import Gtz.Wave.TwoByTwoTransportationEndpoints
