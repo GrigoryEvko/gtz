@@ -3214,3 +3214,36 @@ The former is lost precisely on merge limits; the latter must be transported
 from the finite strict-pair tie sign law by continuity.  Those are the next
 two boundary pieces before the uniform sensitivity bound.  Interior branch B
 and the global pair family remain open.
+
+## 2026-08-29 (fiftieth entry): the limit refusal comes from the pair family
+
+`Gtz/Wave/SpikeFaceTripleRefusal.lean`, full gate 10,482; all five pins show
+exactly `[propext, Classical.choice, Quot.sound]`.
+
+Entry forty-nine left three hypotheses at the limit object.  This module
+removes one of them, and identifies it with the campaign's named residual.
+
+- `exists_unit_form_nonpos_of_not_posDef`: a refused symmetric matrix has a
+  unit probe with nonpositive form.
+- `not_posDef_of_tendsto_of_not_posDef`: the refusal is CLOSED.  A limit of
+  refused matrices is refused, by compactness of the unit sphere.
+- `continuous_tripleGram`: the triple Gram is continuous in its three
+  vectors.
+- `not_posDef_tripleGram_of_tendsto`: a limit of ties has refused limit
+  triples.  No pair hypothesis and no primitivity occurs in this statement.
+- `tripleGapDet_nonpos_of_not_posDef_of_pairMinor_pos`: the landed criterion
+  `tripleGram_posDef_iff_pairVocabulary` reads strict domination as three
+  inequalities, so a refused triple with a positive first excess and a
+  positive first pair minor has a nonpositive determinant.
+- `distinctTripleRefusal_of_limit_pairFamily`: at a limit of ties whose base
+  atoms are strictly heavy and whose base pair minors are positive, every
+  distinct base triple has a nonpositive gap determinant.
+
+So the `DistinctTripleRefusal` of the join is not an independent assumption.
+It is the pair family read at the limit object, which is
+`PairMinorPositiveSixThree` transported to the face.  The wedge and the pair
+residual are the same question on this face.
+
+Two hypotheses remain at the join: primitivity of the limit base, and the
+exclusion of a parallel limit shadow triple.  Interior branch B and the
+global pair family remain open.
