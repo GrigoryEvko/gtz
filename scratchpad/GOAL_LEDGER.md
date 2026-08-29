@@ -2553,7 +2553,7 @@ then invoke `selectionRaw_sixJaw_certificate_lt_one`.  After that, the true
 boundary residual is the zero-internal-weight/finite-weight wedge.  Interior
 branch B and the global pair family remain open.
 
-## 2026-08-29 (thirty-sixth entry): the positive classified defect boundary has strict margin
+## 2026-08-29 (thirty-seventh entry): the positive classified defect boundary has strict margin
 
 Three modules landed together, full gate 10,466; every new pin shows exactly
 `[propext, Classical.choice, Quot.sound]`.
@@ -2658,3 +2658,29 @@ above the rank-two tie is within a controlled distance of the tie, and the
 six-jaw margin survives that distance.  That theorem, or a sequence
 compactness argument with the first-order rate, is the finite-weight wedge.
 Interior branch B and the global pair family remain open.
+
+## 2026-08-29 (thirty-eighth entry): raw pair refusals feed the positive boundary capstone
+
+`Gtz/Wave/SelectionDefectBoundaryAssembly.lean` composes the independently
+landed face-shadow theorem with entry thirty-seven.
+
+`exists_selectionDefect_momentMargin_of_perpRefusals` no longer assumes an
+abstract `IsTie` shadow or a tie-class cap.  Its raw inputs are:
+
+- positive five-atom weights and the defect moment `I-sigma dd^T`;
+- no parallel pair among the full raw atoms;
+- for every base pair, a nonzero probe perpendicular to `d` with nonpositive
+  pair compression;
+- no three distinct plane shadows parallel to one shadow direction;
+- all raw triple gap determinants nonpositive.
+
+The perpendicular refusals give the shadow tie through `gtz_rank_two`; the
+no-parallel-shadow-triple condition gives class size at most two; entry
+thirty-seven then returns the strict intrinsic margin `k^2/2 < sigma-1/2`.
+
+The next boundary residual is now explicit and geometric.  Either derive the
+perpendicular limit refusals and exclude the three-parallel-shadow face from a
+finite failure sequence, or analyze that `(3,1,1)` face separately.  After
+that, collide the strict margin with the finite-weight product-multiplier lower
+bound (the quantitative wedge described in entry thirty-six).  Interior branch
+B and the global pair family remain open.

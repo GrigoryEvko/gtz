@@ -7568,3 +7568,7 @@ import Gtz.Wave.SelectionSecondStratumCurves
 -- shadow pair and `gtz_rank_two` supplies a dominating one.  The exact
 -- finite compression bound holds at every spike-carrying tie.
 import Gtz.Wave.SelectionDefectShadowTie
+-- Raw perpendicular pair refusals make the genuine defect shadow a tie;
+-- excluding a three-member shadow class supplies the cap, so the positive
+-- boundary margin now has no abstract classification hypotheses.
+import Gtz.Wave.SelectionDefectBoundaryAssembly

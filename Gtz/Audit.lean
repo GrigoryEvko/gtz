@@ -1723,6 +1723,7 @@ import Gtz.Wave.SelectionDefectShadowDesign
 import Gtz.Wave.SelectionAxisSignSymmetry
 import Gtz.Wave.SelectionDefectPositiveBoundary
 import Gtz.Wave.SelectionDefectShadowTie
+import Gtz.Wave.SelectionDefectBoundaryAssembly
 import Gtz.Wave.SelectionMergeBranch
 import Gtz.Wave.TwoByTwoTransportationEndpoints
 import Gtz.Wave.ClassPairProductTransportation
@@ -44102,3 +44103,8 @@ and the primitive tie package. -/
 #print axioms Gtz.noStrictPair_of_perpRefusals
 #print axioms Gtz.isTie_of_perpRefusals
 #print axioms Gtz.tieClass_card_le_two_of_no_parallel_triple
+
+-- Gtz/Wave/SelectionDefectBoundaryAssembly.lean: the raw perpendicular pair
+-- refusals and no-three-parallel-shadow condition discharge the shadow
+-- tie/class-cap inputs of the strict positive-boundary margin theorem.
+#print axioms Gtz.exists_selectionDefect_momentMargin_of_perpRefusals
