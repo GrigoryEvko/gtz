@@ -407,7 +407,13 @@ primitive `(6,3)` tie.
   annihilating cone is two-dimensional, as at the diamond fence.  Remaining:
   the same certificate over the whole attaining subfamily of the classified
   base, and the mechanization by the diamond-fence pattern (canonical frame,
-  exact rays, static obstruction).
+  exact rays, static obstruction).  Extended: four attaining points in three
+  distinct class strata all close with the whole annihilating cone positive
+  (slope ranges `[+0.58,+0.72]`, `[+0.22,+0.55]`, `[+0.017,+0.17]`,
+  `[+0.44,+0.56]`; eight tight compressions and rank six at every point).
+  The mechanization target is one annihilating multiplier with positive
+  `eps`-slope per stratum, as a rational function of the classified family
+  parameters.
 - [K] `Gtz/Wave/SharedPairEnemyBudgets.lean`: the pair-complement row itself
   was already kernel as `weighted_tripleGapDet_pairCompl`.  The new consumers
   define its nonnegative debt and prove that an enemy's weighted determinant
