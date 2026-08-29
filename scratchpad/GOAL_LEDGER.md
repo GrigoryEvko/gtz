@@ -2123,3 +2123,31 @@ targets for the exact closure: fold `r3` into the gamma-2 line (makes
 `V_gamma` linear in the in-W gamma deviation), fold `m` by its
 `v3`-signed slope, and factor the one-variable remainder.  The engine
 is the same as the first stratum.
+
+## 2026-08-29 (twenty-first entry): the second stratum folds into the merge
+
+Two exact computations and one corrected fold on the `(beta beta
+gamma)` stratum:
+
+- On any curve with the two gamma lines bound through DIFFERENT beta
+  atoms, the W law factors as `(u1'^2 - 2bk u1' + b^2(k^2+1)) *
+  (2 u1' u2' - 4bk u1' + (2b^2+1)(k^2+1)) / u1'^2`.  The first factor
+  has negative discriminant and never vanishes, so the curve law is
+  `u2' = 2bk - c(2b^2+1)/u1'`.  But the CROSS lines then demand
+  `u1' <= u2'` and `u2' <= u1'` at once: the double-line curve is
+  feasible only at `u1' = u2'`, which is the merge.
+- Consistently, the observed active set binds both gamma lines through
+  the SAME beta atom, which forces the two gamma readings equal — the
+  merge again.
+- At the merge slice (`de3 = 0`) the stratum's W law becomes the FIRST
+  stratum's variance law, the line floors become the same `-phi`
+  floor, and the budget is identical: the merge slice of the second
+  stratum IS the kernel merge branch (`stratum_merge_branch_bound`).
+
+So the second stratum's supremum is attained on the merge slice and is
+covered by the existing kernel theorem.  The remaining obligation is
+the off-merge fold: the certificate form is convex in the in-W gamma
+deviation with the far side capped by the lines through the larger
+shifted beta deviation, and the fold must land every configuration on
+the merge slice or on a refusal boundary.  The chamber pairing of the
+lines is the one genuinely new feature relative to the first stratum.
