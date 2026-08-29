@@ -7527,6 +7527,9 @@ import Gtz.Wave.SelectionSixJawStrict
 -- A primitive design's proportional shadow classes have nonproportional axis
 -- readings; positive class weights therefore extract strict nonzero contrasts.
 import Gtz.Wave.SelectionPrimitiveSplit
+-- Canonical permutation of an abstract `(2,2,1)` tie-class partition into
+-- the fixed `[singleton,beta,beta,gamma,gamma]` selection-chart order.
+import Gtz.Wave.SelectionClassRelabel
 -- The curves of the second selection stratum: the double-root cap identity
 -- (the gamma data cancels, the bound is the merge-branch inequality) and
 -- the line-floor factorization (the feasibility factor carries the sign).

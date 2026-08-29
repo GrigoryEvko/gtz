@@ -1712,6 +1712,7 @@ import Gtz.Wave.SelectionSixJaw
 import Gtz.Wave.SelectionCostBridge
 import Gtz.Wave.SelectionSixJawStrict
 import Gtz.Wave.SelectionPrimitiveSplit
+import Gtz.Wave.SelectionClassRelabel
 import Gtz.Wave.SelectionMergeBranch
 import Gtz.Wave.TwoByTwoTransportationEndpoints
 import Gtz.Wave.ClassPairProductTransportation
@@ -43987,6 +43988,12 @@ and the primitive tie package. -/
 -- two-atom shadow class supplies a strict split and nonzero contrast.
 #print axioms Gtz.axisReading_ne_smul_of_frameShadow_smul_of_isPrimitiveDesign
 #print axioms Gtz.exists_twoWeight_orientedAxisSplit_of_primitive_shadowClass
+
+-- Gtz/Wave/SelectionClassRelabel.lean: extract the singleton and both pair
+-- classes as a permutation of `Fin 5`, including the sharp `(5,3)` wrapper.
+#print axioms Gtz.ne_of_tieClass_eq_of_tieClass_eq_of_ne
+#print axioms Gtz.exists_two_two_one_tieClassPermutation
+#print axioms Gtz.exists_two_two_one_tieClassPermutation_naimarkSharp
 
 -- Gtz/Wave/SelectionSecondStratumCurves.lean: the two binding curves of
 -- the second selection stratum.  The double-root cap identity cancels the

@@ -2362,3 +2362,28 @@ remaining boundary extraction is now exactly (i) produce/relabel the two
 the six determinant refusals and moment equations, and (iii) handle limits in
 which an internal weight itself vanishes.  Interior branch B and the global
 pair family remain open.
+
+## 2026-08-29 (twenty-ninth entry): the abstract classes are canonically relabeled
+
+`Gtz/Wave/SelectionClassRelabel.lean`, full gate 10,456; all three pins show
+exactly `[propext, Classical.choice, Quot.sound]`.
+
+- `ne_of_tieClass_eq_of_tieClass_eq_of_ne`: labels in unequal tie classes are
+  distinct.
+- `exists_two_two_one_tieClassPermutation`: the anonymous singleton and two
+  pair-class Finsets from `exists_tieClasses_two_two_one` are extracted into
+  five pairwise-distinct labels and packaged as `relabel : Equiv.Perm (Fin 5)`
+  with canonical class pattern
+  `{relabel 0}`, `{relabel 1,relabel 2}`, `{relabel 3,relabel 4}`.
+- `exists_two_two_one_tieClassPermutation_naimarkSharp`: the direct wrapper
+  for the sharp rank-two dual of every primitive `(5,3)` tie.
+
+This removes the combinatorial/relabeling part of the boundary extraction.
+After composing with `SelectionPrimitiveSplit`, the fixed semantic chart now
+has both canonical paired classes and their strict split/contrast coordinates.
+The remaining positive-weight boundary transport is purely algebraic: show
+that the limiting five-atom shadow supplies the landed class Gram/moment laws,
+transport its six nonpositive gap determinants to
+`selectionStratumTripleDet`, and identify the defect share.  Zero internal
+weights remain separate wedge faces.  Interior branch B and the global pair
+family remain open.
