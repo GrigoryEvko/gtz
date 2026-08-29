@@ -1991,6 +1991,34 @@ three positive class excesses; flip the two paired class representatives and
 their readings by these signs; express the internal positive weights as
 splits `r1,r3`; and obtain the common moment scale `k` from cross Parseval.
 
+## 2026-08-29 (twentieth entry): the canonical chart parameters are extracted
+
+`Gtz/Wave/SelectionChartExtraction.lean`, full gate 10,450; all four pins
+show exactly `[propext, Classical.choice, Quot.sound]`.
+
+- `exists_selectionSqrtExcesses`: three positive class excesses and the
+  classified cubic excess law produce positive square-root coordinates
+  `a,b,g` and the exact chart surface
+  `a^2+b^2+g^2+1 = 4a^2b^2g^2`.
+- `selectionMomentRatio_to_meanRatio`: the landed cleared class-moment ratio,
+  together with the class leverage laws, becomes the ratio of the two class
+  means.  This is the exact algebraic bridge from the classified moment
+  equations to the chart coordinates.
+- `exists_selectionMomentScale`: two such mean ratios put all three class
+  means on the single canonical ray `(ka,-kb,-kg)`.
+- `exists_twoWeight_readingSplit`: any positive two-atom class has a unique
+  split parameter `0<r<1` and contrast giving readings
+  `mean+(1-r)contrast` and `mean-r contrast`.
+
+Together with `exists_selectionClass_orientation`, every *elementary*
+coordinate choice used by `SelectionStratumSemantic` is now kernel.  The
+remaining semantic delta is not coordinate algebra: instantiate these
+bridges from an arbitrary classified attained boundary object (including its
+class membership and moment equations), transport its determinant refusals,
+and cover the other weak-triple incidence patterns.  The first adversarial
+incidence stratum itself remains completely closed by
+`selectionStratum_certificate_le_one`.
+
 ## 2026-08-29 (seventeenth entry): the binding curve is closed in kernel
 
 `stratumCurveForm_sub_one_factor` and `stratumCurveForm_le_one`

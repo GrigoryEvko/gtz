@@ -7512,3 +7512,6 @@ import Gtz.Wave.SelectionStratumSemantic
 -- Canonical sign orientation of the three classified planar classes from
 -- their pairing squares and negative pairing product.
 import Gtz.Wave.SelectionClassOrientation
+-- Extraction of positive square-root excesses, the canonical class-moment
+-- scale, and the unique two-weight split/contrast coordinates.
+import Gtz.Wave.SelectionChartExtraction

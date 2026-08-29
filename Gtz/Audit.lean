@@ -1706,6 +1706,7 @@ import Gtz.Wave.SelectionLineRectangle
 import Gtz.Wave.SelectionShiftedFinish
 import Gtz.Wave.SelectionStratumSemantic
 import Gtz.Wave.SelectionClassOrientation
+import Gtz.Wave.SelectionChartExtraction
 import Gtz.Wave.SelectionMergeBranch
 import Gtz.Wave.TwoByTwoTransportationEndpoints
 import Gtz.Wave.ClassPairProductTransportation
@@ -43944,3 +43945,10 @@ and the primitive tie package. -/
 -- Gtz/Wave/SelectionClassOrientation.lean: explicit square-one class signs
 -- put every oriented rank-two class Gram in the chart gauge `(ab,ag,-bg)`.
 #print axioms Gtz.exists_selectionClass_orientation
+
+-- Gtz/Wave/SelectionChartExtraction.lean: square-root excess gauge, canonical
+-- moment scale, and positive internal split/contrast extraction.
+#print axioms Gtz.exists_selectionSqrtExcesses
+#print axioms Gtz.selectionMomentRatio_to_meanRatio
+#print axioms Gtz.exists_selectionMomentScale
+#print axioms Gtz.exists_twoWeight_readingSplit
