@@ -7456,3 +7456,10 @@ import Gtz.Wave.SpikeProductMultiplierIdentity
 -- Inflation makes a weak set strict: the engine of the zeroth-order kill at
 -- the equality stratum of the spike face.
 import Gtz.Wave.WeakInflationStrict
+-- Cross-Parseval pins the three class moments to one normalized Cramer ray:
+-- one nonnegative amplitude supplies all three squares and signed products.
+import Gtz.Wave.SpikeClassMomentAmplitude
+-- The amplitude is at most half the mass: one arithmetic-geometric step per
+-- class pair, the class collapse of the multiplier against the unit-null
+-- reading law, and the per-class marginal sums.
+import Gtz.Wave.AmplitudeHalfMassBound

@@ -1694,10 +1694,12 @@ import Gtz.Wave.SharedPairEnemyProbeTransport
 import Gtz.Wave.SpikeCompressionInvariance
 import Gtz.Wave.SpikeDominationBridge
 import Gtz.Wave.WeakInflationStrict
+import Gtz.Wave.AmplitudeHalfMassBound
 import Gtz.Wave.TwoByTwoTransportationEndpoints
 import Gtz.Wave.ClassPairProductTransportation
 import Gtz.Wave.SpikeProductMultiplierIdentity
 import Gtz.Wave.RankTwoClassTangentAnnihilation
+import Gtz.Wave.SpikeClassMomentAmplitude
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -43798,3 +43800,19 @@ and the primitive tie package. -/
 -- domination.  If `S - 1` is positive semidefinite and `1 < c`, then
 -- `c * S - 1` is positive definite.
 #print axioms Gtz.posDef_smul_sub_one_of_weak
+
+-- Gtz/Wave/SpikeClassMomentAmplitude.lean: the three class cross moments lie
+-- on one normalized Gram-kernel ray, removing the three product assumptions
+-- from the spike product-certificate identity.
+#print axioms Gtz.rankTwoClass_kernelMoment_pair_ratio
+#print axioms Gtz.rankTwoClass_kernelMoment_ratios
+#print axioms Gtz.rankTwoClass_momentPair_of_amplitude
+#print axioms Gtz.exists_spikeClassMomentAmplitude
+
+-- Gtz/Wave/AmplitudeHalfMassBound.lean: the scalar core of the open-stratum
+-- bound.  The class collapse `mu * a^2 * (1 - T_A) = T_A * T_C`, and the
+-- amplitude of the product multiplier is at most half the total reading
+-- mass.  At the spike face the mass is `1 - sigma`, so the pairing is
+-- strictly positive when `sigma > 2/3`.
+#print axioms Gtz.rankTwoClassPairMultiplier_mul_readingSq
+#print axioms Gtz.classAmplitude_le_half_mass
