@@ -2552,3 +2552,54 @@ moment scale/readings, strict primitive splits, and six limiting tie signs,
 then invoke `selectionRaw_sixJaw_certificate_lt_one`.  After that, the true
 boundary residual is the zero-internal-weight/finite-weight wedge.  Interior
 branch B and the global pair family remain open.
+
+## 2026-08-29 (thirty-sixth entry): the face shadow is a tie
+
+`Gtz/Wave/SelectionDefectShadowTie.lean`, commit 1c824e08, full gate 10,463;
+all five pins show exactly `[propext, Classical.choice, Quot.sound]`.
+
+The canonical extraction of entries twenty-nine thru thirty-five takes the
+classification of the shadow as a hypothesis (`hshadowTie`, `hclassCap`).
+This module produces the two hypotheses from the refusals of the ten spiked
+pairs.
+
+- `planeCoords_shadowPair_gap_form`: for a probe `x` orthogonal to the axis,
+  its two plane coordinates carry the shadow pair gap form, and that form is
+  the full pair compression `x^T (S_ij - 1) x`.
+- `exists_pair_compression_bound_of_spike_isTie`: at a `(6,3)` tie whose atom
+  `e` is the spike `sqrt(L) d` with `L > 1`, every base pair has a nonzero
+  orthogonal probe with compression at most `(x^T S_ij d)^2 / (s_ij + L - 1)`.
+  This is exact at every finite tie.  No limit occurs.
+- `noStrictPair_of_perpRefusals` and `isTie_of_perpRefusals`: when every pair
+  has an orthogonal probe with nonpositive compression (the limit form of the
+  bound), no shadow pair dominates strictly, and `gtz_rank_two` gives a
+  dominating shadow pair.  The shadow design is a tie.  The statement takes
+  any `WeightedDesign 5 2` whose atoms are the raw shadows, so it applies to
+  `selectionDefectShadowDesign` by `rfl`.
+- `tieClass_card_le_two_of_no_parallel_triple`: a class of three shadow atoms
+  is a triple of pairwise parallel shadows.  The class cap follows from the
+  absence of such a triple.  A parallel shadow triple means three base atoms
+  in one plane with the axis, which is four coplanar atoms with the spike in
+  the six-atom design.  The coplanar bridge excludes it at finite designs
+  only.  The `(3,1,1)` face is a named stratum.
+
+The map of the boundary lane after this entry.  The closed limit system on
+the face is feasible: the measured attaining points have the enemy strict and
+all eight cross-class compressions singular.  A compactness argument alone
+gives no contradiction.  The kill is first order.  At a finite tie with spike
+weight `tau` and share `sigma`, the normalized shadow (weights divided by
+`1 - tau`, shadow atoms scaled by `sqrt(1 - tau)`) is an exact `(5,2)`
+design, and the compression bound becomes
+
+    x^T ((1 - tau) S_ij - 1) x
+      <= tau * [ (1 - tau) (x^T S_ij d)^2 / (sigma + tau (s_ij - 1)) - |x|^2 ] .
+
+The bracket is the exact form of the measured slope law
+`1 - (u . S d)^2 / sigma`.  The six-jaw certificate `cost < sigma` says the
+multiplier average of `(u_p . S_p d)^2` is below `sigma`, so the averaged
+bracket is negative.  The missing step is a quantitative stability theorem:
+a `(5,2)` design whose classified probes have compressions of order `tau`
+above the rank-two tie is within a controlled distance of the tie, and the
+six-jaw margin survives that distance.  That theorem, or a sequence
+compactness argument with the first-order rate, is the finite-weight wedge.
+Interior branch B and the global pair family remain open.
