@@ -2103,3 +2103,23 @@ reproduced).
 The one-of-each W pattern (the third incidence) has never appeared in
 any extraction or search; its W determinant is affine by the conic
 law, and its feasibility needs a check before any closing effort.
+
+## 2026-08-29 (twentieth entry): the second stratum has the same ceiling
+
+Direct maximization on the validated `(beta beta gamma)` chart (direct
+reading coordinates, W determinant as an equality constraint): the
+supremum of the certificate form is again EXACTLY one
+(`max F = 1.0000000` at the first sampled family configuration), with
+a four-triple active cluster: the alpha-beta-beta floor, two
+one-of-each lines through one beta atom, and the beta-beta-gamma-2
+parabola.  The same ceiling and the same boundary structure as the
+closed first stratum.
+
+The chart facts, verified at six decimals at `best_3`: the W law is
+the first stratum's parabola with the in-W gamma reading at a root,
+`Q` eliminates linearly, and the alpha-beta-beta refusal collapses to
+"the two roots of the W parabola share a sign".  The fold-and-factor
+targets for the exact closure: fold `r3` into the gamma-2 line (makes
+`V_gamma` linear in the in-W gamma deviation), fold `m` by its
+`v3`-signed slope, and factor the one-variable remainder.  The engine
+is the same as the first stratum.
