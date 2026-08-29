@@ -266,6 +266,24 @@ primitive `(6,3)` tie.
   three axioms (finite lookup equalities need only `propext`).  This closes the
   normalized symmetric formula, not yet the upstream chart-to-formula bridge
   or asymmetric class splits.
+- [K] `Gtz/Wave/FiniteDeflationAsymmetricBernstein*.lean`,
+  `FiniteDeflationBernsteinPower.lean`, and
+  `FiniteDeflationAsymmetricPower.lean`: the exact arbitrary-split tensor is
+  now kernel data.  Twenty-one independently compiled outer slices store all
+  40,425 coefficients as the floor `978431510289600` plus `NNRat` slack.
+  `floor_le_asymmetricLargeEndpointBernsteinValue` iterates the Fin-indexed
+  Bernstein floor through degrees `(20,10,4,4,6)`, and
+  `asymmetricLargeEndpointBernsteinValue_pos` gives strict positivity on the
+  five-cube.  Fixed-degree transforms for 4, 6, 10, and 20 reconstruct an
+  ordinary nested power evaluation without expanding the full tensor;
+  `asymmetricLargeEndpointBernsteinValue_eq_powerValue` and
+  `asymmetricLargeEndpointPowerValue_pos` complete that staged weld.  The
+  vector-literal representation was rejected after one slice reached 9 GB;
+  lightweight `Fin.cases` slices compile independently in bounded memory.
+  Full gate green at 10,390 jobs and all twelve public theorem pins show only
+  `[propext, Classical.choice, Quot.sound]`.  Still open: the exact collision
+  between this nested power value and the compact semantic asymmetric
+  squared-residual core.
 - [K] `Gtz/Wave/FiveThreeTieClassPattern.lean`: the sharp rank-two dual of
   every primitive `(5,3)` tie has class pattern exactly `(2,2,1)`.
   `card_tieClass_naimarkSharp_le_two` wraps the landed complementary-triple
@@ -762,7 +780,7 @@ primitive `(6,3)` tie.
   The small-regime squared residual is not uniformly positive because its
   rational base is often already positive; it must use the kernel disjunction
   above rather than unconditional squaring.
-- [M] Exact asymmetric `Q=B` radical audit:
+- [K/M] Exact asymmetric `Q=B` radical audit:
   `scratchpad/finite_collar_asymmetric_bernstein.py`.  For arbitrary class
   splits `alpha,beta in [0,1]`, the two selected cross readings share one
   radical because their square roots are a common factor divided by `beta`
@@ -771,9 +789,11 @@ primitive `(6,3)` tie.
   polynomial of degrees `(20,10,4,4,6)` with 8,306 power terms.  Its exact
   natural-degree Bernstein tensor has 40,425 entries: zero negative, zero
   zero, and minimum `978431510289600`.  Ten million feasible Float64 points
-  independently produced zero sign failures before the exact run.  Thus no
-  split subdivision is needed; the remaining work is a finite five-variable
-  kernel replay and algebraic weld.  This is [M], not kernel.
+  independently produced zero sign failures before the exact run.  The full
+  tensor, its uniform floor, and its staged power reconstruction are now [K]
+  above.  The measured derivation from the compact semantic endpoint formulas
+  and the final coefficient collision remain [M/H], so arbitrary-split
+  endpoint positivity itself is not yet claimed kernel.
 - [M] The weight-only erased-five mixture law does not close the diamond fence:
   all 52 admissible sampled sixth atoms survived every erased-label LP (best
   reported value `-0.022727`).  The fence is closed by the two-ray
@@ -910,11 +930,12 @@ The cross-free base is explicitly false, so use
 the squared residual.  The symmetric large endpoint's 1,071 coefficients,
 uniform Bernstein floor, Bernstein-to-power weld, semantic factor identity,
 coefficient sign, and unsquared positivity are now kernel.  The arbitrary-split
-large endpoint now has an exact positive 40,425-entry tensor [M].  Replay it in
-outer-`x` slices to bound memory, iterate the Fin-indexed coefficient-floor
-theorem through five variables, and stage the Bernstein-to-power weld rather
-than normalizing one giant sum.  In parallel, land the algebraic bridge from
-the class-adapted finite-deflation chart to the normalized endpoint formulas.
+large endpoint's 40,425-entry tensor, five-variable floor, and nested
+power-value reconstruction are kernel too.  Generate signed intermediate
+power-coefficient slices so the remaining collision with the compact semantic
+squared-residual core reduces to local rational identities instead of one
+40,425-term normalization.  In parallel, land the algebraic bridge from the
+class-adapted finite-deflation chart to the normalized endpoint formulas.
 The small endpoint must retain the base-positive/squared
 disjunction.  Once the shared endpoint and trivial axis endpoints land, the
 chord consumers close the finite Branch-A collar.  The remaining compact

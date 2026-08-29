@@ -7380,3 +7380,6 @@ import Gtz.Wave.FiniteDeflationSymmetricWeld
 -- 45-entry coefficient-sign replay, and strict positivity of the unsquared
 -- symmetric endpoint expression.
 import Gtz.Wave.FiniteDeflationSymmetricCoefficient
+-- The full arbitrary-split 40,425-entry Bernstein tensor, its uniform floor,
+-- and a staged degree-4/6/10/20 reconstruction to a nested power value.
+import Gtz.Wave.FiniteDeflationAsymmetricPower

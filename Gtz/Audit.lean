@@ -1657,6 +1657,7 @@ import Gtz.Wave.FiniteDeflationCollarRadical
 import Gtz.Wave.FiniteDeflationSymmetricBernstein
 import Gtz.Wave.FiniteDeflationSymmetricWeld
 import Gtz.Wave.FiniteDeflationSymmetricCoefficient
+import Gtz.Wave.FiniteDeflationAsymmetricPower
 import Gtz.Wave.PairFamilyBracketFloors
 import Gtz.Wave.BracketLayer
 import Gtz.Wave.FourSetPsdLayer
@@ -43554,3 +43555,17 @@ and the primitive tie package. -/
 #print axioms Gtz.symmetricLargeEndpointSquaredResidual_cleared
 #print axioms Gtz.symmetricLargeEndpointSquaredResidual_pos
 #print axioms Gtz.symmetricLargeEndpointWeightFactor_neg
+
+-- Full arbitrary-split Bernstein replay and staged power reconstruction.
+#print axioms Gtz.asymmetricLargeEndpointBernsteinData_ge
+#print axioms Gtz.asymmetricLargeEndpointBernsteinCoeff_ge
+#print axioms Gtz.floor_le_asymmetricLargeEndpointBernsteinValue
+#print axioms Gtz.asymmetricLargeEndpointBernsteinValue_pos
+#print axioms Gtz.finiteCollar_sum_fin_eleven
+#print axioms Gtz.finiteCollar_sum_fin_twentyOne
+#print axioms Gtz.bernsteinPowerTransformFour_reconstruct
+#print axioms Gtz.bernsteinPowerTransformSix_reconstruct
+#print axioms Gtz.bernsteinPowerTransformTen_reconstruct
+#print axioms Gtz.bernsteinPowerTransformTwenty_reconstruct
+#print axioms Gtz.asymmetricLargeEndpointBernsteinValue_eq_powerValue
+#print axioms Gtz.asymmetricLargeEndpointPowerValue_pos
