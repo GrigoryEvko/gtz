@@ -284,6 +284,15 @@ primitive `(6,3)` tie.
   `[propext, Classical.choice, Quot.sound]`.  Still open: the exact collision
   between this nested power value and the compact semantic asymmetric
   squared-residual core.
+- [K] `Gtz/Wave/FiniteDeflationAsymmetricMiddle*.lean`: the four inner power
+  transforms are no longer merely abstract.  For each of the 21 outer
+  Bernstein labels, one independently compiled signed
+  `11 x 5 x 5 x 7` rational table is proved equal to
+  `asymmetricLargeEndpointPowerRatio i`; the packaged theorem is
+  `asymmetricLargeEndpointPowerRatio_eq_middle`.  Every slice contains a
+  1,925-coefficient collision and was compiled separately with bounded
+  two-lane memory.  The final 21-term outer transform is deliberately not
+  expanded: the next lane pivots to the structural monotonicity below.
 - [K] `Gtz/Wave/FiveThreeTieClassPattern.lean`: the sharp rank-two dual of
   every primitive `(5,3)` tie has class pattern exactly `(2,2,1)`.
   `card_tieClass_naimarkSharp_le_two` wraps the landed complementary-triple
@@ -910,6 +919,20 @@ primitive `(6,3)` tie.
 - [M] The eight first-order diamond slopes do not span the tangent space:
   exact rank six, nullity four.  Do not try to close the finite family by
   first-order KKT rank alone.
+- [M] Two proposed compact decompositions of the asymmetric positive core are
+  false.  After subtracting the corner value and substituting all five
+  variables by their distances from one, 18,618 of 37,226 displayed power
+  coefficients are negative.  Centering the two split variables at `1/2`
+  leaves all 25 split bidegrees and 6,721 negative coefficients.  Thus the
+  final asymmetric bridge is not a simple “corner plus positive monomials” or
+  “symmetric core plus split squares” identity.
+- [M] Exact coefficient differences reveal a different structure: all 38,500
+  forward Bernstein differences in `x` are strictly negative, and all 36,750
+  forward differences in the collar ratio are nonpositive (34,999 negative,
+  1,751 zero).  The alpha, beta, and surviving-weight directions have both
+  signs.  Therefore the polynomial minimum reduces to `x=1`, `ratio=1`, where
+  only a `(4,4,6)` boundary polynomial remains.  This monotonicity is measured
+  from the exact landed table, not yet a semantic/core theorem.
 
 ## Next action
 
@@ -930,12 +953,15 @@ The cross-free base is explicitly false, so use
 the squared residual.  The symmetric large endpoint's 1,071 coefficients,
 uniform Bernstein floor, Bernstein-to-power weld, semantic factor identity,
 coefficient sign, and unsquared positivity are now kernel.  The arbitrary-split
-large endpoint's 40,425-entry tensor, five-variable floor, and nested
-power-value reconstruction are kernel too.  Generate signed intermediate
-power-coefficient slices so the remaining collision with the compact semantic
-squared-residual core reduces to local rational identities instead of one
-40,425-term normalization.  In parallel, land the algebraic bridge from the
-class-adapted finite-deflation chart to the normalized endpoint formulas.
+large endpoint's 40,425-entry tensor, five-variable floor, nested power-value
+reconstruction, and all 21 signed inner-power collisions are kernel too.  Do
+not continue with a giant final outer collision.  Instead prove, directly from
+the normalized rational/matrix endpoint formulas, that the cleared core is
+nonincreasing in the proportional collar scale `x` and in the ratio.  This
+reduces the semantic bridge to the 125-term boundary at `x=ratio=1`, where a
+small three-variable Bernstein or direct matrix certificate is sufficient.
+In parallel, land the algebraic bridge from the class-adapted finite-deflation
+chart to the normalized endpoint formulas.
 The small endpoint must retain the base-positive/squared
 disjunction.  Once the shared endpoint and trivial axis endpoints land, the
 chord consumers close the finite Branch-A collar.  The remaining compact

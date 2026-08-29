@@ -7383,3 +7383,6 @@ import Gtz.Wave.FiniteDeflationSymmetricCoefficient
 -- The full arbitrary-split 40,425-entry Bernstein tensor, its uniform floor,
 -- and a staged degree-4/6/10/20 reconstruction to a nested power value.
 import Gtz.Wave.FiniteDeflationAsymmetricPower
+-- Independently checked signed inner-power polynomials for all 21 outer
+-- Bernstein labels; the final outer collision is intentionally left separate.
+import Gtz.Wave.FiniteDeflationAsymmetricMiddle

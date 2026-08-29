@@ -1658,6 +1658,7 @@ import Gtz.Wave.FiniteDeflationSymmetricBernstein
 import Gtz.Wave.FiniteDeflationSymmetricWeld
 import Gtz.Wave.FiniteDeflationSymmetricCoefficient
 import Gtz.Wave.FiniteDeflationAsymmetricPower
+import Gtz.Wave.FiniteDeflationAsymmetricMiddle
 import Gtz.Wave.PairFamilyBracketFloors
 import Gtz.Wave.BracketLayer
 import Gtz.Wave.FourSetPsdLayer
@@ -43569,3 +43570,27 @@ and the primitive tie package. -/
 #print axioms Gtz.bernsteinPowerTransformTwenty_reconstruct
 #print axioms Gtz.asymmetricLargeEndpointBernsteinValue_eq_powerValue
 #print axioms Gtz.asymmetricLargeEndpointPowerValue_pos
+
+-- Signed inner-power collisions for the 21 outer Bernstein labels.
+#print axioms Gtz.asymmetricLargeEndpointPowerRatio0_eq_middle
+#print axioms Gtz.asymmetricLargeEndpointPowerRatio1_eq_middle
+#print axioms Gtz.asymmetricLargeEndpointPowerRatio2_eq_middle
+#print axioms Gtz.asymmetricLargeEndpointPowerRatio3_eq_middle
+#print axioms Gtz.asymmetricLargeEndpointPowerRatio4_eq_middle
+#print axioms Gtz.asymmetricLargeEndpointPowerRatio5_eq_middle
+#print axioms Gtz.asymmetricLargeEndpointPowerRatio6_eq_middle
+#print axioms Gtz.asymmetricLargeEndpointPowerRatio7_eq_middle
+#print axioms Gtz.asymmetricLargeEndpointPowerRatio8_eq_middle
+#print axioms Gtz.asymmetricLargeEndpointPowerRatio9_eq_middle
+#print axioms Gtz.asymmetricLargeEndpointPowerRatio10_eq_middle
+#print axioms Gtz.asymmetricLargeEndpointPowerRatio11_eq_middle
+#print axioms Gtz.asymmetricLargeEndpointPowerRatio12_eq_middle
+#print axioms Gtz.asymmetricLargeEndpointPowerRatio13_eq_middle
+#print axioms Gtz.asymmetricLargeEndpointPowerRatio14_eq_middle
+#print axioms Gtz.asymmetricLargeEndpointPowerRatio15_eq_middle
+#print axioms Gtz.asymmetricLargeEndpointPowerRatio16_eq_middle
+#print axioms Gtz.asymmetricLargeEndpointPowerRatio17_eq_middle
+#print axioms Gtz.asymmetricLargeEndpointPowerRatio18_eq_middle
+#print axioms Gtz.asymmetricLargeEndpointPowerRatio19_eq_middle
+#print axioms Gtz.asymmetricLargeEndpointPowerRatio20_eq_middle
+#print axioms Gtz.asymmetricLargeEndpointPowerRatio_eq_middle
