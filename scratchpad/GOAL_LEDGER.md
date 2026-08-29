@@ -1992,3 +1992,31 @@ classified boundary object supplies the scalar hypotheses), the two
 other W-incidence strata by the same engine, and the collapse-endpoint
 exclusions (primitivity, activation — both with kernel engines).  Then
 the wedge, branch B, and the pair family.
+
+## 2026-08-29 (nineteenth entry): the second stratum chart is validated
+
+The `(beta beta gamma)` stratum — W takes both atoms of one pair and
+one atom of the other pair, the singleton stays outside — has its exact
+chart, verified to six decimals at the `best_3` attaining point
+(`Q = 0.729894` both sides, `F = 0.548241`, the pairing `0.62236`
+reproduced).
+
+- The W determinant is `-(2b^2+1) de3^2 + 2g[k(4b^2+1) + b m] de3
+  - g^2 X_W`, with `X_W` EXACTLY the first stratum's W bracket: the
+  second stratum's W law is the first stratum's parabola with the
+  in-W gamma reading at a root.
+- The W law is LINEAR in both `m` and the contrast energy `Q`, so
+  `V_beta` eliminates exactly:
+  `F = 3k^2 + de3^2/g^2 + 2 T3 r3 de3^2/(1-r3)
+     - 2 T2 [k(4b^2+1) + b m] de3 / g + T2 [8b^2k^2 + 4bk m + k^2+1]`,
+  where `T2 (1+2b^2) = 1` collapsed the leading coefficient.
+- `F` is linear in `m` with slope proportional to the shifted in-W
+  gamma reading `v3 = 2kg - de3`, and after the gamma-2 line fold
+  `V_gamma` is linear in `de3`.  The same fold-and-factor engine
+  applies; the refusal inventory is the alpha-beta-beta floor (the
+  first stratum's W as an inequality), the alpha-gamma-gamma floor,
+  the four lines, and the parabolas.
+
+The one-of-each W pattern (the third incidence) has never appeared in
+any extraction or search; its W determinant is affine by the conic
+law, and its feasibility needs a check before any closing effort.
