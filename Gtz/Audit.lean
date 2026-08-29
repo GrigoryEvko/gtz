@@ -1683,6 +1683,7 @@ import Gtz.Wave.SharedPairEnemyBudgets
 import Gtz.Wave.SharedPairEnemyTransverseBudget
 import Gtz.Wave.LightestAtomBounds
 import Gtz.Wave.StrictMarginResolventBound
+import Gtz.Wave.RankTwoClassPairMultiplier
 import Gtz.Wave.SharedPairEnemyDeflationBridge
 import Gtz.Wave.SharedPairEnemyProbeTransport
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
@@ -43681,3 +43682,17 @@ and the primitive tie package. -/
 -- to singular in proportion to the erased weight.
 #print axioms Gtz.finiteDeflationRho_le_of_spectralFloor
 #print axioms Gtz.strictMargin_le_of_one_le_finiteDeflationRho
+
+-- Gtz/Wave/RankTwoClassPairMultiplier.lean: the closed-form scalar KKT
+-- certificate of the `(2,2,1)` rank-two spike shadow.
+#print axioms Gtz.rankTwoClassPairDenom_comm
+#print axioms Gtz.rankTwoClassPairMultiplier_comm
+#print axioms Gtz.rankTwoClassPairDenom_pos
+#print axioms Gtz.rankTwoClassPairMultiplier_pos
+#print axioms Gtz.rankTwoClassPairMultiplier_mul_readingFactor
+#print axioms Gtz.rankTwoClassPairMultiplier_mul_secondReadingFactor
+#print axioms Gtz.rankTwoClassPair_readingFactors_sum
+#print axioms Gtz.rankTwoClassPair_firstNullReading_sq
+#print axioms Gtz.rankTwoClassPair_secondNullReading_sq
+#print axioms Gtz.rankTwoClassPairMultiplier_marginals
+#print axioms Gtz.sum_rankTwoClassPairMultiplier_eq_one

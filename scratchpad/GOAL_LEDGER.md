@@ -414,6 +414,27 @@ primitive `(6,3)` tie.
   The mechanization target is one annihilating multiplier with positive
   `eps`-slope per stratum, as a rational function of the classified family
   parameters.
+- [M] The saved spike records were independently reconstructed in the defect
+  basis by `scratchpad/analyze_targetA_spike_boundary.py`.  The genuine zero
+  records have two parallel classes and one singleton; all eight cross-class
+  plane compressions are singular to `2.2e-14`, while the weak dominator has
+  determinant zero and the enemy determinant is strictly negative (`-12.0953`
+  and `-2.8834` in two chambers).  Thus the boundary itself is inhabited: no
+  zeroth-order enemy-sign contradiction exists.  The canonical finite
+  resolution gives every active compression null eigenvalue the same positive
+  shift, so the first-order KKT cone is the correct obstruction.
+- [K/M] `Gtz/Wave/RankTwoClassPairMultiplier.lean`: the scalar KKT certificate
+  of the `(2,2,1)` spike shadow is kernel.  For positive class totals
+  `A+B+C=1`, put `D_AB=A+B-2AB` and
+  `lambda_AB=C*D_AB/((1-A)(1-B))` cyclically.  The three multipliers are
+  positive and sum to one.  The class leverage laws, unit-kernel equation,
+  and cross-class pairing square give the exact active null readings
+  `r_A^2=A(1-B)/D_AB` and `r_B^2=B(1-A)/D_AB`; consequently all three
+  multiplier marginals equal one.  `scratchpad/solve_ranktwo_spike_kkt.py`
+  reconstructed the full eight-edge cone: its two extreme rays differ only
+  by a four-cycle transportation move and have these same class-pair totals.
+  Full gate green at 10,422 jobs; all eleven pins show exactly
+  `[propext, Classical.choice, Quot.sound]`.
 - [K] `Gtz/Wave/SharedPairEnemyBudgets.lean`: the pair-complement row itself
   was already kernel as `weighted_tripleGapDet_pairCompl`.  The new consumers
   define its nonnegative debt and prove that an enemy's weighted determinant
@@ -1111,8 +1132,15 @@ finite-deflation chart bridge, and the complete original-probe/sign transport
 are now kernel.  The resolvent bound also shows every strict downstairs
 dominator has margin at most `t * (|v|^2 - 1)`.
 
-The actual mathematical residual is an UPPER bound for the repaired-inverse
-currency from a
+At the spike boundary, the residual is now one exact vector identity: prove
+that the class-pair multiplier-weighted null forces equal
+`T_i * Lambda * x_i` for the conic normalizer `Lambda`.  Parseval tangency then
+makes the multiplier-weighted sum of the eight compression slopes zero; the
+positive unit multiplier cannot coexist with all eight required slopes at
+most `-1`.  This closes first-order escape across the classified boundary.
+
+Away from the spike face, the residual remains an UPPER bound for the
+repaired-inverse currency from a
 configuration-dependent cluster of finite dominator caps and the three
 pair-row debts.  The Target-A search says the worst points have five or six
 equal active slacks and several equal strict downstairs dominators; that

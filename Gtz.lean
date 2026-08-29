@@ -7415,3 +7415,6 @@ import Gtz.Wave.LightestAtomBounds
 -- The resolvent bound: a strict deflated dominator at a tie has margin at
 -- most `t (|v|^2 - 1)`.
 import Gtz.Wave.StrictMarginResolventBound
+-- Closed-form class-pair KKT masses and unit-null readings for the `(2,2,1)`
+-- rank-two shadow at the Target-A spike boundary.
+import Gtz.Wave.RankTwoClassPairMultiplier
