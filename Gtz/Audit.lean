@@ -1713,6 +1713,7 @@ import Gtz.Wave.SelectionCostBridge
 import Gtz.Wave.SelectionSixJawStrict
 import Gtz.Wave.SelectionPrimitiveSplit
 import Gtz.Wave.SelectionClassRelabel
+import Gtz.Wave.SelectionCanonicalClassData
 import Gtz.Wave.SelectionMergeBranch
 import Gtz.Wave.TwoByTwoTransportationEndpoints
 import Gtz.Wave.ClassPairProductTransportation
@@ -43994,6 +43995,19 @@ and the primitive tie package. -/
 #print axioms Gtz.ne_of_tieClass_eq_of_tieClass_eq_of_ne
 #print axioms Gtz.exists_two_two_one_tieClassPermutation
 #print axioms Gtz.exists_two_two_one_tieClassPermutation_naimarkSharp
+
+-- Gtz/Wave/SelectionCanonicalClassData.lean: the relabeled rank-two tie
+-- supplies every class-total/excess/pairing identity and enters `(ab,ag,-bg)`.
+#print axioms Gtz.selectionClassWeights_sum_one
+#print axioms Gtz.selectionClassWeights_pos
+#print axioms Gtz.selectionClass_leverage_laws
+#print axioms Gtz.selectionClassExcesses_pos
+#print axioms Gtz.selectionPairClasses_atomMatrix_eq
+#print axioms Gtz.selectionClass_pairing_squares
+#print axioms Gtz.gram_three_fin_two_identity
+#print axioms Gtz.selectionClass_excess_relation
+#print axioms Gtz.selectionClass_pairing_product
+#print axioms Gtz.exists_selectionCanonicalClass_orientation
 
 -- Gtz/Wave/SelectionSecondStratumCurves.lean: the two binding curves of
 -- the second selection stratum.  The double-root cap identity cancels the

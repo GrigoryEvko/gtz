@@ -7530,6 +7530,9 @@ import Gtz.Wave.SelectionPrimitiveSplit
 -- Canonical permutation of an abstract `(2,2,1)` tie-class partition into
 -- the fixed `[singleton,beta,beta,gamma,gamma]` selection-chart order.
 import Gtz.Wave.SelectionClassRelabel
+-- Canonical class totals, positive excesses, atom-matrix classes, pairing
+-- squares/product, and the explicit orientation into the selection Gram gauge.
+import Gtz.Wave.SelectionCanonicalClassData
 -- The curves of the second selection stratum: the double-root cap identity
 -- (the gamma data cancels, the bound is the merge-branch inequality) and
 -- the line-floor factorization (the feasibility factor carries the sign).

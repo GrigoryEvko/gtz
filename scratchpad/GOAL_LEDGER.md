@@ -2387,3 +2387,32 @@ transport its six nonpositive gap determinants to
 `selectionStratumTripleDet`, and identify the defect share.  Zero internal
 weights remain separate wedge faces.  Interior branch B and the global pair
 family remain open.
+
+## 2026-08-29 (thirtieth entry): the actual rank-two tie enters the plane chart
+
+`Gtz/Wave/SelectionCanonicalClassData.lean`, full gate 10,457; all ten pins
+show exactly `[propext, Classical.choice, Quot.sound]`.
+
+For a rank-two tie already placed in the canonical class order, the module
+defines the three actual class totals, leverage excesses, and cross pairings,
+then proves:
+
+- `selectionClassWeights_sum_one`, `selectionClassWeights_pos`;
+- `selectionClass_leverage_laws`, `selectionClassExcesses_pos`;
+- `selectionPairClasses_atomMatrix_eq`;
+- `selectionClass_pairing_squares`;
+- `gram_three_fin_two_identity`, the rank-two Gram determinant identity;
+- `selectionClass_excess_relation`;
+- `selectionClass_pairing_product`, including the negative orientation sign;
+- `exists_selectionCanonicalClass_orientation`, which constructs positive
+  `a,b,g` and explicit square-one class signs putting the actual representative
+  pairings into the fixed chart gauge `(ab,ag,-bg)`.
+
+This completes the PLANE-GRAM half of the positive-weight boundary transport
+from an actual classified tie, rather than from free scalar hypotheses.  With
+entries twenty-eight and twenty-nine, the actual object now supplies its
+canonical labels, class totals, positive excess coordinates, class orientation,
+strict internal splits, and nonzero contrasts.  Remaining: transport the AXIS
+moment equations/defect share and the six limiting determinant refusals into
+`selectionStratumTripleDet`; zero-weight faces remain the wedge boundary.
+Interior branch B and the global pair family remain open.
