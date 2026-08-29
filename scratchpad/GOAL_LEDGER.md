@@ -2336,3 +2336,29 @@ The only boundary faces left for the wedge are the zero internal weights and
 the task of transporting the arbitrary limiting object into the canonical
 chart.  This is strictly smaller than the previous generic “collapse
 endpoint” residual.
+
+## 2026-08-29 (twenty-eighth entry): primitivity supplies the strict contrasts
+
+`Gtz/Wave/SelectionPrimitiveSplit.lean`, full gate 10,455; both pins show
+exactly `[propext, Classical.choice, Quot.sound]`.
+
+- `axisReading_ne_smul_of_frameShadow_smul_of_isPrimitiveDesign`: if two
+  labels have proportional `frameShadow` atoms, their axis readings cannot
+  obey the same proportionality in a primitive design.  Otherwise the landed
+  orthonormal-frame resolution reconstructs the full second atom as that same
+  scalar multiple of the first, contradicting `IsPrimitiveDesign`.
+- `exists_twoWeight_orientedAxisSplit_of_primitive_shadowClass`: combine that
+  readback with positivity of the two actual design weights and
+  `exists_twoWeight_readingSplit`.  Every positive primitive two-atom shadow
+  class therefore yields `0<r<1` and `contrast != 0` in the oriented chart.
+
+This discharges the strictness hypotheses of
+`selectionStratum_sixJaw_amplitude_lt_margin` at the actual-design level once
+the classified boundary supplies its two proportional shadow pairs and their
+moment means.  The open positive-weight boundary chart no longer has an
+equality/collapse obligation: primitivity excludes both merge faces.  The
+remaining boundary extraction is now exactly (i) produce/relabel the two
+`(2,2,1)` shadow pairs and singleton from the limiting object, (ii) transport
+the six determinant refusals and moment equations, and (iii) handle limits in
+which an internal weight itself vanishes.  Interior branch B and the global
+pair family remain open.

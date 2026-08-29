@@ -1711,6 +1711,7 @@ import Gtz.Wave.SelectionChartExtraction
 import Gtz.Wave.SelectionSixJaw
 import Gtz.Wave.SelectionCostBridge
 import Gtz.Wave.SelectionSixJawStrict
+import Gtz.Wave.SelectionPrimitiveSplit
 import Gtz.Wave.SelectionMergeBranch
 import Gtz.Wave.TwoByTwoTransportationEndpoints
 import Gtz.Wave.ClassPairProductTransportation
@@ -43980,6 +43981,12 @@ and the primitive tie package. -/
 #print axioms Gtz.stratum_sixJaw_selection_strict
 #print axioms Gtz.selectionStratum_sixJaw_certificate_lt_one
 #print axioms Gtz.selectionStratum_sixJaw_amplitude_lt_margin
+
+-- Gtz/Wave/SelectionPrimitiveSplit.lean: proportional plane shadows cannot
+-- carry proportional axis readings in a primitive design, so every positive
+-- two-atom shadow class supplies a strict split and nonzero contrast.
+#print axioms Gtz.axisReading_ne_smul_of_frameShadow_smul_of_isPrimitiveDesign
+#print axioms Gtz.exists_twoWeight_orientedAxisSplit_of_primitive_shadowClass
 
 -- Gtz/Wave/SelectionSecondStratumCurves.lean: the two binding curves of
 -- the second selection stratum.  The double-root cap identity cancels the
