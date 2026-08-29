@@ -1652,6 +1652,7 @@ import Gtz.Wave.FiveThreeTieClassGram
 import Gtz.Wave.FiniteDeflationPairMinor
 import Gtz.Wave.FiniteDeflationZeroClassBoundary
 import Gtz.Wave.FiniteDeflationZeroClassCollar
+import Gtz.Wave.FiniteDeflationCollarDirection
 import Gtz.Wave.PairFamilyBracketFloors
 import Gtz.Wave.BracketLayer
 import Gtz.Wave.FourSetPsdLayer
@@ -43393,3 +43394,10 @@ and the primitive tie package. -/
 #print axioms Gtz.one_le_zeroClassSymmetricCorrectionNumerator
 #print axioms Gtz.zeroClassSymmetricCorrectionNumerator_pos
 #print axioms Gtz.zeroClassSymmetricFirstCorrection_pos
+
+-- Gtz/Wave/FiniteDeflationCollarDirection.lean: exact semicircle chords and
+-- endpoint reduction for both direction regimes.
+#print axioms Gtz.collarSemicircle_chord_to_one
+#print axioms Gtz.collarSemicircle_chord_from_zero
+#print axioms Gtz.affine_add_semicircle_pos_on_to_one
+#print axioms Gtz.affine_add_semicircle_pos_on_from_zero

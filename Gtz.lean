@@ -7364,3 +7364,6 @@ import Gtz.Wave.FiniteDeflationZeroClassBoundary
 -- The first finite-class correction to the zero-class rho/cap moat is
 -- strictly positive in the symmetric active chamber.
 import Gtz.Wave.FiniteDeflationZeroClassCollar
+-- Exact semicircle chord bounds reduce both finite-collar direction regimes
+-- to their endpoints; the only shared nontrivial endpoint is `Q = B`.
+import Gtz.Wave.FiniteDeflationCollarDirection

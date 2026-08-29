@@ -209,6 +209,17 @@ primitive `(6,3)` tie.
   rather than reverses, the zero-class moat.  Standalone compile and full
   10,341-job gate are green; all four pins show exactly
   `[propext, Classical.choice, Quot.sound]`.
+- [K] `Gtz/Wave/FiniteDeflationCollarDirection.lean`: the continuous inserted-
+  direction variable is eliminated from the collar.  After the collapsing-
+  class label is selected by the sign of the horizontal/vertical product,
+  each cleared residue is `affine(Q) + c*sqrt(Q*(1-Q))` with `c>=0`.
+  `collarSemicircle_chord_to_one` and `_from_zero` prove the exact two chord
+  inequalities.  The consumers `affine_add_semicircle_pos_on_to_one` and
+  `_from_zero` reduce positivity on `[B,1]` and `[0,B]` to endpoint
+  positivity.  Therefore the only shared nontrivial direction residue is the
+  scalar endpoint `Q=B`; `Q=0,1` are separate axis endpoints.  Standalone
+  compile and full 10,342-job gate are green; all four pins show exactly
+  `[propext, Classical.choice, Quot.sound]`.
 - [K] `Gtz/Wave/FiveThreeTieClassPattern.lean`: the sharp rank-two dual of
   every primitive `(5,3)` tie has class pattern exactly `(2,2,1)`.
   `card_tieClass_naimarkSharp_le_two` wraps the landed complementary-triple
@@ -680,8 +691,16 @@ primitive `(6,3)` tie.
   full-simplex points.  A further two-million-point regime test found the
   selected rho/cap certificate positive whenever vertical energy `Q >= B`,
   and the strict-pair/singleton-cap certificate positive whenever `Q < B`.
-  These are Float64 falsification/search results; the two-regime implication
-  is the next conjecture, not a proof.
+  Deterministic label selection by the sign of the horizontal/vertical product
+  then survived roughly ten million additional samples on the explicit collar
+  `A<=1/2`, `B<=A/10`.  Fixed weighted averages are false and lose the selected
+  cross term.  Dropping that term is exactly refuted at
+  `A=1/10`, `B=1/1000`, both splits `1/2`, `t=1/2`, `Q=B`: the rational
+  cross-free large-regime core is
+  `-39181815794304574131971/12800000000000000000000`.
+  The cross term is structurally essential.  The direction interpolation is
+  now kernel above; positivity of the sign-selected endpoint `Q=B` remains
+  conjectural.
 - [M] The weight-only erased-five mixture law does not close the diamond fence:
   all 52 admissible sampled sixth atoms survived every erased-label LP (best
   reported value `-0.022727`).  The fence is closed by the two-ray
@@ -806,22 +825,20 @@ The main path still has two named residuals: `PairMinorPositiveSixThree` and
 is now a FINITE problem, not a differential one, and the class partition is
 kernel-reduced to `(2,2,1)`.  The class-adapted chart and its finite scan are
 now reproduced locally, and the missing strict pair constraint is kernel.
-The next action is the positive-collar delta.  The zero-class limit itself is
-kernel-empty with exact separation
-`A / (2*(1-A)*(X-(1-t)))`, asymptotic to `A^2/2` in the optimized chamber.
-The first `sqrt(B)` correction in the symmetric active chamber is now kernel-
-positive.  The named residual is the two-regime collar minimax.  In the
-explicit class frame, clear denominators in the product-weighted inequalities:
-for vertical energy `Q >= B`, combine the two complementary B-label rho/cap
-constraints (their cross terms cancel); for `Q < B`, combine the strict
-inserted/B pair floors with the two inserted/A/singleton mixed caps.  The
-single rho/cap certificate is exactly refuted above, so both regimes are
-mandatory.  Prove the two resulting affine-in-`Q` residues positive under
-`A,B,C>0`, both within-class splits positive, and `0<t<1`.  This closes the
-entire finite Branch-A collar; away from it, clear all eight rho inequalities,
-ten mixed refusals, and five pair floors to prove compact-interior emptiness.
-Do not return to compensated fixed-weight slopes: the kernel counterexample
-closes that door.
+The next action is the single endpoint `Q=B`.  Work in the explicit collar
+`0<A<=1/2`, `0<B<=A/10`.  For nonnegative horizontal/vertical product choose
+the B label with negative cross entry for the large-regime mixed cap and the
+opposite B label for its complementary rho floor; reverse both choices when
+the product is negative.  In the small regime use the opposite B label for the
+strict inserted-pair floor.  Clear the positive denominators at `Q=B`; each
+selected residue is a rational base plus one positive square-root term.
+The cross-free base is explicitly false, so prove the endpoint by isolating
+the radical and squaring, retaining its sign.  The exact Bernstein audit of
+the cross-free polynomial is a closed door (most coefficients are negative).
+Once the shared endpoint and the trivial `Q=0,1` endpoints land, the two chord
+consumers close the entire finite Branch-A collar.  The remaining compact
+interior then has `A>=1/2` or `B>=A/10` and is separated from every named
+weight face.  Do not return to fixed averages or compensated slopes.
 
 For the interior, use the new kernel erased dichotomy.  Branch A reduces to a
 primitive `(5,3)` tie and should carry the full KKT-cone collision exactly;
