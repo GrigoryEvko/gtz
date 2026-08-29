@@ -7542,6 +7542,9 @@ import Gtz.Wave.SelectionAxisMomentData
 -- Raw rank-one defect Parseval readings: axis energy `1-sigma` and zero
 -- height-shadow cross moments, with no false five-atom `WeightedDesign`.
 import Gtz.Wave.SelectionDefectParseval
+-- Regroup the raw defect cross moments through the member/class signs and
+-- read the resulting vector against the fixed selection Gram.
+import Gtz.Wave.SelectionDefectMomentData
 -- The curves of the second selection stratum: the double-root cap identity
 -- (the gamma data cancels, the bound is the merge-branch inequality) and
 -- the line-floor factorization (the feasibility factor carries the sign).

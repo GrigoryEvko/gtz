@@ -2489,3 +2489,31 @@ semantic bridge is to regroup these raw cross readings through the canonical
 signs and transport the six limiting gap-determinant refusals into
 `selectionStratumTripleDet`.  Zero-weight faces, interior branch B, and the
 global pair family remain open.
+
+## 2026-08-29 (thirty-fourth entry): raw defect moments enter the canonical kernel
+
+`Gtz/Wave/SelectionDefectMomentData.lean`, full gate 10,461; all five pins
+show exactly `[propext, Classical.choice, Quot.sound]`.
+
+For arbitrary five-atom boundary data, the module defines the raw two-coordinate
+frame shadows and signed class moments, then proves:
+
+- `defectParseval_shadowCross_vector`: the two scalar cross readings of entry
+  thirty-three assemble into the zero vector
+  `sum_i t_i height_i shadow_i = 0`;
+- `selectionRaw_oriented_classMoment_vector_eq_zero`: reindexing and the two
+  member signs plus two global class signs regroup that raw sum into the three
+  canonical class moments;
+- `selectionDefect_oriented_classMoment_vector_eq_zero`: direct defect-system
+  consumer;
+- `selectionRaw_oriented_classMoment_kernel`: reading the regrouped vector
+  against a fixed `(ab,ag,-bg)` Gram gives all three scalar kernel equations;
+- `selectionDefect_oriented_classMoment_kernel`: direct raw-defect capstone.
+
+Thus the true rank-one defect boundary, not a surrogate design, now supplies
+the same canonical moment kernel used by `exists_selectionOrientedMomentScale`.
+The positive-weight semantic bridge has one remaining component: identify the
+six raw limiting triple gap determinants with the six
+`selectionStratumTripleDet` entries and import their nonpositive signs.  The
+coordinate, sign, strictness, share, and moment equations are all kernel.
+Zero-weight faces, interior branch B, and the global pair family remain open.
