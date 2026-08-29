@@ -1698,6 +1698,7 @@ import Gtz.Wave.AmplitudeHalfMassBound
 import Gtz.Wave.SameClassReadingGap
 import Gtz.Wave.DiamondSplitObstruction
 import Gtz.Wave.ClassifiedRefusalShapes
+import Gtz.Wave.SelectionStratumBudget
 import Gtz.Wave.TwoByTwoTransportationEndpoints
 import Gtz.Wave.ClassPairProductTransportation
 import Gtz.Wave.SpikeProductMultiplierIdentity
@@ -43865,3 +43866,12 @@ and the primitive tie package. -/
 #print axioms Gtz.oneOfEach_slot_flat
 #print axioms Gtz.doubledSlot_flat
 #print axioms Gtz.singletonSlot_curvature
+
+-- Gtz/Wave/SelectionStratumBudget.lean: the variance law (W-weakness
+-- converts the beta contrast energy into a closed linear form) and the
+-- mean reciprocity (the both-beta determinant at the gamma mean equals the
+-- scaled W determinant), with the tooth corollary: at a weak W the gamma
+-- mean is a root of the both-beta parabola.
+#print axioms Gtz.stratum_variance_law
+#print axioms Gtz.stratum_mean_reciprocity
+#print axioms Gtz.bothBeta_root_at_gammaMean

@@ -7480,3 +7480,6 @@ import Gtz.Wave.DiamondSplitObstruction
 -- in every reading except the singleton-versus-doubled slots, where the
 -- curvature is the universal `-(2e+1) = -1/T`.
 import Gtz.Wave.ClassifiedRefusalShapes
+-- The budget laws of the selection stratum: the variance law of W-weakness
+-- and the mean reciprocity, whose corollary is the tooth of the jaw.
+import Gtz.Wave.SelectionStratumBudget
