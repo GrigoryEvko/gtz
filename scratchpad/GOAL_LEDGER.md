@@ -2553,6 +2553,61 @@ then invoke `selectionRaw_sixJaw_certificate_lt_one`.  After that, the true
 boundary residual is the zero-internal-weight/finite-weight wedge.  Interior
 branch B and the global pair family remain open.
 
+## 2026-08-29 (thirty-sixth entry): the positive classified defect boundary has strict margin
+
+Three modules landed together, full gate 10,466; every new pin shows exactly
+`[propext, Classical.choice, Quot.sound]`.
+
+`Gtz/Wave/SelectionDefectShadowDesign.lean` repairs the last semantic modeling
+gap.
+
+- `defectParseval_shadowParseval` and `selectionDefectShadowDesign` prove that
+  although the five raw base atoms have moment `I-sigma dd^T` rather than `I`,
+  their two plane coordinates are an honest rank-two `WeightedDesign` with the
+  same weights.
+- The raw primitivity lemmas reconstruct a full atom from its two shadow
+  coordinates and axis reading, so proportional shadows have a strict nonzero
+  reading contrast without falsely packaging the base as a rank-three design.
+- `selectionRawOrientedShadow_gram_of_classData` propagates the three
+  representative norms/pairings and the two member signs to all 25 entries.
+- `exists_selectionDefectCanonicalShadowData` composes the rank-two tie
+  classification into the complete canonical shadow Gram, class leverage laws,
+  signs, and positive `(1,2,2)` coordinates from the raw defect equation.
+
+`Gtz/Wave/SelectionAxisSignSymmetry.lean` removes the artificial `k>0`
+restriction.
+
+- Simultaneous `(k,dl,et) -> (-k,-dl,-et)` leaves every full excess, pairing,
+  and triple determinant unchanged.
+- At `k=0`, the two doubled-class refusals give the two individual variance
+  caps.  The exact reciprocal identity
+  `1/(2a^2+1)+1/(2b^2+1)+1/(2g^2+1)=1` makes their sum STRICTLY below one.
+- `selectionStratum_sixJaw_certificate_lt_one_all_k` therefore holds for every
+  real moment scale; the zero-moment face is closed, not a residual.
+
+`Gtz/Wave/SelectionDefectPositiveBoundary.lean` is the actual-object capstone.
+`exists_selectionDefect_momentMargin` starts from positive raw weights, the
+rank-one defect moment, raw no-parallelness, a classified rank-two tie shadow,
+and ALL raw triple determinant refusals.  It performs the relabeling,
+orientation, moment-ray extraction, strict internal splits, determinant
+transport, and energy splice internally, and concludes for the intrinsic
+moment amplitude
+
+    k^2 / 2 < sigma - 1/2.
+
+There are no free chart variables or scalar jaw hypotheses in this conclusion.
+The positive `(1,2,2)` semantic selection problem is DONE, including `k=0`.
+
+The next actual boundary residual is upstream/downstream of this capstone, not
+inside it.  Upstream, `SelectionDefectShadowTie.lean` already derives the
+shadow tie from perpendicular pair refusals and derives the class cap from the
+absence of a three-parallel-shadow triple; the compactification must supply
+those two raw facts (or the `(3,1,1)` shadow face must be killed separately).
+Downstream, the strict amplitude margin must be collided with the necessary
+product-multiplier lower bound along the finite-weight wedge.  Zero internal
+weights remain separate faces.  Interior branch B and the global pair family
+remain open.
+
 ## 2026-08-29 (thirty-sixth entry): the face shadow is a tie
 
 `Gtz/Wave/SelectionDefectShadowTie.lean`, commit 1c824e08, full gate 10,463;
