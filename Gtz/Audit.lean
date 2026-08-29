@@ -1719,6 +1719,10 @@ import Gtz.Wave.SelectionAxisMomentData
 import Gtz.Wave.SelectionDefectParseval
 import Gtz.Wave.SelectionDefectMomentData
 import Gtz.Wave.SelectionDeterminantTransport
+import Gtz.Wave.SelectionDefectShadowDesign
+import Gtz.Wave.SelectionAxisSignSymmetry
+import Gtz.Wave.SelectionDefectPositiveBoundary
+import Gtz.Wave.SelectionDefectShadowTie
 import Gtz.Wave.SelectionMergeBranch
 import Gtz.Wave.TwoByTwoTransportationEndpoints
 import Gtz.Wave.ClassPairProductTransportation
@@ -44050,6 +44054,36 @@ and the primitive tie package. -/
 #print axioms Gtz.tripleGapDet_eq_selectionStratumTripleDet
 #print axioms Gtz.selectionRaw_sixJaw_certificate_lt_one
 
+-- Gtz/Wave/SelectionDefectShadowDesign.lean: a raw rank-one defect gives an
+-- honest rank-two shadow design; raw primitivity supplies strict splits; the
+-- classified representatives generate the complete oriented shadow Gram.
+#print axioms Gtz.defectParseval_perpPair
+#print axioms Gtz.defectParseval_shadowParseval
+#print axioms Gtz.selectionDefectShadowDesign_atom
+#print axioms Gtz.selectionDefectShadowDesign_weight
+#print axioms Gtz.axisReading_ne_smul_of_rawShadow_smul_of_noParallel
+#print axioms Gtz.exists_twoWeight_orientedAxisSplit_of_raw_shadowClass
+#print axioms Gtz.exists_twoWeight_fullyOrientedAxisSplit_of_raw_shadowClass
+#print axioms Gtz.exists_twoWeight_selectionOrientedSplit_of_raw_shadowClass
+#print axioms Gtz.selectionRawOrientedShadow_gram_of_classData
+#print axioms Gtz.exists_selectionDefectCanonicalShadowData
+
+-- Gtz/Wave/SelectionAxisSignSymmetry.lean: all semantic determinants are
+-- invariant under axis reversal; nonzero k reduces to the positive theorem,
+-- while k=0 follows from the two doubled-class caps and class-weight sum.
+#print axioms Gtz.selectionStratumReading_neg_axis
+#print axioms Gtz.selectionStratumFullExcess_neg_axis
+#print axioms Gtz.selectionStratumFullPairing_neg_axis
+#print axioms Gtz.selectionStratumTripleDet_neg_axis
+#print axioms Gtz.selectionStratum_sixJaw_certificate_lt_one_of_k_ne_zero
+#print axioms Gtz.selectionStratum_reciprocal_classWeights_sum_one
+#print axioms Gtz.selectionStratum_sixJaw_certificate_lt_one_of_k_eq_zero
+#print axioms Gtz.selectionStratum_sixJaw_certificate_lt_one_all_k
+
+-- Gtz/Wave/SelectionDefectPositiveBoundary.lean: the entire positive
+-- classified raw defect object fires the strict intrinsic amplitude margin.
+#print axioms Gtz.exists_selectionDefect_momentMargin
+
 -- Gtz/Wave/SelectionSecondStratumCurves.lean: the two binding curves of
 -- the second selection stratum.  The double-root cap identity cancels the
 -- gamma data and reduces to the merge-branch inequality; the line-floor
@@ -44058,3 +44092,13 @@ and the primitive tie package. -/
 #print axioms Gtz.secondStratum_doubleRoot_bound
 #print axioms Gtz.secondStratum_lineFloor_factorization
 #print axioms Gtz.secondStratum_lineFloor_bound
+
+-- Gtz/Wave/SelectionDefectShadowTie.lean: the plane coordinates of an
+-- orthogonal probe carry the shadow pair form; the exact compression bound
+-- at a spike-carrying tie; the face shadow is a tie by `gtz_rank_two`; a
+-- class of three is a parallel shadow triple.
+#print axioms Gtz.planeCoords_shadowPair_gap_form
+#print axioms Gtz.exists_pair_compression_bound_of_spike_isTie
+#print axioms Gtz.noStrictPair_of_perpRefusals
+#print axioms Gtz.isTie_of_perpRefusals
+#print axioms Gtz.tieClass_card_le_two_of_no_parallel_triple

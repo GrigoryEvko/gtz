@@ -7549,7 +7549,22 @@ import Gtz.Wave.SelectionDefectMomentData
 -- the canonical signs into the fixed selection chart; six raw refusals then
 -- close the strict six-jaw certificate directly.
 import Gtz.Wave.SelectionDeterminantTransport
+-- The raw rank-one defect compresses to an honest rank-two shadow design;
+-- raw primitivity supplies strict internal class splits, and representative
+-- class data generate the full oriented shadow Gram.
+import Gtz.Wave.SelectionDefectShadowDesign
+-- Reversing the defect axis removes the sign of the moment scale.  The
+-- zero-moment case is closed separately by the reciprocal class-weight law,
+-- so the strict six-jaw theorem holds for every real moment scale.
+import Gtz.Wave.SelectionAxisSignSymmetry
+-- Complete positive-boundary composition: classified raw defect data and the
+-- actual triple refusals force the intrinsic moment amplitude below sigma-1/2.
+import Gtz.Wave.SelectionDefectPositiveBoundary
 -- The curves of the second selection stratum: the double-root cap identity
 -- (the gamma data cancels, the bound is the merge-branch inequality) and
 -- the line-floor factorization (the feasibility factor carries the sign).
 import Gtz.Wave.SelectionSecondStratumCurves
+-- The face shadow is a rank-two tie: the ten limit refusals forbid a strict
+-- shadow pair and `gtz_rank_two` supplies a dominating one.  The exact
+-- finite compression bound holds at every spike-carrying tie.
+import Gtz.Wave.SelectionDefectShadowTie
