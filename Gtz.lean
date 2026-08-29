@@ -7506,3 +7506,6 @@ import Gtz.Wave.SelectionLineRectangle
 -- The sharp gamma fold and shifted factorization close both signs of the
 -- full scalar `(alpha)(beta beta)(gamma gamma)` selection stratum.
 import Gtz.Wave.SelectionShiftedFinish
+-- The explicit five-atom Gram semantics: the weak, mirror, and four
+-- one-of-each chart determinants feed the closed scalar stratum directly.
+import Gtz.Wave.SelectionStratumSemantic

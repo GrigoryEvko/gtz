@@ -1936,6 +1936,41 @@ the four `stratumLineDet`; identify its certificate form with the product
 multiplier cost; then relabel/handle the other two W-incidence strata.  No
 further optimization inequality remains in this stratum.
 
+## 2026-08-29 (eighteenth entry): explicit Gram semantics are kernel
+
+`Gtz/Wave/SelectionStratumSemantic.lean`, full gate 10,448; all seven pins
+standard.  The five-atom chart is now an actual Gram object, not a comment:
+
+- class pattern `![alpha,beta,beta,gamma,gamma]`;
+- planar Gram
+  `[[1+a^2,ab,ag],[ab,1+b^2,-bg],[ag,-bg,1+g^2]]`;
+- readings `ka`, `-kb+(1-r1)dl`, `-kb-r1 dl`,
+  `-kg+(1-r3)et`, `-kg-r3 et`;
+- full excesses and pairings feed the landed `tripleDetForm`.
+
+Kernel identities:
+
+    d_012 = stratumWDet,
+    d_034 = stratumMirrorDet,
+    d_013,d_014,d_023,d_024 = the four stratumLineDet corners.
+
+The line identities require the excess law explicitly; off the class-law
+surface their difference is exactly
+`4a^2b^2g^2-(a^2+b^2+g^2+1)`.  This was caught by the semantic compile rather
+than hidden by a comment.
+
+Headline `selectionStratum_certificate_le_one`: positivity/split bounds,
+the excess law, `d_012=0`, and nonpositivity of the five-jaw determinants
+`d_034,d_013,d_014,d_023,d_024` imply the complete product certificate
+form `F<=1`.  Thus the `(1,2,2)`, W-incidence `(0,1,1)` jaw is closed
+end-to-end at the explicit Gram-chart level.
+
+Remaining boundary delta: orient an arbitrary classified attained boundary
+design into this chart (class signs, square-root excess gauge, moment scale,
+and internal splits), identify its product-multiplier cost with this `F`, and
+relabel/handle the other two W-incidence patterns.  The optimization
+inequality itself is no longer open in this stratum.
+
 ## 2026-08-29 (seventeenth entry): the binding curve is closed in kernel
 
 `stratumCurveForm_sub_one_factor` and `stratumCurveForm_le_one`

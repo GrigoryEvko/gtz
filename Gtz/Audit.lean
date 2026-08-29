@@ -1704,6 +1704,7 @@ import Gtz.Wave.SelectionShiftedChart
 import Gtz.Wave.SelectionCurveClosed
 import Gtz.Wave.SelectionLineRectangle
 import Gtz.Wave.SelectionShiftedFinish
+import Gtz.Wave.SelectionStratumSemantic
 import Gtz.Wave.SelectionMergeBranch
 import Gtz.Wave.TwoByTwoTransportationEndpoints
 import Gtz.Wave.ClassPairProductTransportation
@@ -43927,3 +43928,14 @@ and the primitive tie package. -/
 #print axioms Gtz.stratum_shifted_selection_finish_symmetric
 #print axioms Gtz.stratum_line_refusal_product_cap
 #print axioms Gtz.stratum_selection_closed
+
+-- Gtz/Wave/SelectionStratumSemantic.lean: actual chart Gram determinants are
+-- the W, mirror, and four line polynomials, and therefore close the
+-- certificate through the scalar selection theorem.
+#print axioms Gtz.selectionStratumTripleDet_zero_one_two
+#print axioms Gtz.selectionStratumTripleDet_zero_three_four
+#print axioms Gtz.selectionStratumTripleDet_zero_one_three
+#print axioms Gtz.selectionStratumTripleDet_zero_one_four
+#print axioms Gtz.selectionStratumTripleDet_zero_two_three
+#print axioms Gtz.selectionStratumTripleDet_zero_two_four
+#print axioms Gtz.selectionStratum_certificate_le_one
