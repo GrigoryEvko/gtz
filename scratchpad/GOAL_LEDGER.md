@@ -3154,3 +3154,39 @@ Three further audit findings, recorded here without a landing:
   card at three, so the split is exhaustive, but no theorem performs it.
 
 Interior branch B and the global pair family remain open.
+
+## 2026-08-29 (forty-ninth entry): the two lanes are joined
+
+`Gtz/Wave/SpikeFaceMomentMargin.lean`, commit c8ab2e65, full gate 10,481; all
+three pins show exactly `[propext, Classical.choice, Quot.sound]`.
+
+Entry forty-eight named an interface gap: the compactness lane produces the
+`hshadowTie` of `exists_selectionDefect_momentMargin`, while the assembly
+asked for a clause with no producer.  This module joins the lanes through the
+pre-assembly capstone.
+
+- `exists_axisFrame_of_unit`: a unit axis carries an orthonormal frame, by the
+  landed planar frame construction.  The limit direction of a floored sequence
+  therefore gives a frame whose axis it is.
+- `exists_spikeFace_limit_momentMargin`: along a sequence of `(6,3)` ties whose
+  atom `e` is a spike with leverage tending to infinity and weight tending to
+  zero, and whose base weights stay above a floor, a subsequence has a limit
+  base that carries the strict moment margin `k^2/2 < sigma - 1/2` of the
+  classified boundary.
+- `spikeFace_limit_share_gt_half`: the share of that limit is above one half,
+  with no chart data in the statement.
+
+Three hypotheses stay outside the join, and the statement names each one at
+the limit object: primitivity of the limit base, the exclusion of a triple of
+parallel limit shadows, and the distinct-label triple refusal of entry
+forty-eight.  Each is a face of the classified family, not a chart parameter:
+
+- primitivity fails exactly at a merge of two limit atoms;
+- the parallel shadow triple is the `(3,1,1)` pattern, whose scalar chart
+  Codex closed;
+- the distinct refusal is the closed limit of the finite tie sign law, and no
+  theorem transports the sign law to a limit at this time.
+
+The wedge is unchanged: the sensitivity bound of entry forty-three still
+compares the finite floor of entry forty-seven with this ceiling.  Interior
+branch B and the global pair family remain open.
