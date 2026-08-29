@@ -1569,3 +1569,25 @@ keeps the co-minor certificate positive.  The remaining scalar gap of
 the window is the split degeneration (`t_i t_j -> 0`), which is the
 weight-collapse boundary — the same collapse locus as the equality
 stratum, governed by the same primitive-tie exclusions.
+
+## 2026-08-29 (tenth entry): the pair minor blocks the split push
+
+The split-degeneration test: from the adversarial point, a weight
+penalty on the lighter atom of a two-atom class cannot move on the
+attaining manifold.  The split moved only from 0.130 to 0.117 before
+the structure changed, and at the pushed point the SAME-CLASS PAIR
+MINOR `pair(3,4)` is active at `+1.4e-4` with all eight compressions
+still near-tight.  The pair family is the measured fence against the
+split degeneration, exactly as the interlock predicts: the balance
+point saturates and the pair constraint blocks the path toward
+`t_i t_j -> 0`.
+
+Kernel additions: `classAmplitude_le_half_raySq` (the sharp form — the
+masses at their Cauchy-Schwarz floors) and
+`classAmplitude_lt_margin_of_window` (a ray-square sum below
+`2 sigma - 1` keeps the amplitude below `sigma - 1/2`), pins standard,
+gate 10437.  The window claim is now one scalar hypothesis away from
+the pairing kill: the weighted ray-square sum of the class read-sums
+stays below `2 sigma - 1` on the physical variety.  Its producers are
+the variance floors (kernel) against the trace, with the split
+degeneration blocked by the pair family (measured).
