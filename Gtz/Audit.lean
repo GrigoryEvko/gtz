@@ -1682,7 +1682,9 @@ import Gtz.Wave.SharedPairSharpPrivateSwap
 import Gtz.Wave.SharedPairEnemyBudgets
 import Gtz.Wave.SharedPairEnemyTransverseBudget
 import Gtz.Wave.LightestAtomBounds
+import Gtz.Wave.StrictMarginResolventBound
 import Gtz.Wave.SharedPairEnemyDeflationBridge
+import Gtz.Wave.SharedPairEnemyProbeTransport
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -43655,6 +43657,15 @@ and the primitive tie package. -/
 #print axioms Gtz.finiteSharedPairDominatorGap_transpose
 #print axioms Gtz.finiteSharedPair_enemyBudget
 
+-- Gtz/Wave/SharedPairEnemyProbeTransport.lean: original-to-deflated null
+-- probe, enemy-sign, and complete finite-budget transport.
+#print axioms Gtz.normalized_congrNullProbe_of_preimage
+#print axioms Gtz.exists_unit_congrNullProbe
+#print axioms Gtz.finiteSharedPairDominatorGap_eq_smul_congr_originalTripleGap
+#print axioms Gtz.exists_unit_deflatedSharedPair_nullProbe
+#print axioms Gtz.not_posSemidef_finiteDeflationMixedGap_of_original_det_neg
+#print axioms Gtz.exists_unit_finiteSharedPair_enemyBudget_of_original
+
 -- Gtz/Wave/LightestAtomBounds.lean: the lightest atom has weight at most the
 -- reciprocal size, and, when the deflation erases it, every deflated weight
 -- is at least `t / (1 - t)`.  The regime `t -> 1` is out of reach for the
@@ -43662,3 +43673,11 @@ and the primitive tie package. -/
 #print axioms Gtz.exists_lightest_weight
 #print axioms Gtz.exists_lightest_weight_sixThree
 #print axioms Gtz.deflatedDesign_weight_floor_of_lightest
+
+-- Gtz/Wave/StrictMarginResolventBound.lean: the resolvent bound caps the
+-- finite deflation price by `t |v|^2 / (s0 + t)` under a spectral floor `s0`
+-- on the gap, and a tie price of at least one forces
+-- `s0 <= t (|v|^2 - 1)`: every strict deflated dominator at a tie is close
+-- to singular in proportion to the erased weight.
+#print axioms Gtz.finiteDeflationRho_le_of_spectralFloor
+#print axioms Gtz.strictMargin_le_of_one_le_finiteDeflationRho

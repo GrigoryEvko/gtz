@@ -7405,6 +7405,13 @@ import Gtz.Wave.SharedPairEnemyTransverseBudget
 -- The finite-deflation chart identification: its mixed four-set and mixed
 -- enemy matrices are exactly the repair/downdate consumed by the enemy budget.
 import Gtz.Wave.SharedPairEnemyDeflationBridge
+-- Transport the original nonblind null probe through the deflation congruence
+-- and feed the resulting unit probe, four-set, and enemy sign to the finite
+-- shared-pair budget.
+import Gtz.Wave.SharedPairEnemyProbeTransport
 -- The lightest atom has weight at most the reciprocal size, and its
 -- deflation keeps every survivor weight at least t/(1-t).
 import Gtz.Wave.LightestAtomBounds
+-- The resolvent bound: a strict deflated dominator at a tie has margin at
+-- most `t (|v|^2 - 1)`.
+import Gtz.Wave.StrictMarginResolventBound

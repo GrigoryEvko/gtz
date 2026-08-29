@@ -384,6 +384,19 @@ primitive `(6,3)` tie.
   heaviness stay strict).  The named boundary residual is Target A in the
   live-weight-at-zero chart, the analogue of the closed one-zero stratum of
   the anchored `(5,3)` program.
+- [M] The spike chart is scanned (`targetA_spike.py`, three seeds): its
+  supremum is exactly zero, attained at an interior-weight point where all
+  eight cross-class compressions are singular at the same time.  The
+  projection of the five atoms onto the defect-orthogonal plane is exactly a
+  `(2,2,1)` three-parallel-class rank-two `(5,2)` tie, and the kernel class
+  law `l = (1 + 1/T)/2` holds at all three classes to the shown digits.  The
+  dominator pair and the enemy's non-shared pair each contain one same-class
+  parallel pair, and the singleton atom has zero spike component.  The
+  Target-A boundary family is therefore classified with about eight
+  parameters.  The named kill: write the enemy determinant condition on this
+  family exactly and decide it by hand, then glue with a floored-interior
+  certificate.  The finite-leverage resolution perturbs the tight
+  compressions at order `1/l`, which is why every finite scan is negative.
 - [K] `Gtz/Wave/SharedPairEnemyBudgets.lean`: the pair-complement row itself
   was already kernel as `weighted_tripleGapDet_pairCompl`.  The new consumers
   define its nonnegative debt and prove that an enemy's weighted determinant
