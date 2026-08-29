@@ -1261,3 +1261,48 @@ The parallel lane (tangent annihilation of the three class forces) is in
 kernel through `RankTwoClassTangentAnnihilation`.  The missing spike piece
 is the pairing of the two: probes from the criterion against the annihilated
 tangents, per stratum, with the chosen multiplier.
+
+## 2026-08-29: the product multiplier closes the spike face (measured)
+
+Falsification first: the class-level aggregate alone does NOT decide the
+fence.  At the adversarial attaining point (`stratum_worst_7`) the
+tangent-annihilating multipliers with the correct class-block sums span
+slope pairings `[-0.028, +0.128]` — a negative selection exists.  Any
+certificate that works only with class aggregates cannot certify the sign.
+
+Two measured discoveries repair this, both exact to the noise floor:
+
+- **The block sums are forced.**  Over `{mu >= 0, G^T mu = 0, sum mu = 1}`
+  on the eight tight compressions, each class-block sum is CONSTANT and
+  equals the class-pair multiplier
+  `mu(i,j) = T_k (T_i + T_j - 2 T_i T_j) / ((1-T_i)(1-T_j))` — the formula
+  of `rankTwoClassPairMultiplier`, confirmed to six decimals at four
+  points.  The kernel marginals are the aggregate truth.
+- **The weight-product refinement is the certificate.**  The distribution
+  `mu_p = mu_block * t_i t_j / Z_block` lies in the annihilating cone at
+  every point (tangent residual ~3e-9, finite-difference noise) and pairs
+  POSITIVELY with the eps-slopes at every attaining point: floor +0.0675
+  at the adversarial point, up to +0.72 elsewhere, over ~50 points in
+  three strata.  A 40-step adversarial descent of the pairing found
+  nothing below +0.0675.
+
+The pairing has one closed form.  The per-pair slope law
+`slope_p = 1 - (u_p . S_p d)^2 / sigma` is verified per pair to 1e-5 or
+better.  Because the multiplier sums to one and the defect trace gives
+`sum_i t_i r_i^2 = 1 - sigma` with `r_i = g_i . d`, positivity is ONE
+quadratic-form inequality in the readings on the W-weak slice:
+
+    sum_p mu_p (a_p r_i + b_p r_j)^2 + sum_i t_i r_i^2 < 1 ,
+
+with `a_p, b_p` the downstairs null readings of the classified pair — the
+quantities of `rankTwoClassPair_firstNullReading_sq`.  Spike pairs are
+automatically weak at the lift (the class law gives downstairs leverage
+more than one), so the readings carry no extra constraint.
+
+Named claims for the kernel: (K1) the weight-product distribution
+annihilates every Parseval tangent — the per-atom refinement of
+`sum_rankTwoExcessClassForce_dot_tangent_eq_zero`; (K2) the quadratic-form
+inequality on the classified family.  Scripts:
+`classforce_mu_test.py`, `blocksum_constancy_test.py`,
+`product_mu_closedform.py`, `product_mu_sweep.py`,
+`product_mu_adversarial.py` in the session scratchpad.
