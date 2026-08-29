@@ -1699,3 +1699,39 @@ FOUR-TRIPLE cluster, the multiplier signs are clean in two of three
 observed chambers, and the chamber decomposition inside a stratum is
 real.  The route-2 program should enumerate chambers from this data,
 not from subsets of nine.
+
+## 2026-08-29 (thirteenth entry): the refusal shape theorem is kernel
+
+`Gtz.oneOfEach_slot_flat`, `Gtz.doubledSlot_flat`,
+`Gtz.singletonSlot_curvature` (gate 10440, pins standard).  The slot
+square coefficient of every classified triple determinant is a pure
+plane constant:
+
+- ZERO for a one-of-each triple (each class vector lies on the adjugate
+  conic of the one-of-each plane gap — a ring identity given the Gram
+  laws `c^2 = e e`)
+- ZERO when the reading's class is doubled inside the triple
+- `-(2e+1) = -1/T` when the reading sits in a singleton slot facing a
+  doubled class.
+
+Verified against the equality maximizer: the mixed quadratic's leading
+coefficient is numerically zero, and the both-pair quadratic's is
+`-2.169 = -(1+2*0.584)` exactly.
+
+CONSEQUENCE FOR THE SELECTION THEOREM: the nine-refusal jaw is a
+near-polyhedral system — the four one-of-each refusals are AFFINE in
+all three readings, and the five doubled-pattern refusals are parabolas
+in exactly one slot each, with curvature the negative reciprocal class
+total.  The equality mechanism measured at the maximizer is now
+transparent: the gamma readings MERGE (`s3 = s4` exactly at the
+maximizer, the known collapse), and the merged reading is the common
+root of one affine and one parabolic refusal.  The chamber analysis of
+the selection theorem reduces to lines and single-slot parabolas.
+
+Also validated end-to-end: the fully rational symbolic chart
+(`a,b,g = sqrt-excesses, k = sqrt(2A)`, contrasts, splits) reproduces
+the numeric maximizer exactly (`selection_symbolic.py`), with the
+target in pure invariants `F = 6A + 2V <= 1`, and `F = 0.963740`
+matching at the attaining point.  The moment gauge is fixed by the
+orientation law with one global sign, and the chart covers both
+measured moment-sign gauges through the sign of the contrast.
