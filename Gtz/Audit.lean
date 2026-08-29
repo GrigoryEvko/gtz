@@ -1684,6 +1684,7 @@ import Gtz.Wave.SharedPairEnemyTransverseBudget
 import Gtz.Wave.LightestAtomBounds
 import Gtz.Wave.StrictMarginResolventBound
 import Gtz.Wave.SpikeTripleSchur
+import Gtz.Wave.RankTwoClassNormalizerAssembly
 import Gtz.Wave.RankTwoClassPairMultiplier
 import Gtz.Wave.RankTwoClassPairForce
 import Gtz.Wave.RankTwoClassForceCompatibility
@@ -43730,3 +43731,17 @@ and the primitive tie package. -/
 -- side is the numerator of the spike-face slope.
 #print axioms Gtz.spikeGap_form_split
 #print axioms Gtz.exists_perp_schur_refusal_of_not_posDef
+
+-- Gtz/Wave/RankTwoClassNormalizerAssembly.lean: order-independence of the two
+-- incident forces, scaled cross compatibility, and the common normalizer.
+#print axioms Gtz.rankTwoExcessClassForce_swap
+#print axioms Gtz.rankTwoExcessClassForce_scaled_cross_compatibility
+#print axioms Gtz.exists_rankTwoClassForce_normalizer
+
+-- Gtz/Wave/SpikeCompressionInvariance.lean: the defect whitener fixes the
+-- orthogonal plane, the compression form of a conjugated matrix is
+-- defect-free there, and a non-strict spike triple bounds its compression
+-- form by `(x^T S d)^2 / (s + L - 1)`.
+#print axioms Gtz.defectWhitener_mulVec_of_perp
+#print axioms Gtz.compression_form_defectWhitener_invariant
+#print axioms Gtz.compression_form_le_of_spike_refusal

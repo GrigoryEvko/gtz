@@ -7430,3 +7430,10 @@ import Gtz.Wave.PlanarCompatibleNormalizer
 -- The exact Schur criterion of a spike triple: refusal on the orthogonal
 -- slice with the slope numerator `(x^T S d)^2`.
 import Gtz.Wave.SpikeTripleSchur
+-- Assemble the three excess-coordinate class forces into one common symmetric
+-- normalizer, with each target equal to `F_i / T_i`.
+import Gtz.Wave.RankTwoClassNormalizerAssembly
+-- The defect whitener fixes the orthogonal plane: the compression form is
+-- defect-free, and a non-strict spike triple bounds its compression by the
+-- squared cross reading over the defect entry.
+import Gtz.Wave.SpikeCompressionInvariance

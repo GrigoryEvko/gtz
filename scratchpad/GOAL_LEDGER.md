@@ -483,6 +483,14 @@ primitive `(6,3)` tie.
   `exists_symmetric_planarNormalizer_of_cross_compatible` packages all three
   mappings.  Full gate green at 10,425 jobs; all seven pins show exactly
   `[propext, Classical.choice, Quot.sound]`.
+- [K] `Gtz/Wave/RankTwoClassNormalizerAssembly.lean`: the actual three-class
+  KKT normalizer is assembled.  `rankTwoExcessClassForce_scaled_cross_compatibility`
+  clears the class weights, and `exists_rankTwoClassForce_normalizer` derives
+  the three cyclic pairing products, instantiates all cross compatibilities,
+  and produces one symmetric `Lambda` satisfying
+  `Lambda*x_i=(2e_i+1)F_i=F_i/T_i` for all three classes.  Full gate green at
+  10,427 jobs; all three pins show exactly
+  `[propext, Classical.choice, Quot.sound]`.
 - [K] `Gtz/Wave/SharedPairEnemyBudgets.lean`: the pair-complement row itself
   was already kernel as `weighted_tripleGapDet_pairCompl`.  The new consumers
   define its nonnegative debt and prove that an enemy's weighted determinant
@@ -1182,10 +1190,9 @@ dominator has margin at most `t * (|v|^2 - 1)`.
 
 At the spike boundary, the individual null force and all scalar multipliers
 all three force cross-compatibilities, and the compatible-normalizer
-construction are now kernel.  The remaining spike-specific composition is to
-normalize the three aggregated forces by their class weights, instantiate
-`exists_symmetric_planarNormalizer_of_cross_compatible`, and pair the three
-relations `F_i=T_i*Lambda*x_i` with the linearized Parseval equation.
+construction and concrete three-class normalizer assembly are now kernel.
+The remaining spike-specific identity is to pair the three relations
+`F_i=T_i*Lambda*x_i` with the linearized Parseval equation.
 This makes the multiplier-weighted slope sum zero; the positive unit
 multiplier then
 makes the multiplier-weighted sum of the eight compression slopes zero; the
