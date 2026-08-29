@@ -2928,3 +2928,38 @@ the separate recursion splice.  `SpikeRefusalLimit.lean` is presently
 untracked and does not compile (the denominator-atTop addition at line 120);
 it also still needs the homogeneous normalization bridge from the finite
 nonzero probes to its assumed unit probes.
+
+## 2026-08-29 (forty-fourth entry): the spiked-pair refusals survive the limit
+
+`Gtz/Wave/SpikeRefusalLimit.lean`, commit 1cf29ce3, full gate 10,471; all
+six pins show exactly `[propext, Classical.choice, Quot.sound]`.
+
+This is the first kernel piece of the finite-weight wedge of entry
+forty-three: the passage from the exact finite bound of entry thirty-six to
+the limit refusal that `isTie_of_perpRefusals` consumes.
+
+- `isCompact_unitDotSphere`: the Euclidean unit sphere of `Fin 3 → ℝ` is
+  compact (closed, and inside the sup-norm closed ball).
+- `exists_perp_refusal_of_tendsto`: unit probes orthogonal to converging
+  directions, with converging matrices and vanishing compression bounds,
+  have a subsequential limit that is a unit probe orthogonal to the limit
+  direction with nonpositive compression.
+- `tendsto_spikeBound_zero`: the finite spike bound
+  `(x^T S d)^2 / (s + L - 1)` tends to zero when the pair data converge and
+  the spike leverage tends to infinity.
+- `exists_unit_probe_of_refusal_probe`: a refusal probe normalizes to a unit
+  probe, because the bound is homogeneous of degree two.
+- `exists_perp_refusal_of_spike_isTie_seq`: along a sequence of `(6,3)` ties
+  whose atom `e` is a spike with leverage tending to infinity, with
+  converging spike directions and converging base atoms, every base pair of
+  the limit has a unit probe orthogonal to the limit direction with
+  nonpositive pair compression.
+
+With entry thirty-six, a limit of spike-carrying ties whose base data
+converge has a rank-two tie shadow.  The remaining compactness component is
+the extraction of the convergent subsequence itself: unit directions and
+weights are compact, and base atoms are bounded when the base weights stay
+bounded below (leverage at most the reciprocal weight), so the extraction
+holds on every floored face.  After that the wedge is the uniform sensitivity
+bound of entry forty-three.  Interior branch B and the global pair family
+remain open.
