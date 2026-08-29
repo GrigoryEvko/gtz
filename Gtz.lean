@@ -7376,3 +7376,7 @@ import Gtz.Wave.FiniteDeflationSymmetricBernstein
 -- The exact Bernstein tensor is algebraically identical to its explicit
 -- power-basis core, hence that core is uniformly positive on the collar cube.
 import Gtz.Wave.FiniteDeflationSymmetricWeld
+-- Semantic factorization of the normalized squared endpoint residual, the
+-- 45-entry coefficient-sign replay, and strict positivity of the unsquared
+-- symmetric endpoint expression.
+import Gtz.Wave.FiniteDeflationSymmetricCoefficient

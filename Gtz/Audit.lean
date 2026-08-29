@@ -1656,6 +1656,7 @@ import Gtz.Wave.FiniteDeflationCollarDirection
 import Gtz.Wave.FiniteDeflationCollarRadical
 import Gtz.Wave.FiniteDeflationSymmetricBernstein
 import Gtz.Wave.FiniteDeflationSymmetricWeld
+import Gtz.Wave.FiniteDeflationSymmetricCoefficient
 import Gtz.Wave.PairFamilyBracketFloors
 import Gtz.Wave.BracketLayer
 import Gtz.Wave.FourSetPsdLayer
@@ -43518,3 +43519,38 @@ and the primitive tie package. -/
 #print axioms Gtz.symmetricLargeEndpointBernsteinCoeffFin_ge_twentyThree
 #print axioms Gtz.symmetricLargeEndpointBernsteinValue_eq_core
 #print axioms Gtz.symmetricLargeEndpointCore_pos
+
+-- Gtz/Wave/FiniteDeflationSymmetricSemantic.lean and
+-- FiniteDeflationSymmetricCoefficient.lean: semantic factorization, the
+-- coefficient-sign tensor, and strict unsquared endpoint positivity.
+#print axioms Gtz.finiteCollarFinFive_apply_0
+#print axioms Gtz.finiteCollarFinFive_apply_1
+#print axioms Gtz.finiteCollarFinFive_apply_2
+#print axioms Gtz.finiteCollarFinFive_apply_3
+#print axioms Gtz.finiteCollarFinFive_apply_4
+#print axioms Gtz.finiteCollarFinFive_numeral_0
+#print axioms Gtz.finiteCollarFinFive_numeral_1
+#print axioms Gtz.finiteCollarFinFive_numeral_2
+#print axioms Gtz.finiteCollarFinFive_numeral_3
+#print axioms Gtz.finiteCollarFinFive_numeral_4
+#print axioms Gtz.finiteCollarFinThree_apply_0
+#print axioms Gtz.finiteCollarFinThree_apply_1
+#print axioms Gtz.finiteCollarFinThree_apply_2
+#print axioms Gtz.finiteCollarFinThree_numeral_0
+#print axioms Gtz.finiteCollarFinThree_numeral_1
+#print axioms Gtz.finiteCollarFinThree_numeral_2
+#print axioms Gtz.finiteCollar_sum_fin_five
+#print axioms Gtz.finiteCollar_sum_fin_three
+#print axioms Gtz.symmetricEndpointCoefficientBernsteinCoeff_ge
+#print axioms Gtz.symmetricEndpointCoefficientBernsteinData_ge
+#print axioms Gtz.symmetricEndpointCoefficientBernsteinValue_eq_polynomial
+#print axioms Gtz.symmetricEndpointCoefficientBernsteinValue_ge
+#print axioms Gtz.symmetricLargeEndpointClearedResidual_eq_core
+#print axioms Gtz.symmetricLargeEndpointCoefficientPolynomial_pos
+#print axioms Gtz.symmetricLargeEndpointCoefficient_pos
+#print axioms Gtz.symmetricLargeEndpointDelta_pos
+#print axioms Gtz.symmetricLargeEndpointRadicalResidual_pos
+#print axioms Gtz.symmetricLargeEndpointRadicand_pos
+#print axioms Gtz.symmetricLargeEndpointSquaredResidual_cleared
+#print axioms Gtz.symmetricLargeEndpointSquaredResidual_pos
+#print axioms Gtz.symmetricLargeEndpointWeightFactor_neg

@@ -250,6 +250,22 @@ primitive `(6,3)` tie.
   only `[propext, Classical.choice, Quot.sound]` (the lookup equalities need
   only `propext`).  The semantic weld to the original rational rho/cap
   formulas is not claimed here.
+- [K] `Gtz/Wave/FiniteDeflationSymmetricSemantic.lean` and
+  `FiniteDeflationSymmetricCoefficient.lean`: the normalized symmetric
+  large-regime endpoint is now closed at finite weight.  The semantic module
+  defines the rational base, radical coefficient, and radicand at
+  `A=x/2`, `B=x*ratio/20`; the exact factor theorem
+  `symmetricLargeEndpointClearedResidual_eq_core` identifies the cleared
+  squared residual with `6553600000000 * symmetricLargeEndpointCore`.
+  `symmetricLargeEndpointSquaredResidual_pos` transfers core positivity
+  through all nonzero denominator factors.  The coefficient's separate
+  degree `(4,2,2)` Bernstein table has 45 entries, all at least `2595`, so its
+  sign is positive; safe radical elimination then gives the unsquared theorem
+  `symmetricLargeEndpointRadicalResidual_pos` throughout the strict cube.
+  Full gate green at 10,365 jobs, with every new theorem pinned to the standard
+  three axioms (finite lookup equalities need only `propext`).  This closes the
+  normalized symmetric formula, not yet the upstream chart-to-formula bridge
+  or asymmetric class splits.
 - [K] `Gtz/Wave/FiveThreeTieClassPattern.lean`: the sharp rank-two dual of
   every primitive `(5,3)` tie has class pattern exactly `(2,2,1)`.
   `card_tieClass_naimarkSharp_le_two` wraps the landed complementary-triple
@@ -738,11 +754,11 @@ primitive `(6,3)` tie.
   three-variable Bernstein grid has 1,071 coefficients: zero negative, zero
   zero, with smallest coefficient
   `153060174627039/6553600000000 > 23`.  This is an exact rational
-  computation; its finite coefficient table, uniform function floor, and
-  equality with the explicit power-basis core are now kernel above.  The
-  remaining [H] step is the semantic factor identity between that explicit
-  core and the denominator-cleared squared residual built from the original
-  rational endpoint base, coefficient, and radicand.
+  computation; its finite coefficient table, uniform function floor,
+  power-basis weld, semantic squared-residual factorization, coefficient sign,
+  and unsquared positivity are now kernel above.  The remaining chart work is
+  the algebraic identification of the actual class-adapted endpoint with these
+  normalized functions and the extension away from symmetric splits.
   The small-regime squared residual is not uniformly positive because its
   rational base is often already positive; it must use the kernel disjunction
   above rather than unconditional squaring.
@@ -880,12 +896,11 @@ selected residue is a rational base plus one positive square-root term.
 The cross-free base is explicitly false, so use
 `base_add_mul_sqrt_pos_iff`: either discharge its positive-base branch or prove
 the squared residual.  The symmetric large endpoint's 1,071 coefficients,
-uniform Bernstein floor, and Bernstein-to-power weld are now kernel.  Define
-the semantic rational endpoint base, square-root coefficient, and radicand in
-Lean, clear their proved-positive denominators, and land the remaining factor
-identity expressing their squared residual as
-`symmetricLargeEndpointCore` times explicit positive prefactors.  Then extend the
-endpoint calculation to asymmetric splits using the deterministic sign
+uniform Bernstein floor, Bernstein-to-power weld, semantic factor identity,
+coefficient sign, and unsquared positivity are now kernel.  Land the algebraic
+bridge from the class-adapted finite-deflation chart to the normalized
+symmetric base/coefficient/radicand definitions, then extend the endpoint
+calculation to asymmetric splits using the deterministic sign
 selector.  The small endpoint must retain the base-positive/squared
 disjunction.  Once the shared endpoint and trivial axis endpoints land, the
 chord consumers close the finite Branch-A collar.  The remaining compact
