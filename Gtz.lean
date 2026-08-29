@@ -7467,3 +7467,16 @@ import Gtz.Wave.AmplitudeHalfMassBound
 -- two readings apart by at least the square root of two, and the
 -- within-class variance is at least `2 t_i t_j / T`.
 import Gtz.Wave.SameClassReadingGap
+-- The individual weight-product refinement of the three class multipliers
+-- collapses exactly to the landed class forces and annihilates every
+-- linearized Parseval tangent.
+import Gtz.Wave.SpikeProductTangentAnnihilation
+-- The split obstruction at the diamond tie: rational rank-two certificates
+-- for four weak dominators, integer null vectors, and for every edge two
+-- incident weak dominators with nonzero readings whose nulls complete
+-- `L^{-1} b_e` to a basis.
+import Gtz.Wave.DiamondSplitObstruction
+-- The shape of the classified refusals: the triple determinants are affine
+-- in every reading except the singleton-versus-doubled slots, where the
+-- curvature is the universal `-(2e+1) = -1/T`.
+import Gtz.Wave.ClassifiedRefusalShapes

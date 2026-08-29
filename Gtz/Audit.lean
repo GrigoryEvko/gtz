@@ -1696,11 +1696,14 @@ import Gtz.Wave.SpikeDominationBridge
 import Gtz.Wave.WeakInflationStrict
 import Gtz.Wave.AmplitudeHalfMassBound
 import Gtz.Wave.SameClassReadingGap
+import Gtz.Wave.DiamondSplitObstruction
+import Gtz.Wave.ClassifiedRefusalShapes
 import Gtz.Wave.TwoByTwoTransportationEndpoints
 import Gtz.Wave.ClassPairProductTransportation
 import Gtz.Wave.SpikeProductMultiplierIdentity
 import Gtz.Wave.RankTwoClassTangentAnnihilation
 import Gtz.Wave.SpikeClassMomentAmplitude
+import Gtz.Wave.SpikeProductTangentAnnihilation
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -43831,3 +43834,34 @@ and the primitive tie package. -/
 -- below the margin `sigma - 1/2`.
 #print axioms Gtz.classAmplitude_le_half_raySq
 #print axioms Gtz.classAmplitude_lt_margin_of_window
+
+-- Gtz/Wave/SpikeProductTangentAnnihilation.lean: K1.  Product weights inside
+-- each class-pair block collapse to the normalized class tangent; the three
+-- incident pair forces are the existing class forces, so their full
+-- individual-label pairing vanishes on every Parseval tangent.
+#print axioms Gtz.rankTwoClassPairMultiplier_eq_excess
+#print axioms Gtz.rankTwoProductClassForce_eq
+#print axioms Gtz.dot_productClassDelta
+#print axioms Gtz.productClassPairForcePairing_eq
+#print axioms Gtz.productSpikeClassForcePairing_eq_zero
+
+-- The quantified reading gap: a pair-minor excess of `delta` widens the
+-- reading gap to `2 + delta / (e + 1/2)` — the explicit rate at which the
+-- pair family's strictness transports into the sigma window.
+#print axioms Gtz.sameClassPair_reading_gap_sq_ge_of_excess
+
+-- Gtz/Wave/DiamondSplitObstruction.lean: the exact algebraic core of the
+-- split obstruction at the diamond tie.  Rational rank-two certificates,
+-- integer null vectors, and the per-edge basis witnesses.
+#print axioms Gtz.diamondLapInv_mul
+#print axioms Gtz.diamondSplitGap_zeroOneTwo_posSemidef
+#print axioms Gtz.diamondSplitGap_zeroOneTwo_null
+#print axioms Gtz.diamond_split_obstruction
+
+-- Gtz/Wave/ClassifiedRefusalShapes.lean: the shape of the classified
+-- refusals.  The one-of-each conic law, the flat doubled slot, and the
+-- singleton-slot curvature `-(2e+1)`.  The nine-refusal jaw is affine in
+-- every reading except the singleton-versus-doubled slots.
+#print axioms Gtz.oneOfEach_slot_flat
+#print axioms Gtz.doubledSlot_flat
+#print axioms Gtz.singletonSlot_curvature
