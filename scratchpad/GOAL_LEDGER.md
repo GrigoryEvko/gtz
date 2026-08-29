@@ -2438,3 +2438,28 @@ two Parseval moment equations (to put the three class means on `(ka,-kb,-kg)`),
 the defect-share/energy identity, and the six limiting determinant refusals.
 Zero internal weights remain separate wedge faces; interior branch B and the
 global pair family remain open.
+
+## 2026-08-29 (thirty-second entry): actual polarized Parseval fixes the moment ray
+
+`Gtz/Wave/SelectionAxisMomentData.lean`, full gate 10,459; all three pins
+show exactly `[propext, Classical.choice, Quot.sound]`.
+
+- `selection_oriented_classMoment_vector_eq_zero`: polarized Parseval at the
+  actual rank-three axis, reindexed by the canonical permutation and regrouped
+  with both the member signs and global class signs, gives the exact vector law
+  `M_alpha u_alpha + M_beta u_beta + M_gamma u_gamma = 0` in the shadow plane.
+- `selection_oriented_classMoment_kernel`: reading that vector law against the
+  three oriented representatives gives the three scalar kernel equations of
+  the fixed Gram `(1+a^2,ab,ag; ab,1+b^2,-bg; ag,-bg,1+g^2)`.
+- `exists_selectionOrientedMomentScale`: the kernel equations and actual class
+  leverage laws force the three ACTUAL class means onto the unique ray
+  `(ka,-kb,-kg)`.
+
+This completes the AXIS-MOMENT direction of the positive-weight chart
+extraction from an actual rank-three design.  Together with entries twenty-eight
+through thirty-one, the limiting object now supplies canonical labels, full
+plane Gram orientation, member signs, strict split/contrasts, and the common
+moment scale entirely in kernel.  Remaining on the positive-weight boundary:
+the defect-share/axis-energy identity and transport of the six limiting gap
+determinant refusals into `selectionStratumTripleDet`.  Zero-weight faces,
+interior branch B, and the global pair family remain open.

@@ -1715,6 +1715,7 @@ import Gtz.Wave.SelectionPrimitiveSplit
 import Gtz.Wave.SelectionClassRelabel
 import Gtz.Wave.SelectionCanonicalClassData
 import Gtz.Wave.SelectionClassMemberSigns
+import Gtz.Wave.SelectionAxisMomentData
 import Gtz.Wave.SelectionMergeBranch
 import Gtz.Wave.TwoByTwoTransportationEndpoints
 import Gtz.Wave.ClassPairProductTransportation
@@ -44015,6 +44016,12 @@ and the primitive tie package. -/
 #print axioms Gtz.exists_sq_eq_one_smul_of_mem_tieClass
 #print axioms Gtz.exists_selectionPairClass_memberSigns
 #print axioms Gtz.exists_twoWeight_fullyOrientedAxisSplit_of_primitive_shadowClass
+
+-- Gtz/Wave/SelectionAxisMomentData.lean: actual polarized Parseval gives the
+-- oriented class-moment vector/kernel equations and the common moment scale.
+#print axioms Gtz.selection_oriented_classMoment_vector_eq_zero
+#print axioms Gtz.selection_oriented_classMoment_kernel
+#print axioms Gtz.exists_selectionOrientedMomentScale
 
 -- Gtz/Wave/SelectionSecondStratumCurves.lean: the two binding curves of
 -- the second selection stratum.  The double-root cap identity cancels the

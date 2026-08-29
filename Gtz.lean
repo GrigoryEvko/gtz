@@ -7536,6 +7536,9 @@ import Gtz.Wave.SelectionCanonicalClassData
 -- Square-one signs for the second member of each pair class, and transport of
 -- the primitive strict split through the global class orientation.
 import Gtz.Wave.SelectionClassMemberSigns
+-- Polarized Parseval regrouped into the three fully oriented class moments;
+-- their Gram-kernel equations force the means onto `(ka,-kb,-kg)`.
+import Gtz.Wave.SelectionAxisMomentData
 -- The curves of the second selection stratum: the double-root cap identity
 -- (the gamma data cancels, the bound is the merge-branch inequality) and
 -- the line-floor factorization (the feasibility factor carries the sign).
