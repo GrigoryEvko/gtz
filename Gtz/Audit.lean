@@ -1695,6 +1695,7 @@ import Gtz.Wave.SpikeCompressionInvariance
 import Gtz.Wave.SpikeDominationBridge
 import Gtz.Wave.WeakInflationStrict
 import Gtz.Wave.AmplitudeHalfMassBound
+import Gtz.Wave.SameClassReadingGap
 import Gtz.Wave.TwoByTwoTransportationEndpoints
 import Gtz.Wave.ClassPairProductTransportation
 import Gtz.Wave.SpikeProductMultiplierIdentity
@@ -43816,3 +43817,11 @@ and the primitive tie package. -/
 -- strictly positive when `sigma > 2/3`.
 #print axioms Gtz.rankTwoClassPairMultiplier_mul_readingSq
 #print axioms Gtz.classAmplitude_le_half_mass
+
+-- Gtz/Wave/SameClassReadingGap.lean: the variance producer of the sigma
+-- window.  The same-class pair law with the class law forces the two
+-- readings of a parallel class apart by at least sqrt(2), and the
+-- within-class variance of a two-atom class is at least `2 t_i t_j / T`.
+-- The pair family feeds the co-minor family the spread the window needs.
+#print axioms Gtz.sameClassPair_reading_gap_sq_ge_two
+#print axioms Gtz.sameClassPair_variance_floor

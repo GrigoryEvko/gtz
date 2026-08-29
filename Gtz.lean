@@ -7463,3 +7463,7 @@ import Gtz.Wave.SpikeClassMomentAmplitude
 -- class pair, the class collapse of the multiplier against the unit-null
 -- reading law, and the per-class marginal sums.
 import Gtz.Wave.AmplitudeHalfMassBound
+-- The reading gap of a parallel class: the same-class pair law forces the
+-- two readings apart by at least the square root of two, and the
+-- within-class variance is at least `2 t_i t_j / T`.
+import Gtz.Wave.SameClassReadingGap
