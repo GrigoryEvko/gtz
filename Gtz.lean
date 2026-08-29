@@ -7398,3 +7398,7 @@ import Gtz.Wave.SharedPairSharpPrivateSwap
 -- The landed pair-complement determinant row, packaged as three explicit
 -- weighted enemy-depth budgets for the three pairs of an enemy triple.
 import Gtz.Wave.SharedPairEnemyBudgets
+-- The finite branch-B enemy currency: a repaired inverse supplies the
+-- transverse solve, and rank-one Schur prices an enemy by the overshoot excess
+-- plus the two shared-pair null readings.
+import Gtz.Wave.SharedPairEnemyTransverseBudget

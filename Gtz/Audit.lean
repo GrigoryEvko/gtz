@@ -1680,6 +1680,7 @@ import Gtz.Wave.StrictPairLeverageFloor
 import Gtz.Wave.SharpCoexistenceSwap
 import Gtz.Wave.SharedPairSharpPrivateSwap
 import Gtz.Wave.SharedPairEnemyBudgets
+import Gtz.Wave.SharedPairEnemyTransverseBudget
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -43634,3 +43635,13 @@ and the primitive tie package. -/
 #print axioms Gtz.weight_mul_neg_tripleGapDet_le_pairGapDetDebt
 #print axioms Gtz.enemy_weightedDepth_le_pairGapDetDebt_of_primitiveTie
 #print axioms Gtz.enemy_three_pairGapDetDebts
+
+-- Gtz/Wave/SharedPairEnemyTransverseBudget.lean: the exact finite branch-B
+-- enemy budget, expressed through a repaired inverse instead of a global
+-- pseudoinverse API.
+#print axioms Gtz.repairedInverse_is_kernelSolution
+#print axioms Gtz.invReading_sq_mul_eq_sq_add_transverse_of_kernel_solution
+#print axioms Gtz.sq_sub_sq_lt_transverse_of_enemy_downdate
+#print axioms Gtz.nullReading_sq_sub_sq_eq_overshootExcess_add_pairReadings
+#print axioms Gtz.overshootExcess_add_pairReadings_lt_transverse_of_enemy_downdate
+#print axioms Gtz.overshootExcess_add_pairReadings_lt_repairedInverseCurrency

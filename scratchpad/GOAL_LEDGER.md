@@ -372,14 +372,23 @@ primitive `(6,3)` tie.
   against the `{a,b}`, `{a,e}`, and `{b,e}` debts respectively.  Full gate
   green at 10,415 jobs; all three pins show exactly
   `[propext, Classical.choice, Quot.sound]`.
-- [H] Finite transverse enemy budget.  In the deflated shared-pair frame, put
-  `M = N + w w^T - v v^T`, let `M >= 0` have unit null vector `u`, and set
-  `alpha = v.u`, `beta = w.u`.  In the nonblind branch `alpha != 0`, the
-  enemy downdate `N = (M+vv^T)-ww^T` requires
-  `|beta v' - alpha w'|^2_(M^+) > alpha^2-beta^2`.  The null equation gives
-  `alpha^2-beta^2 = (1-t)(alpha^2-1)+(a.u)^2+(b.u)^2`.
-  This is an exact hand derivation, not yet a Lean theorem; it must be checked
-  on the full finite Target-A chart before being used as an inequality lane.
+- [K/M] `Gtz/Wave/SharedPairEnemyTransverseBudget.lean`: the finite transverse
+  enemy budget is kernel.  Rather than introduce a global pseudoinverse,
+  `repairedInverse_is_kernelSolution` constructs the transverse solve as
+  `alpha * (M+vv^T)^-1 w`.  The exact inverse split and rank-one Schur give
+  its currency strictly above `alpha^2-beta^2`; the null equation converts
+  this to
+  `(1-t)(alpha^2-1)+(a.u)^2+(b.u)^2`.
+  `overshootExcess_add_pairReadings_lt_repairedInverseCurrency` is the assembled
+  form intended for Target A.  Full gate green at 10,417 jobs; all six pins
+  show exactly `[propext, Classical.choice, Quot.sound]`.
+  Before mechanization, `scratchpad/test_shared_pair_enemy_budget.py` retained
+  100,000 random local blocks with `M` PSD of corank one, `M+vv^T` PD, and
+  enemy downdate of signature `(2,1)`: zero violations.  The closest slack was
+  `9.33418e-6`; its sign, inverse reading above one, transverse determinant,
+  and repaired determinant were re-evaluated at 100 decimal digits.  This is
+  a structural test of the exact local block, not a scan of the missing global
+  outer-triple collision.
 - [K] `Gtz/Wave/FiveThreeTieClassGram.lean`: the coordinate-free Gram normal
   form of the `(2,2,1)` sharp classes.  `leverage_eq_of_mem_tieClass` and
   `atomMatrix_eq_of_mem_tieClass` show that members of one class have equal
@@ -1017,17 +1026,20 @@ now removes every `t -> 1` private-atom corner: erase the lighter private atom,
 so `t <= 1/2`.  Branch A at this bound is measured empty with a factor about
 `1.19`; it is certificate work, not the present idea frontier.
 
-The next action is branch B.  First falsify the hand transverse enemy budget
-against the full finite Target-A chart and the exact fixtures.  If it survives,
-land its two algebraic parts separately: (1) the corank-one rank-one-downdate
-identity for `M+vv^T-ww^T`, preferably without introducing a global
-pseudoinverse API; (2) the null-equation conversion of `alpha^2-beta^2` to the
-overshoot excess plus the shared-pair readings.  Then combine this lower bound
-with the already-landed finite dominator caps and the three pair-row debts.
-The Target-A search says the worst points have a cluster of five or six equal
-active slacks and several equal strict downstairs dominators, so the sought
-consumer must select a configuration-dependent cluster; one dominator, one
-ray average, or a fixed mixture is already a closed door.
+The next action is branch B.  The transverse lower bound is now kernel.  Land
+the design-side bridge that instantiates it from a half-weight nonblind
+shared-pair coexistence after erasing the enemy-private atom: use the existing
+shared-pair deflation identity for the block shape, strict four-set positivity
+for `M+vv^T`, and the enemy signature for failure of the downdate.  This bridge
+must expose the exact repaired-inverse currency to the sixteen outer triples.
+
+Then seek an UPPER bound for that same currency from a
+configuration-dependent cluster of finite dominator caps and the three
+pair-row debts.  The Target-A search says the worst points have five or six
+equal active slacks and several equal strict downstairs dominators; that
+cluster, rather than one guessed second dominator, is the smaller named
+residual.  One dominator, one ray average, or a fixed mixture is already a
+closed door.
 
 Keep the branch-A collar and disjoint transportation machinery as libraries,
 not current lanes.  Do not return to the `t -> 1` collar, PFL, determinant-sign
