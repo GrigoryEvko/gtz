@@ -1723,6 +1723,7 @@ import Gtz.Wave.SelectionDefectShadowDesign
 import Gtz.Wave.SelectionAxisSignSymmetry
 import Gtz.Wave.SelectionDefectPositiveBoundary
 import Gtz.Wave.SelectionDefectShadowTie
+import Gtz.Wave.DefectBoundaryVacuity
 import Gtz.Wave.SpikeRefusalLimit
 import Gtz.Wave.SpikeFaceExtraction
 import Gtz.Wave.SpikeFaceLimitTie
@@ -44216,7 +44217,9 @@ and the primitive tie package. -/
 #print axioms Gtz.threeOneOne_semantic_certificate_lt_one_all_k
 
 -- Gtz/Wave/SelectionThreeOneOnePositiveBoundary.lean: the entire positive
--- raw `(3,1,1)` defect object fires the strict intrinsic certificate.
+-- raw `(3,1,1)` defect object fires the strict intrinsic certificate, its
+-- amplitude margin, and the actual product-cost bound.
+#print axioms Gtz.threeOneOne_axisEnergy_eq
 #print axioms Gtz.exists_threeOneOneDefect_certificate_lt_one
 
 -- Gtz/Wave/SpikeFiniteNormalization.lean: the normalized base is a raw defect
@@ -44226,3 +44229,14 @@ and the primitive tie package. -/
 #print axioms Gtz.normalizedBase_parseval
 #print axioms Gtz.exists_normalized_refusal_of_spike_isTie
 #print axioms Gtz.exists_pair_crossEnergy_floor_of_spike_isTie
+
+-- Gtz/Wave/DefectBoundaryVacuity.lean: the Sylvester polynomial at one
+-- repeated atom; the classified boundary is all-heavy; the all-triple
+-- refusal is false there, and false at every heavy family.
+#print axioms Gtz.tripleGapDet_self_self_self
+#print axioms Gtz.tripleGapDet_self_pos_of_heavy
+#print axioms Gtz.leverage_shadow_le_leverage
+#print axioms Gtz.leverage_one_le_of_shadow_isTie
+#print axioms Gtz.not_forall_tripleGapDet_nonpos_of_shadow_isTie
+#print axioms Gtz.not_forall_tripleGapDet_nonpos_of_heavy
+#print axioms Gtz.distinctTripleRefusal_of_forall

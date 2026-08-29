@@ -7615,3 +7615,7 @@ import Gtz.Wave.SelectionThreeOneOnePositiveBoundary
 -- the resolution slope, and the rank-two theorem gives the finite
 -- cross-energy floor at a dominating normalized shadow pair.
 import Gtz.Wave.SpikeFiniteNormalization
+-- The all-triple refusal of the positive defect boundary is contradictory:
+-- at one repeated label the Sylvester polynomial is `3 * leverage - 1`, which
+-- a tie shadow keeps at least two.  The refusal must ask for distinct labels.
+import Gtz.Wave.DefectBoundaryVacuity
