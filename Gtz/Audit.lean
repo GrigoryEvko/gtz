@@ -1723,6 +1723,7 @@ import Gtz.Wave.SelectionDefectShadowDesign
 import Gtz.Wave.SelectionAxisSignSymmetry
 import Gtz.Wave.SelectionDefectPositiveBoundary
 import Gtz.Wave.SelectionDefectShadowTie
+import Gtz.Wave.SpikeRefusalLimit
 import Gtz.Wave.SelectionDefectBoundaryAssembly
 import Gtz.Wave.SelectionThreeOneOneJaw
 import Gtz.Wave.SelectionThreeOneOneSemantic
@@ -44137,3 +44138,14 @@ and the primitive tie package. -/
 -- complete partition admits the canonical `(3,1,1)` label permutation.
 #print axioms Gtz.exists_two_singleton_tieClasses_of_card_three
 #print axioms Gtz.exists_three_one_one_tieClassPermutation
+
+-- Gtz/Wave/SpikeRefusalLimit.lean: the unit sphere is compact; vanishing
+-- compression bounds give a limit refusal probe; the finite spike bound
+-- vanishes with the leverage; limits of spike-carrying ties satisfy the
+-- limit refusal of every base pair.
+#print axioms Gtz.isCompact_unitDotSphere
+#print axioms Gtz.exists_perp_refusal_of_tendsto
+#print axioms Gtz.tendsto_spikeBound_zero
+#print axioms Gtz.exists_perp_refusal_of_spikeBounds
+#print axioms Gtz.exists_unit_probe_of_refusal_probe
+#print axioms Gtz.exists_perp_refusal_of_spike_isTie_seq

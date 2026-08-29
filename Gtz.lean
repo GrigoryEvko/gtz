@@ -7584,3 +7584,8 @@ import Gtz.Wave.SelectionThreeOneOneSemantic
 -- A specified three-member tie class forces the other two classes to be
 -- singletons and admits the fixed `(alpha alpha alpha)(beta)(gamma)` order.
 import Gtz.Wave.SelectionThreeOneOneClassRelabel
+-- The limit refusal: finite spike compression bounds with growing leverage
+-- converge, by compactness of the unit sphere, to the orthogonal refusal
+-- probe of the limit pair.  Limits of spike-carrying ties satisfy the
+-- refusal hypothesis of the face shadow tie theorem.
+import Gtz.Wave.SpikeRefusalLimit
