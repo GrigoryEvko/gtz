@@ -1544,3 +1544,28 @@ the independently landed half-mass theorem, the product-certificate lane is
 now exact through `A <= (1-sigma)/2`.  The named scalar residual is only the
 physical no-dominator improvement in the low window
 `1/2 < sigma <= 2/3`; the Cramer-ray/product laws are no longer hypotheses.
+
+## 2026-08-29 (ninth entry): the reading gap is kernel — the families interlock
+
+`Gtz.sameClassPair_reading_gap_sq_ge_two` and
+`Gtz.sameClassPair_variance_floor` (pins standard, gate 10437).  The
+same-class pair minor, expanded at a parallel class with the class law
+`1/T = 2e + 1`, reads `e (s_i - s_j)^2 - 2 s_i s_j >= 2e + 1`.  One
+square, `(s_i + s_j)^2 >= 0`, then forces the UNIVERSAL reading gap
+`(s_i - s_j)^2 >= 2`, with equality at the balance point
+`s_i s_j = -1/2` — and the measured attaining points sit AT the balance
+(`s_i s_j` between -0.49 and -0.54 at every saved point, some pair
+minors tight to four decimals).  The within-class variance of a
+two-atom class is at least `2 t_i t_j / T`.
+
+Measured closure of the window: at every saved attaining point the
+pair-law variance floors exceed `2 - 3 sigma` (0.392 against 0.389 at
+the adversarial point, wider elsewhere).  The sharpened amplitude bound
+is `A <= (1 - sigma - V) / 2`, so the window claim is the variance
+floor `V > 2 - 3 sigma`.  DISCOVERY OF THE ENTRY: the variance producer
+is THE PAIR FAMILY — the other open-surface family.  The two families
+interlock at the spike face: strict pairs force the reading spread that
+keeps the co-minor certificate positive.  The remaining scalar gap of
+the window is the split degeneration (`t_i t_j -> 0`), which is the
+weight-collapse boundary — the same collapse locus as the equality
+stratum, governed by the same primitive-tie exclusions.
