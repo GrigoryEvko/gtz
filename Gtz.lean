@@ -7577,3 +7577,7 @@ import Gtz.Wave.SelectionDefectBoundaryAssembly
 -- doubled-class product floors, and the one-of-each ceiling close its
 -- product certificate without the `(2,2,1)` class cap.
 import Gtz.Wave.SelectionThreeOneOneJaw
+-- Fixed five-atom Gram semantics for `(3,1,1)`: the actual doubled-class and
+-- one-of-each triple determinants are exactly the pair floors and ceilings
+-- consumed by the strict three-point jaw.
+import Gtz.Wave.SelectionThreeOneOneSemantic

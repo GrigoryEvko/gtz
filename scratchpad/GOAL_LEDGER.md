@@ -2744,3 +2744,27 @@ excluded merely to obtain the scalar product-cost margin.  Remaining on this
 face is semantic extraction of its three-member class data and the same
 finite-weight wedge/zero-weight splice as for `(2,2,1)`.  Interior branch B and
 the global pair family remain open.
+
+## 2026-08-29 (forty-first entry): `(3,1,1)` determinant semantics are kernel
+
+`Gtz/Wave/SelectionThreeOneOneSemantic.lean` fixes the canonical class order
+`(alpha alpha alpha)(beta)(gamma)`, with shifted alpha readings `u_i-a*k`
+and singleton readings `-b*k,-g*k`.  Direct `tripleDetForm` expansion gives:
+
+    d_{alpha_i alpha_j beta}
+      = -b^2 (2 u_i u_j + k^2 + 1),
+    d_{alpha_i alpha_j gamma}
+      = -g^2 (2 u_i u_j + k^2 + 1),
+    d_{alpha_i beta gamma}
+      = 4 a b^2 g^2 (2 k u_i - a(1+k^2)).
+
+No excess-law reduction is needed for these identities.  Consequently
+`threeOneOne_semantic_certificate_lt_one` takes the actual chart determinant
+refusals and feeds them directly to the strict Bhatia--Davis theorem of entry
+forty.  The free scalar-inequality layer of `(3,1,1)` is DONE.
+
+Remaining semantic work on this face is extraction from an arbitrary raw
+three-member shadow class: its permutation, three member signs/weights,
+oriented moment scale, and full-Gram transport into this fixed chart.  The
+finite-weight wedge and zero-weight faces are common with `(2,2,1)`.  Interior
+branch B and the global pair family remain open.

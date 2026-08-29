@@ -1725,6 +1725,7 @@ import Gtz.Wave.SelectionDefectPositiveBoundary
 import Gtz.Wave.SelectionDefectShadowTie
 import Gtz.Wave.SelectionDefectBoundaryAssembly
 import Gtz.Wave.SelectionThreeOneOneJaw
+import Gtz.Wave.SelectionThreeOneOneSemantic
 import Gtz.Wave.SelectionMergeBranch
 import Gtz.Wave.TwoByTwoTransportationEndpoints
 import Gtz.Wave.ClassPairProductTransportation
@@ -44121,3 +44122,11 @@ and the primitive tie package. -/
 #print axioms Gtz.weighted_fin_three_variance_lt_extreme_product
 #print axioms Gtz.threeOneOne_selection_certificate_lt_one
 #print axioms Gtz.threeOneOne_selection_certificate_lt_one_of_refusals
+
+-- Gtz/Wave/SelectionThreeOneOneSemantic.lean: the fixed `(3,1,1)` Gram chart
+-- transports its doubled-class and transversal determinants into the strict
+-- scalar jaw.
+#print axioms Gtz.threeOneOneTripleDet_alpha_alpha_beta
+#print axioms Gtz.threeOneOneTripleDet_alpha_alpha_gamma
+#print axioms Gtz.threeOneOneTripleDet_alpha_beta_gamma
+#print axioms Gtz.threeOneOne_semantic_certificate_lt_one
