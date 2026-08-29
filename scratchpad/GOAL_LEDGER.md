@@ -3324,3 +3324,27 @@ the plane shadow of this four-atom raw object with the existing
 lower-size recursion data.  The quantitative near-merge stability, floored
 sensitivity bound, zero-weight recursion, interior branch B, and global pair
 family remain open.
+
+## 2026-08-29 (fifty-fourth entry): the merged raw defect has a four-atom tie shadow
+
+`Gtz/Wave/SelectionDefectRawMergeShadow.lean`, full gate 10,486; all four
+pins show exactly `[propext, Classical.choice, Quot.sound]`.
+
+- [K] `defectParseval_rawPlaneShadow`: plane-shadow Parseval is generalized
+  to arbitrary finite size, avoiding the former five-label-only constructor.
+- [K] `selectionRawShadow_smul` and
+  `selectionRawShadow_mergedRawAtom_eq`: full-atom proportionality transports
+  to the plane, and raw merging commutes exactly with shadow merging.
+- [K] `exists_mergedRawDefect_shadow_isTie`: a nonprimitive positive raw
+  five-atom defect object descends to four positive raw atoms with the same
+  defect moment, and its rank-two shadow is definitionally the existing
+  `mergedParallelDesign` of the five-atom tie shadow.  The landed strict merge
+  pullback therefore makes the four-atom shadow an `IsTie`.
+
+The qualitative merge obstruction is now an explicit lower-size raw defect
+tie, not a free failure of primitivity.  The next recursion step must analyze
+the four-atom raw axis data (equivalently the completed five-atom rank-three
+design) and prove that a finite primitive split cannot approach it while
+remaining a tie.  The quantitative near-merge stability, floored sensitivity
+bound, zero-weight recursion, interior branch B, and global pair family remain
+open.

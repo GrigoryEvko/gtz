@@ -1729,6 +1729,7 @@ import Gtz.Wave.SpikeFaceTripleRefusal
 import Gtz.Wave.SpikeFaceDistinctRefusal
 import Gtz.Wave.SpikeFacePrimitiveLimit
 import Gtz.Wave.SelectionDefectRawMerge
+import Gtz.Wave.SelectionDefectRawMergeShadow
 import Gtz.Wave.SelectionDefectPatternAssembly
 import Gtz.Wave.SpikeRefusalLimit
 import Gtz.Wave.SpikeFaceExtraction
@@ -44290,3 +44291,11 @@ and the primitive tie package. -/
 #print axioms Gtz.sum_mergedRawWeight
 #print axioms Gtz.sum_mergedRawMoment
 #print axioms Gtz.exists_mergedRawDefect_of_parallel
+
+-- Gtz/Wave/SelectionDefectRawMergeShadow.lean: a size-generic raw plane
+-- shadow, commutation of raw merge with shadow merge, and the four-atom tie
+-- shadow at a proportional raw defect pair.
+#print axioms Gtz.defectParseval_rawPlaneShadow
+#print axioms Gtz.selectionRawShadow_smul
+#print axioms Gtz.selectionRawShadow_mergedRawAtom_eq
+#print axioms Gtz.exists_mergedRawDefect_shadow_isTie

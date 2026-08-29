@@ -7640,3 +7640,6 @@ import Gtz.Wave.SpikeFacePrimitiveLimit
 -- Exact raw-defect merge: a proportional positive base pair descends to four
 -- positive raw atoms while preserving weight one and the full defect moment.
 import Gtz.Wave.SelectionDefectRawMerge
+-- The raw merge commutes with plane shadowing; the four-atom shadow is the
+-- ordinary mergedParallelDesign and remains a rank-two tie.
+import Gtz.Wave.SelectionDefectRawMergeShadow
