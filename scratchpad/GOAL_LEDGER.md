@@ -432,6 +432,26 @@ primitive `(6,3)` tie.
   non-PSDness, and a nonblind unit null probe to expose the repaired-inverse
   currency in deflated-design vocabulary.  Full gate green at 10,418 jobs;
   all four pins show exactly `[propext, Classical.choice, Quot.sound]`.
+- [K] `Gtz/Wave/SharedPairEnemyProbeTransport.lean`: the original Target-A
+  data now feeds the finite enemy budget without hand bookkeeping.
+  `exists_unit_congrNullProbe` transports and normalizes an original null
+  probe through an invertible congruence while preserving its nonblind
+  reading.  `finiteSharedPairDominatorGap_eq_smul_congr_originalTripleGap`
+  identifies the transported kernel matrix, and
+  `not_posSemidef_finiteDeflationMixedGap_of_original_det_neg` transports the
+  enemy sign by the exact determinant factor `(1-t)^3 * det(R)^2`.  The
+  headline `exists_unit_finiteSharedPair_enemyBudget_of_original` consumes the
+  original null probe, strict four-set, and negative enemy determinant and
+  produces the unit finite-chart probe together with the repaired-inverse
+  lower bound.  Full gate green at 10,421 jobs; all six pins show exactly
+  `[propext, Classical.choice, Quot.sound]`.
+- [K] `Gtz/Wave/StrictMarginResolventBound.lean`:
+  `finiteDeflationRho_le_of_spectralFloor` gives
+  `rho <= t |v|^2/(s0+t)`, and
+  `strictMargin_le_of_one_le_finiteDeflationRho` turns the tie price
+  `rho >= 1` into `s0 <= t (|v|^2-1)`.  Thus every strict downstairs
+  dominator in branch B is quantitatively near singular in proportion to the
+  erased weight.  Full 10,421-job gate and both pins are standard-axiom clean.
 - [K] `Gtz/Wave/FiveThreeTieClassGram.lean`: the coordinate-free Gram normal
   form of the `(2,2,1)` sharp classes.  `leverage_eq_of_mem_tieClass` and
   `atomMatrix_eq_of_mem_tieClass` show that members of one class have equal
@@ -1069,12 +1089,10 @@ now removes every `t -> 1` private-atom corner: erase the lighter private atom,
 so `t <= 1/2`.  Branch A at this bound is measured empty with a factor about
 `1.19`; it is certificate work, not the present idea frontier.
 
-The next action is branch B.  The transverse lower bound and its exact
-finite-deflation chart bridge are now kernel.  The remaining bookkeeping
-bridge transports the original dominator's nonblind null probe through the
-deflation congruence and supplies mixed four-set positivity / mixed enemy
-non-PSDness from the half-weight Target-A hypotheses; no new inequality is
-hidden in that step.
+The next action is branch B.  The transverse lower bound, its exact
+finite-deflation chart bridge, and the complete original-probe/sign transport
+are now kernel.  The resolvent bound also shows every strict downstairs
+dominator has margin at most `t * (|v|^2 - 1)`.
 
 The actual mathematical residual is an UPPER bound for the repaired-inverse
 currency from a
