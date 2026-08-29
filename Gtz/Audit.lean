@@ -1725,6 +1725,7 @@ import Gtz.Wave.SelectionDefectPositiveBoundary
 import Gtz.Wave.SelectionDefectShadowTie
 import Gtz.Wave.SpikeRefusalLimit
 import Gtz.Wave.SpikeFaceExtraction
+import Gtz.Wave.SpikeFaceLimitTie
 import Gtz.Wave.SelectionThreeOneOneClassData
 import Gtz.Wave.SelectionDefectBoundaryAssembly
 import Gtz.Wave.SelectionThreeOneOneJaw
@@ -44176,3 +44177,11 @@ and the primitive tie package. -/
 #print axioms Gtz.defectParseval_of_spike
 #print axioms Gtz.defectParseval_of_tendsto
 #print axioms Gtz.limit_weights_of_tendsto
+
+-- Gtz/Wave/SpikeFaceLimitTie.lean: the compactness half of the wedge on a
+-- floored face.  A sequence of spike-carrying ties with vanishing spike
+-- weight has a subsequence whose limit base is a raw defect object with a
+-- rank-two tie shadow.
+#print axioms Gtz.sum_erase_eq_sum_succAbove
+#print axioms Gtz.spikeShare_mem_Icc
+#print axioms Gtz.exists_spikeFace_limit_shadow_isTie

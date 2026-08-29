@@ -7597,3 +7597,6 @@ import Gtz.Wave.SelectionThreeOneOneClassData
 -- atoms, a convergent subsequence, the defect Parseval equation and the
 -- weight laws of the limit.
 import Gtz.Wave.SpikeFaceExtraction
+-- Every floored spike-face limit of ties is a raw defect object whose plane
+-- shadow is a rank-two tie, for every frame with the limit direction as axis.
+import Gtz.Wave.SpikeFaceLimitTie
