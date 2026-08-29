@@ -212,4 +212,70 @@ theorem classAmplitude_le_half_mass
       + (xsecond ^ 2 / 2) * hclass2 + (xthird ^ 2 / 2) * hclass3
   linarith [hAM12, hAM13, hAM23, hgroup, hm1, hm2, hm3]
 
+/-- **THE SHARP RAY-SQUARE FORM.**  The masses of the half-mass bound can
+sit at their Cauchy-Schwarz floors: the amplitude is at most half the
+weighted sum of the squared scaled read-sums. -/
+theorem classAmplitude_le_half_raySq
+    {tfirst tsecond tthird : ℝ}
+    {afirstsecond bfirstsecond afirstthird bfirstthird asecondthird
+      bsecondthird xfirst xsecond xthird : ℝ}
+    (hfirst : 0 < tfirst) (hsecond : 0 < tsecond) (hthird : 0 < tthird)
+    (hsum : tfirst + tsecond + tthird = 1)
+    (hr12a : afirstsecond ^ 2 * rankTwoClassPairDenom tfirst tsecond
+      = tfirst * (1 - tsecond))
+    (hr12b : bfirstsecond ^ 2 * rankTwoClassPairDenom tsecond tfirst
+      = tsecond * (1 - tfirst))
+    (hr13a : afirstthird ^ 2 * rankTwoClassPairDenom tfirst tthird
+      = tfirst * (1 - tthird))
+    (hr13b : bfirstthird ^ 2 * rankTwoClassPairDenom tthird tfirst
+      = tthird * (1 - tfirst))
+    (hr23a : asecondthird ^ 2 * rankTwoClassPairDenom tsecond tthird
+      = tsecond * (1 - tthird))
+    (hr23b : bsecondthird ^ 2 * rankTwoClassPairDenom tthird tsecond
+      = tthird * (1 - tsecond)) :
+    rankTwoClassPairMultiplier tfirst tsecond tthird
+        * (afirstsecond * bfirstsecond) * (xfirst * xsecond)
+      + rankTwoClassPairMultiplier tfirst tthird tsecond
+        * (afirstthird * bfirstthird) * (xfirst * xthird)
+      + rankTwoClassPairMultiplier tsecond tthird tfirst
+        * (asecondthird * bsecondthird) * (xsecond * xthird)
+      ≤ (tfirst * xfirst ^ 2 + tsecond * xsecond ^ 2
+          + tthird * xthird ^ 2) / 2 :=
+  classAmplitude_le_half_mass hfirst hsecond hthird hsum
+    hr12a hr12b hr13a hr13b hr23a hr23b (le_refl _) (le_refl _) (le_refl _)
+
+/-- **THE WINDOW CONSUMER.**  If the weighted ray-square sum stays below
+`2 sigma - 1`, the amplitude stays below the margin `sigma - 1/2`. -/
+theorem classAmplitude_lt_margin_of_window
+    {tfirst tsecond tthird sigma : ℝ}
+    {afirstsecond bfirstsecond afirstthird bfirstthird asecondthird
+      bsecondthird xfirst xsecond xthird : ℝ}
+    (hfirst : 0 < tfirst) (hsecond : 0 < tsecond) (hthird : 0 < tthird)
+    (hsum : tfirst + tsecond + tthird = 1)
+    (hr12a : afirstsecond ^ 2 * rankTwoClassPairDenom tfirst tsecond
+      = tfirst * (1 - tsecond))
+    (hr12b : bfirstsecond ^ 2 * rankTwoClassPairDenom tsecond tfirst
+      = tsecond * (1 - tfirst))
+    (hr13a : afirstthird ^ 2 * rankTwoClassPairDenom tfirst tthird
+      = tfirst * (1 - tthird))
+    (hr13b : bfirstthird ^ 2 * rankTwoClassPairDenom tthird tfirst
+      = tthird * (1 - tfirst))
+    (hr23a : asecondthird ^ 2 * rankTwoClassPairDenom tsecond tthird
+      = tsecond * (1 - tthird))
+    (hr23b : bsecondthird ^ 2 * rankTwoClassPairDenom tthird tsecond
+      = tthird * (1 - tsecond))
+    (hwindow : tfirst * xfirst ^ 2 + tsecond * xsecond ^ 2
+        + tthird * xthird ^ 2 < 2 * sigma - 1) :
+    rankTwoClassPairMultiplier tfirst tsecond tthird
+        * (afirstsecond * bfirstsecond) * (xfirst * xsecond)
+      + rankTwoClassPairMultiplier tfirst tthird tsecond
+        * (afirstthird * bfirstthird) * (xfirst * xthird)
+      + rankTwoClassPairMultiplier tsecond tthird tfirst
+        * (asecondthird * bsecondthird) * (xsecond * xthird)
+      < sigma - 1 / 2 := by
+  have h := classAmplitude_le_half_raySq hfirst hsecond hthird hsum
+    hr12a hr12b hr13a hr13b hr23a hr23b
+    (xfirst := xfirst) (xsecond := xsecond) (xthird := xthird)
+  linarith
+
 end Gtz

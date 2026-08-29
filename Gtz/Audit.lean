@@ -43825,3 +43825,9 @@ and the primitive tie package. -/
 -- The pair family feeds the co-minor family the spread the window needs.
 #print axioms Gtz.sameClassPair_reading_gap_sq_ge_two
 #print axioms Gtz.sameClassPair_variance_floor
+
+-- The sharp ray-square form of the half-mass bound, and the window
+-- consumer: a ray-square sum below `2 sigma - 1` keeps the amplitude
+-- below the margin `sigma - 1/2`.
+#print axioms Gtz.classAmplitude_le_half_raySq
+#print axioms Gtz.classAmplitude_lt_margin_of_window
