@@ -2416,3 +2416,25 @@ strict internal splits, and nonzero contrasts.  Remaining: transport the AXIS
 moment equations/defect share and the six limiting determinant refusals into
 `selectionStratumTripleDet`; zero-weight faces remain the wedge boundary.
 Interior branch B and the global pair family remain open.
+
+## 2026-08-29 (thirty-first entry): the pair members carry square-one signs
+
+`Gtz/Wave/SelectionClassMemberSigns.lean`, full gate 10,458; all three pins
+show exactly `[propext, Classical.choice, Quot.sound]`.
+
+- `exists_sq_eq_one_smul_of_mem_tieClass`: every member of a rank-two tie
+  class is `sign` times its representative with `sign^2=1`.  Parallelism comes
+  from the class law; equality of class leverages forces the square-one scale.
+- `exists_selectionPairClass_memberSigns`: supplies these signs for the second
+  members of both canonical pair classes.
+- `exists_twoWeight_fullyOrientedAxisSplit_of_primitive_shadowClass`: composes
+  the within-class sign with the global class orientation and the primitive
+  split theorem.  The fully oriented readings still have `0<r<1` and nonzero
+  contrast, with their mean and contrast in exactly the semantic-chart gauge.
+
+This completes the SIGN and strict-split bookkeeping for the actual rank-three
+axis readings.  The remaining positive-weight boundary transport is now the
+two Parseval moment equations (to put the three class means on `(ka,-kb,-kg)`),
+the defect-share/energy identity, and the six limiting determinant refusals.
+Zero internal weights remain separate wedge faces; interior branch B and the
+global pair family remain open.

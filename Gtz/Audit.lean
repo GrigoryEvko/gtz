@@ -1714,6 +1714,7 @@ import Gtz.Wave.SelectionSixJawStrict
 import Gtz.Wave.SelectionPrimitiveSplit
 import Gtz.Wave.SelectionClassRelabel
 import Gtz.Wave.SelectionCanonicalClassData
+import Gtz.Wave.SelectionClassMemberSigns
 import Gtz.Wave.SelectionMergeBranch
 import Gtz.Wave.TwoByTwoTransportationEndpoints
 import Gtz.Wave.ClassPairProductTransportation
@@ -44008,6 +44009,12 @@ and the primitive tie package. -/
 #print axioms Gtz.selectionClass_excess_relation
 #print axioms Gtz.selectionClass_pairing_product
 #print axioms Gtz.exists_selectionCanonicalClass_orientation
+
+-- Gtz/Wave/SelectionClassMemberSigns.lean: each class member is a square-one
+-- multiple of its representative, and fully oriented axis splits stay strict.
+#print axioms Gtz.exists_sq_eq_one_smul_of_mem_tieClass
+#print axioms Gtz.exists_selectionPairClass_memberSigns
+#print axioms Gtz.exists_twoWeight_fullyOrientedAxisSplit_of_primitive_shadowClass
 
 -- Gtz/Wave/SelectionSecondStratumCurves.lean: the two binding curves of
 -- the second selection stratum.  The double-root cap identity cancels the

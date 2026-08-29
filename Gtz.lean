@@ -7533,6 +7533,9 @@ import Gtz.Wave.SelectionClassRelabel
 -- Canonical class totals, positive excesses, atom-matrix classes, pairing
 -- squares/product, and the explicit orientation into the selection Gram gauge.
 import Gtz.Wave.SelectionCanonicalClassData
+-- Square-one signs for the second member of each pair class, and transport of
+-- the primitive strict split through the global class orientation.
+import Gtz.Wave.SelectionClassMemberSigns
 -- The curves of the second selection stratum: the double-root cap identity
 -- (the gamma data cancels, the bound is the merge-branch inequality) and
 -- the line-floor factorization (the feasibility factor carries the sign).
