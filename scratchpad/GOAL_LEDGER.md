@@ -1231,3 +1231,27 @@ Keep the branch-A collar and disjoint transportation machinery as libraries,
 not current lanes.  Do not return to the `t -> 1` collar, PFL, determinant-sign
 heuristics, constant mixtures, a single probe, either one-sided disjoint
 family, or the hollow-isolator wording.
+
+## 2026-08-29: the spike-face criterion is exact and finite (three modules)
+
+Three kernel landings replace the first-order slope analysis at the spike
+boundary with an exact criterion.  `SpikeTripleSchur` gives the split form
+and the refusal probe.  `SpikeCompressionInvariance` shows the defect
+whitener fixes the orthogonal plane, so the compression form is defect-free,
+and the refusal bounds the compression by `(x^T S d)^2 / (s + L - 1)`.
+`SpikeDominationBridge` closes the loop at designs: a spike atom
+`sqrt(L) d` adds one rank-one defect term to the subset sum
+(`subsetSum_insert_spike`), and with a positive defect entry the STRICT
+DOMINATION of the spiked set is EQUIVALENT to the strict Schur condition of
+the base set on the plane orthogonal to `d`
+(`dominatesStrict_insert_spike_iff`).  No epsilon and no limit appears.
+
+This is the spike-face analogue of `FiniteDeflationCriterion` for branch A:
+the same "exact and affine" move.  The face fence can consume the criterion
+directly: at a resolved tie every spiked pair that must not dominate gives
+an orthogonal probe with a quantitative compression bound, and the slope
+numerator `(x^T S d)^2` is the same quantity the Farkas certificate weighs.
+The parallel lane (tangent annihilation of the three class forces) is in
+kernel through `RankTwoClassTangentAnnihilation`.  The missing spike piece
+is the pairing of the two: probes from the criterion against the annihilated
+tangents, per stratum, with the chosen multiplier.
