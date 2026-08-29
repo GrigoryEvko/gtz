@@ -1724,6 +1724,8 @@ import Gtz.Wave.SelectionAxisSignSymmetry
 import Gtz.Wave.SelectionDefectPositiveBoundary
 import Gtz.Wave.SelectionDefectShadowTie
 import Gtz.Wave.DefectBoundaryVacuity
+import Gtz.Wave.SpikeFaceMomentMargin
+import Gtz.Wave.SelectionDefectPatternAssembly
 import Gtz.Wave.SpikeRefusalLimit
 import Gtz.Wave.SpikeFaceExtraction
 import Gtz.Wave.SpikeFaceLimitTie
@@ -44240,3 +44242,16 @@ and the primitive tie package. -/
 #print axioms Gtz.not_forall_tripleGapDet_nonpos_of_shadow_isTie
 #print axioms Gtz.not_forall_tripleGapDet_nonpos_of_heavy
 #print axioms Gtz.distinctTripleRefusal_of_forall
+
+-- Gtz/Wave/SelectionDefectPatternAssembly.lean: every five-atom tie shadow
+-- has either the `(2,2,1)` cap or a three-member class; the repaired capstones
+-- then return the corresponding actual product cost below the share.
+#print axioms Gtz.tieClassCap_or_exists_card_three
+#print axioms Gtz.exists_selectionDefect_productCost_lt_sigma_by_classPattern
+
+-- Gtz/Wave/SpikeFaceMomentMargin.lean: a unit axis carries a frame; the
+-- floored spike-face limit fires the strict moment margin; its share is
+-- above one half.
+#print axioms Gtz.exists_axisFrame_of_unit
+#print axioms Gtz.exists_spikeFace_limit_momentMargin
+#print axioms Gtz.spikeFace_limit_share_gt_half

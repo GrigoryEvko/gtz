@@ -7619,3 +7619,10 @@ import Gtz.Wave.SpikeFiniteNormalization
 -- at one repeated label the Sylvester polynomial is `3 * leverage - 1`, which
 -- a tie shadow keeps at least two.  The refusal must ask for distinct labels.
 import Gtz.Wave.DefectBoundaryVacuity
+-- Exhaust the two positive rank-two shadow class patterns and return the
+-- corresponding actual multi-pair product cost below the spike share.
+import Gtz.Wave.SelectionDefectPatternAssembly
+-- The compactness lane meets the certificate lane: a floored spike-face
+-- limit of ties carries the strict moment margin, and its share is above
+-- one half.  Three residual hypotheses stay named at the limit object.
+import Gtz.Wave.SpikeFaceMomentMargin
