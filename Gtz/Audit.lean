@@ -1763,6 +1763,7 @@ import Gtz.Quantitative.PositiveBalanceFiniteWedge
 import Gtz.Wave.ErasedTripleAdjugateResolution
 import Gtz.Wave.SpikeProductMultiplierProbability
 import Gtz.Wave.ComplementAdmissiblePair
+import Gtz.Wave.ComplementPairMinorFloor
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -44414,3 +44415,14 @@ and the primitive tie package. -/
 #print axioms Gtz.not_exists_pairGapMinorPositive_vertexCover
 #print axioms Gtz.matching_or_triangle_of_edge_avoiding_every_vertex_six
 #print axioms Gtz.exists_pairGapMinorPositive_matching_or_triangle
+
+-- Gtz/Wave/ComplementPairMinorFloor.lean: a dominating normalized shadow
+-- pair pays the explicit original floor `(t_e/(1-t_e))^2`, yielding a global
+-- complementary pair-minor certificate of `1/25`.
+#print axioms Gtz.sq_one_sub_le_sq_mul_frameBlockDet_rankOne
+#print axioms Gtz.normalizedShadowAtom_eq
+#print axioms Gtz.weight_sq_le_slack_sq_mul_pairGapMinor_of_normalizedShadow_dominates
+#print axioms Gtz.exists_pair_away_pairGapMinor_weight_floor_cleared
+#print axioms Gtz.exists_pair_away_pairGapMinor_weight_floor
+#print axioms Gtz.exists_pairGapMinor_weight_floor_avoiding
+#print axioms Gtz.exists_heavyLabel_complement_pairGapMinor_ge_oneTwentyFive

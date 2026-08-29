@@ -7688,3 +7688,6 @@ import Gtz.Wave.SpikeProductMultiplierProbability
 -- complement; globally the positive-minor graph contains a matching or a
 -- triangle and is never covered by one vertex.
 import Gtz.Wave.ComplementAdmissiblePair
+-- Quantitative strengthening: the complementary pair minor is at least
+-- `(t_e/(1-t_e))^2`; a weight-`1/6` atom gives the global constant `1/25`.
+import Gtz.Wave.ComplementPairMinorFloor

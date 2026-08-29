@@ -3769,3 +3769,75 @@ and bracket trichotomy; in the matching branch, apply sharp complement
 transport to the two disjoint positive edges.  Falsify first whether either
 branch alone forces a generic dominator.  The finite spike Taylor dictionary,
 interior branch B, and the remaining nonpositive pair edges stay open.
+
+## 2026-08-30 (sixty-second entry): every complement has an explicit pair-minor margin
+
+`Gtz/Wave/ComplementPairMinorFloor.lean`, full
+`lake build Gtz Gtz.Audit` green at 10,500 jobs.  All seven pins show exactly
+`[propext, Classical.choice, Quot.sound]`.
+
+- [K] `sq_one_sub_le_sq_mul_frameBlockDet_rankOne` is the scalar determinant
+  lift.  If the scaled plane gap
+
+      [[s aa-(1-s), s bb], [s bb, s cc-(1-s)]]
+
+  is positive semidefinite with `0<s<1`, then adding an arbitrary axis
+  rank-one vector preserves the cleared determinant floor
+
+      (1-s)^2 <= s^2 det(B + zz^T).
+
+  The proof uses both diagonal inequalities and the determinant inequality of
+  the scaled plane block, then the landed nonnegative rank-one determinant
+  increment `frameAlpha_nonneg`.
+- [K] `weight_sq_le_slack_sq_mul_pairGapMinor_of_normalizedShadow_dominates`
+  identifies that scalar statement with the actual normalized complement.
+  The rank-two shadow dominator supplies the PSD block in ATOM-index Gram
+  coordinates through `posSemidef_transpose_mul_sub_one_comm`; the full
+  rank-three pair Gram is its axis rank-one update.  Its determinant is the
+  original `pairGapMinor`.
+- [K] `exists_pair_away_pairGapMinor_weight_floor_cleared` is the headline
+  division-free design theorem.  For every `D : WeightedDesign 6 3` and every
+  erased label `e`, there are distinct `i,j != e` with
+
+      t_e^2 <= (1-t_e)^2 m_ij.
+
+  The divided consumer
+  `exists_pair_away_pairGapMinor_weight_floor` gives
+
+      (t_e/(1-t_e))^2 <= m_ij.
+
+  This strictly strengthens entry sixty-one's positivity theorem and exposes
+  the exact zero-weight degeneration of its margin.
+- [K] `exists_pairGapMinor_weight_floor_avoiding` is the original-label
+  interface.  Combining it with `exists_weight_ge_inv_card` gives the global
+  constant theorem
+  `exists_heavyLabel_complement_pairGapMinor_ge_oneTwentyFive`: every `(6,3)`
+  design has three distinct labels `e,i,j` with `t_e >= 1/6` and
+  `m_ij >= 1/25`.
+
+Falsification/sharpness:
+
+- [M] 180,000 random full Parseval designs gave no violation of the divided
+  floor.  The minimum observed additive slack was `+0.476894`.
+- [M] Batched Stiefel/simplex optimization at fixed erased weights
+  `0.01, 0.05, 0.10, 0.20, 0.35, 0.50` found no violation.  The respective
+  best additive slacks above `(t/(1-t))^2` were approximately
+  `0.0218, 0.1124, 0.2499, 0.6292, 1.6643, 4.0076`.
+- [M] The previous free-weight optimizer approached zero only with
+  `t_e -> 0` and share `t_e l_e -> 1`, exactly the boundary on which the
+  cleared theorem loses its left-hand margin.  No claim of sharpness at fixed
+  positive weight is made; the rank-two selector likely carries more room.
+
+Orientation after the landing: this theorem advances the PAIR family, not the
+shared-pair enemy budget.  It gives one quantitative positive edge in every
+five-label complement and one absolute `1/25` edge away from a heavy label; it
+does not assert that all fifteen pair minors are positive.  The main residuals
+remain `PairMinorPositiveSixThree` and the half-weight nonblind coexistence
+kill.
+
+Next action: stay on the pair lane and spend the constant edge at a primitive
+tie.  Falsify whether the positive matching/triangle supplied by entry
+sixty-one, with at least one edge of size `1/25`, forces either a generic
+dominator or a named enemy-overlap pattern already consumed by Target A.  Do
+not return to complement averages: their sign was explicitly refuted in entry
+sixty-one.
