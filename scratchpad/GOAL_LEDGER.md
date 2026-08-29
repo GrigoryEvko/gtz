@@ -762,6 +762,18 @@ primitive `(6,3)` tie.
   The small-regime squared residual is not uniformly positive because its
   rational base is often already positive; it must use the kernel disjunction
   above rather than unconditional squaring.
+- [M] Exact asymmetric `Q=B` radical audit:
+  `scratchpad/finite_collar_asymmetric_bernstein.py`.  For arbitrary class
+  splits `alpha,beta in [0,1]`, the two selected cross readings share one
+  radical because their square roots are a common factor divided by `beta`
+  and `1-beta`.  After substituting `A=x/2`, `B=x*ratio/20`, the genuine
+  squared residual factors into manifest positive rational factors and one
+  polynomial of degrees `(20,10,4,4,6)` with 8,306 power terms.  Its exact
+  natural-degree Bernstein tensor has 40,425 entries: zero negative, zero
+  zero, and minimum `978431510289600`.  Ten million feasible Float64 points
+  independently produced zero sign failures before the exact run.  Thus no
+  split subdivision is needed; the remaining work is a finite five-variable
+  kernel replay and algebraic weld.  This is [M], not kernel.
 - [M] The weight-only erased-five mixture law does not close the diamond fence:
   all 52 admissible sampled sixth atoms survived every erased-label LP (best
   reported value `-0.022727`).  The fence is closed by the two-ray
@@ -897,11 +909,13 @@ The cross-free base is explicitly false, so use
 `base_add_mul_sqrt_pos_iff`: either discharge its positive-base branch or prove
 the squared residual.  The symmetric large endpoint's 1,071 coefficients,
 uniform Bernstein floor, Bernstein-to-power weld, semantic factor identity,
-coefficient sign, and unsquared positivity are now kernel.  Land the algebraic
-bridge from the class-adapted finite-deflation chart to the normalized
-symmetric base/coefficient/radicand definitions, then extend the endpoint
-calculation to asymmetric splits using the deterministic sign
-selector.  The small endpoint must retain the base-positive/squared
+coefficient sign, and unsquared positivity are now kernel.  The arbitrary-split
+large endpoint now has an exact positive 40,425-entry tensor [M].  Replay it in
+outer-`x` slices to bound memory, iterate the Fin-indexed coefficient-floor
+theorem through five variables, and stage the Bernstein-to-power weld rather
+than normalizing one giant sum.  In parallel, land the algebraic bridge from
+the class-adapted finite-deflation chart to the normalized endpoint formulas.
+The small endpoint must retain the base-positive/squared
 disjunction.  Once the shared endpoint and trivial axis endpoints land, the
 chord consumers close the finite Branch-A collar.  The remaining compact
 interior has `A>=1/2` or `B>=A/10`.  Do not return to fixed averages, cross
