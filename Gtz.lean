@@ -7581,3 +7581,6 @@ import Gtz.Wave.SelectionThreeOneOneJaw
 -- one-of-each triple determinants are exactly the pair floors and ceilings
 -- consumed by the strict three-point jaw.
 import Gtz.Wave.SelectionThreeOneOneSemantic
+-- A specified three-member tie class forces the other two classes to be
+-- singletons and admits the fixed `(alpha alpha alpha)(beta)(gamma)` order.
+import Gtz.Wave.SelectionThreeOneOneClassRelabel

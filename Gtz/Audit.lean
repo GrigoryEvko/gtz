@@ -1726,6 +1726,7 @@ import Gtz.Wave.SelectionDefectShadowTie
 import Gtz.Wave.SelectionDefectBoundaryAssembly
 import Gtz.Wave.SelectionThreeOneOneJaw
 import Gtz.Wave.SelectionThreeOneOneSemantic
+import Gtz.Wave.SelectionThreeOneOneClassRelabel
 import Gtz.Wave.SelectionMergeBranch
 import Gtz.Wave.TwoByTwoTransportationEndpoints
 import Gtz.Wave.ClassPairProductTransportation
@@ -44130,3 +44131,9 @@ and the primitive tie package. -/
 #print axioms Gtz.threeOneOneTripleDet_alpha_alpha_gamma
 #print axioms Gtz.threeOneOneTripleDet_alpha_beta_gamma
 #print axioms Gtz.threeOneOne_semantic_certificate_lt_one
+
+-- Gtz/Wave/SelectionThreeOneOneClassRelabel.lean: a three-member rank-two
+-- tie class exhausts three labels, leaving two singleton classes, and the
+-- complete partition admits the canonical `(3,1,1)` label permutation.
+#print axioms Gtz.exists_two_singleton_tieClasses_of_card_three
+#print axioms Gtz.exists_three_one_one_tieClassPermutation

@@ -2818,6 +2818,33 @@ second-order Farkas bound with the six-jaw margin.  Both parts are analytic.
 No exact finite identity replaces them at this time.  Interior branch B and
 the global pair family remain open.
 
+## 2026-08-29 (forty-third entry): the `(3,1,1)` class partition is canonically relabeled
+
+`Gtz/Wave/SelectionThreeOneOneClassRelabel.lean`, full gate 10,470; both new
+pins show exactly `[propext, Classical.choice, Quot.sound]`.
+
+- [K] `exists_two_singleton_tieClasses_of_card_three`: in a five-atom
+  rank-two design with the landed heavy/no-strict class partition, a specified
+  tie class of cardinality three leaves exactly two other tie classes, and
+  both have cardinality one.  The proof uses the kernel three-class count and
+  the exact sum of class cardinalities, not an assumed `(3,1,1)` pattern.
+- [K] `exists_three_one_one_tieClassPermutation`: the resulting partition has
+  a permutation of `Fin 5` in the fixed order
+  `(alphaZero, alphaOne, alphaTwo, beta, gamma)`, with the first three labels
+  sharing the three-member class and the last two carrying their singleton
+  classes.
+
+Search found no pre-existing `(3,1,1)` relabel theorem; the only analogous
+result was the landed `(2,2,1)` permutation in `SelectionClassRelabel.lean`.
+The scalar jaw and its determinant semantics no longer lack combinatorial
+label extraction.  The next named residual on this face is the raw semantic
+extraction: orient the three class members and the two singleton shadows,
+extract their moment scale/readings from the defect Parseval equation, and
+transport all raw determinant refusals into
+`threeOneOne_semantic_certificate_lt_one`.  The common finite-weight wedge and
+zero-weight recursion faces remain downstream; interior branch B and the
+global pair family remain open.
+
 ## 2026-08-29 (forty-third entry): the wedge is a value-function sensitivity statement
 
 Scripts `spike_transversal_hessian.py`, `spike_directed_escape.py` in the
