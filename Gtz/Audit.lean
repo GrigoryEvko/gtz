@@ -1750,6 +1750,11 @@ import Gtz.Wave.SpikeProductMultiplierIdentity
 import Gtz.Wave.RankTwoClassTangentAnnihilation
 import Gtz.Wave.SpikeClassMomentAmplitude
 import Gtz.Wave.SpikeProductTangentAnnihilation
+import Gtz.Wave.SelectionDefectRawMergeRefusal
+import Gtz.Wave.SelectionFourJaw
+import Gtz.Wave.SelectionMergeEquality
+import Gtz.Quantitative.PositiveBalanceCoercivity
+import Gtz.Wave.FiniteDeflationDominatorCap
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -44299,3 +44304,32 @@ and the primitive tie package. -/
 #print axioms Gtz.selectionRawShadow_smul
 #print axioms Gtz.selectionRawShadow_mergedRawAtom_eq
 #print axioms Gtz.exists_mergedRawDefect_shadow_isTie
+
+-- Gtz/Wave/SelectionDefectRawMergeRefusal.lean: triple determinants are
+-- affine in one rank-one atom matrix, so a positive raw merge preserves every
+-- distinct-label refusal.
+#print axioms Gtz.tripleGapDet_smul_first_affine
+#print axioms Gtz.add_weight_mul_tripleGapDet_mergeScale
+#print axioms Gtz.tripleGapDet_mergeScale_nonpos
+#print axioms Gtz.tripleGapDet_mergedRawAtom_kept_nonpos
+#print axioms Gtz.distinctTripleRefusal_mergedRawAtom
+
+-- Gtz/Wave/SelectionFourJaw.lean: the four-atom `(1,2,1)` merge face has
+-- normalized axis energy strictly below one half without raw primitivity.
+#print axioms Gtz.fourJaw_axisEnergy_lt_half
+
+-- Gtz/Wave/SelectionMergeEquality.lean: strictness and the active-row
+-- equality locus of the scalar merge certificate.
+#print axioms Gtz.stratum_merge_branch_bound_strict
+#print axioms Gtz.stratum_merge_branch_eq_forces_floor
+#print axioms Gtz.stratum_merge_certificate_eq_one_forces_line_eq_zero
+
+-- Gtz/Quantitative/PositiveBalanceCoercivity.lean: pointwise and compact-
+-- family one-sided norm rates from positive balances and trivial kernels.
+#print axioms Gtz.exists_oneSided_coercivity_of_positive_balance
+#print axioms Gtz.exists_uniform_oneSided_coercivity_of_positive_balance
+
+-- Gtz/Wave/FiniteDeflationDominatorCap.lean: the mixed refusal through a
+-- weak deflated dominator is exactly one cleared repaired-inverse cap.
+#print axioms Gtz.finiteDeflationMixedGap_erase_eq_dominatorBase_add_sub
+#print axioms Gtz.not_posDef_finiteDeflationMixedGap_erase_member_iff_clearedCap

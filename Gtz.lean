@@ -7643,3 +7643,21 @@ import Gtz.Wave.SelectionDefectRawMerge
 -- The raw merge commutes with plane shadowing; the four-atom shadow is the
 -- ordinary mergedParallelDesign and remains a rank-two tie.
 import Gtz.Wave.SelectionDefectRawMergeShadow
+-- Exact determinant sign transport through a raw proportional merge: the
+-- merged triple determinant is a positive-weight barycenter, so all distinct
+-- triple refusals descend from five raw atoms to four.
+import Gtz.Wave.SelectionDefectRawMergeRefusal
+-- The scalar four-atom jaw on the merge face: one doubled shadow class and
+-- two singleton classes force the normalized axis energy strictly below one
+-- half, without a raw-primitivity hypothesis.
+import Gtz.Wave.SelectionFourJaw
+-- Equality structure of the merge certificate: a strict line refusal makes
+-- the bound strict, and equality forces the corresponding omitted triple to
+-- be exactly weak.
+import Gtz.Wave.SelectionMergeEquality
+-- Positive balanced active rows with trivial common kernel give a genuine
+-- one-sided norm rate, uniformly over any compact fixed-chart family.
+import Gtz.Quantitative.PositiveBalanceCoercivity
+-- Exact finite cap through a weak deflated dominator, obtained by one
+-- rank-one update and one rank-one downdate with cleared denominators.
+import Gtz.Wave.FiniteDeflationDominatorCap

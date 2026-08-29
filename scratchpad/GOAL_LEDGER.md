@@ -3371,3 +3371,86 @@ design) and prove that a finite primitive split cannot approach it while
 remaining a tie.  The quantitative near-merge stability, floored sensitivity
 bound, zero-weight recursion, interior branch B, and global pair family remain
 open.
+
+## 2026-08-29 (fifty-sixth entry): the raw merge keeps every refusal, and the four-jaw closes its scalar face
+
+Five modules landed together; full `lake build Gtz Gtz.Audit` is green at
+10,491 jobs.  Every new pin shows exactly
+`[propext, Classical.choice, Quot.sound]`.
+
+- [K] `Gtz/Wave/SelectionDefectRawMergeRefusal.lean`:
+  `add_weight_mul_tripleGapDet_mergeScale` is the exact barycenter identity
+  for a triple containing the merged atom.  Its consumers
+  `tripleGapDet_mergeScale_nonpos` and
+  `distinctTripleRefusal_mergedRawAtom` prove that every distinct-label
+  refusal of the five raw atoms descends to all four distinct-label refusals
+  of the merged raw object.  This removes the determinant-sign loss from the
+  merge splice.
+- [K] `Gtz/Wave/SelectionFourJaw.lean`:
+  `fourJaw_axisEnergy_lt_half`.  On the canonical `(1,2,1)` four-atom shadow
+  chart, the doubled-class refusal and the two one-of-each refusals imply
+
+      `k^2 + r(1-r) dl^2/(2b^2+1) < 1/2`
+
+  for every real `k`.  For `k != 0` this is the six-jaw with the missing
+  paired contrast set to zero; its spare `k^2` makes the result strict.  At
+  `k=0`, the doubled refusal gives `2r(1-r)dl^2 <= 1`, and `b>0` supplies the
+  strict denominator.  No raw-primitivity hypothesis occurs.
+- [K] `Gtz/Wave/SelectionMergeEquality.lean`: a strict merge-line refusal
+  makes the merge certificate strict
+  (`stratum_merge_branch_bound_strict`), hence certificate equality forces
+  that line to be active
+  (`stratum_merge_certificate_eq_one_forces_line_eq_zero`).  This records the
+  exact weak triple on the equality locus; it is not a neighbourhood claim.
+- [K] `Gtz/Quantitative/PositiveBalanceCoercivity.lean`:
+  `exists_oneSided_coercivity_of_positive_balance` derives a genuine linear
+  norm rate from strictly positive balanced rows and a trivial common kernel.
+  `exists_uniform_oneSided_coercivity_of_positive_balance` makes one rate
+  uniform over a compact fixed-chart family by minimizing the row maximum on
+  the parameterized unit sphere.  This proves the analytic transversality
+  engine formerly carried as an assumption; the semantic active-gradient
+  injectivity and Taylor remainder bounds remain to be instantiated.
+- [K] `Gtz/Wave/FiniteDeflationDominatorCap.lean`:
+  `not_posDef_finiteDeflationMixedGap_erase_member_iff_clearedCap` is the
+  exact finite H4 cap.  For a weak downstairs dominator, deleting one member
+  and inserting the dropped atom is one positive rank-one update followed by
+  one downdate; refusal is exactly the cleared repaired-inverse inequality.
+  This is the missing per-member input of the erased-strict branch B.
+
+Falsification before proof:
+
+- [M] The four-jaw candidate was optimized on its full scalar hypotheses.
+  A vectorized 2,500,000-point scan found 405,631 feasible samples and no
+  violation; the worst random objective was `-0.0187`.  Differential
+  evolution drove the supremum toward the expected degenerate boundary but
+  remained negative (`-0.000710`, with all three refusal constraints
+  satisfied).  The exact proof above decides the sign.
+- [M] The strict merge claim was tested on 1,200,000 feasible scalar samples,
+  with zero violations.  Three rational equality fixtures
+  `(b,k)=(2,1/3),(3/2,1/4),(5/3,2/5)` give certificate exactly one and line
+  factor exactly zero.
+
+The qualitative merge face is now smaller than entry fifty-five claimed.
+Define the remaining semantic residual as **`FourRawDefectShareGtHalf`**:
+every positive four-atom raw defect object whose rank-two shadow is an
+`IsTie` and whose four distinct triple determinants are nonpositive has
+`1/2 < sigma`.  Its scalar inequality is [K] (`fourJaw_axisEnergy_lt_half`),
+its refusal input is [K] after merge, and its only missing work is the
+`(2,1,1)` class relabel/orientation and raw-moment/determinant transport.
+Once composed with `exists_mergedRawDefect_shadow_isTie`, this removes raw
+primitivity from `exists_spikeFace_limit_share_gt_half_of_pairMinorPositive`;
+no split-obstruction neighbourhood theorem is needed for the qualitative
+limit.
+
+The next actions are therefore:
+
+1. land `FourRawDefectShareGtHalf` and compose it with the raw merge, making
+   the floored spike-face limit unconditional under
+   `PairMinorPositiveSixThree`;
+2. instantiate the uniform positive-balance coercivity on the nonmerge
+   classified family and prove the finite sensitivity/Taylor wedge;
+3. falsify the named erased-strict currency cap using the complete finite
+   design constraints, now fed by the exact dominator cap.
+
+The final goal is not closed.  Interior branch B and the global pair family
+remain open, as does the quantitative finite-weight wedge.
