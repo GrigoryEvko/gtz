@@ -1877,3 +1877,32 @@ is essential — without it `u_1` escapes to infinity along the
 degenerate hyperbola branch, which is the split-collapse chamber that
 Codex's family search kept hitting at the artificial floors.  The
 collapse escapes and the mass boundary are the same face.
+
+## 2026-08-29 (seventeenth entry): the binding curve is closed in kernel
+
+`stratumCurveForm_sub_one_factor` and `stratumCurveForm_le_one`
+(gate 10445, pins standard).  Along the binding curve — mirror tight,
+extreme line cap tight — the certificate form obeys the EXACT
+factorization
+
+    F - 1 = (2bg-1)(2bg+1)(u1 - 2bk)(2k u1 - b(k^2+1))
+              / ( b u1 (2b^2+1)(2g^2+1) ) ,
+
+and `2bg > 1` holds by the excess law.  On the feasible interval
+`2kb <= u1 <= b(k^2+1)/(2k)` exactly one factor is nonpositive, so
+`F <= 1` along the curve with equality exactly at the endpoints `u1 =
+2kb` (the beta split collapse, `d1 = 0`) and `u1 = b(k^2+1)/(2k)` (the
+gamma straddle collapse, `delta4 = 0`).  The interval is forced: the
+right end is exactly feasibility of `v4 >= 2kg` against the cap.
+
+The derivative factors as
+`2k(2bg-1)(2bg+1)(u1^2 - b^2(k^2+1)) / (b u1^2 (2b^2+1)(2g^2+1))`:
+the form is U-shaped on the interval, its maximum at the endpoints,
+both EXACTLY one.  This is the complete explanation of the measured
+`sup F = 1`.
+
+REMAINING for the full stratum theorem: the off-curve monotone
+reduction — `Q := 2kg(v3+v4) - v3 v4 <= Q*` for feasible `(v3, v4)`
+(the two-step replacement `v4 -> cap`, `v3 -> mirror floor`, with the
+straddle signs), which folds every configuration onto the curve.  Then
+the WLOG labelings and the two other incidence strata by relabels.
