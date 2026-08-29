@@ -2207,3 +2207,26 @@ positive, folds to the line floor — expected symmetric), the
 mechanization of the three fold lemmas (each a one-line certificate in
 the style of today's landings), and the one-of-each-W feasibility
 check.
+
+## 2026-08-29 (twenty-fourth entry): the second stratum's curves are kernel
+
+`secondStratum_doubleRoot_cap_identity`, `secondStratum_doubleRoot_bound`,
+`secondStratum_lineFloor_factorization`, `secondStratum_lineFloor_bound`
+(gate 10451, pins standard).  Both binding curves of the `(beta beta
+gamma)` stratum are closed in kernel:
+
+- the double-root curve reduces, with every gamma-dependence cancelled,
+  to the merge-branch inequality `2bkm <= b^2 - (7b^2+2)k^2` — the
+  first stratum's kernel bound verbatim;
+- the line-floor curve factors as one minus the feasibility factor
+  `b(k^2+1) - 2kU` times an everywhere-positive factor over a positive
+  denominator: `F <= 1` on the whole feasible range, equality at the
+  collapse endpoint.
+
+Together with the merge slice (the kernel merge branch) and the fold
+monotonicities (banked in entries twenty-two and twenty-three), the
+second stratum's closure is now assembly: the fold lemmas compose the
+curves exactly as the first stratum's `stratum_selection_closed`
+composed its folds.  What remains on the face: that assembly, the
+one-of-each-W feasibility check, the case-P/N fold-lemma
+mechanization, and the semantic bridge (Codex's corridor).
