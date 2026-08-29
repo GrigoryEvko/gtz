@@ -1306,3 +1306,35 @@ inequality on the classified family.  Scripts:
 `classforce_mu_test.py`, `blocksum_constancy_test.py`,
 `product_mu_closedform.py`, `product_mu_sweep.py`,
 `product_mu_adversarial.py` in the session scratchpad.
+
+## 2026-08-29 (second entry): K2 sharpened — the wall is the W-weak slice
+
+The hand reduction of K2 through class aggregates is exact up to one
+constraint.  Facts measured exact at every saved point:
+
+- The cross-Parseval law pins the class read-sums to one ray:
+  `n_A = kappa * gamma_A / sqrt(l_A)` with `gamma` the plane Cramer
+  coefficients of the three class directions (constant ratio to 1e-4).
+- The per-class reading-square coefficient is ONE: `rho_A = 1` — this is
+  the kernel `rankTwoClassPairMultiplier_marginals` in aggregate form.
+- The generalized top eigenvalue of the unsigned block form is exactly 2,
+  and the aligned endpoint equals twice the free endpoint.
+
+As a result the aggregate relaxation of K2 is a segment in `kappa^2` with
+value `(1-sigma) * (1 + kappa-fraction)`: the free endpoint needs only
+`sigma > 1/2` (measured minimum 0.537 over the family), but the aligned
+endpoint needs `sigma > 2/3`, which FAILS at half the points.  The true
+pairing is positive everywhere (floor +0.0675), so the aligned aggregate
+configurations are not realizable on the variety.  The only equality
+available to forbid them is W-weakness (the upstairs dominator triple,
+exactly weak, which pins `sigma`).  The ten no-spike triple constraints
+are strict at every attaining point and W is the only active one.
+
+THE NAMED RESIDUAL SHRINKS TO: on the classified `(2,2,1)` family with
+readings `r` subject to the cross-Parseval ray law and W-weakness, the
+product-multiplier cross sum obeys `sum mu cross^2 < sigma`.  Everything
+else in the first-order fence is identity (K1 falls by hand: the product
+split collapses block sums to `mu_AB t_i / T_A`, and the class law
+`T = (2e+1)^{-1}` gives the per-atom force `t_i Lambda g_i`; the
+annihilation then follows the landed class-force route).
+Script: `k2_refined_relax.py`.
