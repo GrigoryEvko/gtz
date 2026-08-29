@@ -1964,3 +1964,31 @@ reduction — `Q := 2kg(v3+v4) - v3 v4 <= Q*` for feasible `(v3, v4)`
 (the two-step replacement `v4 -> cap`, `v3 -> mirror floor`, with the
 straddle signs), which folds every configuration onto the curve.  Then
 the WLOG labelings and the two other incidence strata by relabels.
+
+## 2026-08-29 (eighteenth entry): THE STRATUM SELECTION THEOREM IS KERNEL
+
+Gate 10447, pins standard: `stratum_shifted_selection_finish`,
+`stratum_shifted_selection_finish_oriented`,
+`stratum_shifted_selection_finish_symmetric`,
+`stratum_selection_closed` (Codex's assembly, in
+`SelectionShiftedFinish` with `SelectionLineRectangle`), on top of the
+foundation chain landed today (`ClassifiedRefusalShapes`,
+`SelectionStratumBudget`, `SelectionMergeBranch`,
+`SelectionMirrorReduction`, `SelectionShiftedChart`,
+`SelectionCurveClosed`).
+
+The `(alpha)(beta beta)(gamma gamma)` stratum — the adversarial
+stratum of the spike face — is CLOSED: the certificate form stays
+below one under W-weakness, the mirror refusal, the line caps, and the
+straddle signs, with the weighted means as hypotheses and `2bg > 1`
+derived from the excess law inside.  Equality sits exactly at the two
+split collapses.  I proved the same statement in parallel with the
+two-fold assembly; Codex's version is more complete (oriented roots,
+raw weighted variances, mean hypotheses) and stands; my duplicate is
+removed.
+
+REMAINING for SpikeJawSelection: the semantic bridge (an actual
+classified boundary object supplies the scalar hypotheses), the two
+other W-incidence strata by the same engine, and the collapse-endpoint
+exclusions (primitivity, activation — both with kernel engines).  Then
+the wedge, branch B, and the pair family.
