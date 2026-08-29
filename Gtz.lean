@@ -7521,6 +7521,9 @@ import Gtz.Wave.SelectionSixJaw
 -- The six-jaw chart form is exactly the common-amplitude margin consumed by
 -- the product multiplier; equality is left for the collapse/wedge splice.
 import Gtz.Wave.SelectionCostBridge
+-- Strictness away from the two within-class merge/zero-weight faces; this
+-- isolates the exact equality locus consumed by the boundary wedge.
+import Gtz.Wave.SelectionSixJawStrict
 -- The curves of the second selection stratum: the double-root cap identity
 -- (the gamma data cancels, the bound is the merge-branch inequality) and
 -- the line-floor factorization (the feasibility factor carries the sign).

@@ -2302,3 +2302,37 @@ strictly reduced to (i) extracting these already-named scalar facts from an
 arbitrary limiting classified object and (ii) excluding or activating the
 equality/collapse locus in the finite-weight wedge.  No incidence optimization,
 ray selection, or product-cost algebra remains.
+
+## 2026-08-29 (twenty-seventh entry): equality is only collapse
+
+`Gtz/Wave/SelectionSixJawStrict.lean`, full gate 10,454; all six pins show
+exactly `[propext, Classical.choice, Quot.sound]`.
+
+The endpoint factorization is now strict on the open class chart.  If both
+internal class splits lie strictly between zero and one and both within-class
+contrasts are nonzero, then:
+
+- the larger beta root lies STRICTLY above its positive weighted mean;
+- the two distinct gamma roots, both below the line ceiling, have weighted
+  mean STRICTLY below that ceiling;
+- hence both endpoint factors have strict sign and the six-jaw certificate is
+  strictly below one.
+
+Kernel statements:
+
+- `stratum_shifted_selection_finish_strict`;
+- `stratum_shifted_selection_finish_of_product_floors_oriented_strict`;
+- `stratum_shifted_selection_finish_of_product_floors_strict`;
+- `stratum_sixJaw_selection_strict`;
+- `selectionStratum_sixJaw_certificate_lt_one`;
+- `selectionStratum_sixJaw_amplitude_lt_margin`.
+
+Thus the equality locus is no longer an analytic mystery.  With positive
+internal weights, equality forces `dl=0` or `et=0`, i.e. a within-class merge;
+otherwise an internal weight lies on the boundary.  In an actual primitive
+boundary object a zero contrast makes the two full atoms of that planar class
+parallel, so the open positive-weight chart should discharge by primitivity.
+The only boundary faces left for the wedge are the zero internal weights and
+the task of transporting the arbitrary limiting object into the canonical
+chart.  This is strictly smaller than the previous generic “collapse
+endpoint” residual.
