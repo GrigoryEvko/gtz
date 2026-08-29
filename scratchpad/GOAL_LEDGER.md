@@ -376,9 +376,14 @@ primitive `(6,3)` tie.
   that share one atom (the `(2,2,1)` family shadow) and three strict
   downstairs dominators of equal margin.  Named structure of the kill:
   (i) Target A on a weight-floored region, margin linear in the floor;
-  (ii) the zero-weight boundary through the corank ladder and the `(5,3)`
-  support law, with the pair minors that involve the vanishing atom as the
-  degrading hypotheses.
+  (ii) the zero-weight boundary in the SPIKE chart: the vanishing atom keeps
+  constant share `t * l ~ 0.03-0.04` while its weight vanishes, so the limit
+  object is a `(5,3)` design plus a rank-one Parseval defect, not a `(5,3)`
+  subdesign.  The plain atom-removal limit dissolves the coexistence (the
+  enemy determinant flips positive, the dominator becomes strict, pairs and
+  heaviness stay strict).  The named boundary residual is Target A in the
+  live-weight-at-zero chart, the analogue of the closed one-zero stratum of
+  the anchored `(5,3)` program.
 - [K] `Gtz/Wave/SharedPairEnemyBudgets.lean`: the pair-complement row itself
   was already kernel as `weighted_tripleGapDet_pairCompl`.  The new consumers
   define its nonnegative debt and prove that an enemy's weighted determinant
