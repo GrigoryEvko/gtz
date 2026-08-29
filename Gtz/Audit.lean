@@ -1708,6 +1708,7 @@ import Gtz.Wave.SelectionShiftedFinish
 import Gtz.Wave.SelectionStratumSemantic
 import Gtz.Wave.SelectionClassOrientation
 import Gtz.Wave.SelectionChartExtraction
+import Gtz.Wave.SelectionSixJaw
 import Gtz.Wave.SelectionMergeBranch
 import Gtz.Wave.TwoByTwoTransportationEndpoints
 import Gtz.Wave.ClassPairProductTransportation
@@ -43953,6 +43954,14 @@ and the primitive tie package. -/
 #print axioms Gtz.selectionMomentRatio_to_meanRatio
 #print axioms Gtz.exists_selectionMomentScale
 #print axioms Gtz.exists_twoWeight_readingSplit
+
+-- Gtz/Wave/SelectionSixJaw.lean: both class-product floors and the four line
+-- caps close the classified chart without naming a weak-triple incidence.
+#print axioms Gtz.stratum_shifted_variance_le_positive_root_cap
+#print axioms Gtz.stratum_shifted_selection_finish_of_product_floors_oriented
+#print axioms Gtz.stratum_shifted_selection_finish_of_product_floors
+#print axioms Gtz.stratum_sixJaw_selection_closed
+#print axioms Gtz.selectionStratum_sixJaw_certificate_le_one
 
 -- Gtz/Wave/SelectionSecondStratumCurves.lean: the two binding curves of
 -- the second selection stratum.  The double-root cap identity cancels the

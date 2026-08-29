@@ -2230,3 +2230,47 @@ curves exactly as the first stratum's `stratum_selection_closed`
 composed its folds.  What remains on the face: that assembly, the
 one-of-each-W feasibility check, the case-P/N fold-lemma
 mechanization, and the semantic bridge (Codex's corridor).
+
+## 2026-08-29 (twenty-fifth entry): the six-jaw theorem removes incidence
+
+`Gtz/Wave/SelectionSixJaw.lean`, full gate 10,452; all five pins show
+exactly `[propext, Classical.choice, Quot.sound]`.
+
+The weak-triple incidence split is unnecessary.  The two doubled-class
+refusals give product FLOORS for both shifted class pairs,
+
+    -(1+k^2)/2 <= u1*u2,   -(1+k^2)/2 <= v1*v2,
+
+and the four one-of-each refusals give the complete rectangle
+`ui*vj <= b*g*(1+k^2)`.  Choose the larger beta root `x`.  Its positive
+weighted mean gives `2bk <= x`; its two rectangle caps put both gamma
+roots below `b*g*(1+k^2)/x`, hence `2kx <= b*(1+k^2)`.  Each product floor
+caps its class variance by the same sharp two-root cap used in the first
+stratum.  The existing shifted factorization then closes the sum.
+
+Kernel statements:
+
+- `stratum_shifted_variance_le_positive_root_cap` — the sharp variance cap
+  from a positive maximal root and a product floor;
+- `stratum_shifted_selection_finish_of_product_floors_oriented` and
+  `stratum_shifted_selection_finish_of_product_floors` — the incidence-free
+  shifted theorem, including the automatic choice of the larger beta root;
+- `stratum_sixJaw_selection_closed` — the raw scalar six-refusal theorem;
+- `selectionStratum_sixJaw_certificate_le_one` — the six ACTUAL Gram-chart
+  determinants imply the complete product-certificate bound.
+
+Falsification before landing (`scratchpad/spike_six_jaw_search.py`): ten
+full-chart global starts, strict pair minors and the low-share window in force,
+found no positive certificate defect.  Best feasible defect
+`-2.55016e-6`, at the artificial internal-split floor, with both doubled-class
+determinants at `3e-12`/`2e-11`; the exact theorem explains the measured
+supremum one.
+
+This strictly supersedes the remaining obligations in entries twenty through
+twenty-four: no `(beta beta gamma)` fold assembly and no one-of-each-W
+feasibility theorem is needed.  The classified scalar/Gram-chart selection
+problem is DONE for every weak-triple incidence.  The remaining boundary
+delta is solely semantic: instantiate the canonical chart from an arbitrary
+classified attained boundary object, identify its certificate cost with the
+landed product cost, and splice the equality/collapse endpoints to the finite
+weight wedge.  The global pair family and interior branch B remain open.
