@@ -7539,6 +7539,9 @@ import Gtz.Wave.SelectionClassMemberSigns
 -- Polarized Parseval regrouped into the three fully oriented class moments;
 -- their Gram-kernel equations force the means onto `(ka,-kb,-kg)`.
 import Gtz.Wave.SelectionAxisMomentData
+-- Raw rank-one defect Parseval readings: axis energy `1-sigma` and zero
+-- height-shadow cross moments, with no false five-atom `WeightedDesign`.
+import Gtz.Wave.SelectionDefectParseval
 -- The curves of the second selection stratum: the double-root cap identity
 -- (the gamma data cancels, the bound is the merge-branch inequality) and
 -- the line-floor factorization (the feasibility factor carries the sign).

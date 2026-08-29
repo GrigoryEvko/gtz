@@ -1716,6 +1716,7 @@ import Gtz.Wave.SelectionClassRelabel
 import Gtz.Wave.SelectionCanonicalClassData
 import Gtz.Wave.SelectionClassMemberSigns
 import Gtz.Wave.SelectionAxisMomentData
+import Gtz.Wave.SelectionDefectParseval
 import Gtz.Wave.SelectionMergeBranch
 import Gtz.Wave.TwoByTwoTransportationEndpoints
 import Gtz.Wave.ClassPairProductTransportation
@@ -44022,6 +44023,11 @@ and the primitive tie package. -/
 #print axioms Gtz.selection_oriented_classMoment_vector_eq_zero
 #print axioms Gtz.selection_oriented_classMoment_kernel
 #print axioms Gtz.exists_selectionOrientedMomentScale
+
+-- Gtz/Wave/SelectionDefectParseval.lean: the two direct readings of the raw
+-- five-atom moment `I-sigma dd^T`.
+#print axioms Gtz.defectParseval_axisEnergy
+#print axioms Gtz.defectParseval_axisCross
 
 -- Gtz/Wave/SelectionSecondStratumCurves.lean: the two binding curves of
 -- the second selection stratum.  The double-root cap identity cancels the

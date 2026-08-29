@@ -2463,3 +2463,29 @@ moment scale entirely in kernel.  Remaining on the positive-weight boundary:
 the defect-share/axis-energy identity and transport of the six limiting gap
 determinant refusals into `selectionStratumTripleDet`.  Zero-weight faces,
 interior branch B, and the global pair family remain open.
+
+## 2026-08-29 (thirty-third entry): the true defect Parseval readings are kernel
+
+`Gtz/Wave/SelectionDefectParseval.lean`, full gate 10,460; both pins show
+exactly `[propext, Classical.choice, Quot.sound]`.
+
+The five-atom spike boundary is NOT falsely packaged as a full
+`WeightedDesign`.  For arbitrary raw atoms and weights satisfying
+
+    sum_i t_i g_i g_i^T = I - sigma d d^T,
+
+the module proves directly:
+
+- `defectParseval_axisEnergy`: for unit `d`,
+  `sum_i t_i (g_i.d)^2 = 1-sigma`;
+- `defectParseval_axisCross`: for every `probe` orthogonal to `d`,
+  `sum_i t_i (g_i.d)(g_i.probe) = 0`.
+
+These are exactly the share/energy identity and the two planar cross readings
+used by the canonical moment-ray extraction, now at the true limiting object.
+This corrects the potential modeling trap in which the five surviving atoms
+would be treated as Parseval by themselves.  The only remaining positive-weight
+semantic bridge is to regroup these raw cross readings through the canonical
+signs and transport the six limiting gap-determinant refusals into
+`selectionStratumTripleDet`.  Zero-weight faces, interior branch B, and the
+global pair family remain open.
