@@ -1815,3 +1815,39 @@ Use `bothBeta_root_at_gammaMean` to force the two gamma readings across the
 parabola tooth, then use the four one-of-each affine refusals to cap the far
 roots and pay the `2 V_gamma` term in the verified budget identity.  Do not
 return to row averages or fixed equality active sets; both are now refuted.
+
+## 2026-08-29 (fifteenth entry): the stratum reduces to one cap
+
+Kernel landings `cd24399`, `de3cfc7` (Codex), `ec9d2a4`: the merge
+branch is closed, and the mirror reduction collapses the whole
+`(alpha)(beta beta)(gamma gamma)` stratum — both branches at once — to
+ONE inequality.
+
+- MIRROR CAP (`stratum_mirror_cap`): the `alpha gamma gamma`
+  determinant is the exact mirror of the W determinant under the swap
+  of the paired classes.  Its refusal caps the gamma variance by the
+  mirrored variance law.  W supplies the beta variance as an EQUALITY,
+  the mirror refusal caps the gamma variance as an INEQUALITY.
+- SYMMETRIC LINE (`stratumLineDet_symmetric_of_excessLaw`): modulo the
+  excess law, the one-of-each determinant is
+  `4 a^2 b g [ b g (3k^2-1) - 2k (g d_i + b delta_j) + d_i delta_j ]`,
+  symmetric under the exchange of the paired classes.
+- ONE-INEQUALITY REDUCTION (`stratum_oneInequality_reduction`): the
+  certificate form equals the budget form plus `(1-3k^2)` times the
+  class-law defect.  On the class-law surface, `F <= 1` for the whole
+  stratum is EXACTLY
+
+      4k ( b T2 m_beta + g T3 m_gamma )  <=  T1 (1 - 3k^2) - 8 k^2 ,
+
+  with `m` the negated deviation sums.  This consumes only W-weakness
+  and the mirror refusal.  The four symmetric lines are the remaining
+  producers of the cap — this matches Codex's five-jaw support exactly
+  (the four lines plus the mirror triple), found independently by
+  cutting-plane extraction and surviving every interior and collapse
+  seed at `J = -2.6e-6` best feasible.
+
+The remaining mathematics of the stratum: derive the cap from the four
+bilinear line refusals (each `2k (g d_i + b delta_j) - d_i delta_j
+>= b g (3k^2 - 1)`), with the variance-law product and the mirror
+product available.  The merge branch is the `delta = 0` slice and is
+closed with equality exactly at the active floor.
