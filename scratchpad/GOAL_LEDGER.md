@@ -2768,3 +2768,52 @@ three-member shadow class: its permutation, three member signs/weights,
 oriented moment scale, and full-Gram transport into this fixed chart.  The
 finite-weight wedge and zero-weight faces are common with `(2,2,1)`.  Interior
 branch B and the global pair family remain open.
+
+## 2026-08-29 (forty-second entry): the fence survives second order (measured)
+
+Two measurements, scripts in the session scratchpad.
+
+**The `(3,1,1)` closed system is empty on floored regions**
+(`face_class_pattern_feasibility.py`, `face_floor_run.py`,
+`face_floor_active.py`).  The closed limit system of a tie on the face
+(ten base triples non-strict, strict pair minors, primitivity,
+`0 < sigma < 1`) was maximized in its smallest slack over each shadow class
+pattern with the rank-two class laws built in.  Pattern `(2,2,1)` is feasible
+with room (`+0.04` to `+0.10`).  Pattern `(3,1,1)` is feasible without a
+floor only with the class weights at zero (weights `0.0003`, leverages
+`30` to `60`).  With an internal weight floor of `0.02` or `0.05` its
+supremum is negative (`-0.007` to `-0.037`, four seeds).  The active set is
+the floor, the triples with two class members and one singleton, the
+one-of-each triples, and one in-class pair.  The reduced subsystem of one
+class and one singleton alone is feasible at every excess
+(`triple_class_subsystem.py`), so the obstruction needs the moment
+equations and the second singleton.  The `(3,1,1)` stratum lives on the
+recursion face only: two light atoms, not one.  Codex's `(3,1,1)` jaw
+(entries forty and forty-one) closes the scalar chart there in kernel.
+
+**The local second-order escape test** (`spike_local_escape.py`,
+`spike_escape_sweep.py`).  The first-order Farkas fence does not by itself
+exclude finite ties at chart distance of order `sqrt(tau)`: the curvature of
+the eight refusal surfaces could pay for the first-order deficit.  The test
+builds the EXACT six-atom design from a chart point and a spike weight `tau`
+and maximizes the smallest slack of the full tie system locally around the
+saved attaining points.  Results, `tau` from `1e-2` to `1e-4`:
+
+    seed 3:  best/tau = -0.694, -0.702, -0.706, -0.709   (Farkas pairing 0.717)
+    seed 11: best/tau = -0.513, -0.543, -0.555
+
+The deficit is linear in `tau` with the first-order coefficient, although the
+optimizer moves the chart by `3` to `10` times `sqrt(tau)`.  The active set is
+five spiked triples equalized at the deficit.  Broad restart sweeps at
+`tau = 1e-3` (radius up to `0.4`) find near-zero values only at the degenerate
+corner (one base weight `0.999`, the others at zero with leverages `1e4` to
+`1e9`), which is the recursion face and not a tie.  So the second-order form
+of the refusals on the critical cone is nonnegative at these points, and the
+fence closes at second order.
+
+The finite-weight wedge is now specified as: compactness of a sequence of
+ties with vanishing lightest weight onto the classified face (entry
+thirty-six supplies the tie shadow from the limit refusals), plus the
+second-order Farkas bound with the six-jaw margin.  Both parts are analytic.
+No exact finite identity replaces them at this time.  Interior branch B and
+the global pair family remain open.
