@@ -1759,6 +1759,7 @@ import Gtz.Wave.SelectionFourClassData
 import Gtz.Wave.SelectionFourRawDefect
 import Gtz.Wave.SelectionDefectMergeClosure
 import Gtz.Wave.SpikeFaceHalfShareExclusion
+import Gtz.Quantitative.PositiveBalanceFiniteWedge
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -44364,3 +44365,8 @@ and the primitive tie package. -/
 #print axioms Gtz.exists_second_light_of_spike_of_pairMinorPositive_of_share_le_half
 #print axioms Gtz.exists_eventually_half_add_lt_spikeShare_of_pairMinorPositive
 #print axioms Gtz.exists_second_light_of_spikeShare_tendsto_half
+
+-- Gtz/Quantitative/PositiveBalanceFiniteWedge.lean: the abstract finite-
+-- weight value-function wedge from balanced slopes, a one-sided rate, and
+-- quadratic remainders.
+#print axioms Gtz.false_of_positiveBalance_oneSidedRate_quadraticRefusals

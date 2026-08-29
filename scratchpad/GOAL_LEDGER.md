@@ -3561,3 +3561,49 @@ The qualitative single-spike atlas is now complete under
 have kernel consumers.  Remaining boundary work is the finite Taylor/value-
 function comparison; interior branch B and the global pair family remain
 open.
+
+## 2026-08-30 (fifty-ninth entry): the abstract finite-weight wedge is kernel
+
+`Gtz/Quantitative/PositiveBalanceFiniteWedge.lean`, full gate 10,496; the new
+pin shows exactly `[propext, Classical.choice, Quot.sound]`.
+
+- [K] `false_of_positiveBalance_oneSidedRate_quadraticRefusals`.  For a finite
+  active family, assume a nonnegative probability multiplier annihilates the
+  normal rows, its averaged weight slope is positive, the maximum normal row
+  dominates the normal distance with rate `rate`, and every individual
+  refusal has a common quadratic remainder
+
+      `row_i + tau*slope_i <= R (dist+tau)^2`.
+
+  If the chart is small enough that `2R(dist+tau) <= rate` and
+  `R(K+1)^2 tau < slopeMargin` (with
+  `rate + 2*slopeCap <= rate*K`), then the family is impossible.  The proof
+  first derives `dist <= K*tau` from the one-sided maximum; the positive
+  balance cancels every linear normal row and then contradicts the positive
+  weight slope at order `tau` versus an `O(tau^2)` remainder.
+
+Falsification/sharpness:
+
+- [M] A 4,000,000-point log-uniform scan of the reduced scalar hypotheses
+  found zero putative feasible tuples.
+- [exact control] The strict small-weight condition is load-bearing.  With
+  `rate=2`, `slopeCap=1`, `R=20/3`, `K=2`, `tau=1/20`,
+  `dist=1/10`, and `slopeMargin=3`, every preceding scalar inequality is an
+  equality and `R(K+1)^2 tau = slopeMargin`.  Replacing the final strict bound
+  by a non-strict one would therefore be false as a contradiction theorem.
+
+This removes the analytic assembly itself from the open ledger.  The finite
+spike wedge now has exactly three semantic inputs left:
+
+1. instantiate the already-landed product multiplier positivity, mass-one
+   law, and `productSpikeClassForcePairing_eq_zero` as the row balance;
+2. identify its averaged finite resolution slope with the already-landed
+   strict product-cost margin;
+3. prove joint Taylor bounds for the individual finite refusal functions and
+   identify their common kernel with the classified tangent space, so
+   `exists_uniform_oneSided_coercivity_of_positive_balance` supplies `rate`.
+
+No second-order sign of one averaged Hessian is requested—the numerical
+Hessian is indefinite and that door stays closed.  The theorem consumes the
+individual refusals and their one-sided maximum, exactly as the directed
+tests required.  Interior branch B and the global pair family remain open.

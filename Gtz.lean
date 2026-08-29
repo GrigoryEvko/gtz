@@ -7674,3 +7674,7 @@ import Gtz.Wave.SelectionDefectMergeClosure
 -- every floored primitive-tie spike sequence whose share stays at most one
 -- half.
 import Gtz.Wave.SpikeFaceHalfShareExclusion
+-- Analytic finite-weight wedge: positive balance, one-sided normal
+-- coercivity, and quadratic Taylor control exclude all sufficiently small
+-- families of individual refusals.
+import Gtz.Quantitative.PositiveBalanceFiniteWedge
