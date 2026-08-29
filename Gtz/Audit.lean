@@ -1709,6 +1709,7 @@ import Gtz.Wave.SelectionStratumSemantic
 import Gtz.Wave.SelectionClassOrientation
 import Gtz.Wave.SelectionChartExtraction
 import Gtz.Wave.SelectionSixJaw
+import Gtz.Wave.SelectionCostBridge
 import Gtz.Wave.SelectionMergeBranch
 import Gtz.Wave.TwoByTwoTransportationEndpoints
 import Gtz.Wave.ClassPairProductTransportation
@@ -43962,6 +43963,13 @@ and the primitive tie package. -/
 #print axioms Gtz.stratum_shifted_selection_finish_of_product_floors
 #print axioms Gtz.stratum_sixJaw_selection_closed
 #print axioms Gtz.selectionStratum_sixJaw_certificate_le_one
+
+-- Gtz/Wave/SelectionCostBridge.lean: canonical moment amplitude and axis
+-- energy identify the six-jaw form with the product-multiplier margin.
+#print axioms Gtz.spikeProductCrossCost_le_sigma_of_amplitude_le
+#print axioms Gtz.selectionMomentAmplitude_eq_half_k_sq
+#print axioms Gtz.selectionStratum_axisEnergy_eq
+#print axioms Gtz.selectionStratum_sixJaw_amplitude_le_margin
 
 -- Gtz/Wave/SelectionSecondStratumCurves.lean: the two binding curves of
 -- the second selection stratum.  The double-root cap identity cancels the

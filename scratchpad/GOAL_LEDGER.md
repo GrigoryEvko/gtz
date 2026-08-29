@@ -2274,3 +2274,31 @@ delta is solely semantic: instantiate the canonical chart from an arbitrary
 classified attained boundary object, identify its certificate cost with the
 landed product cost, and splice the equality/collapse endpoints to the finite
 weight wedge.  The global pair family and interior branch B remain open.
+
+## 2026-08-29 (twenty-sixth entry): the six-jaw form is the product cost
+
+`Gtz/Wave/SelectionCostBridge.lean`, full gate 10,453; all four pins show
+exactly `[propext, Classical.choice, Quot.sound]`.
+
+- `selectionMomentAmplitude_eq_half_k_sq`: once the first class moment is
+  written on the canonical ray, the common moment amplitude is exactly
+  `k^2/2`.
+- `selectionStratum_axisEnergy_eq`: expanding the five chart readings and
+  using the three class leverage laws gives axis energy
+  `k^2 + V_beta + V_gamma` exactly.
+- `selectionStratum_sixJaw_amplitude_le_margin`: the six ACTUAL determinant
+  refusals therefore imply
+  `amplitude <= sigma - 1/2`.  This consumes the complete chart extraction
+  semantics (class totals, first moment, common amplitude equation, and the
+  missing-share energy identity), not a newly named optimization residual.
+- `spikeProductCrossCost_le_sigma_of_amplitude_le`: the already-landed cost
+  identity `cost = 1-sigma+2*amplitude` turns that margin into
+  `cost <= sigma`.
+
+The boundary certificate ledger is now closed non-strictly end-to-end:
+six determinant refusals -> chart form -> amplitude margin -> product cost.
+Equality is deliberately visible.  The remaining boundary mathematics has
+strictly reduced to (i) extracting these already-named scalar facts from an
+arbitrary limiting classified object and (ii) excluding or activating the
+equality/collapse locus in the finite-weight wedge.  No incidence optimization,
+ray selection, or product-cost algebra remains.
