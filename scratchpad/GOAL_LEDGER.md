@@ -474,6 +474,15 @@ primitive `(6,3)` tie.
   checked by `scratchpad/solve_ranktwo_spike_kkt.py`.  Full gate green at
   10,424 jobs; all four pins show exactly
   `[propext, Classical.choice, Quot.sound]`.
+- [K] `Gtz/Wave/PlanarCompatibleNormalizer.lean`: the common symmetric
+  normalizer is now a generic kernel construction.  For independent source
+  vectors `x1,x2` and targets `y1,y2`, the operator
+  `Lambda=[y1 y2]*[x1 x2]^-1` maps the basis.  The compatibility
+  `x1.y2=x2.y1` makes it symmetric, and two further cross compatibilities
+  force `Lambda*x3=y3`.  The headline
+  `exists_symmetric_planarNormalizer_of_cross_compatible` packages all three
+  mappings.  Full gate green at 10,425 jobs; all seven pins show exactly
+  `[propext, Classical.choice, Quot.sound]`.
 - [K] `Gtz/Wave/SharedPairEnemyBudgets.lean`: the pair-complement row itself
   was already kernel as `weighted_tripleGapDet_pairCompl`.  The new consumers
   define its nonnegative debt and prove that an enemy's weighted determinant
@@ -1172,11 +1181,13 @@ are now kernel.  The resolvent bound also shows every strict downstairs
 dominator has margin at most `t * (|v|^2 - 1)`.
 
 At the spike boundary, the individual null force and all scalar multipliers
-and all three force cross-compatibilities are now kernel.  The remaining
-class-level step is a generic two-vector basis construction: compatible target
-forces on three source lines determine one symmetric matrix `Lambda`, giving
-`F_i=T_i*Lambda*x_i`.
-Parseval tangency then
+all three force cross-compatibilities, and the compatible-normalizer
+construction are now kernel.  The remaining spike-specific composition is to
+normalize the three aggregated forces by their class weights, instantiate
+`exists_symmetric_planarNormalizer_of_cross_compatible`, and pair the three
+relations `F_i=T_i*Lambda*x_i` with the linearized Parseval equation.
+This makes the multiplier-weighted slope sum zero; the positive unit
+multiplier then
 makes the multiplier-weighted sum of the eight compression slopes zero; the
 positive unit multiplier cannot coexist with all eight required slopes at
 most `-1`.  This closes first-order escape across the classified boundary.

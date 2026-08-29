@@ -7424,3 +7424,9 @@ import Gtz.Wave.RankTwoClassPairForce
 -- The cubic excess relation, oriented Gram pairing products, and the three
 -- cross-compatibility equations of the aggregated class forces.
 import Gtz.Wave.RankTwoClassForceCompatibility
+-- A generic two-vector basis construction turning three compatible planar
+-- force pairs into one symmetric normalizer.
+import Gtz.Wave.PlanarCompatibleNormalizer
+-- The exact Schur criterion of a spike triple: refusal on the orthogonal
+-- slice with the slope numerator `(x^T S d)^2`.
+import Gtz.Wave.SpikeTripleSchur

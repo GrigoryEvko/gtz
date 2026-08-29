@@ -1683,9 +1683,11 @@ import Gtz.Wave.SharedPairEnemyBudgets
 import Gtz.Wave.SharedPairEnemyTransverseBudget
 import Gtz.Wave.LightestAtomBounds
 import Gtz.Wave.StrictMarginResolventBound
+import Gtz.Wave.SpikeTripleSchur
 import Gtz.Wave.RankTwoClassPairMultiplier
 import Gtz.Wave.RankTwoClassPairForce
 import Gtz.Wave.RankTwoClassForceCompatibility
+import Gtz.Wave.PlanarCompatibleNormalizer
 import Gtz.Wave.SharedPairEnemyDeflationBridge
 import Gtz.Wave.SharedPairEnemyProbeTransport
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
@@ -43710,3 +43712,21 @@ and the primitive tie package. -/
 #print axioms Gtz.rankTwoClass_pairing_product
 #print axioms Gtz.rankTwoClass_pairing_pair_product
 #print axioms Gtz.rankTwoExcessClassForce_cross_compatibility
+
+-- Gtz/Wave/PlanarCompatibleNormalizer.lean: basis columns, the symmetric
+-- compatible operator, and its extension to a third source/target pair.
+#print axioms Gtz.det_planarColumnMatrix
+#print axioms Gtz.planarColumnMatrix_mulVec_zero
+#print axioms Gtz.planarColumnMatrix_mulVec_one
+#print axioms Gtz.planarCompatibleNormalizer_mulVec_first
+#print axioms Gtz.planarCompatibleNormalizer_mulVec_second
+#print axioms Gtz.planarCompatibleNormalizer_transpose
+#print axioms Gtz.exists_symmetric_planarNormalizer_of_cross_compatible
+
+-- Gtz/Wave/SpikeTripleSchur.lean: the quadratic form of a spike-triple gap
+-- in the split along the defect direction, and the Schur refusal: a
+-- non-strict spike triple with a positive defect entry has a nonzero
+-- orthogonal probe with `entry * x^T (S-1) x <= (x^T S d)^2`.  The right
+-- side is the numerator of the spike-face slope.
+#print axioms Gtz.spikeGap_form_split
+#print axioms Gtz.exists_perp_schur_refusal_of_not_posDef
