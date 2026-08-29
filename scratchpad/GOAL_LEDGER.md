@@ -2178,3 +2178,32 @@ merge slice (`delta_3 = 0`) is the kernel merge branch.  This is the
 complete executable specification of the second stratum's closure; the
 engine, the charts, and the expected equality faces (the merge and the
 split collapses) are all known.
+
+## 2026-08-29 (twenty-third entry): the second stratum folds into the first
+
+The case-N closure of the `(beta beta gamma)` stratum is a COMPOSITION
+of three monotone folds onto the first stratum's kernel theorem:
+
+1. The mirror-cap curve is INFEASIBLE (its `F - 1` factorization is
+   nonnegative on the interval, and the `beta beta gamma-2` refusal
+   excludes it): the true cap places BOTH gamma readings at the two
+   roots of the W parabola.  Vieta eliminates every radical.
+2. On the double-root curve, `F` is linear in the beta contrast energy
+   `Q` with positive slope `(4g^2+1)/((2b^2+1)(2g^2+1))`, so `Q` folds
+   to the alpha-beta-beta cap — the configuration lands ON the first
+   stratum's W locus (the alpha-beta-beta triple weak).
+3. At the cap, every `g`-dependence CANCELS:
+   `F - 1 = 2 [ k^2 (7b^2+2) + 2bkm - b^2 ] / (2b^2+1)`, so `F <= 1`
+   is EXACTLY `2bkm <= b^2 - (7b^2+2) k^2` — the first stratum's
+   merge-branch inequality VERBATIM, proved in kernel
+   (`stratum_merge_branch_bound`) from the line floor and the variance
+   law.
+
+The strata interlock into each other's boundaries: the second
+stratum's escape lands on the first stratum's W locus, where the
+closed theorem takes over.  The global selection theorem is a finite
+closed cycle of such folds.  Remaining: the case-P fold (delta_3
+positive, folds to the line floor — expected symmetric), the
+mechanization of the three fold lemmas (each a one-line certificate in
+the style of today's landings), and the one-of-each-W feasibility
+check.
