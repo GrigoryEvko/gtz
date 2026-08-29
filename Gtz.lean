@@ -7626,3 +7626,7 @@ import Gtz.Wave.SelectionDefectPatternAssembly
 -- limit of ties carries the strict moment margin, and its share is above
 -- one half.  Three residual hypotheses stay named at the limit object.
 import Gtz.Wave.SpikeFaceMomentMargin
+-- The triple refusal is a closed condition, so it passes to the limit with
+-- no extra hypothesis.  The pair criterion then turns it into the
+-- determinant sign, so the limit refusal follows from the pair family.
+import Gtz.Wave.SpikeFaceTripleRefusal

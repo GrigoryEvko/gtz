@@ -1725,6 +1725,7 @@ import Gtz.Wave.SelectionDefectPositiveBoundary
 import Gtz.Wave.SelectionDefectShadowTie
 import Gtz.Wave.DefectBoundaryVacuity
 import Gtz.Wave.SpikeFaceMomentMargin
+import Gtz.Wave.SpikeFaceTripleRefusal
 import Gtz.Wave.SelectionDefectPatternAssembly
 import Gtz.Wave.SpikeRefusalLimit
 import Gtz.Wave.SpikeFaceExtraction
@@ -44255,3 +44256,13 @@ and the primitive tie package. -/
 #print axioms Gtz.exists_axisFrame_of_unit
 #print axioms Gtz.exists_spikeFace_limit_momentMargin
 #print axioms Gtz.spikeFace_limit_share_gt_half
+
+-- Gtz/Wave/SpikeFaceTripleRefusal.lean: a refused matrix has a unit probe
+-- with nonpositive form; the refusal is closed under limits; the triple Gram
+-- is continuous; a limit of ties has refused limit triples; the pair family
+-- gives the distinct triple refusal of the limit.
+#print axioms Gtz.exists_unit_form_nonpos_of_not_posDef
+#print axioms Gtz.not_posDef_of_tendsto_of_not_posDef
+#print axioms Gtz.continuous_tripleGram
+#print axioms Gtz.not_posDef_tripleGram_of_tendsto
+#print axioms Gtz.distinctTripleRefusal_of_limit_pairFamily
