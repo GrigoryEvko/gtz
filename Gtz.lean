@@ -7354,3 +7354,6 @@ import Gtz.Wave.FiveThreeTieClassPattern
 -- The class-adapted Gram laws: each class collapses to one atom matrix,
 -- cross-class pairing squares are fixed, and Parseval regroups by classes.
 import Gtz.Wave.FiveThreeTieClassGram
+-- The strict pair family in finite-deflation coordinates: inverse-metric
+-- transport and the exact cleared numerator for an inserted/surviving pair.
+import Gtz.Wave.FiniteDeflationPairMinor

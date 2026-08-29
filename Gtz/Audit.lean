@@ -1649,6 +1649,7 @@ import Gtz.Wave.DiamondFenceBlockCoercivity
 import Gtz.Wave.FiniteDeflationCriterion
 import Gtz.Wave.FiveThreeTieClassPattern
 import Gtz.Wave.FiveThreeTieClassGram
+import Gtz.Wave.FiniteDeflationPairMinor
 import Gtz.Wave.PairFamilyBracketFloors
 import Gtz.Wave.BracketLayer
 import Gtz.Wave.FourSetPsdLayer
@@ -43359,3 +43360,18 @@ and the primitive tie package. -/
 #print axioms Gtz.sum_weight_smul_atomMatrix_tieClass_eq
 #print axioms Gtz.sq_pairing_eq_excess_mul_excess_of_not_mem_tieClass
 #print axioms Gtz.sum_tieClass_atomMatrix_blocks_eq_one
+
+-- Gtz/Wave/FiniteDeflationPairMinor.lean: exact transport of the original
+-- strict inserted/surviving pair minor into finite-deflation coordinates.
+#print axioms Gtz.dotProduct_inv_conjugate_cross_eq
+#print axioms Gtz.finiteDeflationMetricDenom_pos
+#print axioms Gtz.finiteDeflationMetric_inv_eq
+#print axioms Gtz.finiteDeflationMetric_reading_inserted
+#print axioms Gtz.finiteDeflationMetric_reading_survivor
+#print axioms Gtz.finiteDeflationMetric_cross_reading
+#print axioms Gtz.finiteDeflationMetricPairMinor_cleared
+#print axioms Gtz.finiteDeflationMetricPairMinor_pos_iff
+#print axioms Gtz.deflatedFrameVector_invMetric_pairing
+#print axioms Gtz.finiteDeflationMetricPairMinor_eq_original
+#print axioms Gtz.finiteDeflation_pairGapMinor_cleared
+#print axioms Gtz.finiteDeflation_pairGapMinor_pos_iff

@@ -175,6 +175,17 @@ primitive `(6,3)` tie.
   `u=(1,0,0)`, `v=(0,2,0)`, where `rho=4/3` but `(v.u)^2=0`.  Full gate and
   seventeen pins: full gate green at 10,336 jobs, each showing exactly
   `[propext, Classical.choice, Quot.sound]`.
+- [K] `Gtz/Wave/FiniteDeflationPairMinor.lean`: the strict inserted/base pair
+  family is now transported into the same finite-deflation frame.  For erased
+  weight `t`, transformed erased atom `v`, and surviving deflated atom `g`,
+  `finiteDeflation_pairGapMinor_cleared` proves
+  `((1-t)+t|v|^2) m_original = (|v|^2-1)(|g|^2-(1-t))-(v.g)^2`;
+  the denominator is strictly positive, and
+  `finiteDeflation_pairGapMinor_pos_iff` gives the exact sign equivalence.
+  The module also lands the inverse rank-one metric and all three transported
+  readings, with the actual-design bridge checked through the deflation
+  congruence.  Full gate green at 10,339 jobs; all twelve pins show exactly
+  `[propext, Classical.choice, Quot.sound]`.
 - [K] `Gtz/Wave/FiveThreeTieClassPattern.lean`: the sharp rank-two dual of
   every primitive `(5,3)` tie has class pattern exactly `(2,2,1)`.
   `card_tieClass_naimarkSharp_le_two` wraps the landed complementary-triple
@@ -599,7 +610,9 @@ primitive `(6,3)` tie.
   tangent shadow of the `(5,3)` tie family.
 - [M] External finite-family scan reported 2026-08-29: over 895 primitive
   `(2,2,1)` members of the sharp-dual three-class `(5,2)` family and 29 erased
-  weights, the exact finite system had no feasible point.  The worst margin
+  weights, the relaxed finite domination/refusal system had no feasible point.
+  That scan omitted the five inserted/base strict pair inequalities.  Its
+  worst margin
   approached zero only at the degenerate corner `t -> 1`, class totals about
   `(0.087,0.097,0.817)`, with one base weight `0.0023` and leverage about 217.
   The `(3,1,1)` class was always nonprimitive; that portion is now kernel in
@@ -615,6 +628,19 @@ primitive `(6,3)` tie.
   with the older trigonometric plus `5x5`-inverse construction, up to row
   switching, with worst error `3.8e-15`.  This validates the four-parameter
   coordinate chart; it is not an emptiness proof.
+- [M] Local full finite Branch-A relaxation with all five strict inserted/base
+  pair floors: `scratchpad/finite_family_class_scan.py`.  The pair floor is the
+  exact kernel formula above.  A 600-member by 5000-direction scan found no
+  feasible point; multi-start optimization reached best
+  `log(ceiling/floor) = -2.403685e-5`, with floor `7.7439164` and ceiling
+  `7.7437303`.  Equality is approached only by leaving the positive base
+  simplex: one sharp class total is `7.52e-12`, two individual base weights
+  are `4.71e-12` and `2.81e-12`, and the associated leverages diverge to
+  `1.06e11` and `1.78e11`.  This corrects the earlier apparent `t -> 1`
+  corner: once strict pair positivity is retained, the sharpest observed
+  escape is a zero-base-weight face at finite `t = 0.1481`.  These are
+  Float64 optimization data and establish neither global emptiness nor the
+  boundary limit theorem.
 - [M] The weight-only erased-five mixture law does not close the diamond fence:
   all 52 admissible sampled sixth atoms survived every erased-label LP (best
   reported value `-0.022727`).  The fence is closed by the two-ray
@@ -737,22 +763,19 @@ primitive `(6,3)` tie.
 The main path still has two named residuals: `PairMinorPositiveSixThree` and
 `NonblindSharedPairCoexistenceEmptySixThree`.  Branch A of heavy-atom deflation
 is now a FINITE problem, not a differential one, and the class partition is
-kernel-reduced to `(2,2,1)`.  The next action is the coordinate delta: choose
-the two pair classes and singleton, use `(2 l_A-1)T_A=1` and the cross-class
-zero pair gaps to write the rank-two class Gram; those laws are now kernel in
-`FiveThreeTieClassGram`.  Use the landed identity
-`projectionOfDesign_naimarkSharpDesign = sharpHat` in the verified
-class-adapted formula `Psharp = I-C H(H^T H-I)^-1H^T C`.  Only a `2x2` inverse
-remains; a raw symbolic `5x5` inversion expands uselessly.  Reproduce the
-finite-family scan locally from this four-parameter chart, then eliminate the
-harmless row-switching signs so the constraints are polynomial.  Feed the
-result into the kernel
-finite consumers: all eight deflated dominators require
-`finiteDeflationRho >= 1`, and all ten erased-atom triples must fail
-`finiteDeflationMixedGap.PosDef`.  Reproduce the seven-parameter scan locally,
-prove compact-interior emptiness, then blow up its sole observed corner
-`t -> 1` with one base weight tending to zero.  Do not return to compensated
-fixed-weight slopes: the kernel counterexample closes that door.
+kernel-reduced to `(2,2,1)`.  The class-adapted chart and its finite scan are
+now reproduced locally, and the missing strict pair constraint is kernel.
+The next action is the boundary delta: eliminate the harmless row-switching
+signs and write all eight `finiteDeflationRho >= 1`, ten mixed-gap refusals,
+and five cleared pair floors as rational polynomials in the two class totals,
+the two within-class splits, `t`, and a projective inserted direction.  First
+prove compact-interior emptiness with explicit positive lower bounds on all
+five base weights.  Then blow up the sole observed escape, where an entire
+pair class and one member of the other pair class tend to zero at finite `t`;
+identify which rho floor, mixed cap, and cleared pair floor are equalities in
+the normalized limit.  Do not use the earlier `t -> 1` description after the
+strict pair floors are imposed, and do not return to compensated fixed-weight
+slopes: the kernel counterexample closes that door.
 
 For the interior, use the new kernel erased dichotomy.  Branch A reduces to a
 primitive `(5,3)` tie and should carry the full KKT-cone collision exactly;
