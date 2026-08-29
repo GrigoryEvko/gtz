@@ -3071,3 +3071,33 @@ is the finite-weight normal/sensitivity bound converting either strict limit
 certificate into exclusion for small positive spike weight.  Zero base-weight
 recursion faces remain separate; interior branch B and the global pair family
 remain open.
+
+## 2026-08-29 (forty-seventh entry): the finite cross-energy floor is kernel
+
+`Gtz/Wave/SpikeFiniteNormalization.lean`, full gate 10,478; all four pins
+show exactly `[propext, Classical.choice, Quot.sound]`.  The wiring landed in
+Codex's commit 88bf3a49; the module follows in its own commit.
+
+- `spike_weight_lt_one`, `normalizedBase_parseval`: at EVERY `(6,3)` design
+  with spike atom `sqrt(L) d`, the base weights divided by `1 - t_e` and the
+  base atoms scaled by `sqrt(1 - t_e)` form a raw defect object: positive
+  weights that sum to one, moment `1 - (t_e L) d d^T`.  So
+  `selectionDefectShadowDesign` applies at finite designs, not only at limits.
+- `exists_normalized_refusal_of_spike_isTie`: at a tie, every base pair has a
+  unit probe `x` orthogonal to `d` with
+
+      x^T ((1 - t_e) S_p - 1) x <= (1 - t_e) (x^T S_p d)^2 / (s_p + L - 1) - t_e .
+
+  This is the exact finite form of the measured resolution slope
+  `1 - (u . S d)^2 / sigma`: the `-t_e` is the scaling term, and the cross
+  term is the spike correction.
+- `exists_pair_crossEnergy_floor_of_spike_isTie`: `gtz_rank_two` on the
+  normalized shadow gives a dominating pair, and the refusal at that pair
+  forces `t_e (s_p + L - 1) <= (1 - t_e) (x^T S_p d)^2`.  At every finite tie
+  some base pair reads the spike direction with energy at least the share.
+
+The finite floor is the lower half of the wedge inequality.  The six-jaw
+ceiling (the multiplier average of the same cross energies is strictly below
+the share) lives at the limit object.  The sensitivity bound of entry
+forty-three is what compares them.  Interior branch B and the global pair
+family remain open.
