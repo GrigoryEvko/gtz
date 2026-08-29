@@ -1676,6 +1676,7 @@ import Gtz.Wave.DisjointTransportationSupport
 import Gtz.Wave.DisjointTransportationDescent
 import Gtz.Wave.DisjointTransportationSixCycleDescent
 import Gtz.Wave.DisjointPairedMultiplierEndpoint
+import Gtz.Wave.StrictPairLeverageFloor
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -43594,3 +43595,15 @@ and the primitive tie package. -/
 #print axioms Gtz.asymmetricLargeEndpointPowerRatio19_eq_middle
 #print axioms Gtz.asymmetricLargeEndpointPowerRatio20_eq_middle
 #print axioms Gtz.asymmetricLargeEndpointPowerRatio_eq_middle
+
+-- Gtz/Wave/StrictPairLeverageFloor.lean: the weighted leverage floor
+-- `l_a (1 + 2 t_a) > 2 + t_a` from positive pair minors at one atom (the row
+-- law with its diagonal), its transport to the deflated radius
+-- `|v|^2 (1 + t) > 2 + t`, and the shared-pair identity
+-- `M = N + w w^T - v v^T` of the deflated frame.
+#print axioms Gtz.pairGapMinor_diag_eq_one_sub_two_leverage
+#print axioms Gtz.two_add_weight_lt_leverage_mul_of_strictPairs
+#print axioms Gtz.leverage_floor_of_strictPairs
+#print axioms Gtz.leverage_dropped_eq_deflated_ratio
+#print axioms Gtz.two_add_weight_lt_deflatedLeverage_mul_of_strictPairs
+#print axioms Gtz.smul_congr_tripleGap_eq_mixedGap_add_atom_sub_atom

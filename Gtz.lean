@@ -7386,3 +7386,6 @@ import Gtz.Wave.FiniteDeflationAsymmetricPower
 -- Independently checked signed inner-power polynomials for all 21 outer
 -- Bernstein labels; the final outer collision is intentionally left separate.
 import Gtz.Wave.FiniteDeflationAsymmetricMiddle
+-- The weighted leverage floor from strict pair minors, its transport to the
+-- deflated radius, and the shared-pair identity of the deflated frame.
+import Gtz.Wave.StrictPairLeverageFloor
