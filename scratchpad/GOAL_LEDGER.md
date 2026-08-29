@@ -1516,3 +1516,31 @@ now the WINDOW `1/2 < sigma <= 2/3`, where the Cauchy-Schwarz floors are
 not saturated by the physical variety and the jaw (the no-dominator
 caps) must supply the missing factor — measured factor two at the
 adversarial point (`A/(sigma - 1/2) = 0.509`).
+
+## 2026-08-29 (ninth entry): the common class-moment amplitude is kernel
+
+`Gtz/Wave/SpikeClassMomentAmplitude.lean` removes the three signed-product
+assumptions from `SpikeProductMultiplierIdentity`.  Kernel theorems:
+
+- `rankTwoClass_kernelMoment_pair_ratio` eliminates the third Gram-kernel
+  row and proves the cleared ratio
+  `c_12 (2e_1+1)m_1 + e_1(2e_2+1)m_2 = 0`;
+- `rankTwoClass_kernelMoment_ratios` supplies all three cyclic ratios from
+  the oriented rank-two Gram product;
+- `rankTwoClass_momentPair_of_amplitude` transports one normalized square
+  across a ratio and fixes the signed pair product;
+- `exists_spikeClassMomentAmplitude` produces one `A >= 0` with
+  `m_i^2 = A T_i(1-T_i)` and
+  `m_i m_j = -2 A T_i T_j c_ij` for all three pairs.
+
+Falsification: 10,000 random positive simplex points with scales spanning
+sixteen exponential orders, followed by a 100-digit replay of the worst
+ill-conditioned point.  Its six Gram/product residuals were at most
+`4.12e-84`; the uniform exact fixture replay was `1.15e-100`.
+
+The full gate was green with the new module at 10,435 jobs; all four audit
+pins show exactly `[propext, Classical.choice, Quot.sound]`.  Together with
+the independently landed half-mass theorem, the product-certificate lane is
+now exact through `A <= (1-sigma)/2`.  The named scalar residual is only the
+physical no-dominator improvement in the low window
+`1/2 < sigma <= 2/3`; the Cramer-ray/product laws are no longer hypotheses.
