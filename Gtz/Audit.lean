@@ -1767,6 +1767,7 @@ import Gtz.Wave.ComplementPairMinorFloor
 import Gtz.Wave.QuantitativePairTieFan
 import Gtz.Wave.FourFanAdjugateCross
 import Gtz.Wave.FourFanSharpBlock
+import Gtz.Wave.PrimitiveFourFanSharpClique
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -44460,3 +44461,11 @@ and the primitive tie package. -/
 #print axioms Gtz.exists_adjugateCross_ne_zero_of_four_equal_selfReadings
 #print axioms Gtz.exists_fourSetGapDet_pos_of_fourFan
 #print axioms Gtz.exists_naimarkSharp_pairGapMinor_pos_on_outside_of_fourFan
+
+-- Gtz/Wave/PrimitiveFourFanSharpClique.lean: reverse Cauchy upgrades every
+-- primitive fan four-set, and hence every edge of the sharp outside K4,
+-- strictly.
+#print axioms Gtz.pairGapMinor_lt_fourSetGapDet_of_primitive_fourFanPair
+#print axioms Gtz.forall_pairGapMinor_lt_fourSetGapDet_of_primitive_fourFan
+#print axioms Gtz.naimarkSharp_pairGapMinor_pos_of_primitive_fourFan_compl
+#print axioms Gtz.naimarkSharp_pairGapMinor_pos_on_outside_of_primitive_fourFan

@@ -4008,3 +4008,52 @@ the primitive fan residual.  If the selector can remain trapped inside the
 `K4`, characterize that trapped graph exactly before attempting a proof.
 The global final goal, `PairMinorPositiveSixThree`, and the half-weight
 nonblind coexistence residual remain open.
+
+## 2026-08-30 (sixty-sixth entry): primitivity makes the sharp block a strict clique
+
+`Gtz/Wave/PrimitiveFourFanSharpClique.lean`, full
+`lake build Gtz Gtz.Audit` green at 10,504 jobs.  All four pins show exactly
+`[propext, Classical.choice, Quot.sound]`.
+
+- [K] `pairGapMinor_lt_fourSetGapDet_of_primitive_fourFanPair` is the
+  quantitative primitive fan law.  If `{a,b,c}` and `{a,b,d}` dominate at a
+  primitive tie and `m_ab > 0`, then
+
+      m_ab < det(S_{abcd} - I).
+
+  The proof is not a new average.  The landed reverse Lorentz Cauchy theorem
+  `sq_pairGapMinor_lt_sq_adjugate_cross_reading` gives
+  `m_ab^2 < <c,adj(S_ab-I)d>^2`, and the exact fan identity divides this by the
+  positive `m_ab` without an inverse in the statement.
+- [K] `forall_pairGapMinor_lt_fourSetGapDet_of_primitive_fourFan` applies that
+  same strict floor to all six pairs of distinct outside completions.  Thus a
+  quantitative fan with `m_ab >= 1/25` has all six four-set determinants
+  strictly above `1/25`.
+- [K] `naimarkSharp_pairGapMinor_pos_of_primitive_fourFan_compl` transports one
+  such strict four-set to its complementary sharp pair.
+  `naimarkSharp_pairGapMinor_pos_on_outside_of_primitive_fourFan` packages all
+  six: the four outside labels form a complete strict `K4` in the sharp design.
+
+Exact falsification control: removing primitivity is false.  The landed
+`uniformTieDesign_positivePair_twoThree_fourFan` has the same positive fan but
+contains a split parallel class among the completions, exactly the equality
+case excluded by reverse Cauchy.  No claim is made that a strict sharp `K4` is
+itself impossible.
+
+The all-fan branch is now much narrower.  Besides its six strict sharp edges,
+the sharp complement flip makes all four triples on that outside `K4` weak
+dominators.  The remaining two sharp atoms are precisely the original fan
+pair.  This is a four-atom total/generic block embedded in a primitive
+six-atom tie, not merely a nonnegative graph.
+
+Next action: attack that embedded block directly.  First test the following
+finite claim on the full local feasible set: four atoms in a primitive
+`(6,3)` tie whose four triples all dominate and whose six internal pair minors
+are positive force the two remaining atoms to be parallel.  Do not assume the
+four atoms are already a standalone `(4,3)` Parseval design; that is the main
+possible failure.  If the claim survives, extract the intrinsic positive
+four-atom stress/weight vector and compare it with the six-atom Parseval law,
+whose remainder has rank at most two.  If it fails, retain the exact witness
+and use its active constraints to split the strict-clique residual.  The
+enemy/circuit branches, the global pair target, and the half-weight nonblind
+coexistence residual remain open.

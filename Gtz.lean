@@ -7701,3 +7701,6 @@ import Gtz.Wave.FourFanAdjugateCross
 -- Sharp transport of the fan: the complementary four-label block has six
 -- nonnegative pair minors and at least one strictly positive edge.
 import Gtz.Wave.FourFanSharpBlock
+-- Primitivity turns reverse Lorentz Cauchy into a quantitative fan floor;
+-- the transported outside block is therefore a complete strict K4.
+import Gtz.Wave.PrimitiveFourFanSharpClique
