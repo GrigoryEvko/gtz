@@ -7963,6 +7963,9 @@ import Gtz.Wave.FiveThreeSplitSlopeDetection
 -- Local planar equality rigidity: silence against a tight cluster triangle
 -- plus nonpositive product-conic defect forces an existing cluster atom.
 import Gtz.Planar.SilentVertexRigidity
+-- Concrete Bloch instantiation: a silent heavy planar atom on the nonpositive
+-- product-conic side has the rank-one matrix of a cluster representative.
+import Gtz.Planar.SilentAtomRigidity
 -- The circuit slice of the Klein-symmetric family: the exact `K4` incidence of the
 -- three-branch atlas, its chart relation, and its tie-freeness at light weights.
 import Gtz.Wave.SymmetricCollapseCircuitSlice

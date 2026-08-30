@@ -1399,6 +1399,7 @@ import Gtz.Wave.FiveThreeProductStationary
 import Gtz.Wave.FiveThreeDoubletonShareFloor
 import Gtz.Wave.FiveThreeSplitSlopeDetection
 import Gtz.Planar.SilentVertexRigidity
+import Gtz.Planar.SilentAtomRigidity
 import Gtz.Wave.InvariantBudgets
 import Gtz.Wave.KTwoCapSum
 import Gtz.Wave.BracketContractionTax
@@ -45366,3 +45367,9 @@ and the primitive tie package. -/
 
 -- One-point equality rigidity on the planar product conic
 #print axioms Gtz.silent_heavy_nonposDefect_is_cluster
+#print axioms Gtz.planarBlochDirection_unit
+#print axioms Gtz.planarBlochDirection_halfAngle
+#print axioms Gtz.planarBlochDirection_tight
+#print axioms Gtz.planarBlochDirection_silent
+#print axioms Gtz.atomMatrix_eq_of_blochSquare_eq
+#print axioms Gtz.silent_planarAtom_nonposDefect_atomMatrix_eq_cluster
