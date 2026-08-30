@@ -4852,6 +4852,48 @@ completion is unique and the other three completions are weak dominators.
 The enemy branch should be routed into the coexistence overlap trichotomy; the
 unique-circuit/three-dominator branch is the strictly smaller new residual.
 
+## 2026-08-30 (eighty-third entry): every primitive tie has an enemy or a unique circuit three-fan
+
+`Gtz/Wave/QuantitativePairTieDichotomy.lean`, full
+`lake build Gtz Gtz.Audit` green at 10,519 jobs.  All three added pins show
+exactly `[propext, Classical.choice, Quot.sound]`.
+
+- [K] `not_fourFan_of_primitiveTie_positivePair` internalizes the Naimark-dual
+  and sharp-frame choices: no positive pair at a primitive tie has all four
+  completions dominating.
+- [K] `eq_of_two_circuitCompletions_of_primitiveTie`: a pair at a primitive
+  tie has at most one dependent completion.  Two distinct ones put the pair
+  and both completions in the plane normal to the pair bracket, contradicting
+  `card_coplanar_le_three_of_isPrimitiveDesign_of_isTie`.
+- [K] `exists_oneTwentyFivePair_enemy_or_uniqueCircuit_threeFan`: every
+  primitive `(6,3)` tie has labels `excluded, first, second` with
+
+      1/6 <= t_excluded,      1/25 <= m(first,second),
+
+  and exactly one of two configurations:
+
+  1. an independent negative completion (an enemy); or
+  2. a dependent negative completion `circuit`, unique in the pair plane,
+     while each of the other three completions is independent and weakly
+     dominates.
+
+The proof does not assume either global minor family.  It spends the fan kill,
+the primitive coplanar cap, the tie sign law, and the exact zero-determinant
+domination criterion.  Thus the unconditional microstructure has only two
+branches, not enemy/circuit/fan.
+
+Next action: normalize the unique-circuit branch in its sharp dual.  The three
+weak completions produce a positive four-block with three inverse-unit member
+readings; the missing circuit removal has negative determinant and hence a
+strictly heavy inverse reading.  Prove the exact partial-shell trace/Parseval
+law
+
+    sum_{x outside} t_x (q_x - 1) = (1-t_c) (q_c-1) > 0,
+
+so at least one of the two outside atoms is strictly above the block shell.
+This is the weight-normalized input absent from the refuted free exchange jaw.
+Then test and prove the individual-refusal selector for this exact package.
+
 ## 2026-08-30 (eighty-second entry): the shared-pair cell has no interior point, and its collapse is the `K_4` matching corner
 
 Two results of this turn.  The first is the second full audit of the Codex

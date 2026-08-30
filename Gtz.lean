@@ -7748,3 +7748,6 @@ import Gtz.Wave.FourBlockCutRelabel
 -- A primitive positive four-fan becomes the forbidden total-four-block in its
 -- sharp dual, so the fan branch is empty.
 import Gtz.Wave.PrimitiveFourFanKill
+-- With the fan removed, the forced `1/25` pair has either an independent
+-- enemy or one unique dependent completion and three weak dominators.
+import Gtz.Wave.QuantitativePairTieDichotomy
