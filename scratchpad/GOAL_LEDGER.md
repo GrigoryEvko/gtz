@@ -5837,6 +5837,36 @@ radius, so vanishing circuit-plane mass either produces an explicit atom
 merge/collapse or a strict triple.  The independent-enemy branch and the
 global pair family remain open; `GtzWeighted 6 3` is not yet proved.
 
+## 2026-08-30 (ninety-seventh entry): the intrinsic circuit collar forces Euclidean merge
+
+- [K] `exists_twoCompletions_intrinsic_lorentz_and_euclideanCollar` in
+  `Gtz/Wave/CircuitThreeFanIntrinsicCollar.lean`, full gate green at 10,535
+  jobs, standard pins `[propext, Classical.choice, Quot.sound]`.
+- For the same two named completions of entry 96, set
+
+      tau = min(t_completionTwo, t_completionThree),
+      L = max(leverage(first), leverage(second), leverage(completionTwo)).
+
+  The theorem retains all four intrinsic Lorentz caps and additionally proves
+
+      2 tau^3 crossNormSq(completionTwo, completionThree)
+        <= 3 L^2 (t_first + t_second + t_circuit).
+
+  No leverage-cap hypothesis is introduced: `L` is the actual maximum of the
+  three relevant leverages.  The proof composes the reverse-Lorentz energy
+  collar with the landed PSD trace bound.
+
+This is the ordinary geometric extraction missing from the finite atlas.  In
+any low-plane circuit sequence, if the two named completion weights stay
+above a positive floor and the three displayed leverages stay bounded, then
+the two completions converge to a parallel pair as the circuit-plane weight
+vanishes.  Therefore every escape from that conclusion must be one of three
+quantified degeneracies: an actual named weight tends to zero, a named
+leverage diverges, or the circuit-plane mass does not vanish.  The next step
+is to splice these three cases to the exact singular/twin coordinates and the
+semantic atom-drift radius.  The independent-enemy branch and global pair
+family remain open; `GtzWeighted 6 3` is not yet proved.
+
 ## 2026-08-30 (ninety-seventh entry): the Klein-symmetric family is a kernel design with eight exact orbit criteria
 
 - [K] `Gtz/Wave/SymmetricCollapseFamily.lean`, gate green at 10,535 jobs,

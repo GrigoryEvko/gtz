@@ -44706,6 +44706,7 @@ and the primitive tie package. -/
 -- Gtz/Wave/CircuitThreeFanIntrinsicCollar.lean: the arbitrary light scale is
 -- replaced by the actual minimum of the two named completion weights.
 #print axioms Gtz.exists_twoCompletions_intrinsic_asymmetricLorentzCollar
+#print axioms Gtz.exists_twoCompletions_intrinsic_lorentz_and_euclideanCollar
 #print axioms Gtz.exists_oneTwentyFivePair_enemy_or_intrinsicCircuitAtlas
 
 -- Gtz/Wave/CollapseTwinPerturbation.lean: exact finite-leverage kill of the
