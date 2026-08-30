@@ -7074,3 +7074,25 @@ and the theorem above makes the multiplier strictly positive on all eight
 active blocks.  Next action: extract those readings from the stationary
 assembly's diagonal and commutator equations; falsify each proposed producer
 over the full continued family before mechanization.
+
+- [M] `five_three_balance_liveness_probe.py`: over 579 additional continued
+  primitive `(5,3)` ties (seeds 41 and 73), LP minimization over the ENTIRE
+  balanced multiplier polytope forced every one of the four nonmoving
+  coefficients and every moving row/column mass strictly positive.  Worst
+  sampled forced values were respectively `0.04035` among fixed coefficients
+  and `0.02645` among row/column masses; endpoint multipliers had one moving
+  zero, never an adjacent pair of moving zeros.  Thus liveness is a property of
+  the balance equations, not an artefact of the max-min selection.
+- [M, negative control] The tempting spike-boundary class-pair block masses do
+  NOT transport to the primal `(5,3)` chart.  At a continued tie the actual
+  three block masses were `(0.38079,0.36815,0.25106)` while the rank-two
+  spike formulas gave `(0.40575,0.39332,0.20092)`.  Do not revive the product
+  or class-block formula.  The exact producer must be the primal diagonal and
+  commutator system itself.
+
+The next named residual is **FiveThreeBalancedMultiplierLiveness**: for the
+canonical active pattern and the tight selection of entry 120, every balanced
+multiplier has positive coefficients on `123,124,134,234` and positive mass on
+each of the four rows/columns of `013,014,023,024`.  Its LP dual certificates
+are the correct reconnaissance object; a closed rank-two product formula is
+refuted.
