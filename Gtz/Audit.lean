@@ -1369,6 +1369,7 @@ import Gtz.Wave.FiveThreeSharpProjectionClassReadings
 import Gtz.Wave.FiveThreeSharpMemberProjection
 import Gtz.Wave.FiveThreeSharpGapFactorization
 import Gtz.Wave.FiveThreeClassNullRows
+import Gtz.Wave.FiveThreeClassNullSemantic
 import Gtz.Wave.InvariantBudgets
 import Gtz.Wave.KTwoCapSum
 import Gtz.Wave.BracketContractionTax
@@ -45057,3 +45058,17 @@ and the primitive tie package. -/
 #print axioms Gtz.selectionClassClearedOneEachGap_mulVec_null
 #print axioms Gtz.selectionClassClearedDoubleBetaGap_mulVec_null
 #print axioms Gtz.selectionClassClearedDoubleGammaGap_mulVec_null
+
+-- Semantic five-label co-reading table and all eight local null rows
+#print axioms Gtz.scale_mul_coPairing_of_scale_mul_totalGapHat_eq
+#print axioms Gtz.coPairing_classRepresentative_readings
+#print axioms Gtz.coPairing_eq_mul_of_atoms_eq_smul
+#print axioms Gtz.coPairing_allClass_readings
+#print axioms Gtz.exists_coPairing_allClass_readings
+#print axioms Gtz.selectionClassOrientationFactor_sq
+#print axioms Gtz.scale_mul_coPairingGap_eq_orientation_mul_labelGap
+#print axioms Gtz.scale_mul_coPairingGap_orientedVector
+#print axioms Gtz.selectionClassReadingScale_pos
+#print axioms Gtz.coPairingGap_mulVec_selectionRelabeledOrientedVector
+#print axioms Gtz.coPairingGap_relabeledOriented_localKernel
+#print axioms Gtz.coPairingGap_eight_relabeledOriented_localKernels

@@ -7442,3 +7442,46 @@ three entries on the selected triple and co-root-descale.  Entry 130 then makes
 it a primal tight direction.  Next: land the raw representative coPairing
 formulas by cancelling the positive co-roots from entry 127, extend them with
 the two member signs, and package all eight semantic null rows.
+
+## 2026-08-30 (one-hundred-thirty-second entry): all eight actual sharp local null rows are kernel
+
+- [K] `Gtz/Wave/FiveThreeClassNullSemantic.lean`, full gate green at 10,565
+  jobs; all twelve pinned capstones have exactly
+  `[propext, Classical.choice, Quot.sound]`.
+- `scale_mul_coPairing_of_scale_mul_totalGapHat_eq` cancels the two strictly
+  positive co-roots from a cleared hat equation.
+- `coPairing_classRepresentative_readings` thereby recovers the six RAW
+  inverse-total-gap readings of the actual sharp tie.  No Cramer calculation
+  is repeated.
+- `coPairing_eq_mul_of_atoms_eq_smul` and the two landed member signs extend
+  those readings to all labels.  `coPairing_allClass_readings` proves the full
+  25-entry formula
+
+      scale * C_ij = orientation_i orientation_j R_class(i),class(j),
+
+  and `exists_coPairing_allClass_readings` supplies all seven scalar/sign
+  parameters from any classified `(1,2,2)` tie.
+- `selectionClassOrientationFactor_sq` proves every combined global/member
+  factor squares to one.  Consequently
+  `scale_mul_coPairingGap_eq_orientation_mul_labelGap` identifies the actual
+  pulled-back reading gap as a diagonal sign conjugate of the canonical
+  five-label gap, and `scale_mul_coPairingGap_orientedVector` transports its
+  matrix action.
+- `selectionClassReadingScale_pos` proves the Cramer scale is strictly
+  positive on the open class surface; the identity used is
+
+      scale = 3a^2 + 4b^2 + 4g^2 + 4.
+
+- The eight canonical five-label rows `selectionNull013` through
+  `selectionNull234` are each locally killed on their named triple.
+  `coPairingGap_mulVec_selectionRelabeledOrientedVector` reindexes them, and
+  `coPairingGap_eight_relabeledOriented_localKernels` exports ALL EIGHT local
+  equations on the ACTUAL sharp design.
+
+**THE SIGN/RELABEL SEMANTIC DEBT IS CLOSED.**  The next step does not compare
+against an arbitrary eigenvector.  Strong stationarity quantifies over EVERY
+tight selection, so normalize these eight explicit co-root-descaled rows,
+prove their support/unit clauses, and choose them directly.  Rescale the
+resulting balanced multipliers back to the unnormalized rows (zero support and
+sign are preserved), then replay the exact five diagonal equations from entry
+130.  The residual is now purely scalar normalization plus elimination.

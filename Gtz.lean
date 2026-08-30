@@ -7883,6 +7883,9 @@ import Gtz.Wave.FiveThreeSharpGapFactorization
 -- The three universal polynomial null rows of the cleared canonical
 -- one-each, double-beta, and double-gamma co-reading blocks.
 import Gtz.Wave.FiveThreeClassNullRows
+-- Raw five-label sharp coPairings, square-one sign conjugation, and all eight
+-- relabeled semantic local null rows.
+import Gtz.Wave.FiveThreeClassNullSemantic
 -- The circuit slice of the Klein-symmetric family: the exact `K4` incidence of the
 -- three-branch atlas, its chart relation, and its tie-freeness at light weights.
 import Gtz.Wave.SymmetricCollapseCircuitSlice
