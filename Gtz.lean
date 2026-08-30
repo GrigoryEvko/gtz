@@ -7742,3 +7742,6 @@ import Gtz.Wave.FourBlockEqualityInverseCut
 -- The mixed Parseval slot of two distinct cuts spends strict positivity of the
 -- second outside weight and forces a parallel pair.
 import Gtz.Wave.FourBlockCutParseval
+-- Relabel the canonical cut jaw over all six ordered pairs and discharge the
+-- normalized moment data from an actual primitive tie.
+import Gtz.Wave.FourBlockCutRelabel

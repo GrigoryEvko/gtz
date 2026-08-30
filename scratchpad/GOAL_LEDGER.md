@@ -4774,3 +4774,43 @@ twelve exchange refusals, and calls the six-case assembly.  Once gated, the
 primitive positive four-block package is empty and the four-fan branch can be
 wired back to its sharp dual.  The enemy/circuit branches, global pair target,
 and final theorem remain open.
+
+## 2026-08-30 (eighty-first entry): the primitive total-four-block is empty
+
+`Gtz/Wave/FourBlockCutRelabel.lean`, full
+`lake build Gtz Gtz.Audit` green at 10,517 jobs.  All four pins show exactly
+`[propext, Classical.choice, Quot.sound]`.
+
+- [K] `parallel_of_positive_otherWeight_of_cutAC` and
+  `parallel_of_positive_otherWeight_of_cutBC`: the two explicit block
+  permutations `[0,1,3,2]` and `[0,2,3,1]` transport the canonical A/B jaw to
+  the other unordered cut pairs.
+- [K] `false_of_two_unitOutside_refusals_of_positive_moment`: all nine pairs of
+  cuts are exhausted.  Three equal-cut cases contradict positive block
+  spanning; the six ordered distinct cases are the AB/AC/BC jaws with the
+  outside labels optionally swapped.  Pair independence kills every parallel
+  conclusion.
+- [K] `false_of_primitiveTie_fourBlock`: an ACTUAL primitive `(6,3)` tie cannot
+  contain a card-four set `F` with
+
+      subsetSum D F - I > 0
+      and  Dominates D (F.erase label)  for every label in F.
+
+  The proof constructs the arbitrary block whitener, transports all six atoms,
+  derives the twelve scalar exchange refusals from the tie, transports pair
+  independence from primitivity, and derives the exact normalized weighted
+  moment from Parseval.  It then calls the unit six-case theorem.  There is no
+  remaining local hypothesis or measured input.
+
+This settles the inhabitation question raised by the external audit: the
+primitive `hgap ∧ hall` package is EMPTY, now in kernel.  Its nonprimitive
+inhabitants (uniform split tie and the numerical merge basins) are the exact
+parallel alternatives excluded by the proof.
+
+Next action: apply the theorem to the sharp dual of a primitive four-fan.  The
+four fan triples in `D` flip to the four erase-one dominators of the outside
+quadruple in `D*`; `PrimitiveFourFanSharpClique` supplies its strict internal
+pairs and hence a positive four-set gap.  The already-compiling wrapper
+`false_of_primitive_fourFan` composes these facts.  Once gated, the
+enemy/circuit/fan microstructure loses its fan branch entirely.  The
+enemy/circuit branches, global pair target, and final theorem remain open.
