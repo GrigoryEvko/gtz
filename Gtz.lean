@@ -7900,6 +7900,9 @@ import Gtz.Wave.FiveThreeRawStationaryReindex
 -- Exact polynomial certificate eliminating the first dead moving row and
 -- reducing its commutator square to the canonical weight expression.
 import Gtz.Wave.FiveThreeDeadRowScalarElimination
+-- Signed/relabelled semantic commutator, cleared stationary diagonals, and the
+-- contradiction excluding the first dead adjacent multiplier pair.
+import Gtz.Wave.FiveThreeDeadRowSemanticBridge
 -- The circuit slice of the Klein-symmetric family: the exact `K4` incidence of the
 -- three-branch atlas, its chart relation, and its tie-freeness at light weights.
 import Gtz.Wave.SymmetricCollapseCircuitSlice

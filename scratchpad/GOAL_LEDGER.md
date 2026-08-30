@@ -7636,3 +7636,40 @@ square-one orientation signs, and show their `(0,1)` commutator equals
 `fiveThreeDeadRowLinearComm`.  Squaring removes the outer sign.  Then entries
 123 and 136 compose directly with the raw commutation equation to contradict a
 dead row.  The other three cases are member swaps of this landed calculation.
+
+## 2026-08-30 (one-hundred-thirty-seventh entry): the first actual dead multiplier row is impossible
+
+- [K] `Gtz/Wave/FiveThreeDeadRowSemanticBridge.lean`, full gate green at
+  10,572 jobs; all ten public capstones have exactly
+  `[propext, Classical.choice, Quot.sound]`.
+- `signedRelabelMatrix_mul` proves that permutation pullback followed by
+  conjugation with square-one signs preserves matrix multiplication.
+  Consequently the actual primal projection and raw stationary assembly still
+  commute in the canonical five-label frame.
+- `fiveThreeCanonicalProjection_cleared_apply` and
+  `fiveThreeCanonicalRawAssembly_apply` identify every entry of those two
+  canonical matrices.  The former spends the landed sharp complement law and
+  the full coPairing table; the latter cancels all four orientation factors.
+- `fiveThreeCanonicalRawCommutator_zero_one_of_dead` expands the actual
+  canonical `(0,1)` commutator under `nu0=nu1=0` and proves that it is exactly
+  `fiveThreeDeadRowLinearComm`, with no remaining design, relabel or sign
+  syntax.
+- The class parameters stored in `FiveThreeExplicitTightRowsData` now retain
+  their exact identities with the three sharp class excesses.  This lets
+  `false_of_fiveThreeRawStationary_dead_zero_one` consume the rank-two class
+  leverage laws, all five co-root square laws, the five cleared stationary
+  diagonals, the scalar elimination, and commutation to prove
+
+      not (rawMultiplier 0 = 0 and rawMultiplier 1 = 0).
+
+  The contradiction is strict because the computed square is
+
+      t0*t2^2 / (25*(1-t1)*(t1+t2)*(1-t1-t2)) > 0.
+
+**THE FIRST MOVING ROW OF EVERY ACTUAL CLASSIFIED PRIMITIVE `(5,3)`
+STATIONARY DATUM IS LIVE.**  This is an unconditional design theorem, not a
+measured identity or an abstract scalar implication.  Next: transport the
+same exact calculation across the member swap in each doubleton sharp class,
+obtaining the other moving row and the two moving columns.  Then combine the
+four live marginals with the landed checkerboard shift; fixed-coefficient
+positivity remains the other half of `FiveThreeBalancedMultiplierLiveness`.

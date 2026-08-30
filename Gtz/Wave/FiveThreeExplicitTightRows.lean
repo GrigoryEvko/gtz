@@ -192,6 +192,12 @@ structure FiveThreeExplicitTightRowsData
   a_pos : 0 < a
   b_pos : 0 < b
   g_pos : 0 < g
+  a_sq : a^2 = selectionAlphaClassExcess
+    (naimarkSharpDesign frame (by norm_num)) relabel
+  b_sq : b^2 = selectionBetaClassExcess
+    (naimarkSharpDesign frame (by norm_num)) relabel
+  g_sq : g^2 = selectionGammaClassExcess
+    (naimarkSharpDesign frame (by norm_num)) relabel
   class_surface : a^2+b^2+g^2+1 = 4*a^2*b^2*g^2
   signBeta_sq : signBeta^2 = 1
   signGamma_sq : signGamma^2 = 1
@@ -256,8 +262,8 @@ theorem exists_fiveThreeExplicitTightRowsData
   have htieSharp : IsTie sharp :=
     isTie_naimarkSharpDesign_of_isTie frame (by norm_num) htie
   obtain ⟨a, b, g, signBeta, signGamma, betaMemberSign, gammaMemberSign,
-      ha, hb, hg, hchart, hsBeta, hsGamma, hbetaMemberSq, hgammaMemberSq,
-      htable⟩ :=
+      ha, hb, hg, ha2, hb2, hg2, hchart, hsBeta, hsGamma,
+      hbetaMemberSq, hgammaMemberSq, htable⟩ :=
     exists_coPairing_allClass_readings
       sharp htieSharp relabel halpha hbeta hgamma
   obtain ⟨hlocal013, hlocal014, hlocal023, hlocal024,
@@ -308,7 +314,8 @@ theorem exists_fiveThreeExplicitTightRowsData
     a := a, b := b, g := g,
     signBeta := signBeta, signGamma := signGamma,
     betaMemberSign := betaMemberSign, gammaMemberSign := gammaMemberSign,
-    a_pos := ha, b_pos := hb, g_pos := hg, class_surface := hchart,
+    a_pos := ha, b_pos := hb, g_pos := hg,
+    a_sq := ha2, b_sq := hb2, g_sq := hg2, class_surface := hchart,
     signBeta_sq := hsBeta, signGamma_sq := hsGamma,
     betaMemberSign_sq := hbetaMemberSq,
     gammaMemberSign_sq := hgammaMemberSq,

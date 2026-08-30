@@ -1376,6 +1376,7 @@ import Gtz.Wave.FiveThreeMultiplierRescaling
 import Gtz.Wave.FiveThreeActiveFamilyReindex
 import Gtz.Wave.FiveThreeRawStationaryReindex
 import Gtz.Wave.FiveThreeDeadRowScalarElimination
+import Gtz.Wave.FiveThreeDeadRowSemanticBridge
 import Gtz.Wave.InvariantBudgets
 import Gtz.Wave.KTwoCapSum
 import Gtz.Wave.BracketContractionTax
@@ -45124,3 +45125,15 @@ and the primitive tie package. -/
 #print axioms Gtz.fiveThreeDeadRowSqDen_weight_factor
 #print axioms Gtz.fiveThreeDeadRow_factored_cancel
 #print axioms Gtz.fiveThreeDeadRowEliminatedCommSq_eq_weight
+
+-- Semantic assembly of the first dead-row contradiction
+#print axioms Gtz.signedRelabelMatrix_mul
+#print axioms Gtz.signedRelabelMatrix_commutes
+#print axioms Gtz.fiveThreeCanonicalProjection_commutes_rawAssembly
+#print axioms Gtz.fiveThreeCanonicalProjection_cleared_apply
+#print axioms Gtz.fiveThreeCanonicalRawAssembly_apply
+#print axioms Gtz.fiveThreeCanonicalProjection_apply
+#print axioms Gtz.fiveThreeCanonicalRawCommutator_eq_zero
+#print axioms Gtz.fiveThreeCanonicalRawCommutator_zero_one_of_dead
+#print axioms Gtz.fiveThreeRawStationary_cleared_diagonals_of_dead_zero_one
+#print axioms Gtz.false_of_fiveThreeRawStationary_dead_zero_one

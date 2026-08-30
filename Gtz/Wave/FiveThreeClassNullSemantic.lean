@@ -282,6 +282,9 @@ theorem exists_coPairing_allClass_readings
     (hgamma : tieClass design (relabel 3) = {relabel 3, relabel 4}) :
     ∃ a b g signBeta signGamma betaMemberSign gammaMemberSign : ℝ,
       0 < a ∧ 0 < b ∧ 0 < g
+        ∧ a^2 = selectionAlphaClassExcess design relabel
+        ∧ b^2 = selectionBetaClassExcess design relabel
+        ∧ g^2 = selectionGammaClassExcess design relabel
         ∧ a^2+b^2+g^2+1 = 4*a^2*b^2*g^2
         ∧ signBeta^2 = 1 ∧ signGamma^2 = 1
         ∧ betaMemberSign^2 = 1 ∧ gammaMemberSign^2 = 1
@@ -302,7 +305,8 @@ theorem exists_coPairing_allClass_readings
       hbetaMember, hgammaMember⟩ :=
     exists_selectionPairClass_memberSigns design htie relabel hbeta hgamma
   refine ⟨a, b, g, signBeta, signGamma, betaMemberSign, gammaMemberSign,
-    ha, hb, hg, hchart, hsBeta, hsGamma, hbetaMemberSq, hgammaMemberSq, ?_⟩
+    ha, hb, hg, ha2, hb2, hg2, hchart, hsBeta, hsGamma,
+    hbetaMemberSq, hgammaMemberSq, ?_⟩
   exact coPairing_allClass_readings design htie relabel hbeta hgamma
     a b g signBeta signGamma betaMemberSign gammaMemberSign
     ha2 hb2 hg2 hsBeta hsGamma hAB hAG hBG hbetaMember hgammaMember
