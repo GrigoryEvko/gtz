@@ -7096,3 +7096,37 @@ multiplier has positive coefficients on `123,124,134,234` and positive mass on
 each of the four rows/columns of `013,014,023,024`.  Its LP dual certificates
 are the correct reconnaissance object; a closed rank-two product formula is
 refuted.
+
+## 2026-08-30 (one-hundred-twenty-second entry): diagonal-only liveness is exactly false
+
+- [K] `Gtz/Wave/FiveThreeLivenessDiagonalRefutation.lean`, full gate green at
+  10,555 jobs; all six new pins have exactly
+  `[propext, Classical.choice, Quot.sound]`.
+- The rational diamond multiplier
+
+      (0, 0, 4/15, 0, 11/120, 11/40, 11/40, 11/120)
+
+  is nonnegative, has total mass one, and its tight-projector assembly has
+  every diagonal entry exactly `1/5`.  Its first moving row is dead: labels
+  `0` and `1` both have coefficient zero.
+- The missing equation is exposed exactly:
+
+      (P Xi - Xi P)_{1,2} = -1/15.
+
+  Hence `diamondDiagonalRowZero_not_commute` proves the assembly is not
+  balanced.  This is a KERNEL counterexample to every proposal that tries to
+  obtain moving row/column liveness from nonnegativity, unit mass, and the five
+  weight-slice diagonal equations alone.
+- [M] The same separation appeared in the LP: at the diamond, diagonal-only
+  minimization makes every moving row/column mass zero, while the full
+  commutator raises each forced minimum to `2/15`.  Fixed coefficients already
+  retain a diagonal-only floor `11/120`, so the residual naturally splits:
+  moving liveness is genuinely Grassmannian; fixed positivity may admit a
+  weight-slice proof.
+
+**NEXT EXACT TARGET.**  Extract the `(1,2)` and `(3,4)` commutator rows in the
+canonical tight basis.  Under a dead moving row or column, combine them with
+the strict shared-pair minors to force the rational-witness obstruction in
+general.  Separately, derive fixed-coefficient positivity from the diagonal
+system before spending commutation there.  The diagonal-only door is closed
+and must not be retried.

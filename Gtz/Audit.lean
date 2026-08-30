@@ -1359,6 +1359,7 @@ import Gtz.Wave.FiveThreeQuadricPolarSupport
 import Gtz.Wave.FiveThreeCrossBlockProjectorRelation
 import Gtz.Wave.FiveThreeCrossBlockTightRows
 import Gtz.Wave.CheckerboardPositiveShift
+import Gtz.Wave.FiveThreeLivenessDiagonalRefutation
 import Gtz.Wave.InvariantBudgets
 import Gtz.Wave.KTwoCapSum
 import Gtz.Wave.BracketContractionTax
@@ -44991,3 +44992,11 @@ and the primitive tie package. -/
 #print axioms Gtz.exists_pos_step_preserving_two
 #print axioms Gtz.checkerboard_parity_positive_of_live
 #print axioms Gtz.exists_strictlyPositive_shift_of_checkerboard
+
+-- Exact refutation of diagonal-only five-three multiplier liveness
+#print axioms Gtz.diamondDiagonalRowZeroWeight_nonneg
+#print axioms Gtz.sum_diamondDiagonalRowZeroWeight
+#print axioms Gtz.diamondDiagonalRowZeroWeight_zero
+#print axioms Gtz.diamondDiagonalRowZeroAssembly_diag
+#print axioms Gtz.diamondDiagonalRowZero_commutator_one_two
+#print axioms Gtz.diamondDiagonalRowZero_not_commute
