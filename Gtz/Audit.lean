@@ -1804,6 +1804,7 @@ import Gtz.Wave.SymmetricCollapseFamily
 import Gtz.Wave.SymmetricCollapseChain
 import Gtz.Wave.SymmetricCollapseDetBounds
 import Gtz.Wave.SymmetricCollapseDetBranch
+import Gtz.Wave.SymmetricCollapseSwap
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -44852,3 +44853,11 @@ and the primitive tie package. -/
 #print axioms Gtz.SymmetricCollapseData.detBranch_empty
 #print axioms Gtz.SymmetricCollapseData.orbitStrict_of_inTubeSmall
 #print axioms Gtz.SymmetricCollapseData.not_isTie_of_inTubeSmall
+
+-- The involution of the Klein-symmetric family and the mirror tube kill
+#print axioms Gtz.posDef_fin_three_iff'
+#print axioms Gtz.SymmetricCollapseData.swap_swap
+#print axioms Gtz.SymmetricCollapseData.gapWBA_swap_posDef_iff
+#print axioms Gtz.SymmetricCollapseData.orbitStrict_swap_iff
+#print axioms Gtz.SymmetricCollapseData.orbitStrict_of_swap_inTubeSmall
+#print axioms Gtz.SymmetricCollapseData.not_isTie_of_swap_inTubeSmall

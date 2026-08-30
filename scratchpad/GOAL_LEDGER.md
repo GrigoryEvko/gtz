@@ -6324,3 +6324,35 @@ space near the point; the symmetric family is its fixed locus.  The plan is
 the same chart with the anti-symmetric coordinates added, the same anchor
 expansion, and the same two eliminations with the anti-symmetric terms priced
 by the exact twin radius of `CollapseTwinAtomDrift`.
+
+## 2026-08-30 (one-hundred-fifth entry): the involution of the symmetric family is kernel, and the mirror tube is tie-free
+
+- [K] `Gtz/Wave/SymmetricCollapseSwap.lean`, gate green at 10,541 jobs, six
+  pins, all `[propext, Classical.choice, Quot.sound]`.
+- `posDef_fin_three_iff'`: Sylvester in the order `p, n, q`, by reindexing
+  with the transposition `swapQN` and `Matrix.PosDef.submatrix`.
+- `SymmetricCollapseData.swap`: `(bp, bq, wq, wn, ap, an, ta, tb) ->
+  (ap, an, wn, wq, bp, bq, tb, ta)`, an involution (`swap_swap`).  The eight
+  criteria transport: `{w,g,b} <-> {w,g,a}`, `{b,f,w} <-> {w,a,e}`,
+  `{b,f,a} <-> {b,a,e}` (the second pair needs `same_sign_of_block_pos`), and
+  the two corner orbits are fixed, because the swap replaces the `(p,q)`
+  leading minor by the `(p,n)` leading minor and both determinants are
+  invariant polynomials (`detWBA_swap`, `detWBE_swap`).
+- `orbitStrict_swap_iff`, `orbitStrict_of_swap_inTubeSmall`,
+  `not_isTie_of_swap_inTubeSmall`: the mirror tube around the swapped
+  singular point `(ta A, ta Z, q) = (1/2, 1/6, 0)` is tie-free.
+- [M] Strictness atlas of the share cube `(ta A, ta Z, q)` at
+  `(ta, tb) = (0.01, 0.01), (0.002, 0.01), (0.01, 0.002)` on a grid of step
+  `0.02`: every grid point has a strict orbit.  The generic region is covered
+  by `{b,a,e}` and `{b,f,a}` (8,000 points each), the four block orbits cover
+  the edges, `{w,b,a}` the two singular edges.  The worst grid margins
+  (`0.005` to `0.02`) sit on the edges `ta A = 0` and `ta A = 1/2` through
+  the two singular corners.  Script `far_atlas.py`.
+
+The far region of the family (light weights, shapes outside the two tubes)
+is measured strict with first-order margins.  Its kernel proof is a finite
+case tree over the share cube, with the two tubes at the corners.
+
+Next action: the anti-symmetric directions at the singular point (the
+numerical structure of the first-order orbit splits and the second-order
+terms on their joint kernel), then the far region.

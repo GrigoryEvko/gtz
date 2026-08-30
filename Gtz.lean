@@ -7817,3 +7817,6 @@ import Gtz.Wave.SymmetricCollapseDetBounds
 -- The determinant branch of the local kill: the two exact eliminations along the
 -- face tie curves, and the small tube is tie-free.
 import Gtz.Wave.SymmetricCollapseDetBranch
+-- The `q <-> n` involution of the Klein-symmetric family: Sylvester in the order
+-- `p, n, q`, the swap of spikes and ghosts, and the mirror tube kill.
+import Gtz.Wave.SymmetricCollapseSwap
