@@ -7945,6 +7945,9 @@ import Gtz.Wave.FiveThreeCheckerboardEndpointData
 -- Exact weight-product formulas for all four actual checkerboard endpoints and
 -- their normalization-free physical-cost assemblies.
 import Gtz.Wave.FiveThreeExplicitEndpointWeights
+-- The canonical weight-product multiplier as an interior convex combination
+-- of the two actual endpoints, and the resulting physical-cost bound.
+import Gtz.Wave.FiveThreeProductEndpointBridge
 -- The circuit slice of the Klein-symmetric family: the exact `K4` incidence of the
 -- three-branch atlas, its chart relation, and its tie-freeness at light weights.
 import Gtz.Wave.SymmetricCollapseCircuitSlice
