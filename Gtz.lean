@@ -7897,6 +7897,9 @@ import Gtz.Wave.FiveThreeMultiplierRescaling
 -- stationarity, Fin 8 reindexing, and the five raw polynomial diagonal rows.
 import Gtz.Wave.FiveThreeActiveFamilyReindex
 import Gtz.Wave.FiveThreeRawStationaryReindex
+-- Exact polynomial certificate eliminating the first dead moving row and
+-- reducing its commutator square to the canonical weight expression.
+import Gtz.Wave.FiveThreeDeadRowScalarElimination
 -- The circuit slice of the Klein-symmetric family: the exact `K4` incidence of the
 -- three-branch atlas, its chart relation, and its tie-freeness at light weights.
 import Gtz.Wave.SymmetricCollapseCircuitSlice

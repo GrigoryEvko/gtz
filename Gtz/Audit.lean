@@ -1375,6 +1375,7 @@ import Gtz.Wave.FiveThreeExplicitTightNorms
 import Gtz.Wave.FiveThreeMultiplierRescaling
 import Gtz.Wave.FiveThreeActiveFamilyReindex
 import Gtz.Wave.FiveThreeRawStationaryReindex
+import Gtz.Wave.FiveThreeDeadRowScalarElimination
 import Gtz.Wave.InvariantBudgets
 import Gtz.Wave.KTwoCapSum
 import Gtz.Wave.BracketContractionTax
@@ -45114,3 +45115,12 @@ and the primitive tie package. -/
 #print axioms Gtz.fiveThreeExplicitRawRow_apply_sq
 #print axioms Gtz.fiveThreeRawStationary_diagonal_sum
 #print axioms Gtz.fiveThreeRawStationary_diagonal_equations
+
+-- Pure scalar dead-row elimination and weight reduction
+#print axioms Gtz.fiveThreeDeadRowLinearComm_eq_eliminated
+#print axioms Gtz.fiveThreeDeadRowEliminationScale_pos
+#print axioms Gtz.fiveThreeDeadRowEliminatedComm_sq
+#print axioms Gtz.fiveThreeDeadRowQ_weight_factor
+#print axioms Gtz.fiveThreeDeadRowSqDen_weight_factor
+#print axioms Gtz.fiveThreeDeadRow_factored_cancel
+#print axioms Gtz.fiveThreeDeadRowEliminatedCommSq_eq_weight

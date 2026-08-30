@@ -7596,3 +7596,43 @@ under the five displayed equations, the class/weight laws, and a dead adjacent
 pair `nu0=nu1=0`, compute the `(0,1)` entry of the raw commutator and prove its
 square is `fiveThreeDeadRowCommSquare t0 t1 t2`.  The three other dead
 row/column cases follow by swapping the two members of either doubleton class.
+
+## 2026-08-30 (one-hundred-thirty-sixth entry): the first dead-row scalar elimination is kernel
+
+- [K] `Gtz/Wave/FiveThreeDeadRowScalarElimination.lean`, full gate green at
+  10,571 jobs; all seven pinned capstones have exactly
+  `[propext, Classical.choice, Quot.sound]`.
+- `fiveThreeDeadRowLinearComm` is the canonical raw `(0,1)` commutator after
+  `nu0=nu1=0`.
+- `fiveThreeDeadRowLinearComm_eq_eliminated` replays an exact five-row
+  polynomial certificate.  With
+
+      L = 10 a^3 b c0 c1 (8b^2g^2-1)(8b^2g^2+1),
+
+  the certificate proves `L*C = L*C_elim`; its five coefficients are explicit
+  moderate polynomials.  `fiveThreeDeadRowEliminationScale_pos` proves `L>0`
+  from the open class surface, so cancellation is licensed.
+- `fiveThreeDeadRowEliminatedComm_sq` removes all odd roots by passing to
+  `A=a^2, B=b^2, G=g^2, Ci=ci^2`.
+- The direct weight substitution was split before expansion:
+  `fiveThreeDeadRowQ_weight_factor` factors the inner numerator polynomial,
+  and `fiveThreeDeadRowSqDen_weight_factor` factors the squared denominator.
+  Their two common factors are
+
+      p = t0*beta - 2t0 + beta^2 - beta = -beta*gamma - 2t0,
+      q = 3t0*beta - 2t0 + 3beta^2 - 3beta = -3beta*gamma - 2t0,
+
+  hence nonzero.  `fiveThreeDeadRow_factored_cancel` cancels them without a
+  giant normalization.
+- `fiveThreeDeadRowEliminatedCommSq_eq_weight` consumes the three class-weight
+  laws, five co-root squares, weight positivity and sum one, and proves
+
+      C_elim^2 = fiveThreeDeadRowCommSquare t0 t1 t2.
+
+**THE PURE SCALAR ELIMINATION IS CLOSED FOR THE FIRST DEAD ROW.**  The only
+remaining bridge for this case is the actual commutator entry: pull the primal
+projection and raw assembly back by `relabel`, conjugate both by the five
+square-one orientation signs, and show their `(0,1)` commutator equals
+`fiveThreeDeadRowLinearComm`.  Squaring removes the outer sign.  Then entries
+123 and 136 compose directly with the raw commutation equation to contradict a
+dead row.  The other three cases are member swaps of this landed calculation.
