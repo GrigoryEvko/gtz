@@ -7912,6 +7912,9 @@ import Gtz.Wave.FiveThreeFixedDiagonalRefutation
 import Gtz.Wave.FiveThreeFixedScalarElimination
 import Gtz.Wave.FiveThreeFixedSemantic
 import Gtz.Wave.FiveThreeFixedSemanticSwap
+-- Same-selection quadric checkerboard splice and a strictly positive
+-- stationary multiplier on all eight active triples of every primitive tie.
+import Gtz.Wave.FiveThreePositiveMultiplier
 -- The circuit slice of the Klein-symmetric family: the exact `K4` incidence of the
 -- three-branch atlas, its chart relation, and its tie-freeness at light weights.
 import Gtz.Wave.SymmetricCollapseCircuitSlice

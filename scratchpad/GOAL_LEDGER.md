@@ -7762,3 +7762,47 @@ tight rows carried by `FiveThreeExplicitTightRowsData`, apply
 `exists_strictlyPositive_shift_of_checkerboard` to the four moving unit
 multipliers, preserve the already-positive fixed four, and package a strictly
 positive stationary multiplier on all eight active triples.
+
+## 2026-08-30 (one-hundred-fortieth entry): every primitive five-three tie has a positive stationary multiplier
+
+- [K] `Gtz/Wave/FiveThreePositiveMultiplier.lean`, full gate green at 10,578
+  jobs; all eleven public pins have exactly
+  `[propext, Classical.choice, Quot.sound]`.
+- The relabel transport is now complete at the tight-row level:
+  `isChartTightDirection_submatrix_equiv`,
+  `chartGapPairMinor_submatrix_equiv`, and
+  `chartGapPairMinor_projectionOfDesign` move the actual classified tie into
+  canonical labels without changing the tight projectors or the strict pair
+  minors.
+- `exists_crossBlock_chartBalanceDirection_of_pattern` is the fixed-relabel
+  common-quadric theorem.  For any named canonical bracket pattern it produces
+  a nonzero zero-diagonal chart-range form supported only on the moving cross
+  block.
+- `exists_strict_checkerboard_relation_explicitFiveThreeRows` applies the
+  four-projector theorem to the SAME four explicit normalized rows used by the
+  live stationary datum.  This closes the former selection mismatch: the
+  direction has coefficients `(c0,c1,c2,c3)` with
+
+      c0+c1+c2+c3=0,
+      c0*c1<0, c0*c2<0, c0*c3>0.
+
+- `chartMultiplierAssembly_checkerboardShift` proves assembly linearity under
+  the coefficient shift.  `exists_positive_fiveThreeStationary_of_rawStationary`
+  applies the landed convex shift to the four live moving entries.  The
+  coefficient sum preserves total multiplier mass; zero diagonal preserves
+  weight stationarity; two-sided chart-range support preserves commutation;
+  and the fixed coefficients remain strictly positive.
+- **GLOBAL CAPSTONE:** `exists_positive_finEight_stationary_fiveThree` proves
+  that EVERY primitive `(5,3)` tie has an exact `Fin 8` stationary datum on its
+  complete active family whose eight multipliers are all strictly positive.
+  It constructs the sharp dual/frame, the `(1,2,2)` class relabeling, all eight
+  explicit tight rows, the raw stationary data, and the checkerboard shift
+  internally.  No measured hypothesis remains.
+
+**THE FULL-SUPPORT KKT CONE OF THE `(5,3)` TIE FAMILY IS NOW KERNEL.**  The
+next proof-frontier use is the deflation wedge: erase a light atom from a
+hypothetical `(6,3)` tie, identify the limiting `(5,3)` tie, and pair the eight
+finite refusal slopes against this strictly positive multiplier.  Positivity
+prevents any individual refusal from disappearing in the limit, so the
+remaining analytic statement is a uniform first-order remainder/compactness
+bridge, not multiplier selection or active-set combinatorics.

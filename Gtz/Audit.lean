@@ -1382,6 +1382,7 @@ import Gtz.Wave.FiveThreeFixedDiagonalRefutation
 import Gtz.Wave.FiveThreeFixedScalarElimination
 import Gtz.Wave.FiveThreeFixedSemantic
 import Gtz.Wave.FiveThreeFixedSemanticSwap
+import Gtz.Wave.FiveThreePositiveMultiplier
 import Gtz.Wave.InvariantBudgets
 import Gtz.Wave.KTwoCapSum
 import Gtz.Wave.BracketContractionTax
@@ -45196,3 +45197,16 @@ and the primitive tie package. -/
 #print axioms Gtz.fiveThreeRawStationary_fixed_all_pos
 #print axioms Gtz.fiveThreeUnitMultiplier_pos_of_raw_pos
 #print axioms Gtz.fiveThreeUnitStationary_full_liveness
+
+-- The final same-selection checkerboard splice at five-three
+#print axioms Gtz.atomMatrix_comp_equiv
+#print axioms Gtz.isChartTightDirection_submatrix_equiv
+#print axioms Gtz.chartGapPairMinor_submatrix_equiv
+#print axioms Gtz.chartGapPairMinor_projectionOfDesign
+#print axioms Gtz.exists_crossBlock_chartBalanceDirection_of_pattern
+#print axioms Gtz.exists_strict_checkerboard_relation_of_tightDirections
+#print axioms Gtz.exists_strict_checkerboard_relation_explicitFiveThreeRows
+#print axioms Gtz.chartMultiplierAssembly_checkerboardShift
+#print axioms Gtz.chartMultiplierAssembly_fiveThreeCheckerboardCoeff
+#print axioms Gtz.exists_positive_fiveThreeStationary_of_rawStationary
+#print axioms Gtz.exists_positive_finEight_stationary_fiveThree
