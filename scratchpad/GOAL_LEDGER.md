@@ -6139,6 +6139,61 @@ genuine `K4` collapse, while continuing the exact bowtie incidence reduction.
 The independent-enemy coexistence and global pair family remain open;
 `GtzWeighted 6 3` is not yet proved.
 
+## 2026-08-30 (one-hundred-fourth entry): every primitive tie is enemy, partial shell, or K4 incidence
+
+- [K] Five strengthened declarations in
+  `Gtz/Wave/PositivePairCircuitIncidence.lean`, full gate green at 10,540
+  jobs, all with `[propext, Classical.choice, Quot.sound]`.
+- `outside_orthogonal_pair_of_threeDominators_of_fourBlock_not_posDef` now
+  retains the full kernel conclusion.  A singular four-block with three
+  dominating erase-one triples forces the distinguished outside atom to be
+  orthogonal to the first two atoms AND forces its leverage to equal exactly
+  one.  The leverage equality follows directly from
+
+      probe = (g_outside . probe) g_outside,
+
+  with the reading nonzero.
+- `posDef_fourBlock_of_threeDominators_of_primitiveTie`: at a primitive tie
+  the preceding singularity is impossible because every atom is heavy.
+  Therefore ANY four-block with three dominating removals is positive
+  definite; the earlier two-block disjunction was unnecessarily weak.
+- `exists_aboveShell_of_negativeTriangle_threeDominators_of_primitiveTie`
+  packages this with the partial-shell balance: a negative triangle and its
+  three dominating four-block removals automatically produce a complementary
+  atom strictly above the inverse shell.
+- `exists_partialShellEscape_of_twoCircuitFans`: the exact-one-cross bowtie of
+  entry 102 is consumed in all four orientations.  The crossing circuit is
+  the negative missing triangle; the other fan provides two removals and the
+  crossing pair provides the third.  Hence the matching/two-fan horn produces
+  the same explicit partial-shell witness as the dependent positive-triangle
+  horn.
+- `exists_partialShellEscape_of_dependentPositiveTriangle` and its positive
+  triangle consumer now retain the negative missing-removal determinant in
+  their conclusions.
+- **GLOBAL THREE-BRANCH ATLAS:**
+  `primitiveTie_enemy_or_partialShell_or_kFourIncidence` proves that every
+  primitive `(6,3)` tie has at least one of exactly these available outputs:
+
+  1. an independent negative completion through a positive pair;
+  2. a negative triangle inside a positive-definite four-block with a
+     complementary atom of inverse-block reading strictly above one;
+  3. an independent weak positive triangle whose three distinct circuit
+     completions exhaust the complementary labels (the exact `K4` incidence),
+     together with all three circuit fan laws.
+
+The positive graph, matching incidence, and dependent-triangle case are now
+fully consumed; they are no longer separate proof lanes.  What remains is to
+kill these three outputs.  Branch 1 is the independent-enemy coexistence
+frontier.  Branch 2 must use weighted Parseval/tie data (the free exchange
+selector is exactly refuted in entry 99).  Branch 3 needs semantic
+normalization/exhaustion into the exact twin or symmetric small tube, both of
+which are already locally tie-free.
+
+Next action: attack the weighted partial-shell branch jointly with its two
+outside atoms, or build the `K4` normalization bridge.  The global pair family
+and independent-enemy coexistence remain open; `GtzWeighted 6 3` is not yet
+proved.
+
 ## 2026-08-30 (ninety-seventh entry): the Klein-symmetric family is a kernel design with eight exact orbit criteria
 
 - [K] `Gtz/Wave/SymmetricCollapseFamily.lean`, gate green at 10,535 jobs,

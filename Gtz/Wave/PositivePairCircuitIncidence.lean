@@ -457,7 +457,8 @@ theorem outside_orthogonal_pair_of_threeDominators_of_fourBlock_not_posDef
     (hdomBC : Dominates D {b, c, outside})
     (hnot : ¬ (subsetSum D {a, b, c, outside} - 1).PosDef) :
     D.atom outside ⬝ᵥ D.atom a = 0
-      ∧ D.atom outside ⬝ᵥ D.atom b = 0 := by
+      ∧ D.atom outside ⬝ᵥ D.atom b = 0
+      ∧ leverageOf (D.atom outside) = 1 := by
   let block := subsetSum D {a, b, c, outside} - 1
   have hblockPsd : block.PosSemidef := by
     dsimp only [block]
@@ -548,7 +549,36 @@ theorem outside_orthogonal_pair_of_threeDominators_of_fourBlock_not_posDef
     have hzero := hblindB
     rw [hrelation, dotProduct_smul, smul_eq_mul] at hzero
     exact (mul_eq_zero.mp hzero).resolve_left hreadingNe
-  exact ⟨by rwa [dotProduct_comm], by rwa [dotProduct_comm]⟩
+  have hleverage : leverageOf (D.atom outside) = 1 := by
+    have hdot := congrArg (fun vec => D.atom outside ⬝ᵥ vec) hrelation
+    rw [dotProduct_smul, smul_eq_mul, ← leverageOf_eq_dotProduct] at hdot
+    have hmul : (D.atom outside ⬝ᵥ probe)
+        * (leverageOf (D.atom outside) - 1) = 0 := by
+      nlinarith
+    have hzero := (mul_eq_zero.mp hmul).resolve_left hreadingNe
+    linarith
+  exact ⟨by rwa [dotProduct_comm], by rwa [dotProduct_comm], hleverage⟩
+
+/-- **AT A PRIMITIVE TIE, THREE DOMINATING ERASURES MAKE THE FOUR-BLOCK
+STRICT.**  Singularity would force the fourth atom's leverage to equal one,
+contradicting all-heaviness. -/
+theorem posDef_fourBlock_of_threeDominators_of_primitiveTie
+    (D : WeightedDesign 6 3) (htie : IsTie D)
+    (hprimitive : IsPrimitiveDesign D)
+    {a b c outside : Fin 6}
+    (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c)
+    (houtsideA : outside ≠ a) (houtsideB : outside ≠ b)
+    (houtsideC : outside ≠ c)
+    (hdomAB : Dominates D {a, b, outside})
+    (hdomAC : Dominates D {a, c, outside})
+    (hdomBC : Dominates D {b, c, outside}) :
+    (subsetSum D {a, b, c, outside} - 1).PosDef := by
+  by_contra hnot
+  have hdeg := outside_orthogonal_pair_of_threeDominators_of_fourBlock_not_posDef
+    D hab hac hbc houtsideA houtsideB houtsideC hdomAB hdomAC hdomBC hnot
+  have hheavy := allHeavy_of_isPrimitiveDesign_of_isTie_sixThree
+    D hprimitive htie
+  nlinarith [hheavy outside, hdeg.2.2]
 
 /-- **TWO DISTINCT THREE-TIGHT FOUR-BLOCKS CANNOT BOTH BE SINGULAR.** -/
 theorem posDef_fourBlock_or_posDef_fourBlock_of_two_threeDominators
@@ -579,7 +609,7 @@ theorem posDef_fourBlock_or_posDef_fourBlock_of_two_threeDominators
     intro ratio
     exact hprimitive a b ratio hab
   obtain ⟨scale, hscale⟩ := exists_smul_of_orthogonal_to_independent_normals
-    haNe hnotParallel hOneNe horthOne.1 horthOne.2 horthTwo.1 horthTwo.2
+    haNe hnotParallel hOneNe horthOne.1 horthOne.2.1 horthTwo.1 horthTwo.2.1
   exact hprimitive outsideOne outsideTwo scale hOneTwo hscale
 
 /-- A positive three-tight four-block whose missing removal is the negative
@@ -642,6 +672,27 @@ theorem exists_aboveShell_of_dependentTriangle_threeFan_block
   exact exists_compl_invReading_gt_one_of_partialShell
     D block hcard (by simpa only [block] using hgap) hdMem heraseZero hnegativeErase
 
+/-- At a primitive tie the positive four-block hypothesis of the preceding
+partial-shell theorem is automatic from the three dominating erasures. -/
+theorem exists_aboveShell_of_negativeTriangle_threeDominators_of_primitiveTie
+    (D : WeightedDesign 6 3) (htie : IsTie D)
+    (hprimitive : IsPrimitiveDesign D)
+    {a b c distinguished : Fin 6}
+    (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c)
+    (hdA : distinguished ≠ a) (hdB : distinguished ≠ b)
+    (hdC : distinguished ≠ c)
+    (hnegative : (subsetSum D {a, b, c} - 1).det < 0)
+    (hdomAB : Dominates D {a, b, distinguished})
+    (hdomAC : Dominates D {a, c, distinguished})
+    (hdomBC : Dominates D {b, c, distinguished}) :
+    ∃ outside ∈ ({a, b, c, distinguished} : Finset (Fin 6))ᶜ,
+      1 < D.atom outside ⬝ᵥ
+        ((subsetSum D {a, b, c, distinguished} - 1)⁻¹ *ᵥ D.atom outside) := by
+  have hgap := posDef_fourBlock_of_threeDominators_of_primitiveTie
+    D htie hprimitive hab hac hbc hdA hdB hdC hdomAB hdomAC hdomBC
+  exact exists_aboveShell_of_dependentTriangle_threeFan_block
+    D htie hab hac hbc hdA hdB hdC hnegative hdomAB hdomAC hdomBC hgap
+
 /-- **THE DEPENDENT POSITIVE TRIANGLE PRODUCES A PARTIAL-SHELL ESCAPE.** -/
 theorem exists_partialShellEscape_of_dependentPositiveTriangle
     (D : WeightedDesign 6 3) (htie : IsTie D)
@@ -654,6 +705,7 @@ theorem exists_partialShellEscape_of_dependentPositiveTriangle
         ∧ Dominates D {b, c, outside}) :
     ∃ distinguished outside : Fin 6,
       distinguished ≠ a ∧ distinguished ≠ b ∧ distinguished ≠ c
+        ∧ (subsetSum D {a, b, c} - 1).det < 0
         ∧ (subsetSum D {a, b, c, distinguished} - 1).PosDef
         ∧ outside ∈ ({a, b, c, distinguished} : Finset (Fin 6))ᶜ
         ∧ 1 < D.atom outside ⬝ᵥ
@@ -682,13 +734,13 @@ theorem exists_partialShellEscape_of_dependentPositiveTriangle
         D htie hab hac hbc hOneNot.1 hOneNot.2.1 hOneNot.2.2
           hnegative hfanOne.1 hfanOne.2.1 hfanOne.2.2 hgap
     exact ⟨outsideOne, outside, hOneNot.1, hOneNot.2.1, hOneNot.2.2,
-      hgap, houtside, habove⟩
+      hnegative, hgap, houtside, habove⟩
   · obtain ⟨outside, houtside, habove⟩ :=
       exists_aboveShell_of_dependentTriangle_threeFan_block
         D htie hab hac hbc hTwoNot.1 hTwoNot.2.1 hTwoNot.2.2
           hnegative hfanTwo.1 hfanTwo.2.1 hfanTwo.2.2 hgap
     exact ⟨outsideTwo, outside, hTwoNot.1, hTwoNot.2.1, hTwoNot.2.2,
-      hgap, houtside, habove⟩
+      hnegative, hgap, houtside, habove⟩
 
 /-- **A POSITIVE TRIANGLE HAS AN ENEMY, IS ITSELF A CIRCUIT, OR CARRIES THE
 `K4` CIRCUIT INCIDENCE.** -/
@@ -889,6 +941,7 @@ theorem positivePairTriangle_enemy_or_partialShell_or_kFourIncidence
         ∧ (subsetSum D {first, second, enemy} - 1).det < 0)
       ∨ (∃ distinguished outside : Fin 6,
         distinguished ≠ a ∧ distinguished ≠ b ∧ distinguished ≠ c
+          ∧ (subsetSum D {a, b, c} - 1).det < 0
           ∧ (subsetSum D {a, b, c, distinguished} - 1).PosDef
           ∧ outside ∈ ({a, b, c, distinguished} : Finset (Fin 6))ᶜ
           ∧ 1 < D.atom outside ⬝ᵥ
@@ -927,5 +980,234 @@ theorem positivePairTriangle_enemy_or_partialShell_or_kFourIncidence
     exact exists_partialShellEscape_of_dependentPositiveTriangle
       D htie hprimitive hab hac hbc hdependent.2.1 hdependent.2.2
   · exact Or.inr (Or.inr hkFour)
+
+/-- **THE EXACT-ONE-CROSS BOWTIE PRODUCES A PARTIAL-SHELL ESCAPE.**  Thus the
+two-disjoint-edge horn of the positive graph has no new geometric residual:
+after excluding an independent enemy it feeds the same partial-shell witness
+as the dependent positive-triangle horn. -/
+theorem exists_partialShellEscape_of_twoCircuitFans
+    (D : WeightedDesign 6 3) (htie : IsTie D)
+    (hprimitive : IsPrimitiveDesign D)
+    {a b c d circuitAB circuitCD : Fin 6}
+    (hab : a ≠ b) (hcd : c ≠ d) (hac : a ≠ c) (had : a ≠ d)
+    (hbc : b ≠ c) (hbd : b ≠ d)
+    (hminorAB : 0 < pairGapMinor (D.atom a) (D.atom b))
+    (hbrAB : tripleBracket (D.atom a) (D.atom b) (D.atom circuitAB) = 0)
+    (hnegAB : (subsetSum D {a, b, circuitAB} - 1).det < 0)
+    (hfanAB : ∀ other : Fin 6, other ≠ a → other ≠ b → other ≠ circuitAB →
+      tripleBracket (D.atom a) (D.atom b) (D.atom other) ≠ 0
+        ∧ Dominates D {a, b, other})
+    (hbrCD : tripleBracket (D.atom c) (D.atom d) (D.atom circuitCD) = 0)
+    (hnegCD : (subsetSum D {c, d, circuitCD} - 1).det < 0)
+    (hfanCD : ∀ other : Fin 6, other ≠ c → other ≠ d → other ≠ circuitCD →
+      tripleBracket (D.atom c) (D.atom d) (D.atom other) ≠ 0
+        ∧ Dominates D {c, d, other}) :
+    ∃ first second third distinguished outside : Fin 6,
+      first ≠ second ∧ first ≠ third ∧ second ≠ third
+        ∧ distinguished ≠ first ∧ distinguished ≠ second
+        ∧ distinguished ≠ third
+        ∧ (subsetSum D {first, second, third} - 1).det < 0
+        ∧ (subsetSum D {first, second, third, distinguished} - 1).PosDef
+        ∧ outside ∈ ({first, second, third, distinguished} : Finset (Fin 6))ᶜ
+        ∧ 1 < D.atom outside ⬝ᵥ
+          ((subsetSum D {first, second, third, distinguished} - 1)⁻¹
+            *ᵥ D.atom outside) := by
+  have hcross := matchingCircuits_exactly_one_cross D htie hprimitive
+    hab hcd hac had hbc hbd hminorAB hbrAB hbrCD hfanAB hfanCD
+  rcases hcross with ⟨hABcross, hCDnot⟩ | ⟨hABnot, hCDcross⟩
+  · have hCDa : circuitCD ≠ a := fun heq => hCDnot (Or.inl heq)
+    have hCDb : circuitCD ≠ b := fun heq => hCDnot (Or.inr heq)
+    rcases hABcross with hABc | hABd
+    · have hnegative : (subsetSum D {a, b, c} - 1).det < 0 := by
+        rwa [hABc] at hnegAB
+      have hdomABD := (hfanAB d (Ne.symm had) (Ne.symm hbd) (by
+        rw [hABc]; exact Ne.symm hcd)).2
+      have hrawACD := (hfanCD a hac had (Ne.symm hCDa)).2
+      have hdomACD : Dominates D {a, c, d} := by
+        have hset : ({a, c, d} : Finset (Fin 6)) = {c, d, a} := by
+          ext item
+          simp only [Finset.mem_insert, Finset.mem_singleton]
+          aesop
+        rw [hset]
+        exact hrawACD
+      have hrawBCD := (hfanCD b hbc hbd (Ne.symm hCDb)).2
+      have hdomBCD : Dominates D {b, c, d} := by
+        have hset : ({b, c, d} : Finset (Fin 6)) = {c, d, b} := by
+          ext item
+          simp only [Finset.mem_insert, Finset.mem_singleton]
+          aesop
+        rw [hset]
+        exact hrawBCD
+      have hgap := posDef_fourBlock_of_threeDominators_of_primitiveTie
+        D htie hprimitive hab hac hbc (Ne.symm had) (Ne.symm hbd) (Ne.symm hcd)
+          hdomABD hdomACD hdomBCD
+      obtain ⟨outside, houtside, habove⟩ :=
+        exists_aboveShell_of_negativeTriangle_threeDominators_of_primitiveTie
+          D htie hprimitive hab hac hbc (Ne.symm had) (Ne.symm hbd) (Ne.symm hcd)
+            hnegative hdomABD hdomACD hdomBCD
+      exact ⟨a, b, c, d, outside, hab, hac, hbc,
+        Ne.symm had, Ne.symm hbd, Ne.symm hcd, hnegative, hgap, houtside, habove⟩
+    · have hnegative : (subsetSum D {a, b, d} - 1).det < 0 := by
+        rwa [hABd] at hnegAB
+      have hdomABC := (hfanAB c (Ne.symm hac) (Ne.symm hbc) (by
+        rw [hABd]; exact hcd)).2
+      have hrawADC := (hfanCD a hac had (Ne.symm hCDa)).2
+      have hdomADC : Dominates D {a, d, c} := by
+        have hset : ({a, d, c} : Finset (Fin 6)) = {c, d, a} := by
+          ext item
+          simp only [Finset.mem_insert, Finset.mem_singleton]
+          aesop
+        rw [hset]
+        exact hrawADC
+      have hrawBDC := (hfanCD b hbc hbd (Ne.symm hCDb)).2
+      have hdomBDC : Dominates D {b, d, c} := by
+        have hset : ({b, d, c} : Finset (Fin 6)) = {c, d, b} := by
+          ext item
+          simp only [Finset.mem_insert, Finset.mem_singleton]
+          aesop
+        rw [hset]
+        exact hrawBDC
+      have hgap := posDef_fourBlock_of_threeDominators_of_primitiveTie
+        D htie hprimitive hab had hbd (Ne.symm hac) (Ne.symm hbc) hcd
+          hdomABC hdomADC hdomBDC
+      obtain ⟨outside, houtside, habove⟩ :=
+        exists_aboveShell_of_negativeTriangle_threeDominators_of_primitiveTie
+          D htie hprimitive hab had hbd (Ne.symm hac) (Ne.symm hbc)
+            hcd hnegative hdomABC hdomADC hdomBDC
+      exact ⟨a, b, d, c, outside, hab, had, hbd,
+        Ne.symm hac, Ne.symm hbc, hcd,
+        hnegative, hgap, houtside, habove⟩
+  · have hABc : circuitAB ≠ c := fun heq => hABnot (Or.inl heq)
+    have hABd : circuitAB ≠ d := fun heq => hABnot (Or.inr heq)
+    rcases hCDcross with hCDa | hCDb
+    · have hnegative : (subsetSum D {c, d, a} - 1).det < 0 := by
+        rwa [hCDa] at hnegCD
+      have hdomCDB := (hfanCD b hbc hbd (by
+        rw [hCDa]; exact Ne.symm hab)).2
+      have hrawCAB := (hfanAB c (Ne.symm hac) (Ne.symm hbc) (Ne.symm hABc)).2
+      have hdomCAB : Dominates D {c, a, b} := by
+        have hset : ({c, a, b} : Finset (Fin 6)) = {a, b, c} := by
+          ext item
+          simp only [Finset.mem_insert, Finset.mem_singleton]
+          aesop
+        rw [hset]
+        exact hrawCAB
+      have hrawDAB := (hfanAB d (Ne.symm had) (Ne.symm hbd) (Ne.symm hABd)).2
+      have hdomDAB : Dominates D {d, a, b} := by
+        have hset : ({d, a, b} : Finset (Fin 6)) = {a, b, d} := by
+          ext item
+          simp only [Finset.mem_insert, Finset.mem_singleton]
+          aesop
+        rw [hset]
+        exact hrawDAB
+      have hgap := posDef_fourBlock_of_threeDominators_of_primitiveTie
+        D htie hprimitive hcd (Ne.symm hac) (Ne.symm had)
+          hbc hbd (Ne.symm hab) hdomCDB hdomCAB hdomDAB
+      obtain ⟨outside, houtside, habove⟩ :=
+        exists_aboveShell_of_negativeTriangle_threeDominators_of_primitiveTie
+          D htie hprimitive hcd (Ne.symm hac) (Ne.symm had)
+            hbc hbd (Ne.symm hab) hnegative hdomCDB hdomCAB hdomDAB
+      exact ⟨c, d, a, b, outside, hcd, Ne.symm hac, Ne.symm had,
+        hbc, hbd, Ne.symm hab, hnegative, hgap, houtside, habove⟩
+    · have hnegative : (subsetSum D {c, d, b} - 1).det < 0 := by
+        rwa [hCDb] at hnegCD
+      have hdomCDA := (hfanCD a hac had (by
+        rw [hCDb]; exact hab)).2
+      have hrawCBA := (hfanAB c (Ne.symm hac) (Ne.symm hbc) (Ne.symm hABc)).2
+      have hdomCBA : Dominates D {c, b, a} := by
+        have hset : ({c, b, a} : Finset (Fin 6)) = {a, b, c} := by
+          ext item
+          simp only [Finset.mem_insert, Finset.mem_singleton]
+          aesop
+        rw [hset]
+        exact hrawCBA
+      have hrawDBA := (hfanAB d (Ne.symm had) (Ne.symm hbd) (Ne.symm hABd)).2
+      have hdomDBA : Dominates D {d, b, a} := by
+        have hset : ({d, b, a} : Finset (Fin 6)) = {a, b, d} := by
+          ext item
+          simp only [Finset.mem_insert, Finset.mem_singleton]
+          aesop
+        rw [hset]
+        exact hrawDBA
+      have hgap := posDef_fourBlock_of_threeDominators_of_primitiveTie
+        D htie hprimitive hcd (Ne.symm hbc) (Ne.symm hbd)
+          hac had hab hdomCDA hdomCBA hdomDBA
+      obtain ⟨outside, houtside, habove⟩ :=
+        exists_aboveShell_of_negativeTriangle_threeDominators_of_primitiveTie
+          D htie hprimitive hcd (Ne.symm hbc) (Ne.symm hbd)
+            hac had hab hnegative hdomCDA hdomCBA hdomDBA
+      exact ⟨c, d, b, a, outside, hcd, Ne.symm hbc, Ne.symm hbd,
+        hac, had, hab, hnegative, hgap, houtside, habove⟩
+
+/-- **THE GLOBAL PRIMITIVE-TIE ATLAS HAS THREE BRANCHES.**  The entire
+positive-pair graph analysis is consumed: every primitive tie has an
+independent enemy, an explicit partial-shell escape, or the exact `K4`
+circuit incidence. -/
+theorem primitiveTie_enemy_or_partialShell_or_kFourIncidence
+    (D : WeightedDesign 6 3) (htie : IsTie D)
+    (hprimitive : IsPrimitiveDesign D) :
+    (∃ first second enemy : Fin 6, first ≠ second
+        ∧ 0 < pairGapMinor (D.atom first) (D.atom second)
+        ∧ enemy ≠ first ∧ enemy ≠ second
+        ∧ tripleBracket (D.atom first) (D.atom second) (D.atom enemy) ≠ 0
+        ∧ (subsetSum D {first, second, enemy} - 1).det < 0)
+      ∨ (∃ first second third distinguished outside : Fin 6,
+        first ≠ second ∧ first ≠ third ∧ second ≠ third
+          ∧ distinguished ≠ first ∧ distinguished ≠ second
+          ∧ distinguished ≠ third
+          ∧ (subsetSum D {first, second, third} - 1).det < 0
+          ∧ (subsetSum D {first, second, third, distinguished} - 1).PosDef
+          ∧ outside ∈ ({first, second, third, distinguished} : Finset (Fin 6))ᶜ
+          ∧ 1 < D.atom outside ⬝ᵥ
+            ((subsetSum D {first, second, third, distinguished} - 1)⁻¹
+              *ᵥ D.atom outside))
+      ∨ ∃ a b c circuitAB circuitAC circuitBC : Fin 6,
+        circuitAB ≠ a ∧ circuitAB ≠ b ∧ circuitAB ≠ c
+          ∧ circuitAC ≠ a ∧ circuitAC ≠ b ∧ circuitAC ≠ c
+          ∧ circuitBC ≠ a ∧ circuitBC ≠ b ∧ circuitBC ≠ c
+          ∧ circuitAB ≠ circuitAC ∧ circuitAB ≠ circuitBC
+          ∧ circuitAC ≠ circuitBC
+          ∧ ({a, b, c} : Finset (Fin 6))ᶜ
+              = {circuitAB, circuitAC, circuitBC}
+          ∧ tripleBracket (D.atom a) (D.atom b) (D.atom circuitAB) = 0
+          ∧ (subsetSum D {a, b, circuitAB} - 1).det < 0
+          ∧ tripleBracket (D.atom a) (D.atom c) (D.atom circuitAC) = 0
+          ∧ (subsetSum D {a, c, circuitAC} - 1).det < 0
+          ∧ tripleBracket (D.atom b) (D.atom c) (D.atom circuitBC) = 0
+          ∧ (subsetSum D {b, c, circuitBC} - 1).det < 0
+          ∧ tripleBracket (D.atom a) (D.atom b) (D.atom c) ≠ 0
+          ∧ Dominates D {a, b, c}
+          ∧ (∀ other : Fin 6, other ≠ a → other ≠ b → other ≠ circuitAB →
+              tripleBracket (D.atom a) (D.atom b) (D.atom other) ≠ 0
+                ∧ Dominates D {a, b, other})
+          ∧ (∀ other : Fin 6, other ≠ a → other ≠ c → other ≠ circuitAC →
+              tripleBracket (D.atom a) (D.atom c) (D.atom other) ≠ 0
+                ∧ Dominates D {a, c, other})
+          ∧ (∀ other : Fin 6, other ≠ b → other ≠ c → other ≠ circuitBC →
+              tripleBracket (D.atom b) (D.atom c) (D.atom other) ≠ 0
+                ∧ Dominates D {b, c, other}) := by
+  rcases primitiveTie_enemy_or_twoCircuitFans_or_positiveTriangle
+    D htie hprimitive with henemy | hfans | htriangle
+  · exact Or.inl henemy
+  · obtain ⟨a, b, c, d, circuitAB, circuitCD,
+      hab, hcd, hac, had, hbc, hbd, hminorAB, _hminorCD,
+      hABa, hABb, hbrAB, hnegAB, hfanAB,
+      hCDc, hCDd, hbrCD, hnegCD, hfanCD, _hcross⟩ := hfans
+    right
+    left
+    exact exists_partialShellEscape_of_twoCircuitFans
+      D htie hprimitive hab hcd hac had hbc hbd hminorAB
+        hbrAB hnegAB hfanAB hbrCD hnegCD hfanCD
+  · obtain ⟨a, b, c, hab, hac, hbc, hminorAB, hminorAC, hminorBC⟩ := htriangle
+    rcases positivePairTriangle_enemy_or_partialShell_or_kFourIncidence
+      D htie hprimitive hab hac hbc hminorAB hminorAC hminorBC with
+        henemy | hpartial | hkFour
+    · exact Or.inl henemy
+    · obtain ⟨distinguished, outside, hdA, hdB, hdC,
+        hnegative, hgap, houtside, habove⟩ := hpartial
+      exact Or.inr (Or.inl ⟨a, b, c, distinguished, outside,
+        hab, hac, hbc, hdA, hdB, hdC,
+        hnegative, hgap, houtside, habove⟩)
+    · exact Or.inr (Or.inr ⟨a, b, c, hkFour⟩)
 
 end Gtz
