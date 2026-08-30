@@ -6249,6 +6249,43 @@ branch still needs semantic normalization into the exact twin or symmetric
 small tube.  The independent-enemy coexistence and global pair family remain
 open; `GtzWeighted 6 3` is not yet proved.
 
+## 2026-08-30 (one-hundred-sixth entry): one prescribed weak exchange still does not kill the partial shell
+
+- [K] Extended `Gtz/Wave/PartialShellExchangeRefutation.lean`, full gate
+  green at 10,541 jobs; all ten new pins have exactly
+  `[propext, Classical.choice, Quot.sound]`.
+- The exact outside vector is
+
+      z = (sqrt(3)/2, -1/2, sqrt(6)),     |z|^2 = 7,
+
+  against the planar trine plus heavy normal block of entry 99.
+- `partialShellWeak_fixedExchange_eq_rankOne`: the exchange removing block
+  atoms `2,3` is exactly the rank-one atom matrix of
+
+      (sqrt(6)/2, -sqrt(2)/2, sqrt(3)).
+
+  Hence `partialShellWeak_fixedExchange_posSemidef` and
+  `partialShellWeak_fixedExchange_det_zero` prove that the prescribed fan
+  exchange is genuinely weak PSD and singular.
+- `partialShellWeak_otherExchange_det_neg`: every other distinct removal pair
+  has negative determinant.  Up to order, the five values are exactly
+  `-5/4,-2,-9/4,-2,-9/4`; therefore no other exchange is positive definite.
+- `partialShellWeakOutside_not_parallel` proves that `z` is parallel to none
+  of the four block directions.
+- `partialShell_oneWeakExchange_selector_counterexample` packages the
+  positive block, heavy/nonparallel outside vector, one prescribed weak
+  exchange, and refusal of all five alternatives.
+
+**KERNEL CLOSED DOOR.**  Even the actual one-outside fan condition does not
+kill a partial shell.  A valid proof must consume BOTH complementary atoms
+simultaneously and the exact weighted Parseval balance between their centered
+inverse readings.  Entry 105's hand-derived control is superseded by this
+kernel fixture.
+
+Next action: derive the joint two-outside constraint; no one-outside selector
+is worth pursuing.  The `K4` normalization, independent-enemy coexistence,
+and global pair family remain open; `GtzWeighted 6 3` is not yet proved.
+
 ## 2026-08-30 (ninety-seventh entry): the Klein-symmetric family is a kernel design with eight exact orbit criteria
 
 - [K] `Gtz/Wave/SymmetricCollapseFamily.lean`, gate green at 10,535 jobs,

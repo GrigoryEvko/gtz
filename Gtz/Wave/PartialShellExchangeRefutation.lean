@@ -188,4 +188,173 @@ theorem partialShell_free_exchange_selector_counterexample :
   · exact partialShellCounter_atom_one_unit
   · exact partialShellCounter_atom_two_unit
 
+/-! ## A fixed weak exchange still does not rescue the selector -/
+
+/-- The outside vector that makes the `{2,3}` exchange weak and singular. -/
+noncomputable def partialShellWeakOutside : Fin 3 → ℝ :=
+  ![Real.sqrt 3 / 2, -(1 / 2), Real.sqrt 6]
+
+/-- The rank-one vector of that weak exchange matrix. -/
+noncomputable def partialShellWeakRankOne : Fin 3 → ℝ :=
+  ![Real.sqrt 6 / 2, -(Real.sqrt 2 / 2), Real.sqrt 3]
+
+theorem partialShellCounter_sq2 : Real.sqrt 2 ^ 2 = 2 :=
+  Real.sq_sqrt (by norm_num)
+
+theorem partialShellCounter_sq6 : Real.sqrt 6 ^ 2 = 6 :=
+  Real.sq_sqrt (by norm_num)
+
+theorem partialShellCounter_sqrt2_mul_sqrt3 :
+    Real.sqrt 2 * Real.sqrt 3 = Real.sqrt 6 := by
+  rw [← Real.sqrt_mul (by norm_num : (0 : ℝ) ≤ 2)]
+  norm_num
+
+theorem partialShellCounter_sqrt6_mul_sqrt2 :
+    Real.sqrt 6 * Real.sqrt 2 = 2 * Real.sqrt 3 := by
+  calc
+    Real.sqrt 6 * Real.sqrt 2
+        = (Real.sqrt 3 * Real.sqrt 2) * Real.sqrt 2 := by
+            rw [← Real.sqrt_mul (by norm_num : (0 : ℝ) ≤ 3)]
+            norm_num
+    _ = Real.sqrt 3 * (Real.sqrt 2 ^ 2) := by ring
+    _ = 2 * Real.sqrt 3 := by rw [partialShellCounter_sq2]; ring
+
+theorem partialShellCounter_sqrt6_mul_sqrt3 :
+    Real.sqrt 6 * Real.sqrt 3 = 3 * Real.sqrt 2 := by
+  calc
+    Real.sqrt 6 * Real.sqrt 3
+        = (Real.sqrt 2 * Real.sqrt 3) * Real.sqrt 3 := by
+            rw [partialShellCounter_sqrt2_mul_sqrt3]
+    _ = Real.sqrt 2 * (Real.sqrt 3 ^ 2) := by ring
+    _ = 3 * Real.sqrt 2 := by rw [partialShellCounter_sq3]; ring
+
+theorem partialShellWeakOutside_heavy :
+    partialShellWeakOutside ⬝ᵥ partialShellWeakOutside = 7 := by
+  have hs3 := partialShellCounter_sq3
+  have hs6 := partialShellCounter_sq6
+  simp only [partialShellWeakOutside, dotProduct, Fin.sum_univ_three,
+    Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
+    Matrix.cons_val_two, Matrix.tail_cons]
+  nlinarith
+
+/-- The prescribed exchange is exactly rank one, hence PSD singular. -/
+theorem partialShellWeak_fixedExchange_eq_rankOne :
+    (1 : Matrix (Fin 3) (Fin 3) ℝ) + atomMatrix partialShellWeakOutside
+        - atomMatrix (partialShellCounterAtom 2)
+        - atomMatrix (partialShellCounterAtom 3)
+      = atomMatrix partialShellWeakRankOne := by
+  have hs2 := partialShellCounter_sq2
+  have hs3 := partialShellCounter_sq3
+  have hs6 := partialShellCounter_sq6
+  have h23 := partialShellCounter_sqrt2_mul_sqrt3
+  have h62 := partialShellCounter_sqrt6_mul_sqrt2
+  have h63 := partialShellCounter_sqrt6_mul_sqrt3
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp only [partialShellWeakOutside, partialShellWeakRankOne,
+      partialShellCounterAtom, atomMatrix, Matrix.vecMulVec_apply,
+      Matrix.add_apply, Matrix.sub_apply, Matrix.one_fin_three, Matrix.of_apply,
+      Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
+      Matrix.cons_val_two, Matrix.cons_val_three, Matrix.tail_cons,
+      Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk] <;>
+    ring_nf at * <;>
+    nlinarith
+
+theorem partialShellWeak_fixedExchange_posSemidef :
+    ((1 : Matrix (Fin 3) (Fin 3) ℝ) + atomMatrix partialShellWeakOutside
+        - atomMatrix (partialShellCounterAtom 2)
+        - atomMatrix (partialShellCounterAtom 3)).PosSemidef := by
+  rw [partialShellWeak_fixedExchange_eq_rankOne]
+  exact posSemidef_atomMatrix partialShellWeakRankOne
+
+theorem partialShellWeak_fixedExchange_det_zero :
+    ((1 : Matrix (Fin 3) (Fin 3) ℝ) + atomMatrix partialShellWeakOutside
+        - atomMatrix (partialShellCounterAtom 2)
+        - atomMatrix (partialShellCounterAtom 3)).det = 0 := by
+  rw [partialShellWeak_fixedExchange_eq_rankOne, Matrix.det_fin_three]
+  simp [partialShellWeakRankOne, atomMatrix]
+  ring
+
+/-- Every other distinct two-for-one exchange has negative determinant. -/
+theorem partialShellWeak_otherExchange_det_neg
+    (first second : Fin 4) (hne : first ≠ second)
+    (hfixed : ({first, second} : Finset (Fin 4)) ≠ {2, 3}) :
+    ((1 : Matrix (Fin 3) (Fin 3) ℝ) + atomMatrix partialShellWeakOutside
+      - atomMatrix (partialShellCounterAtom first)
+      - atomMatrix (partialShellCounterAtom second)).det < 0 := by
+  have hs2 := partialShellCounter_sq2
+  have hs3 := partialShellCounter_sq3
+  have hs6 := partialShellCounter_sq6
+  have h23 := partialShellCounter_sqrt2_mul_sqrt3
+  have h62 := partialShellCounter_sqrt6_mul_sqrt2
+  have h63 := partialShellCounter_sqrt6_mul_sqrt3
+  fin_cases first <;> fin_cases second
+  all_goals norm_num at hne
+  all_goals try { exfalso; apply hfixed; decide }
+  all_goals simp only [partialShellWeakOutside, partialShellCounterAtom,
+    atomMatrix, Matrix.vecMulVec_apply, Matrix.add_apply, Matrix.sub_apply,
+    Matrix.one_fin_three, Matrix.of_apply, Matrix.cons_val_zero,
+    Matrix.cons_val_one, Matrix.head_cons, Matrix.cons_val_two,
+    Matrix.cons_val_three, Matrix.tail_cons, Matrix.det_fin_three,
+    Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk]
+  all_goals ring_nf at *
+  all_goals nlinarith [partialShellCounter_sq2, partialShellCounter_sq3,
+    partialShellCounter_sq6, partialShellCounter_sqrt2_mul_sqrt3,
+    partialShellCounter_sqrt6_mul_sqrt2,
+    partialShellCounter_sqrt6_mul_sqrt3]
+
+theorem partialShellWeak_otherExchange_not_posDef
+    (first second : Fin 4) (hne : first ≠ second)
+    (hfixed : ({first, second} : Finset (Fin 4)) ≠ {2, 3}) :
+    ¬ ((1 : Matrix (Fin 3) (Fin 3) ℝ) + atomMatrix partialShellWeakOutside
+      - atomMatrix (partialShellCounterAtom first)
+      - atomMatrix (partialShellCounterAtom second)).PosDef := by
+  intro hpos
+  nlinarith [hpos.det_pos,
+    partialShellWeak_otherExchange_det_neg first second hne hfixed]
+
+theorem partialShellWeakOutside_not_parallel (index : Fin 4) (ratio : ℝ) :
+    partialShellWeakOutside ≠ ratio • partialShellCounterAtom index := by
+  intro hparallel
+  have hzero := congrFun hparallel 0
+  have hone := congrFun hparallel 1
+  have htwo := congrFun hparallel 2
+  have hsqrt6 : 0 < Real.sqrt 6 := Real.sqrt_pos.2 (by norm_num)
+  clear hparallel
+  fin_cases index
+  all_goals norm_num [partialShellWeakOutside, partialShellCounterAtom,
+    Pi.smul_apply, smul_eq_mul, Matrix.cons_val_zero, Matrix.cons_val_one,
+    Matrix.head_cons, Matrix.cons_val_two, Matrix.cons_val_three,
+    Matrix.tail_cons] at hzero
+  all_goals norm_num [partialShellWeakOutside, partialShellCounterAtom,
+    Pi.smul_apply, smul_eq_mul, Matrix.cons_val_zero, Matrix.cons_val_one,
+    Matrix.head_cons, Matrix.cons_val_two, Matrix.cons_val_three,
+    Matrix.tail_cons] at hone
+  all_goals norm_num [partialShellWeakOutside, partialShellCounterAtom,
+    Pi.smul_apply, smul_eq_mul, Matrix.cons_val_zero, Matrix.cons_val_one,
+    Matrix.head_cons, Matrix.cons_val_two, Matrix.cons_val_three,
+    Matrix.tail_cons] at htwo
+
+/-- **EXACT COUNTERPACKAGE WITH ONE PRESCRIBED WEAK EXCHANGE.** -/
+theorem partialShell_oneWeakExchange_selector_counterexample :
+    ((∑ index, atomMatrix (partialShellCounterAtom index)) - 1).PosDef
+      ∧ partialShellWeakOutside ⬝ᵥ partialShellWeakOutside = 7
+      ∧ (∀ (index : Fin 4) (ratio : ℝ),
+          partialShellWeakOutside ≠ ratio • partialShellCounterAtom index)
+      ∧ ((1 : Matrix (Fin 3) (Fin 3) ℝ) + atomMatrix partialShellWeakOutside
+          - atomMatrix (partialShellCounterAtom 2)
+          - atomMatrix (partialShellCounterAtom 3)).PosSemidef
+      ∧ ((1 : Matrix (Fin 3) (Fin 3) ℝ) + atomMatrix partialShellWeakOutside
+          - atomMatrix (partialShellCounterAtom 2)
+          - atomMatrix (partialShellCounterAtom 3)).det = 0
+      ∧ ∀ first second : Fin 4, first ≠ second →
+        ({first, second} : Finset (Fin 4)) ≠ {2, 3} →
+          ¬ ((1 : Matrix (Fin 3) (Fin 3) ℝ) + atomMatrix partialShellWeakOutside
+            - atomMatrix (partialShellCounterAtom first)
+            - atomMatrix (partialShellCounterAtom second)).PosDef := by
+  exact ⟨partialShellCounter_totalGap_posDef, partialShellWeakOutside_heavy,
+    partialShellWeakOutside_not_parallel, partialShellWeak_fixedExchange_posSemidef,
+    partialShellWeak_fixedExchange_det_zero,
+    partialShellWeak_otherExchange_not_posDef⟩
+
 end Gtz

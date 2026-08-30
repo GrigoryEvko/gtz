@@ -44751,6 +44751,16 @@ and the primitive tie package. -/
 #print axioms Gtz.partialShellCounterAtom_not_parallel
 #print axioms Gtz.partialShellCounter_outside_not_parallel
 #print axioms Gtz.partialShell_free_exchange_selector_counterexample
+#print axioms Gtz.partialShellWeakOutside
+#print axioms Gtz.partialShellWeakRankOne
+#print axioms Gtz.partialShellWeakOutside_heavy
+#print axioms Gtz.partialShellWeak_fixedExchange_eq_rankOne
+#print axioms Gtz.partialShellWeak_fixedExchange_posSemidef
+#print axioms Gtz.partialShellWeak_fixedExchange_det_zero
+#print axioms Gtz.partialShellWeak_otherExchange_det_neg
+#print axioms Gtz.partialShellWeak_otherExchange_not_posDef
+#print axioms Gtz.partialShellWeakOutside_not_parallel
+#print axioms Gtz.partialShell_oneWeakExchange_selector_counterexample
 
 -- Gtz/Wave/CollapseTwinPerturbation.lean: exact finite-leverage kill of the
 -- twin-symmetric perturbation of the common singular point.
