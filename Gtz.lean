@@ -7877,6 +7877,9 @@ import Gtz.Wave.FiveThreeSharpProjectionClassReadings
 -- Same-class member replacement and the full eight-entry cross-class square
 -- table of the primal five-three projection.
 import Gtz.Wave.FiveThreeSharpMemberProjection
+-- Exact co-root congruence between the primal chart gap and the sharp
+-- co-reading gap, with local-kernel transport to tight directions.
+import Gtz.Wave.FiveThreeSharpGapFactorization
 -- The circuit slice of the Klein-symmetric family: the exact `K4` incidence of the
 -- three-branch atlas, its chart relation, and its tie-freeness at light weights.
 import Gtz.Wave.SymmetricCollapseCircuitSlice

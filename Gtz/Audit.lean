@@ -1367,6 +1367,7 @@ import Gtz.Wave.FiveThreeSharpTotalGapClass
 import Gtz.Wave.FiveThreeSharpHatClassReadings
 import Gtz.Wave.FiveThreeSharpProjectionClassReadings
 import Gtz.Wave.FiveThreeSharpMemberProjection
+import Gtz.Wave.FiveThreeSharpGapFactorization
 import Gtz.Wave.InvariantBudgets
 import Gtz.Wave.KTwoCapSum
 import Gtz.Wave.BracketContractionTax
@@ -45044,3 +45045,9 @@ and the primitive tie package. -/
 #print axioms Gtz.scaled_sq_eq_of_coWeight_member_relation
 #print axioms Gtz.canonical_projection_memberReplacement_squares_of_sharp
 #print axioms Gtz.exists_projectionOfDesign_allClassCross_sq_of_sharp
+
+-- Factorization of the primal chart gap through sharp co-readings
+#print axioms Gtz.chartStationaryGap_eq_coRoot_mul_coPairingGap
+#print axioms Gtz.chartStationaryGap_mulVec_coRootDescale
+#print axioms Gtz.chartStationaryGap_mulVec_coRootDescale_eq_zero
+#print axioms Gtz.isChartTightDirection_coRootDescale_of_localKernel

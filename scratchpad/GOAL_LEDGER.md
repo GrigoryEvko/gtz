@@ -7364,3 +7364,50 @@ the PRIMAL chart: express the eight active null projectors from the tight-row
 equations, impose the five diagonal assembly equations and one dead moving
 row/column, then square the `(1,2)` or `(3,4)` commutator entry.  All chart
 coefficients needed by that elimination now have kernel square formulas.
+
+## 2026-08-30 (one-hundred-thirtieth entry): the primal gap is a co-root congruence of the sharp reading gap
+
+- [H, exact CAS] `five_three_dead_row_symbolic_factor.py` reconstructed the
+  first dead moving row in the LEAN class order `(0)(12)(34)`.  Each active
+  triple block factors as `diag(c) (1-R_T) diag(c)`, with `c_i^2=1-t_i`; an
+  adjugate column of `1-R_T` supplies an unnormalized null row.  Solving the
+  five diagonal assembly equations with the first moving row dead gives a
+  commutator independent of the remaining multiplier fiber.  After exact
+  reduction by
+
+      4 a^2 b^2 g^2 = a^2+b^2+g^2+1,
+      a^2=(1-t0)/(2t0),
+      b^2=(1-(t1+t2))/(2(t1+t2)),
+      g^2=(1-(t3+t4))/(2(t3+t4)),
+      sum t_i=1,
+
+  SymPy returns exactly
+
+      comm_01 = sqrt(t0) * t2 /
+        (5 sqrt(1-t1) sqrt(t1+t2) sqrt(1-t1-t2)),
+
+  and the squared residual against
+  `fiveThreeDeadRowCommSquare t0 t1 t2` is the zero polynomial.  This is an
+  exact symbolic confirmation, stronger than the prior 120-digit check, but
+  remains [H] until the elimination itself is replayed in Lean.
+- [K] `Gtz/Wave/FiveThreeSharpGapFactorization.lean`, full gate green at
+  10,563 jobs; all four new pins have exactly
+  `[propext, Classical.choice, Quot.sound]`.
+- `chartStationaryGap_eq_coRoot_mul_coPairingGap` proves at every label pair
+
+      M_D(i,j) = c_i c_j (delta_ij - coPairing_{D#}(i,j)).
+
+- `chartStationaryGap_mulVec_coRootDescale` packages the matrix action:
+  division by the positive co-roots conjugates the sharp co-reading gap into
+  the primal chart gap.
+- `chartStationaryGap_mulVec_coRootDescale_eq_zero` is the global-kernel
+  consumer; `isChartTightDirection_coRootDescale_of_localKernel` is the
+  load-bearing LOCAL version.  It assumes the co-reading equation only on the
+  selected triple and therefore preserves the permitted off-support leakage.
+
+**THE EIGENVECTOR DEBT IS REMOVED.**  The semantic calculation can now use
+explicit `3 x 3` adjugate null columns in the class-reading gap; normalization
+is the only remaining scalar, and multiplier rescaling absorbs it in the
+assembly.  Next exact target: land the eight class-reading adjugate rows and
+their local-kernel proofs, then replay the five-equation dead-face elimination
+in a pure scalar module and compose it with this factorization.
