@@ -7730,3 +7730,6 @@ import Gtz.Wave.FourBlockEqualityIncidence
 -- In the equality-selector graph, an isolated block label has zero projection
 -- defect and is therefore exactly parallel to the outside unit-shell atom.
 import Gtz.Wave.FourBlockEqualityPartition
+-- Transport the equality graph through the canonical non-unit orientation:
+-- two independent outside atoms must choose distinct circuit diagonals.
+import Gtz.Wave.FourBlockEqualityOriented

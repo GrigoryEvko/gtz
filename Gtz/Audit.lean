@@ -1776,6 +1776,7 @@ import Gtz.Wave.FourBlockOrientation
 import Gtz.Wave.PositiveKernelZMatrixRigidity
 import Gtz.Wave.FourBlockEqualityIncidence
 import Gtz.Wave.FourBlockEqualityPartition
+import Gtz.Wave.FourBlockEqualityOriented
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -44564,3 +44565,11 @@ and the primitive tie package. -/
 #print axioms Gtz.false_of_two_outside_same_pairPlanes
 #print axioms Gtz.two_unitOutsideDefects_distinct_pairPlanes
 #print axioms Gtz.partialDependency_eq_smul_outside_of_pairPlanes
+
+-- Gtz/Wave/FourBlockEqualityOriented.lean: the canonical orientation does
+-- not hide the equality geometry; the two outside atoms choose distinct cuts.
+#print axioms Gtz.eq_reading_smul_of_unitEnergy_general
+#print axioms Gtz.unitOutsideDefect_parallel_or_pairPlanes_general
+#print axioms Gtz.orientedFour_unitOutsideDefect_offDiag_nonpos_of_refusal
+#print axioms Gtz.orientedFour_parallel_or_pairPlanes_of_unitOutside_refusal
+#print axioms Gtz.two_unitOutside_refusals_distinct_pairPlanes

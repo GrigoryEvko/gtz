@@ -4576,3 +4576,52 @@ off-diagonal entries are nonpositive from the six exchange refusals, and
 transport the pair-plane brackets back through the nonzero scales.  Then use
 Parseval on the two explicit circuit diagonals.  The enemy/circuit branches,
 global pair target, and final theorem remain open.
+
+## 2026-08-30 (seventy-seventh entry): the actual oriented shell has six cases
+
+`Gtz/Wave/FourBlockEqualityOriented.lean`, full
+`lake build Gtz Gtz.Audit` green at 10,513 jobs.  All five pins show exactly
+`[propext, Classical.choice, Quot.sound]`.
+
+- [K] `eq_reading_smul_of_unitEnergy_general` removes the accidental unit-norm
+  hypothesis on the block vector in the isolated Cauchy equality.
+  `atom_eq_reading_smul_outside_of_isolated_unitOutsideDefect_general` and
+  `unitOutsideDefect_parallel_or_pairPlanes_general` consequently apply to
+  the non-unit canonical orientation.
+- [K] `orientedFour_unitOutside_exchangeScalar_eq`: the unit-shell exchange
+  scalar transforms by the square of the two nonzero orientation scales.
+- [K]
+  `orientedFour_unitOutsideDefect_offDiag_nonpos_of_refusal`: refusing all six
+  exchanges makes the selector defect of `orientedFour` a genuine Z-matrix.
+  This is the missing semantic bridge from matrix refusal to the equality
+  graph.
+- [K] `orientedFour_parallel_or_pairPlanes_of_unitOutside_refusal`: the
+  parallel/cut alternative transports back through the nonzero orientation
+  scales.  Its public statement mentions only the ORIGINAL unit block atoms,
+  the original outside atom, the positive block gap and the six scalar
+  refusals.
+- [K] `two_unitOutside_refusals_distinct_pairPlanes`: the public two-outside
+  capstone.  Under pair independence, two unit outside atoms which both refuse
+  all exchanges choose one of exactly six ordered DISTINCT circuit-diagonal
+  patterns.  Dependency coefficients and orientation scales are fully
+  eliminated from its interface.
+
+Lane audit verdict [K/M/H as appropriate]: the old three-stratum route is now
+wired and its compactness transcription exists, but it still asks for broad
+analytic residuals (`EscapeSliverEmpty`, minimiser positivity, generic and
+corner kills).  The active-count road still leaves the exact window `5..20`.
+The direct shared-private assembly still has four large crux predicates with
+no producers.  The present lane is therefore retained: it begins with an
+unconditional quantitative pair at EVERY primitive tie and has reduced one
+literal branch of its enemy/circuit/fan trichotomy to six finite algebraic
+patterns.  It should be combined with the spike/merge library at the boundary,
+not replaced by the older lanes.
+
+Next action: pull `two_unitOutside_refusals_distinct_pairPlanes` through the
+four-block congruence whitener to the actual design labels.  Congruence
+preserves bracket zero and pair independence; tie refusal supplies the twelve
+scalar hypotheses.  Then solve one canonical distinct-partition pattern with
+the Parseval weights and transport the other five by relabeling.  The measured
+escape (one block weight to zero and two simultaneous merges) is the required
+negative control.  The enemy/circuit branches, global pair target, and final
+theorem remain open.
