@@ -5913,6 +5913,50 @@ analytic work: kill the partial-shell above-one witness or splice the exact
 `K4` incidence to the singular/twin neighborhood.  The global pair family and
 independent-enemy coexistence remain open; `GtzWeighted 6 3` is not yet proved.
 
+## 2026-08-30 (ninety-ninth entry): the free partial-shell exchange selector is exactly false
+
+- [K] `Gtz/Wave/PartialShellExchangeRefutation.lean`, full gate green at
+  10,537 jobs; all fourteen pinned declarations have exactly
+  `[propext, Classical.choice, Quot.sound]`.
+- The exact block vectors are
+
+      u0 = (1,0,0),
+      u1 = (-1/2, sqrt(3)/2, 0),
+      u2 = (-1/2,-sqrt(3)/2, 0),
+      v  = (0,0,2),
+
+  with outside vector `y=(1,0,1)`.  The first three are unit, `|v|^2=4`,
+  `|y|^2=2`, and the total four-block gap is exactly
+  `diag(1/2,1/2,3)`.
+- `partialShellCounterAtom_not_parallel` and
+  `partialShellCounter_outside_not_parallel` prove that the four block
+  directions are pairwise nonparallel and the outside direction is parallel
+  to none of them.
+- `partialShellCounter_exchange_det_neg`: the six two-for-one exchange
+  determinants are, up to pair order,
+
+      -1/4, -1/4, -3, -1, -3/4, -3/4.
+
+  Hence `partialShellCounter_no_posDef_exchange` proves that no exchange is
+  positive definite.  `partialShell_free_exchange_selector_counterexample`
+  packages the complete inhabited refutation.
+
+**CLOSED DOOR.**  Three block atoms on the inverse unit shell, one block atom
+strictly above it, a positive total block, an outside atom strictly above it,
+and pairwise nonparallel directions do NOT force a strict exchange.  Thus the
+partial-shell witness of entry 98 cannot be killed by a free-geometric
+extension of `exists_posDef_exchange_of_fourBlock_inverseShell`.  Any valid
+kill must consume the weighted Parseval/tie balance (most plausibly the exact
+two-outside balance, a second four-block, or sharp-dual data), all absent from
+this counterpackage.
+
+Next action: do not extend the unit-shell selector.  Pursue either (i) the
+exact `K4` incidence to singular/twin splice, where finite perturbations are
+already killed, or (ii) the triangle-free two-disjoint-positive-edge circuit
+incidence; use the weighted partial-shell identity only when a second on-path
+constraint is available.  The global pair family and independent-enemy
+coexistence remain open; `GtzWeighted 6 3` is not yet proved.
+
 ## 2026-08-30 (ninety-seventh entry): the Klein-symmetric family is a kernel design with eight exact orbit criteria
 
 - [K] `Gtz/Wave/SymmetricCollapseFamily.lean`, gate green at 10,535 jobs,

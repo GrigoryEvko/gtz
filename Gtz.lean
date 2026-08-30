@@ -7787,6 +7787,9 @@ import Gtz.Wave.CircuitThreeFanIntrinsicCollar
 -- positive triangle therefore collapses to a dependent triangle or the
 -- complementary `K4` circuit-incidence skeleton.
 import Gtz.Wave.PositivePairCircuitIncidence
+-- Exact nonparallel counterpackage to the tempting free-geometric extension
+-- of the four-block inverse-shell exchange selector.
+import Gtz.Wave.PartialShellExchangeRefutation
 -- On the twin-symmetric singular slice, the three Parseval moment equations
 -- make the heavy-pair/ghost triple strict at every finite spike leverage.
 import Gtz.Wave.CollapseTwinPerturbation
@@ -7805,3 +7808,6 @@ import Gtz.Wave.CollapseSingularPoint
 -- The Klein-symmetric family at the singular point as genuine designs: the
 -- Sylvester criterion, the eight orbit gaps and their exact criteria.
 import Gtz.Wave.SymmetricCollapseFamily
+-- The corner-minor chain at the singular point: the exact certificate
+-- `scW` and the determinant residual of the local kill.
+import Gtz.Wave.SymmetricCollapseChain

@@ -1794,12 +1794,14 @@ import Gtz.Wave.CircuitThreeFanExcludedLabelBridge
 import Gtz.Wave.PrimitiveTieEnemyCircuitAtlas
 import Gtz.Wave.CircuitThreeFanIntrinsicCollar
 import Gtz.Wave.PositivePairCircuitIncidence
+import Gtz.Wave.PartialShellExchangeRefutation
 import Gtz.Wave.CollapseTwinPerturbation
 import Gtz.Wave.CollapseTwinRobustness
 import Gtz.Wave.CollapseTwinAtomDrift
 import Gtz.Wave.TwoSpikeCollapse
 import Gtz.Wave.CollapseSingularPoint
 import Gtz.Wave.SymmetricCollapseFamily
+import Gtz.Wave.SymmetricCollapseChain
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -44721,6 +44723,23 @@ and the primitive tie package. -/
 #print axioms Gtz.positivePairTriangle_enemy_or_dependent_or_kFourIncidence
 #print axioms Gtz.positivePairTriangle_enemy_or_partialShell_or_kFourIncidence
 
+-- Gtz/Wave/PartialShellExchangeRefutation.lean: exact nonparallel refutation
+-- of the free-geometric partial-shell exchange generalization.
+#print axioms Gtz.partialShellCounterAtom
+#print axioms Gtz.partialShellCounterOutside
+#print axioms Gtz.partialShellCounter_atom_zero_unit
+#print axioms Gtz.partialShellCounter_atom_one_unit
+#print axioms Gtz.partialShellCounter_atom_two_unit
+#print axioms Gtz.partialShellCounter_atom_three_heavy
+#print axioms Gtz.partialShellCounter_outside_heavy
+#print axioms Gtz.partialShellCounter_totalGap_eq
+#print axioms Gtz.partialShellCounter_totalGap_posDef
+#print axioms Gtz.partialShellCounter_exchange_det_neg
+#print axioms Gtz.partialShellCounter_no_posDef_exchange
+#print axioms Gtz.partialShellCounterAtom_not_parallel
+#print axioms Gtz.partialShellCounter_outside_not_parallel
+#print axioms Gtz.partialShell_free_exchange_selector_counterexample
+
 -- Gtz/Wave/CollapseTwinPerturbation.lean: exact finite-leverage kill of the
 -- twin-symmetric perturbation of the common singular point.
 #print axioms Gtz.collapseTwinHeavyW
@@ -44782,3 +44801,13 @@ and the primitive tie package. -/
 #print axioms Gtz.SymmetricCollapseData.gapWBE_posDef_iff
 #print axioms Gtz.SymmetricCollapseData.not_isTie_of_orbitStrict
 #print axioms Gtz.not_isTie_of_symmetricCollapseLocalKill
+
+-- The corner-minor chain at the singular point: exact identities, the empty chain, the bridges
+#print axioms Gtz.scW_eq
+#print axioms Gtz.scChain_empty
+#print axioms Gtz.SymmetricCollapseData.bridge_wgb
+#print axioms Gtz.SymmetricCollapseData.bridge_bfw
+#print axioms Gtz.SymmetricCollapseData.bridge_wba
+#print axioms Gtz.SymmetricCollapseData.cornerMinor_pos_of_blocks_fail
+#print axioms Gtz.SymmetricCollapseData.detWBA_nonpos_of_blocks_fail
+#print axioms Gtz.orbitStrict_of_inTube_of_detResidual
