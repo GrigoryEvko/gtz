@@ -7257,3 +7257,39 @@ division-free `FiveThreeSharpHatClassReadings` module: expose the diagonal and
 squared off-diagonal entries of `totalGapHat` at the three class
 representatives, clear the canonical determinant, and eliminate orientation
 signs before assembling the four dead-row commutator identities.
+
+## 2026-08-30 (one-hundred-twenty-seventh entry): the sharp hat has orientation-free class squares
+
+- [K] `Gtz/Wave/FiveThreeSharpHatClassReadings.lean`, full gate green at
+  10,560 jobs; all four new pins have exactly
+  `[propext, Classical.choice, Quot.sound]`.
+- `scale_mul_totalGapHat_of_scale_mul_reading_eq` is the general division-free
+  transport: a cleared inverse reading becomes the corresponding cleared
+  co-weighted hat entry by multiplying by the two co-roots.
+- `totalGapHat_classRepresentative_readings` applies entry 125 to the ACTUAL
+  three representatives.  The key simplification is to use scalar parameters
+  `signBeta*b` and `signGamma*g` rather than reorienting the vectors.  It
+  exports all six diagonal/cross entries with
+
+      scale = a^2 (16 b^2 g^2 - 1).
+
+- `totalGapHat_classRepresentative_offdiag_sq` squares the three cross-entry
+  formulas and spends `signBeta^2 = signGamma^2 = 1` and
+  `coRoot_i^2 = 1-t_i`.  Its conclusions contain no orientation signs:
+
+      (scale H_ab)^2 = (1-t_a)(1-t_b) [a b (4g^2+1)]^2,
+      (scale H_ag)^2 = (1-t_a)(1-t_g) [a g (4b^2+1)]^2,
+      (scale H_bg)^2 = (1-t_b)(1-t_g) [2a^2 b g]^2.
+
+- `exists_totalGapHat_classRepresentative_offdiag_sq` consumes the canonical
+  orientation theorem and packages positive `a,b,g`, the exact class surface
+  `a^2+b^2+g^2+1 = 4a^2b^2g^2`, and all three square laws directly from any
+  classified `(1,2,2)` rank-two tie.
+
+**THE SHARP-HAT ENTRY DEBT IS CLOSED AT CLASS LEVEL.**  The next smaller named
+residual inside `FiveThreeDeadRowCommSquareSemantic` is now the MEMBER
+transport: express labels `2` and `4` through their same-class projection
+squares and use the tight-row kernel equations to turn the eight active null
+projectors plus the five diagonal assembly equations into one commutator
+entry.  The resulting square must match `fiveThreeDeadRowCommSquare`; no
+matrix inverse or orientation choice remains.

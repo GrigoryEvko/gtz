@@ -1364,6 +1364,7 @@ import Gtz.Wave.FiveThreeDeadRowCommSquare
 import Gtz.Wave.RankTwoTieClassChartLaws
 import Gtz.Wave.RankTwoClassTotalGapReading
 import Gtz.Wave.FiveThreeSharpTotalGapClass
+import Gtz.Wave.FiveThreeSharpHatClassReadings
 import Gtz.Wave.InvariantBudgets
 import Gtz.Wave.KTwoCapSum
 import Gtz.Wave.BracketContractionTax
@@ -45023,3 +45024,9 @@ and the primitive tie package. -/
 -- The actual sharp total gap is the canonical class gap
 #print axioms Gtz.totalGap_eq_selectionClassTotalGap_of_twoTwoOne
 #print axioms Gtz.isUnit_det_selectionClassTotalGap_of_twoTwoOne
+
+-- The sharp hat in canonical rank-two class coordinates
+#print axioms Gtz.scale_mul_totalGapHat_of_scale_mul_reading_eq
+#print axioms Gtz.totalGapHat_classRepresentative_readings
+#print axioms Gtz.totalGapHat_classRepresentative_offdiag_sq
+#print axioms Gtz.exists_totalGapHat_classRepresentative_offdiag_sq
