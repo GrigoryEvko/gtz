@@ -7874,6 +7874,9 @@ import Gtz.Wave.FiveThreeSharpHatClassReadings
 -- The exact primal/sharp chart involution P_D = 1 - H_sharp and the
 -- resulting orientation-free primal class projection squares.
 import Gtz.Wave.FiveThreeSharpProjectionClassReadings
+-- Same-class member replacement and the full eight-entry cross-class square
+-- table of the primal five-three projection.
+import Gtz.Wave.FiveThreeSharpMemberProjection
 -- The circuit slice of the Klein-symmetric family: the exact `K4` incidence of the
 -- three-branch atlas, its chart relation, and its tie-freeness at light weights.
 import Gtz.Wave.SymmetricCollapseCircuitSlice

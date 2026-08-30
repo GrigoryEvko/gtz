@@ -7323,3 +7323,44 @@ division-free projection laws of entry 124 determine the SQUARE of every such
 ratio.  Next: land those member replacement square laws for `projectionOfDesign
 D`, then eliminate the dead-face diagonal system and identify the commutator
 square with entry 123.
+
+## 2026-08-30 (one-hundred-twenty-ninth entry): all eight primal class-cross squares are explicit
+
+- [K] `Gtz/Wave/FiveThreeSharpMemberProjection.lean`, full gate green at
+  10,562 jobs; all six new pins have exactly
+  `[propext, Classical.choice, Quot.sound]`.
+- `exists_coRoot_mul_totalGapHat_member_eq` consumes the already-landed
+  square-one scalar between two members of a rank-two tie class and proves the
+  exact division-free column transport
+
+      c_p H_{l,m} = sign * c_m H_{l,p}.
+
+- `coWeight_mul_totalGapHat_member_sq` removes the sign:
+
+      (1-t_p) H_{l,m}^2 = (1-t_m) H_{l,p}^2.
+
+- `coWeight_mul_projectionOfDesign_member_sq_of_sharp` transports the same
+  law to the primal projection through `P_D = 1-H_sharp`, for every left label
+  outside the replaced pair.
+- `scaled_sq_eq_of_coWeight_member_relation` is the exact positive-factor
+  cancellation used to propagate a cleared representative formula to another
+  member.
+- `canonical_projection_memberReplacement_squares_of_sharp` exports the five
+  canonical replacement identities for classes `{1,2}` and `{3,4}`.
+- `exists_projectionOfDesign_allClassCross_sq_of_sharp` combines those five
+  laws with entry 128 and determines ALL EIGHT cross-class squares
+
+      P_01^2, P_02^2, P_03^2, P_04^2,
+      P_13^2, P_14^2, P_23^2, P_24^2
+
+  after one common clearing factor.  Every right side is the appropriate
+  product `(1-t_i)(1-t_j)` times one of three class polynomials.  The theorem
+  carries positive `a,b,g` and the exact class surface; no sign, orientation,
+  inverse, whitener, or member choice survives.
+
+**THE MEMBER-LEVEL SHARP TRANSPORT IS CLOSED.**  The only remaining content of
+`FiveThreeDeadRowCommSquareSemantic` is now linear-algebraic elimination in
+the PRIMAL chart: express the eight active null projectors from the tight-row
+equations, impose the five diagonal assembly equations and one dead moving
+row/column, then square the `(1,2)` or `(3,4)` commutator entry.  All chart
+coefficients needed by that elimination now have kernel square formulas.

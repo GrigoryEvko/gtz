@@ -1366,6 +1366,7 @@ import Gtz.Wave.RankTwoClassTotalGapReading
 import Gtz.Wave.FiveThreeSharpTotalGapClass
 import Gtz.Wave.FiveThreeSharpHatClassReadings
 import Gtz.Wave.FiveThreeSharpProjectionClassReadings
+import Gtz.Wave.FiveThreeSharpMemberProjection
 import Gtz.Wave.InvariantBudgets
 import Gtz.Wave.KTwoCapSum
 import Gtz.Wave.BracketContractionTax
@@ -45035,3 +45036,11 @@ and the primitive tie package. -/
 -- Primal projection recovered from the sharp rank-two total-gap hat
 #print axioms Gtz.projectionOfDesign_eq_one_sub_totalGapHat_naimarkSharpDesign
 #print axioms Gtz.exists_projectionOfDesign_classRepresentative_offdiag_sq_of_sharp
+
+-- Member replacement and the full primal class-cross square table
+#print axioms Gtz.exists_coRoot_mul_totalGapHat_member_eq
+#print axioms Gtz.coWeight_mul_totalGapHat_member_sq
+#print axioms Gtz.coWeight_mul_projectionOfDesign_member_sq_of_sharp
+#print axioms Gtz.scaled_sq_eq_of_coWeight_member_relation
+#print axioms Gtz.canonical_projection_memberReplacement_squares_of_sharp
+#print axioms Gtz.exists_projectionOfDesign_allClassCross_sq_of_sharp
