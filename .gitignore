@@ -1,11 +1,10 @@
 .lake/
 .claude/
 
-# The scratchpad holds probe scripts and measurement data, not source.
-# The lab notebook is the exception: it carries the campaign's measurements,
-# refutations and graveyard entries, and every brief cites it.
-scratchpad/*
-!scratchpad/NOTES-*.txt
+# The scratchpad holds probe scripts, measurement data and the lab notebook.
+# Git tracks none of it, and there is no exception.
+scratchpad/
+scratch/
 paper/brief/*.aux
 paper/brief/*.log
 paper/brief/*.out
