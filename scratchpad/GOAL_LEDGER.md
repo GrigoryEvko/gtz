@@ -6872,3 +6872,43 @@ the other four atoms and of the merged five-atom design may be removed (or
 annihilated by a full-support balanced multiplier), leaving the centered
 two-copy germs above.  The unequal-weight algebra and the analytic refusal
 step are both kernel.
+
+## 2026-08-30 (one-hundred-sixteenth entry): every five-three tie is a strongly stationary global chart minimizer
+
+- [K] `Gtz/Wave/FiveThreeTieChartStationarity.lean`, full gate green at
+  10,549 jobs; all eight new pins have exactly
+  `[propext, Classical.choice, Quot.sound]`.
+- `chartObjective_eq_zero_of_isTie`: at EVERY size and rank a tie has chart
+  objective exactly zero.  Its weak dominator gives the lower bound; if any
+  block value were positive, `posDef_of_lambdaMinMat_pos` and the strict
+  projection-block congruence would give a strict dominator.
+- `chartPointOfDesign_isMin_of_isTie_fiveThree`: because `ChartGtz 5 3` is
+  kernel, every chart point has nonnegative objective.  Thus every `(5,3)`
+  tie is a GLOBAL minimizer.  The landed attainment calculus immediately
+  gives `isChartStrongStationaryData_of_isTie_fiveThree`—the entire strong
+  stationarity/covering bundle, with no new analytic hypothesis.
+- `mem_chartArgmaxFamily_iff_tripleBracket_ne_zero_fiveThree`: at a primitive
+  `(5,3)` tie the active chart triples are EXACTLY its independent triples.
+  Forward uses strict chart/design congruence and the fact a dominator spans;
+  backward is `supportLawFiveThree_holds`.  Combined with entry 111, the
+  active family is precisely the eight cross-class complements.
+- [M] `five_three_full_support_multiplier_probe.py`: 485 continued primitive
+  ties over seeds 1, 5 and 9 all admitted a balanced multiplier strictly
+  positive on all eight active triples.  Worst max-min coefficient was
+  `0.01115607`; the margin decays toward the weight boundary, so no uniform
+  all-family coefficient floor is expected without a weight floor.
+- [M, 100 digits] The tempting product formula from the spike-shadow modules
+  is FALSE for the primal `(5,3)` chart away from the diamond.
+  `five_three_product_formula_high_precision.py` refines the first seed-1
+  point to equation residual `3.27e-110`; the product multiplier has exact
+  mass one but diagonal residual
+  `0.0025412952960080289168200552749001273` and commutator residual
+  `0.0007629765225266089947436267945860736`.  Do not transport that formula.
+
+**STRICTLY SMALLER COMMON-MOTION RESIDUAL.**  Stationarity and the eight-block
+active set are now free.  What remains is one family theorem: the balanced
+multiplier cone of every primitive `(5,3)` tie meets the STRICTLY POSITIVE
+orthant.  On each compact weight-floored part this should also give a uniform
+one-sided coercivity rate through the already-landed
+`exists_uniform_oneSided_coercivity_of_positive_balance`; the weight-boundary
+requires the recursive layer.  This is the next action on the split lane.

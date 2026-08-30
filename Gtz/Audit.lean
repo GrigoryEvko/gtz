@@ -1353,6 +1353,7 @@ import Gtz.Wave.AdjacentSplitObstruction
 import Gtz.Wave.FiveThreeSharpBracketPattern
 import Gtz.Wave.RefusalFirstOrderLimit
 import Gtz.Wave.WeightedSplitCentering
+import Gtz.Wave.FiveThreeTieChartStationarity
 import Gtz.Wave.InvariantBudgets
 import Gtz.Wave.KTwoCapSum
 import Gtz.Wave.BracketContractionTax
@@ -37472,6 +37473,14 @@ run_cmd do
 #print axioms Gtz.inv_scale_smul_atomMatrix_sub_mergedAtom_right
 #print axioms Gtz.velocity_dot_null_eq_zero_of_weightedTwoSided_refused_firstOrder
 #print axioms Gtz.velocity_dot_null_eq_zero_of_mergedWeight_refusals
+#print axioms Gtz.posDef_of_lambdaMinMat_pos
+#print axioms Gtz.posDef_chartPointGap_submatrix_iff_subsetSum
+#print axioms Gtz.chartBlockValue_nonpos_of_isTie
+#print axioms Gtz.chartObjective_nonpos_of_isTie
+#print axioms Gtz.chartObjective_eq_zero_of_isTie
+#print axioms Gtz.chartPointOfDesign_isMin_of_isTie_fiveThree
+#print axioms Gtz.isChartStrongStationaryData_of_isTie_fiveThree
+#print axioms Gtz.mem_chartArgmaxFamily_iff_tripleBracket_ne_zero_fiveThree
 #print axioms Gtz.corner_atom_signTriple_neg
 #print axioms Gtz.corner_coherentBase_atom_alternates
 #print axioms Gtz.corner_disagree_agree_oppositePair

@@ -7835,6 +7835,9 @@ import Gtz.Wave.RefusalFirstOrderLimit
 -- Exact unequal-weight centering of a split pair, divided atom-matrix
 -- expansions, and the weighted two-sided refusal consumer.
 import Gtz.Wave.WeightedSplitCentering
+-- Zero chart value, global minimality and the exact active set of every
+-- primitive `(5,3)` tie.
+import Gtz.Wave.FiveThreeTieChartStationarity
 -- The circuit slice of the Klein-symmetric family: the exact `K4` incidence of the
 -- three-branch atlas, its chart relation, and its tie-freeness at light weights.
 import Gtz.Wave.SymmetricCollapseCircuitSlice
