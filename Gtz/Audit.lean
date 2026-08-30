@@ -1350,6 +1350,7 @@ import Gtz.Wave.CellBTiePackage
 import Gtz.Wave.BothLightChartReduction
 import Gtz.Wave.DiamondNeighborhoodMirror
 import Gtz.Wave.AdjacentSplitObstruction
+import Gtz.Wave.FiveThreeSharpBracketPattern
 import Gtz.Wave.InvariantBudgets
 import Gtz.Wave.KTwoCapSum
 import Gtz.Wave.BracketContractionTax
@@ -37443,6 +37444,15 @@ run_cmd do
 #print axioms Gtz.adjacentFourGap_eq_subsetSum
 #print axioms Gtz.exists_adjacentDominator_twoNull_splitObstruction
 #print axioms Gtz.exists_adjacentDominator_twoNull_splitObstruction_fiveThree
+#print axioms Gtz.bijective_sumElim_five
+#print axioms Gtz.det_naimarkCoGram_pair
+#print axioms Gtz.pairBracket_naimarkSharpDesign_eq
+#print axioms Gtz.pairBracket_naimarkSharpDesign_eq_zero_iff_co
+#print axioms Gtz.tripleBracket_eq_zero_iff_naimarkCoPairBracket_eq_zero
+#print axioms Gtz.tripleBracket_eq_zero_iff_naimarkSharp_pairBracket_eq_zero
+#print axioms Gtz.canonicalFiveThreeBracketPattern_of_sharpClasses
+#print axioms Gtz.exists_canonicalFiveThreeBracketPattern
+#print axioms Gtz.exists_twoNull_splitObstruction_at_atom_fiveThree
 #print axioms Gtz.corner_atom_signTriple_neg
 #print axioms Gtz.corner_coherentBase_atom_alternates
 #print axioms Gtz.corner_disagree_agree_oppositePair

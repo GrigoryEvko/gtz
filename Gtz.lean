@@ -7826,3 +7826,6 @@ import Gtz.Wave.SymmetricCollapseFarRegion
 -- The denominator-free two-null obstruction for adjacent weak triples, and
 -- its unconditional `(5,3)` four-set consumer.
 import Gtz.Wave.AdjacentSplitObstruction
+-- The sharp complementary bracket iff, the exact `(2,2,1)` bracket pattern,
+-- and the full per-atom split obstruction for every primitive `(5,3)` tie.
+import Gtz.Wave.FiveThreeSharpBracketPattern

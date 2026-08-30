@@ -6659,3 +6659,49 @@ class permutation to prove that the two shared-line triples are the only
 dependent triples, then dispatch the five labels into the adjacent capstone.
 R1, the interior of R2, finite stability away from the exact merge, and
 `GtzWeighted 6 3` remain open.
+
+## 2026-08-30 (one-hundred-eleventh entry): the exact split obstruction holds over the full primitive five-three tie family
+
+- [K] `Gtz/Wave/FiveThreeSharpBracketPattern.lean`, full gate green at 10,544
+  jobs; all nine new pins have exactly
+  `[propext, Classical.choice, Quot.sound]`.
+- `tripleBracket_eq_zero_iff_naimarkSharp_pairBracket_eq_zero`: for a primal
+  `(5,3)` triple and its complementary sharp `(5,2)` pair, bracket vanishing
+  is an IFF.  The proof exposes every factor of `naimark_bracket_law`: primal
+  squared bracket, raw co-pair squared bracket, positive weights, positive
+  sharp scales, and the invertible sharp whitener.  This closes the former
+  one-way Gale dictionary.
+- `canonicalFiveThreeBracketPattern_of_sharpClasses`: the canonical sharp
+  class pattern `(0)(12)(34)` transports upstairs to EXACTLY two dependent
+  triples, `012` and `034`, sharing label `0`; all other eight triples have
+  nonzero brackets.  `exists_canonicalFiveThreeBracketPattern` removes the
+  named dual, frame, classes and relabeling assumptions for every primitive
+  `(5,3)` tie.
+- `exists_twoNull_splitObstruction_at_atom_fiveThree`: for EVERY target atom
+  of EVERY primitive `(5,3)` tie, there are adjacent weak dominators with
+  null vectors `u,v` satisfying
+
+      [g_target, u, v] != 0.
+
+  The four nonshared labels use the strict leverage-excess branch of entry
+  110.  At the shared label, `share_lt_one_of_isTie` and Parseval choose a
+  nonorthogonal partner, so the pairing branch fires.  The eight independent
+  triples dominate by `supportLawFiveThree_holds`; all four-set and inverse
+  hypotheses were already removed in entry 110.
+
+**EXACT FAMILY FRONTIER CLOSED.**  The numerical continuation and the
+diamond-only rational certificates are now superseded at the qualitative
+level: the common transverse split direction is killed at every interior
+member of the classified family.  What remains is the finite stability
+theorem converting a sequence of primitive `(6,3)` ties approaching a doubled
+five-three tie into a nonzero common first-order split direction.  The family
+obstruction that kills that direction is now entirely kernel.
+
+Next action: formulate and prove the perturbation consumer.  Start with an
+abstract finite-difference lemma: two atom copies converging to `g`, after
+removing their longitudinal/weight component, yield one normalized transverse
+direction; every adjacent weak-dominator refusal forces it orthogonal to the
+two limiting null vectors.  Compactness plus
+`exists_twoNull_splitObstruction_at_atom_fiveThree` then excludes the merge.
+R1, the interior of R2, other compactification faces, and `GtzWeighted 6 3`
+remain open.
