@@ -282,6 +282,30 @@ theorem doubletonMember_share_lt_iff_weight_lt
   · have hmul := mul_lt_mul_of_pos_right h hslope
     linarith
 
+/-- Any atom with share at most one half is the sharp singleton. -/
+theorem eq_singleton_of_share_le_half
+    {design : WeightedDesign 5 3}
+    (data : FiveThreeOrientedCheckerboardData design)
+    (label : Fin 5)
+    (hshare : design.weight label * leverageOf (design.atom label) ≤ 1/2) :
+    label = data.relabel 0 := by
+  obtain ⟨slot, rfl⟩ := data.relabel.surjective label
+  by_contra hne
+  have hslot : slot ≠ 0 := fun hzero => hne (congrArg data.relabel hzero)
+  have hgt := data.doubletonMember_share_gt_half slot hslot
+  linarith
+
+/-- There is at most one half-share atom. -/
+theorem eq_of_both_share_le_half
+    {design : WeightedDesign 5 3}
+    (data : FiveThreeOrientedCheckerboardData design)
+    {first second : Fin 5}
+    (hfirst : design.weight first * leverageOf (design.atom first) ≤ 1/2)
+    (hsecond : design.weight second * leverageOf (design.atom second) ≤ 1/2) :
+    first = second := by
+  rw [data.eq_singleton_of_share_le_half first hfirst,
+    data.eq_singleton_of_share_le_half second hsecond]
+
 end FiveThreeOrientedCheckerboardData
 
 /-- **UNCONDITIONAL DOUBLETON SHARE FLOOR AT EVERY PRIMITIVE FIVE-THREE
@@ -296,6 +320,18 @@ theorem exists_fiveThree_doubleton_share_gt_half
   obtain ⟨data⟩ := exists_fiveThreeOrientedCheckerboardData
     design htie hprimitive
   exact ⟨data.relabel, data.doubletonMember_share_gt_half⟩
+
+/-- **UNCONDITIONAL UNIQUENESS OF A HALF-SHARE ATOM.** -/
+theorem fiveThreeTie_atMostOne_share_le_half
+    (design : WeightedDesign 5 3) (htie : IsTie design)
+    (hprimitive : IsPrimitiveDesign design) :
+    ∀ first second : Fin 5,
+      design.weight first * leverageOf (design.atom first) ≤ 1/2 →
+      design.weight second * leverageOf (design.atom second) ≤ 1/2 →
+      first = second := by
+  obtain ⟨data⟩ := exists_fiveThreeOrientedCheckerboardData
+    design htie hprimitive
+  exact fun first second => data.eq_of_both_share_le_half
 
 end
 

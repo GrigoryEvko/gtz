@@ -45353,3 +45353,6 @@ and the primitive tie package. -/
 #print axioms Gtz.fiveThreeDoubletonShareSlope_mem_Ioo
 #print axioms Gtz.FiveThreeOrientedCheckerboardData.doubletonMember_share_eq_affine
 #print axioms Gtz.FiveThreeOrientedCheckerboardData.doubletonMember_share_lt_iff_weight_lt
+#print axioms Gtz.FiveThreeOrientedCheckerboardData.eq_singleton_of_share_le_half
+#print axioms Gtz.FiveThreeOrientedCheckerboardData.eq_of_both_share_le_half
+#print axioms Gtz.fiveThreeTie_atMostOne_share_le_half
