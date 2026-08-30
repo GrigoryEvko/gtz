@@ -5000,3 +5000,44 @@ continuity step; at share `2/3` and above the moderate atoms must read the
 spike normal above unit, which is the finite content left at this corner.
 The `K_4` chart lane owns the same corner from the graphic side.  The global
 pair family, interior branch B, and the final theorem remain open.
+
+## 2026-08-30 (eighty-fourth entry): one missing four-block removal has an exact weighted balance
+
+`Gtz/Wave/FourBlockPartialShellBalance.lean`, full
+`lake build Gtz Gtz.Audit` green at 10,521 jobs.  All five pins show exactly
+`[propext, Classical.choice, Quot.sound]`.
+
+- [K] `fourBlock_member_invReading_eq_one_of_eraseGapDet_eq_zero`: the
+  one-label determinant-downdate form of the inverse-shell law.
+- [K] `trace_inv_fourBlock_eq_distinguishedReading`: in a card-four block with
+  three tight removals, the inverse trace equals the fourth member's inverse
+  reading `q_c`.
+- [K] `sum_compl_weight_mul_partialShell_invReading_sub_one`: Parseval then
+  gives the exact co-weighted identity
+
+      sum_{x in F^c} t_x (q_x - 1) = (1-t_c)(q_c-1).
+
+  Unlike the total-shell seesaw, the right side need not vanish.  This is an
+  exact weight-normalized law, not an average bound.
+- [K] `one_lt_distinguished_invReading_of_eraseGapDet_neg`: a negative missing
+  removal is equivalent, in the needed direction, to `q_c > 1`.
+- [K] `exists_compl_invReading_gt_one_of_partialShell`: strict positivity of
+  the weights spends the preceding identity; a negative missing removal forces
+  at least one of the two outside atoms strictly above the same inverse shell.
+
+Scope correction [K/H]: the unique circuit of entry eighty-three transports
+to a dependent complementary sharp triple, but its SHARP gap-determinant sign
+is not free from domination duality.  Therefore the last theorem closes the
+negative-missing-removal subbranch, not the whole circuit branch.  Any semantic
+consumer must split on that sign or add the pair-family trichotomy; claiming
+that sharp duality alone preserves this determinant sign would be false.
+
+Next action: consume the ORIGINAL three-fan structure, where no sign transport
+is needed.  `inv_cross_reading_product_lt_neg_one` already says the three weak
+completions of the quantitative pair have Lorentz inverse-cross product below
+`-1`.  Combine it with the exact pair-complement determinant row: the three
+weak terms vanish, so the unique circuit alone pays the entire pair budget.
+This yields an explicit weighted circuit-depth equality at a pair with
+`m_ab >= 1/25`.  The resulting finite Lorentz/Parseval package is the next
+strictly smaller circuit residual; the enemy branch routes separately to the
+coexistence overlap reduction.
