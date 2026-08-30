@@ -7847,6 +7847,9 @@ import Gtz.Wave.FiveThreeQuadricPolarSupport
 -- A nonzero pure 2x2 chart cross block is exactly the strict checkerboard
 -- relation among the four shared active tight projectors.
 import Gtz.Wave.FiveThreeCrossBlockProjectorRelation
+-- Strong stationarity selects the four canonical tight rows; strict pair
+-- minors make their cross coordinates nonzero and feed the checkerboard law.
+import Gtz.Wave.FiveThreeCrossBlockTightRows
 -- The circuit slice of the Klein-symmetric family: the exact `K4` incidence of the
 -- three-branch atlas, its chart relation, and its tie-freeness at light weights.
 import Gtz.Wave.SymmetricCollapseCircuitSlice

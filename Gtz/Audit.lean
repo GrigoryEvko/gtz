@@ -1357,6 +1357,7 @@ import Gtz.Wave.FiveThreeTieChartStationarity
 import Gtz.Wave.FiveAtomQuadricChartDirection
 import Gtz.Wave.FiveThreeQuadricPolarSupport
 import Gtz.Wave.FiveThreeCrossBlockProjectorRelation
+import Gtz.Wave.FiveThreeCrossBlockTightRows
 import Gtz.Wave.InvariantBudgets
 import Gtz.Wave.KTwoCapSum
 import Gtz.Wave.BracketContractionTax
@@ -44976,3 +44977,11 @@ and the primitive tie package. -/
 #print axioms Gtz.first_coeff_ne_zero_of_second_of_square_balance
 #print axioms Gtz.second_coeff_ne_zero_of_first_of_square_balance
 #print axioms Gtz.exists_strict_checkerboard_fourProjector_relation
+
+-- Canonical tight-row extraction and its strong-stationarity consumer
+#print axioms Gtz.zeroTight013_rows
+#print axioms Gtz.zeroTight014_rows
+#print axioms Gtz.zeroTight023_rows
+#print axioms Gtz.zeroTight024_rows
+#print axioms Gtz.target_ne_zero_of_twoByTwo_kernel_of_unit
+#print axioms Gtz.exists_strict_checkerboard_relation_of_strongStationarity

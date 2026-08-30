@@ -7015,3 +7015,34 @@ fixed four coefficients and the checkerboard transportation marginals place
 the affine line through the STRICT interior of the eight-coordinate simplex.
 Next action: land the canonical tight-row consumer; then measure/prove the
 fixed-coefficient positivity rather than guessing a product multiplier.
+
+## 2026-08-30 (one-hundred-twentieth entry): strong stationarity now feeds the checkerboard relation directly
+
+- [K] `Gtz/Wave/FiveThreeCrossBlockTightRows.lean`, full gate green at
+  10,553 jobs; all six new pins have exactly
+  `[propext, Classical.choice, Quot.sound]`.
+- `zeroTight013_rows`, `zeroTight014_rows`, `zeroTight023_rows`, and
+  `zeroTight024_rows` extract the unit, support, and three scalar eigen-rows
+  of the four canonical value-zero tight blocks.
+- `target_ne_zero_of_twoByTwo_kernel_of_unit` is the coordinate engine: if one
+  coordinate vanished, the other two would lie in the kernel of a strict
+  two-by-two minor and hence vanish, contradicting unit norm.
+- `exists_strict_checkerboard_relation_of_strongStationarity` consumes a
+  strong chart-stationarity datum, membership of the four canonical active
+  blocks, a pure range cross-block direction, and the four strict shared-pair
+  minors.  It CHOOSES one tight vector on every active block and produces the
+  exact four-projector relation with zero coefficient mass and strict
+  checkerboard signs.  No tight vector and no coordinate nonvanishing remains
+  as a free hypothesis.
+
+**THE MATRIX/SELECTION HALF OF THE FIVE-THREE POSITIVE-BALANCE PROBLEM IS
+KERNEL.**  The remaining convex statement is now isolated honestly.  Start
+with the balanced multiplier supplied by strong stationarity for this same
+selection.  The checkerboard vector moves only the four shared cross blocks.
+It remains to prove that the other four multiplier coefficients are strictly
+positive and that the four moving coefficients have strictly positive row and
+column marginals; then the elementary `2 x 2` transportation interval contains
+a point positive in all four entries.  The refuted product formula is not
+needed.  Next action: measure these six marginal/fixed quantities over the
+continued family, identify their exact diagonal/commutator producers, and land
+the positivity lemma.
