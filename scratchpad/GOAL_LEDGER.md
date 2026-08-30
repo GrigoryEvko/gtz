@@ -5493,3 +5493,50 @@ This should reduce the unique-circuit branch to finitely many light-label
 patterns before perturbation.  In parallel the independent-enemy branch still
 requires the shared-pair coexistence kill, and the global pair family remains
 open.  `GtzWeighted 6 3` is not yet proved.
+
+## 2026-08-30 (ninetieth entry): a `1/6` completion improves the circuit collar to first order
+
+`Gtz/Wave/CircuitThreeFanHeavyCompletionCollar.lean`, full
+`lake build Gtz Gtz.Audit` green at 10,528 jobs.  All three added pins show
+exactly `[propext, Classical.choice, Quot.sound]`.
+
+- [K] `threeWeight_lorentzCoefficient_floors_of_first_ge_sixth`: if
+  `t_1 >= 1/6`, `t_2,t_3 >= tau`, and the three weights total at most one,
+  then
+
+      (1-t_1)t_2t_3 >= 2 tau^3,
+      (1-t_2)t_1t_3 >= tau/36,
+      (1-t_3)t_1t_2 >= tau/36,
+      2t_1t_2t_3     >= tau^2/3.
+
+  The constants are sharp on the same vanished-plane boundary.
+- [K] `lorentzWeight_excess_caps_of_firstWeight_ge_sixth`: the exact Lorentz
+  identity therefore gives
+
+      2 tau^3 (q_23^2-1) <= planeWeight,
+      (tau/36)(q_13^2-1) <= planeWeight,
+      (tau/36)(q_12^2-1) <= planeWeight,
+      (tau^2/3)(-q_12 q_13 q_23-1) <= planeWeight.
+
+- [K] `circuitPlane_lorentzExcess_caps_of_firstCompletion_ge_sixth`
+  discharges all hypotheses at the actual primitive circuit three-fan.
+
+Falsification [M]: one million random weight-simplex points with the first
+weight at least `1/6` gave zero violations.  The minimum observed ratios of
+actual coefficient to the four claimed floors were respectively
+`1.00268, 1.07094, 1.04573, 1.00042`, converging toward one.
+
+This identifies the light-label microstructure.  Once the quantitative
+excluded atom is one completion, both merge residuals touching it collapse at
+FIRST order in the other completion floor; the three-factor residual is
+quadratic.  Only the mutual residual of the two potentially light completions
+retains the cubic loss.  This matches the exact singular point's one heavy
+matching and light cycle.
+
+Next action: land the label bridge.  If the circuit-plane total is below
+`1/6`, the quantitative excluded atom cannot be `first`, `second`, or the
+circuit, so it is a weak completion.  Enumerate the other two complement
+labels and apply the asymmetric collar automatically.  That gives the final
+finite circuit escape pattern with no freely named heavy completion.  The
+independent-enemy coexistence branch and pair family remain open; the final
+theorem is not proved.
