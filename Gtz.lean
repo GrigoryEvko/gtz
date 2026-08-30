@@ -7984,6 +7984,9 @@ import Gtz.Wave.DesignSplitChartBlowup
 -- Arbitrary two-atom weighted means leave one exact rank-one defect; the
 -- explicit shear whitener produces a genuine corrected five-point design.
 import Gtz.Wave.RankOneMergeWhitening
+-- Coordinatewise continuity of corrected primitive-tie merges at the
+-- equal-atom boundary.
+import Gtz.Wave.CorrectedMergeLimit
 -- Local planar equality rigidity: silence against a tight cluster triangle
 -- plus nonpositive product-conic defect forces an existing cluster atom.
 import Gtz.Planar.SilentVertexRigidity
