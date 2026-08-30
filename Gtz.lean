@@ -7779,6 +7779,10 @@ import Gtz.Wave.CircuitThreeFanExcludedLabelBridge
 -- Every primitive tie has either the quantitative independent enemy or the
 -- complete finite circuit atlas at an arbitrary light scale.
 import Gtz.Wave.PrimitiveTieEnemyCircuitAtlas
+-- Choosing the arbitrary atlas scale as the actual minimum of the two named
+-- completion weights removes both light alternatives and forces one fixed
+-- intrinsic Lorentz collar.
+import Gtz.Wave.CircuitThreeFanIntrinsicCollar
 -- On the twin-symmetric singular slice, the three Parseval moment equations
 -- make the heavy-pair/ghost triple strict at every finite spike leverage.
 import Gtz.Wave.CollapseTwinPerturbation
@@ -7794,3 +7798,6 @@ import Gtz.Wave.TwoSpikeCollapse
 -- The singular point of the problem in exact coordinates: the collapse
 -- configuration with its dependencies, determinants and refusals.
 import Gtz.Wave.CollapseSingularPoint
+-- The Klein-symmetric family at the singular point as genuine designs: the
+-- Sylvester criterion, the eight orbit gaps and their exact criteria.
+import Gtz.Wave.SymmetricCollapseFamily

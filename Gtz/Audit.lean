@@ -1792,11 +1792,13 @@ import Gtz.Wave.CircuitThreeFanEuclideanCollar
 import Gtz.Wave.CircuitThreeFanHeavyCompletionCollar
 import Gtz.Wave.CircuitThreeFanExcludedLabelBridge
 import Gtz.Wave.PrimitiveTieEnemyCircuitAtlas
+import Gtz.Wave.CircuitThreeFanIntrinsicCollar
 import Gtz.Wave.CollapseTwinPerturbation
 import Gtz.Wave.CollapseTwinRobustness
 import Gtz.Wave.CollapseTwinAtomDrift
 import Gtz.Wave.TwoSpikeCollapse
 import Gtz.Wave.CollapseSingularPoint
+import Gtz.Wave.SymmetricCollapseFamily
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -44701,6 +44703,11 @@ and the primitive tie package. -/
 -- enemy or final finite circuit atlas at every primitive tie.
 #print axioms Gtz.exists_oneTwentyFivePair_enemy_or_finiteCircuitAtlas
 
+-- Gtz/Wave/CircuitThreeFanIntrinsicCollar.lean: the arbitrary light scale is
+-- replaced by the actual minimum of the two named completion weights.
+#print axioms Gtz.exists_twoCompletions_intrinsic_asymmetricLorentzCollar
+#print axioms Gtz.exists_oneTwentyFivePair_enemy_or_intrinsicCircuitAtlas
+
 -- Gtz/Wave/CollapseTwinPerturbation.lean: exact finite-leverage kill of the
 -- twin-symmetric perturbation of the common singular point.
 #print axioms Gtz.collapseTwinHeavyW
@@ -44749,3 +44756,16 @@ and the primitive tie package. -/
 #print axioms Gtz.collapse_heavyPair_ghost_null
 #print axioms Gtz.collapse_heavyPair_spike_refused
 #print axioms Gtz.collapse_ghost_twoSpikes_refused
+
+-- Klein-symmetric collapse family: the design, the Sylvester criterion, the eight orbit criteria
+#print axioms Gtz.posDef_fin_three_iff
+#print axioms Gtz.SymmetricCollapseData.isParseval
+#print axioms Gtz.SymmetricCollapseData.subsetSum_wba
+#print axioms Gtz.SymmetricCollapseData.det_gapWBA
+#print axioms Gtz.SymmetricCollapseData.gapWGB_posDef_iff
+#print axioms Gtz.SymmetricCollapseData.gapBFW_posDef_iff
+#print axioms Gtz.SymmetricCollapseData.gapBFA_posDef_iff
+#print axioms Gtz.SymmetricCollapseData.gapWBA_posDef_iff
+#print axioms Gtz.SymmetricCollapseData.gapWBE_posDef_iff
+#print axioms Gtz.SymmetricCollapseData.not_isTie_of_orbitStrict
+#print axioms Gtz.not_isTie_of_symmetricCollapseLocalKill

@@ -5804,3 +5804,35 @@ singular coordinates).  That composition, rather than further four-block
 case splitting, is the shortest current route from the local kill back to
 R1/R2.  The enemy branch and the global pair family remain open;
 `GtzWeighted 6 3` is not yet proved.
+
+## 2026-08-30 (ninety-sixth entry): the circuit atlas no longer has a free scale
+
+- [K] `Gtz/Wave/CircuitThreeFanIntrinsicCollar.lean`, full gate green at
+  10,534 jobs; both declarations print exactly the standard pins
+  `[propext, Classical.choice, Quot.sound]`.
+- `exists_twoCompletions_intrinsic_asymmetricLorentzCollar`: below the
+  `1/6` circuit-plane wall, enumerate the two completions other than the
+  quantitative `1/6` atom and set
+
+      tau = min(t_completionTwo, t_completionThree).
+
+  Both completion weights are automatically at least `tau`, so all four
+  asymmetric Lorentz caps fire simultaneously.  The earlier alternatives
+  `t_completionTwo < tau` and `t_completionThree < tau` disappear.
+- `exists_oneTwentyFivePair_enemy_or_intrinsicCircuitAtlas`: every primitive
+  `(6,3)` tie now has one of three fixed outcomes: an independent negative
+  completion; a unique circuit whose plane weights total at least `1/6`; or
+  two named remaining completions carrying the four Lorentz caps at their
+  actual minimum weight.  There is no arbitrary scale and no moving choice
+  of labels in the last branch.
+
+This supersedes the strategic question in the external audit about whether
+the four-block/four-fan package is inhabited: the primitive total four-block
+and primitive positive four-fan were already eliminated in entries 81--83.
+Their useful content has been harvested into this enemy-or-unique-circuit
+atlas.  The only noncompact escape left in its low-plane circuit branch is a
+genuine named weight tending to zero.  Next action: combine the intrinsic
+minimum-weight caps with the Euclidean wedge bridge and the semantic twin
+radius, so vanishing circuit-plane mass either produces an explicit atom
+merge/collapse or a strict triple.  The independent-enemy branch and the
+global pair family remain open; `GtzWeighted 6 3` is not yet proved.
