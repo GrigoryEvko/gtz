@@ -45015,6 +45015,8 @@ and the primitive tie package. -/
 #print axioms Gtz.leverage_product_le_cap_sq_mul_crossNormSq
 #print axioms Gtz.kFourIncidence_mixedPairMinors_nonneg
 #print axioms Gtz.kFourIncidence_mixedPairMinor_nonneg_of_mem
+#print axioms Gtz.weightedLeverage_product_le_crossNormSq_of_pairGapMinor_nonneg
+#print axioms Gtz.kFourIncidence_mixedPair_weightedAngularSeparation
 
 -- The exact checkerboard relation behind the five-three transportation line
 #print axioms Gtz.eq_zero_of_twoByTwo_kernel_of_det_pos

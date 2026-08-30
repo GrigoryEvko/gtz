@@ -77,6 +77,50 @@ theorem leverage_product_le_cap_sq_mul_crossNormSq
       mul_nonneg (sq_nonneg cap) (sub_nonneg.mpr hareaOne)]
   exact hproductCap.trans hcapArea
 
+/-- **WEIGHTS THEMSELVES GIVE ANGULAR SEPARATION.**
+
+At any design, two atoms of leverage at least one and nonnegative pair minor
+satisfy
+
+```
+  (t_left l_left) (t_right l_right) <= |left × right|^2.
+```
+
+Since each parenthesized factor is at most one by Parseval, this is exactly
+the division-free form of
+`sin²(angle) >= t_left t_right`.  No externally chosen leverage cap appears. -/
+theorem weightedLeverage_product_le_crossNormSq_of_pairGapMinor_nonneg
+    {m : ℕ} (D : WeightedDesign m 3) (left right : Fin m)
+    (hleftOne : 1 ≤ leverageOf (D.atom left))
+    (hrightOne : 1 ≤ leverageOf (D.atom right))
+    (hminor : 0 ≤ pairGapMinor (D.atom left) (D.atom right)) :
+    (D.weight left * leverageOf (D.atom left))
+        * (D.weight right * leverageOf (D.atom right))
+      ≤ crossNormSq (D.atom left) (D.atom right) := by
+  have hleftShare := weighted_leverage_le_one D left
+  have hrightShare := weighted_leverage_le_one D right
+  have hleftShareNonneg :
+      0 ≤ D.weight left * leverageOf (D.atom left) :=
+    mul_nonneg (D.weight_pos left).le (le_trans zero_le_one hleftOne)
+  have hrightShareNonneg :
+      0 ≤ D.weight right * leverageOf (D.atom right) :=
+    mul_nonneg (D.weight_pos right).le (le_trans zero_le_one hrightOne)
+  have hshareProduct :
+      (D.weight left * leverageOf (D.atom left))
+          * (D.weight right * leverageOf (D.atom right)) ≤ 1 := by
+    calc
+      (D.weight left * leverageOf (D.atom left))
+            * (D.weight right * leverageOf (D.atom right))
+          ≤ 1 * (D.weight right * leverageOf (D.atom right)) :=
+        mul_le_mul_of_nonneg_right hleftShare hrightShareNonneg
+      _ ≤ 1 * 1 := mul_le_mul_of_nonneg_left hrightShare zero_le_one
+      _ = 1 := one_mul 1
+  have hareaOne : 1 ≤ crossNormSq (D.atom left) (D.atom right) := by
+    have harea :=
+      leverage_sum_sub_one_le_crossNormSq_of_pairGapMinor_nonneg hminor
+    linarith
+  exact hshareProduct.trans hareaOne
+
 /-- **THE NINE MIXED PAIRS OF A K4 INCIDENCE ARE NONNEGATIVE.**
 
 `x` is the exceptional completion of `{a,b}`, `y` of `{a,c}`, and `z` of
@@ -199,5 +243,41 @@ theorem kFourIncidence_mixedPairMinor_nonneg_of_mem
   simp only [Finset.mem_insert, Finset.mem_singleton] at hbasis hcircuit
   rcases hbasis with rfl | rfl | rfl <;>
     rcases hcircuit with rfl | rfl | rfl <;> assumption
+
+/-- **THE K4 MIXED EDGES HAVE A WEIGHT-FLOOR ANGULAR GAP.**
+
+At a primitive tie the atoms are heavy.  Therefore every mixed edge of the
+K4 circuit incidence satisfies the preceding weight-normalized area bound.
+In particular, if both endpoint weights stay above `w`, its squared sine is
+at least `w²`; a mixed edge can become parallel only on a weight-collapse
+face. -/
+theorem kFourIncidence_mixedPair_weightedAngularSeparation
+    (D : WeightedDesign 6 3) (htie : IsTie D)
+    (hprimitive : IsPrimitiveDesign D)
+    {a b c x y z : Fin 6}
+    (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c)
+    (hxa : x ≠ a) (hxb : x ≠ b) (hxc : x ≠ c)
+    (hya : y ≠ a) (hyb : y ≠ b) (hyc : y ≠ c)
+    (hza : z ≠ a) (hzb : z ≠ b) (hzc : z ≠ c)
+    (hxy : x ≠ y) (hxz : x ≠ z) (hyz : y ≠ z)
+    (hfanAB : ∀ other : Fin 6, other ≠ a → other ≠ b → other ≠ x →
+      Dominates D {a, b, other})
+    (hfanAC : ∀ other : Fin 6, other ≠ a → other ≠ c → other ≠ y →
+      Dominates D {a, c, other})
+    (hfanBC : ∀ other : Fin 6, other ≠ b → other ≠ c → other ≠ z →
+      Dominates D {b, c, other})
+    {basis circuit : Fin 6}
+    (hbasis : basis ∈ ({a, b, c} : Finset (Fin 6)))
+    (hcircuit : circuit ∈ ({x, y, z} : Finset (Fin 6))) :
+    (D.weight basis * leverageOf (D.atom basis))
+        * (D.weight circuit * leverageOf (D.atom circuit))
+      ≤ crossNormSq (D.atom basis) (D.atom circuit) := by
+  have hall := allHeavy_of_isPrimitiveDesign_of_isTie_sixThree
+    D hprimitive htie
+  have hminor := kFourIncidence_mixedPairMinor_nonneg_of_mem
+    D hab hac hbc hxa hxb hxc hya hyb hyc hza hzb hzc hxy hxz hyz
+      hfanAB hfanAC hfanBC hbasis hcircuit
+  exact weightedLeverage_product_le_crossNormSq_of_pairGapMinor_nonneg
+    D basis circuit (hall basis).le (hall circuit).le hminor
 
 end Gtz
