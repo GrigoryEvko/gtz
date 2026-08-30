@@ -1785,6 +1785,7 @@ import Gtz.Wave.PrimitiveFourFanKill
 import Gtz.Wave.QuantitativePairTieDichotomy
 import Gtz.Wave.FourBlockPartialShellBalance
 import Gtz.Wave.UniqueCircuitThreeFanBudget
+import Gtz.Wave.CircuitThreeFanLorentzBalance
 import Gtz.Wave.TwoSpikeCollapse
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
@@ -44643,6 +44644,15 @@ and the primitive tie package. -/
 #print axioms Gtz.oneTwentyFive_mul_weight_le_pairGapDetDebt_of_uniqueCircuit_threeFan
 #print axioms Gtz.exists_threeFan_invCrossProduct_lt_neg_one
 #print axioms Gtz.uniqueCircuit_threeFan_budget_and_invCrossProduct
+
+-- Gtz/Wave/CircuitThreeFanLorentzBalance.lean: the weighted Lorentz kernel
+-- and the strict four-term decomposition of the circuit-plane weight.
+#print axioms Gtz.lorentzWeight_det_eq_zero_of_kernel
+#print axioms Gtz.lorentzWeight_excess_identity_of_kernel
+#print axioms Gtz.sum_compl_weight_mul_normalReading_mul_reading
+#print axioms Gtz.pairGap_inv_mulVec_crossProduct
+#print axioms Gtz.circuitPlane_weight_eq_threeFan_lorentzExcess
+#print axioms Gtz.circuitPlane_threeFan_lorentzExcess_terms_pos
 
 -- Gtz/Wave/TwoSpikeCollapse.lean: the exact laws of the two-spike collapse of the
 -- shared-pair cell, the share relation and the `2/3` threshold.

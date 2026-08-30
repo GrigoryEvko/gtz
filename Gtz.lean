@@ -7758,6 +7758,9 @@ import Gtz.Wave.FourBlockPartialShellBalance
 -- In the unique-circuit branch, the circuit pays the whole pair determinant
 -- debt and the three weak completions carry a strict Lorentz product.
 import Gtz.Wave.UniqueCircuitThreeFanBudget
+-- Parseval at the circuit-plane normal expresses its total weight exactly as
+-- four strict Lorentz excesses of the three weak completions.
+import Gtz.Wave.CircuitThreeFanLorentzBalance
 -- The exact laws of the two-spike collapse of the shared-pair cell: the
 -- share relation `sigma (1 + |c|) = 1` and the `2/3` threshold.
 import Gtz.Wave.TwoSpikeCollapse

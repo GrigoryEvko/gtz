@@ -5104,3 +5104,113 @@ second light atom (or a leverage blow-up), not a uniform margin.  That links
 the circuit lane to the landed two-spike collapse rather than to the false
 free four-block exchange jaw.  The independent-enemy branch remains the
 coexistence frontier; the final theorem is still open.
+
+## 2026-08-30 (eighty-fifth entry): the pair family drains to the same corner, and the `K_4` chart reaches it at third order
+
+Three measurements with the active-set solver of entry eighty-two.  Scripts
+`pair_fail_solve.py` and `k4_chart_solve.py` in the session scratchpad.
+
+- [M] THE PAIR FAMILY.  Weak dominator built in, one designated pair with
+  minor at most `-eps`, every pair non-parallel (`sin^2 >= delta`), all
+  weights floored.  Without the non-parallel constraint the solver reaches
+  exact ties whose failing pair has equal leverages: the parallel split ties,
+  as expected.  With it, the supremum at floor `0.05` is `-0.000775` for the
+  disjoint pair and `-0.000782` for the pair that shares an atom with the
+  dominator, IDENTICAL for `delta = 0.01, 0.03, 0.1, 0.3`.  The parallel locus
+  is not where the pair family is closest to failure.  The margin is stable
+  in `eps` (`-0.00070` at `1e-3`, `-0.00141` at `0.1`) and scales as
+  `-6.4e-5, -7.8e-4, -7.9e-3` at floors `0.02, 0.05, 0.1`.  The maximizer is
+  again four light atoms, two of them spikes of share `0.61`, and the failing
+  pair joins a moderate light atom to the dominant heavy atom.  So a failing
+  pair at a near-tie is far from parallel, and the pair family and the
+  shared-pair cell drain to the same four-light two-spike collapse.
+- [M] THE `K_4` CHART.  Tie-freeness solve inside the graphic chart (masses
+  and weights, brackets exactly zero, sixteen trees).  Supremum of the
+  minimum tree refusal: `-0.000244, -0.001840, -0.012841` at floors
+  `0.02, 0.04, 0.08`, ratios `7.5` and `7.0` per doubling: a cubic law
+  `-28 tau^3`.  The maximizer assigns the three perfect matchings of `K_4`
+  to the three roles: one matching heavy (weights `1/2 - 2 tau` each,
+  leverage `1.74` to `2.0`), one matching spiking (share `0.64`, `0.63`,
+  `0.61`), one matching moderate (share `0.06` to `0.21`).  Masses and
+  weights are equal inside each matching, so the maximizer has the Klein
+  four-group symmetry of `K_4`.
+- [M] Comparison: the full-space margin at the same corner is `-64 tau^4`
+  with brackets of order `tau^(3/2)`.  The chart reaches the corner one order
+  less degenerately.  The four non-graphic directions supply the last order.
+
+Consequence.  The singular point of the whole problem is one configuration
+up to symmetry: the `K_4` matching corner at spike share `2/3`, spike angle
+sixty degrees, heavy leverage `5/3`.  The `(5,3)` family boundary of the
+branch A record ("two unit atoms + four zero weights"), the shared-pair
+cell, the pair family and the `K_4` chart all reach it.  Everything else in
+the boxes has margin.
+
+Next action: the Klein-symmetric chart slice.  Under the symmetry the
+sixteen trees fall into four orbits (the stars, and the paths whose middle
+edge lies in each matching), and the chart has four free parameters (two
+mass ratios and two weights).  Derive the four orbit gaps exactly, prove
+tie-freeness of the symmetric slice by hand with its explicit margin, and
+mechanize it.  It is the worst case of the chart by measurement, and the
+exact local structure of the singular point.
+
+## 2026-08-30 (eighty-sixth entry): circuit-plane weight is exactly Lorentz separation
+
+`Gtz/Wave/CircuitThreeFanLorentzBalance.lean`, full
+`lake build Gtz Gtz.Audit` green at 10,523 jobs.  All six added pins show
+exactly `[propext, Classical.choice, Quot.sound]`.
+
+- [K] `lorentzWeight_det_eq_zero_of_kernel`: three scalar kernel rows for a
+  Lorentz Gram with diagonal `-1` force
+
+      det (I + Q diag(t_1,t_2,t_3)) = 0.
+
+  The proof uses the first row of the adjugate explicitly, so no spectral or
+  invertibility hypothesis is hidden.
+- [K] `lorentzWeight_excess_identity_of_kernel`: subtracting the boundary
+  values `q_ij^2=1`, `q_12 q_13 q_23=-1` rewrites the missing weight as four
+  exact excesses.
+- [K] `sum_compl_weight_mul_normalReading_mul_reading`: polarized Parseval
+  restricted to the complement of an arbitrary flat set.
+- [K] `pairGap_inv_mulVec_crossProduct`: for a positive pair, the inverse pair
+  gap sends the pair normal to its negative.
+- [K] `circuitPlane_weight_eq_threeFan_lorentzExcess`: at the actual unique
+  circuit three-fan, let `e,f,h` be the three weak completions and
+  `q_ef,q_eh,q_fh` their inverse-pair cross readings.  Then
+
+      t_a+t_b+t_c
+        = (1-t_e)t_f t_h (q_fh^2-1)
+        + (1-t_f)t_e t_h (q_eh^2-1)
+        + (1-t_h)t_e t_f (q_ef^2-1)
+        + 2 t_e t_f t_h (-q_ef q_eh q_fh-1).
+
+  The producer is the actual design: the circuit plane kills the normal,
+  Parseval supplies all three kernel rows, each weak dominator supplies the
+  diagonal `-1`, and independence supplies a nonzero height.
+- [K] `circuitPlane_threeFan_lorentzExcess_terms_pos`: all four summands on
+  the right are STRICTLY positive at a primitive tie.  Pairwise reverse
+  Cauchy gives `q_ij^2>1`; the landed three-factor theorem gives product
+  `<-1`; strict weights price every coefficient.
+
+Falsification/verification [M]: 1,349 randomly generated positive-weight
+three-fan shells with exact Parseval solve were evaluated in the circuit-plane
+gauge.  The determinant-kernel residual was at most `3.76e-16`, and the
+expanded four-term identity residual at most `5.00e-16`.  The identity is
+sharp at the nonprimitive boundary: zero circuit-plane weight forces all four
+Lorentz excess terms to vanish.  The named corpus fixtures do not inhabit the
+primitive unique-circuit hypotheses, so they are negative applicability
+controls rather than equality tests.
+
+This is the algebraic bridge to the measured escape.  If the three completion
+weights stay floored while `t_a+t_b+t_c -> 0`, every `q_ij^2-1 -> 0` and
+`-q_ef q_eh q_fh-1 -> 0`.  These are precisely the equality faces of reverse
+Lorentz Cauchy, where completion atoms merge.  Thus a unique-circuit failure
+sequence has only two options: another light completion weight, or an
+inverse-metric merge/leverage degeneration.  No uniform margin is claimed.
+
+Next action: quantify that last sentence.  Extract from the proof of
+`one_lt_sq_inv_cross_reading` an exact gap-to-parallel formula, or a compact
+separation lemma on a leverage/pair-wedge collar.  Combine it with the
+four-term identity to force a second light atom unless a pair becomes parallel
+in the limit; then feed the resulting two-light face into `TwoSpikeCollapse`.
+The independent-enemy branch remains Target A's coexistence residual, and
+`GtzWeighted 6 3` is not yet proved.
