@@ -1792,6 +1792,7 @@ import Gtz.Wave.CircuitThreeFanEuclideanCollar
 import Gtz.Wave.CircuitThreeFanHeavyCompletionCollar
 import Gtz.Wave.CircuitThreeFanExcludedLabelBridge
 import Gtz.Wave.PrimitiveTieEnemyCircuitAtlas
+import Gtz.Wave.CollapseTwinPerturbation
 import Gtz.Wave.TwoSpikeCollapse
 import Gtz.Wave.CollapseSingularPoint
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
@@ -44697,6 +44698,15 @@ and the primitive tie package. -/
 -- Gtz/Wave/PrimitiveTieEnemyCircuitAtlas.lean: unconditional quantitative
 -- enemy or final finite circuit atlas at every primitive tie.
 #print axioms Gtz.exists_oneTwentyFivePair_enemy_or_finiteCircuitAtlas
+
+-- Gtz/Wave/CollapseTwinPerturbation.lean: exact finite-leverage kill of the
+-- twin-symmetric perturbation of the common singular point.
+#print axioms Gtz.collapseTwinHeavyW
+#print axioms Gtz.collapseTwinHeavyG
+#print axioms Gtz.collapseTwinHeavyPairGhostGap
+#print axioms Gtz.collapseTwinHeavyPairGhostGap_symm
+#print axioms Gtz.collapseTwinHeavyPairGhostGap_posDef
+#print axioms Gtz.collapseTwin_heavyPairGhost_posDef_of_moments
 
 -- Gtz/Wave/TwoSpikeCollapse.lean: the exact laws of the two-spike collapse of the
 -- shared-pair cell, the share relation and the `2/3` threshold.

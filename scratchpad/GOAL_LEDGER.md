@@ -5413,6 +5413,56 @@ before the circuit-plane weight can collapse and routes the branch into the
 landed two-spike/Klein-`K_4` boundary.  The enemy coexistence branch and global
 pair family remain open; `GtzWeighted 6 3` is not yet proved.
 
+## 2026-08-30 (ninety-third entry): finite twin-symmetric perturbations are strictly killed
+
+`Gtz/Wave/CollapseTwinPerturbation.lean`, full
+`lake build Gtz Gtz.Audit` green at 10,531 jobs.  All six added pins show
+exactly `[propext, Classical.choice, Quot.sound]`.
+
+- [K] `collapseTwinHeavyW`, `collapseTwinHeavyG` and
+  `collapseTwinHeavyPairGhostGap` parameterize the twin-symmetric response of
+  the exact singular point by heavy coordinates `r,z`.
+- [K] `collapseTwinHeavyPairGhostGap_posDef`: the heavy-pair/ghost gap is
+  positive definite exactly in the region needed here,
+
+      r^2 > 1/2,       z^2 > 1.
+
+  Its three leading minors reduce to `1`, `2r^2-1`, and
+  `2(2r^2-1)(z^2-1)`.
+- [K] `collapseTwin_heavyPairGhost_posDef_of_moments`: let ghost weights be
+  `tau`, heavy weights `h`, spike share `s`, and finite spike leverage `L`.
+  Under the exact three diagonal Parseval equations
+
+      2tau + 2h + 2s/L = 1,
+      2h r^2 + s/2     = 1,
+      2h z^2 + 2tau    = 1,
+
+  with `s=(2/3)(1-4tau)`, `0<=tau<1/4`, and positive `h,L`, subtraction gives
+
+      h(z^2-1)  = s/L > 0,
+      h(2r^2-1) = 1/2 + tau - s/2 + s/L > 0.
+
+  Hence the heavy-pair-plus-ghost triple is STRICTLY positive definite at
+  every finite `L`.  The weak dominator of `CollapseSingularPoint` survives
+  only at the infinite-leverage boundary.
+
+Falsification [M]: 200,000 random admissible choices of `tau,L`, with `h,r,z`
+solved from the three moment equations, gave zero violations.  The smallest
+least eigenvalue was `1.75e-6`, approaching zero only as `L` grew toward the
+singular limit.
+
+This closes the entire twin-symmetric local slice at the common `K_4`/two-spike
+corner.  The remaining singular perturbation debt is TRANSVERSE symmetry
+breaking: show that every sufficiently small nonsymmetric response either
+inherits this strict triple or is captured by one of the already-priced
+linear Lorentz residuals.
+
+Next action: linearize the three off-diagonal Parseval equations around the
+twin slice.  The diagonal equations already give the strict `s/L` margin;
+price the antisymmetric drift against it and identify the first transverse
+combination that can cancel the heavy-pair/ghost minor.  The enemy coexistence
+branch and global pair family remain open; the final theorem is not proved.
+
 ## 2026-08-30 (ninety-second entry): every primitive tie has an enemy or the final finite circuit atlas
 
 `Gtz/Wave/PrimitiveTieEnemyCircuitAtlas.lean`, full

@@ -7779,6 +7779,9 @@ import Gtz.Wave.CircuitThreeFanExcludedLabelBridge
 -- Every primitive tie has either the quantitative independent enemy or the
 -- complete finite circuit atlas at an arbitrary light scale.
 import Gtz.Wave.PrimitiveTieEnemyCircuitAtlas
+-- On the twin-symmetric singular slice, the three Parseval moment equations
+-- make the heavy-pair/ghost triple strict at every finite spike leverage.
+import Gtz.Wave.CollapseTwinPerturbation
 -- The exact laws of the two-spike collapse of the shared-pair cell: the
 -- share relation `sigma (1 + |c|) = 1` and the `2/3` threshold.
 import Gtz.Wave.TwoSpikeCollapse
