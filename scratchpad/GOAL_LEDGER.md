@@ -6555,3 +6555,50 @@ Next action: extract the mirror-exchange graph of the eight weak dominators
 of a classified primitive `(5,3)` tie, and combine the bilinear locks around
 its smallest cycle with `mirror_reading_sq_lt_of_primitive`.  R1, the interior
 of R2, finite stability at the merge, and `GtzWeighted 6 3` remain open.
+
+## 2026-08-30 (one-hundred-ninth entry): the Klein-symmetric family is tie-free at all light weights
+
+- [K] `Gtz/Wave/SymmetricCollapseFarRegion.lean`, gate green at 10,542 jobs,
+  twelve pins, all `[propext, Classical.choice, Quot.sound]`.
+- `symmetricCollapseLocalKill_holds : SymmetricCollapseLocalKill (1/100)`:
+  every member of `SymmetricCollapseData` with `ta, tb <= 1/100` has a strict
+  Klein orbit.  `not_isTie_of_light`: its design is not a tie.  This closes
+  the local kill Prop of entries 97, 100, 103, and 105.  The collapse limit
+  of the family, the two singular points, and the whole share cube at light
+  weights carry no tie.
+- The case tree.  WLOG `ta ap^2 <= 1/4` by the involution, because the two
+  ghost `p`-shares sum to `1/2` (`parseval_p'`).  Case R1 (`bq^2 <= 1/2`):
+  leaf R1a (`4 ta an^2 < 1 + 2ta + 2tb`) gives `{w,g,b}`, leaf R1b
+  (`ap^2 > 1/2`) gives `{w,a,e}`, leaf R1c (`ap^2 <= 1/2`) gives `{w,b,a}`
+  or `{w,b,e}`.  Case R2 (`bq^2 > 1/2`): the three block failures transport
+  to the scaled chart (`blocks_fail_scaled_of_light`), the chain gives
+  `P >= 0` and `R <= 0`, and `alpha >= -1/10` follows.  For `alpha <= 1/10`
+  the `k` window and the `zeta` window put the point in `InTubeSmall`, and
+  the determinant branch of entry 103 kills it.  For `alpha > 1/10` the
+  leaves `{w,g,a}` (`an^2 <= 1/2`) and `{b,a,e}` (`an^2 > 1/2`) are strict.
+- The two exact certificates of the far leaves.  Leaf R1c:
+  `scEven_pos_of_edge`, the multilinear interpolation of the even corner
+  determinant on the box `A in [0, 1/2]`, `q in [0, tb/2]`,
+  `Z in [Z*, 1/(2ta)]`, with eight vertex values each at least
+  `2 ta tb (1 - 2ta - 2tb)`.  Leaf `{b,a,e}`: from the failed `{w,g,b}`,
+  `(-c1) k >= r1`, and the polynomial
+  `(4A - 2)(-c1 + r1) - 6(-c1)(1 - 2tb - 2A ta + 4A tb)` is positive for
+  `A >= 21/10` and `ta A <= 1/4` (minimum `0.141` on the region).
+- What the theorem does not say: nothing about the (6,3) cell outside this
+  eight-parameter family.  The family was the named candidate for a tie near
+  the collapse limit (product law `-64 (ta tb)^2`, entry 97).  It is a kernel
+  non-example at light weights.  The measured atlas of entry 105 is replaced
+  by a case tree with ten leaves and no numerics.
+- Lessons: `lt_or_le` and `le_or_lt` are absent in this Mathlib, use
+  `lt_or_ge` and `le_or_gt`.  Telescoping coefficients for
+  `linear_combination` remove the guesswork.  For a trilinear polynomial on
+  a box the interpolation identity replaces a Bernstein table.
+
+The frontier after this landing: the family is dead at light weights, the
+whole (6,3) cell minus the family is untouched by it.  The stable
+anti-symmetric directions of entry 106 say that the singular point is not a
+tie in the full 14-dim space either, but only as a measurement.
+
+Next action: lift the kill from the symmetric family to a neighborhood in
+the full tie space.  The first kernel piece is the rank of the split map at
+the singular point.

@@ -7820,3 +7820,6 @@ import Gtz.Wave.SymmetricCollapseDetBranch
 -- The `q <-> n` involution of the Klein-symmetric family: Sylvester in the order
 -- `p, n, q`, the swap of spikes and ghosts, and the mirror tube kill.
 import Gtz.Wave.SymmetricCollapseSwap
+-- The far region of the Klein-symmetric family: the finite case tree over the
+-- share cube, the two far leaves, and the local kill at weights `<= 1/100`.
+import Gtz.Wave.SymmetricCollapseFarRegion

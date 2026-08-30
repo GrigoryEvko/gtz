@@ -1805,6 +1805,7 @@ import Gtz.Wave.SymmetricCollapseChain
 import Gtz.Wave.SymmetricCollapseDetBounds
 import Gtz.Wave.SymmetricCollapseDetBranch
 import Gtz.Wave.SymmetricCollapseSwap
+import Gtz.Wave.SymmetricCollapseFarRegion
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -44876,3 +44877,17 @@ and the primitive tie package. -/
 #print axioms Gtz.SymmetricCollapseData.orbitStrict_swap_iff
 #print axioms Gtz.SymmetricCollapseData.orbitStrict_of_swap_inTubeSmall
 #print axioms Gtz.SymmetricCollapseData.not_isTie_of_swap_inTubeSmall
+
+-- The far region of the Klein-symmetric family: the family is tie-free at light weights
+#print axioms Gtz.scEven_pos_of_edge
+#print axioms Gtz.alpha_lower_of_scR_nonpos
+#print axioms Gtz.SymmetricCollapseData.leaf_R1a
+#print axioms Gtz.SymmetricCollapseData.leaf_R1b
+#print axioms Gtz.SymmetricCollapseData.leaf_R1c
+#print axioms Gtz.SymmetricCollapseData.blocks_fail_scaled_of_light
+#print axioms Gtz.SymmetricCollapseData.leaf_R2_WGA
+#print axioms Gtz.SymmetricCollapseData.leaf_R2_BAE
+#print axioms Gtz.SymmetricCollapseData.orbitStrict_R2
+#print axioms Gtz.SymmetricCollapseData.orbitStrict_of_light
+#print axioms Gtz.SymmetricCollapseData.not_isTie_of_light
+#print axioms Gtz.symmetricCollapseLocalKill_holds
