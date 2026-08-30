@@ -7978,6 +7978,9 @@ import Gtz.Wave.CenteredSplitExtraction
 -- Joint normalization of chart motion and angular splitting; the limiting
 -- chart norm and split ratio add exactly to one.
 import Gtz.Wave.SplitChartCommonScale
+-- Flattened projector/weight displacements of actual designs: the joint
+-- chart/split blow-up returns a genuine chart tangent.
+import Gtz.Wave.DesignSplitChartBlowup
 -- Local planar equality rigidity: silence against a tight cluster triangle
 -- plus nonpositive product-conic defect forces an existing cluster atom.
 import Gtz.Planar.SilentVertexRigidity
