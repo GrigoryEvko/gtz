@@ -1358,6 +1358,7 @@ import Gtz.Wave.FiveAtomQuadricChartDirection
 import Gtz.Wave.FiveThreeQuadricPolarSupport
 import Gtz.Wave.FiveThreeCrossBlockProjectorRelation
 import Gtz.Wave.FiveThreeCrossBlockTightRows
+import Gtz.Wave.CheckerboardPositiveShift
 import Gtz.Wave.InvariantBudgets
 import Gtz.Wave.KTwoCapSum
 import Gtz.Wave.BracketContractionTax
@@ -44985,3 +44986,8 @@ and the primitive tie package. -/
 #print axioms Gtz.zeroTight024_rows
 #print axioms Gtz.target_ne_zero_of_twoByTwo_kernel_of_unit
 #print axioms Gtz.exists_strict_checkerboard_relation_of_strongStationarity
+
+-- The exact convex shift into the interior of a live 2x2 table
+#print axioms Gtz.exists_pos_step_preserving_two
+#print axioms Gtz.checkerboard_parity_positive_of_live
+#print axioms Gtz.exists_strictlyPositive_shift_of_checkerboard

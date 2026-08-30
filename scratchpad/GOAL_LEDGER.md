@@ -7046,3 +7046,31 @@ a point positive in all four entries.  The refuted product formula is not
 needed.  Next action: measure these six marginal/fixed quantities over the
 continued family, identify their exact diagonal/commutator producers, and land
 the positivity lemma.
+
+## 2026-08-30 (one-hundred-twenty-first entry): the checkerboard convex shift is unconditional
+
+- [K] `Gtz/Wave/CheckerboardPositiveShift.lean`, full gate green at 10,554
+  jobs; all three new pins have exactly
+  `[propext, Classical.choice, Quot.sound]`.
+- `checkerboard_parity_positive_of_live`: a nonnegative `2 x 2` table with a
+  positive entry in every row and column has one whole checkerboard parity
+  class strictly positive.
+- `exists_pos_step_preserving_two` gives an explicit sufficiently small step
+  preserving two positive coordinates.  Combining it with the sign split
+  gives `exists_strictlyPositive_shift_of_checkerboard`: under
+
+      dNW*dNE < 0, dNW*dSW < 0, dNW*dSE > 0,
+
+  every live nonnegative `2 x 2` table admits one affine shift making ALL FOUR
+  entries strictly positive.
+
+**THE CONVEX TRANSPORTATION MECHANISM IS CLOSED.**  Together with entries
+119--120, the only remaining `(5,3)` full-support multiplier content is the
+design-side liveness statement for one balanced multiplier: the four moving
+coefficients have a positive member in each row and column, and the four
+nonmoving coefficients are positive.  Once those eight positivity readings
+are proved, adding the landed zero-mass homogeneous relation preserves balance
+and the theorem above makes the multiplier strictly positive on all eight
+active blocks.  Next action: extract those readings from the stationary
+assembly's diagonal and commutator equations; falsify each proposed producer
+over the full continued family before mechanization.

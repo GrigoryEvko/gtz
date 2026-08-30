@@ -7850,6 +7850,9 @@ import Gtz.Wave.FiveThreeCrossBlockProjectorRelation
 -- Strong stationarity selects the four canonical tight rows; strict pair
 -- minors make their cross coordinates nonzero and feed the checkerboard law.
 import Gtz.Wave.FiveThreeCrossBlockTightRows
+-- A live nonnegative 2x2 multiplier table moves into the strict positive
+-- orthant along any strict checkerboard direction.
+import Gtz.Wave.CheckerboardPositiveShift
 -- The circuit slice of the Klein-symmetric family: the exact `K4` incidence of the
 -- three-branch atlas, its chart relation, and its tie-freeness at light weights.
 import Gtz.Wave.SymmetricCollapseCircuitSlice
