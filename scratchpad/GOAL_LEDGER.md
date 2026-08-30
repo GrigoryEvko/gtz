@@ -3903,3 +3903,59 @@ if infeasible with margin, extract the active balance.  In parallel, the
 independent-enemy branch can be fed to the landed overlap trichotomy, while the
 dependent branch can be fed to captured-plane rigidity.  The global final
 goal and `PairMinorPositiveSixThree` remain open.
+
+## 2026-08-30 (sixty-fourth entry): the four-fan is an adjugate cross-Gram
+
+`Gtz/Wave/FourFanAdjugateCross.lean`, full
+`lake build Gtz Gtz.Audit` green at 10,502 jobs.  All seven pins show exactly
+`[propext, Classical.choice, Quot.sound]`.
+
+- [K] `det_mul_det_add_two_atomMatrix_cleared` is the polynomial two-update
+  determinant lemma
+
+      det(P) det(P+uu^T+vv^T)
+        = (det P + u^T adj(P)u)(det P + v^T adj(P)v)
+          - (u^T adj(P)v)(v^T adj(P)u).
+
+  It needs neither symmetry nor invertibility.
+- [K]
+  `det_mul_det_add_two_atomMatrix_eq_neg_sq_of_single_updates_singular`:
+  when `P` is symmetric and both single updates are singular, the right side
+  collapses to `-(u^T adj(P)v)^2`.
+- [K] `pairGapMinor_mul_fourSetGapDet_eq_sq_adjugateCross_of_two_dominates`
+  identifies this with two weak completions of an actual tie pair.  For
+  distinct `a,b,c,d`, if `{a,b,c}` and `{a,b,d}` dominate at a tie, then
+
+      m_ab * det(S_abcd-I)
+        = (g_c^T adj(S_ab-I) g_d)^2.
+
+  This is division-free and uses only the tie to make the two single-update
+  determinants zero.
+- [K] `fourSetGapDet_nonneg_of_fourFanPair`: if `m_ab>0`, every four-set
+  through two fan completions has nonnegative determinant.
+  `fourSetGapDet_eq_zero_iff_adjugateCross_eq_zero_of_fourFanPair` identifies
+  its equality locus exactly, and
+  `forall_fourSetGapDet_nonneg_of_fourFan` packages all six outside pairs of a
+  full four-fan.
+
+Exact control: for `P=diag(1,1,-1)`, `u=(0,0,1)`, and
+`v=(3/4,0,5/4)`, both single-update determinants vanish and both sides of the
+fan identity equal `25/16` in exact rational arithmetic.
+
+Closed interpretations:
+
+- The complementary quadruple merely resembling a `(4,3)` total tie does not
+  kill the fan: `(4,3)` ties themselves are primitive and form a nonuniform
+  family.  No unproved “tetrahedral means parallel” step is used.
+- The refuted coplanarity implication remains refuted.  The new object is the
+  **adjugate cross-Gram** of the four outside atoms.  Its six off-diagonal
+  squares, divided by `m_ab`, are exactly the six four-set determinants.
+
+Next action: transport these six nonnegative determinants through
+`naimarkSharp_exchanged_complPair_gap_det`.  A primitive quantitative fan at
+`D` should give a six-edge nonnegative pair-minor block on the complementary
+quadruple of `D*`.  Then combine the same construction at `D*` with the sharp
+private swap; the first concrete decision is whether one of the twelve local
+blocks must be strict or whether equality forces an adjugate-cross kernel and
+hence a parallel pair.  The enemy/circuit branches of entry sixty-three and
+the global pair target remain open.

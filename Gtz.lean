@@ -7695,3 +7695,6 @@ import Gtz.Wave.ComplementPairMinorFloor
 -- dependent circuit, or four weak dominators; the uniform split tie is the
 -- exact nonprimitive four-fan control.
 import Gtz.Wave.QuantitativePairTieFan
+-- A positive four-fan pair prices every four-set through the square of one
+-- adjugate cross-reading; in particular all six such determinants are nonnegative.
+import Gtz.Wave.FourFanAdjugateCross

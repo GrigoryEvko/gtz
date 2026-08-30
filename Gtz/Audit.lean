@@ -1765,6 +1765,7 @@ import Gtz.Wave.SpikeProductMultiplierProbability
 import Gtz.Wave.ComplementAdmissiblePair
 import Gtz.Wave.ComplementPairMinorFloor
 import Gtz.Wave.QuantitativePairTieFan
+import Gtz.Wave.FourFanAdjugateCross
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -44435,3 +44436,13 @@ and the primitive tie package. -/
 #print axioms Gtz.exists_oneTwentyFivePair_negativeCompletion_or_fourFan
 #print axioms Gtz.exists_oneTwentyFivePair_enemy_or_circuit_or_fourFan
 #print axioms Gtz.uniformTieDesign_positivePair_twoThree_fourFan
+
+-- Gtz/Wave/FourFanAdjugateCross.lean: cleared two-update determinant lemma
+-- and the exact fan law `m_ab det(four-set gap) = adjCross^2`.
+#print axioms Gtz.det_mul_det_add_two_atomMatrix_cleared
+#print axioms Gtz.det_mul_det_add_two_atomMatrix_eq_neg_sq_of_single_updates_singular
+#print axioms Gtz.pairGap_add_two_atoms_eq_fourSetGap
+#print axioms Gtz.pairGapMinor_mul_fourSetGapDet_eq_sq_adjugateCross_of_two_dominates
+#print axioms Gtz.fourSetGapDet_nonneg_of_fourFanPair
+#print axioms Gtz.fourSetGapDet_eq_zero_iff_adjugateCross_eq_zero_of_fourFanPair
+#print axioms Gtz.forall_fourSetGapDet_nonneg_of_fourFan
