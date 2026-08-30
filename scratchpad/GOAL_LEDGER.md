@@ -7953,3 +7953,42 @@ simple nulls in the SAME `Fin 8` selection used by the positive multiplier.
 After that, the genuinely open analytic inputs are only the nearby-tie
 recentring/perturbation-size estimate and the positivity of the SAME
 multiplier's averaged erased-weight slopes.
+
+## 2026-08-30 (one-hundred-forty-fourth entry): the positive Fin 8 family has one common transverse floor
+
+- [K] `Gtz/Wave/FiveThreeUniformActiveFloor.lean`, full gate green at
+  10,581 jobs.  Its three public pins have exactly
+  `[propext, Classical.choice, Quot.sound]`.
+- `exists_positive_finEight_stationary_pattern_fiveThree` retains the
+  `CanonicalFiveThreeBracketPattern` that the positive-multiplier construction
+  already builds internally.  This is not a second active-family choice: it
+  exposes the proof object used to select the SAME relabeling and SAME eight
+  explicit tight rows.
+- `dominates_relabeledFiveThreeActiveTriple` proves every one of those eight
+  indexed triples genuinely dominates weakly.  The canonical pattern identifies
+  the indexed family with `chartArgmaxFamily`; a `(5,3)` tie has chart objective
+  zero, so the selected block is PSD, and the chart/design domination bridge
+  returns the actual three-dimensional domination statement.
+- **CAPSTONE:**
+  `exists_positive_finEight_stationary_commonTransverseFloor_fiveThree`.
+  Every primitive `(5,3)` tie carries, on one common `Fin 8` indexing:
+
+  * a stationary multiplier positive at all eight labels;
+  * the eight explicit chart-tight rows;
+  * eight unit null probes of the corresponding actual triple gaps;
+  * a proof that each null spans its gap kernel; and
+  * one scalar `commonFloor > 0` below all eight transverse forms.
+
+  The common floor is the finite minimum supplied by
+  `exists_pos_le_forall_mem`; no compact-family or continuity hypothesis is
+  used.
+
+**THE POINTWISE EIGHT-BLOCK SPECTRAL PACKAGING IS CLOSED.**  The next bridge is
+not another floor: identify the design-null probes above with the chart-tight
+rows under the positive diagonal Gram/projection congruence.  Because both
+kernels are one-dimensional, the bridge only needs the exact kernel transport;
+signs disappear from every slope through squares.  Once landed, the positive
+multiplier, the common floor, and the sharp quadratic refusal law all speak in
+one literal selection.  The remaining true analytic wall is then the nearby
+tie-family recentering/perturbation-size estimate together with the averaged
+erased-weight slope sign.

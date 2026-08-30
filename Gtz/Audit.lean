@@ -1385,6 +1385,7 @@ import Gtz.Wave.FiveThreeFixedSemanticSwap
 import Gtz.Wave.FiveThreePositiveMultiplier
 import Gtz.Wave.FiveThreePositiveNormalCoercivity
 import Gtz.Wave.FiveThreeNormalProjectionWedge
+import Gtz.Wave.FiveThreeUniformActiveFloor
 import Gtz.Wave.InvariantBudgets
 import Gtz.Wave.KTwoCapSum
 import Gtz.Wave.BracketContractionTax
@@ -45235,3 +45236,8 @@ and the primitive tie package. -/
 #print axioms Gtz.exists_normalProjection_wedgeRate_of_positiveBalance
 #print axioms Gtz.exists_positive_ambientNormal_coercivity_fiveThree
 #print axioms Gtz.exists_positive_normalProjection_wedgeRate_fiveThree
+
+-- The same Fin 8 positive stationary family with one common spectral floor
+#print axioms Gtz.exists_positive_finEight_stationary_pattern_fiveThree
+#print axioms Gtz.dominates_relabeledFiveThreeActiveTriple
+#print axioms Gtz.exists_positive_finEight_stationary_commonTransverseFloor_fiveThree

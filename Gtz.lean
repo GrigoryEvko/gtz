@@ -7921,6 +7921,9 @@ import Gtz.Wave.FiveThreePositiveNormalCoercivity
 -- Euclidean normal projection of arbitrary chart displacements, the generic
 -- refused-block quadratic Taylor bound, and the direct five-three finite wedge.
 import Gtz.Wave.FiveThreeNormalProjectionWedge
+-- The canonical active pattern retained through the positive multiplier and
+-- one common transverse floor for all eight indexed weak dominators.
+import Gtz.Wave.FiveThreeUniformActiveFloor
 -- The circuit slice of the Klein-symmetric family: the exact `K4` incidence of the
 -- three-branch atlas, its chart relation, and its tie-freeness at light weights.
 import Gtz.Wave.SymmetricCollapseCircuitSlice
