@@ -7698,3 +7698,6 @@ import Gtz.Wave.QuantitativePairTieFan
 -- A positive four-fan pair prices every four-set through the square of one
 -- adjugate cross-reading; in particular all six such determinants are nonnegative.
 import Gtz.Wave.FourFanAdjugateCross
+-- Sharp transport of the fan: the complementary four-label block has six
+-- nonnegative pair minors and at least one strictly positive edge.
+import Gtz.Wave.FourFanSharpBlock

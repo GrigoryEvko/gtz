@@ -1766,6 +1766,7 @@ import Gtz.Wave.ComplementAdmissiblePair
 import Gtz.Wave.ComplementPairMinorFloor
 import Gtz.Wave.QuantitativePairTieFan
 import Gtz.Wave.FourFanAdjugateCross
+import Gtz.Wave.FourFanSharpBlock
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -44446,3 +44447,16 @@ and the primitive tie package. -/
 #print axioms Gtz.fourSetGapDet_nonneg_of_fourFanPair
 #print axioms Gtz.fourSetGapDet_eq_zero_iff_adjugateCross_eq_zero_of_fourFanPair
 #print axioms Gtz.forall_fourSetGapDet_nonneg_of_fourFan
+
+-- Gtz/Wave/FourFanSharpBlock.lean: local sharp sign/zero dictionaries, the
+-- six-edge nonnegative outside block, and the dimension-forced strict edge.
+#print axioms Gtz.naimarkSharp_pairGapMinor_nonneg_of_complGapDet_nonneg
+#print axioms Gtz.naimarkSharp_pairGapMinor_eq_zero_iff_complGapDet_eq_zero
+#print axioms Gtz.naimarkSharp_pairGapMinor_pos_of_complGapDet_pos
+#print axioms Gtz.naimarkSharp_pairGapMinor_nonneg_of_fourFan_compl
+#print axioms Gtz.naimarkSharp_pairGapMinor_eq_zero_iff_adjugateCross_eq_zero_of_fourFan_compl
+#print axioms Gtz.naimarkSharp_pairGapMinor_pos_iff_adjugateCross_ne_zero_of_fourFan_compl
+#print axioms Gtz.naimarkSharp_pairGapMinor_nonneg_on_outside_of_fourFan
+#print axioms Gtz.exists_adjugateCross_ne_zero_of_four_equal_selfReadings
+#print axioms Gtz.exists_fourSetGapDet_pos_of_fourFan
+#print axioms Gtz.exists_naimarkSharp_pairGapMinor_pos_on_outside_of_fourFan

@@ -3959,3 +3959,52 @@ private swap; the first concrete decision is whether one of the twelve local
 blocks must be strict or whether equality forces an adjugate-cross kernel and
 hence a parallel pair.  The enemy/circuit branches of entry sixty-three and
 the global pair target remain open.
+
+## 2026-08-30 (sixty-fifth entry): a four-fan gives a strict sharp block
+
+`Gtz/Wave/FourFanSharpBlock.lean`, full `lake build Gtz Gtz.Audit` green at
+10,503 jobs.  All ten pins show exactly
+`[propext, Classical.choice, Quot.sound]`.
+
+- [K] The local exchanged-sharp dictionary is now sign-complete:
+  `naimarkSharp_pairGapMinor_nonneg_of_complGapDet_nonneg`,
+  `naimarkSharp_pairGapMinor_eq_zero_iff_complGapDet_eq_zero`, and
+  `naimarkSharp_pairGapMinor_pos_of_complGapDet_pos` transport the nonnegative,
+  zero, and positive loci of one complementary four-set determinant in `D`
+  to the corresponding pair minor in `naimarkSharpDesign F hm`.  These are
+  pointwise theorems; no global minor family is assumed.
+- [K] For two completions of a positive fan pair, the transported sharp pair
+  is nonnegative, and its zero/strict alternatives are exactly the zero/nonzero
+  alternatives of the fan adjugate cross-reading.  The precise dictionary is
+  carried by
+  `naimarkSharp_pairGapMinor_nonneg_of_fourFan_compl`,
+  `naimarkSharp_pairGapMinor_eq_zero_iff_adjugateCross_eq_zero_of_fourFan_compl`,
+  and
+  `naimarkSharp_pairGapMinor_pos_iff_adjugateCross_ne_zero_of_fourFan_compl`.
+- [K] `naimarkSharp_pairGapMinor_nonneg_on_outside_of_fourFan` packages the
+  whole result: if `{a,b}` is a positive pair and all four triples `{a,b,c}`
+  dominate, then all six pair minors on the outside quadruple are nonnegative
+  in the sharp design.
+- [K] The block cannot vanish identically.  The unconditional linear-algebra
+  theorem `exists_adjugateCross_ne_zero_of_four_equal_selfReadings` says that
+  four vectors in dimension three with one common nonzero self-reading cannot
+  be mutually orthogonal for the same bilinear form.  Applied to the fan,
+  `exists_fourSetGapDet_pos_of_fourFan` forces one of the six fan four-set
+  determinants to be strictly positive, and
+  `exists_naimarkSharp_pairGapMinor_pos_on_outside_of_fourFan` transports it
+  to a strictly positive edge of the sharp outside block.
+
+This closes the all-zero-block escape without primitivity, but it does not
+kill the fan: the conclusion is a nonnegative `K4` block with at least one
+strict edge in `D*`, not the global pair family and not a second four-fan.
+The shipped nonprimitive uniform tie remains a legal control.
+
+Next action: use the sharp tie structure, not another sign translation.  At
+`D*`, combine the strict edge in this nonnegative outside `K4` with the
+quantitative complement-pair selector.  Decide whether the resulting forced
+pair can be chosen to cross the original fan pair; if so, its completion
+dichotomy produces an enemy/circuit or an overlapping fan and strictly shrinks
+the primitive fan residual.  If the selector can remain trapped inside the
+`K4`, characterize that trapped graph exactly before attempting a proof.
+The global final goal, `PairMinorPositiveSixThree`, and the half-weight
+nonblind coexistence residual remain open.
