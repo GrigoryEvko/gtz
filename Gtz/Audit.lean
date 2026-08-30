@@ -1407,6 +1407,7 @@ import Gtz.Wave.SplitChartCommonScale
 import Gtz.Wave.DesignSplitChartBlowup
 import Gtz.Wave.RankOneMergeWhitening
 import Gtz.Wave.CorrectedMergeLimit
+import Gtz.Wave.CorrectedMergeBoundaryTie
 import Gtz.Planar.SilentVertexRigidity
 import Gtz.Planar.SilentAtomRigidity
 import Gtz.Wave.InvariantBudgets
@@ -45428,6 +45429,11 @@ and the primitive tie package. -/
 #print axioms Gtz.tendsto_arbitraryMergedAtom
 #print axioms Gtz.tendsto_arbitraryMergeReducedMass
 #print axioms Gtz.primitiveTieCorrectedMergedDesign_tendsto
+#print axioms Gtz.mergedAtom_self
+#print axioms Gtz.mergeScaleSq_one
+#print axioms Gtz.arbitraryMergedAtom_eq_mergedParallelDesign_atom_of_atoms_eq
+#print axioms Gtz.arbitraryMergedWeight_eq_mergedParallelDesign_weight
+#print axioms Gtz.exists_boundaryTie_of_correctedMergedDesign_tendsto
 
 -- One-point equality rigidity on the planar product conic
 #print axioms Gtz.silent_heavy_nonposDefect_is_cluster

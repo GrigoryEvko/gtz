@@ -7987,6 +7987,9 @@ import Gtz.Wave.RankOneMergeWhitening
 -- Coordinatewise continuity of corrected primitive-tie merges at the
 -- equal-atom boundary.
 import Gtz.Wave.CorrectedMergeLimit
+-- Equal-atom raw limits coincide with `mergedParallelDesign` and therefore
+-- inherit the solved five-three tie property.
+import Gtz.Wave.CorrectedMergeBoundaryTie
 -- Local planar equality rigidity: silence against a tight cluster triangle
 -- plus nonpositive product-conic defect forces an existing cluster atom.
 import Gtz.Planar.SilentVertexRigidity
