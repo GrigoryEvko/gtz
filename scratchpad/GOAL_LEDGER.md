@@ -7130,3 +7130,42 @@ the strict shared-pair minors to force the rational-witness obstruction in
 general.  Separately, derive fixed-coefficient positivity from the diagonal
 system before spending commutation there.  The diagonal-only door is closed
 and must not be retried.
+
+## 2026-08-30 (one-hundred-twenty-third entry): the dead-row commutator has a manifestly positive square
+
+- [M, broad] Canonical-from-sharp reconstruction parameterizes the whole
+  primitive `(5,3)` tie family by the five positive weights with classes
+  `(0)(13)(24)`.  Under each dead moving row/column, the diagonal equations
+  make one shared-atom commutator entry INVARIANT over the remaining multiplier
+  fiber.  Across 651 feasible dead-face solves from continued ties, the four
+  identities held to relative error below `9.1e-13`:
+
+      dead (0,1): comm01^2 = t0*t3^2 /
+        (25*(1-t1)*(t1+t3)*(1-t1-t3)),
+      dead (2,3): comm01^2 = t0*t1^2 /
+        (25*(1-t1)*(t1+t3)*(1-t1-t3)),
+      dead (0,2): comm02^2 = t0*t4^2 /
+        (25*(1-t2)*(t2+t4)*(1-t2-t4)),
+      dead (1,3): comm02^2 = t0*t2^2 /
+        (25*(1-t2)*(t2+t4)*(1-t2-t4)).
+
+- [M, 120 digits] `five_three_dead_row_formula_high_precision.py` rebuilt the
+  canonical chart from a nonsymmetric rational positive weight vector through
+  the sharp `(2,2,1)` projection, solved the dead-face diagonal systems, and
+  checked all four square identities with residuals `6.1e-123`, `2.1e-123`,
+  `7.6e-124`, and `2.5e-123`.
+- [K] `Gtz/Wave/FiveThreeDeadRowCommSquare.lean`, full gate green at 10,556
+  jobs; all three public pins have exactly
+  `[propext, Classical.choice, Quot.sound]`.
+  `fiveThreeDeadRowCommSquare_pos` proves the displayed rational expression is
+  strictly positive from the four positive mass groups summing to one.
+  `comm_ne_zero_of_sq_eq_fiveThreeDeadRowCommSquare` and its `False` consumer
+  turn the semantic square identity plus commutation into the dead-row kill.
+
+**MOVING LIVENESS IS NOW ONE IDENTITY, NOT AN INEQUALITY.**  The remaining
+theorem on this half is `FiveThreeDeadRowCommSquareSemantic`: transport the
+sharp `(2,2,1)` class chart to the primal chart and prove the four displayed
+equalities.  No optimization, sign choice, or margin remains after that.  The
+weight formula is manifestly positive and all four row/column cases follow by
+class swaps.  Fixed-coefficient positivity remains the other half of
+`FiveThreeBalancedMultiplierLiveness`.

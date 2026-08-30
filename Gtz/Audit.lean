@@ -1360,6 +1360,7 @@ import Gtz.Wave.FiveThreeCrossBlockProjectorRelation
 import Gtz.Wave.FiveThreeCrossBlockTightRows
 import Gtz.Wave.CheckerboardPositiveShift
 import Gtz.Wave.FiveThreeLivenessDiagonalRefutation
+import Gtz.Wave.FiveThreeDeadRowCommSquare
 import Gtz.Wave.InvariantBudgets
 import Gtz.Wave.KTwoCapSum
 import Gtz.Wave.BracketContractionTax
@@ -45000,3 +45001,8 @@ and the primitive tie package. -/
 #print axioms Gtz.diamondDiagonalRowZeroAssembly_diag
 #print axioms Gtz.diamondDiagonalRowZero_commutator_one_two
 #print axioms Gtz.diamondDiagonalRowZero_not_commute
+
+-- Positivity of the factored canonical dead-row commutator square
+#print axioms Gtz.fiveThreeDeadRowCommSquare_pos
+#print axioms Gtz.comm_ne_zero_of_sq_eq_fiveThreeDeadRowCommSquare
+#print axioms Gtz.false_of_comm_eq_zero_of_sq_eq_fiveThreeDeadRowCommSquare

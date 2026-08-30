@@ -7856,6 +7856,9 @@ import Gtz.Wave.CheckerboardPositiveShift
 -- Exact diamond witness showing that constant diagonal stationarity alone
 -- permits a dead moving row; the commutator is essential for liveness.
 import Gtz.Wave.FiveThreeLivenessDiagonalRefutation
+-- Manifest positivity of the factored dead-row commutator square and its
+-- zero-commutator contradiction consumer.
+import Gtz.Wave.FiveThreeDeadRowCommSquare
 -- The circuit slice of the Klein-symmetric family: the exact `K4` incidence of the
 -- three-branch atlas, its chart relation, and its tie-freeness at light weights.
 import Gtz.Wave.SymmetricCollapseCircuitSlice
