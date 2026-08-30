@@ -1779,6 +1779,7 @@ import Gtz.Wave.FourBlockEqualityPartition
 import Gtz.Wave.FourBlockEqualityOriented
 import Gtz.Wave.FourBlockEqualityCongruence
 import Gtz.Wave.FourBlockEqualityInverseCut
+import Gtz.Wave.FourBlockCutParseval
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -44591,3 +44592,13 @@ and the primitive tie package. -/
 #print axioms Gtz.unitOutsideDefect_congruence_eq_inverseShellDefect
 #print axioms Gtz.fourBlock_inverseShell_parallel_or_twoCut
 #print axioms Gtz.primitiveTie_fourBlock_two_inverseCuts
+#print axioms Gtz.inverseShell_cross_product_eq_of_cut
+#print axioms Gtz.inverseShell_all_opposite_products_eq_of_cutAB
+
+-- Gtz/Wave/FourBlockCutParseval.lean: strict weight positivity kills the
+-- canonical pair of distinct selector cuts.
+#print axioms Gtz.atom_dot_unitOutsideShadow_eq_defect
+#print axioms Gtz.otherOutside_mixed_reading_product_eq_zero_of_cut
+#print axioms Gtz.eq_smul_middle_of_two_tripleBrackets_zero
+#print axioms Gtz.tripleBracket_ne_zero_of_unit_fourBlock_posDef
+#print axioms Gtz.parallel_of_positive_otherWeight_of_cutAB

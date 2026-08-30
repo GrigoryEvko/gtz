@@ -4728,3 +4728,49 @@ then transport the other five ordered distinct cut pairs by the two block
 permutations `[0,1,3,2]`, `[0,2,3,1]` and by swapping the outside labels.  This
 should close the primitive four-fan branch outright.  The enemy/circuit
 branches, global pair target, and final theorem remain open.
+
+## 2026-08-30 (eightieth entry): strict weight positivity kills the canonical cuts
+
+`Gtz/Wave/FourBlockCutParseval.lean` plus the inverse-product layer of
+`Gtz/Wave/FourBlockEqualityInverseCut.lean`, full
+`lake build Gtz Gtz.Audit` green at 10,516 jobs.  All seven added pins show
+exactly `[propext, Classical.choice, Quot.sound]`.
+
+- [K] `inverseShell_cross_product_eq_of_cut`: each inverse-shell `2+2` cut has
+  rank-one cross pairing block.  `inverseShell_all_opposite_products_eq_of_cutAB`
+  shows two canonical distinct cuts equate all three opposite-edge products.
+- [K] `otherOutside_mixed_reading_product_eq_zero_of_cut`: for cut
+  `A={0,1}|{2,3}`, the two shadows of atoms `0` and `2` are orthogonal and every
+  block summand vanishes in their mixed Parseval slot.  Exactly
+
+      t_B (outside_B·shadow_0)(outside_B·shadow_2) = 0
+
+  remains.
+- [K] `eq_smul_middle_of_two_tripleBrackets_zero`: the Cramer intersection
+  lemma.  Two independent pair planes sharing their middle vector have only
+  that vector's line in common.
+- [K] `tripleBracket_ne_zero_of_unit_fourBlock_posDef`: every three members of
+  a unit positive four-block are independent.  The proof adds the PSD
+  projector `I-u uᵀ` to the positive total gap.
+- [K] `parallel_of_positive_otherWeight_of_cutAB`: a positive second outside
+  weight makes one mixed reading zero; its distinct B-cut then pins that atom
+  to a block line.  The canonical A/B cut pair therefore forces a parallel
+  pair.  This spends `0 < t_B` exactly once and has no quantitative margin.
+
+Exact boundary control [K/M]: at the regular tetrahedral block, the A and B
+circuit diagonals satisfy all eight cut equations and all no-strict triple
+conditions, but solving Parseval gives weights
+
+    (1/4,1/4,1/4,1/4,0,0).
+
+Thus the theorem is sharp and Wall 3 is consumed at precisely the correct
+place.  The positive bracket-only refuter of entry seventy-eight is excluded
+because it fails the cut equations.
+
+Next action: land the A/C and B/C relabels and the six-case unit assembly,
+then the already-compiling design consumer `false_of_primitiveTie_fourBlock`.
+That theorem normalizes an actual primitive tie, transports Parseval and the
+twelve exchange refusals, and calls the six-case assembly.  Once gated, the
+primitive positive four-block package is empty and the four-fan branch can be
+wired back to its sharp dual.  The enemy/circuit branches, global pair target,
+and final theorem remain open.

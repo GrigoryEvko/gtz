@@ -46,6 +46,76 @@ def InverseShellTwoCut
       inverseShellDefect form (atom 3) (atom 1) outside = 0 ∧
       inverseShellDefect form (atom 3) (atom 2) outside = 0)
 
+/-- The bilinear pairing of the raw inverse-shell metric. -/
+noncomputable def inverseShellPairing
+    (form : Matrix (Fin 3) (Fin 3) ℝ)
+    (first second : Fin 3 → ℝ) : ℝ :=
+  first ⬝ᵥ (form⁻¹ *ᵥ second)
+
+/-- Four zero entries of a `2+2` inverse-shell cut make its cross pairing
+block rank one. -/
+theorem inverseShell_cross_product_eq_of_cut
+    (form : Matrix (Fin 3) (Fin 3) ℝ)
+    (first second third fourth outside : Fin 3 → ℝ)
+    (hfirstThird : inverseShellDefect form first third outside = 0)
+    (hfirstFourth : inverseShellDefect form first fourth outside = 0)
+    (hsecondThird : inverseShellDefect form second third outside = 0)
+    (hsecondFourth : inverseShellDefect form second fourth outside = 0) :
+    inverseShellPairing form first third * inverseShellPairing form second fourth
+      = inverseShellPairing form first fourth * inverseShellPairing form second third := by
+  have h13 : inverseShellPairing form first third
+      = inverseShellPairing form first outside
+          * inverseShellPairing form third outside := by
+    simpa only [inverseShellDefect, inverseShellPairing, sub_eq_zero] using hfirstThird
+  have h14 : inverseShellPairing form first fourth
+      = inverseShellPairing form first outside
+          * inverseShellPairing form fourth outside := by
+    simpa only [inverseShellDefect, inverseShellPairing, sub_eq_zero] using hfirstFourth
+  have h23 : inverseShellPairing form second third
+      = inverseShellPairing form second outside
+          * inverseShellPairing form third outside := by
+    simpa only [inverseShellDefect, inverseShellPairing, sub_eq_zero] using hsecondThird
+  have h24 : inverseShellPairing form second fourth
+      = inverseShellPairing form second outside
+          * inverseShellPairing form fourth outside := by
+    simpa only [inverseShellDefect, inverseShellPairing, sub_eq_zero] using hsecondFourth
+  rw [h13, h14, h23, h24]
+  ring
+
+/-- Two distinct canonical cuts equate all three opposite-edge products of
+the inverse-shell Gram matrix. -/
+theorem inverseShell_all_opposite_products_eq_of_cutAB
+    (form : Matrix (Fin 3) (Fin 3) ℝ)
+    (hformSymm : formᵀ = form)
+    (atom : Fin 4 → (Fin 3 → ℝ)) (outsideA outsideB : Fin 3 → ℝ)
+    (hA02 : inverseShellDefect form (atom 0) (atom 2) outsideA = 0)
+    (hA03 : inverseShellDefect form (atom 0) (atom 3) outsideA = 0)
+    (hA12 : inverseShellDefect form (atom 1) (atom 2) outsideA = 0)
+    (hA13 : inverseShellDefect form (atom 1) (atom 3) outsideA = 0)
+    (hB01 : inverseShellDefect form (atom 0) (atom 1) outsideB = 0)
+    (hB03 : inverseShellDefect form (atom 0) (atom 3) outsideB = 0)
+    (hB21 : inverseShellDefect form (atom 2) (atom 1) outsideB = 0)
+    (hB23 : inverseShellDefect form (atom 2) (atom 3) outsideB = 0) :
+    inverseShellPairing form (atom 0) (atom 2)
+          * inverseShellPairing form (atom 1) (atom 3)
+        = inverseShellPairing form (atom 0) (atom 3)
+          * inverseShellPairing form (atom 1) (atom 2)
+      ∧ inverseShellPairing form (atom 0) (atom 1)
+          * inverseShellPairing form (atom 2) (atom 3)
+        = inverseShellPairing form (atom 0) (atom 3)
+          * inverseShellPairing form (atom 1) (atom 2) := by
+  constructor
+  · exact inverseShell_cross_product_eq_of_cut form
+      (atom 0) (atom 1) (atom 2) (atom 3) outsideA hA02 hA03 hA12 hA13
+  · have hraw := inverseShell_cross_product_eq_of_cut form
+      (atom 0) (atom 2) (atom 1) (atom 3) outsideB hB01 hB03 hB21 hB23
+    have hcomm : inverseShellPairing form (atom 2) (atom 1)
+        = inverseShellPairing form (atom 1) (atom 2) := by
+      apply dotProduct_mulVec_comm_of_transpose_eq
+      rw [Matrix.transpose_nonsing_inv, hformSymm]
+    rw [hcomm] at hraw
+    exact hraw
+
 theorem transpose_mulVec_pairing_eq
     (P : Matrix (Fin 3) (Fin 3) ℝ) (first second : Fin 3 → ℝ) :
     (Pᵀ *ᵥ first) ⬝ᵥ (Pᵀ *ᵥ second)

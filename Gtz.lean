@@ -7739,3 +7739,6 @@ import Gtz.Wave.FourBlockEqualityCongruence
 -- Retain the four zero selector entries per outside atom as raw inverse-metric
 -- `2+2` cuts; bracket incidence alone is provably insufficient.
 import Gtz.Wave.FourBlockEqualityInverseCut
+-- The mixed Parseval slot of two distinct cuts spends strict positivity of the
+-- second outside weight and forces a parallel pair.
+import Gtz.Wave.FourBlockCutParseval
