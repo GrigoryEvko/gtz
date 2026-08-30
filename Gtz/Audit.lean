@@ -1405,6 +1405,7 @@ import Gtz.Wave.ChartSecantTangent
 import Gtz.Wave.CenteredSplitExtraction
 import Gtz.Wave.SplitChartCommonScale
 import Gtz.Wave.DesignSplitChartBlowup
+import Gtz.Wave.RankOneMergeWhitening
 import Gtz.Planar.SilentVertexRigidity
 import Gtz.Planar.SilentAtomRigidity
 import Gtz.Wave.InvariantBudgets
@@ -45403,6 +45404,21 @@ and the primitive tie package. -/
 #print axioms Gtz.normalized_designChartDisplacement_matrix_apply
 #print axioms Gtz.normalized_designChartDisplacement_weight_apply
 #print axioms Gtz.exists_designSplitChart_tangent_subseq
+#print axioms Gtz.shearMatrix_mulVec
+#print axioms Gtz.shearMatrix_transpose
+#print axioms Gtz.whitenGain_rankOne_coefficient_eq_zero
+#print axioms Gtz.shearMatrix_whitens_one_sub_atomMatrix
+#print axioms Gtz.arbitraryMergedWeight_pos
+#print axioms Gtz.sum_arbitraryMergedWeight
+#print axioms Gtz.sum_arbitraryMergedMoment
+#print axioms Gtz.arbitraryMergeWhitener_congruence
+#print axioms Gtz.correctedArbitraryMergedDesign_weight
+#print axioms Gtz.correctedArbitraryMergedDesign_atom
+#print axioms Gtz.arbitraryMergeWhitener_eq_one_of_atoms_eq
+#print axioms Gtz.arbitraryMerge_unsat_of_moment_posDef
+#print axioms Gtz.arbitraryMerge_unsat_of_primitiveTie
+#print axioms Gtz.primitiveTieCorrectedMergedDesign_weight
+#print axioms Gtz.primitiveTieCorrectedMergedDesign_atom
 
 -- One-point equality rigidity on the planar product conic
 #print axioms Gtz.silent_heavy_nonposDefect_is_cluster

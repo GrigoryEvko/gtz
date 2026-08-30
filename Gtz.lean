@@ -7981,6 +7981,9 @@ import Gtz.Wave.SplitChartCommonScale
 -- Flattened projector/weight displacements of actual designs: the joint
 -- chart/split blow-up returns a genuine chart tangent.
 import Gtz.Wave.DesignSplitChartBlowup
+-- Arbitrary two-atom weighted means leave one exact rank-one defect; the
+-- explicit shear whitener produces a genuine corrected five-point design.
+import Gtz.Wave.RankOneMergeWhitening
 -- Local planar equality rigidity: silence against a tight cluster triangle
 -- plus nonpositive product-conic defect forces an existing cluster atom.
 import Gtz.Planar.SilentVertexRigidity
