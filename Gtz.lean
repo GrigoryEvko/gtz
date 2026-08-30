@@ -7960,6 +7960,9 @@ import Gtz.Wave.FiveThreeDoubletonShareFloor
 -- Every nonzero centered atom split is detected with a strictly positive
 -- signed slope by an adjacent weak dominator of the primitive five-three tie.
 import Gtz.Wave.FiveThreeSplitSlopeDetection
+-- The positive split slope fires a genuinely positive-definite adjacent
+-- triple somewhere along every vanishing-scale realization of that germ.
+import Gtz.Wave.FiveThreeSplitGermExclusion
 -- Local planar equality rigidity: silence against a tight cluster triangle
 -- plus nonpositive product-conic defect forces an existing cluster atom.
 import Gtz.Planar.SilentVertexRigidity
