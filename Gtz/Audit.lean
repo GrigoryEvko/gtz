@@ -44557,3 +44557,10 @@ and the primitive tie package. -/
 #print axioms Gtz.unitOutsideDefect_mulVec_representation
 #print axioms Gtz.unitOutsideDefect_disconnected
 #print axioms Gtz.unitOutsideDefect_parallel_or_twoCut
+#print axioms Gtz.unitOutsideShadow_pairing
+#print axioms Gtz.tripleBracket_unitOutsideShadow
+#print axioms Gtz.parallel_or_pairBrackets_zero_of_unitOutsideDefect_cut
+#print axioms Gtz.unitOutsideDefect_parallel_or_pairPlanes
+#print axioms Gtz.false_of_two_outside_same_pairPlanes
+#print axioms Gtz.two_unitOutsideDefects_distinct_pairPlanes
+#print axioms Gtz.partialDependency_eq_smul_outside_of_pairPlanes

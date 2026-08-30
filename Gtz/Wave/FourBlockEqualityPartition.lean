@@ -680,4 +680,357 @@ theorem unitOutsideDefect_parallel_or_twoCut
         index hisolated⟩
   · exact Or.inr hcut
 
+/-! ## Geometric meaning of a `2+2` cut -/
+
+/-- Orthogonal projection of one block atom away from a unit outside atom. -/
+def unitOutsideShadow (atom : Fin 4 → (Fin 3 → ℝ))
+    (outside : Fin 3 → ℝ) (index : Fin 4) : Fin 3 → ℝ :=
+  atom index - (atom index ⬝ᵥ outside) • outside
+
+theorem unitOutsideShadow_dot_outside
+    (atom : Fin 4 → (Fin 3 → ℝ)) (outside : Fin 3 → ℝ)
+    (houtside : outside ⬝ᵥ outside = 1) (index : Fin 4) :
+    unitOutsideShadow atom outside index ⬝ᵥ outside = 0 := by
+  simp only [unitOutsideShadow, sub_dotProduct, smul_dotProduct, smul_eq_mul,
+    houtside, mul_one, sub_self]
+
+theorem unitOutsideShadow_pairing
+    (atom : Fin 4 → (Fin 3 → ℝ)) (outside : Fin 3 → ℝ)
+    (houtside : outside ⬝ᵥ outside = 1) (first second : Fin 4) :
+    unitOutsideShadow atom outside first ⬝ᵥ
+        unitOutsideShadow atom outside second
+      = unitOutsideDefect atom outside first second := by
+  simp only [unitOutsideShadow, unitOutsideDefect, sub_dotProduct,
+    dotProduct_sub, smul_dotProduct, dotProduct_smul, smul_eq_mul, houtside]
+  rw [dotProduct_comm outside (atom second)]
+  ring
+
+theorem tripleBracket_unitOutsideShadow
+    (atom : Fin 4 → (Fin 3 → ℝ)) (outside : Fin 3 → ℝ)
+    (first second : Fin 4) :
+    tripleBracket (unitOutsideShadow atom outside first)
+        (unitOutsideShadow atom outside second) outside
+      = tripleBracket (atom first) (atom second) outside := by
+  simp only [unitOutsideShadow, tripleBracket_eq, Pi.sub_apply, Pi.smul_apply,
+    smul_eq_mul]
+  ring
+
+/-- A zero cross block of the selector defect says that either one of the two
+chosen pole shadows vanishes (an actual parallel atom), or both paired block
+planes contain the outside vector. -/
+theorem parallel_or_pairBrackets_zero_of_unitOutsideDefect_cut
+    (atom : Fin 4 → (Fin 3 → ℝ)) (outside : Fin 3 → ℝ)
+    (houtside : outside ⬝ᵥ outside = 1)
+    (first second third fourth : Fin 4)
+    (hfirstThird : unitOutsideDefect atom outside first third = 0)
+    (hfirstFourth : unitOutsideDefect atom outside first fourth = 0)
+    (hsecondThird : unitOutsideDefect atom outside second third = 0) :
+    atom first = (atom first ⬝ᵥ outside) • outside ∨
+      atom third = (atom third ⬝ᵥ outside) • outside ∨
+      (tripleBracket (atom first) (atom second) outside = 0 ∧
+        tripleBracket (atom third) (atom fourth) outside = 0) := by
+  let shadow := unitOutsideShadow atom outside
+  by_cases hfirstZero : shadow first = 0
+  · exact Or.inl (by simpa only [shadow, unitOutsideShadow, sub_eq_zero]
+      using hfirstZero)
+  by_cases hthirdZero : shadow third = 0
+  · exact Or.inr (Or.inl (by simpa only [shadow, unitOutsideShadow, sub_eq_zero]
+      using hthirdZero))
+  right
+  right
+  have hshadowOutside : ∀ index, shadow index ⬝ᵥ outside = 0 := by
+    intro index
+    exact unitOutsideShadow_dot_outside atom outside houtside index
+  have hshadowPair : ∀ a b,
+      shadow a ⬝ᵥ shadow b = unitOutsideDefect atom outside a b := by
+    intro a b
+    exact unitOutsideShadow_pairing atom outside houtside a b
+  have hdefectComm : ∀ a b, unitOutsideDefect atom outside b a
+      = unitOutsideDefect atom outside a b := by
+    intro a b
+    exact congrFun (congrFun (unitOutsideDefect_transpose atom outside) a) b
+  constructor
+  · have hzero := tripleBracket_eq_zero_of_pole_orthogonal
+        (shadow first) (shadow second) outside
+        (dotProduct_self_pos hthirdZero)
+        (by rw [hshadowPair, hfirstThird])
+        (by rw [hshadowPair, hsecondThird])
+        (by rw [dotProduct_comm, hshadowOutside])
+    rw [tripleBracket_unitOutsideShadow atom outside first second] at hzero
+    exact hzero
+  · have hzero := tripleBracket_eq_zero_of_pole_orthogonal
+        (shadow third) (shadow fourth) outside
+        (dotProduct_self_pos hfirstZero)
+        (by rw [hshadowPair, hdefectComm first third, hfirstThird])
+        (by rw [hshadowPair, hdefectComm first fourth, hfirstFourth])
+        (by rw [dotProduct_comm, hshadowOutside])
+    rw [tripleBracket_unitOutsideShadow atom outside third fourth] at hzero
+    exact hzero
+
+/-- **THE COMPLETE GEOMETRIC EQUALITY ALTERNATIVE.**  At a represented unit
+outside vector, a nonpositive selector defect either gives an actual parallel
+block atom, or the outside vector lies in both pair planes of one of the three
+partitions of the four block labels. -/
+theorem unitOutsideDefect_parallel_or_pairPlanes
+    (atom : Fin 4 → (Fin 3 → ℝ)) (outside : Fin 3 → ℝ)
+    (dependency coefficient : Fin 4 → ℝ)
+    (hdependencyPos : ∀ index, 0 < dependency index)
+    (hdependency : atomBlend atom dependency = 0)
+    (hcoefficient : atomBlend atom coefficient = outside)
+    (hatomUnit : ∀ index, atom index ⬝ᵥ atom index = 1)
+    (houtside : outside ⬝ᵥ outside = 1)
+    (hoff : ∀ first second, first ≠ second →
+      unitOutsideDefect atom outside first second ≤ 0) :
+    (∃ index, atom index = (atom index ⬝ᵥ outside) • outside) ∨
+      (tripleBracket (atom 0) (atom 1) outside = 0 ∧
+        tripleBracket (atom 2) (atom 3) outside = 0) ∨
+      (tripleBracket (atom 0) (atom 2) outside = 0 ∧
+        tripleBracket (atom 1) (atom 3) outside = 0) ∨
+      (tripleBracket (atom 0) (atom 3) outside = 0 ∧
+        tripleBracket (atom 1) (atom 2) outside = 0) := by
+  rcases unitOutsideDefect_parallel_or_twoCut atom outside dependency coefficient
+      hdependencyPos hdependency hcoefficient hatomUnit houtside hoff with
+    hparallel | hcut
+  · exact Or.inl hparallel
+  rcases hcut with hcut | hcut | hcut
+  · rcases parallel_or_pairBrackets_zero_of_unitOutsideDefect_cut
+      atom outside houtside 0 1 2 3 hcut.1 hcut.2.1 hcut.2.2.1 with
+      hpar | hpar | hplanes
+    · exact Or.inl ⟨0, hpar⟩
+    · exact Or.inl ⟨2, hpar⟩
+    · exact Or.inr (Or.inl hplanes)
+  · rcases parallel_or_pairBrackets_zero_of_unitOutsideDefect_cut
+      atom outside houtside 0 2 1 3 hcut.1 hcut.2.1 hcut.2.2.1 with
+      hpar | hpar | hplanes
+    · exact Or.inl ⟨0, hpar⟩
+    · exact Or.inl ⟨1, hpar⟩
+    · exact Or.inr (Or.inr (Or.inl hplanes))
+  · rcases parallel_or_pairBrackets_zero_of_unitOutsideDefect_cut
+      atom outside houtside 0 3 1 2 hcut.1 hcut.2.1 hcut.2.2.1 with
+      hpar | hpar | hplanes
+    · exact Or.inl ⟨0, hpar⟩
+    · exact Or.inl ⟨1, hpar⟩
+    · exact Or.inr (Or.inr (Or.inr hplanes))
+
+/-! ## The two-outside partition collision -/
+
+/-- Two independent outside vectors cannot lie in the same two pair planes
+of a positive four-vector total gap. -/
+theorem false_of_two_outside_same_pairPlanes
+    (a b c d y z : Fin 3 → ℝ)
+    (hgap : (atomMatrix a + atomMatrix b + atomMatrix c + atomMatrix d
+      - (1 : Matrix (Fin 3) (Fin 3) ℝ)).PosDef)
+    (hab : 0 < pairGramDet a b) (hcd : 0 < pairGramDet c d)
+    (hyz : 0 < pairGramDet y z)
+    (haby : tripleBracket a b y = 0) (habz : tripleBracket a b z = 0)
+    (hcdy : tripleBracket c d y = 0) (hcdz : tripleBracket c d z = 0) : False := by
+  let nAB := bracketNormal a b
+  let nCD := bracketNormal c d
+  let nYZ := bracketNormal y z
+  have hnABPos : 0 < nAB ⬝ᵥ nAB := by
+    simpa only [nAB, bracketNormal_self_dotProduct, pairGramDet] using hab
+  have hnCDPos : 0 < nCD ⬝ᵥ nCD := by
+    simpa only [nCD, bracketNormal_self_dotProduct, pairGramDet] using hcd
+  have hnYZPos : 0 < nYZ ⬝ᵥ nYZ := by
+    simpa only [nYZ, bracketNormal_self_dotProduct, pairGramDet] using hyz
+  have hnABNe : nAB ≠ 0 := by
+    intro hzero
+    rw [hzero, zero_dotProduct] at hnABPos
+    linarith
+  have hnCDNe : nCD ≠ 0 := by
+    intro hzero
+    rw [hzero, zero_dotProduct] at hnCDPos
+    linarith
+  have hnYZNe : nYZ ≠ 0 := by
+    intro hzero
+    rw [hzero, zero_dotProduct] at hnYZPos
+    linarith
+  have hyAB : y ⬝ᵥ nAB = 0 := by
+    rw [dotProduct_comm, ← tripleBracket_eq_bracketNormal_dotProduct]
+    exact haby
+  have hzAB : z ⬝ᵥ nAB = 0 := by
+    rw [dotProduct_comm, ← tripleBracket_eq_bracketNormal_dotProduct]
+    exact habz
+  have hyCD : y ⬝ᵥ nCD = 0 := by
+    rw [dotProduct_comm, ← tripleBracket_eq_bracketNormal_dotProduct]
+    exact hcdy
+  have hzCD : z ⬝ᵥ nCD = 0 := by
+    rw [dotProduct_comm, ← tripleBracket_eq_bracketNormal_dotProduct]
+    exact hcdz
+  have hresolveAB := smul_eq_smul_crossAxis_of_orthogonal_pair y z nAB hyAB hzAB
+  have hresolveCD := smul_eq_smul_crossAxis_of_orthogonal_pair y z nCD hyCD hzCD
+  change (nYZ ⬝ᵥ nYZ) • nAB = (nAB ⬝ᵥ nYZ) • nYZ at hresolveAB
+  change (nYZ ⬝ᵥ nYZ) • nCD = (nCD ⬝ᵥ nYZ) • nYZ at hresolveCD
+  have hcoeffAB : nAB ⬝ᵥ nYZ ≠ 0 := by
+    intro hzero
+    rw [hzero, zero_smul] at hresolveAB
+    have hnABZero : nAB = 0 :=
+      (smul_eq_zero.mp hresolveAB).resolve_left (ne_of_gt hnYZPos)
+    exact hnABNe hnABZero
+  have hcoeffCD : nCD ⬝ᵥ nYZ ≠ 0 := by
+    intro hzero
+    rw [hzero, zero_smul] at hresolveCD
+    have hnCDZero : nCD = 0 :=
+      (smul_eq_zero.mp hresolveCD).resolve_left (ne_of_gt hnYZPos)
+    exact hnCDNe hnCDZero
+  have hdotZero_of_AB : ∀ vector, vector ⬝ᵥ nAB = 0 → vector ⬝ᵥ nYZ = 0 := by
+    intro vector hvector
+    have hdot := congrArg (fun probe : Fin 3 → ℝ => vector ⬝ᵥ probe) hresolveAB
+    simp only [dotProduct_smul, smul_eq_mul, hvector, mul_zero] at hdot
+    exact (mul_eq_zero.mp hdot.symm).resolve_left hcoeffAB
+  have hdotZero_of_CD : ∀ vector, vector ⬝ᵥ nCD = 0 → vector ⬝ᵥ nYZ = 0 := by
+    intro vector hvector
+    have hdot := congrArg (fun probe : Fin 3 → ℝ => vector ⬝ᵥ probe) hresolveCD
+    simp only [dotProduct_smul, smul_eq_mul, hvector, mul_zero] at hdot
+    exact (mul_eq_zero.mp hdot.symm).resolve_left hcoeffCD
+  have ha : a ⬝ᵥ nYZ = 0 :=
+    hdotZero_of_AB a (dotProduct_bracketNormal_left a b)
+  have hb : b ⬝ᵥ nYZ = 0 :=
+    hdotZero_of_AB b (dotProduct_bracketNormal_right a b)
+  have hc : c ⬝ᵥ nYZ = 0 :=
+    hdotZero_of_CD c (dotProduct_bracketNormal_left c d)
+  have hd : d ⬝ᵥ nYZ = 0 :=
+    hdotZero_of_CD d (dotProduct_bracketNormal_right c d)
+  have hgapRead := (Matrix.posDef_iff_dotProduct_mulVec.mp hgap).2 hnYZNe
+  rw [star_trivial] at hgapRead
+  have hshape : nYZ ⬝ᵥ
+      ((atomMatrix a + atomMatrix b + atomMatrix c + atomMatrix d
+        - (1 : Matrix (Fin 3) (Fin 3) ℝ)) *ᵥ nYZ)
+      = -(nYZ ⬝ᵥ nYZ) := by
+    simp only [Matrix.sub_mulVec, Matrix.add_mulVec, dotProduct_sub,
+      dotProduct_add, Matrix.one_mulVec, dotProduct_atomMatrix_mulVec,
+      ha, hb, hc, hd]
+    norm_num
+  rw [hshape] at hgapRead
+  linarith
+
+/-- **TWO OUTSIDE EQUALITY DEFECTS MUST CHOOSE DIFFERENT CUTS.**  Under pair
+independence and a positive four-block gap, the three same-partition cases are
+impossible, while a parallel branch is excluded pointwise. -/
+theorem two_unitOutsideDefects_distinct_pairPlanes
+    (atom : Fin 4 → (Fin 3 → ℝ)) (left right : Fin 3 → ℝ)
+    (dependency leftCoeff rightCoeff : Fin 4 → ℝ)
+    (hdependencyPos : ∀ index, 0 < dependency index)
+    (hdependency : atomBlend atom dependency = 0)
+    (hleftCoeff : atomBlend atom leftCoeff = left)
+    (hrightCoeff : atomBlend atom rightCoeff = right)
+    (hatomUnit : ∀ index, atom index ⬝ᵥ atom index = 1)
+    (hleftUnit : left ⬝ᵥ left = 1) (hrightUnit : right ⬝ᵥ right = 1)
+    (hoffLeft : ∀ first second, first ≠ second →
+      unitOutsideDefect atom left first second ≤ 0)
+    (hoffRight : ∀ first second, first ≠ second →
+      unitOutsideDefect atom right first second ≤ 0)
+    (hgap : ((∑ index, atomMatrix (atom index))
+      - (1 : Matrix (Fin 3) (Fin 3) ℝ)).PosDef)
+    (hblockPair : ∀ first second, first ≠ second →
+      0 < pairGramDet (atom first) (atom second))
+    (hleftPair : ∀ index, 0 < pairGramDet (atom index) left)
+    (hrightPair : ∀ index, 0 < pairGramDet (atom index) right)
+    (houtsidePair : 0 < pairGramDet left right) :
+    ((tripleBracket (atom 0) (atom 1) left = 0 ∧
+        tripleBracket (atom 2) (atom 3) left = 0) ∧
+      (tripleBracket (atom 0) (atom 2) right = 0 ∧
+        tripleBracket (atom 1) (atom 3) right = 0)) ∨
+    ((tripleBracket (atom 0) (atom 1) left = 0 ∧
+        tripleBracket (atom 2) (atom 3) left = 0) ∧
+      (tripleBracket (atom 0) (atom 3) right = 0 ∧
+        tripleBracket (atom 1) (atom 2) right = 0)) ∨
+    ((tripleBracket (atom 0) (atom 2) left = 0 ∧
+        tripleBracket (atom 1) (atom 3) left = 0) ∧
+      (tripleBracket (atom 0) (atom 1) right = 0 ∧
+        tripleBracket (atom 2) (atom 3) right = 0)) ∨
+    ((tripleBracket (atom 0) (atom 2) left = 0 ∧
+        tripleBracket (atom 1) (atom 3) left = 0) ∧
+      (tripleBracket (atom 0) (atom 3) right = 0 ∧
+        tripleBracket (atom 1) (atom 2) right = 0)) ∨
+    ((tripleBracket (atom 0) (atom 3) left = 0 ∧
+        tripleBracket (atom 1) (atom 2) left = 0) ∧
+      (tripleBracket (atom 0) (atom 1) right = 0 ∧
+        tripleBracket (atom 2) (atom 3) right = 0)) ∨
+    ((tripleBracket (atom 0) (atom 3) left = 0 ∧
+        tripleBracket (atom 1) (atom 2) left = 0) ∧
+      (tripleBracket (atom 0) (atom 2) right = 0 ∧
+        tripleBracket (atom 1) (atom 3) right = 0)) := by
+  have hleftPlanes := unitOutsideDefect_parallel_or_pairPlanes atom left
+    dependency leftCoeff hdependencyPos hdependency hleftCoeff hatomUnit
+    hleftUnit hoffLeft
+  have hrightPlanes := unitOutsideDefect_parallel_or_pairPlanes atom right
+    dependency rightCoeff hdependencyPos hdependency hrightCoeff hatomUnit
+    hrightUnit hoffRight
+  rcases hleftPlanes with ⟨index, hparallel⟩ | hleftPlanes
+  · have hp := hleftPair index
+    rw [hparallel, pairGramDet_comm, pairGramDet_smul_self] at hp
+    linarith
+  rcases hrightPlanes with ⟨index, hparallel⟩ | hrightPlanes
+  · have hp := hrightPair index
+    rw [hparallel, pairGramDet_comm, pairGramDet_smul_self] at hp
+    linarith
+  have hgapExpanded :
+      (atomMatrix (atom 0) + atomMatrix (atom 1) + atomMatrix (atom 2)
+        + atomMatrix (atom 3) - (1 : Matrix (Fin 3) (Fin 3) ℝ)).PosDef := by
+    convert hgap using 1
+    rw [Fin.sum_univ_four]
+  have hgapB :
+      (atomMatrix (atom 0) + atomMatrix (atom 2) + atomMatrix (atom 1)
+        + atomMatrix (atom 3) - (1 : Matrix (Fin 3) (Fin 3) ℝ)).PosDef := by
+    simpa only [add_assoc, add_left_comm, add_comm] using hgapExpanded
+  have hgapC :
+      (atomMatrix (atom 0) + atomMatrix (atom 3) + atomMatrix (atom 1)
+        + atomMatrix (atom 2) - (1 : Matrix (Fin 3) (Fin 3) ℝ)).PosDef := by
+    simpa only [add_assoc, add_left_comm, add_comm] using hgapExpanded
+  rcases hleftPlanes with hleftA | hleftB | hleftC <;>
+    rcases hrightPlanes with hrightA | hrightB | hrightC
+  · exact (false_of_two_outside_same_pairPlanes
+      (atom 0) (atom 1) (atom 2) (atom 3) left right hgapExpanded
+      (hblockPair 0 1 (by decide)) (hblockPair 2 3 (by decide)) houtsidePair
+      hleftA.1 hrightA.1 hleftA.2 hrightA.2).elim
+  · exact Or.inl ⟨hleftA, hrightB⟩
+  · exact Or.inr (Or.inl ⟨hleftA, hrightC⟩)
+  · exact Or.inr (Or.inr (Or.inl ⟨hleftB, hrightA⟩))
+  · exact (false_of_two_outside_same_pairPlanes
+      (atom 0) (atom 2) (atom 1) (atom 3) left right hgapB
+      (hblockPair 0 2 (by decide)) (hblockPair 1 3 (by decide)) houtsidePair
+      hleftB.1 hrightB.1 hleftB.2 hrightB.2).elim
+  · exact Or.inr (Or.inr (Or.inr (Or.inl ⟨hleftB, hrightC⟩)))
+  · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨hleftC, hrightA⟩))))
+  · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr ⟨hleftC, hrightB⟩))))
+  · exact (false_of_two_outside_same_pairPlanes
+      (atom 0) (atom 3) (atom 1) (atom 2) left right hgapC
+      (hblockPair 0 3 (by decide)) (hblockPair 1 2 (by decide)) houtsidePair
+      hleftC.1 hrightC.1 hleftC.2 hrightC.2).elim
+
+/-- The intersection line of a pair-plane partition is the corresponding
+partial sum of any four-vector dependency. -/
+theorem partialDependency_eq_smul_outside_of_pairPlanes
+    (a b c d outside : Fin 3 → ℝ) (alpha beta gamma delta : ℝ)
+    (hgap : (atomMatrix a + atomMatrix b + atomMatrix c + atomMatrix d
+      - (1 : Matrix (Fin 3) (Fin 3) ℝ)).PosDef)
+    (hab : 0 < pairGramDet a b) (hcd : 0 < pairGramDet c d)
+    (hdependency : alpha • a + beta • b + gamma • c + delta • d = 0)
+    (houtsideNe : outside ≠ 0)
+    (haby : tripleBracket a b outside = 0)
+    (hcdy : tripleBracket c d outside = 0) :
+    ∃ ratio : ℝ, alpha • a + beta • b = ratio • outside := by
+  let partialVec : Fin 3 → ℝ := alpha • a + beta • b
+  have hpartialAB : tripleBracket a b partialVec = 0 := by
+    simp only [partialVec, tripleBracket_eq, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+    ring
+  have hpartialOther : partialVec = -(gamma • c + delta • d) := by
+    change alpha • a + beta • b = -(gamma • c + delta • d)
+    apply eq_neg_of_add_eq_zero_left
+    simpa only [add_assoc] using hdependency
+  have hpartialCD : tripleBracket c d partialVec = 0 := by
+    rw [hpartialOther]
+    simp only [tripleBracket_eq, Pi.neg_apply, Pi.add_apply, Pi.smul_apply,
+      smul_eq_mul]
+    ring
+  have hpairZero : pairGramDet outside partialVec = 0 := by
+    by_contra hnonzero
+    have hpairPos : 0 < pairGramDet outside partialVec :=
+      lt_of_le_of_ne (pairGramDet_nonneg outside partialVec) (Ne.symm hnonzero)
+    exact false_of_two_outside_same_pairPlanes a b c d outside partialVec hgap hab hcd
+      hpairPos haby hpartialAB hcdy hpartialCD
+  simpa only [partialVec] using
+    exists_smul_of_pairGramDet_eq_zero houtsideNe hpairZero
+
 end Gtz

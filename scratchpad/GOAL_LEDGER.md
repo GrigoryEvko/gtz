@@ -4522,3 +4522,57 @@ pair planes.  Then compare the partitions selected by the TWO outside atoms:
 the same partition should force the outside pair parallel, leaving only the
 finite distinct-partition residual.  The enemy/circuit branches, global pair
 target, and final theorem remain open.
+
+## 2026-08-30 (seventy-sixth entry): the two outside cuts are distinct circuit diagonals
+
+`Gtz/Wave/FourBlockEqualityPartition.lean`, full
+`lake build Gtz Gtz.Audit` green at 10,512 jobs.  All seven added pins show
+exactly `[propext, Classical.choice, Quot.sound]`.
+
+- [K] `unitOutsideShadow_dot_outside` and
+  `unitOutsideShadow_pairing`: after projecting a block atom away from a unit
+  outside vector, its cross pairing is exactly the selector-defect entry.
+  `tripleBracket_unitOutsideShadow` records that the projection does not
+  change the pair plane through the outside vector.
+- [K] `parallel_or_pairBrackets_zero_of_unitOutsideDefect_cut`: a zero
+  cross-block in one `2+2` cut has a frame-free geometric reading.  Either one
+  pole shadow vanishes (the block atom is parallel to the outside atom), or
+  the outside vector belongs to both opposite pair planes.
+- [K] `unitOutsideDefect_parallel_or_pairPlanes` combines the graph
+  exhaustion with that reading.  The raw four-entry zero cut is replaced by
+  one of the three explicit pair-plane partitions.
+- [K] `false_of_two_outside_same_pairPlanes`: two pairwise-independent outside
+  vectors cannot inhabit the same two opposite pair planes when the four-atom
+  total gap is positive definite.  Their cross normal would be a nonzero
+  common normal of all four block atoms, on which the positive gap has the
+  impossible value `-|n|^2`.
+- [K] `two_unitOutsideDefects_distinct_pairPlanes`: under pair independence,
+  the two selector defects must therefore choose DIFFERENT partitions.  The
+  nine Cartesian cases collapse to six ordered cases; the three diagonal
+  cases are impossible.
+- [K] `partialDependency_eq_smul_outside_of_pairPlanes`: the intersection line
+  is not abstract.  If
+
+      alpha*a + beta*b + gamma*c + delta*d = 0,
+
+  then any nonzero outside vector in the `{a,b}|{c,d}` pair planes satisfies
+
+      alpha*a + beta*b = ratio * outside.
+
+  Thus each surviving outside direction is exactly a circuit diagonal of the
+  four block atoms.
+
+This removes another continuous choice from the primitive four-fan equality
+shell.  Its local normalized geometry is now six finite assignments of the
+two outside atoms to two distinct circuit diagonals, with only two scalar
+proportionality factors left.  No averaging, KKT hypothesis or limit argument
+enters these statements.
+
+Next action: wire the result through the actual orientation used by the
+four-block selector.  The positive dependency belongs to `orientedFour`,
+whose nonzero label scales do not preserve unit norms.  Generalize the
+isolated Cauchy equality to arbitrary block norms, prove the oriented defect
+off-diagonal entries are nonpositive from the six exchange refusals, and
+transport the pair-plane brackets back through the nonzero scales.  Then use
+Parseval on the two explicit circuit diagonals.  The enemy/circuit branches,
+global pair target, and final theorem remain open.
