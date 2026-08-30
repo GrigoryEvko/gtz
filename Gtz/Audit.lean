@@ -1354,6 +1354,7 @@ import Gtz.Wave.FiveThreeSharpBracketPattern
 import Gtz.Wave.RefusalFirstOrderLimit
 import Gtz.Wave.WeightedSplitCentering
 import Gtz.Wave.FiveThreeTieChartStationarity
+import Gtz.Wave.FiveAtomQuadricChartDirection
 import Gtz.Wave.InvariantBudgets
 import Gtz.Wave.KTwoCapSum
 import Gtz.Wave.BracketContractionTax
@@ -37481,6 +37482,17 @@ run_cmd do
 #print axioms Gtz.chartPointOfDesign_isMin_of_isTie_fiveThree
 #print axioms Gtz.isChartStrongStationaryData_of_isTie_fiveThree
 #print axioms Gtz.mem_chartArgmaxFamily_iff_tripleBracket_ne_zero_fiveThree
+#print axioms Gtz.chartQuadricLift_apply
+#print axioms Gtz.chartQuadricLift_transpose
+#print axioms Gtz.projection_mul_chartQuadricLift
+#print axioms Gtz.chartQuadricLift_mul_projection
+#print axioms Gtz.projection_commutes_chartQuadricLift
+#print axioms Gtz.chartQuadricLift_eq_zero_iff
+#print axioms Gtz.chartQuadricLift_recover_of_range
+#print axioms Gtz.chartQuadricLift_diagonal
+#print axioms Gtz.commonQuadric_of_nonzero_zeroDiagonal_rangeForm
+#print axioms Gtz.chartQuadricLift_diagonal_eq_zero_of_commonQuadric
+#print axioms Gtz.exists_nonzero_chartBalanceDirection_fiveThree
 #print axioms Gtz.corner_atom_signTriple_neg
 #print axioms Gtz.corner_coherentBase_atom_alternates
 #print axioms Gtz.corner_disagree_agree_oppositePair

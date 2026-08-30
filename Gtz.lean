@@ -7838,6 +7838,9 @@ import Gtz.Wave.WeightedSplitCentering
 -- Zero chart value, global minimality and the exact active set of every
 -- primitive `(5,3)` tie.
 import Gtz.Wave.FiveThreeTieChartStationarity
+-- The injective scaled-frame lift between physical common quadrics and
+-- nonzero zero-diagonal chart-range balance directions.
+import Gtz.Wave.FiveAtomQuadricChartDirection
 -- The circuit slice of the Klein-symmetric family: the exact `K4` incidence of the
 -- three-branch atlas, its chart relation, and its tie-freeness at light weights.
 import Gtz.Wave.SymmetricCollapseCircuitSlice

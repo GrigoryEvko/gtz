@@ -6912,3 +6912,41 @@ orthant.  On each compact weight-floored part this should also give a uniform
 one-sided coercivity rate through the already-landed
 `exists_uniform_oneSided_coercivity_of_positive_balance`; the weight-boundary
 requires the recursive layer.  This is the next action on the split lane.
+
+## 2026-08-30 (one-hundred-seventeenth entry): the signed balance direction is the lift of the five-atom common quadric
+
+- [K] `Gtz/Wave/FiveAtomQuadricChartDirection.lean`, full gate green at
+  10,550 jobs; all eleven new pins have exactly
+  `[propext, Classical.choice, Quot.sound]`.
+- For a scaled Parseval frame `V`, `chartQuadricLift D Q := V Q V^T` is an
+  injective map from physical forms to chart-range forms.  The lift is
+  symmetric when `Q` is, satisfies `P A = A = A P`, and therefore commutes
+  with the chart projection `P = V V^T`.
+- Its diagonal is exact:
+
+      A_ii = t_i g_i^T Q g_i.
+
+  Hence a common quadric lifts to a zero-diagonal commuting form.
+  `chartQuadricLift_recover_of_range` and
+  `commonQuadric_of_nonzero_zeroDiagonal_rangeForm` prove the converse for
+  every nonzero symmetric range-supported form.
+- `exists_nonzero_chartBalanceDirection_fiveThree`: every `(5,3)` design has
+  a NONZERO symmetric matrix with zero diagonal and
+
+      P A = A = A P.
+
+  This is the homogeneous direction of the balanced-multiplier equations,
+  constructed without coordinates from `exists_commonQuadric_of_design_five`.
+- [M] At generic continued ties the balanced system has rank seven and its
+  feasible set is a line segment.  Only the four active triples complementary
+  to cross-pairs between the two two-atom sharp classes move, with alternating
+  signs; the other four coefficients are fixed positive.  This is exactly a
+  `2 x 2` transportation interval.
+
+**STRICTLY SMALLER POSITIVE-BALANCE RESIDUAL.**  Prove that the canonical
+quadric lift lies in the span of the eight active tight projectors, with
+support on the four pair-class-crossing triples and alternating sign pattern.
+Then the actual positive row/column marginals, not the refuted closed product
+formula of entry 116, feed `classPairProductTransportation` and produce a
+strictly positive balanced multiplier.  The chart direction itself is now
+kernel and unique up to the common-quadric scale on the generic family.
