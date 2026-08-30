@@ -7782,6 +7782,9 @@ import Gtz.Wave.PrimitiveTieEnemyCircuitAtlas
 -- On the twin-symmetric singular slice, the three Parseval moment equations
 -- make the heavy-pair/ghost triple strict at every finite spike leverage.
 import Gtz.Wave.CollapseTwinPerturbation
+-- The twin gap has an exact LDL certificate; the existing robustness theorem
+-- gives an explicit `108 eps` transverse entrywise neighborhood.
+import Gtz.Wave.CollapseTwinRobustness
 -- The exact laws of the two-spike collapse of the shared-pair cell: the
 -- share relation `sigma (1 + |c|) = 1` and the `2/3` threshold.
 import Gtz.Wave.TwoSpikeCollapse

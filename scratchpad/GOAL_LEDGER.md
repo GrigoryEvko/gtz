@@ -5413,6 +5413,48 @@ before the circuit-plane weight can collapse and routes the branch into the
 landed two-spike/Klein-`K_4` boundary.  The enemy coexistence branch and global
 pair family remain open; `GtzWeighted 6 3` is not yet proved.
 
+## 2026-08-30 (ninety-fourth entry): every finite twin point has an explicit transverse radius
+
+`Gtz/Wave/CollapseTwinRobustness.lean`, full
+`lake build Gtz Gtz.Audit` green at 10,532 jobs.  All eight added pins show
+exactly `[propext, Classical.choice, Quot.sound]`.
+
+- [K] `collapseTwinLDL`, `collapseTwinDiagonal`, `collapseTwinLDL_det` and
+  `collapseTwinLDL_unit`: the finite twin gap has the exact congruence
+
+      L^T M(r,z) L = diag(1, 2r^2-1, 2(z^2-1)),
+      L = [[1,0,-sqrt 2],[0,1,0],[0,0,1]],   det L = 1.
+
+- [K] `collapseTwinLDL_entry_abs_le_two`: every entry of the fixed
+  triangular certificate is bounded by two.
+- [K] `collapseTwinHeavyPairGhostGap_apply` gives the six explicit symmetric
+  entries of the base gap, and `collapseTwinLDL_congruence` proves the LDL
+  identity exactly using `sqrt(2)^2=2`.
+- [K] `collapseTwinHeavyPairGhostGap_posDef_of_entryPerturbation`: for ANY
+  symmetric matrix perturbation `E` with `|E_ij| <= eps`, the perturbed gap is
+  positive definite whenever
+
+      eta <= 1,
+      eta <= 2r^2-1,
+      eta <= 2(z^2-1),
+      108 eps < eta.
+
+  This is an application of the already-landed congruence robustness theorem;
+  `108 = 3^3 * 2^2` is the exact entrywise certificate constant.
+
+Together with entry ninety-three, arbitrary transverse SYMMETRY BREAKING at
+the gap-matrix level is now controlled around every finite twin point.  The
+remaining semantic task is one explicit estimate: bound the actual
+heavy-pair/ghost gap-entry drift by the atom-coordinate drift, and compare it
+to the finite margin `min(1,2r^2-1,2(z^2-1))/108`.
+
+Next action: land that atom-to-gap Lipschitz bridge.  On a coordinate box for
+the two heavy atoms and one ghost, entrywise atom drift `d` gives gap drift
+`O(d)` with an explicit constant.  Composed with the LDL radius, it will give
+a fully semantic nonsymmetric neighborhood kill around the finite singular
+response.  The enemy coexistence branch and pair family remain open; the final
+theorem is not proved.
+
 ## 2026-08-30 (ninety-third entry): finite twin-symmetric perturbations are strictly killed
 
 `Gtz/Wave/CollapseTwinPerturbation.lean`, full
