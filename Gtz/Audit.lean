@@ -1787,6 +1787,7 @@ import Gtz.Wave.FourBlockPartialShellBalance
 import Gtz.Wave.UniqueCircuitThreeFanBudget
 import Gtz.Wave.CircuitThreeFanLorentzBalance
 import Gtz.Wave.LorentzReverseCauchyGap
+import Gtz.Wave.CircuitThreeFanLorentzCollar
 import Gtz.Wave.TwoSpikeCollapse
 import Gtz.Wave.CollapseSingularPoint
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
@@ -44665,6 +44666,12 @@ and the primitive tie package. -/
 #print axioms Gtz.invCross_sq_eq_one_iff_eq_neg_smul
 #print axioms Gtz.pairInvCross_sq_sub_one_eq_parallelResidual_energy
 #print axioms Gtz.pairInvCross_sq_eq_one_iff_parallel
+
+-- Gtz/Wave/CircuitThreeFanLorentzCollar.lean: the finite `2 tau^3`
+-- coefficient floor and its actual unique-circuit consumer.
+#print axioms Gtz.threeWeight_lorentzCoefficient_floors
+#print axioms Gtz.lorentzWeight_excess_caps_of_weightFloor
+#print axioms Gtz.circuitPlane_lorentzExcess_caps_of_completionWeightFloor
 
 -- Gtz/Wave/TwoSpikeCollapse.lean: the exact laws of the two-spike collapse of the
 -- shared-pair cell, the share relation and the `2/3` threshold.

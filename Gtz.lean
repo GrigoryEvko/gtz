@@ -7764,6 +7764,9 @@ import Gtz.Wave.CircuitThreeFanLorentzBalance
 -- Each inverse-Lorentz excess is exactly the PSD energy of a cleared
 -- parallel residual; equality is equivalent to an actual parallel pair.
 import Gtz.Wave.LorentzReverseCauchyGap
+-- Floored completion weights give the sharp `2 tau^3` coefficient floor,
+-- quantitatively trapping every Lorentz merge residual.
+import Gtz.Wave.CircuitThreeFanLorentzCollar
 -- The exact laws of the two-spike collapse of the shared-pair cell: the
 -- share relation `sigma (1 + |c|) = 1` and the `2/3` threshold.
 import Gtz.Wave.TwoSpikeCollapse

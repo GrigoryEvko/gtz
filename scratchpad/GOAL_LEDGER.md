@@ -5367,3 +5367,48 @@ with the twin involution `a <-> e, w <-> g`, and identify the first order at
 which the twenty refusals contradict Parseval.  The exact coordinates make
 every coefficient an element of `Q(sqrt 2, sqrt 3)`.  The global pair family,
 interior branch B, and the final theorem remain open.
+
+## 2026-08-30 (eighty-eighth entry): the unique-circuit merge has a sharp finite collar
+
+`Gtz/Wave/CircuitThreeFanLorentzCollar.lean`, full
+`lake build Gtz Gtz.Audit` green at 10,526 jobs.  All three added pins show
+exactly `[propext, Classical.choice, Quot.sound]`.
+
+- [K] `threeWeight_lorentzCoefficient_floors`: if
+  `tau <= t_1,t_2,t_3` and `t_1+t_2+t_3 <= 1`, then all four coefficients
+
+      (1-t_1)t_2t_3, (1-t_2)t_1t_3, (1-t_3)t_1t_2, 2t_1t_2t_3
+
+  are at least `2 tau^3`.  The constant two is sharp when two weights equal
+  `tau` and the missing weight vanishes.
+- [K] `lorentzWeight_excess_caps_of_weightFloor`: combining those floors with
+  the four-term Lorentz identity prices EACH excess separately:
+
+      2 tau^3 (q_ij^2 - 1) <= 1-(t_1+t_2+t_3),
+      2 tau^3 (-q_12 q_13 q_23 - 1) <= 1-(t_1+t_2+t_3).
+
+  No division, maximum, average, or compactness argument is used.
+- [K] `circuitPlane_lorentzExcess_caps_of_completionWeightFloor` discharges
+  every scalar hypothesis at the actual primitive unique-circuit three-fan:
+
+      2 tau^3 (q_ij^2 - 1) <= t_a+t_b+t_c,
+      2 tau^3 (-q_ef q_eh q_fh - 1) <= t_a+t_b+t_c.
+
+  Thus at finite scale either one of the three completion weights is below
+  `tau`, or every explicit parallel-residual energy is at most
+  `(t_a+t_b+t_c)/(2 tau^3)`.
+
+Falsification/constant check [M]: one million random points of the four-part
+weight simplex gave zero violations of the coefficient floor.  The smallest
+observed ratio `coefficient/tau^3` was `2.00474155`, converging toward the
+proved sharp value two.  The theorem is consistent with the exact singular
+point of entry eighty-seven: there the circuit-plane/ghost weight vanishes and
+all reverse-Cauchy excesses sit on their equality faces.
+
+Next action: combine the collar with `pairInvCross_sq_sub_one_eq_parallelResidual_energy`
+in residual-energy currency, then quantify the final geometric step on the
+exact singular chart: a fixed Euclidean pair-wedge separation and leverage cap
+give a positive minimum residual energy.  This forces a second light atom
+before the circuit-plane weight can collapse and routes the branch into the
+landed two-spike/Klein-`K_4` boundary.  The enemy coexistence branch and global
+pair family remain open; `GtzWeighted 6 3` is not yet proved.
