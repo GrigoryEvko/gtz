@@ -411,6 +411,70 @@ theorem detWBE_nonpos_of_blocks_fail (h : d.InTube)
     nlinarith [sq_nonneg d.ap]
   exact h6 (d.gapWBE_posDef_iff.mpr ⟨hbp, hminor, hpos⟩)
 
+/-! ## The two corner signs as one safe-square inequality -/
+
+/-- The sign-even part common to the two mirror corner determinants. -/
+noncomputable def cornerDetEven : ℝ :=
+  d.an ^ 2 * d.bp ^ 2 * d.wq ^ 2 - d.an ^ 2 * d.bp ^ 2
+    - d.an ^ 2 * d.bq ^ 2 - d.an ^ 2 * d.wq ^ 2 + d.an ^ 2
+    + d.ap ^ 2 * d.bq ^ 2 * d.wn ^ 2 - d.ap ^ 2 * d.bq ^ 2
+    - d.ap ^ 2 * d.wn ^ 2 - d.ap ^ 2 * d.wq ^ 2 + d.ap ^ 2
+    - d.bp ^ 2 * d.wn ^ 2 - d.bp ^ 2 * d.wq ^ 2 + d.bp ^ 2
+    - d.bq ^ 2 * d.wn ^ 2 + d.bq ^ 2 + d.wn ^ 2 + d.wq ^ 2 - 1
+
+/-- The sign-odd part exchanged by the two ghost mirrors. -/
+noncomputable def cornerDetOdd : ℝ :=
+  2 * d.an * d.ap * d.bp * d.bq * d.wn * d.wq
+
+theorem detWBA_eq_cornerDetEven_add_odd :
+    d.detWBA = d.cornerDetEven + d.cornerDetOdd := by
+  unfold detWBA cornerDetEven cornerDetOdd
+  ring
+
+theorem detWBE_eq_cornerDetEven_sub_odd :
+    d.detWBE = d.cornerDetEven - d.cornerDetOdd := by
+  unfold detWBE cornerDetEven cornerDetOdd
+  ring
+
+/-- **THE TWO CORNER SIGNS ARE ONE ABSOLUTE-VALUE INEQUALITY.** -/
+theorem both_cornerDet_nonpos_iff_even_add_abs_nonpos :
+    d.detWBA ≤ 0 ∧ d.detWBE ≤ 0
+      ↔ d.cornerDetEven + |d.cornerDetOdd| ≤ 0 := by
+  rw [d.detWBA_eq_cornerDetEven_add_odd,
+    d.detWBE_eq_cornerDetEven_sub_odd]
+  by_cases hodd : 0 ≤ d.cornerDetOdd
+  · rw [abs_of_nonneg hodd]
+    constructor
+    · exact fun h => h.1
+    · intro h
+      exact ⟨h, by linarith⟩
+  · have hodd' : d.cornerDetOdd < 0 := lt_of_not_ge hodd
+    rw [abs_of_neg hodd']
+    constructor
+    · exact fun h => h.2
+    · intro h
+      exact ⟨by linarith, h⟩
+
+theorem cornerDetEven_nonpos_of_both_nonpos
+    (hWBA : d.detWBA ≤ 0) (hWBE : d.detWBE ≤ 0) :
+    d.cornerDetEven ≤ 0 := by
+  have h := d.both_cornerDet_nonpos_iff_even_add_abs_nonpos.mp ⟨hWBA, hWBE⟩
+  linarith [abs_nonneg d.cornerDetOdd]
+
+/-- **SAFE SQUARING OF THE TWO CORNER SIGNS.**  No sign of a coordinate is
+chosen: simultaneous nonpositivity forces the square of the odd product below
+the square of the even part. -/
+theorem cornerDetOdd_sq_le_cornerDetEven_sq_of_both_nonpos
+    (hWBA : d.detWBA ≤ 0) (hWBE : d.detWBE ≤ 0) :
+    d.cornerDetOdd ^ 2 ≤ d.cornerDetEven ^ 2 := by
+  have h := d.both_cornerDet_nonpos_iff_even_add_abs_nonpos.mp ⟨hWBA, hWBE⟩
+  have heven : d.cornerDetEven ≤ 0 :=
+    d.cornerDetEven_nonpos_of_both_nonpos hWBA hWBE
+  have habs : |d.cornerDetOdd| ≤ -d.cornerDetEven := by linarith
+  have hsq := (sq_le_sq₀ (abs_nonneg d.cornerDetOdd) (neg_nonneg.mpr heven)).mpr habs
+  rw [sq_abs] at hsq
+  nlinarith
+
 end SymmetricCollapseData
 
 /-! ## The determinant residual -/

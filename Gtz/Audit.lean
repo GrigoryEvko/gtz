@@ -44803,11 +44803,27 @@ and the primitive tie package. -/
 #print axioms Gtz.not_isTie_of_symmetricCollapseLocalKill
 
 -- The corner-minor chain at the singular point: exact identities, the empty chain, the bridges
+#print axioms Gtz.scP_eq
+#print axioms Gtz.scR_eq
+#print axioms Gtz.scGt_eq
 #print axioms Gtz.scW_eq
 #print axioms Gtz.scChain_empty
+#print axioms Gtz.SymmetricCollapseData.parseval_p'
+#print axioms Gtz.SymmetricCollapseData.parseval_q'
+#print axioms Gtz.SymmetricCollapseData.parseval_n'
 #print axioms Gtz.SymmetricCollapseData.bridge_wgb
 #print axioms Gtz.SymmetricCollapseData.bridge_bfw
+#print axioms Gtz.SymmetricCollapseData.bridge_bfa
 #print axioms Gtz.SymmetricCollapseData.bridge_wba
 #print axioms Gtz.SymmetricCollapseData.cornerMinor_pos_of_blocks_fail
 #print axioms Gtz.SymmetricCollapseData.detWBA_nonpos_of_blocks_fail
+#print axioms Gtz.SymmetricCollapseData.detWBE_nonpos_of_blocks_fail
+#print axioms Gtz.SymmetricCollapseData.cornerDetEven
+#print axioms Gtz.SymmetricCollapseData.cornerDetOdd
+#print axioms Gtz.SymmetricCollapseData.detWBA_eq_cornerDetEven_add_odd
+#print axioms Gtz.SymmetricCollapseData.detWBE_eq_cornerDetEven_sub_odd
+#print axioms Gtz.SymmetricCollapseData.both_cornerDet_nonpos_iff_even_add_abs_nonpos
+#print axioms Gtz.SymmetricCollapseData.cornerDetEven_nonpos_of_both_nonpos
+#print axioms Gtz.SymmetricCollapseData.cornerDetOdd_sq_le_cornerDetEven_sq_of_both_nonpos
+#print axioms Gtz.SymmetricCollapseDetResidual
 #print axioms Gtz.orbitStrict_of_inTube_of_detResidual

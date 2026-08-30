@@ -5957,6 +5957,63 @@ incidence; use the weighted partial-shell identity only when a second on-path
 constraint is available.  The global pair family and independent-enemy
 coexistence remain open; `GtzWeighted 6 3` is not yet proved.
 
+## 2026-08-30 (one-hundredth entry): the symmetric corner-minor chain and safe-square reduction
+
+- [K] `Gtz/Wave/SymmetricCollapseChain.lean`, full gate green at 10,538
+  jobs; every pinned declaration has exactly
+  `[propext, Classical.choice, Quot.sound]`.
+- `scP_eq`, `scR_eq`, `scGt_eq`, `scW_eq` are four exact elimination
+  identities.  In the tube
+
+      0 < ta,tb <= 1/40,
+      |alpha|,|k|,|zeta| <= 1/4,
+
+  their multiplier signs are fixed and the terminal remainder `scW +
+  scC2*alpha^2` is strictly positive.
+- `scChain_empty`: the three scaled block minors `scN1,scN3,scN4` and the
+  scaled corner `(p,q)` minor `scN5` cannot all be nonpositive.  This is the
+  first exact half of the fourth-order singular-point kill.
+- The three Parseval identities and `bridge_wgb`, `bridge_bfw`, `bridge_bfa`,
+  `bridge_wba` transport the scalar chain to genuine
+  `SymmetricCollapseData`.
+- `cornerMinor_pos_of_blocks_fail`: in the tube, failure of the three block
+  orbits forces the common corner leading minor strictly positive.
+  Consequently `detWBA_nonpos_of_blocks_fail` and
+  `detWBE_nonpos_of_blocks_fail` show that the two mirror corner orbits can
+  then fail only through their determinants.
+- The remaining local statement is named exactly as
+  `SymmetricCollapseDetResidual`; `orbitStrict_of_inTube_of_detResidual`
+  consumes it.  This chain does NOT prove that arbitrary `K4` incidence is
+  Klein symmetric, and no such semantic bridge is claimed.
+- [K] `cornerDetEven`, `cornerDetOdd`,
+  `detWBA_eq_cornerDetEven_add_odd`, and
+  `detWBE_eq_cornerDetEven_sub_odd` split the mirror determinants as
+  `even +/- odd`.
+- [K] `both_cornerDet_nonpos_iff_even_add_abs_nonpos` replaces their two sign
+  conditions by the single sign-free inequality
+
+      cornerDetEven + |cornerDetOdd| <= 0.
+
+  `cornerDetOdd_sq_le_cornerDetEven_sq_of_both_nonpos` safely squares it,
+  yielding the polynomial condition `odd^2 <= even^2` without choosing any
+  coordinate signs.
+- [M] Full five-variable searches over the complete tube, with Parseval
+  solved exactly, found no point satisfying the three block failures and both
+  corner determinant failures.  With floors
+  `ta,tb >= 10^-4,3*10^-4,10^-3,3*10^-3,10^-2,2*10^-2`, the minimum maximal
+  violation divided by the fourth power of the floor was respectively
+  `21.53,21.35,21.39,21.50,21.90,22.45`, converging to `64/3`.  All four
+  constraints `scN1,scN3,scN4,max(detWBA,detWBE)` are active.  Near-hits have
+  `ta=tb`, `alpha ~ -10 ta`, `k ~ (10/3)ta`, `zeta ~ 2ta` and escape only at
+  `ta=tb=0`.  This is evidence, not a proof of the determinant residual.
+
+Next action: prove the fourth-order polynomial remainder behind the safe-square
+condition (the symmetric local lane), or separately normalize a genuine
+collapsing `K4` incidence sequence into the symmetric/twin tube.  Do not treat
+the current symmetric model as an exhaustion theorem.  The global pair
+family, triangle-free two-edge incidence, and independent-enemy coexistence
+remain open; `GtzWeighted 6 3` is not yet proved.
+
 ## 2026-08-30 (ninety-seventh entry): the Klein-symmetric family is a kernel design with eight exact orbit criteria
 
 - [K] `Gtz/Wave/SymmetricCollapseFamily.lean`, gate green at 10,535 jobs,
