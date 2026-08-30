@@ -1351,6 +1351,7 @@ import Gtz.Wave.BothLightChartReduction
 import Gtz.Wave.DiamondNeighborhoodMirror
 import Gtz.Wave.AdjacentSplitObstruction
 import Gtz.Wave.FiveThreeSharpBracketPattern
+import Gtz.Wave.RefusalFirstOrderLimit
 import Gtz.Wave.InvariantBudgets
 import Gtz.Wave.KTwoCapSum
 import Gtz.Wave.BracketContractionTax
@@ -1808,6 +1809,7 @@ import Gtz.Wave.SymmetricCollapseDetBounds
 import Gtz.Wave.SymmetricCollapseDetBranch
 import Gtz.Wave.SymmetricCollapseSwap
 import Gtz.Wave.SymmetricCollapseFarRegion
+import Gtz.Wave.SymmetricCollapseCircuitSlice
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -37453,6 +37455,11 @@ run_cmd do
 #print axioms Gtz.canonicalFiveThreeBracketPattern_of_sharpClasses
 #print axioms Gtz.exists_canonicalFiveThreeBracketPattern
 #print axioms Gtz.exists_twoNull_splitObstruction_at_atom_fiveThree
+#print axioms Gtz.kernelIsLine_of_posDef_add_atomMatrix
+#print axioms Gtz.exists_unit_kernel_slope_nonpos_of_refused_firstOrder
+#print axioms Gtz.nullProbe_slope_nonpos_of_refused_firstOrder
+#print axioms Gtz.velocity_dot_null_eq_zero_of_twoSided_refused_firstOrder
+#print axioms Gtz.exists_twoUnitSimpleNull_splitObstruction_at_atom_fiveThree
 #print axioms Gtz.corner_atom_signTriple_neg
 #print axioms Gtz.corner_coherentBase_atom_alternates
 #print axioms Gtz.corner_disagree_agree_oppositePair
@@ -44913,3 +44920,10 @@ and the primitive tie package. -/
 #print axioms Gtz.SymmetricCollapseData.orbitStrict_of_light
 #print axioms Gtz.SymmetricCollapseData.not_isTie_of_light
 #print axioms Gtz.symmetricCollapseLocalKill_holds
+
+-- The circuit slice of the Klein-symmetric family carries the `K4` incidence
+#print axioms Gtz.SymmetricCollapseData.bracket_w_b_e
+#print axioms Gtz.SymmetricCollapseData.bracket_b_a_g
+#print axioms Gtz.SymmetricCollapseData.kFourIncidence_of_circuitInvariant_eq_zero
+#print axioms Gtz.SymmetricCollapseData.circuitInvariant_eq_zero_iff
+#print axioms Gtz.SymmetricCollapseData.circuitSlice_not_isTie_of_light

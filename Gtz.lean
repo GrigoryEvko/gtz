@@ -7829,3 +7829,9 @@ import Gtz.Wave.AdjacentSplitObstruction
 -- The sharp complementary bracket iff, the exact `(2,2,1)` bracket pattern,
 -- and the full per-atom split obstruction for every primitive `(5,3)` tie.
 import Gtz.Wave.FiveThreeSharpBracketPattern
+-- First-order refusal limits, the two-sided split reading kill, and the
+-- unit/simple-null `(5,3)` obstruction package.
+import Gtz.Wave.RefusalFirstOrderLimit
+-- The circuit slice of the Klein-symmetric family: the exact `K4` incidence of the
+-- three-branch atlas, its chart relation, and its tie-freeness at light weights.
+import Gtz.Wave.SymmetricCollapseCircuitSlice

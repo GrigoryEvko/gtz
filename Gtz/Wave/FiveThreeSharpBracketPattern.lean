@@ -355,7 +355,10 @@ theorem exists_twoNull_splitObstruction_at_atom_fiveThree
     (D : WeightedDesign 5 3) (htie : IsTie D)
     (hprimitive : IsPrimitiveDesign D) (target : Fin 5) :
     ∃ a x y : Fin 5, ∃ u v : Fin 3 → ℝ,
-      (subsetSum D {a, target, x} - 1) *ᵥ u = 0
+      a ≠ target ∧ a ≠ x ∧ a ≠ y
+        ∧ target ≠ x ∧ target ≠ y ∧ x ≠ y
+        ∧ Dominates D {a, target, x} ∧ Dominates D {a, target, y}
+        ∧ (subsetSum D {a, target, x} - 1) *ᵥ u = 0
         ∧ (subsetSum D {a, target, y} - 1) *ᵥ v = 0
         ∧ tripleBracket (D.atom target) u v ≠ 0 := by
   obtain ⟨relabel, pattern⟩ :=
@@ -482,7 +485,10 @@ theorem exists_twoNull_splitObstruction_at_atom_fiveThree
           hdom103 hdom104
           (Or.inl ⟨hswapZero pattern.dep034, hpairing,
             hswapNe pattern.free134⟩)
-      exact ⟨relabel 1, relabel 3, relabel 4, u, v, hu, hv, huv⟩
+      exact ⟨relabel 1, relabel 3, relabel 4, u, v,
+        hne (by decide), hne (by decide), hne (by decide),
+        hne (by decide), hne (by decide), hne (by decide),
+        hdom103, hdom104, hu, hv, huv⟩
     · obtain ⟨u, v, hu, hv, huv⟩ :=
         exists_adjacentDominator_twoNull_splitObstruction_fiveThree
           D htie (a := relabel 2) (e := relabel 0)
@@ -492,7 +498,10 @@ theorem exists_twoNull_splitObstruction_at_atom_fiveThree
           hdom203 hdom204
           (Or.inl ⟨hswapZero pattern.dep034, hpairing,
             hswapNe pattern.free234⟩)
-      exact ⟨relabel 2, relabel 3, relabel 4, u, v, hu, hv, huv⟩
+      exact ⟨relabel 2, relabel 3, relabel 4, u, v,
+        hne (by decide), hne (by decide), hne (by decide),
+        hne (by decide), hne (by decide), hne (by decide),
+        hdom203, hdom204, hu, hv, huv⟩
     · obtain ⟨u, v, hu, hv, huv⟩ :=
         exists_adjacentDominator_twoNull_splitObstruction_fiveThree
           D htie (a := relabel 3) (e := relabel 0)
@@ -502,7 +511,10 @@ theorem exists_twoNull_splitObstruction_at_atom_fiveThree
           hdom302 hdom301
           (Or.inl ⟨pattern.dep012, hpairing,
             hcycleNe pattern.free123⟩)
-      exact ⟨relabel 3, relabel 2, relabel 1, u, v, hu, hv, huv⟩
+      exact ⟨relabel 3, relabel 2, relabel 1, u, v,
+        hne (by decide), hne (by decide), hne (by decide),
+        hne (by decide), hne (by decide), hne (by decide),
+        hdom302, hdom301, hu, hv, huv⟩
     · obtain ⟨u, v, hu, hv, huv⟩ :=
         exists_adjacentDominator_twoNull_splitObstruction_fiveThree
           D htie (a := relabel 4) (e := relabel 0)
@@ -512,7 +524,10 @@ theorem exists_twoNull_splitObstruction_at_atom_fiveThree
           hdom402 hdom401
           (Or.inl ⟨pattern.dep012, hpairing,
             hcycleNe pattern.free124⟩)
-      exact ⟨relabel 4, relabel 2, relabel 1, u, v, hu, hv, huv⟩
+      exact ⟨relabel 4, relabel 2, relabel 1, u, v,
+        hne (by decide), hne (by decide), hne (by decide),
+        hne (by decide), hne (by decide), hne (by decide),
+        hdom402, hdom401, hu, hv, huv⟩
   · obtain ⟨u, v, hu, hv, huv⟩ :=
       exists_adjacentDominator_twoNull_splitObstruction_fiveThree
         D htie (a := relabel 0) (e := relabel 1)
@@ -522,7 +537,10 @@ theorem exists_twoNull_splitObstruction_at_atom_fiveThree
         hdom013 hdom014
         (Or.inr ⟨hswapZero pattern.dep034, hexcess (relabel 1),
           hswapNe pattern.free134⟩)
-    exact ⟨relabel 0, relabel 3, relabel 4, u, v, hu, hv, huv⟩
+    exact ⟨relabel 0, relabel 3, relabel 4, u, v,
+      hne (by decide), hne (by decide), hne (by decide),
+      hne (by decide), hne (by decide), hne (by decide),
+      hdom013, hdom014, hu, hv, huv⟩
   · obtain ⟨u, v, hu, hv, huv⟩ :=
       exists_adjacentDominator_twoNull_splitObstruction_fiveThree
         D htie (a := relabel 0) (e := relabel 2)
@@ -532,7 +550,10 @@ theorem exists_twoNull_splitObstruction_at_atom_fiveThree
         hdom023 hdom024
         (Or.inr ⟨hswapZero pattern.dep034, hexcess (relabel 2),
           hswapNe pattern.free234⟩)
-    exact ⟨relabel 0, relabel 3, relabel 4, u, v, hu, hv, huv⟩
+    exact ⟨relabel 0, relabel 3, relabel 4, u, v,
+      hne (by decide), hne (by decide), hne (by decide),
+      hne (by decide), hne (by decide), hne (by decide),
+      hdom023, hdom024, hu, hv, huv⟩
   · obtain ⟨u, v, hu, hv, huv⟩ :=
       exists_adjacentDominator_twoNull_splitObstruction_fiveThree
         D htie (a := relabel 0) (e := relabel 3)
@@ -542,7 +563,10 @@ theorem exists_twoNull_splitObstruction_at_atom_fiveThree
         hdom032 hdom031
         (Or.inr ⟨pattern.dep012, hexcess (relabel 3),
           hcycleNe pattern.free123⟩)
-    exact ⟨relabel 0, relabel 2, relabel 1, u, v, hu, hv, huv⟩
+    exact ⟨relabel 0, relabel 2, relabel 1, u, v,
+      hne (by decide), hne (by decide), hne (by decide),
+      hne (by decide), hne (by decide), hne (by decide),
+      hdom032, hdom031, hu, hv, huv⟩
   · obtain ⟨u, v, hu, hv, huv⟩ :=
       exists_adjacentDominator_twoNull_splitObstruction_fiveThree
         D htie (a := relabel 0) (e := relabel 4)
@@ -552,6 +576,9 @@ theorem exists_twoNull_splitObstruction_at_atom_fiveThree
         hdom042 hdom041
         (Or.inr ⟨pattern.dep012, hexcess (relabel 4),
           hcycleNe pattern.free124⟩)
-    exact ⟨relabel 0, relabel 2, relabel 1, u, v, hu, hv, huv⟩
+    exact ⟨relabel 0, relabel 2, relabel 1, u, v,
+      hne (by decide), hne (by decide), hne (by decide),
+      hne (by decide), hne (by decide), hne (by decide),
+      hdom042, hdom041, hu, hv, huv⟩
 
 end Gtz

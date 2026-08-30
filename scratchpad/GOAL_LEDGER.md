@@ -6705,3 +6705,102 @@ two limiting null vectors.  Compactness plus
 `exists_twoNull_splitObstruction_at_atom_fiveThree` then excludes the merge.
 R1, the interior of R2, other compactification faces, and `GtzWeighted 6 3`
 remain open.
+
+## 2026-08-30 (one-hundred-twelfth entry): the symmetric circuit slice realizes the branch-three K4 incidence
+
+- [K] `Gtz/Wave/SymmetricCollapseCircuitSlice.lean`, combined full gate green
+  at 10,546 jobs,
+  five pins, all `[propext, Classical.choice, Quot.sound]`.
+- `circuitInvariant := wq bp an - wn bq ap`.  Twelve exact brackets of the
+  family (`bracket_w_b_e` and the others).  `kFourIncidence_of_circuitInvariant_eq_zero`:
+  with nonzero parameters on the slice, `{w, b, a}` is independent, its three
+  pair completions `{w,b,e}`, `{w,a,f}`, `{b,a,g}` are circuits, and every other
+  completion of the three pairs is independent.  This is exactly the `K4`
+  incidence of branch 3 of `primitiveTie_enemy_or_partialShell_or_kFourIncidence`
+  (entry 104), with the complement `{e, f, g}` as the three circuit atoms.
+- `circuitInvariant_eq_zero_iff`: in the chart the slice is
+  `(1/2 - q)(1/2 - ta A) Z = (1/2 - ta Z) q A`.  The singular point
+  `(A, Z, q) = (2, 1, 1/6)` at `ta -> 0` satisfies it (`singular_point_on_slice`).
+  So the `K4` corner of the atlas IS the singular point of entries 97 thru 109,
+  and `circuitSlice_not_isTie_of_light` says the slice carries no tie at
+  `ta, tb <= 1/100`.
+- [M] Branch 3 in the frame of its dominating triple `{a,b,c}`: `H = (A^T A)^{-1}`
+  with `I - H >= 0` singular, cross atoms `x in span(a,b)`, `y in span(a,c)`,
+  `z in span(b,c)`, Parseval `diag(t) + X T_X X^T = H`, seven singular PSD
+  dominators `K + w w^T >= e_k e_k^T`.  Scripts `branch3_probe*.py`,
+  `branch3_refine.py`, `branch3_algebra*.py`, `branch3_margin4.py`.
+- [M] A first probe found an interior near-tie of the stratum at `F = 1.28e-6`
+  with all weights `>= 0.02`.  Gauss-Newton at 90 digits drove the residual to
+  `6e-75`: a genuine tie, but with `x = a` exactly.  It is a classified
+  primitive (5,3) tie with one atom split into two parallel copies, so
+  `IsPrimitiveDesign` rejects it, and it is NOT in branch 3 (`acx` has the
+  eigenvalue `-0.26` there).  Lesson: a tie search must exclude near-parallel
+  pairs, or it finds the split (5,3) ties.
+- [H from kernel ingredients] All nine mixed pairs (basis atom, cross atom) lie inside
+  one of the seven dominators, so `pairGapMinor_nonneg_of_dominates` gives
+  `(p . q)^2 <= (l_p - 1)(l_q - 1)` for them.  A parallel split in branch 3
+  can therefore be approached only with unbounded leverage.  This excludes
+  the bounded-leverage parallel-split degeneration; it does NOT prove that
+  every degeneration of the full branch is a spike.
+- [M] The seven singularity equations plus Parseval are consistent: a
+  5-dimensional variety with generic all-heavy, PSD, positive-weight points.
+  The seven determinants are dependent given Parseval (Jacobian rank 13).  The
+  six fan singularities do NOT force `det(I - H) = 0`.  So branch 3 dies only
+  through the ten cross-heavy triples.
+- [M] Minimum of the cross-heavy margin on the variety with leverages `<= 20`:
+  `0.032`, attained at the leverage cap, and the PD witness at every minimizer
+  is the cross triple `{x, y, z}`.  With separation and weight floors every
+  near-tie of the stratum has a spike.
+
+**PLAN CORRECTION.**  Entry 104 asked for a "semantic normalization" of branch
+3 into the exact twin or the symmetric small tube.  The twin (a parallel split)
+is unreachable in branch 3 at bounded leverage.  The symmetric tube is the
+right target, because the `K4` incidence is the circuit slice of the family
+and the singular point sits on it.  The open content of branch 3 is the
+5-dimensional tie variety near the spike corner, a size comparable to the
+symmetric family.
+
+Next action: the branch-3 tie variety near the singular point in the full
+stratum (eleven shape parameters, seven singular dominators as hypotheses),
+with the cross triple `{x, y, z}` as the candidate witness.
+
+## 2026-08-30 (one-hundred-thirteenth entry): refused blocks now have an exact first-order split consumer
+
+- [K] `Gtz/Wave/RefusalFirstOrderLimit.lean`, combined full gate green at
+  10,546 jobs; all five new pins have exactly
+  `[propext, Classical.choice, Quot.sound]`.
+- `kernelIsLine_of_posDef_add_atomMatrix`: if `G u = 0`, `|u| = 1`, and
+  `G + z z^T` is positive definite, then `ker G = R u`.  No sign assumption
+  on `G` is needed.  This removes simple-nullness as a free hypothesis: the
+  positive four-set of a `(5,3)` tie supplies it.
+- `exists_unit_kernel_slope_nonpos_of_refused_firstOrder`: if `G >= 0` and
+  every `G + eps_n B_n` is refused, with `eps_n > 0`, `eps_n -> 0`, and
+  `B_n -> B`, then some unit `u in ker G` has `u^T B u <= 0`.  The proof is
+  compactness of the refusal probes plus division by the positive finite
+  scale; no eigenvalue derivative occurs.
+- `nullProbe_slope_nonpos_of_refused_firstOrder` specializes this to a named
+  simple null.  `velocity_dot_null_eq_zero_of_twoSided_refused_firstOrder`
+  applies it to opposite atom first variations
+
+      +/- (g h^T + h g^T).
+
+  If both sides are refused and `g.u != 0`, then `h.u = 0` exactly.
+- `exists_twoNull_splitObstruction_at_atom_fiveThree` is strengthened to
+  export the six label inequalities and the two adjacent dominators.
+  `exists_twoUnitSimpleNull_splitObstruction_at_atom_fiveThree` then gives,
+  at every atom of every primitive `(5,3)` tie, adjacent dominators with unit
+  nulls `u,v`, line kernels, nonzero target readings, and
+
+      [g_target, u, v] != 0.
+
+**THE ANALYTIC CORE OF THE SPLIT WEDGE IS NOW KERNEL.**  Once an actual
+six-atom tie sequence is normalized so that its two copies have opposite
+first variations around the merged atom, the two-sided theorem forces the
+common split velocity orthogonal to both selected nulls.  Transversality to
+the merged atom then contradicts the displayed bracket.
+
+Open semantic step: extract that normalized nonzero transverse germ from a
+general sequence of primitive `(6,3)` ties approaching a parallel split,
+including removal of the common `(5,3)` tangent and control of unequal split
+weights.  R1, the interior of R2, the other compactification faces, and
+`GtzWeighted 6 3` remain open.
