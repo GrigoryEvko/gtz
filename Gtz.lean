@@ -7915,6 +7915,9 @@ import Gtz.Wave.FiveThreeFixedSemanticSwap
 -- Same-selection quadric checkerboard splice and a strictly positive
 -- stationary multiplier on all eight active triples of every primitive tie.
 import Gtz.Wave.FiveThreePositiveMultiplier
+-- Positive balance restricted to the active Riesz span and the resulting
+-- pointwise one-sided normal coercivity at every primitive five-three tie.
+import Gtz.Wave.FiveThreePositiveNormalCoercivity
 -- The circuit slice of the Klein-symmetric family: the exact `K4` incidence of the
 -- three-branch atlas, its chart relation, and its tie-freeness at light weights.
 import Gtz.Wave.SymmetricCollapseCircuitSlice

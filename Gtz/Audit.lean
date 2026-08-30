@@ -1383,6 +1383,7 @@ import Gtz.Wave.FiveThreeFixedScalarElimination
 import Gtz.Wave.FiveThreeFixedSemantic
 import Gtz.Wave.FiveThreeFixedSemanticSwap
 import Gtz.Wave.FiveThreePositiveMultiplier
+import Gtz.Wave.FiveThreePositiveNormalCoercivity
 import Gtz.Wave.InvariantBudgets
 import Gtz.Wave.KTwoCapSum
 import Gtz.Wave.BracketContractionTax
@@ -45210,3 +45211,10 @@ and the primitive tie package. -/
 #print axioms Gtz.chartMultiplierAssembly_fiveThreeCheckerboardCoeff
 #print axioms Gtz.exists_positive_fiveThreeStationary_of_rawStationary
 #print axioms Gtz.exists_positive_finEight_stationary_fiveThree
+
+-- One-sided coercivity on the active Riesz normal span
+#print axioms Gtz.positiveBalanceSpanRow_apply
+#print axioms Gtz.exists_oneSided_coercivity_on_positiveBalanceSpan
+#print axioms Gtz.fiveThree_chartTangentRiesz_nonzero
+#print axioms Gtz.fiveThree_positiveStationary_Riesz_balance
+#print axioms Gtz.exists_positive_normal_coercivity_fiveThree
