@@ -6950,3 +6950,31 @@ Then the actual positive row/column marginals, not the refuted closed product
 formula of entry 116, feed `classPairProductTransportation` and produce a
 strictly positive balanced multiplier.  The chart direction itself is now
 kernel and unique up to the common-quadric scale on the generic family.
+
+## 2026-08-30 (one-hundred-eighteenth entry): the canonical balance direction is a pure nonzero two-by-two cross block
+
+- [K] `Gtz/Wave/FiveThreeQuadricPolarSupport.lean`, full gate green at
+  10,551 jobs; both new pins have exactly
+  `[propext, Classical.choice, Quot.sound]`.
+- `quadric_polar_zero_of_primitive_dependent_triple`: if a symmetric form
+  vanishes on three pairwise nonparallel dependent vectors, then every polar
+  pairing among those three vectors is zero.  The proof writes the third as
+  `alpha*u + beta*v`; primitivity makes both coefficients nonzero, and the
+  quadratic identity forces `u^T Q v = 0`.
+- Apply this to the two canonical dependent triples `012` and `034` of entry
+  111.  `exists_canonical_crossBlock_chartBalanceDirection_fiveThree` gives
+  a relabeling and a nonzero signed direction `A` with:
+
+      A^T=A,  diag A=0,  P A=A=A P,
+      A_0j=0 for every j,  A_12=A_34=0,
+
+  and at least one of `A_13,A_14,A_23,A_24` nonzero.  Thus the direction is
+  EXACTLY a nonzero `2 x 2` cross block between the two pair classes—no
+  numerical rank statement or family coordinate remains.
+
+**THE POSITIVE-BALANCE RESIDUAL IS NOW FOUR ENTRIES.**  It remains to express
+this pure cross-block range form as the signed combination of the four active
+tight projectors complementary to the four cross-class sharp pairs.  Once
+that identity is landed, its alternating coefficients generate the whole
+transportation segment; positivity of the actual row/column marginals gives
+the required interior multiplier.

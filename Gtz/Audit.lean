@@ -1355,6 +1355,7 @@ import Gtz.Wave.RefusalFirstOrderLimit
 import Gtz.Wave.WeightedSplitCentering
 import Gtz.Wave.FiveThreeTieChartStationarity
 import Gtz.Wave.FiveAtomQuadricChartDirection
+import Gtz.Wave.FiveThreeQuadricPolarSupport
 import Gtz.Wave.InvariantBudgets
 import Gtz.Wave.KTwoCapSum
 import Gtz.Wave.BracketContractionTax
@@ -37493,6 +37494,8 @@ run_cmd do
 #print axioms Gtz.commonQuadric_of_nonzero_zeroDiagonal_rangeForm
 #print axioms Gtz.chartQuadricLift_diagonal_eq_zero_of_commonQuadric
 #print axioms Gtz.exists_nonzero_chartBalanceDirection_fiveThree
+#print axioms Gtz.quadric_polar_zero_of_primitive_dependent_triple
+#print axioms Gtz.exists_canonical_crossBlock_chartBalanceDirection_fiveThree
 #print axioms Gtz.corner_atom_signTriple_neg
 #print axioms Gtz.corner_coherentBase_atom_alternates
 #print axioms Gtz.corner_disagree_agree_oppositePair
