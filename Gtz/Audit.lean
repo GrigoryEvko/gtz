@@ -1790,6 +1790,7 @@ import Gtz.Wave.LorentzReverseCauchyGap
 import Gtz.Wave.CircuitThreeFanLorentzCollar
 import Gtz.Wave.CircuitThreeFanEuclideanCollar
 import Gtz.Wave.CircuitThreeFanHeavyCompletionCollar
+import Gtz.Wave.CircuitThreeFanExcludedLabelBridge
 import Gtz.Wave.TwoSpikeCollapse
 import Gtz.Wave.CollapseSingularPoint
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
@@ -44687,6 +44688,10 @@ and the primitive tie package. -/
 #print axioms Gtz.threeWeight_lorentzCoefficient_floors_of_first_ge_sixth
 #print axioms Gtz.lorentzWeight_excess_caps_of_firstWeight_ge_sixth
 #print axioms Gtz.circuitPlane_lorentzExcess_caps_of_firstCompletion_ge_sixth
+
+-- Gtz/Wave/CircuitThreeFanExcludedLabelBridge.lean: the quantitative excluded
+-- atom chooses the heavy completion and leaves two named light candidates.
+#print axioms Gtz.exists_twoCompletions_light_or_asymmetricLorentzCollar
 
 -- Gtz/Wave/TwoSpikeCollapse.lean: the exact laws of the two-spike collapse of the
 -- shared-pair cell, the share relation and the `2/3` threshold.

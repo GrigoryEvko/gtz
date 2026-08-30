@@ -5540,3 +5540,41 @@ labels and apply the asymmetric collar automatically.  That gives the final
 finite circuit escape pattern with no freely named heavy completion.  The
 independent-enemy coexistence branch and pair family remain open; the final
 theorem is not proved.
+
+## 2026-08-30 (ninety-first entry): the excluded atom canonically leaves two light candidates
+
+`Gtz/Wave/CircuitThreeFanExcludedLabelBridge.lean`, full
+`lake build Gtz Gtz.Audit` green at 10,529 jobs.  Its pin shows exactly
+`[propext, Classical.choice, Quot.sound]`.
+
+- [K] `exists_twoCompletions_light_or_asymmetricLorentzCollar`: take the
+  quantitative pair's excluded label, whose weight is at least `1/6`.  In the
+  unique-circuit branch, if
+
+      t_first + t_second + t_circuit < 1/6,
+
+  the excluded label cannot be any member of that plane.  It is therefore one
+  of the three weak completions.  The theorem enumerates the other two labels
+  `completionTwo, completionThree`, proves
+
+      {first,second,circuit}^c
+        = {excluded,completionTwo,completionThree},
+
+  and for every `tau >= 0` gives the finite alternative
+
+      t_completionTwo < tau
+      OR t_completionThree < tau
+      OR the full asymmetric Lorentz collar of entry ninety fires.
+
+Thus the heavy completion is no longer a freely oriented hypothesis.  Below
+the plane wall the quantitative-pair selector fixes it, and only two labels
+remain as possible new light atoms.  All other Lorentz residuals have the
+linear/quadratic prices already landed.
+
+Next action: wrap this theorem around
+`exists_oneTwentyFivePair_enemy_or_uniqueCircuit_threeFan`.  The resulting
+unconditional primitive-tie theorem will say: quantitative independent enemy,
+or circuit-plane weight at least `1/6`, or exactly two named light candidates
+with the asymmetric collar.  That is the final finite circuit atlas before
+the exact singular perturbation.  The enemy coexistence branch and global
+pair family remain open; `GtzWeighted 6 3` is not yet proved.

@@ -7773,6 +7773,9 @@ import Gtz.Wave.CircuitThreeFanEuclideanCollar
 -- If the quantitative excluded atom is a completion of the circuit pair, its
 -- `1/6` weight improves two merge collars from cubic to linear order.
 import Gtz.Wave.CircuitThreeFanHeavyCompletionCollar
+-- Below the `1/6` circuit-plane wall, the quantitative excluded atom is
+-- automatically the heavy completion; the other two labels are enumerated.
+import Gtz.Wave.CircuitThreeFanExcludedLabelBridge
 -- The exact laws of the two-spike collapse of the shared-pair cell: the
 -- share relation `sigma (1 + |c|) = 1` and the `2/3` threshold.
 import Gtz.Wave.TwoSpikeCollapse
