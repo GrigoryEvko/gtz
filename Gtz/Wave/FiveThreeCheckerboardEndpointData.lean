@@ -30,6 +30,18 @@ structure FiveThreeOrientedCheckerboardData (design : WeightedDesign 5 3) where
   relabel : Equiv.Perm (Fin 5)
   multiplier : Fin 8 → ℝ
   tightRow : Fin 8 → Fin 5 → ℝ
+  isTie : IsTie design
+  isPrimitive : IsPrimitiveDesign design
+  dual : NaimarkDual design 2
+  frame : SharpFrame dual
+  alphaClass : tieClass (naimarkSharpDesign frame (by norm_num)) (relabel 0)
+    = {relabel 0}
+  betaClass : tieClass (naimarkSharpDesign frame (by norm_num)) (relabel 1)
+    = {relabel 1, relabel 2}
+  gammaClass : tieClass (naimarkSharpDesign frame (by norm_num)) (relabel 3)
+    = {relabel 3, relabel 4}
+  explicitRows : FiveThreeExplicitTightRowsData design dual frame relabel
+  tightRow_eq_explicit : tightRow = fiveThreeExplicitTightRow explicitRows
   dNW : ℝ
   dNE : ℝ
   dSW : ℝ
@@ -138,6 +150,15 @@ theorem exists_fiveThreeOrientedCheckerboardData
     relabel := relabel
     multiplier := multiplier
     tightRow := rows
+    isTie := htie
+    isPrimitive := hprimitive
+    dual := dual
+    frame := frame
+    alphaClass := halpha
+    betaClass := hbeta1
+    gammaClass := hgamma3
+    explicitRows := data
+    tightRow_eq_explicit := rfl
     dNW := dNW
     dNE := dNE
     dSW := dSW

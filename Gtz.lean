@@ -7942,6 +7942,9 @@ import Gtz.Wave.CheckerboardEndpointInterval
 -- The actual positive five-three stationary datum equipped with its oriented
 -- checkerboard shift, two balanced endpoints, and endpoint cost reduction.
 import Gtz.Wave.FiveThreeCheckerboardEndpointData
+-- Exact weight-product formulas for all four actual checkerboard endpoints and
+-- their normalization-free physical-cost assemblies.
+import Gtz.Wave.FiveThreeExplicitEndpointWeights
 -- The circuit slice of the Klein-symmetric family: the exact `K4` incidence of the
 -- three-branch atlas, its chart relation, and its tie-freeness at light weights.
 import Gtz.Wave.SymmetricCollapseCircuitSlice

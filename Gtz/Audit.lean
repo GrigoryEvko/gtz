@@ -1392,6 +1392,7 @@ import Gtz.Wave.FiveThreePhysicalSlopeCost
 import Gtz.Wave.FiveThreePhysicalCostAssembly
 import Gtz.Wave.CheckerboardEndpointInterval
 import Gtz.Wave.FiveThreeCheckerboardEndpointData
+import Gtz.Wave.FiveThreeExplicitEndpointWeights
 import Gtz.Wave.InvariantBudgets
 import Gtz.Wave.KTwoCapSum
 import Gtz.Wave.BracketContractionTax
@@ -45296,3 +45297,20 @@ and the primitive tie package. -/
 #print axioms Gtz.FiveThreeOrientedCheckerboardData.stationary_upperMultiplier
 #print axioms Gtz.FiveThreeOrientedCheckerboardData.physicalCost_shiftedMultiplier
 #print axioms Gtz.FiveThreeOrientedCheckerboardData.min_endpointPhysicalCost_le_base
+
+-- Explicit raw endpoint weights and physical quadratic-form semantics
+#print axioms Gtz.fiveThreeRawMovingMarginals_eq_weight
+#print axioms Gtz.fiveThreeRawEndpoint_eq_of_marginals
+#print axioms Gtz.cross_le_of_fiveThreeRawEndpointZero0_nonneg
+#print axioms Gtz.cross_le_of_fiveThreeRawEndpointZero3_nonneg
+#print axioms Gtz.cross_le_of_fiveThreeRawEndpointZero1_nonneg
+#print axioms Gtz.cross_le_of_fiveThreeRawEndpointZero2_nonneg
+#print axioms Gtz.fiveThreeRawEndpointZero0_eq_zero2_of_t4_eq_zero
+#print axioms Gtz.fiveThreeRawEndpointZero1_eq_zero3_of_t3_eq_zero
+#print axioms Gtz.FiveThreeOrientedCheckerboardData.rawStationary_moving_marginals
+#print axioms Gtz.FiveThreeOrientedCheckerboardData.lowerRawStationary_eq_explicit
+#print axioms Gtz.FiveThreeOrientedCheckerboardData.upperRawStationary_eq_explicit
+#print axioms Gtz.FiveThreeOrientedCheckerboardData.physicalCost_eq_five_mul_rawAssemblyForm
+#print axioms Gtz.FiveThreeOrientedCheckerboardData.lowerPhysicalCost_eq_explicitAssembly
+#print axioms Gtz.FiveThreeOrientedCheckerboardData.upperPhysicalCost_eq_explicitAssembly
+#print axioms Gtz.exists_fiveThreeExplicitRawEndpoints
