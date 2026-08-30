@@ -6448,3 +6448,29 @@ case tree over the share cube, with the two tubes at the corners.
 Next action: the anti-symmetric directions at the singular point (the
 numerical structure of the first-order orbit splits and the second-order
 terms on their joint kernel), then the far region.
+
+## 2026-08-30 (one-hundred-sixth entry): the anti-symmetric directions at the singular point are stable
+
+- [M] At `tau = 0.01` the precise symmetric optimum is
+  `(A, Z, q) = (1.90305768, 1.01998687, 0.17223235)` with objective
+  `7.41e-7` (`64 tau^4 = 6.40e-7`) and eight triples equalized: the orbits
+  `{b,f,w}`, `{w,g,b}`, `{w,b,a}`.  Script `antisym_study2.py`.
+- [M] In the raw chart (six atoms and six weights, then normalization and
+  whitening) the symmetric subspace has dimension nine and its complement
+  fifteen.  The first-order split map of the eight active triples on the
+  complement has rank five (singular values `87.6, 2.5, 2.0, 1.4, 1.2`), so
+  the joint kernel of the active splits has dimension ten, three of which
+  are rotations.
+- [M] Adversarial minimization of the max-min objective over the complement
+  (radius `0.003`, `0.02`) and over the full raw space gives
+  `8.4e-7`, `4.4e-5` (anti-symmetric) and `9.4e-7`, `2.3e-6` (full), all
+  above the symmetric value `7.4e-7`: the symmetric point is a local minimum
+  of the enemy's objective in the full space.  The anti-symmetric directions
+  do not help the enemy, at first order (the splits) or at second order (on
+  the joint kernel).
+
+Next action: the far region of the symmetric family as a finite case tree
+over the share cube, with the two tubes at the corners and the involution to
+halve the tree; then the anti-symmetric neighborhood by the orbit-average
+argument (the orbit maximum is at least the orbit average, which is
+Klein-invariant and hence even in the anti-symmetric deviation).
