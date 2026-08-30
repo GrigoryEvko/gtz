@@ -45348,3 +45348,8 @@ and the primitive tie package. -/
 #print axioms Gtz.FiveThreeOrientedCheckerboardData.canonicalProjection_diagonal
 #print axioms Gtz.FiveThreeOrientedCheckerboardData.doubletonMember_share_gt_half
 #print axioms Gtz.exists_fiveThree_doubleton_share_gt_half
+#print axioms Gtz.fiveThreeDoubletonFiniteShare_eq_affine
+#print axioms Gtz.fiveThreeDoubletonBoundaryShare_gt_half
+#print axioms Gtz.fiveThreeDoubletonShareSlope_mem_Ioo
+#print axioms Gtz.FiveThreeOrientedCheckerboardData.doubletonMember_share_eq_affine
+#print axioms Gtz.FiveThreeOrientedCheckerboardData.doubletonMember_share_lt_iff_weight_lt

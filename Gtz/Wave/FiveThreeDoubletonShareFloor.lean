@@ -31,6 +31,12 @@ noncomputable def fiveThreeDoubletonFiniteShare
       -(1-memberWeight)*selectionClassReadingBB a b g)
     / selectionClassReadingScale a b g
 
+noncomputable def fiveThreeDoubletonBoundaryShare (b g : ℝ) : ℝ :=
+  8*b^2*g^2/(16*b^2*g^2-1)
+
+noncomputable def fiveThreeDoubletonShareSlope (b g : ℝ) : ℝ :=
+  (8*b^2*g^2-1)/(16*b^2*g^2-1)
+
 /-- The class surface forces both denominator factors strictly positive. -/
 theorem fiveThreeDoubleton_factors_pos
     {a b g : ℝ} (ha : 0 < a) (hb : 0 < b) (hg : 0 < g)
@@ -75,6 +81,42 @@ theorem half_lt_fiveThreeDoubletonFiniteShare
   have hdenominator : 0 < 2*(16*b^2*g^2-1) := by positivity
   rw [← sub_pos, fiveThreeDoubletonFiniteShare_sub_half ha hb hg hclass]
   exact div_pos hnumerator hdenominator
+
+/-- **THE DOUBLETON SHARE IS AFFINE IN THE MEMBER WEIGHT.** -/
+theorem fiveThreeDoubletonFiniteShare_eq_affine
+    {a b g memberWeight : ℝ}
+    (ha : 0 < a) (hb : 0 < b) (hg : 0 < g)
+    (hclass : a^2+b^2+g^2+1 = 4*a^2*b^2*g^2) :
+    fiveThreeDoubletonFiniteShare a b g memberWeight
+      = fiveThreeDoubletonBoundaryShare b g
+        + memberWeight*fiveThreeDoubletonShareSlope b g := by
+  have hscale := selectionClassReadingScale_pos ha hb hg hclass
+  have hden : 16*b^2*g^2-1 ≠ 0 :=
+    (fiveThreeDoubleton_factors_pos ha hb hg hclass).2.ne'
+  rw [fiveThreeDoubletonFiniteShare, fiveThreeDoubletonBoundaryShare,
+    fiveThreeDoubletonShareSlope, selectionClassReadingScale,
+    selectionClassReadingBB]
+  field_simp [hscale.ne', hden]
+  ring
+
+theorem fiveThreeDoubletonBoundaryShare_gt_half
+    {a b g : ℝ} (ha : 0 < a) (hb : 0 < b) (hg : 0 < g)
+    (hclass : a^2+b^2+g^2+1 = 4*a^2*b^2*g^2) :
+    1/2 < fiveThreeDoubletonBoundaryShare b g := by
+  have hden := (fiveThreeDoubleton_factors_pos ha hb hg hclass).2
+  rw [fiveThreeDoubletonBoundaryShare]
+  rw [lt_div_iff₀ hden]
+  nlinarith
+
+theorem fiveThreeDoubletonShareSlope_mem_Ioo
+    {a b g : ℝ} (ha : 0 < a) (hb : 0 < b) (hg : 0 < g)
+    (hclass : a^2+b^2+g^2+1 = 4*a^2*b^2*g^2) :
+    fiveThreeDoubletonShareSlope b g ∈ Set.Ioo (0 : ℝ) 1 := by
+  obtain ⟨hnum, hden⟩ := fiveThreeDoubleton_factors_pos ha hb hg hclass
+  constructor
+  · exact div_pos hnum hden
+  · rw [fiveThreeDoubletonShareSlope, div_lt_one hden]
+    nlinarith [sq_pos_of_pos hb, sq_pos_of_pos hg]
 
 namespace FiveThreeOrientedCheckerboardData
 
@@ -161,6 +203,84 @@ theorem doubletonMember_share_gt_half
   exact half_lt_fiveThreeDoubletonFiniteShare
     data.explicitRows.a_pos data.explicitRows.b_pos data.explicitRows.g_pos
     (design.weight_pos (data.relabel slot)) data.explicitRows.class_surface
+
+/-- Exact affine share formula on all four doubleton slots. -/
+theorem doubletonMember_share_eq_affine
+    {design : WeightedDesign 5 3}
+    (data : FiveThreeOrientedCheckerboardData design)
+    (slot : Fin 5) (hslot : slot ≠ 0) :
+    design.weight (data.relabel slot)
+        * leverageOf (design.atom (data.relabel slot))
+      = fiveThreeDoubletonBoundaryShare data.explicitRows.b data.explicitRows.g
+        + design.weight (data.relabel slot)
+          * fiveThreeDoubletonShareSlope data.explicitRows.b data.explicitRows.g := by
+  have hfinite : design.weight (data.relabel slot)
+        * leverageOf (design.atom (data.relabel slot))
+      = fiveThreeDoubletonFiniteShare data.explicitRows.a
+          data.explicitRows.b data.explicitRows.g
+          (design.weight (data.relabel slot)) := by
+    let sharp := naimarkSharpDesign data.frame (by norm_num : (2 : ℕ) ≤ 5)
+    have hroot :
+        coRoot (naimarkSharpDesign data.frame (by norm_num)) (data.relabel slot)
+            * coRoot (naimarkSharpDesign data.frame (by norm_num)) (data.relabel slot)
+          = 1-design.weight (data.relabel slot) := by
+      have hsquare := coRoot_sq sharp (by norm_num : (2 : ℕ) ≤ 5)
+        (data.relabel slot)
+      simpa only [sharp, naimarkSharpDesign_weight, pow_two] using hsquare
+    have hgram : selectionClassClearedReadingGram data.explicitRows.a
+        data.explicitRows.b data.explicitRows.g
+        (selectionStratumClass slot) (selectionStratumClass slot)
+          = selectionClassReadingBB data.explicitRows.a
+              data.explicitRows.b data.explicitRows.g := by
+      fin_cases slot
+      · exact (hslot rfl).elim
+      · rfl
+      · rfl
+      · rfl
+      · rfl
+    have hprojection := fiveThreeCanonicalProjection_apply
+      data.explicitRows slot slot
+    rw [Matrix.one_apply_eq, hroot, hgram] at hprojection
+    calc
+      design.weight (data.relabel slot)
+            * leverageOf (design.atom (data.relabel slot))
+          = projectionOfDesign design (data.relabel slot) (data.relabel slot) :=
+              (projectionOfDesign_diagonal design (data.relabel slot)).symm
+      _ = fiveThreeCanonicalProjection data.explicitRows slot slot :=
+            (data.canonicalProjection_diagonal slot).symm
+      _ = fiveThreeDoubletonFiniteShare data.explicitRows.a
+          data.explicitRows.b data.explicitRows.g
+          (design.weight (data.relabel slot)) := by
+            simpa [fiveThreeDoubletonFiniteShare] using hprojection
+  rw [hfinite, fiveThreeDoubletonFiniteShare_eq_affine
+    data.explicitRows.a_pos data.explicitRows.b_pos data.explicitRows.g_pos
+    data.explicitRows.class_surface]
+
+/-- On the four doubleton slots, weight order and share order coincide. -/
+theorem doubletonMember_share_lt_iff_weight_lt
+    {design : WeightedDesign 5 3}
+    (data : FiveThreeOrientedCheckerboardData design)
+    {first second : Fin 5} (hfirst : first ≠ 0) (hsecond : second ≠ 0) :
+    design.weight (data.relabel first)
+          * leverageOf (design.atom (data.relabel first))
+        < design.weight (data.relabel second)
+          * leverageOf (design.atom (data.relabel second))
+      ↔ design.weight (data.relabel first)
+          < design.weight (data.relabel second) := by
+  have hslope := (fiveThreeDoubletonShareSlope_mem_Ioo
+    data.explicitRows.a_pos data.explicitRows.b_pos data.explicitRows.g_pos
+    data.explicitRows.class_surface).1
+  rw [data.doubletonMember_share_eq_affine first hfirst,
+    data.doubletonMember_share_eq_affine second hsecond]
+  constructor <;> intro h
+  · have hmul : design.weight (data.relabel first)
+        * fiveThreeDoubletonShareSlope data.explicitRows.b data.explicitRows.g
+      < design.weight (data.relabel second)
+        * fiveThreeDoubletonShareSlope data.explicitRows.b data.explicitRows.g := by
+      linarith
+    exact lt_of_mul_lt_mul_right hmul hslope.le
+  · have hmul := mul_lt_mul_of_pos_right h hslope
+    linarith
 
 end FiveThreeOrientedCheckerboardData
 
