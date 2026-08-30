@@ -1384,6 +1384,7 @@ import Gtz.Wave.FiveThreeFixedSemantic
 import Gtz.Wave.FiveThreeFixedSemanticSwap
 import Gtz.Wave.FiveThreePositiveMultiplier
 import Gtz.Wave.FiveThreePositiveNormalCoercivity
+import Gtz.Wave.FiveThreeNormalProjectionWedge
 import Gtz.Wave.InvariantBudgets
 import Gtz.Wave.KTwoCapSum
 import Gtz.Wave.BracketContractionTax
@@ -45218,3 +45219,15 @@ and the primitive tie package. -/
 #print axioms Gtz.fiveThree_chartTangentRiesz_nonzero
 #print axioms Gtz.fiveThree_positiveStationary_Riesz_balance
 #print axioms Gtz.exists_positive_normal_coercivity_fiveThree
+
+-- Ambient Euclidean normal projection and the direct finite-weight wedge
+#print axioms Gtz.positiveBalanceEuclideanSpan_generator_mem
+#print axioms Gtz.positiveBalanceSpan_weighted_sum_eq_zero
+#print axioms Gtz.positiveBalanceEuclideanSpan_dot_projection_eq
+#print axioms Gtz.nullForm_mul_transverseRate_add_sq_le_image_of_not_posDef
+#print axioms Gtz.nullForm_mul_transverseRate_le_frobenius_of_not_posDef
+#print axioms Gtz.nullForm_le_frobenius_div_transverseRate_of_not_posDef
+#print axioms Gtz.exists_oneSided_coercivity_on_positiveBalanceNormalProjection
+#print axioms Gtz.exists_normalProjection_wedgeRate_of_positiveBalance
+#print axioms Gtz.exists_positive_ambientNormal_coercivity_fiveThree
+#print axioms Gtz.exists_positive_normalProjection_wedgeRate_fiveThree

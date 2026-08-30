@@ -7848,3 +7848,66 @@ quadratic Taylor bounds required by
   collar, which entry twenty-four already removed from the half-weight current
   path.  Neither file is promoted or consumed; do not divert the wedge effort
   into repairing it unless a live consumer reappears.
+
+## 2026-08-30 (one-hundred-forty-second entry): the ambient normal wedge and its individual quadratic refusal are kernel
+
+- [K] `Gtz/Wave/FiveThreeNormalProjectionWedge.lean`, full gate green at
+  10,580 jobs.  Every one of its ten pinned public theorems has exactly
+  `[propext, Classical.choice, Quot.sound]`; there is no `sorryAx` or unknown
+  constant.
+- `positiveBalanceEuclideanSpan` is the Euclidean span of the active Riesz
+  vectors.  `positiveBalanceSpan_weighted_sum_eq_zero` upgrades the former
+  functional balance on the algebraic span to the actual vector identity
+
+      sum_i mu_i row_i = 0.
+
+  `positiveBalanceEuclideanSpan_dot_projection_eq` then proves that orthogonal
+  projection of an arbitrary ambient chart displacement onto this span
+  preserves every active reading exactly.
+- `exists_oneSided_coercivity_on_positiveBalanceNormalProjection` combines
+  the exact vector balance with the landed positive-balance theorem.  It gives
+  one `rate > 0` satisfying, for EVERY ambient probe,
+
+      rate * norm(normalProjection probe)
+        <= max_i dot(row_i, probe).
+
+  Thus no hypothesis that the finite deflation displacement already lies in
+  the moving Riesz span remains.
+- [K, sharp individual Taylor law]
+  `nullForm_mul_transverseRate_add_sq_le_image_of_not_posDef`: if a symmetric
+  PSD base block kills a unit null vector, has transverse floor `floor`, a
+  symmetric perturbation spends at most `loss < floor` of that floor, and the
+  perturbed block is refused, then with `a = u^T H u`,
+
+      a * (floor - loss) + a^2 <= |H u|^2.
+
+  This is `probe_coercivity_pinch` with the off-null residual expanded exactly.
+  Its Frobenius and division consumers are
+  `nullForm_mul_transverseRate_le_frobenius_of_not_posDef` and
+  `nullForm_le_frobenius_div_transverseRate_of_not_posDef`.  The individual
+  frozen-null refusal is therefore automatically quadratic once the
+  perturbation's transverse loss and Frobenius size are controlled.
+- `exists_normalProjection_wedgeRate_of_positiveBalance` is the formerly
+  missing vector-valued consumer of the scalar theorem
+  `false_of_positiveBalance_oneSidedRate_quadraticRefusals`.
+  `exists_positive_ambientNormal_coercivity_fiveThree` specializes the normal
+  projection rate, and the final capstone
+  `exists_positive_normalProjection_wedgeRate_fiveThree` proves that EVERY
+  primitive `(5,3)` tie carries a positive eight-row stationary multiplier and
+  a rate for which the full finite-weight contradiction fires as soon as the
+  eight design-specific slope/Taylor inequalities and scalar smallness bounds
+  are supplied.
+
+**THE SCALAR/FUNCTIONAL MISMATCH AND THE AMBIENT-DISPLACEMENT DEBT ARE CLOSED.**
+The Taylor debt is strictly smaller too: non-positive-definiteness itself now
+supplies the quadratic old-null bound.  The remaining design-specific wedge
+inputs are exactly: (1) recenter a nearby deflated five-atom design on the
+classified tie family so tangential motion is absorbed and the remaining
+probe is its Euclidean Riesz-normal component; (2) bound each active block's
+transverse loss and perturbation Frobenius square by a common multiple of
+`(normalSize + erasedWeight)` and its square; and (3) prove a strictly positive
+average of the eight erased-weight slopes for the SAME positive multiplier.
+Next: land the pointwise transverse-floor producer for every simple-null
+active block of a primitive `(5,3)` tie, then compose it with the sharp Taylor
+law above.  After that only recentering/size bounds and the averaged deflation
+slope remain.

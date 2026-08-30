@@ -7918,6 +7918,9 @@ import Gtz.Wave.FiveThreePositiveMultiplier
 -- Positive balance restricted to the active Riesz span and the resulting
 -- pointwise one-sided normal coercivity at every primitive five-three tie.
 import Gtz.Wave.FiveThreePositiveNormalCoercivity
+-- Euclidean normal projection of arbitrary chart displacements, the generic
+-- refused-block quadratic Taylor bound, and the direct five-three finite wedge.
+import Gtz.Wave.FiveThreeNormalProjectionWedge
 -- The circuit slice of the Klein-symmetric family: the exact `K4` incidence of the
 -- three-branch atlas, its chart relation, and its tie-freeness at light weights.
 import Gtz.Wave.SymmetricCollapseCircuitSlice
