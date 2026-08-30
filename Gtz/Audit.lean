@@ -1389,6 +1389,7 @@ import Gtz.Wave.FiveThreeUniformActiveFloor
 import Gtz.Wave.FiveThreeChartDesignNullTransport
 import Gtz.Wave.FiveThreePhysicalNullMultiplier
 import Gtz.Wave.FiveThreePhysicalSlopeCost
+import Gtz.Wave.FiveThreePhysicalCostAssembly
 import Gtz.Wave.InvariantBudgets
 import Gtz.Wave.KTwoCapSum
 import Gtz.Wave.BracketContractionTax
@@ -45267,3 +45268,7 @@ and the primitive tie package. -/
 #print axioms Gtz.physicalNullRayCost_eq_sq_unitReading
 #print axioms Gtz.fiveThreePhysicalSlopeAverage_eq_one_sub_cost
 #print axioms Gtz.fiveThreePhysicalSlopeAverage_pos_of_cost_lt_one
+
+-- The physical cost as one chart-assembly quadratic form
+#print axioms Gtz.dot_chartTightDesignRawNull_eq_dot_tightRow_scaledAtomRows
+#print axioms Gtz.fiveThreePhysicalCost_eq_five_mul_assemblyForm

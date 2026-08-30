@@ -8143,3 +8143,42 @@ pair floors and mixed caps.  On compact positive-class strata this should have
 a uniform margin; at the zero-class face the equality factor must be extracted
 and passed to the already-landed two-light recursion rather than bounded away
 from zero.
+
+## 2026-08-30 (one-hundred-forty-eighth entry): the physical cost is one stationary-assembly quadratic form
+
+- [K] `Gtz/Wave/FiveThreePhysicalCostAssembly.lean`, full gate green at
+  10,585 jobs; both public pins have exactly
+  `[propext, Classical.choice, Quot.sound]`.
+- For a chart-tight row `x_T`, its weighted local row `y_T`, and raw design
+  null `uRaw_T=M_T^T y_T`, define the scaled inserted chart vector
+
+      z := scaledAtomRows(D) v,
+      z_c = sqrt(t_c) (g_c.v).
+
+  `dot_chartTightDesignRawNull_eq_dot_tightRow_scaledAtomRows` proves the exact
+  per-triple reading identity
+
+      v.uRaw_T = x_T.z.
+
+  The proof uses support of `x_T`, the selected-row transpose pairing, and the
+  square-root weight diagonal; no eigenvector choice remains.
+- `fiveThreePhysicalCost_eq_five_mul_assemblyForm` cancels each raw-null norm
+  between the physical probability and ray cost, then sums through
+  `dotProduct_mulVec_chartMultiplierAssembly`.  With
+
+      Xi = sum_T mu_T x_T x_T^T,
+
+  it proves
+
+      fiveThreePhysicalCost(D,v) = 5 z^T Xi z.
+
+**ALL PHYSICAL-NULL DENOMINATORS ARE GONE FROM THE SIGN PROBLEM.**  The
+checkerboard multiplier shift changes the cost affinely by
+`5 z^T DeltaXi z`; allowable nonnegative shifts form an interval, so a
+cost-minimizing shift is an endpoint.  The next exact theorem is therefore the
+endpoint lemma for a live nonnegative `2x2` moving table with strict
+checkerboard velocity, followed by its instantiation on the explicit four
+moving projectors.  The design inequality left after that is: under the five
+strict pair floors and ten mixed caps, the two endpoint assembly forms cannot
+both read `z` at least `1/5`.  Equality approaches only the zero-class face
+measured in entry 147.
