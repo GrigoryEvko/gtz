@@ -4057,3 +4057,64 @@ whose remainder has rank at most two.  If it fails, retain the exact witness
 and use its active constraints to split the strict-clique residual.  The
 enemy/circuit branches, the global pair target, and the half-weight nonblind
 coexistence residual remain open.
+
+## 2026-08-30 (sixty-seventh entry): the total four-block inverse seesaw
+
+`Gtz/Wave/FourTotalBlockInverseBalance.lean`, full
+`lake build Gtz Gtz.Audit` green at 10,505 jobs.  All eight pins show exactly
+`[propext, Classical.choice, Quot.sound]`.
+
+- [K] `fourBlock_member_invReading_eq_one`: if `B = S_F-I` is invertible and
+  erasing any member `i` makes the determinant zero, then
+
+      g_i^T B^{-1} g_i = 1.
+
+  This is the exact determinant downdate, with no positivity or tie hypothesis.
+- [K] `trace_inv_fourBlock_eq_one`: when `|F|=4`, the four unit-shell
+  readings and `S_F=B+I` force `tr(B^{-1})=1`.
+- [K] `sum_compl_weight_mul_fourBlock_invReading_sub_one_eq_zero`: Parseval
+  contracted against `B^{-1}` then removes the four inside atoms exactly:
+
+      sum_{x in F^c} t_x (g_x^T B^{-1} g_x - 1) = 0.
+
+- [K] At `(6,3)`, `two_compl_fourBlock_invReading_balance` is the resulting
+  two-term identity, and
+  `two_compl_fourBlock_invReading_product_nonpos` is its pointwise seesaw:
+
+      (q_x - 1)(q_y - 1) <= 0.
+
+  This is not a uniform average over candidate triples; the complement has
+  exactly two atoms and the equality forces them to opposite sides of one
+  inverse unit shell.
+- [K] `fourBlock_erase_gapDet_eq_zero_of_isTie` and
+  `two_compl_fourBlock_invReading_product_nonpos_of_isTie` discharge all four
+  determinant-zero hypotheses from weak domination plus the tie ledger.
+- [K] `posDef_fourSetGap_of_primitive_fourFanPair` supplies `B > 0` on the
+  primitive fan path: two distinct dominated completions of one positive pair
+  form a positive-definite four-set.
+
+Falsification instrument (MEASURED only):
+`scratchpad/strict_tetra_block_search.py` parameterizes every weighted
+`(6,3)` Parseval design by whitening arbitrary atoms and imposes the four block
+equalities, the twenty no-strict inequalities, internal strict pairs,
+heaviness, weight floors and numerical primitivity.  Forty-eight restarts plus
+an SLSQP max-min polish found no feasible primitive point.  The stable escape
+has a nonparallel named complement pair (normalized wedge about `0.755`) but a
+different pair becomes parallel to machine precision (`7.8e-16`); another
+near-boundary run traded a minimum wedge `9.26e-5` against a positive triple
+eigenvalue `3.33e-5` and a weight at the `0.002` floor.  Therefore “the named
+complement pair is parallel” is the wrong label-specific target, while “some
+pair becomes parallel” remains supported.  No numerical infeasibility is
+recorded as a theorem or exact refutation.
+
+Next action: use the seesaw atom with `q_x <= 1`.  Test the exact max statement
+
+    q_x < 1  ->  some triple {x,i,j}, i,j in F, dominates strictly
+
+over the full normalized four-unit-vector chart, with all six individual
+triple refusals retained.  If it survives, its contrapositive gives `q_x >= 1`
+at a tie, the seesaw forces `q_x=q_y=1`, and the residual moves to the equality
+shell.  The equality shell is where every measured solution develops a
+parallel pair.  If the max statement fails, retain the witness and identify
+which individual refusal is missing; do not replace the maximum by a uniform
+average.  The global final theorem remains open.

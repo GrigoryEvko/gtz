@@ -1768,6 +1768,7 @@ import Gtz.Wave.QuantitativePairTieFan
 import Gtz.Wave.FourFanAdjugateCross
 import Gtz.Wave.FourFanSharpBlock
 import Gtz.Wave.PrimitiveFourFanSharpClique
+import Gtz.Wave.FourTotalBlockInverseBalance
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -44469,3 +44470,14 @@ and the primitive tie package. -/
 #print axioms Gtz.forall_pairGapMinor_lt_fourSetGapDet_of_primitive_fourFan
 #print axioms Gtz.naimarkSharp_pairGapMinor_pos_of_primitive_fourFan_compl
 #print axioms Gtz.naimarkSharp_pairGapMinor_pos_on_outside_of_primitive_fourFan
+
+-- Gtz/Wave/FourTotalBlockInverseBalance.lean: inverse unit-shell readings,
+-- trace one, the exact outside balance and its primitive-fan producer.
+#print axioms Gtz.fourBlock_member_invReading_eq_one
+#print axioms Gtz.trace_inv_fourBlock_eq_one
+#print axioms Gtz.sum_compl_weight_mul_fourBlock_invReading_sub_one_eq_zero
+#print axioms Gtz.two_compl_fourBlock_invReading_balance
+#print axioms Gtz.two_compl_fourBlock_invReading_product_nonpos
+#print axioms Gtz.fourBlock_erase_gapDet_eq_zero_of_isTie
+#print axioms Gtz.two_compl_fourBlock_invReading_product_nonpos_of_isTie
+#print axioms Gtz.posDef_fourSetGap_of_primitive_fourFanPair

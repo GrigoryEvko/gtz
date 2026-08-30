@@ -7704,3 +7704,6 @@ import Gtz.Wave.FourFanSharpBlock
 -- Primitivity turns reverse Lorentz Cauchy into a quantitative fan floor;
 -- the transported outside block is therefore a complete strict K4.
 import Gtz.Wave.PrimitiveFourFanSharpClique
+-- A total positive-definite four-block has inverse trace one; its two outside
+-- atoms obey an exact centered-reading seesaw.
+import Gtz.Wave.FourTotalBlockInverseBalance
