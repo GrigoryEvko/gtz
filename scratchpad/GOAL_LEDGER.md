@@ -5993,3 +5993,55 @@ explicit bound, by the hierarchy of entry eighty-nine (two syzygies, then the
 order-`tau^2` linear program of value `64/3`), with the remainders bounded in
 the eight polynomial criteria.  The global pair family, interior branch B and
 `GtzWeighted 6 3` remain open.
+
+## 2026-08-30 (one-hundredth entry): the corner-minor chain at the singular point is empty, with an exact certificate
+
+- [M] The enemy value of the symmetric family obeys a product law over the
+  weight square: `-64 (ta tb)^2` at `(ta, tb) = (0.01, 0.04), (0.04, 0.01),
+  (0.01, 0.16), (0.005, 0.1), (0.02, 0.2)` and their mirrors, with the four
+  active orbits equalized.  The margin vanishes on the two faces `ta -> 0`
+  and `tb -> 0`, where the four-atom core is a symmetric `(4,3)` tie
+  (`q = 1/6 + tb/3` on the face `ta = 0`).  Script `symmetric_face_map.py`.
+- [M] The family has the involution `(ta, tb, bp, bq, ap, an, wq, wn) ->
+  (tb, ta, ap, an, bp, bq, wn, wq)` (the axis swap `q <-> n`), which
+  interchanges the spikes and the ghosts and maps orbits `WGB <-> WGA`,
+  `BFW <-> WAE`, `BFA <-> BAE` and fixes the two corner orbits.  The Klein
+  orbits are `{wgb, wgf}`, `{wga, wge}`, `{bfw, bfg}`, `{bfa, bfe}`,
+  `{wba, gfa, gbe, wfe}`, `{wbe, gfe, gba, wfa}`, `{wae, gae}`, `{bae, fae}`.
+- [M] In the scaled chart `alpha = ap^2 - 2`, `k = 6 tb bq^2 - 1`,
+  `zeta = an^2 - 1`, six orbit conditions are tight at the singular point
+  `(0, 0, 0)`.  At the enemy, the three block minors force
+  `alpha >= -8 ta - 2 tb + 32 ta^2 + 16 ta tb`, the corner `(p,q)` minor forces
+  `alpha <= -8 ta - 2 tb + 32 ta^2 - 8 tb^2`, and `k = 4 ta/3 + 2 tb`,
+  `zeta = 2 tb` to first order.  Scripts `local_system2.py`, `local_cert3.py`.
+- [K] `Gtz/Wave/SymmetricCollapseChain.lean`, gate green at 10,538 jobs,
+  eight pins, all `[propext, Classical.choice, Quot.sound]`.
+- The four scaled polynomials `scN1, scN3, scN4, scN5` and the exact chain
+  `scP_eq`, `scR_eq`, `scGt_eq`, `scW_eq`, with the certificate
+  `scW = 8 tb (2ta + tb)(1 - tb)(32 ta^2 + 8 ta tb - 10 ta + tb^2 - 2 tb + 1)`.
+- `scChain_empty`: in the tube `ta, tb <= 1/40`, `|alpha|, |k|, |zeta| <= 1/4`
+  the four scaled quantities cannot all be nonpositive.
+- `bridge_wgb`, `bridge_bfw`, `bridge_bfa`, `bridge_wba`: the block minors and
+  the corner minor of the design equal the scaled polynomials up to the
+  positive factors `4 tb tw`, `2 tb tw^2 / tw`, `tb`, `2 tb^2 tw / tb`
+  (`linear_combination` against the three Parseval equations).
+- `cornerMinor_pos_of_blocks_fail`: in the tube, three failed block orbits
+  give a strictly positive corner minor.  `detWBA_nonpos_of_blocks_fail`
+  and its mirror: the corner orbits then fail only through their determinants.
+- The named residual `SymmetricCollapseDetResidual` (blocks fail and both
+  corner determinants nonpositive is impossible in the tube) and
+  `orbitStrict_of_inTube_of_detResidual`: the tube is tie-free under it.
+
+The corner determinant is tight to first order as well
+(`4 tb tw det = even + Omega`, `Omega^2 = 8 A Z q (1-2q)(1-2 ta A)(1-2 ta Z)`,
+with `det ~ (alpha + 8 ta + 2 tb - 32 ta^2)/3` at the pinned `k, zeta`), so the
+determinant branch closes at second order with margin `16 ta tb / 3`.  Its
+polynomial form `E = even^2 - Omega^2` is quadratic and convex in `k` and in
+`zeta`, so the maximum over the windows sits at a corner of the box
+`[k_lo, k_hi] x [zeta_lo(k_lo), zeta_hi]`, each window width proportional to
+`-scR`.  Script `det_branch.py`.
+
+Next action: the determinant residual, by the corner-of-the-box argument
+with exact certificates of the same shape as `scW_eq`.  Then the involution
+in kernel, and the far region of the family.  The global pair family,
+interior branch B and `GtzWeighted 6 3` remain open.
