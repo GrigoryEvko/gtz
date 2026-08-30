@@ -1391,6 +1391,7 @@ import Gtz.Wave.FiveThreePhysicalNullMultiplier
 import Gtz.Wave.FiveThreePhysicalSlopeCost
 import Gtz.Wave.FiveThreePhysicalCostAssembly
 import Gtz.Wave.CheckerboardEndpointInterval
+import Gtz.Wave.FiveThreeCheckerboardEndpointData
 import Gtz.Wave.InvariantBudgets
 import Gtz.Wave.KTwoCapSum
 import Gtz.Wave.BracketContractionTax
@@ -45284,3 +45285,14 @@ and the primitive tie package. -/
 #print axioms Gtz.checkerboard_upper_endpoint_zero
 #print axioms Gtz.checkerboard_endpoints_nonneg
 #print axioms Gtz.min_affine_endpoint_le
+
+-- Actual five-three checkerboard data and balanced endpoint multipliers
+#print axioms Gtz.exists_fiveThreeOrientedCheckerboardData
+#print axioms Gtz.FiveThreeOrientedCheckerboardData.lower_neg_and_upper_pos
+#print axioms Gtz.FiveThreeOrientedCheckerboardData.endpointMultipliers_nonneg
+#print axioms Gtz.FiveThreeOrientedCheckerboardData.endpointMultipliers_zero
+#print axioms Gtz.FiveThreeOrientedCheckerboardData.stationary_shiftedMultiplier
+#print axioms Gtz.FiveThreeOrientedCheckerboardData.stationary_lowerMultiplier
+#print axioms Gtz.FiveThreeOrientedCheckerboardData.stationary_upperMultiplier
+#print axioms Gtz.FiveThreeOrientedCheckerboardData.physicalCost_shiftedMultiplier
+#print axioms Gtz.FiveThreeOrientedCheckerboardData.min_endpointPhysicalCost_le_base

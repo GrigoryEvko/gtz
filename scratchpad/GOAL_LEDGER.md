@@ -8223,3 +8223,44 @@ base.  The only mathematical inequality after that is the promised four-case
 endpoint statement: the strict pair floors and mixed caps forbid BOTH endpoint
 assembly readings from reaching `1/5`.  The zero-class equality face remains
 the separate recursion boundary.
+
+## 2026-08-30 (one-hundred-fiftieth entry): every primitive five-three tie has two actual stationary endpoints
+
+- [K] `Gtz/Wave/FiveThreeCheckerboardEndpointData.lean`, full gate green at
+  10,587 jobs.  All nine public pins have exactly
+  `[propext, Classical.choice, Quot.sound]`.
+- `exists_fiveThreeOrientedCheckerboardData` retains, at EVERY primitive
+  `(5,3)` tie, the actual relabeling, eight explicit tight rows, strictly
+  positive stationary multiplier, and a homogeneous checkerboard assembly
+  direction.  A global sign is chosen so its four live coefficients have the
+  fixed orientation `+,-,-,+`; the direction has zero total mass, zero
+  diagonal, and both left and right range identities with the design
+  projection.
+- The datum's lower and upper shifts are strictly on opposite sides of zero.
+  `endpointMultipliers_nonneg` proves that both endpoint multipliers remain
+  nonnegative on all eight triples, while `endpointMultipliers_zero` gives the
+  exhaustive parity alternatives
+
+      lower: multiplier 0 = 0 or multiplier 3 = 0,
+      upper: multiplier 1 = 0 or multiplier 2 = 0.
+
+- `stationary_shiftedMultiplier` is the exact design-level preservation law:
+  every feasible shift preserves probability mass, diagonal `1/5`, and the
+  projection commutator.  Its endpoint consumers prove that both endpoints
+  are actual nonnegative stationary data on the same eight weak dominators.
+- `physicalCost_shiftedMultiplier` proves the actual physical cost is affine
+  along this checkerboard segment.  Consequently
+  `min_endpointPhysicalCost_le_base` proves that one of the two stationary
+  endpoint costs is no larger than the strictly positive interior cost.
+
+**THE ACTUAL CONVEX ENDGAME IS CLOSED, NOT MERELY ITS SCALAR MODEL.**  The
+remaining interior mathematics is the explicit four-case endpoint inequality:
+under the five strict inserted-pair floors and ten mixed-triple refusal caps,
+an endpoint assembly with live-zero index `0`, `3`, `1`, or `2` has quadratic
+reading strictly below `1/5`.  The equality supremum occurs only on the
+zero-class/two-light compactification measured in entry 147, so the open-chart
+proof and the boundary recursion must be factored rather than forced into a
+false uniform margin.  NEXT: compute and simplify the four actual endpoint
+forms in the classified `(2,2,1)` coordinates, falsify each proposed inequality
+over its full cap/floor feasible set, then land the first surviving endpoint
+case as an unconditional design theorem.
