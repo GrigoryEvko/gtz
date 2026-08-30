@@ -1783,6 +1783,7 @@ import Gtz.Wave.FourBlockCutParseval
 import Gtz.Wave.FourBlockCutRelabel
 import Gtz.Wave.PrimitiveFourFanKill
 import Gtz.Wave.QuantitativePairTieDichotomy
+import Gtz.Wave.TwoSpikeCollapse
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -44622,3 +44623,12 @@ and the primitive tie package. -/
 #print axioms Gtz.not_fourFan_of_primitiveTie_positivePair
 #print axioms Gtz.eq_of_two_circuitCompletions_of_primitiveTie
 #print axioms Gtz.exists_oneTwentyFivePair_enemy_or_uniqueCircuit_threeFan
+
+-- Gtz/Wave/TwoSpikeCollapse.lean: the exact laws of the two-spike collapse of the
+-- shared-pair cell, the share relation and the `2/3` threshold.
+#print axioms Gtz.share_mul_one_add_abs_eq_one_of_twoAtom_defect
+#print axioms Gtz.not_posDef_heavyPairSpikeGap_of_one_le
+#print axioms Gtz.posDef_heavyPairSpikeGap_of_lt
+#print axioms Gtz.collapse_threshold
+#print axioms Gtz.twoSpikeCollapse_dichotomy
+#print axioms Gtz.not_posDef_moderate_twoSpikes_of_normal_reading_le
