@@ -88,6 +88,184 @@ theorem enemy_or_uniqueCircuit_threeFan_of_positivePair
     exact dominates_of_gapDet_eq_zero_of_pairGapMinor_pos D hfirstSecond
       (Ne.symm hotherFirst) (Ne.symm hotherSecond) hminor (hheavy first) hzero
 
+/-- For two disjoint pairs, the two circuit completions cannot both be
+endpoints of the opposite pair.  Otherwise the two circuits share another
+pair and force two distinct labels to be the same completion. -/
+theorem not_both_matchingCircuits_cross
+    (D : WeightedDesign 6 3) (htie : IsTie D)
+    (hprimitive : IsPrimitiveDesign D)
+    {a b c d circuitAB circuitCD : Fin 6}
+    (hab : a ≠ b) (hcd : c ≠ d) (hac : a ≠ c) (had : a ≠ d)
+    (hbc : b ≠ c) (hbd : b ≠ d)
+    (hbrAB : tripleBracket (D.atom a) (D.atom b) (D.atom circuitAB) = 0)
+    (hbrCD : tripleBracket (D.atom c) (D.atom d) (D.atom circuitCD) = 0) :
+    ¬ ((circuitAB = c ∨ circuitAB = d) ∧
+      (circuitCD = a ∨ circuitCD = b)) := by
+  rintro ⟨hAB, hCD⟩
+  rcases hAB with hABc | hABd
+  · rcases hCD with hCDa | hCDb
+    · rw [hABc] at hbrAB
+      rw [hCDa] at hbrCD
+      have hACB : tripleBracket (D.atom a) (D.atom c) (D.atom b) = 0 := by
+        rw [← neg_eq_zero, ← tripleBracket_swapRight]
+        exact hbrAB
+      have hACD : tripleBracket (D.atom a) (D.atom c) (D.atom d) = 0 := by
+        have hcycle : tripleBracket (D.atom c) (D.atom d) (D.atom a)
+            = tripleBracket (D.atom a) (D.atom c) (D.atom d) := by
+          simp only [tripleBracket_eq]
+          ring
+        rwa [hcycle] at hbrCD
+      have heq := eq_of_two_circuitCompletions_of_primitiveTie D htie hprimitive
+        hac (Ne.symm hab) hbc (Ne.symm had) (Ne.symm hcd) hACB hACD
+      exact hbd heq
+    · rw [hABc] at hbrAB
+      rw [hCDb] at hbrCD
+      have hBCA : tripleBracket (D.atom b) (D.atom c) (D.atom a) = 0 := by
+        have hcycle : tripleBracket (D.atom b) (D.atom c) (D.atom a)
+            = tripleBracket (D.atom a) (D.atom b) (D.atom c) := by
+          simp only [tripleBracket_eq]
+          ring
+        rw [hcycle]
+        exact hbrAB
+      have hBCD : tripleBracket (D.atom b) (D.atom c) (D.atom d) = 0 := by
+        have hcycle : tripleBracket (D.atom c) (D.atom d) (D.atom b)
+            = tripleBracket (D.atom b) (D.atom c) (D.atom d) := by
+          simp only [tripleBracket_eq]
+          ring
+        rwa [hcycle] at hbrCD
+      have heq := eq_of_two_circuitCompletions_of_primitiveTie D htie hprimitive
+        hbc hab hac (Ne.symm hbd) (Ne.symm hcd) hBCA hBCD
+      exact had heq
+  · rcases hCD with hCDa | hCDb
+    · rw [hABd] at hbrAB
+      rw [hCDa] at hbrCD
+      have hADB : tripleBracket (D.atom a) (D.atom d) (D.atom b) = 0 := by
+        rw [← neg_eq_zero, ← tripleBracket_swapRight]
+        exact hbrAB
+      have hADC : tripleBracket (D.atom a) (D.atom d) (D.atom c) = 0 := by
+        have hcycle : tripleBracket (D.atom c) (D.atom d) (D.atom a)
+            = -tripleBracket (D.atom a) (D.atom d) (D.atom c) := by
+          simp only [tripleBracket_eq]
+          ring
+        rw [hcycle] at hbrCD
+        linarith
+      have heq := eq_of_two_circuitCompletions_of_primitiveTie D htie hprimitive
+        had (Ne.symm hab) hbd (Ne.symm hac) hcd hADB hADC
+      exact hbc heq
+    · rw [hABd] at hbrAB
+      rw [hCDb] at hbrCD
+      have hBDA : tripleBracket (D.atom b) (D.atom d) (D.atom a) = 0 := by
+        have hcycle : tripleBracket (D.atom a) (D.atom b) (D.atom d)
+            = tripleBracket (D.atom b) (D.atom d) (D.atom a) := by
+          simp only [tripleBracket_eq]
+          ring
+        rw [← hcycle]
+        exact hbrAB
+      have hBDC : tripleBracket (D.atom b) (D.atom d) (D.atom c) = 0 := by
+        have hperm : tripleBracket (D.atom c) (D.atom d) (D.atom b)
+            = -tripleBracket (D.atom b) (D.atom d) (D.atom c) := by
+          simp only [tripleBracket_eq]
+          ring
+        rw [hperm] at hbrCD
+        linarith
+      have heq := eq_of_two_circuitCompletions_of_primitiveTie D htie hprimitive
+        hbd hab had (Ne.symm hbc) hcd hBDA hBDC
+      exact hac heq
+
+/-- **TWO DISJOINT POSITIVE EDGES GIVE AN ENEMY OR TWO CIRCUIT FANS.** -/
+theorem positivePairMatching_enemy_or_two_uniqueCircuitFans
+    (D : WeightedDesign 6 3) (htie : IsTie D)
+    (hprimitive : IsPrimitiveDesign D)
+    {a b c d : Fin 6}
+    (hab : a ≠ b) (hcd : c ≠ d) (hac : a ≠ c) (had : a ≠ d)
+    (hbc : b ≠ c) (hbd : b ≠ d)
+    (hminorAB : 0 < pairGapMinor (D.atom a) (D.atom b))
+    (hminorCD : 0 < pairGapMinor (D.atom c) (D.atom d)) :
+    (∃ first second enemy : Fin 6, first ≠ second
+        ∧ 0 < pairGapMinor (D.atom first) (D.atom second)
+        ∧ enemy ≠ first ∧ enemy ≠ second
+        ∧ tripleBracket (D.atom first) (D.atom second) (D.atom enemy) ≠ 0
+        ∧ (subsetSum D {first, second, enemy} - 1).det < 0)
+      ∨ ∃ circuitAB circuitCD : Fin 6,
+        circuitAB ≠ a ∧ circuitAB ≠ b
+          ∧ tripleBracket (D.atom a) (D.atom b) (D.atom circuitAB) = 0
+          ∧ (subsetSum D {a, b, circuitAB} - 1).det < 0
+          ∧ (∀ other : Fin 6, other ≠ a → other ≠ b → other ≠ circuitAB →
+              tripleBracket (D.atom a) (D.atom b) (D.atom other) ≠ 0
+                ∧ Dominates D {a, b, other})
+          ∧ circuitCD ≠ c ∧ circuitCD ≠ d
+          ∧ tripleBracket (D.atom c) (D.atom d) (D.atom circuitCD) = 0
+          ∧ (subsetSum D {c, d, circuitCD} - 1).det < 0
+          ∧ (∀ other : Fin 6, other ≠ c → other ≠ d → other ≠ circuitCD →
+              tripleBracket (D.atom c) (D.atom d) (D.atom other) ≠ 0
+                ∧ Dominates D {c, d, other})
+          ∧ ¬ ((circuitAB = c ∨ circuitAB = d) ∧
+            (circuitCD = a ∨ circuitCD = b)) := by
+  rcases enemy_or_uniqueCircuit_threeFan_of_positivePair
+    D htie hprimitive hab hminorAB with henemy | hfanAB
+  · exact Or.inl ⟨a, b, henemy.choose, hab, hminorAB,
+      henemy.choose_spec.1, henemy.choose_spec.2.1,
+      henemy.choose_spec.2.2.1, henemy.choose_spec.2.2.2⟩
+  rcases enemy_or_uniqueCircuit_threeFan_of_positivePair
+    D htie hprimitive hcd hminorCD with henemy | hfanCD
+  · exact Or.inl ⟨c, d, henemy.choose, hcd, hminorCD,
+      henemy.choose_spec.1, henemy.choose_spec.2.1,
+      henemy.choose_spec.2.2.1, henemy.choose_spec.2.2.2⟩
+  obtain ⟨circuitAB, hABa, hABb, hbrAB, hnegAB, hAB⟩ := hfanAB
+  obtain ⟨circuitCD, hCDc, hCDd, hbrCD, hnegCD, hCD⟩ := hfanCD
+  exact Or.inr ⟨circuitAB, circuitCD, hABa, hABb, hbrAB, hnegAB, hAB,
+    hCDc, hCDd, hbrCD, hnegCD, hCD,
+    not_both_matchingCircuits_cross D htie hprimitive hab hcd hac had hbc hbd
+      hbrAB hbrCD⟩
+
+/-- **THE GLOBAL POSITIVE-GRAPH CIRCUIT ATLAS.**  Every primitive tie has an
+independent enemy, a positive triangle, or two disjoint positive edges with
+two unique circuit fans whose circuits cannot both point across the matching. -/
+theorem primitiveTie_enemy_or_twoCircuitFans_or_positiveTriangle
+    (D : WeightedDesign 6 3) (htie : IsTie D)
+    (hprimitive : IsPrimitiveDesign D) :
+    (∃ first second enemy : Fin 6, first ≠ second
+        ∧ 0 < pairGapMinor (D.atom first) (D.atom second)
+        ∧ enemy ≠ first ∧ enemy ≠ second
+        ∧ tripleBracket (D.atom first) (D.atom second) (D.atom enemy) ≠ 0
+        ∧ (subsetSum D {first, second, enemy} - 1).det < 0)
+      ∨ (∃ a b c d circuitAB circuitCD : Fin 6,
+        a ≠ b ∧ c ≠ d ∧ a ≠ c ∧ a ≠ d ∧ b ≠ c ∧ b ≠ d
+          ∧ 0 < pairGapMinor (D.atom a) (D.atom b)
+          ∧ 0 < pairGapMinor (D.atom c) (D.atom d)
+          ∧ circuitAB ≠ a ∧ circuitAB ≠ b
+          ∧ tripleBracket (D.atom a) (D.atom b) (D.atom circuitAB) = 0
+          ∧ (subsetSum D {a, b, circuitAB} - 1).det < 0
+          ∧ (∀ other : Fin 6, other ≠ a → other ≠ b → other ≠ circuitAB →
+              tripleBracket (D.atom a) (D.atom b) (D.atom other) ≠ 0
+                ∧ Dominates D {a, b, other})
+          ∧ circuitCD ≠ c ∧ circuitCD ≠ d
+          ∧ tripleBracket (D.atom c) (D.atom d) (D.atom circuitCD) = 0
+          ∧ (subsetSum D {c, d, circuitCD} - 1).det < 0
+          ∧ (∀ other : Fin 6, other ≠ c → other ≠ d → other ≠ circuitCD →
+              tripleBracket (D.atom c) (D.atom d) (D.atom other) ≠ 0
+                ∧ Dominates D {c, d, other})
+          ∧ ¬ ((circuitAB = c ∨ circuitAB = d) ∧
+            (circuitCD = a ∨ circuitCD = b)))
+      ∨ ∃ a b c : Fin 6, a ≠ b ∧ a ≠ c ∧ b ≠ c
+        ∧ 0 < pairGapMinor (D.atom a) (D.atom b)
+        ∧ 0 < pairGapMinor (D.atom a) (D.atom c)
+        ∧ 0 < pairGapMinor (D.atom b) (D.atom c) := by
+  rcases exists_pairGapMinorPositive_matching_or_triangle D with hmatching | htriangle
+  · obtain ⟨a, b, c, d, hab, hcd, hac, had, hbc, hbd,
+      hminorAB, hminorCD⟩ := hmatching
+    rcases positivePairMatching_enemy_or_two_uniqueCircuitFans
+      D htie hprimitive hab hcd hac had hbc hbd hminorAB hminorCD with
+        henemy | hfans
+    · exact Or.inl henemy
+    · obtain ⟨circuitAB, circuitCD, hABa, hABb, hbrAB, hnegAB, hfanAB,
+        hCDc, hCDd, hbrCD, hnegCD, hfanCD, hcross⟩ := hfans
+      exact Or.inr (Or.inl ⟨a, b, c, d, circuitAB, circuitCD,
+        hab, hcd, hac, had, hbc, hbd, hminorAB, hminorCD,
+        hABa, hABb, hbrAB, hnegAB, hfanAB,
+        hCDc, hCDd, hbrCD, hnegCD, hfanCD, hcross⟩)
+  · exact Or.inr (Or.inr htriangle)
+
 /-- Two dependent completions attached to two sides of an independent
 triangle cannot coincide: otherwise four atoms lie in one plane. -/
 theorem circuitCompletions_ne_of_shared_of_primitiveTie

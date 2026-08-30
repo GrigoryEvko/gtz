@@ -44715,6 +44715,9 @@ and the primitive tie package. -/
 -- Gtz/Wave/PositivePairCircuitIncidence.lean: arbitrary positive pairs and
 -- the exact complementary `K4` incidence forced by a positive triangle.
 #print axioms Gtz.enemy_or_uniqueCircuit_threeFan_of_positivePair
+#print axioms Gtz.not_both_matchingCircuits_cross
+#print axioms Gtz.positivePairMatching_enemy_or_two_uniqueCircuitFans
+#print axioms Gtz.primitiveTie_enemy_or_twoCircuitFans_or_positiveTriangle
 #print axioms Gtz.circuitCompletions_ne_of_shared_of_primitiveTie
 #print axioms Gtz.outside_orthogonal_pair_of_threeDominators_of_fourBlock_not_posDef
 #print axioms Gtz.posDef_fourBlock_or_posDef_fourBlock_of_two_threeDominators

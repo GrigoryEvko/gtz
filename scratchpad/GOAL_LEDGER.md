@@ -6014,6 +6014,45 @@ the current symmetric model as an exhaustion theorem.  The global pair
 family, triangle-free two-edge incidence, and independent-enemy coexistence
 remain open; `GtzWeighted 6 3` is not yet proved.
 
+## 2026-08-30 (one-hundred-first entry): the positive graph is now a global enemy/circuit atlas
+
+- [K] Three new declarations in
+  `Gtz/Wave/PositivePairCircuitIncidence.lean`, full gate green at 10,538
+  jobs, all with `[propext, Classical.choice, Quot.sound]`.
+- `positivePairMatching_enemy_or_two_uniqueCircuitFans`: two disjoint
+  positive edges at a primitive tie give either an independent negative
+  completion or a unique dependent negative circuit on each edge, with all
+  three other completions of each edge independent weak dominators.
+- `not_both_matchingCircuits_cross`: the two circuits cannot both use an
+  endpoint of the opposite matching edge.  In each of the four possible
+  cross-cross incidences, the circuits share a second pair; uniqueness of a
+  circuit completion then identifies two distinct matching endpoints.  Thus
+  at least one circuit completion lies on the two-label unmatched side.
+- `primitiveTie_enemy_or_twoCircuitFans_or_positiveTriangle` composes the
+  unconditional positive-pair graph theorem.  Every primitive `(6,3)` tie
+  has exactly one of the following available outcomes (not claimed mutually
+  exclusive):
+
+  1. an independent enemy through a positive pair;
+  2. two disjoint positive edges carrying the two circuit fans above, with
+     the cross-cross incidence forbidden;
+  3. a positive triangle.
+
+  Outcome 3 is already consumed by
+  `positivePairTriangle_enemy_or_partialShell_or_kFourIncidence` (entry 98),
+  so the entire positive-graph route is now finite and explicit.
+- [M] A proposed shortcut for the symmetric determinant residual is dead.
+  Along its sharp fourth-order path, all three omitted orbit representatives
+  also fail: at `ta=tb=0.01`, the decisive quantities for `WAE`, `BAE`, and
+  `WGA` are approximately `-0.317`, `-2.573`, and `-0.0801`; the same signs
+  persist at `0.001` and `0.02`.  Hence simultaneous corner-determinant
+  failure does not force an omitted orbit strict by a coarse criterion.
+
+Next action: classify the remaining two-circuit-fan incidence using the two
+unmatched labels, or prove the `64/3` fourth-order safe-square remainder in
+the symmetric tube.  The independent-enemy coexistence and global pair
+family remain open; `GtzWeighted 6 3` is not yet proved.
+
 ## 2026-08-30 (ninety-seventh entry): the Klein-symmetric family is a kernel design with eight exact orbit criteria
 
 - [K] `Gtz/Wave/SymmetricCollapseFamily.lean`, gate green at 10,535 jobs,
