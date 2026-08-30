@@ -7954,6 +7954,9 @@ import Gtz.Wave.FiveThreeProductCostExpansion
 -- The explicit raw product point lifted back to a strict unit-row stationary
 -- multiplier, with its physical cost identified exactly.
 import Gtz.Wave.FiveThreeProductStationary
+-- Strict half-share floor for every atom in either sharp doubleton class of a
+-- primitive five-three tie.
+import Gtz.Wave.FiveThreeDoubletonShareFloor
 -- The circuit slice of the Klein-symmetric family: the exact `K4` incidence of the
 -- three-branch atlas, its chart relation, and its tie-freeness at light weights.
 import Gtz.Wave.SymmetricCollapseCircuitSlice

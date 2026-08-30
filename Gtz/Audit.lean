@@ -1396,6 +1396,7 @@ import Gtz.Wave.FiveThreeExplicitEndpointWeights
 import Gtz.Wave.FiveThreeProductEndpointBridge
 import Gtz.Wave.FiveThreeProductCostExpansion
 import Gtz.Wave.FiveThreeProductStationary
+import Gtz.Wave.FiveThreeDoubletonShareFloor
 import Gtz.Wave.InvariantBudgets
 import Gtz.Wave.KTwoCapSum
 import Gtz.Wave.BracketContractionTax
@@ -45340,3 +45341,10 @@ and the primitive tie package. -/
 #print axioms Gtz.FiveThreeOrientedCheckerboardData.rawProductAssembly_commutes
 #print axioms Gtz.FiveThreeOrientedCheckerboardData.stationary_unitProductMultiplier
 #print axioms Gtz.FiveThreeOrientedCheckerboardData.physicalCost_unitProductMultiplier_eq_rawProductForm
+
+-- Half-share floor on the four sharp-doubleton members
+#print axioms Gtz.fiveThreeDoubleton_factors_pos
+#print axioms Gtz.half_lt_fiveThreeDoubletonFiniteShare
+#print axioms Gtz.FiveThreeOrientedCheckerboardData.canonicalProjection_diagonal
+#print axioms Gtz.FiveThreeOrientedCheckerboardData.doubletonMember_share_gt_half
+#print axioms Gtz.exists_fiveThree_doubleton_share_gt_half
