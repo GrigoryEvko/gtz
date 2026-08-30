@@ -4814,3 +4814,124 @@ pairs and hence a positive four-set gap.  The already-compiling wrapper
 `false_of_primitive_fourFan` composes these facts.  Once gated, the
 enemy/circuit/fan microstructure loses its fan branch entirely.  The
 enemy/circuit branches, global pair target, and final theorem remain open.
+
+## 2026-08-30 (eighty-second entry): the primitive positive four-fan is empty
+
+`Gtz/Wave/PrimitiveFourFanKill.lean`, full
+`lake build Gtz Gtz.Audit` green at 10,518 jobs.  The audit pin for
+`Gtz.false_of_primitive_fourFan` shows exactly
+`[propext, Classical.choice, Quot.sound]`.
+
+- [K] `false_of_primitive_fourFan`: let a primitive `(6,3)` tie carry a
+  positive pair whose four genuine completions all dominate.  Choose a
+  Naimark dual and sharp frame.  Complementary domination transports the four
+  fan triples to all four erase-one dominators of the complementary sharp
+  quadruple.  The primitive-fan reverse-Cauchy floor makes every internal
+  sharp pair strict; two transported dominators and one such pair make the
+  quadruple gap positive definite.  This is exactly the total four-block
+  package killed by `false_of_primitiveTie_fourBlock`, hence contradiction.
+
+This removes the four-fan branch of
+`exists_oneTwentyFivePair_enemy_or_circuit_or_fourFan` in kernel.  It also
+settles the external audit's inhabitation question: the nonprimitive split
+tie is the exact control, while no primitive positive four-fan exists.
+
+Falsification [M, closed door]: the tempting extension “a positive four-block
+with three inverse-unit members and one heavy member, plus an arbitrary heavy
+outside atom, always has a strict two-member exchange” is false even when the
+three unit members are coplanar.  Random search found a block-gap floor
+`0.3435` while the best of all six exchange least eigenvalues was `-0.4832`.
+The actual circuit branch must therefore consume the exact weighted Parseval
+moment and both outside atoms; free block geometry cannot kill it.
+
+Next action: package the unconditional fan-free quantitative dichotomy.  At
+every primitive tie there is a pair with minor at least `1/25` and a negative
+completion, hence either an independent enemy or a dependent circuit.  Then
+sharpen the circuit alternative using the primitive coplanar cap: its circuit
+completion is unique and the other three completions are weak dominators.
+The enemy branch should be routed into the coexistence overlap trichotomy; the
+unique-circuit/three-dominator branch is the strictly smaller new residual.
+
+## 2026-08-30 (eighty-second entry): the shared-pair cell has no interior point, and its collapse is the `K_4` matching corner
+
+Two results of this turn.  The first is the second full audit of the Codex
+modules (thirty modules, 184 theorems).  The second is the active-set
+constrained solve of branch B that the K1 record asked for and that no lane
+had done.
+
+**The audit.**  No vacuity remains after the `DistinctTripleRefusal` repair.
+Three theorems have empty content: the two seesaw statements at
+`FourBlockOutsideReadingDichotomy.lean:33,55` and the total seesaw at
+`FourTotalBlockInverseBalance.lean:214` have hypotheses that force the
+equality they conclude.  `PositiveBalanceCoercivity` is vacuous at a singleton
+active set.  The "recursion entry" docstrings of `SpikeFaceHalfShareExclusion`
+overstate an `exists n i` whose two witnesses both depend on the floor.  The
+abstract wedge lemma `false_of_positiveBalance_oneSidedRate_quadraticRefusals`
+is scalar and does not match the `row : E ->L[R] R` form of the coercivity
+module.  Forty theorems have no consumer.  The inhabitation question of the
+four-block package is now closed by entry eighty-one.  The partial pair
+progress `ComplementPairMinorFloor` (a complement pair with minor at least
+`(t_e/(1-t_e))^2`, unconditional) is the only unconditional advance on the pair
+family in the batch.
+
+**The cell solve.**  Chart of fourteen parameters with the weak dominator
+`W = {a,b,w}` built in exactly: `a` on the first axis, `b` in the pair plane,
+`w` on the unit hyperboloid `w^T adj(P) w = m_ab` of the pair gap `P`.  The
+weights come from the Parseval solve with the equality `sum t = 1`.  The
+constraints are the hypotheses of the shared-pair Prop: all fifteen pair minors
+at least `eps`, `det(S_E - 1) <= -eps` at `E = {a,b,e}`, `E` independent,
+`e` reads the null probe, `2 t_e <= 1`, a weight floor and a leverage cap.  The
+objective maximizes the minimum over all twenty triples of `-lambda_min`.  A
+value zero would be a primitive tie with a failing independent triple.
+Scripts `cell_active_set_solve.py`, `cell_active_set_k.py`, `cell_inspect.py`,
+`cell_brackets.py` in the session scratchpad, 384 cores, SLSQP from
+384 to 1536 random starts for each configuration.
+
+- [M] No interior point.  With floor `0.01` and cap `50` the supremum is
+  `-3e-6`, attained only with weights on the floor and leverages on the cap.
+  Without the pair family the solver finds the nearly parallel non-primitive
+  ties instead, as expected.
+- [M] The margin does not depend on `eps`: at floor `0.06` the value is
+  `-0.000832` for `eps = 1e-6, 1e-3, 1e-2, 3e-2`.  At the maximizer
+  `det(S_E - 1) = -2.71` and every pair minor is at least `0.21`.  The failing
+  triple is deeply failing.  The closest approach to the cell is far from the
+  support-law locus.
+- [M] THE PRODUCT LAW.  With `k` light atoms at floor `tau` and the other
+  atoms at least `0.15`, the supremum is `-0.21 tau` (`k=1`), `-1.43 tau^2`
+  (`k=2`), `-9.7 tau^3` (`k=3`), `-64 tau^4` (`k=4`), each verified at
+  `tau = 0.02, 0.04, 0.08` with ratios `2.0, 4.0, 7.8, 15.8` per doubling.
+  The constants grow by a factor of about `6.7` per light atom.  Each
+  vanishing weight contributes one first-order factor.
+- [M] THE MAXIMIZER IS THE `K_4` COLLAPSE.  At `k=4` the maximizer has three
+  twin pairs of equal leverage: two heavy atoms `w, g` of weight `(1-4tau)/2`
+  and leverage near `1.7`, two spikes `b, f` of share `0.60` to `0.64`, two
+  moderate atoms `a, e` of leverage near `2.7`.  Ten triples are weak or
+  within the margin, and four triples `{a,b,g}, {a,w,f}, {b,w,e}, {e,f,g}`
+  have `lambda_min` near `-1` with brackets of order `tau^(3/2)`.  These four
+  triples cover each atom exactly twice, so the limit configuration is the six
+  pairwise intersections of four planes: the complete quadrilateral, which is
+  the `K_4` graphic direction set of the chart lane.  The heavy pair is a
+  perfect matching of `K_4`, the light four-cycle alternates spike and
+  moderate.  The configuration has the involution `a <-> e, w <-> g`, which
+  sends `W` to the weak triple `{b,e,g}` and fixes `E`.
+- [M] The killing triple near the collapse is `{w, g, spike}`: the heavy
+  matching plus one spike.  In the limit the heavy pair carries the full
+  defect moment `(A_w + A_g)/2 = 1 - sigma (A_db + A_df)`, whose rank forces
+  `sigma (1 + c) = 1` with `c = <d_b, d_f>`, and the Schur complement along
+  the spike makes `{w, g, b}` strict iff `2 sigma (1 - c^2) < 1`, that is iff
+  `sigma < 2/3`.  So the collapse sits at `sigma = 2/3`, `c = 1/2`, heavy
+  leverage `5/3`: the one point where the killing triple loses its limit
+  margin.  The measured spike shares `0.603, 0.611, 0.632, 0.641` at
+  `tau = 0.1, 0.06, 0.03, 0.01` increase toward `2/3`.
+
+Consequences.  Branch B has no inhabitant away from the faces in the box.
+The recursion faces are not worse than first order per light atom.  The
+`k=4` collapse is a fourth-order corner, and it is exactly the matching corner
+of the `K_4` chart whose tie-freeness `DirectionChartIsTieFree kFourDirection`
+is open in the tree.  The two open questions meet at one point.
+
+Next action: pin the collapse constants at `tau = 0.005` (running), then land
+the exact collapse identity (`sigma (1 + |c|) = 1` from the rank of the
+two-atom defect moment, and the `2/3` threshold of the heavy-pair-plus-spike
+triple) as the first kernel piece of a two-spike face lane.  The global pair
+family, interior branch B, and the final theorem remain open.

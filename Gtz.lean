@@ -7745,3 +7745,6 @@ import Gtz.Wave.FourBlockCutParseval
 -- Relabel the canonical cut jaw over all six ordered pairs and discharge the
 -- normalized moment data from an actual primitive tie.
 import Gtz.Wave.FourBlockCutRelabel
+-- A primitive positive four-fan becomes the forbidden total-four-block in its
+-- sharp dual, so the fan branch is empty.
+import Gtz.Wave.PrimitiveFourFanKill

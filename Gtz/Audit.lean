@@ -1781,6 +1781,7 @@ import Gtz.Wave.FourBlockEqualityCongruence
 import Gtz.Wave.FourBlockEqualityInverseCut
 import Gtz.Wave.FourBlockCutParseval
 import Gtz.Wave.FourBlockCutRelabel
+import Gtz.Wave.PrimitiveFourFanKill
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -44610,3 +44611,7 @@ and the primitive tie package. -/
 #print axioms Gtz.parallel_of_positive_otherWeight_of_cutBC
 #print axioms Gtz.false_of_two_unitOutside_refusals_of_positive_moment
 #print axioms Gtz.false_of_primitiveTie_fourBlock
+
+-- Gtz/Wave/PrimitiveFourFanKill.lean: the final sharp-dual composition which
+-- removes the four-fan branch of the quantitative pair trichotomy.
+#print axioms Gtz.false_of_primitive_fourFan
