@@ -6227,3 +6227,45 @@ Next action: the determinant residual, by the corner-of-the-box argument
 with exact certificates of the same shape as `scW_eq`.  Then the involution
 in kernel, and the far region of the family.  The global pair family,
 interior branch B and `GtzWeighted 6 3` remain open.
+
+## 2026-08-30 (one-hundred-fourth entry): the exact structure behind the determinant branch
+
+Entry one-hundred-three records the landing (commit 435b0309).  This entry
+records the derivation, for the far region and for the asymmetric neighborhood.
+
+- [M] At `tb = 0` the block resolvent factors with discriminant exactly one:
+  `scR|tb=0 = ((1+4ta) alpha + 8ta)(2 ta alpha - 1 + 4ta)`.  The tie of the
+  face `tb = 0` (ghosts on a `(4,3)` tie) is the RATIONAL curve
+  `alpha = -8ta/(1+4ta)`, that is `ap^2 = 2/(1+4ta)`.  At `ta = 0` the face
+  tie is `alpha = -2tb`.  Both curves divide the anchor value `T0` and the
+  eliminant `Delta` exactly: `T0 = u tau1 + tb tau0 = w S + ta Tp`,
+  `Delta = tau0 v - rho tau1 = -w G + ta H` (remainders zero).
+- [M] The window widths of `k` and `zeta` are exactly proportional to `-scR`
+  (`(-pk) n1 <= Q`, `(-c1)(-c3) n4 <= Q`, `Q = -(4/3) ta tb scR`), so any
+  window bound of the form `K (-scR)` cancels identically in the two
+  eliminations.  The certificate needs no knowledge of `K` beyond
+  `-tau1 + K v > 0` and `-S + K Rw > 0`.
+- [M] The final obstruction `Fin = H (-S) - Tp G` is `1024/81` at the point
+  and at least `5.68` on the tube `|alpha| <= 1/4`, `ta, tb <= 1/40`; its
+  triangle sum is `5.02` on the small tube, so `Fin >= 7.62` there.  The
+  margin of the branch is `tb Delta ~ (128/9) ta tb` in the units of the
+  anchor, against the corner-minor branch margin `8 tb (2ta + tb)`.
+- [M] Truncated expansions are NOT uniform in the corner `tb << ta^2`
+  (a `-128 ta^3` artifact appears when the `a2 alpha^2` term of `scR` is
+  dropped).  Only exact identities along the face curves are uniform.
+- Scripts: `det_anchor.py`, `det_delta.py`, `det_final.py`, `det_sizes.py`,
+  `det_bridges.py`, `gen_det_module.py`, `gen_det_part2.py` (session
+  scratchpad).  The bounds file is generated: canonical monomial form,
+  chunks of thirty-six terms, one `abs_add_le` chain for each chunk.
+
+Open in the symmetric family: the far region (shapes outside the small tube
+with light weights), the larger tube constants, and the involution in kernel.
+Open beyond it: the asymmetric neighborhood of the singular point in the full
+fourteen-dimensional space, the normalization of a collapsing primitive tie
+into the tube, R1, R2 and `GtzWeighted 6 3`.
+
+Next action: the asymmetric neighborhood.  The Klein group acts on the full
+space near the point; the symmetric family is its fixed locus.  The plan is
+the same chart with the anti-symmetric coordinates added, the same anchor
+expansion, and the same two eliminations with the anti-symmetric terms priced
+by the exact twin radius of `CollapseTwinAtomDrift`.
