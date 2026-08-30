@@ -6804,3 +6804,35 @@ general sequence of primitive `(6,3)` ties approaching a parallel split,
 including removal of the common `(5,3)` tangent and control of unequal split
 weights.  R1, the interior of R2, the other compactification faces, and
 `GtzWeighted 6 3` remain open.
+
+## 2026-08-30 (one-hundred-fourteenth entry): the K4 branch is uniformly separated at bounded leverage
+
+- [K] `Gtz/Wave/KFourIncidencePairSeparation.lean`, full gate green at
+  10,547 jobs; all five new pins have exactly
+  `[propext, Classical.choice, Quot.sound]`.
+- `kFourIncidence_mixedPairMinors_nonneg`: in the exact `K4` branch, let
+  `a,b,c` be the basis triangle and `x,y,z` the three exceptional circuit
+  completions.  Every one of the NINE mixed pairs lies in one of the other
+  fan dominators, hence has nonnegative pair minor.  The theorem needs no tie
+  or primitivity once the incidence/fan package is supplied.
+  `kFourIncidence_mixedPairMinor_nonneg_of_mem` is the set-valued consumer.
+- `leverage_sum_sub_one_le_crossNormSq_of_pairGapMinor_nonneg` reads the pair
+  floor as
+
+      l_p + l_q - 1 <= |p x q|^2.
+
+  Thus two heavy mixed atoms have squared area strictly above one.
+- `leverage_product_le_cap_sq_mul_crossNormSq`: if both leverages lie in
+  `[1,L]`, then
+
+      l_p l_q <= L^2 |p x q|^2,
+
+  equivalently the normalized squared angular area is at least `1/L^2`.
+  Consequently NO mixed basis--circuit edge of the K4 branch can converge to
+  a parallel pair while the leverages stay bounded.
+
+This makes the bounded-leverage part of Claude's branch-three observation
+kernel.  It does not exclude spike escape, nor does it close the full
+five-dimensional K4 variety.  Next action on this lane: use the nine floors
+inside the frame/Parseval chart to force the cross triple `{x,y,z}` strict
+under a leverage cap, then analyze the unbounded-leverage faces separately.

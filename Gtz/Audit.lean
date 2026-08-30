@@ -1810,6 +1810,7 @@ import Gtz.Wave.SymmetricCollapseDetBranch
 import Gtz.Wave.SymmetricCollapseSwap
 import Gtz.Wave.SymmetricCollapseFarRegion
 import Gtz.Wave.SymmetricCollapseCircuitSlice
+import Gtz.Wave.KFourIncidencePairSeparation
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -44927,3 +44928,8 @@ and the primitive tie package. -/
 #print axioms Gtz.SymmetricCollapseData.kFourIncidence_of_circuitInvariant_eq_zero
 #print axioms Gtz.SymmetricCollapseData.circuitInvariant_eq_zero_iff
 #print axioms Gtz.SymmetricCollapseData.circuitSlice_not_isTie_of_light
+#print axioms Gtz.leverage_sum_sub_one_le_crossNormSq_of_pairGapMinor_nonneg
+#print axioms Gtz.one_lt_crossNormSq_of_pairGapMinor_nonneg_of_heavy
+#print axioms Gtz.leverage_product_le_cap_sq_mul_crossNormSq
+#print axioms Gtz.kFourIncidence_mixedPairMinors_nonneg
+#print axioms Gtz.kFourIncidence_mixedPairMinor_nonneg_of_mem
