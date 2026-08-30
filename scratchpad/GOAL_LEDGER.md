@@ -7673,3 +7673,40 @@ same exact calculation across the member swap in each doubleton sharp class,
 obtaining the other moving row and the two moving columns.  Then combine the
 four live marginals with the landed checkerboard shift; fixed-coefficient
 positivity remains the other half of `FiveThreeBalancedMultiplierLiveness`.
+
+## 2026-08-30 (one-hundred-thirty-eighth entry): every moving row and column is live
+
+- [K] `Gtz/Wave/FiveThreeMovingLiveness.lean`, full gate green at 10,573
+  jobs; all ten public pins have exactly
+  `[propext, Classical.choice, Quot.sound]`.
+- `fiveThreeRawStationary_cleared_diagonals` exports the denominator-free
+  five-row stationary system with all eight raw multipliers present.  It is
+  symmetric under both member swaps and the interchange of the two doubleton
+  classes.
+- `false_of_fiveThreeDeadRow_scalarSystem` packages the common exact endgame:
+  five cleared diagonals plus the class/weight laws and a zero canonical
+  commutator contradict the strictly positive dead-row square.
+- Three new actual commutator calculations are kernel:
+
+      dead (2,3) -> canonical commutator (0,2),
+      dead (0,2) -> canonical commutator (0,3),
+      dead (1,3) -> canonical commutator (0,4).
+
+  They are literal member/class transports of entry 137.  Their semantic
+  consumers prove that none of those three pairs can vanish simultaneously.
+- `fiveThreeRawStationary_moving_marginals_pos` combines nonnegativity with
+  all four dead-face exclusions and proves
+
+      (nu0>0 or nu1>0) and (nu2>0 or nu3>0)
+      and (nu0>0 or nu2>0) and (nu1>0 or nu3>0).
+
+**THE MOVING HALF OF `FiveThreeBalancedMultiplierLiveness` IS CLOSED.**
+Every row and column of the actual canonical `2 x 2` stationary multiplier
+table is live, uniformly over the entire primitive `(5,3)` tie family.  The
+landed checkerboard convex theorem can therefore move these four entries into
+the strict interior once its homogeneous relation is instantiated for the
+same explicit tight selection.  The sole remaining liveness content is the
+strict positivity of the four fixed coefficients `nu4,...,nu7`.  Next:
+falsify diagonal-only fixed positivity over the full class-weight surface; if
+it survives, extract its exact nonnegative certificate from the five cleared
+rows before spending any further commutator equation.

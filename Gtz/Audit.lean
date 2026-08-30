@@ -1377,6 +1377,7 @@ import Gtz.Wave.FiveThreeActiveFamilyReindex
 import Gtz.Wave.FiveThreeRawStationaryReindex
 import Gtz.Wave.FiveThreeDeadRowScalarElimination
 import Gtz.Wave.FiveThreeDeadRowSemanticBridge
+import Gtz.Wave.FiveThreeMovingLiveness
 import Gtz.Wave.InvariantBudgets
 import Gtz.Wave.KTwoCapSum
 import Gtz.Wave.BracketContractionTax
@@ -45137,3 +45138,15 @@ and the primitive tie package. -/
 #print axioms Gtz.fiveThreeCanonicalRawCommutator_zero_one_of_dead
 #print axioms Gtz.fiveThreeRawStationary_cleared_diagonals_of_dead_zero_one
 #print axioms Gtz.false_of_fiveThreeRawStationary_dead_zero_one
+
+-- All four moving dead faces and their combined row/column liveness
+#print axioms Gtz.fiveThreeRawStationary_cleared_diagonals
+#print axioms Gtz.false_of_fiveThreeDeadRow_scalarSystem
+#print axioms Gtz.fiveThreeCanonicalRawCommutator_zero_two_of_dead_two_three
+#print axioms Gtz.false_of_fiveThreeRawStationary_dead_two_three
+#print axioms Gtz.fiveThreeCanonicalRawCommutator_zero_three_of_dead_zero_two
+#print axioms Gtz.false_of_fiveThreeRawStationary_dead_zero_two
+#print axioms Gtz.fiveThreeCanonicalRawCommutator_zero_four_of_dead_one_three
+#print axioms Gtz.false_of_fiveThreeRawStationary_dead_one_three
+#print axioms Gtz.pos_or_pos_of_nonneg_of_not_both_zero
+#print axioms Gtz.fiveThreeRawStationary_moving_marginals_pos
