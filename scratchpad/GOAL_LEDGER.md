@@ -4679,3 +4679,52 @@ as two distinct inverse-metric `2+2` cuts, then attack one canonical cut pair
 with the weighted Parseval row.  The bracket-only door is closed by the
 positive refuter above.  The enemy/circuit branches, global pair target, and
 final theorem remain open.
+
+## 2026-08-30 (seventy-ninth entry): both outside atoms carry raw inverse cuts
+
+`Gtz/Wave/FourBlockEqualityOriented.lean` and
+`Gtz/Wave/FourBlockEqualityInverseCut.lean`, full
+`lake build Gtz Gtz.Audit` green at 10,515 jobs.  All six added pins show
+exactly `[propext, Classical.choice, Quot.sound]`.
+
+- [K] `orientedFour_unitOutsideDefect_eq`: every selector-defect entry scales
+  by the PRODUCT of the two nonzero orientation scales.  Its zero locus is
+  therefore invariant, not merely its bracket consequence.
+- [K] `orientedFour_parallel_or_twoCut_of_unitOutside_refusal`: the original
+  unit block has a parallel block/outside pair or one of the three full
+  four-equation selector cuts.
+- [K] `inverseShellDefect` names the raw equation
+
+      g_iᵀ B⁻¹ g_j - (g_iᵀ B⁻¹x)(g_jᵀ B⁻¹x).
+
+  `unitOutsideDefect_congruence_eq_inverseShellDefect` proves it is exactly the
+  normalized defect entry under the arbitrary four-block whitener.
+- [K] `fourBlock_inverseShell_parallel_or_twoCut` pulls one complete cut to
+  raw coordinates.
+- [K] `primitiveTie_fourBlock_two_inverseCuts` discharges the shell and
+  refusal hypotheses for BOTH complementary atoms of an actual primitive
+  tie, and primitivity removes both parallel alternatives.  The result is two
+  full raw inverse-metric cuts.
+
+The local residual now retains all load-bearing equations.  The positive
+Parseval refuter of entry seventy-eight satisfies the bracket incidences but
+not these inverse-defect zeros, so it no longer lies in the theorem's
+hypothesis set.
+
+Hand result verified in Lean scratch [H -> compiling next]: for canonical
+distinct cuts `A={0,1}|{2,3}` and `B={0,2}|{1,3}`, let `p,q` be the two block
+shadows perpendicular to the first outside atom.  Reading Parseval in the
+mixed `(p,q)` slot gives exactly
+
+    t_B (outside_B·p)(outside_B·q) = 0.
+
+Strict positivity of `t_B` makes one reading zero.  The second cut then puts
+`outside_B` in two pair planes sharing one block atom; Cramer forces it
+parallel to that atom.  The canonical cut pair is therefore impossible at a
+primitive positive-weight design.  The proof uses no inequality or margin.
+
+Next action: land the mixed Parseval identity and canonical `A/B` cut kill,
+then transport the other five ordered distinct cut pairs by the two block
+permutations `[0,1,3,2]`, `[0,2,3,1]` and by swapping the outside labels.  This
+should close the primitive four-fan branch outright.  The enemy/circuit
+branches, global pair target, and final theorem remain open.

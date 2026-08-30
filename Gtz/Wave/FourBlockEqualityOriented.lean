@@ -119,6 +119,19 @@ theorem orientedFour_unitOutside_exchangeScalar_eq
   simp only [smul_dotProduct, dotProduct_smul, smul_eq_mul]
   ring
 
+/-- The selector defect itself transforms by the product of the two
+orientation scales. -/
+theorem orientedFour_unitOutsideDefect_eq
+    (atom : Fin 4 → (Fin 3 → ℝ)) (outside : Fin 3 → ℝ)
+    (first second : Fin 4) :
+    unitOutsideDefect (orientedFour atom) outside first second
+      = orientedFourScale atom first * orientedFourScale atom second
+          * unitOutsideDefect atom outside first second := by
+  simp only [unitOutsideDefect]
+  rw [orientedFour_eq_scale_smul, orientedFour_eq_scale_smul]
+  simp only [smul_dotProduct, dotProduct_smul, smul_eq_mul]
+  ring
+
 /-- Refusal of all six unit-shell exchanges makes the explicitly oriented
 selector defect a Z-matrix. -/
 theorem orientedFour_unitOutsideDefect_offDiag_nonpos_of_refusal
@@ -227,6 +240,77 @@ theorem orientedFour_parallel_or_pairPlanes_of_unitOutside_refusal
       htransfer 1 3 hplanes.2⟩))
   · exact Or.inr (Or.inr (Or.inr ⟨htransfer 0 3 hplanes.1,
       htransfer 1 2 hplanes.2⟩))
+
+/-- The same oriented equality theorem retaining all four zero entries of the
+selector defect, rather than only their pair-plane consequence. -/
+theorem orientedFour_parallel_or_twoCut_of_unitOutside_refusal
+    (atom : Fin 4 → (Fin 3 → ℝ))
+    (hunit : ∀ index, atom index ⬝ᵥ atom index = 1)
+    (hgap : ((∑ index, atomMatrix (atom index))
+      - (1 : Matrix (Fin 3) (Fin 3) ℝ)).PosDef)
+    (outside : Fin 3 → ℝ) (houtside : outside ⬝ᵥ outside = 1)
+    (hall : ∀ first second, first ≠ second →
+      (atom first ⬝ᵥ atom second)
+        * (2 * (atom first ⬝ᵥ outside) * (atom second ⬝ᵥ outside)
+          - 2 * (atom first ⬝ᵥ atom second)) ≤ 0) :
+    (∃ index : Fin 4, ∃ ratio : ℝ, atom index = ratio • outside) ∨
+      (unitOutsideDefect atom outside 0 2 = 0 ∧
+        unitOutsideDefect atom outside 0 3 = 0 ∧
+        unitOutsideDefect atom outside 1 2 = 0 ∧
+        unitOutsideDefect atom outside 1 3 = 0) ∨
+      (unitOutsideDefect atom outside 0 1 = 0 ∧
+        unitOutsideDefect atom outside 0 3 = 0 ∧
+        unitOutsideDefect atom outside 2 1 = 0 ∧
+        unitOutsideDefect atom outside 2 3 = 0) ∨
+      (unitOutsideDefect atom outside 0 1 = 0 ∧
+        unitOutsideDefect atom outside 0 2 = 0 ∧
+        unitOutsideDefect atom outside 3 1 = 0 ∧
+        unitOutsideDefect atom outside 3 2 = 0) := by
+  have htriangle := fourUnit_triangle_pairing_products_neg atom hunit hgap
+  have hpairNeg := orientedFour_pairing_neg atom htriangle
+  obtain ⟨dependency, hdependencyPos, hdependency⟩ :=
+    exists_pos_dependency_of_isPairwiseObtuse_fin_four
+      (orientedFour atom) hpairNeg
+  obtain ⟨coefficient, hcoefficient⟩ :=
+    exists_atomBlend_eq_of_isPairwiseObtuse_fin_four
+      (orientedFour atom) hpairNeg outside
+  have hoff := orientedFour_unitOutsideDefect_offDiag_nonpos_of_refusal
+    atom hunit hgap outside hall
+  have hscaleNe := orientedFourScale_ne_zero atom htriangle
+  have hzeroTransfer : ∀ first second,
+      unitOutsideDefect (orientedFour atom) outside first second = 0 →
+        unitOutsideDefect atom outside first second = 0 := by
+    intro first second hzero
+    rw [orientedFour_unitOutsideDefect_eq] at hzero
+    exact (mul_eq_zero.mp hzero).resolve_left
+      (mul_ne_zero (hscaleNe first) (hscaleNe second))
+  rcases unitOutsideDefect_disconnected (orientedFour atom) outside
+      dependency coefficient hdependencyPos hdependency hcoefficient houtside hoff with
+    ⟨index, hisolated⟩ | hcut
+  · have hparallel :=
+      atom_eq_reading_smul_outside_of_isolated_unitOutsideDefect_general
+        (orientedFour atom) outside dependency hdependencyPos hdependency
+        houtside index hisolated
+    let scale := orientedFourScale atom index
+    let ratio := atom index ⬝ᵥ outside
+    refine Or.inl ⟨index, ratio, ?_⟩
+    have hscaled : scale • atom index = scale • (ratio • outside) := by
+      rw [show scale • atom index = orientedFour atom index by
+          exact (orientedFour_eq_scale_smul atom index).symm,
+        hparallel]
+      simp only [scale, ratio, orientedFour_eq_scale_smul, smul_dotProduct,
+        smul_eq_mul, smul_smul]
+    exact smul_right_injective (Fin 3 → ℝ) (hscaleNe index) hscaled
+  rcases hcut with hcut | hcut | hcut
+  · exact Or.inr (Or.inl ⟨hzeroTransfer 0 2 hcut.1,
+      hzeroTransfer 0 3 hcut.2.1, hzeroTransfer 1 2 hcut.2.2.1,
+      hzeroTransfer 1 3 hcut.2.2.2⟩)
+  · exact Or.inr (Or.inr (Or.inl ⟨hzeroTransfer 0 1 hcut.1,
+      hzeroTransfer 0 3 hcut.2.1, hzeroTransfer 2 1 hcut.2.2.1,
+      hzeroTransfer 2 3 hcut.2.2.2⟩))
+  · exact Or.inr (Or.inr (Or.inr ⟨hzeroTransfer 0 1 hcut.1,
+      hzeroTransfer 0 2 hcut.2.1, hzeroTransfer 3 1 hcut.2.2.1,
+      hzeroTransfer 3 2 hcut.2.2.2⟩))
 
 /-- **THE ACTUAL TWO-OUTSIDE EQUALITY SHELL HAS SIX CASES.**  For a unit
 positive four-block, two pairwise-independent unit outside vectors which

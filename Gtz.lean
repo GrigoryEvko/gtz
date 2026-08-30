@@ -7736,3 +7736,6 @@ import Gtz.Wave.FourBlockEqualityOriented
 -- Pull the six circuit-diagonal cases through the arbitrary block whitener and
 -- discharge their hypotheses from an actual primitive `(6,3)` tie.
 import Gtz.Wave.FourBlockEqualityCongruence
+-- Retain the four zero selector entries per outside atom as raw inverse-metric
+-- `2+2` cuts; bracket incidence alone is provably insufficient.
+import Gtz.Wave.FourBlockEqualityInverseCut
