@@ -357,4 +357,111 @@ theorem partialShell_oneWeakExchange_selector_counterexample :
     partialShellWeak_fixedExchange_det_zero,
     partialShellWeak_otherExchange_not_posDef⟩
 
+/-! ## The mirror completion forces zero weights -/
+
+noncomputable def partialShellWeakOutsideMirror : Fin 3 → ℝ :=
+  ![-(Real.sqrt 3 / 2), 1 / 2, Real.sqrt 6]
+
+noncomputable def partialShellWeakSixAtom : Fin 6 → Fin 3 → ℝ :=
+  ![partialShellCounterAtom 0, partialShellCounterAtom 1,
+    partialShellCounterAtom 2, partialShellCounterAtom 3,
+    partialShellWeakOutside, partialShellWeakOutsideMirror]
+
+@[simp] theorem partialShellWeakSixAtom_zero :
+    partialShellWeakSixAtom 0 = partialShellCounterAtom 0 := rfl
+
+@[simp] theorem partialShellWeakSixAtom_one :
+    partialShellWeakSixAtom 1 = partialShellCounterAtom 1 := rfl
+
+@[simp] theorem partialShellWeakSixAtom_two :
+    partialShellWeakSixAtom 2 = partialShellCounterAtom 2 := rfl
+
+@[simp] theorem partialShellWeakSixAtom_three :
+    partialShellWeakSixAtom 3 = partialShellCounterAtom 3 := rfl
+
+@[simp] theorem partialShellWeakSixAtom_four :
+    partialShellWeakSixAtom 4 = partialShellWeakOutside := rfl
+
+@[simp] theorem partialShellWeakSixAtom_five :
+    partialShellWeakSixAtom 5 = partialShellWeakOutsideMirror := rfl
+
+/-- **THE MIRRORED TWO-OUTSIDE PACKAGE HAS ONLY A ZERO-WEIGHT PARSEVAL
+SOLUTION.**  This is the exact reason the free one-outside counterexample does
+not extend to a weighted design with positive weights. -/
+theorem partialShellWeakMirror_weight_rigidity
+    (weight : Fin 6 → ℝ)
+    (hweightSum : ∑ label, weight label = 1)
+    (hmoment : ∑ label, weight label • atomMatrix (partialShellWeakSixAtom label)
+      = (∑ index, atomMatrix (partialShellCounterAtom index)) - 1) :
+    weight 0 = 0 ∧ weight 1 = 0 ∧ weight 2 = 1 / 2
+      ∧ weight 3 = 0 ∧ weight 4 = 1 / 4 ∧ weight 5 = 1 / 4 := by
+  have hentry (i j : Fin 3) :
+      (∑ label, weight label • atomMatrix (partialShellWeakSixAtom label)) i j
+        = Matrix.diagonal ![(1 / 2 : ℝ), 1 / 2, 3] i j := by
+    rw [hmoment, partialShellCounter_totalGap_eq]
+  have h00 := hentry 0 0
+  have h11 := hentry 1 1
+  have h22 := hentry 2 2
+  have h01 := hentry 0 1
+  have h02 := hentry 0 2
+  have hs2 := partialShellCounter_sq2
+  have hs3 := partialShellCounter_sq3
+  have hs6 := partialShellCounter_sq6
+  simp only [Matrix.sum_apply, Fin.sum_univ_six, Matrix.smul_apply,
+    partialShellWeakSixAtom_zero, partialShellWeakSixAtom_one,
+    partialShellWeakSixAtom_two, partialShellWeakSixAtom_three,
+    partialShellWeakSixAtom_four, partialShellWeakSixAtom_five,
+    partialShellWeakOutside,
+    partialShellWeakOutsideMirror, partialShellCounterAtom,
+    atomMatrix, Matrix.vecMulVec_apply, smul_eq_mul,
+    Matrix.diagonal_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
+    Matrix.head_cons, Matrix.cons_val_two, Matrix.cons_val_three,
+    Matrix.tail_cons, Fin.reduceEq, ite_false] at h00 h11 h22 h01 h02
+  norm_num at h00 h11 h22 h01 h02
+  rw [Fin.sum_univ_six] at hweightSum
+  have hsqrt3Pos : 0 < Real.sqrt 3 := Real.sqrt_pos.2 (by norm_num)
+  have hsqrt6Pos : 0 < Real.sqrt 6 := Real.sqrt_pos.2 (by norm_num)
+  have hthreeQuarter : Real.sqrt 3 / 2 * (Real.sqrt 3 / 2) = 3 / 4 := by
+    nlinarith [hs3]
+  rw [hthreeQuarter] at h00 h11
+  have h45prod : (Real.sqrt 3 / 2 * Real.sqrt 6) * (weight 4 - weight 5) = 0 := by
+    calc
+      (Real.sqrt 3 / 2 * Real.sqrt 6) * (weight 4 - weight 5) =
+          weight 4 * (Real.sqrt 3 / 2 * Real.sqrt 6)
+            - weight 5 * (Real.sqrt 3 / 2 * Real.sqrt 6) := by ring
+      _ = 0 := by linarith [h02]
+  have h45 : weight 4 = weight 5 := by
+    have hcoefficient : Real.sqrt 3 / 2 * Real.sqrt 6 ≠ 0 :=
+      ne_of_gt (mul_pos (div_pos hsqrt3Pos (by norm_num)) hsqrt6Pos)
+    have hz := (mul_eq_zero.mp h45prod).resolve_left hcoefficient
+    linarith
+  have h01prod : (Real.sqrt 3 / 4)
+      * (-weight 1 + weight 2 - weight 4 - weight 5) = 0 := by
+    calc
+      (Real.sqrt 3 / 4) * (-weight 1 + weight 2 - weight 4 - weight 5) =
+          -(weight 1 * (1 / 2 * (Real.sqrt 3 / 2)))
+            + weight 2 * (1 / 2 * (Real.sqrt 3 / 2))
+            - weight 4 * (Real.sqrt 3 / 2 * (1 / 2))
+            - weight 5 * (Real.sqrt 3 / 2 * (1 / 2)) := by ring
+      _ = 0 := h01
+  have h01linear : -weight 1 + weight 2 - weight 4 - weight 5 = 0 :=
+    (mul_eq_zero.mp h01prod).resolve_left (ne_of_gt (div_pos hsqrt3Pos (by norm_num)))
+  constructor
+  · nlinarith [h00, h11, h22, hweightSum]
+  constructor
+  · nlinarith [h00, h11, h22, hweightSum]
+  constructor
+  · nlinarith [h00, h11, h22, hweightSum]
+  constructor
+  · nlinarith [h00, h11, h22, hweightSum]
+  constructor <;> nlinarith [h00, h11, h22, hweightSum]
+
+theorem partialShellWeakMirror_no_positive_weights
+    (weight : Fin 6 → ℝ) (hpositive : ∀ label, 0 < weight label)
+    (hweightSum : ∑ label, weight label = 1)
+    (hmoment : ∑ label, weight label • atomMatrix (partialShellWeakSixAtom label)
+      = (∑ index, atomMatrix (partialShellCounterAtom index)) - 1) : False := by
+  have hzero := (partialShellWeakMirror_weight_rigidity weight hweightSum hmoment).1
+  nlinarith [hpositive 0]
+
 end Gtz

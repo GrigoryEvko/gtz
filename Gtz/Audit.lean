@@ -44760,6 +44760,10 @@ and the primitive tie package. -/
 #print axioms Gtz.partialShellWeak_otherExchange_det_neg
 #print axioms Gtz.partialShellWeak_otherExchange_not_posDef
 #print axioms Gtz.partialShellWeakOutside_not_parallel
+#print axioms Gtz.partialShellWeakOutsideMirror
+#print axioms Gtz.partialShellWeakSixAtom
+#print axioms Gtz.partialShellWeakMirror_weight_rigidity
+#print axioms Gtz.partialShellWeakMirror_no_positive_weights
 #print axioms Gtz.partialShell_oneWeakExchange_selector_counterexample
 
 -- Gtz/Wave/CollapseTwinPerturbation.lean: exact finite-leverage kill of the

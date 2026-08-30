@@ -6474,3 +6474,45 @@ over the share cube, with the two tubes at the corners and the involution to
 halve the tree; then the anti-symmetric neighborhood by the orbit-average
 argument (the orbit maximum is at least the orbit average, which is
 Klein-invariant and hence even in the anti-symmetric deviation).
+
+## 2026-08-30 (one-hundred-seventh entry): the mirrored free partial-shell fixture is killed by strict weights
+
+- [K] `Gtz/Wave/PartialShellExchangeRefutation.lean`, full gate green at
+  10,541 jobs; all four new pins have exactly
+  `[propext, Classical.choice, Quot.sound]`.  The second outside vector is the
+  exact mirror
+
+      z' = (-sqrt(3)/2, 1/2, sqrt(6)).
+
+  For the six directions consisting of the planar trine, the length-two
+  normal, `z`, and `z'`, `partialShellWeakMirror_weight_rigidity` solves the
+  normalized moment equation without any sign assumptions on the weights.
+  Its unique solution is
+
+      (t0,t1,t2,t3,t4,t5) = (0,0,1/2,0,1/4,1/4).
+
+  Therefore `partialShellWeakMirror_no_positive_weights` proves that the
+  mirrored completion of `partialShell_oneWeakExchange_selector_counterexample`
+  is not a weighted design with strictly positive weights.  This is the first
+  exact fixture in this partial-shell sublane whose obstruction genuinely
+  consumes strict positivity rather than inverse-shell geometry alone.
+- [K] Search correction: the general joint two-outside constraint was already
+  stronger and already landed.  `circuitPlane_weight_eq_threeFan_lorentzExcess`
+  gives the exact four-term Lorentz balance for all three weak completions;
+  `exists_oneTwentyFivePair_enemy_or_intrinsicCircuitAtlas` gives its global
+  intrinsic collar.  A new two-update inverse-reading identity here would be
+  duplicate infrastructure, not progress.
+
+**LANE MERGE.**  The remaining partial-shell degeneration is exactly the
+merge boundary of the intrinsic Lorentz collar: as the circuit-plane weight
+vanishes, the weak completions approach the reverse-Cauchy equality stratum,
+hence a parallel split of a classified `(5,3)` tie.  The family split
+obstruction is therefore the boundary closure of the unconditional circuit
+atlas, not a separate experiment.
+
+Next action: generalize `diamond_split_obstruction` from the diamond point to
+the full classified primitive `(5,3)` `(2,2,1)` family, first by extracting
+the denominator-free two-null-vector determinant in the canonical class
+coordinates.  Do not extend the uninhabited four-block leaf or duplicate the
+already-landed Lorentz balance.  R1, the interior of R2, and
+`GtzWeighted 6 3` remain open.
