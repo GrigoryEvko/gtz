@@ -5412,3 +5412,30 @@ give a positive minimum residual energy.  This forces a second light atom
 before the circuit-plane weight can collapse and routes the branch into the
 landed two-spike/Klein-`K_4` boundary.  The enemy coexistence branch and global
 pair family remain open; `GtzWeighted 6 3` is not yet proved.
+
+## 2026-08-30 (eighty-eighth entry): the quadruple point of the chart slice
+
+Leading-order analysis of the slice at the corner (`H` heavy with
+`w_H = 1/2 - u - v`, `S` spiking, `M` moderate, `u, v` small), in units
+`m_H = 1` so that `kappa_H = 1/w_H`:
+
+- [M] `path(S;H)` is positive iff `m_S < 1/2` (leading order): the spike
+  matching carries less than half the heavy mass.
+- [M] `path(M;S)` is positive iff `kappa_M > kappa_H`: the moderate
+  conductance exceeds the heavy one.
+- [M] `path(H;S)` is positive iff `kappa_M < 4 kappa_H/2 - ...`, that is
+  `m_S (4 - kappa_M) > 1` at `kappa_H = 2`, and the star needs
+  `kappa_M > 4 m_S` from its `{1,3}` minor.
+- [M] All four are critical at once at `m_S = 1/2`, `kappa_M = kappa_H`,
+  which the three measured maximizers confirm: `kappa_M / kappa_H = 0.998,
+  0.995, 0.985` and `m_S = 0.555, 0.622, 0.804` at floors `0.02, 0.04, 0.08`
+  with `m_S` decreasing to `1/2`.  Away from this point the leading order
+  covers: `m_S < 1/2` by `path(S;H)`, and for `m_S >= 1/2` the intervals
+  `kappa_M < 4 - 1/m_S` (`path(H;S)`) and `kappa_M > 2` (`path(M;S)`) overlap.
+  The `-28 tau^3` law is the size of the overlap at the quadruple point.
+
+So the slice theorem is a covering with one gap point at leading order, and
+its proof must be exact at `m_S = m_H/2`, `kappa_M = kappa_H`.
+
+Next action unchanged: the exact perturbation theory at the singular point,
+now with the slice's quadruple point as the graphic shadow to match.
