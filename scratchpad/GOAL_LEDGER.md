@@ -5214,3 +5214,56 @@ four-term identity to force a second light atom unless a pair becomes parallel
 in the limit; then feed the resulting two-light face into `TwoSpikeCollapse`.
 The independent-enemy branch remains Target A's coexistence residual, and
 `GtzWeighted 6 3` is not yet proved.
+
+## 2026-08-30 (eighty-sixth entry): the Klein-symmetric `K_4` slice in closed form, and its theorem statement
+
+The symmetric slice reproduces the chart supremum exactly (`-0.0002441`,
+`-0.0018399`, `-0.0128407` at floors `0.02, 0.04, 0.08`; `-3.13e-5` at
+`0.01`), so it is the worst case of the graphic chart by measurement.
+Scripts `k4_symmetric.py`, `k4_slice_solve.py`, `k4_slice_rules.py`,
+`k4_slice_starpoints.py` in the session scratchpad.
+
+- [M] Vocabulary.  Matchings `H = {12, 34}`, `S = {13, 24}`, `M = {14, 23}`
+  with conductances `kappa_X` and weights `w_X`, `w_H + w_S + w_M = 1/2`.
+  Put `b_X = 1 - 2 w_X`, `a_X = 1 - w_X`.  In the character basis of the
+  Klein group the reduced Laplacian is diagonal,
+  `Lambda = diag(2(m_S+m_M), 2(m_H+m_M), 2(m_H+m_S))` with masses
+  `m_X = w_X kappa_X`, and the six unwhitened atoms are `sqrt(kappa_X)` times
+  `(0,1,±1)`, `(1,0,±1)`, `(1,±1,0)`: each matching is a reflected pair in a
+  coordinate plane.  The sixteen trees fall into seven types: the star (one
+  atom from each plane) and six paths `path(X;Y)` (the whole `Y` pair plus one
+  `X` atom, third matching `Z`).
+- [M] Closed forms, verified against the direct eigenvalue computation on
+  20,000 random points with zero mismatches.  `path(X;Y)` is positive
+  definite iff (i) `kappa_Y a_Y > w_Z kappa_Z`, (ii) `kappa_X b_X > 2 w_Z kappa_Z`,
+  (iii) `(kappa_X b_X - 2 w_Z kappa_Z)(kappa_X b_X + 2 kappa_Y a_Y) > kappa_X^2`.
+  The star is positive definite iff the matrix with diagonal
+  `kappa_S b_S + kappa_M b_M, kappa_H b_H + kappa_M b_M, kappa_H b_H + kappa_S b_S`
+  and off-diagonal entries `kappa_M, kappa_S, kappa_H` is positive definite.
+  Every gap is LINEAR in `kappa` at fixed `w`, so each of the seven regions is
+  a convex cone in the conductance orthant.
+- [M] Two exact exclusions.  The two paths with a common end matching `Y`
+  cannot both fail through (ii): multiplying the two failures gives
+  `1 <= 2(w_X + w_Z)`, that is `w_Y <= 0`.  The two paths with a common middle
+  `X` cannot both fail through (i): the product gives
+  `(1/w_Y - 1)(1/w_Z - 1) <= 1` against `w_Y + w_Z <= 1/2`.
+- [M] The theorem statement.  On 3,000,000 samples, all six paths fail at
+  2355 points; the star is positive definite at every one of them, with
+  minimum eigenvalue up to `5.3`.  At 2326 of them every path fails through
+  (iii) with (i) and (ii) true; the remaining 29 have exactly one path that
+  fails through (ii).  No single score on the end matching gives a selection
+  rule (the best, the mass `w kappa`, fails at 382 of 40,000 points), so the
+  proof is a case analysis, not a selector.
+- [M] The corner mechanism.  With `H` heavy, `S` spiking, `M` moderate:
+  `path(S;H)` fails iff `m_S > (m_H - m_M)/2` roughly, `path(H;S)` is positive
+  iff `beta_H - 2 m_M` beats `2 m_H^2 w_S / m_S`, `path(M;S)` is positive iff
+  `beta_M > 2 m_H`, and the star covers the gap between the last two.  The
+  measured maximizer sits at the triple point of the star, `path(H;S)` and
+  `path(M;S)`, which is the `-28 tau^3` law.
+
+Next action: prove "all six paths fail implies the star is positive definite"
+by hand.  The determinant failures bound every conductance ratio from above
+in terms of the weights; the balanced region they leave is where the star's
+diagonal `(b_Y + b_Z) kappa` beats its off-diagonal `kappa`.  Then mechanize
+the slice theorem in the chart vocabulary.  It is the first exact
+tie-freeness at the singular point of the whole problem.
