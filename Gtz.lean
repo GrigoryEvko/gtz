@@ -7948,6 +7948,9 @@ import Gtz.Wave.FiveThreeExplicitEndpointWeights
 -- The canonical weight-product multiplier as an interior convex combination
 -- of the two actual endpoints, and the resulting physical-cost bound.
 import Gtz.Wave.FiveThreeProductEndpointBridge
+-- Exact collapse of the product quadratic from eight raw null rows to three
+-- class-moment blocks, with the design-to-canonical reading dictionary.
+import Gtz.Wave.FiveThreeProductCostExpansion
 -- The circuit slice of the Klein-symmetric family: the exact `K4` incidence of the
 -- three-branch atlas, its chart relation, and its tie-freeness at light weights.
 import Gtz.Wave.SymmetricCollapseCircuitSlice

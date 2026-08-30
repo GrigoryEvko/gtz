@@ -1394,6 +1394,7 @@ import Gtz.Wave.CheckerboardEndpointInterval
 import Gtz.Wave.FiveThreeCheckerboardEndpointData
 import Gtz.Wave.FiveThreeExplicitEndpointWeights
 import Gtz.Wave.FiveThreeProductEndpointBridge
+import Gtz.Wave.FiveThreeProductCostExpansion
 import Gtz.Wave.InvariantBudgets
 import Gtz.Wave.KTwoCapSum
 import Gtz.Wave.BracketContractionTax
@@ -45324,3 +45325,8 @@ and the primitive tie package. -/
 #print axioms Gtz.fiveThreeRawProduct_eq_zero3_zero2_convex
 #print axioms Gtz.rawAssemblyForm_convex
 #print axioms Gtz.FiveThreeOrientedCheckerboardData.min_endpointPhysicalCost_le_rawProductForm
+
+-- Canonical class-moment expansion of the product cost
+#print axioms Gtz.fiveThreeCanonicalProductQuadratic_eq_blockForm
+#print axioms Gtz.FiveThreeOrientedCheckerboardData.rawRow_dot_scaledAtomRows_eq_canonical
+#print axioms Gtz.FiveThreeOrientedCheckerboardData.rawProductForm_eq_canonicalBlockForm
