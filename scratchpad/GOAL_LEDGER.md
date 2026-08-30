@@ -7555,3 +7555,44 @@ stationarity selection, restrict the balanced multiplier to `Fin 8`, and use
 the assembly identity above.  After that, the five diagonal equations are
 literally sums of the polynomial raw row squares from entry 131; no square
 root or norm remains in the elimination.
+
+## 2026-08-30 (one-hundred-thirty-fifth entry): stationarity is exactly the eight-variable polynomial system
+
+- [K] `Gtz/Wave/FiveThreeActiveFamilyReindex.lean` and
+  `Gtz/Wave/FiveThreeRawStationaryReindex.lean`, full gate green at 10,570
+  jobs; all thirteen new pins have exactly
+  `[propext, Classical.choice, Quot.sound]`.
+- `fiveThreeActiveTriple : Fin 8 -> Finset (Fin 5)` names
+
+      013, 014, 023, 024, 123, 124, 134, 234
+
+  and is injective.  Relabeling preserves injectivity.
+- `chartArgmaxFamily_eq_relabeledFiveThreeActiveFamily` proves the primitive
+  tie's chart active family is EXACTLY those eight relabeled triples.  The
+  proof pulls an arbitrary active triple back through the permutation, uses
+  the landed ten-triple index, kills `012` and `034` by the two dependent
+  brackets, and sends the other eight through the active/independent iff.
+- `fiveThreeExplicitTightSelection` chooses the explicit row at each active
+  block and zero elsewhere.  Strong stationarity balances it, and the generic
+  `isChartStationaryData_univReindex` transports any injectively enumerated
+  finite stationary family to `Fin n`.
+- `exists_finEight_stationary_explicitFiveThreeRows` gives the exact `Fin 8`
+  unit stationary datum.
+- `FiveThreeRawStationaryData` stores its unit and raw multipliers, the
+  rescaling equality, raw nonnegativity, zero-support iff, constant diagonal,
+  and commutation.  `exists_fiveThreeRawStationaryData` constructs it for
+  every primitive `(5,3)` tie with classified sharp labels.
+- `fiveThreeExplicitRawRow_apply_sq` removes the last orientation/co-root
+  syntax from each coordinate square.
+- `fiveThreeRawStationary_diagonal_equations` expands all five diagonal rows
+  into the EXACT eight-variable rational system used by the symbolic script:
+  four one-each rows followed by the four doubled-class rows, with denominator
+  `1-t_i` at coordinate `i` and right side `1/5`.
+
+**THE SEMANTIC-TO-SCALAR REDUCTION IS CLOSED.**  No design, active-set,
+eigenvector, sign, relabel, norm, or multiplier-selection debt remains before
+the elimination.  The remaining theorem is now a pure scalar calculation:
+under the five displayed equations, the class/weight laws, and a dead adjacent
+pair `nu0=nu1=0`, compute the `(0,1)` entry of the raw commutator and prove its
+square is `fiveThreeDeadRowCommSquare t0 t1 t2`.  The three other dead
+row/column cases follow by swapping the two members of either doubleton class.

@@ -1373,6 +1373,8 @@ import Gtz.Wave.FiveThreeClassNullSemantic
 import Gtz.Wave.FiveThreeExplicitTightRows
 import Gtz.Wave.FiveThreeExplicitTightNorms
 import Gtz.Wave.FiveThreeMultiplierRescaling
+import Gtz.Wave.FiveThreeActiveFamilyReindex
+import Gtz.Wave.FiveThreeRawStationaryReindex
 import Gtz.Wave.InvariantBudgets
 import Gtz.Wave.KTwoCapSum
 import Gtz.Wave.BracketContractionTax
@@ -45097,3 +45099,18 @@ and the primitive tie package. -/
 #print axioms Gtz.rescaledTightMultiplier_eq_zero_iff
 #print axioms Gtz.rawAssembly_diagonal_of_normalized
 #print axioms Gtz.rawAssembly_commutes_of_normalized
+
+-- Exact active-family and raw Fin 8 stationary reindex
+#print axioms Gtz.fiveThreeActiveTriple_injective
+#print axioms Gtz.relabeledFiveThreeActiveTriple_injective
+#print axioms Gtz.chartArgmaxFamily_eq_relabeledFiveThreeActiveFamily
+#print axioms Gtz.fiveThreeExplicitTightRow_isTight
+#print axioms Gtz.fiveThreeExplicitTightSelection_isTight
+#print axioms Gtz.exists_multiplier_explicitFiveThreeTightSelection
+#print axioms Gtz.isChartStationaryData_univReindex
+#print axioms Gtz.exists_finEight_stationary_explicitFiveThreeRows
+#print axioms Gtz.fiveThreeExplicitRawRow_ne_zero
+#print axioms Gtz.exists_fiveThreeRawStationaryData
+#print axioms Gtz.fiveThreeExplicitRawRow_apply_sq
+#print axioms Gtz.fiveThreeRawStationary_diagonal_sum
+#print axioms Gtz.fiveThreeRawStationary_diagonal_equations
