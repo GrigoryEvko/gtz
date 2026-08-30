@@ -15,6 +15,7 @@ import Gtz.Wave.FiveThreePositiveNormalCoercivity
 import Gtz.Quantitative.PositiveBalanceFiniteWedge
 import Gtz.Wave.DiamondNeighborhoodMirror
 import Gtz.Quantitative.ChartDescentFromMinimality
+import Gtz.Wave.RefusalFirstOrderLimit
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -101,6 +102,160 @@ theorem positiveBalanceEuclideanSpan_dot_projection_eq
     RCLike.inner_apply, starRingEnd_apply, star_trivial, RCLike.ofReal_mul,
     RCLike.re_to_real,
     Submodule.coe_orthogonalProjectionOnto_apply, mul_comm] using hinner
+
+/-- A positive-definite real symmetric matrix has strictly positive smallest
+Rayleigh value. -/
+theorem lambdaMinMat_pos_of_posDef
+    {size : ℕ} [Nonempty (Fin size)]
+    {matrix : Matrix (Fin size) (Fin size) ℝ} (hpos : matrix.PosDef) :
+    0 < lambdaMinMat matrix := by
+  have hnonneg : 0 ≤ lambdaMinMat matrix := by
+    rw [le_lambdaMinMat_iff_forall_dotProduct]
+    intro probe
+    have hform :=
+      (Matrix.posSemidef_iff_dotProduct_mulVec.mp hpos.posSemidef).2 probe
+    simpa only [zero_mul, star_trivial] using hform
+  by_contra hnot
+  have hzero : lambdaMinMat matrix = 0 :=
+    le_antisymm (not_lt.mp hnot) hnonneg
+  obtain ⟨probe, hprobeNe, hminimum⟩ :=
+    exists_lambdaMinMat_eq_rayleigh matrix
+  have hplainNe : probe.ofLp ≠ 0 := by
+    intro hzeroPlain
+    apply hprobeNe
+    apply WithLp.ofLp_injective
+    simpa using hzeroPlain
+  have hnormPos : 0 < probe.ofLp ⬝ᵥ probe.ofLp :=
+    dotProduct_self_pos hplainNe
+  have hminimumPlain :
+      lambdaMinMat matrix =
+        (probe.ofLp ⬝ᵥ (matrix *ᵥ probe.ofLp)) /
+          (probe.ofLp ⬝ᵥ probe.ofLp) := by
+    simpa only [rayleigh_toEuclideanCLM_eq,
+      euclid_norm_sq_eq_dotProduct] using hminimum
+  have hcleared := (eq_div_iff (ne_of_gt hnormPos)).mp hminimumPlain
+  rw [hzero, zero_mul] at hcleared
+  have hstrict := (Matrix.posDef_iff_dotProduct_mulVec.mp hpos).2 hplainNe
+  rw [star_trivial, hcleared.symm] at hstrict
+  exact (lt_irrefl 0) hstrict
+
+/-- A positive-semidefinite form with a unit one-dimensional kernel becomes
+positive definite after adding the projector onto that kernel. -/
+theorem posDef_add_nullAtom_of_posSemidef_of_kernelIsLine
+    {size : ℕ} {base : Matrix (Fin size) (Fin size) ℝ}
+    {nullProbe : Fin size → ℝ}
+    (hbase : base.PosSemidef)
+    (hnullUnit : nullProbe ⬝ᵥ nullProbe = 1)
+    (hkernelLine : KernelIsLine base nullProbe) :
+    (base + atomMatrix nullProbe).PosDef := by
+  refine Matrix.posDef_iff_dotProduct_mulVec.mpr
+    ⟨hbase.isHermitian.add (posSemidef_atomMatrix nullProbe).isHermitian,
+      fun probe hprobeNe => ?_⟩
+  rw [star_trivial, Matrix.add_mulVec, dotProduct_add,
+    atomMatrix_mulVec_eq_smul, dotProduct_smul, smul_eq_mul]
+  have hbaseForm : 0 ≤ probe ⬝ᵥ (base *ᵥ probe) := by
+    have hraw := (Matrix.posSemidef_iff_dotProduct_mulVec.mp hbase).2 probe
+    simpa only [star_trivial] using hraw
+  have hreadSq :
+      (nullProbe ⬝ᵥ probe) * (probe ⬝ᵥ nullProbe)
+        = (probe ⬝ᵥ nullProbe) ^ 2 := by
+    rw [dotProduct_comm nullProbe probe]
+    ring
+  rw [hreadSq]
+  by_contra hnotPos
+  have hsumNonpos := not_lt.mp hnotPos
+  have hbaseZero : probe ⬝ᵥ (base *ᵥ probe) = 0 := by
+    nlinarith [sq_nonneg (probe ⬝ᵥ nullProbe)]
+  have hreadZero : probe ⬝ᵥ nullProbe = 0 := by
+    nlinarith [sq_nonneg (probe ⬝ᵥ nullProbe)]
+  have hprobeKernel : base *ᵥ probe = 0 :=
+    mulVec_eq_zero_of_posSemidef_of_dotProduct_zero hbase hbaseZero
+  obtain ⟨coefficient, hprobe⟩ := hkernelLine probe hprobeKernel
+  have hcoefficientZero : coefficient = 0 := by
+    rw [hprobe, smul_dotProduct, smul_eq_mul, hnullUnit, mul_one] at hreadZero
+    exact hreadZero
+  apply hprobeNe
+  rw [hprobe, hcoefficientZero, zero_smul]
+
+/-- **PSD PLUS A SIMPLE UNIT NULL HAS A POSITIVE TRANSVERSE FLOOR.**
+
+The floor is the smallest Rayleigh value of `base + uuᵀ`.  On the hyperplane
+orthogonal to `u`, the added rank-one form vanishes, leaving exactly `base`. -/
+theorem exists_transverseFloor_of_posSemidef_of_kernelIsLine
+    {size : ℕ} [Nonempty (Fin size)]
+    {base : Matrix (Fin size) (Fin size) ℝ}
+    {nullProbe : Fin size → ℝ}
+    (hbase : base.PosSemidef)
+    (hnullUnit : nullProbe ⬝ᵥ nullProbe = 1)
+    (hkernelLine : KernelIsLine base nullProbe) :
+    ∃ floor : ℝ, 0 < floor ∧ ∀ probe : Fin size → ℝ,
+      probe ⬝ᵥ nullProbe = 0 →
+        floor * (probe ⬝ᵥ probe) ≤ probe ⬝ᵥ (base *ᵥ probe) := by
+  let augmented := base + atomMatrix nullProbe
+  have haugmentedPos : augmented.PosDef :=
+    posDef_add_nullAtom_of_posSemidef_of_kernelIsLine
+      hbase hnullUnit hkernelLine
+  let floor := lambdaMinMat augmented
+  have hfloorPos : 0 < floor := lambdaMinMat_pos_of_posDef haugmentedPos
+  refine ⟨floor, hfloorPos, fun probe horthogonal => ?_⟩
+  have hrayleigh :=
+    lambdaMinMat_mul_dotProduct_self_le augmented probe
+  have haugmentedForm : probe ⬝ᵥ (augmented *ᵥ probe)
+      = probe ⬝ᵥ (base *ᵥ probe) := by
+    dsimp only [augmented]
+    rw [Matrix.add_mulVec, dotProduct_add, atomMatrix_mulVec_eq_smul,
+      dotProduct_smul, smul_eq_mul, dotProduct_comm nullProbe probe,
+      horthogonal, zero_mul, add_zero]
+  simpa only [floor, haugmentedForm] using hrayleigh
+
+/-- **EVERY WEAK DOMINATOR OF A `(5,3)` TIE HAS A UNIT SIMPLE NULL AND A
+POSITIVE TRANSVERSE FLOOR.**
+
+The tie refuses strict domination, so the PSD triple gap has a nonzero kernel
+vector.  Any fourth label gives a strictly positive four-set gap; adjoining
+its atom therefore makes the triple gap positive definite and forces the old
+kernel to be a line.  The preceding spectral theorem supplies the floor. -/
+theorem exists_unitNull_transverseFloor_of_dominates_fiveThree
+    (design : WeightedDesign 5 3) (htie : IsTie design)
+    (selected : Finset (Fin 5)) (hcard : selected.card = 3)
+    (hdominates : Dominates design selected) :
+    ∃ nullProbe : Fin 3 → ℝ, ∃ floor : ℝ,
+      nullProbe ⬝ᵥ nullProbe = 1
+      ∧ (subsetSum design selected - 1) *ᵥ nullProbe = 0
+      ∧ KernelIsLine (subsetSum design selected - 1) nullProbe
+      ∧ 0 < floor
+      ∧ ∀ probe : Fin 3 → ℝ, probe ⬝ᵥ nullProbe = 0 →
+          floor * (probe ⬝ᵥ probe)
+            ≤ probe ⬝ᵥ ((subsetSum design selected - 1) *ᵥ probe) := by
+  let base := subsetSum design selected - 1
+  have hbaseSymmetric : baseᵀ = base :=
+    transpose_subsetSum_sub_one design selected
+  have hnotPosDef : ¬ base.PosDef := htie.2 selected hcard
+  obtain ⟨rawNull, hrawNullNe, hrawNull⟩ :=
+    exists_kernelVec_of_posSemidef_not_posDef
+      hbaseSymmetric hdominates hnotPosDef
+  obtain ⟨scale, _hscaleNe, hnull, hunit⟩ :=
+    exists_unit_null_of_mulVec_eq_zero hrawNull hrawNullNe
+  let nullProbe := scale • rawNull
+  have hcomplCard : selectedᶜ.card = 2 := by
+    rw [Finset.card_compl, hcard, Fintype.card_fin]
+  have hcomplNonempty : selectedᶜ.Nonempty :=
+    Finset.card_pos.mp (by omega : 0 < selectedᶜ.card)
+  obtain ⟨outside, houtsideCompl⟩ := hcomplNonempty
+  have houtside : outside ∉ selected := by
+    simpa only [Finset.mem_compl] using houtsideCompl
+  have hinsertCard : (insert outside selected).card = 4 := by
+    rw [Finset.card_insert_of_notMem houtside, hcard]
+  have hlift : (base + atomMatrix (design.atom outside)).PosDef := by
+    rw [← insertGap_eq_gap_add_atomMatrix design houtside]
+    exact posDef_fourSet_of_isTie_fiveThree design htie
+      (insert outside selected) hinsertCard
+  have hkernelLine : KernelIsLine base nullProbe :=
+    kernelIsLine_of_posDef_add_atomMatrix hnull hunit hlift
+  obtain ⟨floor, hfloorPos, hfloor⟩ :=
+    exists_transverseFloor_of_posSemidef_of_kernelIsLine
+      hdominates hunit hkernelLine
+  exact ⟨nullProbe, floor, hunit, hnull, hkernelLine, hfloorPos, hfloor⟩
 
 /-- **A REFUSED CORANK-ONE BLOCK HAS A QUADRATIC FROZEN-NULL FORM.**
 

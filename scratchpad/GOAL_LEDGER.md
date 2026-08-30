@@ -7911,3 +7911,45 @@ Next: land the pointwise transverse-floor producer for every simple-null
 active block of a primitive `(5,3)` tie, then compose it with the sharp Taylor
 law above.  After that only recentering/size bounds and the averaged deflation
 slope remain.
+
+## 2026-08-30 (one-hundred-forty-third entry): every five-three weak dominator has a positive transverse floor
+
+- [K] The same module `Gtz/Wave/FiveThreeNormalProjectionWedge.lean` now
+  removes the last free spectral hypothesis from each individual refusal.
+  Full gate green at 10,580 jobs; the four new pins all have exactly
+  `[propext, Classical.choice, Quot.sound]`.
+- `lambdaMinMat_pos_of_posDef` proves the missing strict Rayleigh converse:
+  every real positive-definite symmetric matrix has positive
+  `lambdaMinMat`.  The proof uses the landed attainment of the least Rayleigh
+  quotient, so no unproved spectral assertion enters.
+- `posDef_add_nullAtom_of_posSemidef_of_kernelIsLine`: if `base` is PSD, `u`
+  is unit, and every kernel vector is a multiple of `u`, then
+
+      base + u u^T > 0.
+
+  Consequently `exists_transverseFloor_of_posSemidef_of_kernelIsLine` takes
+  `floor = lambdaMinMat (base + u u^T) > 0` and proves
+
+      floor * |v|^2 <= v^T base v       whenever v.u = 0.
+
+  This is a pointwise quantitative theorem, not a compactness assumption.
+- **DESIGN CAPSTONE:**
+  `exists_unitNull_transverseFloor_of_dominates_fiveThree`.  For EVERY weak
+  dominating triple of EVERY `(5,3)` tie, its gap has a unit null vector,
+  that null spans the entire kernel, and the gap has a strictly positive
+  transverse floor.  The proof uses only: the triple is PSD, the tie refuses
+  positive definiteness, and EVERY four-set of a `(5,3)` tie is positive
+  definite.  No primitivity hypothesis is needed.
+
+**THE INDIVIDUAL ACTIVE-BLOCK SPECTRAL INPUT IS CLOSED.**  Entries 142 and 143
+now compose as follows: every active weak triple supplies its own `floor > 0`;
+any sufficiently small perturbation has `loss < floor`; refusal then forces
+
+    a*(floor-loss) + a^2 <= |H u|^2 <= ||H||_F^2.
+
+The next exact delta is finite-family uniformization at one tie: choose one
+common positive floor below the eight active floors and package the eight unit
+simple nulls in the SAME `Fin 8` selection used by the positive multiplier.
+After that, the genuinely open analytic inputs are only the nearby-tie
+recentring/perturbation-size estimate and the positivity of the SAME
+multiplier's averaged erased-weight slopes.

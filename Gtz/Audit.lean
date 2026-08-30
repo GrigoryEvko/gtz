@@ -45224,6 +45224,10 @@ and the primitive tie package. -/
 #print axioms Gtz.positiveBalanceEuclideanSpan_generator_mem
 #print axioms Gtz.positiveBalanceSpan_weighted_sum_eq_zero
 #print axioms Gtz.positiveBalanceEuclideanSpan_dot_projection_eq
+#print axioms Gtz.lambdaMinMat_pos_of_posDef
+#print axioms Gtz.posDef_add_nullAtom_of_posSemidef_of_kernelIsLine
+#print axioms Gtz.exists_transverseFloor_of_posSemidef_of_kernelIsLine
+#print axioms Gtz.exists_unitNull_transverseFloor_of_dominates_fiveThree
 #print axioms Gtz.nullForm_mul_transverseRate_add_sq_le_image_of_not_posDef
 #print axioms Gtz.nullForm_mul_transverseRate_le_frobenius_of_not_posDef
 #print axioms Gtz.nullForm_le_frobenius_div_transverseRate_of_not_posDef
