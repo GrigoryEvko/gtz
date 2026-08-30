@@ -16,7 +16,7 @@ set_option relaxedAutoImplicit false
 
 namespace Gtz
 
-open Matrix
+open Matrix Filter Topology
 
 /-- The self-adjoint matrix implementing `shear`. -/
 noncomputable def shearMatrix {dim : ℕ} (gain : ℝ) (axis : Fin dim → ℝ) :
@@ -95,6 +95,82 @@ theorem shearMatrix_whitens_one_sub_atomMatrix
       smul_smul, hatomSq]
     module
   rw [hexpand, hcoeff, zero_smul, add_zero]
+
+/-- Rationalized form of the whitening correction.  Unlike `whitenGain`
+itself, this matrix expression is manifestly continuous at the zero axis. -/
+theorem whitenGain_smul_atomMatrix_eq_rationalized
+    {dim : ℕ} {scale : ℝ} {axis : Fin dim → ℝ}
+    (hunsat : scale * (axis ⬝ᵥ axis) < 1) :
+    whitenGain scale axis • atomMatrix axis
+      = (scale / (Real.sqrt (1 - scale * (axis ⬝ᵥ axis))
+          * (1 + Real.sqrt (1 - scale * (axis ⬝ᵥ axis)))))
+          • atomMatrix axis := by
+  by_cases haxis : axis = 0
+  · subst axis
+    have hatomZero : atomMatrix (0 : Fin dim → ℝ) = 0 := by
+      ext row column
+      simp [atomMatrix]
+    rw [hatomZero, smul_zero, smul_zero]
+  · have henergy : axis ⬝ᵥ axis ≠ 0 :=
+      ne_of_gt (dotProduct_self_pos haxis)
+    let root := Real.sqrt (1 - scale * (axis ⬝ᵥ axis))
+    have hrootPos : 0 < root := sqrt_deficit_pos hunsat
+    have hrootNe : root ≠ 0 := ne_of_gt hrootPos
+    have hrootPlusNe : 1 + root ≠ 0 := by linarith
+    apply congrArg (fun coefficient => coefficient • atomMatrix axis)
+    rw [whitenGain]
+    change (root⁻¹ - 1) / (axis ⬝ᵥ axis)
+      = scale / (root * (1 + root))
+    field_simp [henergy, hrootNe, hrootPlusNe]
+    have hrootSq := sq_sqrt_deficit hunsat
+    nlinarith
+
+/-- **THE RANK-ONE WHITENER TENDS TO THE IDENTITY AT A COLLAPSED PAIR.** -/
+theorem tendsto_shearMatrix_whitenGain_axis_zero
+    {scale : ℕ → ℝ} {scaleLimit : ℝ}
+    (hscale : Tendsto scale atTop (nhds scaleLimit))
+    {axis : ℕ → Fin 3 → ℝ}
+    (haxis : Tendsto axis atTop (nhds 0))
+    (hunsat : ∀ n, scale n * (axis n ⬝ᵥ axis n) < 1) :
+    Tendsto (fun n => shearMatrix (whitenGain (scale n) (axis n)) (axis n))
+      atTop (nhds 1) := by
+  have henergy : Tendsto (fun n => axis n ⬝ᵥ axis n) atTop (nhds 0) := by
+    simpa only [dotProduct_zero] using
+      Gtz.Tendsto.dotProduct_finThree haxis haxis
+  have hdefect : Tendsto (fun n => scale n * (axis n ⬝ᵥ axis n))
+      atTop (nhds 0) := by
+    simpa only [mul_zero] using hscale.mul henergy
+  have hroot : Tendsto
+      (fun n => Real.sqrt (1 - scale n * (axis n ⬝ᵥ axis n)))
+      atTop (nhds 1) := by
+    have hinside : Tendsto
+        (fun n => 1 - scale n * (axis n ⬝ᵥ axis n)) atTop (nhds 1) := by
+      simpa only [sub_zero] using tendsto_const_nhds.sub hdefect
+    simpa only [Real.sqrt_one] using hinside.sqrt
+  have hdenominator : Tendsto
+      (fun n => Real.sqrt (1 - scale n * (axis n ⬝ᵥ axis n))
+        * (1 + Real.sqrt (1 - scale n * (axis n ⬝ᵥ axis n))))
+      atTop (nhds 2) := by
+    convert hroot.mul (tendsto_const_nhds.add hroot) using 1 <;> norm_num
+  have hcoefficient : Tendsto
+      (fun n => scale n /
+        (Real.sqrt (1 - scale n * (axis n ⬝ᵥ axis n))
+          * (1 + Real.sqrt (1 - scale n * (axis n ⬝ᵥ axis n)))))
+      atTop (nhds (scaleLimit / 2)) :=
+    hscale.div hdenominator (by norm_num)
+  have hatom : Tendsto (fun n => atomMatrix (axis n)) atTop (nhds 0) := by
+    have hcontinuous : Continuous (fun candidate : Fin 3 → ℝ =>
+        atomMatrix candidate) := by
+      exact continuous_id.matrix_vecMulVec continuous_id
+    have := (hcontinuous.tendsto (0 : Fin 3 → ℝ)).comp haxis
+    simpa only [Function.comp_def, atomMatrix, Matrix.vecMulVec_zero] using this
+  have hcorrection : Tendsto
+      (fun n => whitenGain (scale n) (axis n) • atomMatrix (axis n))
+      atTop (nhds 0) := by
+    have hrationalized := hcoefficient.smul hatom
+    simpa only [smul_zero,
+      whitenGain_smul_atomMatrix_eq_rationalized (hunsat _)] using hrationalized
+  simpa only [shearMatrix, add_zero] using tendsto_const_nhds.add hcorrection
 
 /-- Raw weights after dropping one label and adding its weight to the kept
 label. -/
@@ -267,6 +343,24 @@ theorem arbitraryMergeWhitener_eq_one_of_atoms_eq
     ext row column
     simp [atomMatrix]
   rw [shearMatrix, hatomZero, smul_zero, add_zero]
+
+/-- Sequence-level continuity of the arbitrary merge whitener. -/
+theorem tendsto_arbitraryMergeWhitener_one
+    {m : ℕ} (D : ℕ → WeightedDesign (m+1) 3)
+    (keptLabel dropLabel : Fin (m+1))
+    {massLimit : ℝ}
+    (hmass : Tendsto
+      (fun n => arbitraryMergeReducedMass (D n) keptLabel dropLabel)
+      atTop (nhds massLimit))
+    (hdifference : Tendsto
+      (fun n => (D n).atom keptLabel - (D n).atom dropLabel)
+      atTop (nhds 0))
+    (hunsat : ∀ n, arbitraryMergeReducedMass (D n) keptLabel dropLabel
+      * (((D n).atom keptLabel - (D n).atom dropLabel) ⬝ᵥ
+        ((D n).atom keptLabel - (D n).atom dropLabel)) < 1) :
+    Tendsto (fun n => arbitraryMergeWhitener (D n) keptLabel dropLabel)
+      atTop (nhds 1) := by
+  exact tendsto_shearMatrix_whitenGain_axis_zero hmass hdifference hunsat
 
 /-- Positive definiteness of the raw merged moment is exactly the strict
 unsaturation needed by the rank-one whitener. -/

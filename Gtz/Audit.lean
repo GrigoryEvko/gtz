@@ -45408,6 +45408,8 @@ and the primitive tie package. -/
 #print axioms Gtz.shearMatrix_transpose
 #print axioms Gtz.whitenGain_rankOne_coefficient_eq_zero
 #print axioms Gtz.shearMatrix_whitens_one_sub_atomMatrix
+#print axioms Gtz.whitenGain_smul_atomMatrix_eq_rationalized
+#print axioms Gtz.tendsto_shearMatrix_whitenGain_axis_zero
 #print axioms Gtz.arbitraryMergedWeight_pos
 #print axioms Gtz.sum_arbitraryMergedWeight
 #print axioms Gtz.sum_arbitraryMergedMoment
@@ -45415,6 +45417,7 @@ and the primitive tie package. -/
 #print axioms Gtz.correctedArbitraryMergedDesign_weight
 #print axioms Gtz.correctedArbitraryMergedDesign_atom
 #print axioms Gtz.arbitraryMergeWhitener_eq_one_of_atoms_eq
+#print axioms Gtz.tendsto_arbitraryMergeWhitener_one
 #print axioms Gtz.arbitraryMerge_unsat_of_moment_posDef
 #print axioms Gtz.arbitraryMerge_unsat_of_primitiveTie
 #print axioms Gtz.primitiveTieCorrectedMergedDesign_weight
