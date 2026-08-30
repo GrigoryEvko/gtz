@@ -1349,6 +1349,7 @@ import Gtz.Wave.InsertionDowndateLedger
 import Gtz.Wave.CellBTiePackage
 import Gtz.Wave.BothLightChartReduction
 import Gtz.Wave.DiamondNeighborhoodMirror
+import Gtz.Wave.AdjacentSplitObstruction
 import Gtz.Wave.InvariantBudgets
 import Gtz.Wave.KTwoCapSum
 import Gtz.Wave.BracketContractionTax
@@ -37431,6 +37432,17 @@ run_cmd do
 #print axioms Gtz.wedge_le_reading_gap_of_mirror_dominators
 #print axioms Gtz.hasParallelPair_of_mirror_dominators_of_readings_eq
 #print axioms Gtz.mirror_reading_sq_lt_of_primitive
+#print axioms Gtz.tripleBracket_adjacentFourGap_mulVec
+#print axioms Gtz.adjacentFourGap_inverse_nulls
+#print axioms Gtz.adjacentFourGap_inverseBracket_ne_zero_of_right_dependent
+#print axioms Gtz.adjacentFourGap_inverseBracket_ne_zero_of_left_dependent
+#print axioms Gtz.adjacentFourGap_twoNull_obstruction_of_right_dependent
+#print axioms Gtz.adjacentFourGap_twoNull_obstruction_of_left_dependent
+#print axioms Gtz.forall_posDef_gap_erase_of_isTie_fiveThree
+#print axioms Gtz.posDef_fourSet_of_isTie_fiveThree
+#print axioms Gtz.adjacentFourGap_eq_subsetSum
+#print axioms Gtz.exists_adjacentDominator_twoNull_splitObstruction
+#print axioms Gtz.exists_adjacentDominator_twoNull_splitObstruction_fiveThree
 #print axioms Gtz.corner_atom_signTriple_neg
 #print axioms Gtz.corner_coherentBase_atom_alternates
 #print axioms Gtz.corner_disagree_agree_oppositePair

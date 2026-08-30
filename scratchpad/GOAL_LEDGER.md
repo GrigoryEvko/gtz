@@ -6602,3 +6602,60 @@ tie in the full 14-dim space either, but only as a measurement.
 Next action: lift the kill from the symmetric family to a neighborhood in
 the full tie space.  The first kernel piece is the rank of the split map at
 the singular point.
+
+## 2026-08-30 (one-hundred-tenth entry): adjacent weak triples carry an exact two-null split obstruction
+
+- [H, exact closed door] The exchange-cycle proposal of entry 108 is too
+  weak by itself.  On one mirror edge the rational readings
+
+      (p.w, q.w, p.w', q.w') = (1, 2, 2, 1)
+
+  satisfy the bilinear lock `p.w * p.w' = q.w * q.w'` and BOTH strict endpoint
+  orientations.  Independent copies can be placed around a formal graph
+  cycle.  Thus neither the lock nor the pointwise orientations telescope;
+  the missing shared datum is the ONE transverse split vector read by several
+  null probes.  The next action of entry 108 is retracted.
+- [M] The saved Newton continuation `split_obstruction_family.py` was rerun
+  from the current workspace: 109 valid primitive `(5,3)` family ties, the
+  diamond obstruction `0.67084`, and minimum `0.24472` at `t_min = 0.0292`.
+  The obstruction remains positive and weakens only toward the weight
+  boundary, reproducing the earlier family sweep exactly.
+- [K] `Gtz/Wave/AdjacentSplitObstruction.lean`, full gate green at 10,543
+  jobs; all eleven new pins have exactly
+  `[propext, Classical.choice, Quot.sound]`.  Its denominator-free identity is
+
+      [M e, y, x] = (a.e)[a,y,x] + (ell_e-1)[e,y,x],
+      M = aa^T + ee^T + xx^T + yy^T - I.
+
+  `adjacentFourGap_inverseBracket_ne_zero_of_right_dependent` and its
+  `_left_dependent` mirror transport this through `M^-1`: when one classified
+  opposite triple is dependent, a nonzero pairing or strict leverage excess
+  leaves the other bracket nonzero.
+- [K] `adjacentFourGap_inverse_nulls` turns removal readings one into the two
+  literal null equations.  The two capstones
+  `adjacentFourGap_twoNull_obstruction_of_right_dependent` and
+  `_left_dependent` package the nulls with `[e,u,v] != 0`, exactly the rank-two
+  transverse system measured by the family script.
+- [K] New unconditional five-three content:
+  `forall_posDef_gap_erase_of_isTie_fiveThree` proves that EVERY four-set of
+  ANY `(5,3)` tie is positive definite.  The sharp dual is a rank-two tie,
+  hence strictly all-heavy; `allHeavy_naimarkSharpDesign_iff` transports that
+  back to all five co-atom four-sets.  No primitivity is needed.
+  `posDef_fourSet_of_isTie_fiveThree` is the label-free card-four form.
+- [K] `exists_adjacentDominator_twoNull_splitObstruction_fiveThree` consumes
+  the free four-set theorem: two adjacent weak dominators and either local
+  classified bracket branch produce actual nulls of the two triple gaps with
+  a nonzero split determinant.  No coordinates or family parameters remain.
+
+**STRICTLY SMALLER FAMILY RESIDUAL.**  It remains only to extract, for every
+label of a primitive `(5,3)` tie, one adjacent weak-dominator pair satisfying
+one of the two bracket branches.  The analytic and inverse-matrix content is
+now kernel.  The extraction is finite matroid bookkeeping through the landed
+sharp `(2,2,1)` class permutation, plus one nonzero-pairing choice at the
+shared label.
+
+Next action: land the sharp complementary bracket-zero IFF, use the `(2,2,1)`
+class permutation to prove that the two shared-line triples are the only
+dependent triples, then dispatch the five labels into the adjacent capstone.
+R1, the interior of R2, finite stability away from the exact merge, and
+`GtzWeighted 6 3` remain open.

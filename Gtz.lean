@@ -7823,3 +7823,6 @@ import Gtz.Wave.SymmetricCollapseSwap
 -- The far region of the Klein-symmetric family: the finite case tree over the
 -- share cube, the two far leaves, and the local kill at weights `<= 1/100`.
 import Gtz.Wave.SymmetricCollapseFarRegion
+-- The denominator-free two-null obstruction for adjacent weak triples, and
+-- its unconditional `(5,3)` four-set consumer.
+import Gtz.Wave.AdjacentSplitObstruction
