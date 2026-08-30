@@ -44550,3 +44550,10 @@ and the primitive tie package. -/
 #print axioms Gtz.atom_eq_smul_outside_of_isolated_heavyOutsideDefect
 #print axioms Gtz.unitOutsideDefect_mulVec_dependency
 #print axioms Gtz.atom_eq_reading_smul_outside_of_isolated_unitOutsideDefect
+#print axioms Gtz.posKernelZMatrix_scaled_energy_eq_fin_four
+#print axioms Gtz.kernel_ratio_eq_of_offDiag_neg_of_pos_kernel_fin_four
+#print axioms Gtz.kernel_eq_smul_of_no_isolated_no_twoCut_fin_four
+#print axioms Gtz.fourKernelDisconnected_of_not_kernel_smul
+#print axioms Gtz.unitOutsideDefect_mulVec_representation
+#print axioms Gtz.unitOutsideDefect_disconnected
+#print axioms Gtz.unitOutsideDefect_parallel_or_twoCut

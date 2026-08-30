@@ -4473,3 +4473,52 @@ therefore forces either an isolated row (now killed by primitivity) or one of
 the three explicit `2+2` zero cuts.  Then combine the two outside defects and
 Parseval on that sole cut residual.  The enemy/circuit branches, global pair
 target, and final theorem remain open.
+
+## 2026-08-30 (seventy-fifth entry): equality is an explicit `2+2` cut
+
+`Gtz/Wave/FourBlockEqualityPartition.lean`, full
+`lake build Gtz Gtz.Audit` green at 10,512 jobs.  All seven new pins show
+exactly `[propext, Classical.choice, Quot.sound]`.
+
+- [K] `posKernelZMatrix_scaled_energy_eq_fin_four` exports the six-square
+  identity previously buried inside the PSD proof.  It is an exact equality
+  for every symmetric `4x4` matrix with a kernel vector; no sign hypothesis is
+  needed.
+- [K] `kernel_ratio_eq_of_offDiag_neg_of_pos_kernel_fin_four`: on each strict
+  negative edge of a Z-matrix, any two kernel vectors have equal normalized
+  coordinates `probe_i/kernel_i = probe_j/kernel_j`.
+- [K] `finFour_value_constant_of_no_isolated_no_twoCut` is the complete
+  four-vertex graph fact.  If every vertex has an edge and every `2+2` cut is
+  crossed, every edge-flat scalar function is constant.
+- [K] `kernel_eq_smul_of_no_isolated_no_twoCut_fin_four` combines those two
+  statements: absent an isolated row and a `2+2` zero cut, the kernel is one
+  line.
+- [K] `fourKernelDisconnected_of_not_kernel_smul`: contrapositively, a second
+  kernel direction forces either an isolated row or one of the three explicit
+  `2+2` zero cuts.
+- [K] `unitOutsideDefect_mulVec_representation`: a coefficient representation
+  of the unit outside vector is that second kernel direction directly; no PSD
+  square-root argument is needed.
+- [K] `unitOutsideDefect_disconnected` and
+  `unitOutsideDefect_parallel_or_twoCut`: the actual selector equality graph
+  therefore contains an atom parallel to the outside vector, or lies on one
+  of exactly three named `2+2` cuts.  On a primitive design only the cuts
+  survive.
+
+This is a strict reduction, not a reformulation: the previous equality shell
+allowed an arbitrary subset of six zero exchange scalars; it now has only
+three finite partition patterns.  The old three-type, active-count and
+shared-private lanes were re-audited against the current tree.  Their wiring
+has improved (the corner chain and capped compactness transcription are
+landed), but their live hypotheses remain broad.  The present four-fan lane is
+the unique one beginning with the unconditional `1/25` pair and removing a
+literal branch of every primitive tie's enemy/circuit/fan trichotomy.
+
+Next action: interpret a `2+2` cut geometrically.  Orthogonally project the
+four block atoms away from the unit outside vector.  Cross-cut defect zeros
+are exactly cross-group orthogonality; unless one projected atom vanishes
+(already a parallel pair), the outside vector lies simultaneously in the two
+pair planes.  Then compare the partitions selected by the TWO outside atoms:
+the same partition should force the outside pair parallel, leaving only the
+finite distinct-partition residual.  The enemy/circuit branches, global pair
+target, and final theorem remain open.
