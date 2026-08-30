@@ -5836,3 +5836,40 @@ minimum-weight caps with the Euclidean wedge bridge and the semantic twin
 radius, so vanishing circuit-plane mass either produces an explicit atom
 merge/collapse or a strict triple.  The independent-enemy branch and the
 global pair family remain open; `GtzWeighted 6 3` is not yet proved.
+
+## 2026-08-30 (ninety-seventh entry): the Klein-symmetric family is a kernel design with eight exact orbit criteria
+
+- [K] `Gtz/Wave/SymmetricCollapseFamily.lean`, gate green at 10,535 jobs,
+  eleven pins, all `[propext, Classical.choice, Quot.sound]`.
+- `posDef_fin_three_iff`: a symmetric real `3 x 3` matrix is positive
+  definite iff its three leading principal minors are positive, in both
+  directions.  The backward direction is the exact LDL identity
+  `a m2 Q = m2 (ax+by+cz)^2 + (m2 y + (ae-bc) z)^2 + a det z^2`.
+- `SymmetricCollapseData`: eight real fields (`bp bq wq wn ap an ta tb`),
+  three positive weights and three diagonal Parseval equations.  `design` is
+  a genuine `WeightedDesign 6 3`; `isParseval` is proved entry by entry.
+- The Klein group has eight orbits on the twenty triples.  The eight gaps are
+  explicit polynomial matrices `gapWGB, gapWGA, gapBFW, gapBFA, gapWBA, gapWBE,
+  gapWAE, gapBAE`, and `subsetSum_*` identifies each with
+  `subsetSum d.design C - 1` at a representative `C`.
+- Six determinants factor as one scalar times one `2 x 2` determinant
+  (`det_gapWGB` and the other block orbits).  The two corner determinants are
+  the polynomials `detWBA` and `detWBE`, mirror images in the one odd term
+  `2 an ap bp bq wn wq`.
+- Eight criteria `gap*_posDef_iff`, each three polynomial inequalities.  For
+  example `{w,g,b}` is strict iff `1 < bp^2`,
+  `0 < (bp^2-1)(2wq^2+bq^2-1) - bp^2 bq^2` and `1 < 2 wn^2`.
+- `not_isTie_of_orbitStrict`: a strict orbit excludes a tie of the design.
+  `SymmetricCollapseLocalKill bound` is the named local target (every member
+  with `ta, tb <= bound` has a strict orbit), with its corollary
+  `not_isTie_of_symmetricCollapseLocalKill`.
+
+The fourth-order law of entry eighty-nine is now a statement about eight
+explicit polynomial systems in eight real unknowns with three equations.  The
+local kill is the Prop `SymmetricCollapseLocalKill`, stated and not proved.
+
+Next action: the multi-scale proof of `SymmetricCollapseLocalKill` at some
+explicit bound, by the hierarchy of entry eighty-nine (two syzygies, then the
+order-`tau^2` linear program of value `64/3`), with the remainders bounded in
+the eight polynomial criteria.  The global pair family, interior branch B and
+`GtzWeighted 6 3` remain open.
