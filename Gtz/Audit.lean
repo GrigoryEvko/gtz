@@ -1363,6 +1363,7 @@ import Gtz.Wave.FiveThreeLivenessDiagonalRefutation
 import Gtz.Wave.FiveThreeDeadRowCommSquare
 import Gtz.Wave.RankTwoTieClassChartLaws
 import Gtz.Wave.RankTwoClassTotalGapReading
+import Gtz.Wave.FiveThreeSharpTotalGapClass
 import Gtz.Wave.InvariantBudgets
 import Gtz.Wave.KTwoCapSum
 import Gtz.Wave.BracketContractionTax
@@ -45018,3 +45019,7 @@ and the primitive tie package. -/
 #print axioms Gtz.selectionClassLinearSystem_cramer
 #print axioms Gtz.selectionClassTotalGap_reading_system
 #print axioms Gtz.selectionClassTotalGap_inverse_readings
+
+-- The actual sharp total gap is the canonical class gap
+#print axioms Gtz.totalGap_eq_selectionClassTotalGap_of_twoTwoOne
+#print axioms Gtz.isUnit_det_selectionClassTotalGap_of_twoTwoOne

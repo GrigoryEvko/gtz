@@ -7234,3 +7234,26 @@ The remaining calculation is finite substitution: use
 `totalGapHat_apply` with these six readings to write the primal sharp chart,
 form its eight kernel projectors, and eliminate the diagonal system on each
 dead face.  Every denominator and every sign source is now named.
+
+## 2026-08-30 (one-hundred-twenty-sixth entry): the actual sharp gap is the canonical class gap
+
+- [K] `Gtz/Wave/FiveThreeSharpTotalGapClass.lean`, full gate green at
+  10,559 jobs; both new pins have exactly
+  `[propext, Classical.choice, Quot.sound]`.
+- `totalGap_eq_selectionClassTotalGap_of_twoTwoOne` proves that after the
+  canonical `(1,2,2)` relabeling the actual rank-two sharp design has
+
+      totalGap = A(alpha) + 2 A(beta) + 2 A(gamma) - I.
+
+  The proof uses only the landed equality of atom matrices within the two
+  doubleton tie classes and permutation invariance of the five-label sum.
+- `isUnit_det_selectionClassTotalGap_of_twoTwoOne` transports the existing
+  positive-definite total-gap unit theorem to this canonical matrix.
+
+**THE ABSTRACT-TO-ACTUAL GAP IS CLOSED.**  The six Cramer readings from entry
+125 now apply directly to the sharp design used by `totalGapHat_apply`; no
+coordinate-model equality remains to be assumed.  The next exact target is a
+division-free `FiveThreeSharpHatClassReadings` module: expose the diagonal and
+squared off-diagonal entries of `totalGapHat` at the three class
+representatives, clear the canonical determinant, and eliminate orientation
+signs before assembling the four dead-row commutator identities.

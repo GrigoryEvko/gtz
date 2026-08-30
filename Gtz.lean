@@ -7865,6 +7865,9 @@ import Gtz.Wave.RankTwoTieClassChartLaws
 -- The 3x3 class-level Cramer system for all six total-gap inverse readings;
 -- this replaces the symbolic five-label inverse in the sharp transport.
 import Gtz.Wave.RankTwoClassTotalGapReading
+-- The actual sharp design's total gap is exactly the canonical one-plus-two-
+-- plus-two class gap, so the Cramer readings apply without a model.
+import Gtz.Wave.FiveThreeSharpTotalGapClass
 -- The circuit slice of the Klein-symmetric family: the exact `K4` incidence of the
 -- three-branch atlas, its chart relation, and its tie-freeness at light weights.
 import Gtz.Wave.SymmetricCollapseCircuitSlice
