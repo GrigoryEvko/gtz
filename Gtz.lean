@@ -7969,6 +7969,9 @@ import Gtz.Wave.BalancedSplitGermExclusion
 -- Every primitive five-three tie carries a strict stationary multiplier for
 -- which every live split profile escapes every chart tangent on one sign.
 import Gtz.Wave.FiveThreeBalancedSplitSlope
+-- Positive rescaled secants of projector/simplex chart points converge only
+-- to genuine Grassmannian/simplex tangent directions.
+import Gtz.Wave.ChartSecantTangent
 -- Local planar equality rigidity: silence against a tight cluster triangle
 -- plus nonpositive product-conic defect forces an existing cluster atom.
 import Gtz.Planar.SilentVertexRigidity
