@@ -7951,6 +7951,9 @@ import Gtz.Wave.FiveThreeProductEndpointBridge
 -- Exact collapse of the product quadratic from eight raw null rows to three
 -- class-moment blocks, with the design-to-canonical reading dictionary.
 import Gtz.Wave.FiveThreeProductCostExpansion
+-- The explicit raw product point lifted back to a strict unit-row stationary
+-- multiplier, with its physical cost identified exactly.
+import Gtz.Wave.FiveThreeProductStationary
 -- The circuit slice of the Klein-symmetric family: the exact `K4` incidence of the
 -- three-branch atlas, its chart relation, and its tie-freeness at light weights.
 import Gtz.Wave.SymmetricCollapseCircuitSlice

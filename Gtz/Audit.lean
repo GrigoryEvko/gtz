@@ -1395,6 +1395,7 @@ import Gtz.Wave.FiveThreeCheckerboardEndpointData
 import Gtz.Wave.FiveThreeExplicitEndpointWeights
 import Gtz.Wave.FiveThreeProductEndpointBridge
 import Gtz.Wave.FiveThreeProductCostExpansion
+import Gtz.Wave.FiveThreeProductStationary
 import Gtz.Wave.InvariantBudgets
 import Gtz.Wave.KTwoCapSum
 import Gtz.Wave.BracketContractionTax
@@ -45330,3 +45331,12 @@ and the primitive tie package. -/
 #print axioms Gtz.fiveThreeCanonicalProductQuadratic_eq_blockForm
 #print axioms Gtz.FiveThreeOrientedCheckerboardData.rawRow_dot_scaledAtomRows_eq_canonical
 #print axioms Gtz.FiveThreeOrientedCheckerboardData.rawProductForm_eq_canonicalBlockForm
+
+-- The explicit product point as actual strict stationary data
+#print axioms Gtz.chartMultiplierAssembly_convex
+#print axioms Gtz.FiveThreeOrientedCheckerboardData.exists_rawProductMultiplier_convex_endpoints
+#print axioms Gtz.FiveThreeOrientedCheckerboardData.exists_unitProductMultiplier_convex_endpoints
+#print axioms Gtz.FiveThreeOrientedCheckerboardData.rawProductAssembly_diagonal
+#print axioms Gtz.FiveThreeOrientedCheckerboardData.rawProductAssembly_commutes
+#print axioms Gtz.FiveThreeOrientedCheckerboardData.stationary_unitProductMultiplier
+#print axioms Gtz.FiveThreeOrientedCheckerboardData.physicalCost_unitProductMultiplier_eq_rawProductForm
