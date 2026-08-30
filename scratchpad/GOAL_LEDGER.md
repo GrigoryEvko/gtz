@@ -6194,6 +6194,61 @@ outside atoms, or build the `K4` normalization bridge.  The global pair family
 and independent-enemy coexistence remain open; `GtzWeighted 6 3` is not yet
 proved.
 
+## 2026-08-30 (one-hundred-fifth entry): the positive graph is fully consumed into three branches
+
+- [K] Further strengthening of
+  `Gtz/Wave/PositivePairCircuitIncidence.lean`, full gate green at 10,540
+  jobs, all new pins exactly `[propext, Classical.choice, Quot.sound]`.
+- `outside_orthogonal_pair_of_threeDominators_of_fourBlock_not_posDef` now
+  exports the full equality `leverageOf(g_outside)=1`, not only the two
+  orthogonalities.  The nonzero kernel reading makes the equality immediate
+  from `probe = (g_outside.probe) g_outside`.
+- `posDef_fourBlock_of_threeDominators_of_primitiveTie`: the leverage-one
+  equality contradicts the all-heavy theorem.  Therefore, at a primitive
+  tie, EVERY four-block with three dominating erase-one triples is positive
+  definite.  No second four-block is needed.
+- `exists_aboveShell_of_negativeTriangle_threeDominators_of_primitiveTie`
+  combines this strict four-block fact with the exact weighted partial-shell
+  balance.
+- `exists_partialShellEscape_of_twoCircuitFans` consumes all four
+  exact-one-cross orientations of the bowtie.  The crossing circuit supplies
+  the negative missing triangle and the two fan laws supply the other three
+  dominating removals, so the two-fan branch always produces an explicit
+  partial-shell above-one witness.
+- The dependent-positive-triangle producer now retains its negative missing
+  determinant, so the two sources have the same output.
+- **GLOBAL THREE-BRANCH THEOREM:**
+  `primitiveTie_enemy_or_partialShell_or_kFourIncidence` proves that every
+  primitive tie yields:
+
+  1. an independent enemy through a positive pair; OR
+  2. a negative triangle in a positive-definite four-block, with one of the
+     two complementary atoms strictly above the inverse shell; OR
+  3. the exact `K4` circuit incidence with its three circuit fans.
+
+  Thus the positive graph, matching, bowtie, and dependent-triangle cases are
+  entirely consumed; only these three geometries remain.
+- [H] **CLOSED ONE-OUTSIDE DOOR.**  Even adding the actual weak fan exchange
+  does not make a free selector true.  Use the same planar trine block as
+  entry 99, the heavy block atom `v=(0,0,2)`, and
+
+      z = (sqrt(3)/2, -1/2, sqrt(6)).
+
+  The total block gap is `diag(1/2,1/2,3)`, `|z|^2=7`, and the exchange
+  removing the third trine atom and `v` is PSD singular (in the adapted basis
+  it is `0 directSum [[2,sqrt(6)],[sqrt(6),3]]`).  The other five exchange
+  determinants are exactly `-5/4,-2,-9/4,-2,-9/4`.  Hence one outside atom,
+  even with the prescribed weak exchange, cannot kill the partial shell.
+  The remaining proof must consume BOTH outside atoms and their weighted
+  Parseval balance.  This exact witness is hand-derived and not yet a kernel
+  fixture, so it is graded `[H]`.
+
+Next action: derive the joint two-outside identity/inequality for the partial
+shell; single-outside exchange selection is closed.  In parallel, the `K4`
+branch still needs semantic normalization into the exact twin or symmetric
+small tube.  The independent-enemy coexistence and global pair family remain
+open; `GtzWeighted 6 3` is not yet proved.
+
 ## 2026-08-30 (ninety-seventh entry): the Klein-symmetric family is a kernel design with eight exact orbit criteria
 
 - [K] `Gtz/Wave/SymmetricCollapseFamily.lean`, gate green at 10,535 jobs,
