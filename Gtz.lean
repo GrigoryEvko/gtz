@@ -7713,3 +7713,6 @@ import Gtz.Wave.FourBlockOutsideReadingDichotomy
 -- Exact scalar determinant and positivity criterion for a heavy outside atom
 -- exchanging against two unit-shell block vectors.
 import Gtz.Wave.HeavyOutsideExchangeDeterminant
+-- A positive-kernel Z-matrix on four labels is PSD; applied to an oriented
+-- four-vector dependency this forces one heavy-outside exchange scalar positive.
+import Gtz.Wave.PositiveKernelZMatrixFour

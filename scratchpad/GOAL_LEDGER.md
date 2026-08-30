@@ -4221,3 +4221,57 @@ kernel of the `3x4` unit Gram matrix.  Boundary equality must be kept: the
 measured infimum occurs at `y.y -> 1` or `y` parallel to one block vector.
 Once this selector lands, the strict seesaw branch is impossible at a
 primitive tie and only `q_x=q_y=1` remains.  The global theorem is still open.
+
+## 2026-08-30 (seventieth entry): the oriented heavy-outside selector is kernel
+
+`Gtz/Wave/PositiveKernelZMatrixFour.lean`, full
+`lake build Gtz Gtz.Audit` green at 10,508 jobs.  Both pins show exactly
+`[propext, Classical.choice, Quot.sound]`.
+
+- [K] `posSemidef_fin_four_of_offDiag_nonpos_of_pos_kernel`: a symmetric
+  `4x4` matrix with nonpositive off-diagonal entries and a strictly positive
+  null vector is PSD.  The proof is the explicit six-square identity
+
+      (prod_i a_i) x^T Q x
+        = sum_{i<j} (-Q_ij) (prod_{k notin {i,j}} a_k)
+            (a_j x_i - a_i x_j)^2.
+
+  No spectral theorem, graph library or division is used.
+- [K] `exists_heavyOutside_scalar_pos_of_oriented_four`: let four spanning
+  vectors carry a strictly positive dependency and have all six pairings
+  negative.  If `z.z>1/2`, then some pair satisfies
+
+      0 < (u_i.u_j) (2 (u_i.z)(u_j.z) - u_i.u_j).
+
+  The proof is a true six-way maximum.  If every scalar were nonpositive, the
+  matrix `atomGram u - 2 read(z) read(z)^T` would be a positive-kernel
+  Z-matrix and hence PSD.  Reading it at any coefficient representation of
+  `z` gives `z.z - 2(z.z)^2 >= 0`, contradicting `z.z>1/2`.
+
+This theorem is exactly the normalized `q_y>1` jaw: putting
+`z=y/sqrt(1+q_y)` converts `q_y>1` to `z.z>1/2`, and the scalar differs from
+the landed exchange determinant only by the positive factor `1+q_y`.
+
+Orientation evidence [M]: in 100,000 random four-unit frames with
+`sum uu^T-I>0`, switching each vector by the sign of the unique dependency
+makes all six pairings strictly negative; no exception appeared.  The hand
+mechanism is exact: the Gram shift is hollow, each `3x3` principal determinant
+is negative, so every triangle edge product is negative; a signed `K4` whose
+four triangle products are negative is antibalanced.  The switched Gram is PSD
+and singular with all off-diagonals negative, so its null vector has one strict
+sign.
+
+Next action: mechanize that orientation producer for the actual inverse-
+normalized four-block.  The shortest route is:
+
+1. prove `I-R>0` from `R>0` and `tr R=1`;
+2. use the four erase-one tight triples to show every `3x3` principal hollow
+   Gram determinant is negative;
+3. switch relative to label `0` (scale the other vectors by the negative
+   `0i` pairings), making all six pairings negative without a sign function;
+4. obtain the strictly positive dependency of the switched PSD rank-three Gram;
+5. feed the result to `exists_heavyOutside_scalar_pos_of_oriented_four` and
+   `posDef_one_add_atomMatrix_sub_two_unit_iff_scalar_pos`.
+
+That composition will rule out `q_x<1<q_y` at a primitive tie and leave only
+the equality shell `q_x=q_y=1`.  The global theorem remains open.

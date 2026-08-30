@@ -1771,6 +1771,7 @@ import Gtz.Wave.PrimitiveFourFanSharpClique
 import Gtz.Wave.FourTotalBlockInverseBalance
 import Gtz.Wave.FourBlockOutsideReadingDichotomy
 import Gtz.Wave.HeavyOutsideExchangeDeterminant
+import Gtz.Wave.PositiveKernelZMatrixFour
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -44505,3 +44506,8 @@ and the primitive tie package. -/
 #print axioms Gtz.posDef_one_add_atomMatrix_sub_one_unit
 #print axioms Gtz.posDef_one_add_atomMatrix_sub_two_unit_iff_det_pos
 #print axioms Gtz.posDef_one_add_atomMatrix_sub_two_unit_iff_scalar_pos
+
+-- Gtz/Wave/PositiveKernelZMatrixFour.lean: explicit six-square Laplacian
+-- certificate and the oriented four-vector heavy-outside selector.
+#print axioms Gtz.posSemidef_fin_four_of_offDiag_nonpos_of_pos_kernel
+#print axioms Gtz.exists_heavyOutside_scalar_pos_of_oriented_four
