@@ -7972,6 +7972,9 @@ import Gtz.Wave.FiveThreeBalancedSplitSlope
 -- Positive rescaled secants of projector/simplex chart points converge only
 -- to genuine Grassmannian/simplex tangent directions.
 import Gtz.Wave.ChartSecantTangent
+-- A collapsing nonparallel pair has, after orthogonal centering and
+-- subselection, a positive vanishing scale and a live unit split velocity.
+import Gtz.Wave.CenteredSplitExtraction
 -- Local planar equality rigidity: silence against a tight cluster triangle
 -- plus nonpositive product-conic defect forces an existing cluster atom.
 import Gtz.Planar.SilentVertexRigidity

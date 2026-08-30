@@ -1402,6 +1402,7 @@ import Gtz.Wave.FiveThreeSplitGermExclusion
 import Gtz.Wave.BalancedSplitGermExclusion
 import Gtz.Wave.FiveThreeBalancedSplitSlope
 import Gtz.Wave.ChartSecantTangent
+import Gtz.Wave.CenteredSplitExtraction
 import Gtz.Planar.SilentVertexRigidity
 import Gtz.Planar.SilentAtomRigidity
 import Gtz.Wave.InvariantBudgets
@@ -45381,6 +45382,13 @@ and the primitive tie package. -/
 #print axioms Gtz.complProjection_mul_secant_mul_complProjection
 #print axioms Gtz.isChartTangent_of_projector_simplex_secants
 #print axioms Gtz.isChartTangent_of_design_secants
+#print axioms Gtz.dot_centeredSplitVector_eq_zero
+#print axioms Gtz.centeredSplitScale_pos
+#print axioms Gtz.centeredSplitVector_eq_scale_smul_direction
+#print axioms Gtz.centeredSplitVector_mergedAtom_sub_ne_zero
+#print axioms Gtz.Tendsto.dotProduct_finThree
+#print axioms Gtz.tendsto_centeredSplitVector_zero
+#print axioms Gtz.exists_centeredSplitDirection_subseq
 
 -- One-point equality rigidity on the planar product conic
 #print axioms Gtz.silent_heavy_nonposDefect_is_cluster
