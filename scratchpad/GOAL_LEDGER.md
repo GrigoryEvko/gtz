@@ -6978,3 +6978,40 @@ tight projectors complementary to the four cross-class sharp pairs.  Once
 that identity is landed, its alternating coefficients generate the whole
 transportation segment; positivity of the actual row/column marginals gives
 the required interior multiplier.
+
+## 2026-08-30 (one-hundred-nineteenth entry): the pure cross block is exactly the strict checkerboard relation
+
+- [K] `Gtz/Wave/FiveThreeCrossBlockProjectorRelation.lean`, full gate green at
+  10,552 jobs; all five public pins have exactly
+  `[propext, Classical.choice, Quot.sound]`.
+- `eq_zero_of_twoByTwo_kernel_of_det_pos` isolates the algebraic engine: a
+  symmetric two-by-two system with positive determinant has trivial kernel.
+  The two square-balance helpers turn zero diagonal entries into strict sign
+  information without a positivity hypothesis on the coefficients.
+- `exists_strict_checkerboard_fourProjector_relation` closes the exact residual
+  of entry 118.  For tight vectors on `013,014,023,024`, a nonzero symmetric
+  pure cross-block form satisfying `P A = A` is
+
+      A = d013 uu^T + d014 vv^T + d023 ww^T + d024 zz^T,
+
+  and the coefficients obey
+
+      d013 + d014 + d023 + d024 = 0,
+      d013*d014 < 0,  d013*d023 < 0,  d013*d024 > 0.
+
+  The proof first matches the four unique cross entries.  The four strict
+  shared-pair chart minors kill every unmatched shared/diagonal entry, and the
+  zero diagonals force the checkerboard signs.  No design, tie, compactness or
+  numerical hypothesis occurs.
+- [M] `five_three_crossblock_relation_probe.py`: 521 continued primitive
+  `(5,3)` ties (seeds 17 and 29) passed the full `5 x 5` reconstruction and
+  checkerboard test; worst Float64 identity residual `2.43e-12`.  This was the
+  falsification gate, not an input to the proof.
+
+**THE QUADRIC-SPAN QUESTION IS CLOSED.**  The remaining positive-balance
+residual is semantic/convex: extract the four tight rows from the canonical
+active blocks of every primitive `(5,3)` tie, then show one balanced point's
+fixed four coefficients and the checkerboard transportation marginals place
+the affine line through the STRICT interior of the eight-coordinate simplex.
+Next action: land the canonical tight-row consumer; then measure/prove the
+fixed-coefficient positivity rather than guessing a product multiplier.

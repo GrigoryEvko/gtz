@@ -1356,6 +1356,7 @@ import Gtz.Wave.WeightedSplitCentering
 import Gtz.Wave.FiveThreeTieChartStationarity
 import Gtz.Wave.FiveAtomQuadricChartDirection
 import Gtz.Wave.FiveThreeQuadricPolarSupport
+import Gtz.Wave.FiveThreeCrossBlockProjectorRelation
 import Gtz.Wave.InvariantBudgets
 import Gtz.Wave.KTwoCapSum
 import Gtz.Wave.BracketContractionTax
@@ -44968,3 +44969,10 @@ and the primitive tie package. -/
 #print axioms Gtz.leverage_product_le_cap_sq_mul_crossNormSq
 #print axioms Gtz.kFourIncidence_mixedPairMinors_nonneg
 #print axioms Gtz.kFourIncidence_mixedPairMinor_nonneg_of_mem
+
+-- The exact checkerboard relation behind the five-three transportation line
+#print axioms Gtz.eq_zero_of_twoByTwo_kernel_of_det_pos
+#print axioms Gtz.coeff_mul_coeff_neg_of_square_balance
+#print axioms Gtz.first_coeff_ne_zero_of_second_of_square_balance
+#print axioms Gtz.second_coeff_ne_zero_of_first_of_square_balance
+#print axioms Gtz.exists_strict_checkerboard_fourProjector_relation

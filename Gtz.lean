@@ -7844,6 +7844,9 @@ import Gtz.Wave.FiveAtomQuadricChartDirection
 -- Polar vanishing on the two dependent planes, making the canonical
 -- five-three chart direction a nonzero pure 2x2 cross block.
 import Gtz.Wave.FiveThreeQuadricPolarSupport
+-- A nonzero pure 2x2 chart cross block is exactly the strict checkerboard
+-- relation among the four shared active tight projectors.
+import Gtz.Wave.FiveThreeCrossBlockProjectorRelation
 -- The circuit slice of the Klein-symmetric family: the exact `K4` incidence of the
 -- three-branch atlas, its chart relation, and its tie-freeness at light weights.
 import Gtz.Wave.SymmetricCollapseCircuitSlice
