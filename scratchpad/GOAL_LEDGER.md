@@ -7521,3 +7521,37 @@ Next: define the eight unnormalized row-square norms, convert the balanced
 unit multipliers `mu_T` to `nu_T = mu_T / norm_T^2`, and rewrite the five
 constant-diagonal equations as the exact linear system used by the symbolic
 elimination.  Then a dead moving row gives the commutator square of entry 130.
+
+## 2026-08-30 (one-hundred-thirty-fourth entry): normalization is removed from the entire assembly
+
+- [K] `Gtz/Wave/FiveThreeExplicitTightNorms.lean` and
+  `Gtz/Wave/FiveThreeMultiplierRescaling.lean`, full gate green at 10,568
+  jobs; all eleven new pins have exactly
+  `[propext, Classical.choice, Quot.sound]`.
+- `selectionRawTightRow_dot_self` proves the exact sign-free norm law
+
+      raw(z) dot raw(z) = sum_i z_i^2 / (1-t_i).
+
+- `selectionRawTightRow_apply_sq` gives every raw coordinate square, and
+  `selectionExplicitTightRow_apply_sq` gives every normalized coordinate
+  square by dividing by that norm.  `selectionRawTightNormSq_pos` licenses all
+  divisions from one explicit nonzero slot.
+- `smul_atomMatrix_normalizedDirection_eq` proves for every nonzero row
+
+      mu * A(normalize q) = (mu/(q dot q)) * A(q).
+
+- `chartMultiplierAssembly_normalized_eq_rescaled_raw` sums this identity:
+  with `nu_T = mu_T/(q_T dot q_T)`, the normalized and raw assemblies are the
+  SAME MATRIX.  `rescaledTightMultiplier_nonneg` and
+  `rescaledTightMultiplier_eq_zero_iff` preserve the sign/zero support.
+- `rawAssembly_diagonal_of_normalized` and
+  `rawAssembly_commutes_of_normalized` transport the two stationarity halves
+  verbatim.
+
+**THE NORMALIZATION DEBT IS CLOSED.**  The remaining semantic work is finite
+reindexing: prove that the primitive tie's active family is exactly the eight
+mapped triples, choose `FiveThreeExplicitTightRowsData` as the strong
+stationarity selection, restrict the balanced multiplier to `Fin 8`, and use
+the assembly identity above.  After that, the five diagonal equations are
+literally sums of the polynomial raw row squares from entry 131; no square
+root or norm remains in the elimination.

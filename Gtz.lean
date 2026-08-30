@@ -7889,6 +7889,10 @@ import Gtz.Wave.FiveThreeClassNullSemantic
 -- Support, nonvanishing, co-root descaling, normalization, and the existence
 -- bundle of all eight explicit primal chart-tight rows.
 import Gtz.Wave.FiveThreeExplicitTightRows
+-- Exact raw-row norms and unit coordinate squares, followed by assembly-level
+-- removal of normalization through multiplier rescaling.
+import Gtz.Wave.FiveThreeExplicitTightNorms
+import Gtz.Wave.FiveThreeMultiplierRescaling
 -- The circuit slice of the Klein-symmetric family: the exact `K4` incidence of the
 -- three-branch atlas, its chart relation, and its tie-freeness at light weights.
 import Gtz.Wave.SymmetricCollapseCircuitSlice

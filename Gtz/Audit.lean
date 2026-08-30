@@ -1371,6 +1371,8 @@ import Gtz.Wave.FiveThreeSharpGapFactorization
 import Gtz.Wave.FiveThreeClassNullRows
 import Gtz.Wave.FiveThreeClassNullSemantic
 import Gtz.Wave.FiveThreeExplicitTightRows
+import Gtz.Wave.FiveThreeExplicitTightNorms
+import Gtz.Wave.FiveThreeMultiplierRescaling
 import Gtz.Wave.InvariantBudgets
 import Gtz.Wave.KTwoCapSum
 import Gtz.Wave.BracketContractionTax
@@ -45082,3 +45084,16 @@ and the primitive tie package. -/
 #print axioms Gtz.chartStationaryGap_coRootDescale_localKernel_of_sharp
 #print axioms Gtz.isChartTightDirection_of_explicitSharpNull
 #print axioms Gtz.exists_fiveThreeExplicitTightRowsData
+
+-- Exact norms and normalization-free multiplier assemblies
+#print axioms Gtz.normalizedDirection_apply_sq
+#print axioms Gtz.selectionRawTightRow_dot_self
+#print axioms Gtz.selectionRawTightRow_apply_sq
+#print axioms Gtz.selectionRawTightNormSq_pos
+#print axioms Gtz.selectionExplicitTightRow_apply_sq
+#print axioms Gtz.smul_atomMatrix_normalizedDirection_eq
+#print axioms Gtz.chartMultiplierAssembly_normalized_eq_rescaled_raw
+#print axioms Gtz.rescaledTightMultiplier_nonneg
+#print axioms Gtz.rescaledTightMultiplier_eq_zero_iff
+#print axioms Gtz.rawAssembly_diagonal_of_normalized
+#print axioms Gtz.rawAssembly_commutes_of_normalized
