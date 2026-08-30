@@ -7783,6 +7783,10 @@ import Gtz.Wave.PrimitiveTieEnemyCircuitAtlas
 -- completion weights removes both light alternatives and forces one fixed
 -- intrinsic Lorentz collar.
 import Gtz.Wave.CircuitThreeFanIntrinsicCollar
+-- Every positive pair has an enemy or one unique circuit three-fan; a
+-- positive triangle therefore collapses to a dependent triangle or the
+-- complementary `K4` circuit-incidence skeleton.
+import Gtz.Wave.PositivePairCircuitIncidence
 -- On the twin-symmetric singular slice, the three Parseval moment equations
 -- make the heavy-pair/ghost triple strict at every finite spike leverage.
 import Gtz.Wave.CollapseTwinPerturbation

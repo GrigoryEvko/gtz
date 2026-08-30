@@ -1793,6 +1793,7 @@ import Gtz.Wave.CircuitThreeFanHeavyCompletionCollar
 import Gtz.Wave.CircuitThreeFanExcludedLabelBridge
 import Gtz.Wave.PrimitiveTieEnemyCircuitAtlas
 import Gtz.Wave.CircuitThreeFanIntrinsicCollar
+import Gtz.Wave.PositivePairCircuitIncidence
 import Gtz.Wave.CollapseTwinPerturbation
 import Gtz.Wave.CollapseTwinRobustness
 import Gtz.Wave.CollapseTwinAtomDrift
@@ -44708,6 +44709,17 @@ and the primitive tie package. -/
 #print axioms Gtz.exists_twoCompletions_intrinsic_asymmetricLorentzCollar
 #print axioms Gtz.exists_twoCompletions_intrinsic_lorentz_and_euclideanCollar
 #print axioms Gtz.exists_oneTwentyFivePair_enemy_or_intrinsicCircuitAtlas
+
+-- Gtz/Wave/PositivePairCircuitIncidence.lean: arbitrary positive pairs and
+-- the exact complementary `K4` incidence forced by a positive triangle.
+#print axioms Gtz.enemy_or_uniqueCircuit_threeFan_of_positivePair
+#print axioms Gtz.circuitCompletions_ne_of_shared_of_primitiveTie
+#print axioms Gtz.outside_orthogonal_pair_of_threeDominators_of_fourBlock_not_posDef
+#print axioms Gtz.posDef_fourBlock_or_posDef_fourBlock_of_two_threeDominators
+#print axioms Gtz.exists_aboveShell_of_dependentTriangle_threeFan_block
+#print axioms Gtz.exists_partialShellEscape_of_dependentPositiveTriangle
+#print axioms Gtz.positivePairTriangle_enemy_or_dependent_or_kFourIncidence
+#print axioms Gtz.positivePairTriangle_enemy_or_partialShell_or_kFourIncidence
 
 -- Gtz/Wave/CollapseTwinPerturbation.lean: exact finite-leverage kill of the
 -- twin-symmetric perturbation of the common singular point.

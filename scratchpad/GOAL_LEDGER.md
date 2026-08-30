@@ -5867,6 +5867,52 @@ is to splice these three cases to the exact singular/twin coordinates and the
 semantic atom-drift radius.  The independent-enemy branch and global pair
 family remain open; `GtzWeighted 6 3` is not yet proved.
 
+## 2026-08-30 (ninety-eighth entry): positive triangles reduce to enemy, partial shell, or exact K4 incidence
+
+- [K] `Gtz/Wave/PositivePairCircuitIncidence.lean`, full gate green at
+  10,536 jobs; all nine declarations have exactly
+  `[propext, Classical.choice, Quot.sound]`.
+- `enemy_or_uniqueCircuit_threeFan_of_positivePair`: at every positive pair
+  of a primitive tie, either an independent negative completion exists or
+  there is one unique dependent negative completion and all three other
+  completions are independent weak dominators.  This removes the quantitative
+  pair selection from the circuit microstructure.
+- `circuitCompletions_ne_of_shared_of_primitiveTie`: circuit completions on
+  two sides of an independent triangle cannot coincide; equality would put
+  four atoms in one plane.
+- `outside_orthogonal_pair_of_threeDominators_of_fourBlock_not_posDef`: if the
+  three erase-one triples through an outside atom dominate but the four-block
+  is singular, its kernel makes that outside atom orthogonal to the first two
+  block atoms.
+- `posDef_fourBlock_or_posDef_fourBlock_of_two_threeDominators`: consequently
+  two distinct such four-blocks cannot both be singular in a primitive
+  design.  Their two outside atoms would lie in the same one-dimensional
+  orthogonal complement and hence be parallel.  This lemma does not require a
+  tie.
+- `exists_aboveShell_of_dependentTriangle_threeFan_block` and
+  `exists_partialShellEscape_of_dependentPositiveTriangle`: a dependent
+  positive triangle whose three edges have the three-fan property produces a
+  positive-definite four-block with three tight erase-one removals, the
+  triangle as its negative fourth removal, and a complementary atom with
+  inverse-block reading strictly above one.
+- `positivePairTriangle_enemy_or_dependent_or_kFourIncidence`: a positive
+  triangle either has an independent enemy, is the dependent negative
+  triangle with all three outside fan triples, or is an independent weak
+  dominator whose three distinct circuit completions exhaust the complementary
+  labels.  The last alternative is the exact `K4` circuit incidence.
+- `positivePairTriangle_enemy_or_partialShell_or_kFourIncidence` consumes the
+  dependent horn.  The final positive-triangle frontier is exactly:
+  independent enemy, explicit partial-shell escape, or exact `K4` incidence.
+
+This corrects the external audit's graph wording: the unconditional graph
+theorem gives two disjoint positive edges or a positive triangle, not a
+perfect matching.  The positive-triangle horn is now the higher-potential one
+because both non-`K4` outputs are on-path witnesses.  Remaining combinatorial
+work: analyze the triangle-free two-edge circuit incidence.  Remaining
+analytic work: kill the partial-shell above-one witness or splice the exact
+`K4` incidence to the singular/twin neighborhood.  The global pair family and
+independent-enemy coexistence remain open; `GtzWeighted 6 3` is not yet proved.
+
 ## 2026-08-30 (ninety-seventh entry): the Klein-symmetric family is a kernel design with eight exact orbit criteria
 
 - [K] `Gtz/Wave/SymmetricCollapseFamily.lean`, gate green at 10,535 jobs,
