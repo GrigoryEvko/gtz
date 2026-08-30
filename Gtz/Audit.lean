@@ -1772,6 +1772,7 @@ import Gtz.Wave.FourTotalBlockInverseBalance
 import Gtz.Wave.FourBlockOutsideReadingDichotomy
 import Gtz.Wave.HeavyOutsideExchangeDeterminant
 import Gtz.Wave.PositiveKernelZMatrixFour
+import Gtz.Wave.FourBlockOrientation
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -44511,3 +44512,14 @@ and the primitive tie package. -/
 -- certificate and the oriented four-vector heavy-outside selector.
 #print axioms Gtz.posSemidef_fin_four_of_offDiag_nonpos_of_pos_kernel
 #print axioms Gtz.exists_heavyOutside_scalar_pos_of_oriented_four
+
+-- Gtz/Wave/FourBlockOrientation.lean: trace-one contraction, the canonical
+-- antibalanced orientation, its positive dependence, and the strict-seesaw
+-- kill for a tight positive four-block at a `(6,3)` tie.
+#print axioms Gtz.posDef_one_sub_of_posDef_trace_one_fin_three
+#print axioms Gtz.fourUnit_triangle_pairing_products_neg
+#print axioms Gtz.exists_pos_dependency_of_isPairwiseObtuse_fin_four
+#print axioms Gtz.exists_heavyOutside_exchangeScalar_pos_of_unit_totalGap_posDef
+#print axioms Gtz.exists_posDef_exchange_of_fourBlock_inverseShell
+#print axioms Gtz.fourBlock_outside_invReading_le_one_of_isTie
+#print axioms Gtz.two_compl_fourBlock_invReading_eq_one_of_isTie

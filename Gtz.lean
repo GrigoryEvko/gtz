@@ -7716,3 +7716,7 @@ import Gtz.Wave.HeavyOutsideExchangeDeterminant
 -- A positive-kernel Z-matrix on four labels is PSD; applied to an oriented
 -- four-vector dependency this forces one heavy-outside exchange scalar positive.
 import Gtz.Wave.PositiveKernelZMatrixFour
+-- A positive total four-block has a canonical all-negative orientation and
+-- positive dependency; the resulting exchange jaw kills the strict inverse
+-- seesaw at a tie and pins both outside readings to one.
+import Gtz.Wave.FourBlockOrientation

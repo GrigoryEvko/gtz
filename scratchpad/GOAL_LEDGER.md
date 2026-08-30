@@ -4275,3 +4275,55 @@ normalized four-block.  The shortest route is:
 
 That composition will rule out `q_x<1<q_y` at a primitive tie and leave only
 the equality shell `q_x=q_y=1`.  The global theorem remains open.
+
+## 2026-08-30 (seventy-first entry): the strict four-block seesaw is empty
+
+`Gtz/Wave/FourBlockOrientation.lean`, full
+`lake build Gtz Gtz.Audit` green at 10,509 jobs.  All seven pins show exactly
+`[propext, Classical.choice, Quot.sound]`.
+
+- [K] `posDef_one_sub_of_posDef_trace_one_fin_three` consumes the landed
+  rank-three trace complement: `R > 0` and `tr R = 1` imply `I-R > 0`.
+  `one_lt_inverseForm_of_posDef_trace_one_of_unit` combines this with inverse
+  Cauchy--Schwarz, so every unit vector obeys `1 < u^T R^-1 u`.
+- [K] `fourUnit_triangle_pairing_products_neg`: if four unit vectors have
+  `R = sum uu^T-I > 0`, every erase-one determinant is negative, hence each
+  of the four triangle pairing products is negative.  The explicit switch
+  `orientedFour` therefore makes all six pairings strictly negative.
+- [K] `exists_pos_dependency_of_isPairwiseObtuse_fin_four`: four pairwise
+  obtuse vectors in rank three have a strictly positive vanishing relation.
+  Gordan gives a nonnegative balance or a common negative probe; the probe
+  contradicts the sharp `4 <= 3` obtuse bound, and dotting the balance with a
+  zero-coefficient atom makes every coefficient strict.
+- [K] `exists_heavyOutside_exchangeScalar_pos_of_unit_totalGap_posDef` and
+  `exists_posDef_exchange_of_unit_totalGap_posDef_of_heavy`: for every
+  outside vector `y` with `y.y>1`, some one of the six pairs satisfies
+
+      (u_i.u_j) [2 (u_i.y)(u_j.y) - (1+y.y)(u_i.u_j)] > 0,
+
+  equivalently `I+yy^T-u_i u_i^T-u_j u_j^T > 0`.  This is a true six-way
+  maximum, not an average.
+- [K] `exists_posDef_exchange_of_fourBlock_inverseShell` pulls the selector
+  through an arbitrary congruence whitener.  If a positive four-block has all
+  four members on its inverse unit shell, every outside atom strictly above
+  the shell produces a strict two-for-one exchange in the original frame.
+- [K] `fourBlock_outside_invReading_le_one_of_isTie` enumerates the block,
+  identifies that exchange with a card-three subset, and contradicts the tie.
+  `two_compl_fourBlock_invReading_eq_one_of_isTie` combines the resulting two
+  upper bounds with the exact two-weight balance: both outside readings are
+  exactly one.
+
+Closed door, now as a theorem: the measured strict branch
+`q_x < 1 < q_y` cannot occur at a tight positive four-block of a `(6,3)` tie.
+The one-atom tetrahedral counterexample remains valid off the design coupling;
+the missing ingredient was the heavy partner selected through the whole
+four-vector circuit.
+
+Next action: classify the equality case `q_x=q_y=1`.  Revisit the proof of
+`exists_heavyOutside_scalar_pos_of_oriented_four` at outside energy exactly
+`1/2`: refusal of all six exchanges makes the Z-matrix defect PSD with zero
+quadratic energy.  Its zero-edge graph must disconnect; translate that
+disconnection back into a parallel pair (or a smaller named partition
+residual).  On the primitive four-fan path this is the only remaining branch.
+The enemy/circuit branches, the global pair target, and the final theorem
+remain open.
