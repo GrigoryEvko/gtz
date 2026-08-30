@@ -1388,6 +1388,7 @@ import Gtz.Wave.FiveThreeNormalProjectionWedge
 import Gtz.Wave.FiveThreeUniformActiveFloor
 import Gtz.Wave.FiveThreeChartDesignNullTransport
 import Gtz.Wave.FiveThreePhysicalNullMultiplier
+import Gtz.Wave.FiveThreePhysicalSlopeCost
 import Gtz.Wave.InvariantBudgets
 import Gtz.Wave.KTwoCapSum
 import Gtz.Wave.BracketContractionTax
@@ -45261,3 +45262,8 @@ and the primitive tie package. -/
 #print axioms Gtz.sum_chartMultiplier_mul_physicalNullLeverage_eq_one_fifth
 #print axioms Gtz.fiveThreePhysicalNullMultiplier_probability
 #print axioms Gtz.exists_fiveThreePhysicalNullMultiplier_probability
+
+-- The orientation-free physical cost and exact averaged-slope target
+#print axioms Gtz.physicalNullRayCost_eq_sq_unitReading
+#print axioms Gtz.fiveThreePhysicalSlopeAverage_eq_one_sub_cost
+#print axioms Gtz.fiveThreePhysicalSlopeAverage_pos_of_cost_lt_one

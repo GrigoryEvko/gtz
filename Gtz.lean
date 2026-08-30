@@ -7930,6 +7930,9 @@ import Gtz.Wave.FiveThreeChartDesignNullTransport
 -- The forced norm rescaling from chart multipliers to a strict probability
 -- distribution on the corresponding physical three-dimensional null rays.
 import Gtz.Wave.FiveThreePhysicalNullMultiplier
+-- Normalization-free physical null-ray costs and the exact equivalence between
+-- cost below one and a positive averaged erased-weight slope.
+import Gtz.Wave.FiveThreePhysicalSlopeCost
 -- The circuit slice of the Klein-symmetric family: the exact `K4` incidence of the
 -- three-branch atlas, its chart relation, and its tie-freeness at light weights.
 import Gtz.Wave.SymmetricCollapseCircuitSlice

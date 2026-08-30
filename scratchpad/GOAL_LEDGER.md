@@ -8089,3 +8089,57 @@ is below one.  Next: define this cost without a unit-choice as
 and maximize the resulting cost over the FULL finite-deflation strict-pair and
 mixed-cap feasible system.  A value at least one refutes the single-multiplier
 route; a strict supremum below one supplies the missing slope margin.
+
+## 2026-08-30 (one-hundred-forty-seventh entry): the averaged slope is one explicit physical cost below one
+
+- [K] `Gtz/Wave/FiveThreePhysicalSlopeCost.lean`, full gate green at
+  10,584 jobs; all three public pins have exactly
+  `[propext, Classical.choice, Quot.sound]`.
+- `physicalNullRayCost v uRaw := (v.uRaw)^2/|uRaw|^2` is independent of sign
+  and scale.  `physicalNullRayCost_eq_sq_unitReading` proves that whenever
+  `uRaw=c*u`, `c!=0`, and `|u|=1`, this quotient is exactly `(v.u)^2`.
+  Thus the cost uses the explicit chart-transported ray while denoting the
+  actual finite-deflation null reading.
+- `fiveThreePhysicalCost` weights the eight ray costs by the strict physical
+  probability `nu` of entry 146.  `fiveThreePhysicalSlopeAverage` weights the
+  eight slopes `1-cost_T`.  The exact dictionary is
+
+      fiveThreePhysicalSlopeAverage = 1 - fiveThreePhysicalCost,
+
+  and `fiveThreePhysicalSlopeAverage_pos_of_cost_lt_one` makes
+  `fiveThreePhysicalCost < 1` the literal remaining sign target.
+
+### Falsification of the cost target [M]
+
+New script `scratchpad/five_three_physical_cost_scan.py`.  At each classified
+tie, direction, and erased weight it enforces all five strict inserted/base
+pair radius floors and all ten mixed-triple radius caps.  At the maximal
+allowed radius it minimizes
+
+    5 r^2 sum_T mu_T (d.uRaw_T)^2
+
+over the FULL balanced multiplier polytope (`mu>=0`, mass one, diagonal
+`1/5`, and commutation).  This is a linear program at each geometric point.
+
+- 10,885 half-weight feasible direction/weight points: worst minimized cost
+  `0.9883705712`, no violation.
+- Targeted Nelder-Mead from the worst basins: cost
+  `0.999998895548563 < 1`, residual `2.32e-9`.  The approach to one had
+  `beta=0.9999995093`, one base weight `3.17e-8`, and erased weight
+  `1.64e-6`: exactly the two-light/zero-class compactification.
+- 6,155 lightest-atom feasible points (`t <= t'_min/(1+t'_min)`): worst cost
+  `0.9888885090`, again at a vanishing class (`T=0.00178085`).
+
+No counterexample was found.  The experiment REFUTES a uniform global slope
+margin as the right theorem shape: the supremum is numerically one on the
+zero-class/two-light boundary.  It supports strict pointwise cost below one on
+the open family and a separate boundary factorization/recursion theorem.
+
+**THE SIGN RESIDUAL IS NOW SCALAR AND CORRECTLY NORMALIZED.**  Next: expose the
+one-dimensional checkerboard interval of the balanced multiplier cone and
+prove that the minimum physical cost is the minimum of its two endpoint costs.
+Then prove both endpoint alternatives cannot be at least one under the strict
+pair floors and mixed caps.  On compact positive-class strata this should have
+a uniform margin; at the zero-class face the equality factor must be extracted
+and passed to the already-landed two-light recursion rather than bounded away
+from zero.
