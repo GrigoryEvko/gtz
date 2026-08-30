@@ -7927,6 +7927,9 @@ import Gtz.Wave.FiveThreeUniformActiveFloor
 -- Exact positive-diagonal Gram-kernel transport from each explicit chart row
 -- to the corresponding three-dimensional design null ray.
 import Gtz.Wave.FiveThreeChartDesignNullTransport
+-- The forced norm rescaling from chart multipliers to a strict probability
+-- distribution on the corresponding physical three-dimensional null rays.
+import Gtz.Wave.FiveThreePhysicalNullMultiplier
 -- The circuit slice of the Klein-symmetric family: the exact `K4` incidence of the
 -- three-branch atlas, its chart relation, and its tie-freeness at light weights.
 import Gtz.Wave.SymmetricCollapseCircuitSlice

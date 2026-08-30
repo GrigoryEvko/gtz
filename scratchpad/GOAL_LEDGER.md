@@ -8043,3 +8043,49 @@ falsify/prove strict positivity under the exact finite deflation caps and
 strict-pair conditions.  In parallel, the nearby-tie recentering must bound
 the eight perturbation Frobenius squares and transverse losses in the normal
 distance used by the wedge.
+
+## 2026-08-30 (one-hundred-forty-sixth entry): the correct physical-null multiplier is a strict probability
+
+- [K] `Gtz/Wave/FiveThreePhysicalNullMultiplier.lean`, full gate green at
+  10,583 jobs.  All seven pins have exactly
+  `[propext, Classical.choice, Quot.sound]`.
+- [K, exact negative control] The chart multiplier itself is NOT normalized on
+  physical unit nulls.  For the raw transported nulls `uRaw_T`,
+
+      sum_T mu_T |uRaw_T|^2 = 1/5,
+
+  proved by `sum_chartMultiplier_mul_physicalNullLeverage_eq_one_fifth`.
+  Thus the naive average `sum mu_T (1-(v.u_T)^2)` would mix two incompatible
+  normalizations.  This is an exact structural refutation, not a numerical
+  warning.
+- `leverage_chartTightDesignRawNull_eq_weightedLocalRow` proves
+  `|M_C^T y|^2=|y|^2` on the Gram-kernel ray.  The next two identities prove
+
+      |uRaw_T|^2 = sum_{c in T} t_c x_T(c)^2
+                 = sum_c t_c x_T(c)^2,
+
+  using the row support.  Summing against `mu_T`, swapping the finite sums,
+  and spending the stationary diagonal
+  `sum_T mu_T x_T(c)^2=1/5` gives the mass law above.
+- The forced correction is
+
+      nu_T := 5 * mu_T * |uRaw_T|^2
+
+  (`fiveThreePhysicalNullMultiplier`).
+  `fiveThreePhysicalNullMultiplier_probability` proves every `nu_T>0` and
+  `sum_T nu_T=1`.  The global capstone
+  `exists_fiveThreePhysicalNullMultiplier_probability` constructs it at every
+  primitive `(5,3)` tie on the same explicit `Fin 8` family.
+
+**THE MULTIPLIER NORMALIZATION DEBT IS CLOSED.**  The averaged erased-weight
+slope must be tested with `nu`, not the chart multiplier `mu`.  On the unit
+physical null ray the slope is `1-(v.u_T)^2`, so its `nu`-average is positive
+exactly when the physical cost
+
+    sum_T nu_T (v.u_T)^2
+
+is below one.  Next: define this cost without a unit-choice as
+`(v.uRaw_T)^2/|uRaw_T|^2`, prove the exact unit-ray dictionary using entry 145,
+and maximize the resulting cost over the FULL finite-deflation strict-pair and
+mixed-cap feasible system.  A value at least one refutes the single-multiplier
+route; a strict supremum below one supplies the missing slope margin.
