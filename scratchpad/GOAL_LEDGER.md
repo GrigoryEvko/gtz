@@ -6516,3 +6516,42 @@ the denominator-free two-null-vector determinant in the canonical class
 coordinates.  Do not extend the uninhabited four-block leaf or duplicate the
 already-landed Lorentz balance.  R1, the interior of R2, and
 `GtzWeighted 6 3` remain open.
+
+## 2026-08-30 (one-hundred-eighth entry): primitive mirror swaps have a strict orientation
+
+- [K] `Gtz/Wave/DiamondNeighborhoodMirror.lean`, full gate green at 10,541
+  jobs; the new pin has exactly `[propext, Classical.choice, Quot.sound]`.
+  The new theorem
+  `mirror_reading_sq_lt_of_primitive` says that at any primitive rank-three
+  design, if `C` has null probe `w`, replacing `p in C` by `q notin C` still
+  weakly dominates, and `q` reads `w` nontrivially, then
+
+      (g_p . w)^2 < (g_q . w)^2.
+
+  It consumes no tie, second null probe, transverse-coercivity estimate,
+  compactness, or small parameter.  The proof combines the exact landed
+  wedge/read-gap inequality with the strictly positive pair area supplied by
+  primitivity.  This is a strict first-order orientation on every live mirror
+  contact, rather than another averaged multiplier statement.
+- [K] Search correction to entry one-hundred-seven: the exact full-support
+  spike endpoint over the complete `(5,3)` tie family was already closed,
+  coordinate-free, by
+  `EndpointSpike.sharedLinePairAtEveryTie_holds` and
+  `EndpointSpike.endpointBottomTieExclusionFiveThree_holds`.  The theorem
+  `EndpointSpike.no_sharedLinePair_of_spikedBottom` uses the two dependent
+  planes and Parseval directly.  Therefore a new family-by-family endpoint
+  calculation would duplicate a stronger theorem.  This does NOT close the
+  quantitative near-parallel split: a tangent split is a bilinear atom
+  perturbation, not the rank-one full-support spike of that endpoint theorem.
+
+**STRICTLY SMALLER SPLIT RESIDUAL.**  On the near-parallel face it remains to
+show that the live mirror contacts supplied by the classified `(2,2,1)`
+family contain a closed exchange cycle whose strict orientations cannot all
+hold.  The pointwise sign on every edge of that cycle is now kernel; only the
+cycle extraction/compatibility is open.  This replaces the proposed raw
+family determinant sweep as the first target.
+
+Next action: extract the mirror-exchange graph of the eight weak dominators
+of a classified primitive `(5,3)` tie, and combine the bilinear locks around
+its smallest cycle with `mirror_reading_sq_lt_of_primitive`.  R1, the interior
+of R2, finite stability at the merge, and `GtzWeighted 6 3` remain open.

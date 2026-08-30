@@ -37429,6 +37429,7 @@ run_cmd do
 #print axioms Gtz.psd_mulVec_normSq_le_trace_mul_quadForm
 #print axioms Gtz.wedge_le_reading_gap_of_mirror_dominators
 #print axioms Gtz.hasParallelPair_of_mirror_dominators_of_readings_eq
+#print axioms Gtz.mirror_reading_sq_lt_of_primitive
 #print axioms Gtz.corner_atom_signTriple_neg
 #print axioms Gtz.corner_coherentBase_atom_alternates
 #print axioms Gtz.corner_disagree_agree_oppositePair

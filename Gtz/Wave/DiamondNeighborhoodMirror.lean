@@ -699,4 +699,53 @@ theorem hasParallelPair_of_mirror_dominators_of_readings_eq (D : WeightedDesign 
   exact ⟨p, q, (D.atom p ⬝ᵥ D.atom q) / (D.atom p ⬝ᵥ D.atom p), hpq,
     eq_smul_of_bracketNormal_eq_zero (D.atom p) (D.atom q) hpne hbn⟩
 
+/-- **THE PRIMITIVE MIRROR ORIENTATION.**  At a primitive design, replacing a
+member of a null triple by a distinct outside atom which still weakly
+dominates must STRICTLY increase the squared reading at the original null
+probe:
+
+`(g_p · w)² < (g_q · w)²`.
+
+The exact wedge estimate above makes the reading gap pay a positive pair
+area.  Primitivity supplies that strict area, and the incoming live reading
+makes its product positive.  No second null probe, transverse coercivity,
+tie hypothesis, compactness, or small parameter is needed.  This is the
+oriented first-order law for every primitive perturbation of a doubled weak
+dominator. -/
+theorem mirror_reading_sq_lt_of_primitive
+    (D : WeightedDesign m 3) (hsize : 2 ≤ m)
+    (hprimitive : IsPrimitiveDesign D)
+    {C : Finset (Fin m)} {p q : Fin m} (hpq : p ≠ q)
+    (hp : p ∈ C) (hq : q ∉ C) {w : Fin 3 → ℝ}
+    (hnull : (subsetSum D C - 1) *ᵥ w = 0)
+    (hdom : Dominates D (insert q (C.erase p)))
+    (hread : D.atom q ⬝ᵥ w ≠ 0) :
+    (D.atom p ⬝ᵥ w) ^ 2 < (D.atom q ⬝ᵥ w) ^ 2 := by
+  have hbound := wedge_le_reading_gap_of_mirror_dominators D hp hq hnull hdom
+  have hnormalNe := bracketNormal_atom_ne_zero_of_isPrimitiveDesign
+    hsize D hprimitive p q hpq
+  have hwedge : 0 < leverageOf (D.atom p) * leverageOf (D.atom q)
+      - (D.atom p ⬝ᵥ D.atom q) ^ 2 := by
+    rw [← crossNormSq_eq_leverage_mul_sub_sq, crossNormSq]
+    exact dotProduct_self_pos hnormalNe
+  have hreadSq : 0 < (D.atom q ⬝ᵥ w) ^ 2 := sq_pos_of_ne_zero hread
+  have hleft : 0 <
+      (leverageOf (D.atom p) * leverageOf (D.atom q)
+        - (D.atom p ⬝ᵥ D.atom q) ^ 2) * (D.atom q ⬝ᵥ w) ^ 2 :=
+    mul_pos hwedge hreadSq
+  have hlev : 0 ≤ leverageOf (D.atom p) := by
+    rw [leverageOf_eq_dotProduct]
+    exact dotProduct_self_nonneg _
+  have htrace : 0 ≤ Matrix.trace
+      (subsetSum D (insert q (C.erase p)) - 1) := hdom.trace_nonneg
+  by_contra hnot
+  have hgap : (D.atom q ⬝ᵥ w) ^ 2 - (D.atom p ⬝ᵥ w) ^ 2 ≤ 0 := by
+    linarith
+  have hright : leverageOf (D.atom p)
+      * (Matrix.trace (subsetSum D (insert q (C.erase p)) - 1)
+        * ((D.atom q ⬝ᵥ w) ^ 2 - (D.atom p ⬝ᵥ w) ^ 2)) ≤ 0 :=
+    mul_nonpos_of_nonneg_of_nonpos hlev
+      (mul_nonpos_of_nonneg_of_nonpos htrace hgap)
+  linarith
+
 end Gtz
