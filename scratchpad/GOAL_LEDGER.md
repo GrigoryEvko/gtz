@@ -6053,6 +6053,42 @@ unmatched labels, or prove the `64/3` fourth-order safe-square remainder in
 the symmetric tube.  The independent-enemy coexistence and global pair
 family remain open; `GtzWeighted 6 3` is not yet proved.
 
+## 2026-08-30 (one-hundred-second entry): exactly one matching circuit crosses
+
+- [K] Two stronger incidence theorems in
+  `Gtz/Wave/PositivePairCircuitIncidence.lean`, full gate green at 10,538
+  jobs, standard pins `[propext, Classical.choice, Quot.sound]`.
+- `matchingCircuits_at_least_one_cross`: suppose the disjoint positive edges
+  are `{a,b}` and `{c,d}` with circuit completions `x,y`.  If neither
+  `x in {c,d}` nor `y in {a,b}`, the two fan laws give domination of all four
+  triples `abc, abd, acd, bcd`.  The positive pair `{a,b}` with the two
+  distinct completions `c,d` makes the endpoint four-block positive definite.
+  This is the primitive total-four-block package, already kernel-empty.
+  Therefore at least one circuit crosses.
+- Together with `not_both_matchingCircuits_cross`,
+  `matchingCircuits_exactly_one_cross` proves the exact XOR:
+
+      (x in {c,d} and y notin {a,b})
+        OR
+      (x notin {c,d} and y in {a,b}).
+
+  Hence, after swapping the two matching edges if necessary, the two-fan
+  horn is a single canonical incidence: one dependent circuit uses an
+  endpoint of the other edge, while the other circuit is forced onto one of
+  the two unmatched labels.  This is a five-label bowtie plus one remaining
+  completion, not a large incidence family.
+- `positivePairMatching_enemy_or_two_uniqueCircuitFans` and the global
+  `primitiveTie_enemy_or_twoCircuitFans_or_positiveTriangle` now return this
+  exact-XOR data, replacing the weaker cross-cross exclusion.
+
+Next action: analyze the remaining bowtie label.  In canonical labels the
+circuits may be taken as `{a,b,c}` and `{c,d,e}`, while the sixth label `f`
+completes both positive edges weakly.  The next useful theorem should consume
+the two fan laws and decide whether the partial block `{a,b,c,d}`, the free
+completion `f`, or a third positive edge forces the positive-triangle/K4
+lane.  The symmetric determinant residual, independent-enemy coexistence,
+and global pair family remain open; `GtzWeighted 6 3` is not yet proved.
+
 ## 2026-08-30 (ninety-seventh entry): the Klein-symmetric family is a kernel design with eight exact orbit criteria
 
 - [K] `Gtz/Wave/SymmetricCollapseFamily.lean`, gate green at 10,535 jobs,

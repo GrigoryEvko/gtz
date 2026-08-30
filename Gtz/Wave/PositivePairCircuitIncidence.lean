@@ -172,6 +172,117 @@ theorem not_both_matchingCircuits_cross
         hbd hab had (Ne.symm hbc) hcd hBDA hBDC
       exact hac heq
 
+/-- The opposite extreme is impossible too: if neither circuit crosses, all
+four endpoint triples dominate and form the forbidden primitive total
+four-block. -/
+theorem matchingCircuits_at_least_one_cross
+    (D : WeightedDesign 6 3) (htie : IsTie D)
+    (hprimitive : IsPrimitiveDesign D)
+    {a b c d circuitAB circuitCD : Fin 6}
+    (hab : a ≠ b) (hcd : c ≠ d) (hac : a ≠ c) (had : a ≠ d)
+    (hbc : b ≠ c) (hbd : b ≠ d)
+    (hminorAB : 0 < pairGapMinor (D.atom a) (D.atom b))
+    (hfanAB : ∀ other : Fin 6, other ≠ a → other ≠ b → other ≠ circuitAB →
+      tripleBracket (D.atom a) (D.atom b) (D.atom other) ≠ 0
+        ∧ Dominates D {a, b, other})
+    (hfanCD : ∀ other : Fin 6, other ≠ c → other ≠ d → other ≠ circuitCD →
+      tripleBracket (D.atom c) (D.atom d) (D.atom other) ≠ 0
+        ∧ Dominates D {c, d, other}) :
+    (circuitAB = c ∨ circuitAB = d) ∨
+      (circuitCD = a ∨ circuitCD = b) := by
+  by_contra hnone
+  push Not at hnone
+  have hABc : circuitAB ≠ c := hnone.1.1
+  have hABd : circuitAB ≠ d := hnone.1.2
+  have hCDa : circuitCD ≠ a := hnone.2.1
+  have hCDb : circuitCD ≠ b := hnone.2.2
+  have hdomABC := (hfanAB c (Ne.symm hac) (Ne.symm hbc) (Ne.symm hABc)).2
+  have hdomABD := (hfanAB d (Ne.symm had) (Ne.symm hbd) (Ne.symm hABd)).2
+  have hdomACD := (hfanCD a hac had (Ne.symm hCDa)).2
+  have hdomBCD := (hfanCD b hbc hbd (Ne.symm hCDb)).2
+  let block : Finset (Fin 6) := {a, b, c, d}
+  have hcard : block.card = 4 := by
+    dsimp only [block]
+    rw [Finset.card_insert_of_notMem (by simp [hab, hac, had]),
+      Finset.card_insert_of_notMem (by simp [hbc, hbd]),
+      Finset.card_insert_of_notMem (by simp [hcd]), Finset.card_singleton]
+  have hgap : (subsetSum D block - 1).PosDef := by
+    dsimp only [block]
+    exact posDef_fourSetGap_of_primitive_fourFanPair
+      D htie hprimitive hab hac hbc had hbd hcd hminorAB hdomABC hdomABD
+  have heraseA : block.erase a = {b, c, d} := by
+    ext label
+    simp only [block, Finset.mem_erase, Finset.mem_insert, Finset.mem_singleton]
+    aesop
+  have heraseB : block.erase b = {a, c, d} := by
+    ext label
+    simp only [block, Finset.mem_erase, Finset.mem_insert, Finset.mem_singleton]
+    aesop
+  have heraseC : block.erase c = {a, b, d} := by
+    ext label
+    simp only [block, Finset.mem_erase, Finset.mem_insert, Finset.mem_singleton]
+    aesop
+  have heraseD : block.erase d = {a, b, c} := by
+    ext label
+    simp only [block, Finset.mem_erase, Finset.mem_insert, Finset.mem_singleton]
+    aesop
+  have hall : ∀ label ∈ block, Dominates D (block.erase label) := by
+    intro label hlabel
+    simp only [block, Finset.mem_insert, Finset.mem_singleton] at hlabel
+    rcases hlabel with rfl | rfl | rfl | rfl
+    · rw [heraseA]
+      have hset : ({b, c, d} : Finset (Fin 6)) = {c, d, b} := by
+        ext item
+        simp only [Finset.mem_insert, Finset.mem_singleton]
+        aesop
+      rw [hset]
+      exact hdomBCD
+    · rw [heraseB]
+      have hset : ({a, c, d} : Finset (Fin 6)) = {c, d, a} := by
+        ext item
+        simp only [Finset.mem_insert, Finset.mem_singleton]
+        aesop
+      rw [hset]
+      exact hdomACD
+    · rw [heraseC]
+      exact hdomABD
+    · rw [heraseD]
+      exact hdomABC
+  have hcomplCard : blockᶜ.card = 2 := by
+    rw [Finset.card_compl, hcard, Fintype.card_fin]
+  obtain ⟨outsideFirst, outsideSecond, houtsideNe, hcompl⟩ :=
+    Finset.card_eq_two.mp hcomplCard
+  exact false_of_primitiveTie_fourBlock D htie hprimitive block hcard hgap hall
+    hcompl houtsideNe
+
+/-- **EXACTLY ONE MATCHING CIRCUIT CROSSES.** -/
+theorem matchingCircuits_exactly_one_cross
+    (D : WeightedDesign 6 3) (htie : IsTie D)
+    (hprimitive : IsPrimitiveDesign D)
+    {a b c d circuitAB circuitCD : Fin 6}
+    (hab : a ≠ b) (hcd : c ≠ d) (hac : a ≠ c) (had : a ≠ d)
+    (hbc : b ≠ c) (hbd : b ≠ d)
+    (hminorAB : 0 < pairGapMinor (D.atom a) (D.atom b))
+    (hbrAB : tripleBracket (D.atom a) (D.atom b) (D.atom circuitAB) = 0)
+    (hbrCD : tripleBracket (D.atom c) (D.atom d) (D.atom circuitCD) = 0)
+    (hfanAB : ∀ other : Fin 6, other ≠ a → other ≠ b → other ≠ circuitAB →
+      tripleBracket (D.atom a) (D.atom b) (D.atom other) ≠ 0
+        ∧ Dominates D {a, b, other})
+    (hfanCD : ∀ other : Fin 6, other ≠ c → other ≠ d → other ≠ circuitCD →
+      tripleBracket (D.atom c) (D.atom d) (D.atom other) ≠ 0
+        ∧ Dominates D {c, d, other}) :
+    ((circuitAB = c ∨ circuitAB = d) ∧
+        ¬ (circuitCD = a ∨ circuitCD = b))
+      ∨ (¬ (circuitAB = c ∨ circuitAB = d) ∧
+        (circuitCD = a ∨ circuitCD = b)) := by
+  have hatLeast := matchingCircuits_at_least_one_cross D htie hprimitive
+    hab hcd hac had hbc hbd hminorAB hfanAB hfanCD
+  have hnotBoth := not_both_matchingCircuits_cross D htie hprimitive
+    hab hcd hac had hbc hbd hbrAB hbrCD
+  rcases hatLeast with hAB | hCD
+  · exact Or.inl ⟨hAB, fun h => hnotBoth ⟨hAB, h⟩⟩
+  · exact Or.inr ⟨fun h => hnotBoth ⟨h, hCD⟩, hCD⟩
+
 /-- **TWO DISJOINT POSITIVE EDGES GIVE AN ENEMY OR TWO CIRCUIT FANS.** -/
 theorem positivePairMatching_enemy_or_two_uniqueCircuitFans
     (D : WeightedDesign 6 3) (htie : IsTie D)
@@ -199,8 +310,10 @@ theorem positivePairMatching_enemy_or_two_uniqueCircuitFans
           ∧ (∀ other : Fin 6, other ≠ c → other ≠ d → other ≠ circuitCD →
               tripleBracket (D.atom c) (D.atom d) (D.atom other) ≠ 0
                 ∧ Dominates D {c, d, other})
-          ∧ ¬ ((circuitAB = c ∨ circuitAB = d) ∧
-            (circuitCD = a ∨ circuitCD = b)) := by
+          ∧ (((circuitAB = c ∨ circuitAB = d) ∧
+                ¬ (circuitCD = a ∨ circuitCD = b))
+            ∨ (¬ (circuitAB = c ∨ circuitAB = d) ∧
+                (circuitCD = a ∨ circuitCD = b))) := by
   rcases enemy_or_uniqueCircuit_threeFan_of_positivePair
     D htie hprimitive hab hminorAB with henemy | hfanAB
   · exact Or.inl ⟨a, b, henemy.choose, hab, hminorAB,
@@ -215,8 +328,8 @@ theorem positivePairMatching_enemy_or_two_uniqueCircuitFans
   obtain ⟨circuitCD, hCDc, hCDd, hbrCD, hnegCD, hCD⟩ := hfanCD
   exact Or.inr ⟨circuitAB, circuitCD, hABa, hABb, hbrAB, hnegAB, hAB,
     hCDc, hCDd, hbrCD, hnegCD, hCD,
-    not_both_matchingCircuits_cross D htie hprimitive hab hcd hac had hbc hbd
-      hbrAB hbrCD⟩
+    matchingCircuits_exactly_one_cross D htie hprimitive hab hcd hac had hbc hbd
+      hminorAB hbrAB hbrCD hAB hCD⟩
 
 /-- **THE GLOBAL POSITIVE-GRAPH CIRCUIT ATLAS.**  Every primitive tie has an
 independent enemy, a positive triangle, or two disjoint positive edges with
@@ -245,8 +358,10 @@ theorem primitiveTie_enemy_or_twoCircuitFans_or_positiveTriangle
           ∧ (∀ other : Fin 6, other ≠ c → other ≠ d → other ≠ circuitCD →
               tripleBracket (D.atom c) (D.atom d) (D.atom other) ≠ 0
                 ∧ Dominates D {c, d, other})
-          ∧ ¬ ((circuitAB = c ∨ circuitAB = d) ∧
-            (circuitCD = a ∨ circuitCD = b)))
+          ∧ (((circuitAB = c ∨ circuitAB = d) ∧
+                ¬ (circuitCD = a ∨ circuitCD = b))
+            ∨ (¬ (circuitAB = c ∨ circuitAB = d) ∧
+                (circuitCD = a ∨ circuitCD = b))))
       ∨ ∃ a b c : Fin 6, a ≠ b ∧ a ≠ c ∧ b ≠ c
         ∧ 0 < pairGapMinor (D.atom a) (D.atom b)
         ∧ 0 < pairGapMinor (D.atom a) (D.atom c)
