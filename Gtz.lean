@@ -7936,6 +7936,9 @@ import Gtz.Wave.FiveThreePhysicalSlopeCost
 -- The physical cost pulled back to one quadratic form of the stationary chart
 -- multiplier assembly on the scaled inserted vector.
 import Gtz.Wave.FiveThreePhysicalCostAssembly
+-- Exact nonnegative shift interval and endpoint minimization for a strict
+-- checkerboard moving multiplier table.
+import Gtz.Wave.CheckerboardEndpointInterval
 -- The circuit slice of the Klein-symmetric family: the exact `K4` incidence of the
 -- three-branch atlas, its chart relation, and its tie-freeness at light weights.
 import Gtz.Wave.SymmetricCollapseCircuitSlice

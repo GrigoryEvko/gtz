@@ -8182,3 +8182,44 @@ moving projectors.  The design inequality left after that is: under the five
 strict pair floors and ten mixed caps, the two endpoint assembly forms cannot
 both read `z` at least `1/5`.  Equality approaches only the zero-class face
 measured in entry 147.
+
+## 2026-08-30 (one-hundred-forty-ninth entry): every checkerboard cost reduces to two feasible endpoints
+
+- [K] `Gtz/Wave/CheckerboardEndpointInterval.lean`, full gate green at
+  10,586 jobs.  All nine pins have exactly
+  `[propext, Classical.choice, Quot.sound]`.
+- `exists_oriented_strict_checkerboard` globally flips any coefficient pattern
+  satisfying `c0*c1<0`, `c0*c2<0`, `0<c0*c3` into the fixed orientation
+
+      dNW>0, dNE<0, dSW<0, dSE>0.
+
+  This is exactly the sign pattern returned by the landed four-projector
+  theorem, with no preferred original orientation.
+- For a positive moving table, the admissible shift interval is now explicit:
+
+      lower = max(-NW/dNW, -SE/dSE),
+      upper = min(-NE/dNE, -SW/dSW).
+
+  `checkerboard_shift_nonneg_iff_mem_interval` proves equivalence between all
+  four shifted coefficients being nonnegative and `lower<=shift<=upper`.
+  `checkerboard_lower_neg_and_upper_pos` proves `lower<0<upper`, so the
+  interval is nonempty and contains the strict interior multiplier.
+- `checkerboard_lower_endpoint_zero` and
+  `checkerboard_upper_endpoint_zero` prove that the lower endpoint kills one
+  positive-parity coefficient and the upper endpoint kills one
+  negative-parity coefficient.  `checkerboard_endpoints_nonneg` proves both
+  full endpoint tables remain nonnegative.
+- `min_affine_endpoint_le` proves every affine cost on the interval is at
+  least the smaller endpoint cost.  There is therefore no interior KKT
+  minimization left once the design's checkerboard shift is instantiated.
+
+**THE CONVEX/LP PART OF THE PHYSICAL-COST PROBLEM IS CLOSED.**  The next module
+must retain, from the existing five-three construction, the positive base
+multiplier together with its strict four-projector coefficients and oriented
+assembly direction.  Applying the endpoint interval then produces two
+nonnegative balanced stationary endpoint multipliers, each with a named zero
+moving coefficient, and proves that one endpoint has cost no larger than the
+base.  The only mathematical inequality after that is the promised four-case
+endpoint statement: the strict pair floors and mixed caps forbid BOTH endpoint
+assembly readings from reaching `1/5`.  The zero-class equality face remains
+the separate recursion boundary.

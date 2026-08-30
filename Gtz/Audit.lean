@@ -1390,6 +1390,7 @@ import Gtz.Wave.FiveThreeChartDesignNullTransport
 import Gtz.Wave.FiveThreePhysicalNullMultiplier
 import Gtz.Wave.FiveThreePhysicalSlopeCost
 import Gtz.Wave.FiveThreePhysicalCostAssembly
+import Gtz.Wave.CheckerboardEndpointInterval
 import Gtz.Wave.InvariantBudgets
 import Gtz.Wave.KTwoCapSum
 import Gtz.Wave.BracketContractionTax
@@ -45272,3 +45273,14 @@ and the primitive tie package. -/
 -- The physical cost as one chart-assembly quadratic form
 #print axioms Gtz.dot_chartTightDesignRawNull_eq_dot_tightRow_scaledAtomRows
 #print axioms Gtz.fiveThreePhysicalCost_eq_five_mul_assemblyForm
+
+-- Exact checkerboard feasibility interval and affine endpoint reduction
+#print axioms Gtz.exists_oriented_strict_checkerboard
+#print axioms Gtz.zero_le_add_shift_mul_iff_neg_div_le
+#print axioms Gtz.zero_le_add_shift_mul_iff_le_neg_div
+#print axioms Gtz.checkerboard_shift_nonneg_iff_mem_interval
+#print axioms Gtz.checkerboard_lower_neg_and_upper_pos
+#print axioms Gtz.checkerboard_lower_endpoint_zero
+#print axioms Gtz.checkerboard_upper_endpoint_zero
+#print axioms Gtz.checkerboard_endpoints_nonneg
+#print axioms Gtz.min_affine_endpoint_le
