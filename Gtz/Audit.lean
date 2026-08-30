@@ -1802,6 +1802,8 @@ import Gtz.Wave.TwoSpikeCollapse
 import Gtz.Wave.CollapseSingularPoint
 import Gtz.Wave.SymmetricCollapseFamily
 import Gtz.Wave.SymmetricCollapseChain
+import Gtz.Wave.SymmetricCollapseDetBounds
+import Gtz.Wave.SymmetricCollapseDetBranch
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -44832,3 +44834,17 @@ and the primitive tie package. -/
 #print axioms Gtz.SymmetricCollapseData.cornerDetOdd_sq_le_cornerDetEven_sq_of_both_nonpos
 #print axioms Gtz.SymmetricCollapseDetResidual
 #print axioms Gtz.orbitStrict_of_inTube_of_detResidual
+
+-- The determinant branch of the local kill at the singular point: the small tube is tie-free
+#print axioms Gtz.scFin_abs_sub_le
+#print axioms Gtz.scE_anchor_expansion
+#print axioms Gtz.scT0_eq_u
+#print axioms Gtz.scT0_eq_w
+#print axioms Gtz.scDelta_eq_w
+#print axioms Gtz.scFin_eq
+#print axioms Gtz.scDet_empty
+#print axioms Gtz.SymmetricCollapseData.bridge_detWBA
+#print axioms Gtz.SymmetricCollapseData.bridge_omega_sq
+#print axioms Gtz.SymmetricCollapseData.detBranch_empty
+#print axioms Gtz.SymmetricCollapseData.orbitStrict_of_inTubeSmall
+#print axioms Gtz.SymmetricCollapseData.not_isTie_of_inTubeSmall

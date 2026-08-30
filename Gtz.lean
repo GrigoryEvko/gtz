@@ -7811,3 +7811,9 @@ import Gtz.Wave.SymmetricCollapseFamily
 -- The corner-minor chain at the singular point: the exact certificate
 -- `scW` and the determinant residual of the local kill.
 import Gtz.Wave.SymmetricCollapseChain
+-- The polynomials of the determinant branch at the singular point in canonical
+-- monomial form, with chunked triangle bounds on the small tube.
+import Gtz.Wave.SymmetricCollapseDetBounds
+-- The determinant branch of the local kill: the two exact eliminations along the
+-- face tie curves, and the small tube is tie-free.
+import Gtz.Wave.SymmetricCollapseDetBranch

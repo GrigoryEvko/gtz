@@ -6089,6 +6089,56 @@ completion `f`, or a third positive edge forces the positive-triangle/K4
 lane.  The symmetric determinant residual, independent-enemy coexistence,
 and global pair family remain open; `GtzWeighted 6 3` is not yet proved.
 
+## 2026-08-30 (one-hundred-third entry): the symmetric determinant branch is closed in a concrete tube
+
+- [K] `Gtz/Wave/SymmetricCollapseDetBounds.lean` and
+  `Gtz/Wave/SymmetricCollapseDetBranch.lean`, full gate green at 10,540 jobs;
+  every audited capstone prints exactly
+  `[propext, Classical.choice, Quot.sound]`.
+- The generated bounds file initially failed on nine obsolete uses of
+  `pow_le_pow_left`.  They were repaired to the current theorem
+  `pow_le_pow_left₀`, with the required nonnegative-base hypotheses already
+  present.  The bounds target and the full project gate are green.
+- `scE_eq` writes the squared corner condition as
+  `scE = scEven^2 - scTheta`; `scE_quadratic`, `scA0_quadratic`,
+  `scPsi1_eq`, and `scPsi4_eq` expose the two convex window directions.
+- `scE_anchor_expansion` is the exact anchor-plus-window identity.  The two
+  face decompositions `scT0_eq_u`, `scT0_eq_w`, `scR_eq_uv`, `scR_eq_w`,
+  the eliminant `scDelta_eq_w`, and `scFin_eq` implement the two face-tie
+  cancellations described in entry 100.
+- `scDet_empty`: under
+
+      0 < ta,tb <= 1/100,
+      |alpha|,|k|,|zeta| <= 1/10,
+
+  the three block signs `scN1,scN3,scN4 <= 0` cannot coexist with
+  `0 <= scE`.  The proof prices both window widths by `-scR`, eliminates the
+  two face curves, and finishes with the exact rational box bounds on
+  `scFin`, `scH`, `scG`, and `scRt`.
+- `SymmetricCollapseData.InTubeSmall` is the corresponding design-side tube;
+  its bridge to the older `InTube` is kernel and uses only weakening of the
+  numerical bounds.
+- `bridge_detWBA`, `bridge_detWBE`, and `bridge_omega_sq` transport the two
+  actual corner determinants and their odd square into `scE` using the three
+  Parseval equations.
+- `detBranch_empty` consumes simultaneous failure of the three block orbits
+  and both corner determinant signs.  `orbitStrict_of_inTubeSmall` therefore
+  proves that EVERY symmetric-family member in the small tube has a strict
+  orbit, and `not_isTie_of_inTubeSmall` proves that the small tube contains no
+  tie.
+
+This converts the measured `64/3` fourth-order law into a kernel theorem on
+an explicit open neighborhood of the singular point.  It does not yet prove
+that an arbitrary collapsing primitive tie is Klein symmetric or enters this
+tube; the exhaustion/normalization bridge remains separate.  It also does
+not close the far region of the symmetric family.
+
+Next action: use the exact twin atom-drift radius and the new symmetric tube
+kill as the two local endpoints of a semantic normalization theorem for a
+genuine `K4` collapse, while continuing the exact bowtie incidence reduction.
+The independent-enemy coexistence and global pair family remain open;
+`GtzWeighted 6 3` is not yet proved.
+
 ## 2026-08-30 (ninety-seventh entry): the Klein-symmetric family is a kernel design with eight exact orbit criteria
 
 - [K] `Gtz/Wave/SymmetricCollapseFamily.lean`, gate green at 10,535 jobs,
