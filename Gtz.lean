@@ -7832,6 +7832,9 @@ import Gtz.Wave.FiveThreeSharpBracketPattern
 -- First-order refusal limits, the two-sided split reading kill, and the
 -- unit/simple-null `(5,3)` obstruction package.
 import Gtz.Wave.RefusalFirstOrderLimit
+-- Exact unequal-weight centering of a split pair, divided atom-matrix
+-- expansions, and the weighted two-sided refusal consumer.
+import Gtz.Wave.WeightedSplitCentering
 -- The circuit slice of the Klein-symmetric family: the exact `K4` incidence of the
 -- three-branch atlas, its chart relation, and its tie-freeness at light weights.
 import Gtz.Wave.SymmetricCollapseCircuitSlice

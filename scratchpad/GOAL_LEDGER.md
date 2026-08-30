@@ -6836,3 +6836,39 @@ kernel.  It does not exclude spike escape, nor does it close the full
 five-dimensional K4 variety.  Next action on this lane: use the nine floors
 inside the frame/Parseval chart to force the cross triple `{x,y,z}` strict
 under a leverage cap, then analyze the unbounded-leverage faces separately.
+
+## 2026-08-30 (one-hundred-fifteenth entry): unequal split weights are no longer a semantic debt
+
+- [K] `Gtz/Wave/WeightedSplitCentering.lean`, full gate green at 10,548 jobs;
+  all ten new pins have exactly `[propext, Classical.choice, Quot.sound]`.
+- The repository already had the covariance identity `mergeFrameDefect_eq`.
+  The new vector laws identify the two centered atoms exactly:
+
+      p - gbar =  tq/(tp+tq) (p-q),
+      q - gbar = -tp/(tp+tq) (p-q),
+
+  and `add_weight_smul_sub_mergedAtom_eq_zero` records their weighted mean
+  zero.  Both coefficients are strictly positive in magnitude.
+- `atomMatrix_add_smul_expansion` is the matrix identity
+
+      A(g+s h)-A(g) = s(gh^T+hg^T) + s^2 A(h).
+
+  The left/right centered expansions specialize it at the two weight ratios.
+  `inv_scale_smul_atomMatrix_sub_mergedAtom_left` and its right mirror divide
+  by a nonzero difference scale and leave an EXACT scale-linear remainder.
+- `velocity_dot_null_eq_zero_of_weightedTwoSided_refused_firstOrder`
+  generalizes entry 113 from equal `+/-` variations to arbitrary opposite
+  positive factors.  `velocity_dot_null_eq_zero_of_mergedWeight_refusals`
+  instantiates the canonical factors `tq/(tp+tq)` and `tp/(tp+tq)`.
+
+**UNEVEN SPLITS NOW FEED THE SAME OBSTRUCTION.**  After centering at the
+weighted merged atom and normalizing `p-q`, the two copies automatically
+produce precisely the opposite first variations consumed by the refusal
+limit theorem; the quadratic difference term is explicit and vanishes with
+the split scale.
+
+Remaining semantic work at the merge face: show that the common motion of
+the other four atoms and of the merged five-atom design may be removed (or
+annihilated by a full-support balanced multiplier), leaving the centered
+two-copy germs above.  The unequal-weight algebra and the analytic refusal
+step are both kernel.

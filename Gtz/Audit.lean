@@ -1352,6 +1352,7 @@ import Gtz.Wave.DiamondNeighborhoodMirror
 import Gtz.Wave.AdjacentSplitObstruction
 import Gtz.Wave.FiveThreeSharpBracketPattern
 import Gtz.Wave.RefusalFirstOrderLimit
+import Gtz.Wave.WeightedSplitCentering
 import Gtz.Wave.InvariantBudgets
 import Gtz.Wave.KTwoCapSum
 import Gtz.Wave.BracketContractionTax
@@ -37461,6 +37462,16 @@ run_cmd do
 #print axioms Gtz.nullProbe_slope_nonpos_of_refused_firstOrder
 #print axioms Gtz.velocity_dot_null_eq_zero_of_twoSided_refused_firstOrder
 #print axioms Gtz.exists_twoUnitSimpleNull_splitObstruction_at_atom_fiveThree
+#print axioms Gtz.atomMatrix_add_smul_expansion
+#print axioms Gtz.sub_mergedAtom_eq_right_ratio_smul_sub
+#print axioms Gtz.sub_mergedAtom_eq_neg_left_ratio_smul_sub
+#print axioms Gtz.add_weight_smul_sub_mergedAtom_eq_zero
+#print axioms Gtz.atomMatrix_sub_mergedAtom_left_expansion
+#print axioms Gtz.atomMatrix_sub_mergedAtom_right_expansion
+#print axioms Gtz.inv_scale_smul_atomMatrix_sub_mergedAtom_left
+#print axioms Gtz.inv_scale_smul_atomMatrix_sub_mergedAtom_right
+#print axioms Gtz.velocity_dot_null_eq_zero_of_weightedTwoSided_refused_firstOrder
+#print axioms Gtz.velocity_dot_null_eq_zero_of_mergedWeight_refusals
 #print axioms Gtz.corner_atom_signTriple_neg
 #print axioms Gtz.corner_coherentBase_atom_alternates
 #print axioms Gtz.corner_disagree_agree_oppositePair
