@@ -4114,7 +4114,51 @@ Next action: use the seesaw atom with `q_x <= 1`.  Test the exact max statement
 over the full normalized four-unit-vector chart, with all six individual
 triple refusals retained.  If it survives, its contrapositive gives `q_x >= 1`
 at a tie, the seesaw forces `q_x=q_y=1`, and the residual moves to the equality
-shell.  The equality shell is where every measured solution develops a
-parallel pair.  If the max statement fails, retain the witness and identify
-which individual refusal is missing; do not replace the maximum by a uniform
-average.  The global final theorem remains open.
+  shell.  The equality shell is where every measured solution develops a
+  parallel pair.  If the max statement fails, retain the witness and identify
+  which individual refusal is missing; do not replace the maximum by a uniform
+  average.  The global final theorem remains open.
+
+## 2026-08-30 (sixty-eighth entry): both outside atoms are load-bearing
+
+`Gtz/Wave/FourBlockOutsideReadingDichotomy.lean`, full
+`lake build Gtz Gtz.Audit` green at 10,506 jobs.  All eight pins show exactly
+`[propext, Classical.choice, Quot.sound]`.
+
+- [K] `two_compl_fourBlock_invReading_lt_one_iff_one_lt_of_isTie` sharpens the
+  seesaw to the strict alternative
+
+      q_x < 1  iff  1 < q_y.
+
+  `two_compl_fourBlock_invReading_eq_one_iff_of_isTie` gives the equality
+  alternative `q_x=1 iff q_y=1`.  Both use the exact two-term weighted balance
+  and strict positivity of both weights.
+- [K, exact closed door] The proposed one-outside-atom jaw is false.
+  `tetraJawOutsideAtom = (3/2,0,0)` sits against the regular tetrahedral block
+  `B=3I`; it has leverage `9/4`, is nonparallel to every tetrahedral atom, and
+  has inverse block reading `q=3/4<1`.  Nevertheless
+  `tetraJawOutsideAtom_exchange_gapDet_neg` computes all six exchange
+  determinants exactly: four equal `-3/4` and two equal `-39/4`.
+  `tetraJawOutsideAtom_no_posDef_exchange` records that none of the six
+  exchange triples is positive definite.  No floating sign or optimizer is
+  involved.
+
+The correction is structural: `q_x<1` cannot be killed from `x` and the four
+block atoms.  At an actual design it comes paired with `q_y>1`, and Parseval
+couples the two vectors as a matrix, not merely through their scalar readings.
+Any valid jaw must use both outside atoms and individual refusals from both
+six-triple exchange families.
+
+Next action: build the full two-outside normalized chart.  With
+`u_i=B^{-1/2}g_i`, `z=B^{-1/2}g_x`, `w=B^{-1/2}g_y`, the four block vectors are
+unit and Parseval becomes one exact symmetric-matrix identity involving all
+six vectors and their weights.  Falsify the two-sided max statement
+
+    q_x < 1 < q_y  ->
+      some triple through x OR some triple through y is positive definite
+
+while retaining all twelve individual exchange refusals.  If it survives on
+the full feasible set, mechanize the matrix identity first and extract a
+nonnegative multiplier over the twelve constraints; if it fails, certify the
+witness and split by its active pair.  The equality branch `q_x=q_y=1` and the
+global final theorem remain open.

@@ -1769,6 +1769,7 @@ import Gtz.Wave.FourFanAdjugateCross
 import Gtz.Wave.FourFanSharpBlock
 import Gtz.Wave.PrimitiveFourFanSharpClique
 import Gtz.Wave.FourTotalBlockInverseBalance
+import Gtz.Wave.FourBlockOutsideReadingDichotomy
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -44481,3 +44482,14 @@ and the primitive tie package. -/
 #print axioms Gtz.fourBlock_erase_gapDet_eq_zero_of_isTie
 #print axioms Gtz.two_compl_fourBlock_invReading_product_nonpos_of_isTie
 #print axioms Gtz.posDef_fourSetGap_of_primitive_fourFanPair
+
+-- Gtz/Wave/FourBlockOutsideReadingDichotomy.lean: the strict/equality
+-- two-reading alternatives and the exact rational one-atom negative control.
+#print axioms Gtz.two_compl_fourBlock_invReading_lt_one_iff_one_lt_of_isTie
+#print axioms Gtz.two_compl_fourBlock_invReading_eq_one_iff_of_isTie
+#print axioms Gtz.tetraJawOutsideAtom_leverage
+#print axioms Gtz.tetraJaw_blockGap_eq_three_smul_one
+#print axioms Gtz.tetraJawOutsideAtom_invReading
+#print axioms Gtz.tetraJawOutsideAtom_not_parallel
+#print axioms Gtz.tetraJawOutsideAtom_exchange_gapDet_neg
+#print axioms Gtz.tetraJawOutsideAtom_no_posDef_exchange

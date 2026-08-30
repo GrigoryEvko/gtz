@@ -7707,3 +7707,6 @@ import Gtz.Wave.PrimitiveFourFanSharpClique
 -- A total positive-definite four-block has inverse trace one; its two outside
 -- atoms obey an exact centered-reading seesaw.
 import Gtz.Wave.FourTotalBlockInverseBalance
+-- The two outside inverse readings cross the unit shell together; an exact
+-- tetrahedral witness refutes every one-outside-atom exchange jaw.
+import Gtz.Wave.FourBlockOutsideReadingDichotomy
