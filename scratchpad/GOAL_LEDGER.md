@@ -5266,4 +5266,54 @@ by hand.  The determinant failures bound every conductance ratio from above
 in terms of the weights; the balanced region they leave is where the star's
 diagonal `(b_Y + b_Z) kappa` beats its off-diagonal `kappa`.  Then mechanize
 the slice theorem in the chart vocabulary.  It is the first exact
-tie-freeness at the singular point of the whole problem.
+  tie-freeness at the singular point of the whole problem.
+
+## 2026-08-30 (eighty-seventh entry): reverse Lorentz excess is exact parallel-residual energy
+
+`Gtz/Wave/LorentzReverseCauchyGap.lean`, full
+`lake build Gtz Gtz.Audit` green at 10,524 jobs.  All seven added pins show
+exactly `[propext, Classical.choice, Quot.sound]`.
+
+- [K] `lorentzParallelResidual` names
+
+      r(K,x,y) = K^-1 (y + q x),       q = x^T K^-1 y.
+
+- [K] `lorentzParallelResidual_orthogonal`: on the shell
+  `x^T K^-1 x=-1`, the residual is inverse-orthogonal to `x`.
+- [K] `pairShift_mulVec_lorentzParallelResidual`: the completed form reads
+  the literal parallel defect,
+
+      (K + x x^T) r = y + q x.
+
+- [K] `lorentzParallelResidual_energy_eq_sq_sub_one`: if both vectors are on
+  the `-1` shell, then exactly
+
+      r^T (K + x x^T) r = q^2 - 1.
+
+- [K] `invCross_sq_eq_one_iff_eq_neg_smul`: when `K+x x^T` is PSD,
+  equality in reverse Cauchy is equivalent to the actual vector relation
+
+      q^2 = 1  <->  y = -q x.
+
+  There is no compactness, spectral-gap, or limiting hypothesis in this zero
+  set theorem.
+- [K] `pairInvCross_sq_sub_one_eq_parallelResidual_energy` instantiates the
+  energy identity at two weak completions of a positive pair in a tie.
+- [K] `pairInvCross_sq_eq_one_iff_parallel` is the design-side semantic
+  conclusion: zero Lorentz excess is equivalent to a literal parallel pair
+  of atoms.
+
+Together with entry eighty-six, this makes the circuit collapse exact:
+vanishing circuit-plane weight with floored completion weights forces all
+three residual energies to zero, hence three parallel-pair equalities at the
+limit.  Primitivity excludes equality at every positive design; the remaining
+analytic debt is only UNIFORMITY near the weight boundary.
+
+Next action: prove the collared quantitative version.  On a compact set with
+weight floor, leverage cap, pair-minor floor `1/25`, and a fixed pair-wedge
+separation between the three completions, the continuous residual energies
+have a positive minimum.  The four-term identity then gives a positive floor
+for `t_a+t_b+t_c`; contrapositively, a circuit-plane collapse forces a second
+light atom or a merge.  Feed that alternative to `TwoSpikeCollapse` and the
+Klein-symmetric `K_4` slice.  The independent-enemy coexistence branch and
+the global pair family remain open; the final theorem is not yet proved.

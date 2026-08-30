@@ -1786,6 +1786,7 @@ import Gtz.Wave.QuantitativePairTieDichotomy
 import Gtz.Wave.FourBlockPartialShellBalance
 import Gtz.Wave.UniqueCircuitThreeFanBudget
 import Gtz.Wave.CircuitThreeFanLorentzBalance
+import Gtz.Wave.LorentzReverseCauchyGap
 import Gtz.Wave.TwoSpikeCollapse
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
@@ -44653,6 +44654,16 @@ and the primitive tie package. -/
 #print axioms Gtz.pairGap_inv_mulVec_crossProduct
 #print axioms Gtz.circuitPlane_weight_eq_threeFan_lorentzExcess
 #print axioms Gtz.circuitPlane_threeFan_lorentzExcess_terms_pos
+
+-- Gtz/Wave/LorentzReverseCauchyGap.lean: exact residual energy and the
+-- equality-to-parallel zero set of reverse Lorentz Cauchy.
+#print axioms Gtz.lorentzParallelResidual
+#print axioms Gtz.lorentzParallelResidual_orthogonal
+#print axioms Gtz.pairShift_mulVec_lorentzParallelResidual
+#print axioms Gtz.lorentzParallelResidual_energy_eq_sq_sub_one
+#print axioms Gtz.invCross_sq_eq_one_iff_eq_neg_smul
+#print axioms Gtz.pairInvCross_sq_sub_one_eq_parallelResidual_energy
+#print axioms Gtz.pairInvCross_sq_eq_one_iff_parallel
 
 -- Gtz/Wave/TwoSpikeCollapse.lean: the exact laws of the two-spike collapse of the
 -- shared-pair cell, the share relation and the `2/3` threshold.

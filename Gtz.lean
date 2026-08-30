@@ -7761,6 +7761,9 @@ import Gtz.Wave.UniqueCircuitThreeFanBudget
 -- Parseval at the circuit-plane normal expresses its total weight exactly as
 -- four strict Lorentz excesses of the three weak completions.
 import Gtz.Wave.CircuitThreeFanLorentzBalance
+-- Each inverse-Lorentz excess is exactly the PSD energy of a cleared
+-- parallel residual; equality is equivalent to an actual parallel pair.
+import Gtz.Wave.LorentzReverseCauchyGap
 -- The exact laws of the two-spike collapse of the shared-pair cell: the
 -- share relation `sigma (1 + |c|) = 1` and the `2/3` threshold.
 import Gtz.Wave.TwoSpikeCollapse
