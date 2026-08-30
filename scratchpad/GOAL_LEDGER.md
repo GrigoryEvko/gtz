@@ -7293,3 +7293,33 @@ squares and use the tight-row kernel equations to turn the eight active null
 projectors plus the five diagonal assembly equations into one commutator
 entry.  The resulting square must match `fiveThreeDeadRowCommSquare`; no
 matrix inverse or orientation choice remains.
+
+## 2026-08-30 (one-hundred-twenty-eighth entry): the primal projection is the complementary sharp hat
+
+- [K] `Gtz/Wave/FiveThreeSharpProjectionClassReadings.lean`, full gate green
+  at 10,561 jobs; both new pins have exactly
+  `[propext, Classical.choice, Quot.sound]`.
+- `projectionOfDesign_eq_one_sub_totalGapHat_naimarkSharpDesign` proves, for
+  every design of at least two atoms and every named sharp frame,
+
+      projectionOfDesign D = 1 - totalGapHat (naimarkSharpDesign F).
+
+  The proof chooses a total-gap congruence internally, sharpens a second time,
+  uses `naimarkSharpAtom_secondSharpFrame` to identify the round-trip chart
+  entrywise, and then applies the landed sharp-chart complement theorem.  The
+  congruence and second frame disappear from the statement.
+- `exists_projectionOfDesign_classRepresentative_offdiag_sq_of_sharp`
+  specializes this to a `(5,3)` tie whose sharp `(5,2)` design has the
+  canonical `(1,2,2)` classes.  It exports positive `a,b,g`, the exact class
+  surface, and the three entry-square formulas directly for the PRIMAL
+  rank-three projection.  Off diagonal, `P_D = -H_sharp`, so the sign vanishes
+  on squaring.
+
+**THE CLASS-REPRESENTATIVE PRIMAL CHART IS NOW EXPLICIT.**  The semantic
+dead-row calculation no longer needs to transport through a second sharp
+frame itself.  Its remaining member-level debt is precisely the signed ratio
+between labels `1,2` (and `3,4`) inside each sharp parallel class.  The
+division-free projection laws of entry 124 determine the SQUARE of every such
+ratio.  Next: land those member replacement square laws for `projectionOfDesign
+D`, then eliminate the dead-face diagonal system and identify the commutator
+square with entry 123.

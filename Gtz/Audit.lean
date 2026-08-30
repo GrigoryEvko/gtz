@@ -1365,6 +1365,7 @@ import Gtz.Wave.RankTwoTieClassChartLaws
 import Gtz.Wave.RankTwoClassTotalGapReading
 import Gtz.Wave.FiveThreeSharpTotalGapClass
 import Gtz.Wave.FiveThreeSharpHatClassReadings
+import Gtz.Wave.FiveThreeSharpProjectionClassReadings
 import Gtz.Wave.InvariantBudgets
 import Gtz.Wave.KTwoCapSum
 import Gtz.Wave.BracketContractionTax
@@ -45030,3 +45031,7 @@ and the primitive tie package. -/
 #print axioms Gtz.totalGapHat_classRepresentative_readings
 #print axioms Gtz.totalGapHat_classRepresentative_offdiag_sq
 #print axioms Gtz.exists_totalGapHat_classRepresentative_offdiag_sq
+
+-- Primal projection recovered from the sharp rank-two total-gap hat
+#print axioms Gtz.projectionOfDesign_eq_one_sub_totalGapHat_naimarkSharpDesign
+#print axioms Gtz.exists_projectionOfDesign_classRepresentative_offdiag_sq_of_sharp
