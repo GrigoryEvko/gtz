@@ -7963,6 +7963,12 @@ import Gtz.Wave.FiveThreeSplitSlopeDetection
 -- The positive split slope fires a genuinely positive-definite adjacent
 -- triple somewhere along every vanishing-scale realization of that germ.
 import Gtz.Wave.FiveThreeSplitGermExclusion
+-- Positive stationary balance cancels arbitrary common base motion in a
+-- two-sided split and forces a finite strict active block.
+import Gtz.Wave.BalancedSplitGermExclusion
+-- Every primitive five-three tie carries a strict stationary multiplier for
+-- which every live split profile escapes every chart tangent on one sign.
+import Gtz.Wave.FiveThreeBalancedSplitSlope
 -- Local planar equality rigidity: silence against a tight cluster triangle
 -- plus nonpositive product-conic defect forces an existing cluster atom.
 import Gtz.Planar.SilentVertexRigidity

@@ -1399,6 +1399,8 @@ import Gtz.Wave.FiveThreeProductStationary
 import Gtz.Wave.FiveThreeDoubletonShareFloor
 import Gtz.Wave.FiveThreeSplitSlopeDetection
 import Gtz.Wave.FiveThreeSplitGermExclusion
+import Gtz.Wave.BalancedSplitGermExclusion
+import Gtz.Wave.FiveThreeBalancedSplitSlope
 import Gtz.Planar.SilentVertexRigidity
 import Gtz.Planar.SilentAtomRigidity
 import Gtz.Wave.InvariantBudgets
@@ -45367,6 +45369,10 @@ and the primitive tie package. -/
 #print axioms Gtz.exists_adjacentDominator_positive_signedSplitSlope_fiveThree
 #print axioms Gtz.exists_posDef_of_positive_nullSlope_firstOrder
 #print axioms Gtz.exists_adjacentDominator_strict_splitGerm_fiveThree
+#print axioms Gtz.exists_positive_twoSidedSlope_of_strictBalance
+#print axioms Gtz.splitSlope_eq_zero_of_balanced_twoSided_refusals
+#print axioms Gtz.exists_posDef_of_balanced_twoSided_split_firstOrder
+#print axioms Gtz.exists_positiveStationary_twoSidedSplitSlope_fiveThree
 
 -- One-point equality rigidity on the planar product conic
 #print axioms Gtz.silent_heavy_nonposDefect_is_cluster
