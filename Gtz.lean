@@ -7975,6 +7975,9 @@ import Gtz.Wave.ChartSecantTangent
 -- A collapsing nonparallel pair has, after orthogonal centering and
 -- subselection, a positive vanishing scale and a live unit split velocity.
 import Gtz.Wave.CenteredSplitExtraction
+-- Joint normalization of chart motion and angular splitting; the limiting
+-- chart norm and split ratio add exactly to one.
+import Gtz.Wave.SplitChartCommonScale
 -- Local planar equality rigidity: silence against a tight cluster triangle
 -- plus nonpositive product-conic defect forces an existing cluster atom.
 import Gtz.Planar.SilentVertexRigidity
