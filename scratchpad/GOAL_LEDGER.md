@@ -5317,3 +5317,53 @@ for `t_a+t_b+t_c`; contrapositively, a circuit-plane collapse forces a second
 light atom or a merge.  Feed that alternative to `TwoSpikeCollapse` and the
 Klein-symmetric `K_4` slice.  The independent-enemy coexistence branch and
 the global pair family remain open; the final theorem is not yet proved.
+
+## 2026-08-30 (eighty-seventh entry): the singular point in exact coordinates
+
+`Gtz/Wave/CollapseSingularPoint.lean`, full `lake build Gtz Gtz.Audit` green
+at 10,525 jobs, nine pins exactly `[propext, Classical.choice, Quot.sound]`.
+
+- [K] The configuration.  In the frame `(p, q, n)` with `p` along `u + v`
+  and `q` along `u - v`: spikes `u = (sqrt 3/2, 1/2, 0)`, `v = (sqrt 3/2, -1/2, 0)`;
+  heavy atoms `w = (0, sqrt 6/3, 1)`, `g = (0, sqrt 6/3, -1)` of leverage `5/3`;
+  ghosts `a = (sqrt 2, 0, 1)`, `e = (sqrt 2, 0, -1)` of leverage `3`.  The
+  ghosts are the intersection lines forced by the four dependencies
+  `[a,u,g] = [a,w,v] = [u,w,e] = [e,v,g] = 0`, all proved
+  (`collapse_bracket_*`).  Every proof is a `linear_combination` against
+  `sqrt 2 ^ 2 = 2` and `sqrt 3 ^ 2 = 3` with cofactors computed by polynomial
+  reduction (`gen_singular.py`).
+- [K] `collapse_defect_identity`: `(1/2)(A_w + A_g) = twoSpikeDefect (2/3) u v`,
+  and `collapse_share_relation` derives `(2/3)(1 + |u.v|) = 1` from the
+  collapse relation of entry eighty-two, the first consumer of that module.
+- [K] The determinant table, exact in the spike leverage `L`:
+  `det{a,e,u} = -3` (`collapse_det_ghostPair_spike`),
+  `det{a,w,u} = det{w,g,u} = -1/3`, `det{a,g,u} = -(6L+1)/3`,
+  `det{w,u,v} = -(3 L_b + 3 L_f - 4)/6`, `det{a,u,v} = -(L_b + L_f - 4)/2`,
+  `det{w,g,a} = 0`, `det{w,a,e} = -4`.  So the failing triple of the cell has
+  determinant `-3` at EVERY spike leverage, and the measured `-2.71` at floor
+  `0.06` was this constant.
+- [K] `collapse_heavyPair_ghost_posSemidef` and `collapse_heavyPair_ghost_null`:
+  `{w, g, a}` is a weak dominator whose null vector is the other ghost `e`; its
+  form is `(x_0 + sqrt 2 x_2)^2 + x_1^2/3`.  This is the nonblind shared-pair
+  structure at the singular point: the enemy reads the null probe.
+- [K] The refusals: `collapse_heavyPair_spike_refused` for every `L` through
+  the threshold theorem of entry eighty-two at equality (`2 sigma (1-c^2) = 1`);
+  `collapse_ghost_twoSpikes_refused` and `collapse_heavy_twoSpikes_refused`
+  for every pair of leverages through the normal refusal with the reading
+  exactly at unit level (`collapse_ghost_normal_reading`); the determinant
+  refusals of `{a,e,u}`, `{a,w,u}`, `{w,a,e}`.  So at the singular point no
+  triple is strict at any spike leverage and two triples are exactly weak: a
+  tie at infinity, written down.
+
+Structural reading.  The four atoms `w, g, u, v` form a `(4,3)` counterexample
+family at the exact threshold; the two ghosts sit on the intersection lines
+of the dependency planes where `{w,g,a}` and `{w,g,e}` are exactly weak and
+every ghost triple is refused.  Primitive near-ties are perturbations with
+positive ghost weights, and the measured cost of positivity is `64 tau^4`.
+
+Next action: the perturbation theory at this exact point.  Expand the twenty
+gaps to second order in the ghost weights and the spike inverse leverages
+with the twin involution `a <-> e, w <-> g`, and identify the first order at
+which the twenty refusals contradict Parseval.  The exact coordinates make
+every coefficient an element of `Q(sqrt 2, sqrt 3)`.  The global pair family,
+interior branch B, and the final theorem remain open.

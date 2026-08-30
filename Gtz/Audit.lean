@@ -1788,6 +1788,7 @@ import Gtz.Wave.UniqueCircuitThreeFanBudget
 import Gtz.Wave.CircuitThreeFanLorentzBalance
 import Gtz.Wave.LorentzReverseCauchyGap
 import Gtz.Wave.TwoSpikeCollapse
+import Gtz.Wave.CollapseSingularPoint
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -44673,3 +44674,15 @@ and the primitive tie package. -/
 #print axioms Gtz.collapse_threshold
 #print axioms Gtz.twoSpikeCollapse_dichotomy
 #print axioms Gtz.not_posDef_moderate_twoSpikes_of_normal_reading_le
+
+-- Gtz/Wave/CollapseSingularPoint.lean: the singular point in exact coordinates, its
+-- defect identity, four dependencies, gap determinants and refusals.
+#print axioms Gtz.collapse_defect_identity
+#print axioms Gtz.collapse_share_relation
+#print axioms Gtz.collapse_bracket_aug
+#print axioms Gtz.collapse_det_ghostPair_spike
+#print axioms Gtz.collapse_det_heavyPair_spike
+#print axioms Gtz.collapse_heavyPair_ghost_posSemidef
+#print axioms Gtz.collapse_heavyPair_ghost_null
+#print axioms Gtz.collapse_heavyPair_spike_refused
+#print axioms Gtz.collapse_ghost_twoSpikes_refused

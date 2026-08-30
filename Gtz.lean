@@ -7767,3 +7767,6 @@ import Gtz.Wave.LorentzReverseCauchyGap
 -- The exact laws of the two-spike collapse of the shared-pair cell: the
 -- share relation `sigma (1 + |c|) = 1` and the `2/3` threshold.
 import Gtz.Wave.TwoSpikeCollapse
+-- The singular point of the problem in exact coordinates: the collapse
+-- configuration with its dependencies, determinants and refusals.
+import Gtz.Wave.CollapseSingularPoint
