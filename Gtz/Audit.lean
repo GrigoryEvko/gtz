@@ -1378,6 +1378,10 @@ import Gtz.Wave.FiveThreeRawStationaryReindex
 import Gtz.Wave.FiveThreeDeadRowScalarElimination
 import Gtz.Wave.FiveThreeDeadRowSemanticBridge
 import Gtz.Wave.FiveThreeMovingLiveness
+import Gtz.Wave.FiveThreeFixedDiagonalRefutation
+import Gtz.Wave.FiveThreeFixedScalarElimination
+import Gtz.Wave.FiveThreeFixedSemantic
+import Gtz.Wave.FiveThreeFixedSemanticSwap
 import Gtz.Wave.InvariantBudgets
 import Gtz.Wave.KTwoCapSum
 import Gtz.Wave.BracketContractionTax
@@ -45150,3 +45154,45 @@ and the primitive tie package. -/
 #print axioms Gtz.false_of_fiveThreeRawStationary_dead_one_three
 #print axioms Gtz.pos_or_pos_of_nonneg_of_not_both_zero
 #print axioms Gtz.fiveThreeRawStationary_moving_marginals_pos
+
+-- Exact refutation of diagonal-only fixed positivity
+#print axioms Gtz.fiveThreeFixedDiagonalWitnessWeight_pos
+#print axioms Gtz.fiveThreeFixedDiagonalWitnessWeight_sum_one
+#print axioms Gtz.fiveThreeFixedDiagonalWitnessMultiplier_nonneg
+#print axioms Gtz.fiveThreeFixedDiagonalWitness_class_laws
+#print axioms Gtz.fiveThreeFixedDiagonalWitness_cleared_diagonals
+#print axioms Gtz.fiveThreeFixedDiagonalWitness_fixed_zero
+#print axioms Gtz.not_fixedMultiplier_pos_of_classLaws_and_clearedDiagonals
+
+-- Rank-seven scalar elimination of the fixed coefficients
+#print axioms Gtz.fiveThreeFixed_eq_eliminated
+#print axioms Gtz.fiveThreeFixedEliminationScale_pos
+#print axioms Gtz.fiveThreeFixedEliminatedNumerator_weight_factor
+#print axioms Gtz.fiveThreeFixedEliminationScale_weight_factor
+#print axioms Gtz.fiveThreeFixed_factored_cancel
+#print axioms Gtz.fiveThreeFixedEliminated_eq_weight
+#print axioms Gtz.fiveThreeFixed_weight_formula_pos
+#print axioms Gtz.fiveThreeFixed_eq_weight_of_system
+
+-- First doubleton class: the fixed nu4 and nu5 formulas
+#print axioms Gtz.fiveThreeCanonicalRawCommutator_zero_three_factor
+#print axioms Gtz.fiveThreeRawStationary_comm_zero_three_aggregate
+#print axioms Gtz.fiveThreeRawStationary_fixed_four_formula
+#print axioms Gtz.fiveThreeRawStationary_fixed_four_pos
+#print axioms Gtz.fiveThreeCanonicalRawCommutator_zero_four_factor
+#print axioms Gtz.fiveThreeRawStationary_comm_zero_four_aggregate
+#print axioms Gtz.fiveThreeRawStationary_fixed_five_formula
+#print axioms Gtz.fiveThreeRawStationary_fixed_five_pos
+
+-- Class swap: the fixed nu6 and nu7 formulas and full liveness
+#print axioms Gtz.fiveThreeCanonicalRawCommutator_zero_one_fixed_factor
+#print axioms Gtz.fiveThreeRawStationary_comm_zero_one_fixed_aggregate
+#print axioms Gtz.fiveThreeRawStationary_fixed_six_formula
+#print axioms Gtz.fiveThreeRawStationary_fixed_six_pos
+#print axioms Gtz.fiveThreeCanonicalRawCommutator_zero_two_fixed_factor
+#print axioms Gtz.fiveThreeRawStationary_comm_zero_two_fixed_aggregate
+#print axioms Gtz.fiveThreeRawStationary_fixed_seven_formula
+#print axioms Gtz.fiveThreeRawStationary_fixed_seven_pos
+#print axioms Gtz.fiveThreeRawStationary_fixed_all_pos
+#print axioms Gtz.fiveThreeUnitMultiplier_pos_of_raw_pos
+#print axioms Gtz.fiveThreeUnitStationary_full_liveness

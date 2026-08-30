@@ -7906,6 +7906,12 @@ import Gtz.Wave.FiveThreeDeadRowSemanticBridge
 -- The remaining three dead faces, the symmetric cleared diagonal system, and
 -- strict liveness of every row and column of the moving multiplier table.
 import Gtz.Wave.FiveThreeMovingLiveness
+-- Exact diagonal-only counterexample, rank-seven fixed-multiplier
+-- elimination, all four positive weight formulas, and normalized liveness.
+import Gtz.Wave.FiveThreeFixedDiagonalRefutation
+import Gtz.Wave.FiveThreeFixedScalarElimination
+import Gtz.Wave.FiveThreeFixedSemantic
+import Gtz.Wave.FiveThreeFixedSemanticSwap
 -- The circuit slice of the Klein-symmetric family: the exact `K4` incidence of the
 -- three-branch atlas, its chart relation, and its tie-freeness at light weights.
 import Gtz.Wave.SymmetricCollapseCircuitSlice

@@ -7710,3 +7710,55 @@ strict positivity of the four fixed coefficients `nu4,...,nu7`.  Next:
 falsify diagonal-only fixed positivity over the full class-weight surface; if
 it survives, extract its exact nonnegative certificate from the five cleared
 rows before spending any further commutator equation.
+
+## 2026-08-30 (one-hundred-thirty-ninth entry): the full five-three multiplier is live
+
+- [K, negative control] `Gtz/Wave/FiveThreeFixedDiagonalRefutation.lean`
+  gives an exact rational counterexample to diagonal-only fixed positivity:
+
+      weights = (3/4, 1/100, 9/100, 7/50, 1/100),
+      (A,B,G) = (1/6, 9/2, 17/6),
+      nu = (1/2250, 104/19125, 0, 0, 0, 3/850, 1/750, 1/500).
+
+  All weights are positive and sum to one; the three class leverage laws, the
+  class surface, multiplier nonnegativity, and all five cleared diagonal rows
+  hold exactly, while `nu4=0`.  The universal implication is formally refuted
+  by `not_fixedMultiplier_pos_of_classLaws_and_clearedDiagonals`.  This closes
+  the diagonal-only door: fixed positivity must consume commutation.
+- [K] `Gtz/Wave/FiveThreeFixedScalarElimination.lean`: five diagonal rows plus
+  one appropriate commutator row determine one fixed coefficient.  The
+  Cramer scale factors as
+
+      10 A C0 G (2A+1)(8BG-1)(8BG+1) > 0.
+
+  Its numerator and denominator share the two strictly negative factors from
+  the moving dead-row calculation, so exact cancellation gives
+
+      U = t4*(t1+t2)/(5*(t0+t1+t2)).
+
+- [K] `Gtz/Wave/FiveThreeFixedSemantic.lean` and
+  `FiveThreeFixedSemanticSwap.lean` identify the four actual commutator rows
+  and transport the scalar formula through both member swaps and the class
+  interchange.  Every actual raw stationary datum satisfies
+
+      nu4 = t4*(t1+t2) / (5*(t0+t1+t2)),
+      nu5 = t3*(t1+t2) / (5*(t0+t1+t2)),
+      nu6 = t2*(t3+t4) / (5*(t0+t3+t4)),
+      nu7 = t1*(t3+t4) / (5*(t0+t3+t4)).
+
+  Strict weight positivity makes all four coefficients strictly positive.
+  `fiveThreeUnitMultiplier_pos_of_raw_pos` transports this through the
+  normalization, and `fiveThreeUnitStationary_full_liveness` combines it with
+  entry 138: the normalized stationary multiplier has every fixed coefficient
+  positive and a positive member in every moving row and column.
+- Full gate green at 10,577 jobs.  Every new public theorem has exactly
+  `[propext, Classical.choice, Quot.sound]`; no `sorryAx` or unknown constants.
+
+**`FiveThreeBalancedMultiplierLiveness` IS CLOSED IN SUBSTANCE.**  The former
+measured floors are replaced by four exact formulas and four exact dead-face
+exclusions.  The remaining splice is selection-level, not liveness: instantiate
+the landed strict checkerboard homogeneous relation for the SAME explicit
+tight rows carried by `FiveThreeExplicitTightRowsData`, apply
+`exists_strictlyPositive_shift_of_checkerboard` to the four moving unit
+multipliers, preserve the already-positive fixed four, and package a strictly
+positive stationary multiplier on all eight active triples.
