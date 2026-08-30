@@ -7862,6 +7862,9 @@ import Gtz.Wave.FiveThreeDeadRowCommSquare
 -- Division-free diagonal, same-class and cross-class projection formulas for
 -- every rank-two tie class; the sharp-chart input to the semantic identity.
 import Gtz.Wave.RankTwoTieClassChartLaws
+-- The 3x3 class-level Cramer system for all six total-gap inverse readings;
+-- this replaces the symbolic five-label inverse in the sharp transport.
+import Gtz.Wave.RankTwoClassTotalGapReading
 -- The circuit slice of the Klein-symmetric family: the exact `K4` incidence of the
 -- three-branch atlas, its chart relation, and its tie-freeness at light weights.
 import Gtz.Wave.SymmetricCollapseCircuitSlice

@@ -1362,6 +1362,7 @@ import Gtz.Wave.CheckerboardPositiveShift
 import Gtz.Wave.FiveThreeLivenessDiagonalRefutation
 import Gtz.Wave.FiveThreeDeadRowCommSquare
 import Gtz.Wave.RankTwoTieClassChartLaws
+import Gtz.Wave.RankTwoClassTotalGapReading
 import Gtz.Wave.InvariantBudgets
 import Gtz.Wave.KTwoCapSum
 import Gtz.Wave.BracketContractionTax
@@ -45012,3 +45013,8 @@ and the primitive tie package. -/
 #print axioms Gtz.two_mul_classWeight_mul_projection_diagonal
 #print axioms Gtz.four_mul_classWeight_sq_mul_projection_sq_sameClass
 #print axioms Gtz.four_mul_classWeights_mul_projection_sq_crossClass
+
+-- Canonical class-level total-gap inverse readings
+#print axioms Gtz.selectionClassLinearSystem_cramer
+#print axioms Gtz.selectionClassTotalGap_reading_system
+#print axioms Gtz.selectionClassTotalGap_inverse_readings

@@ -7200,3 +7200,37 @@ the tight-projector/diagonal elimination.  The sharp atom coordinates and
 their arbitrary orientations have been removed: every even chart monomial
 needed by the squared identity is now a polynomial in the five weights and
 the three class totals.
+
+## 2026-08-30 (one-hundred-twenty-fifth entry): the sharp total-gap inverse is a three-by-three Cramer system
+
+- [K] `Gtz/Wave/RankTwoClassTotalGapReading.lean`, full gate green at 10,558
+  jobs; all three new pins have exactly
+  `[propext, Classical.choice, Quot.sound]`.
+- `selectionClassLinearSystem_cramer` lands the complete adjugate of the
+  canonical class system.  Its determinant is
+
+      -a^2 (16 b^2 g^2 - 1),
+
+  and all three solution coordinates are exported division-free.
+- `selectionClassTotalGap_reading_system` proves that the six inverse readings
+  of
+
+      A(alpha) + 2 A(beta) + 2 A(gamma) - I
+
+  satisfy that class system whenever the representative Gram is
+  `selectionStratumPlaneGram a b g`.
+- `selectionClassTotalGap_inverse_readings` composes the two and gives all six
+  cleared formulas.  In particular the cross readings are
+
+      a^2 D <alpha,G^-1 beta>  = a b (4g^2+1),
+      a^2 D <alpha,G^-1 gamma> = a g (4b^2+1),
+      a^2 D <beta,G^-1 gamma>  = -2a^2bg,
+
+  with `D=16b^2g^2-1`, and the three diagonal readings are equally explicit.
+
+**THE MATRIX-INVERSE DEBT IS CLOSED.**  The semantic dead-row formula no
+longer needs a symbolic `5 x 5` inverse or even a symbolic `2 x 2` inverse.
+The remaining calculation is finite substitution: use
+`totalGapHat_apply` with these six readings to write the primal sharp chart,
+form its eight kernel projectors, and eliminate the diagonal system on each
+dead face.  Every denominator and every sign source is now named.
