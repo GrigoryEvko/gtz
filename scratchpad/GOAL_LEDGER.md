@@ -7992,3 +7992,54 @@ multiplier, the common floor, and the sharp quadratic refusal law all speak in
 one literal selection.  The remaining true analytic wall is then the nearby
 tie-family recentering/perturbation-size estimate together with the averaged
 erased-weight slope sign.
+
+## 2026-08-30 (one-hundred-forty-fifth entry): every explicit chart row and design null share one kernel ray
+
+- [K] `Gtz/Wave/FiveThreeChartDesignNullTransport.lean`, full gate green at
+  10,582 jobs.  All seven pinned theorems have exactly
+  `[propext, Classical.choice, Quot.sound]`.
+- The transport is explicit.  For a rank-sized selected block and a chart-tight
+  ambient row `x`, define
+
+      x_C = restriction of x to C,
+      y   = diag(sqrt(t_C)) x_C,
+      u   = M_C^T y,
+
+  where `M_C` is the selected atom-row matrix.  The new definitions are
+  `chartTightLocalRow`, `chartTightWeightedLocalRow`, and
+  `chartTightDesignRawNull`.
+- `projectionBlock_mulVec_chartTightLocalRow_eq_zero` first restricts the
+  zero-value chart eigenvector equation.  Then
+  `selectedGramGap_mulVec_chartTightWeightedLocalRow_eq_zero` uses the exact
+  positive diagonal congruence
+
+      P_C - diag(t_C) = D_C (M_C M_C^T - I) D_C
+
+  and strict positivity of every diagonal entry to transport the kernel to the
+  selected Gram gap.
+- `chartTightDesignRawNull_isNull` applies `M_C^T` and proves
+
+      (M_C^T M_C - I) u = 0,
+
+  which is exactly `(subsetSum D C - I)u=0`.
+  `chartTightDesignRawNull_ne_zero` proves this is not a zero-vector artifact:
+  `x` is unit, `D_C` is invertible, and `M_C M_C^T y=y` forces
+  `M_C^T y != 0`.  `exists_unit_designNull_on_chartTightRay` supplies its unit
+  normalization.
+- **CAPSTONE:** `exists_positive_finEight_commonFloor_chartNullRays_fiveThree`.
+  On the SAME `Fin 8` indexing as the positive stationary multiplier and the
+  common transverse floor, the raw design null transported from each explicit
+  chart-tight row is a NONZERO multiple of the packaged unit design null.  The
+  one-dimensional kernel theorem supplies the coefficient and its nonzero
+  proof.
+
+**THE NULL-SELECTION MISMATCH IS CLOSED.**  Every squared erased-atom reading
+and every first-order deflation slope can now move between the chart-selected
+row and the common-floor unit design null by one explicit nonzero scale; no
+new active triple or null choice is introduced.  The next non-formal proof
+frontier is the averaged erased-weight slope itself.  Write the eight slopes
+on these transported rays, pair them with the positive multiplier, and
+falsify/prove strict positivity under the exact finite deflation caps and
+strict-pair conditions.  In parallel, the nearby-tie recentering must bound
+the eight perturbation Frobenius squares and transverse losses in the normal
+distance used by the wedge.

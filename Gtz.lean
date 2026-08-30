@@ -7924,6 +7924,9 @@ import Gtz.Wave.FiveThreeNormalProjectionWedge
 -- The canonical active pattern retained through the positive multiplier and
 -- one common transverse floor for all eight indexed weak dominators.
 import Gtz.Wave.FiveThreeUniformActiveFloor
+-- Exact positive-diagonal Gram-kernel transport from each explicit chart row
+-- to the corresponding three-dimensional design null ray.
+import Gtz.Wave.FiveThreeChartDesignNullTransport
 -- The circuit slice of the Klein-symmetric family: the exact `K4` incidence of the
 -- three-branch atlas, its chart relation, and its tie-freeness at light weights.
 import Gtz.Wave.SymmetricCollapseCircuitSlice

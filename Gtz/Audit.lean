@@ -1386,6 +1386,7 @@ import Gtz.Wave.FiveThreePositiveMultiplier
 import Gtz.Wave.FiveThreePositiveNormalCoercivity
 import Gtz.Wave.FiveThreeNormalProjectionWedge
 import Gtz.Wave.FiveThreeUniformActiveFloor
+import Gtz.Wave.FiveThreeChartDesignNullTransport
 import Gtz.Wave.InvariantBudgets
 import Gtz.Wave.KTwoCapSum
 import Gtz.Wave.BracketContractionTax
@@ -45241,3 +45242,12 @@ and the primitive tie package. -/
 #print axioms Gtz.exists_positive_finEight_stationary_pattern_fiveThree
 #print axioms Gtz.dominates_relabeledFiveThreeActiveTriple
 #print axioms Gtz.exists_positive_finEight_stationary_commonTransverseFloor_fiveThree
+
+-- Exact chart-tight to design-null transport on the same active rays
+#print axioms Gtz.projectionBlock_mulVec_chartTightLocalRow_eq_zero
+#print axioms Gtz.selectedGramGap_mulVec_chartTightWeightedLocalRow_eq_zero
+#print axioms Gtz.chartTightDesignRawNull_ne_zero
+#print axioms Gtz.chartTightDesignRawNull_isNull
+#print axioms Gtz.exists_unit_designNull_on_chartTightRay
+#print axioms Gtz.relabeledFiveThreeActiveTriple_card_three
+#print axioms Gtz.exists_positive_finEight_commonFloor_chartNullRays_fiveThree
