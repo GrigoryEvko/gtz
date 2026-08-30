@@ -1361,6 +1361,7 @@ import Gtz.Wave.FiveThreeCrossBlockTightRows
 import Gtz.Wave.CheckerboardPositiveShift
 import Gtz.Wave.FiveThreeLivenessDiagonalRefutation
 import Gtz.Wave.FiveThreeDeadRowCommSquare
+import Gtz.Wave.RankTwoTieClassChartLaws
 import Gtz.Wave.InvariantBudgets
 import Gtz.Wave.KTwoCapSum
 import Gtz.Wave.BracketContractionTax
@@ -45006,3 +45007,8 @@ and the primitive tie package. -/
 #print axioms Gtz.fiveThreeDeadRowCommSquare_pos
 #print axioms Gtz.comm_ne_zero_of_sq_eq_fiveThreeDeadRowCommSquare
 #print axioms Gtz.false_of_comm_eq_zero_of_sq_eq_fiveThreeDeadRowCommSquare
+
+-- Division-free projection entries of rank-two tie classes
+#print axioms Gtz.two_mul_classWeight_mul_projection_diagonal
+#print axioms Gtz.four_mul_classWeight_sq_mul_projection_sq_sameClass
+#print axioms Gtz.four_mul_classWeights_mul_projection_sq_crossClass

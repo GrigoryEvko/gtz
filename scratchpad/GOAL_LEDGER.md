@@ -7169,3 +7169,34 @@ equalities.  No optimization, sign choice, or margin remains after that.  The
 weight formula is manifestly positive and all four row/column cases follow by
 class swaps.  Fixed-coefficient positivity remains the other half of
 `FiveThreeBalancedMultiplierLiveness`.
+
+## 2026-08-30 (one-hundred-twenty-fourth entry): the sharp rank-two chart is weight-polynomial class by class
+
+- [K] `Gtz/Wave/RankTwoTieClassChartLaws.lean`, full gate green at 10,557
+  jobs; all three new pins have exactly
+  `[propext, Classical.choice, Quot.sound]`.
+- `two_mul_classWeight_mul_projection_diagonal`: for a member `i` of a
+  rank-two tie class of total weight `T`,
+
+      2 T P_ii = t_i (T+1).
+
+- `four_mul_classWeight_sq_mul_projection_sq_sameClass`: for two members of
+  the same class,
+
+      4 T^2 P_ij^2 = t_i t_j (T+1)^2.
+
+- `four_mul_classWeights_mul_projection_sq_crossClass`: for members of
+  distinct classes `A,B`,
+
+      4 T_A T_B P_ij^2 = t_i t_j (1-T_A)(1-T_B).
+
+  All three identities are division-free and coordinate-free.  They consume
+  the landed class leverage law, the same-class parallel law, and the
+  cross-class pair-gap flatness.  No square-root sign choice survives.
+
+**THE SHARP-CHART INPUT TO THE DEAD-ROW FORMULA IS NOW KERNEL.**  What remains
+inside `FiveThreeDeadRowCommSquareSemantic` is the sharp-duality inverse and
+the tight-projector/diagonal elimination.  The sharp atom coordinates and
+their arbitrary orientations have been removed: every even chart monomial
+needed by the squared identity is now a polynomial in the five weights and
+the three class totals.
