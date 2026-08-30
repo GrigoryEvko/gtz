@@ -7776,6 +7776,9 @@ import Gtz.Wave.CircuitThreeFanHeavyCompletionCollar
 -- Below the `1/6` circuit-plane wall, the quantitative excluded atom is
 -- automatically the heavy completion; the other two labels are enumerated.
 import Gtz.Wave.CircuitThreeFanExcludedLabelBridge
+-- Every primitive tie has either the quantitative independent enemy or the
+-- complete finite circuit atlas at an arbitrary light scale.
+import Gtz.Wave.PrimitiveTieEnemyCircuitAtlas
 -- The exact laws of the two-spike collapse of the shared-pair cell: the
 -- share relation `sigma (1 + |c|) = 1` and the `2/3` threshold.
 import Gtz.Wave.TwoSpikeCollapse

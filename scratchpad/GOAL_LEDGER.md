@@ -5413,6 +5413,40 @@ before the circuit-plane weight can collapse and routes the branch into the
 landed two-spike/Klein-`K_4` boundary.  The enemy coexistence branch and global
 pair family remain open; `GtzWeighted 6 3` is not yet proved.
 
+## 2026-08-30 (ninety-second entry): every primitive tie has an enemy or the final finite circuit atlas
+
+`Gtz/Wave/PrimitiveTieEnemyCircuitAtlas.lean`, full
+`lake build Gtz Gtz.Audit` green at 10,530 jobs.  Its pin shows exactly
+`[propext, Classical.choice, Quot.sound]`.
+
+- [K] `exists_oneTwentyFivePair_enemy_or_finiteCircuitAtlas`: for EVERY
+  primitive `(6,3)` tie and EVERY scale `tau >= 0`, there are labels
+  `excluded, first, second` with
+
+      t_excluded >= 1/6,      pairGapMinor(first,second) >= 1/25,
+
+  and one of the following outcomes:
+
+  1. an independent negative completion of the quantitative pair;
+  2. a unique dependent negative circuit whose three plane weights total at
+     least `1/6`;
+  3. two named completion labels with the exact complement partition, one of
+     which has weight below `tau`, or else the full asymmetric Lorentz collar
+     of entries ninety and ninety-one.
+
+The proof composes the fan-free enemy/circuit dichotomy with the `1/6` plane
+wall and excluded-label bridge.  It introduces no new residual Prop and no
+compactness assumption.  The primitive circuit branch is now a finite labelled
+atlas, not an unclassified degeneration.
+
+Next action: attack the only remaining circuit-face mathematics: the two named
+light candidates at the exact singular point.  Use the coordinates of
+`CollapseSingularPoint` and the asymmetric orders (linear for heavy-light
+merges, quadratic for the three-factor excess, cubic only for light-light) to
+compute the first nonzero Parseval/refusal obstruction.  Separately, the
+independent-enemy alternative is exactly the shared-pair coexistence frontier,
+and the global pair family remains open.  `GtzWeighted 6 3` is not yet proved.
+
 ## 2026-08-30 (eighty-eighth entry): the quadruple point of the chart slice
 
 Leading-order analysis of the slice at the corner (`H` heavy with

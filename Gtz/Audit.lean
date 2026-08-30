@@ -1791,6 +1791,7 @@ import Gtz.Wave.CircuitThreeFanLorentzCollar
 import Gtz.Wave.CircuitThreeFanEuclideanCollar
 import Gtz.Wave.CircuitThreeFanHeavyCompletionCollar
 import Gtz.Wave.CircuitThreeFanExcludedLabelBridge
+import Gtz.Wave.PrimitiveTieEnemyCircuitAtlas
 import Gtz.Wave.TwoSpikeCollapse
 import Gtz.Wave.CollapseSingularPoint
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
@@ -44692,6 +44693,10 @@ and the primitive tie package. -/
 -- Gtz/Wave/CircuitThreeFanExcludedLabelBridge.lean: the quantitative excluded
 -- atom chooses the heavy completion and leaves two named light candidates.
 #print axioms Gtz.exists_twoCompletions_light_or_asymmetricLorentzCollar
+
+-- Gtz/Wave/PrimitiveTieEnemyCircuitAtlas.lean: unconditional quantitative
+-- enemy or final finite circuit atlas at every primitive tie.
+#print axioms Gtz.exists_oneTwentyFivePair_enemy_or_finiteCircuitAtlas
 
 -- Gtz/Wave/TwoSpikeCollapse.lean: the exact laws of the two-spike collapse of the
 -- shared-pair cell, the share relation and the `2/3` threshold.
