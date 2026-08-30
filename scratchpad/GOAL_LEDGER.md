@@ -3841,3 +3841,65 @@ sixty-one, with at least one edge of size `1/25`, forces either a generic
 dominator or a named enemy-overlap pattern already consumed by Target A.  Do
 not return to complement averages: their sign was explicitly refuted in entry
 sixty-one.
+
+## 2026-08-30 (sixty-third entry): the quantitative pair reaches enemy/circuit/fan microstructure
+
+`Gtz/Wave/QuantitativePairTieFan.lean`, full
+`lake build Gtz Gtz.Audit` green at 10,501 jobs.  All four public pins show
+exactly `[propext, Classical.choice, Quot.sound]`.
+
+- [K] `negativeCompletion_or_all_dominates_of_isTie_of_heavy_admissiblePair`:
+  at an all-heavy `(6,3)` tie, a strictly positive pair has either a genuine
+  completion with negative gap determinant or EVERY one of its four genuine
+  completions weakly dominates.  The proof uses the landed pairwise tie sign
+  law individually; in the no-negative branch each determinant is exactly
+  zero, and `dominates_of_gapDet_eq_zero_of_pairGapMinor_pos` promotes it.
+- [K] `exists_oneTwentyFivePair_negativeCompletion_or_fourFan` spends entry
+  sixty-two at a primitive tie.  It produces distinct `e,a,b` with
+  `t_e >= 1/6`, `m_ab >= 1/25`, and then one of:
+
+      exists c != a,b, det(S_abc-I) < 0;
+      or forall c != a,b, Dominates D {a,b,c}.
+
+  Thus the quantitative complement edge is now tied to the actual tie
+  microstructure rather than left as a free graph edge.
+- [K] `exists_oneTwentyFivePair_enemy_or_circuit_or_fourFan` splits the
+  negative completion by its bracket.  Every primitive tie therefore carries
+  one of exactly three named configurations on a pair of minor at least
+  `1/25`: an independent negative enemy, a dependent negative circuit, or a
+  four-completion weak-dominator fan.
+- [K, exact negative control]
+  `uniformTieDesign_positivePair_twoThree_fourFan`: the shipped uniform
+  `(6,3)` tie has positive pair `{2,3}` and all four genuine completions
+  dominate.  The proof transports the four corresponding parent dominators
+  through the exact parallel split.  This design has parallel pair `{0,1}`;
+  hence the fan is real at the correct size, and any fan kill MUST consume
+  primitivity.
+
+Falsification/closed doors:
+
+- [exact, refuted] “Every positive pair at a tie has a negative completion” is
+  false by the uniform-tie theorem above.  At the `(5,3)` diamond, numerical
+  calibration also finds four positive pairs whose three genuine completions
+  all have determinant zero.
+- [K/M, already closed] Four singular completions do not force the four
+  outside atoms coplanar: `PairBudgetEqualityWitness.lean` carries an exact
+  rational spanning-outside witness.  That witness is not a tie, so it refutes
+  the unconditional geometric implication but does not decide the primitive
+  tie fan.
+
+Orientation: this is the first direct bridge from the new pair-family
+selection into the coexistence/capture vocabulary.  In the independent branch
+the `1/25` pair lies in an enemy; in the dependent branch it lies in a captured
+circuit; the only branch not already expressed in an existing attack language
+is the **primitive quantitative four-fan**.  No claim is made that this fan is
+empty.
+
+Next action: test the primitive four-fan as a genuine local residual, not by
+the refuted coplanarity route.  The right exact data are the four corank-one
+null probes and their Parseval/KKT balance.  First run a direct chart search
+for a primitive `(6,3)` tie with `m_ab >= 1/25` and all four completions weak;
+if infeasible with margin, extract the active balance.  In parallel, the
+independent-enemy branch can be fed to the landed overlap trichotomy, while the
+dependent branch can be fed to captured-plane rigidity.  The global final
+goal and `PairMinorPositiveSixThree` remain open.

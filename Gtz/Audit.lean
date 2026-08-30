@@ -1764,6 +1764,7 @@ import Gtz.Wave.ErasedTripleAdjugateResolution
 import Gtz.Wave.SpikeProductMultiplierProbability
 import Gtz.Wave.ComplementAdmissiblePair
 import Gtz.Wave.ComplementPairMinorFloor
+import Gtz.Wave.QuantitativePairTieFan
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -44426,3 +44427,11 @@ and the primitive tie package. -/
 #print axioms Gtz.exists_pair_away_pairGapMinor_weight_floor
 #print axioms Gtz.exists_pairGapMinor_weight_floor_avoiding
 #print axioms Gtz.exists_heavyLabel_complement_pairGapMinor_ge_oneTwentyFive
+
+-- Gtz/Wave/QuantitativePairTieFan.lean: the forced quantitative pair at a
+-- primitive tie splits into an enemy, a dependent circuit, or four weak
+-- dominators; the uniform split tie realizes the nonprimitive four-fan.
+#print axioms Gtz.negativeCompletion_or_all_dominates_of_isTie_of_heavy_admissiblePair
+#print axioms Gtz.exists_oneTwentyFivePair_negativeCompletion_or_fourFan
+#print axioms Gtz.exists_oneTwentyFivePair_enemy_or_circuit_or_fourFan
+#print axioms Gtz.uniformTieDesign_positivePair_twoThree_fourFan
