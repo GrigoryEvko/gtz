@@ -1777,6 +1777,7 @@ import Gtz.Wave.PositiveKernelZMatrixRigidity
 import Gtz.Wave.FourBlockEqualityIncidence
 import Gtz.Wave.FourBlockEqualityPartition
 import Gtz.Wave.FourBlockEqualityOriented
+import Gtz.Wave.FourBlockEqualityCongruence
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -44573,3 +44574,10 @@ and the primitive tie package. -/
 #print axioms Gtz.orientedFour_unitOutsideDefect_offDiag_nonpos_of_refusal
 #print axioms Gtz.orientedFour_parallel_or_pairPlanes_of_unitOutside_refusal
 #print axioms Gtz.two_unitOutside_refusals_distinct_pairPlanes
+
+-- Gtz/Wave/FourBlockEqualityCongruence.lean: the six-case equality shell in
+-- raw coordinates, including its direct primitive-tie consumer.
+#print axioms Gtz.tripleBracket_transpose_mulVec_eq_zero_iff
+#print axioms Gtz.pairGramDet_pos_transpose_mulVec_of_pos
+#print axioms Gtz.two_outside_fourBlock_inverseShell_distinct_pairPlanes
+#print axioms Gtz.primitiveTie_fourBlock_distinct_pairPlanes

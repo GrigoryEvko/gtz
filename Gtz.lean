@@ -7733,3 +7733,6 @@ import Gtz.Wave.FourBlockEqualityPartition
 -- Transport the equality graph through the canonical non-unit orientation:
 -- two independent outside atoms must choose distinct circuit diagonals.
 import Gtz.Wave.FourBlockEqualityOriented
+-- Pull the six circuit-diagonal cases through the arbitrary block whitener and
+-- discharge their hypotheses from an actual primitive `(6,3)` tie.
+import Gtz.Wave.FourBlockEqualityCongruence

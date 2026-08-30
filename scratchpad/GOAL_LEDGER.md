@@ -4625,3 +4625,57 @@ the Parseval weights and transport the other five by relabeling.  The measured
 escape (one block weight to zero and two simultaneous merges) is the required
 negative control.  The enemy/circuit branches, global pair target, and final
 theorem remain open.
+
+## 2026-08-30 (seventy-eighth entry): the six cases reach an actual primitive tie
+
+`Gtz/Wave/FourBlockEqualityCongruence.lean`, full
+`lake build Gtz Gtz.Audit` green at 10,514 jobs.  All four pins show exactly
+`[propext, Classical.choice, Quot.sound]`.
+
+- [K] `tripleBracket_transpose_mulVec_eq_zero_iff`: bracket zero is invariant
+  under an invertible common congruence.
+- [K] `pairGramDet_pos_transpose_mulVec_of_pos`: strict pair independence is
+  also preserved.  The proof uses injectivity of the transpose mulVec map and
+  the exact zero-pair-Gram proportionality theorem.
+- [K] `two_outside_fourBlock_inverseShell_distinct_pairPlanes`: the unit-shell
+  six-case theorem now holds for an arbitrary positive four-block.  Its public
+  interface uses only the raw block atoms, raw outside atoms, inverse-shell
+  equalities, exchange refusals and raw pair independence.
+- [K] `primitiveTie_fourBlock_distinct_pairPlanes`: every remaining hypothesis
+  is discharged from an ACTUAL primitive `(6,3)` tie, a positive card-four
+  subset, its four erase-one weak dominators, and the two complementary
+  labels.  Thus the cluster is no longer only a free matrix leaf: a primitive
+  tie carrying the four-block package lies in one of six explicit raw
+  bracket-incidence patterns.
+
+Falsification/inhabitation tests [M]:
+
+- `strict_tetra_block_search.py`, 36 full-Parseval starts with positive weight,
+  heavy, strict-block and numerical-primitivity floors: no primitive feasible
+  point.  The best penalty is exactly the cost of one failed `0.001`
+  primitivity floor.
+- SLSQP enforces the four block eigenvalue equations to `1.7e-14` and all
+  no-strict inequalities, but optimizes the minimum pair wedge only to
+  `6.1e-16`.  One basin has atom `1 = atom 4` to printed precision; another
+  has atom `0 = -atom 5`.  All six weights remain positive.  This supports,
+  but does not prove, emptiness of the primitive package.
+- [M, refuted] Parseval plus two distinct circuit-diagonal BRACKET patterns is
+  not enough.  `circuit_diagonal_weight_scan.py` finds a well-conditioned
+  positive solution on its first accepted random block, with minimum weight
+  `0.0161`.  It has strict triples with least-eigenvalue margins
+  `0.1068, 0.0304, 0.0208, 0.0175, ...`.  Therefore any bracket-only or
+  Parseval-only kill is false; the full twelve tie refusals are load-bearing.
+
+The refuter identifies the information lost by the present capstone: a true
+selector cut has four ZERO DEFECT entries, not merely two pair-plane bracket
+zeros.  Under the raw congruence those are the inverse-metric equations
+
+    g_iᵀ B⁻¹ g_j = (g_iᵀ B⁻¹ x)(g_jᵀ B⁻¹ x).
+
+Next action: retain and transport these four equations for each outside atom.
+The orientation scales multiply each defect entry by a nonzero factor, so its
+zero locus transports exactly.  Package the actual primitive-tie conclusion
+as two distinct inverse-metric `2+2` cuts, then attack one canonical cut pair
+with the weighted Parseval row.  The bracket-only door is closed by the
+positive refuter above.  The enemy/circuit branches, global pair target, and
+final theorem remain open.
