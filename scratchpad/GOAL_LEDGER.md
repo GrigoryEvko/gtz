@@ -4275,3 +4275,43 @@ normalized four-block.  The shortest route is:
 
 That composition will rule out `q_x<1<q_y` at a primitive tie and leave only
 the equality shell `q_x=q_y=1`.  The global theorem remains open.
+
+## 2026-08-30 (seventy-first entry): simultaneous refusal is a PSD Laplacian
+
+`Gtz/Wave/PositiveKernelZMatrixFour.lean`, full
+`lake build Gtz Gtz.Audit` green at 10,508 jobs.  Both pins show exactly
+`[propext, Classical.choice, Quot.sound]`.
+
+- [K] `posSemidef_fin_four_of_offDiag_nonpos_of_pos_kernel`: every symmetric
+  four-label Z-matrix with a strictly positive null vector is PSD.  The proof
+  is the exact division-free six-square identity after diagonal scaling.
+- [K] `exists_heavyOutside_scalar_pos_of_oriented_four`: for four spanning
+  vectors with a strictly positive dependency and all six oriented pairings
+  negative, every vector `z` with `z.z>1/2` makes at least one of the six
+  heavy-outside exchange scalars strictly positive.  If all six were
+  nonpositive, `Gram(u)-2 read(z)read(z)^T` would be the Z-matrix above; its
+  quadratic form at a coefficient representation of `z` is exactly
+  `z.z-2(z.z)^2<0`, contradiction.
+
+This is the genuine maximum statement required by the hard-rule ledger.  No
+fixed pair and no uniform average appears.  Combined with entry sixty-nine,
+the returned positive scalar is exactly a positive-definite exchange.
+
+The remaining link is orientation, not selection.  Hand derivation [H]: for
+the inverse-normalized total four-block, put `R=sum uu^T-I`.  Then `R>0` and
+`tr R=1`; each three-vector hollow Gram determinant is
+`det(R-u_i u_i^T)<0`, so all four triangle edge products are negative.  A
+signed `K4` with all triangle products negative is antibalanced, hence one
+label switch makes all six pairings negative.  The switched Gram is PSD,
+rank three and irreducible Z; any mixed-sign dependency would equate two
+positive combinations whose mutual dot product is strictly negative, so the
+unique dependency has one strict sign.
+
+Next action: land that orientation producer.  Avoid a spectral API: prove the
+triangle signs from the rank-one downdate and the trace-one inverse reading;
+switch relative to label `0` by scaling labels `1,2,3` with the negatives of
+their `0i` pairings; obtain a nonzero dependency by the `4>3` dimension count;
+use independence of every triple for full support and the positive/negative
+combination dot-product contradiction for one sign.  Then compose the
+orientation with the selector and the exchange determinant to kill the strict
+seesaw branch.  The equality shell and the global theorem remain open.
