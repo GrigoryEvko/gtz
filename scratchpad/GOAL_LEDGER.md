@@ -5662,3 +5662,66 @@ or circuit-plane weight at least `1/6`, or exactly two named light candidates
 with the asymmetric collar.  That is the final finite circuit atlas before
 the exact singular perturbation.  The enemy coexistence branch and global
 pair family remain open; `GtzWeighted 6 3` is not yet proved.
+
+## 2026-08-30 (eighty-ninth entry): the fourth-order law of the singular point, derived exactly
+
+The Klein-symmetric family near the singular point is an exact five-parameter
+model: `t_a = t_e`, `t_b = t_f`, `t_w = t_g = 1/2 - t_a - t_b`, spikes
+`u = (sqrt x, sqrt(1-x), 0) sqrt L`, `v` its `q`-mirror, heavy atoms
+`w = (0, sqrt Wq, sqrt Wn)`, `g` its `n`-mirror, ghosts `a = (sqrt P, 0, sqrt y)`,
+`e` its `n`-mirror, with Parseval diagonal:
+`2 t_b L x + 2 t_a P = 1`, `2 t_w Wq + 2 t_b L (1-x) = 1`, `2 t_w Wn + 2 t_a y = 1`.
+Scripts `symmetric_local.py`, `symmetric_expand2.py`, `symmetric_hierarchy.py`
+in the session scratchpad.
+
+- [M] The family reproduces the full-space law EXACTLY: the supremum of the
+  minimum refusal is `-6.400e-7, -1.024e-5, -1.633e-4, -2.573e-3` at
+  `t_a = t_b = tau = 0.01, 0.02, 0.04, 0.08`, that is `-64 tau^4`.  The
+  twenty triples fall into eight orbits.  Four are active at the optimum:
+  `T1 = {w,g,u}`, `T3 = {u,v,w}`, `T4 = {u,v,a}`, `T5 = {w,u,a}`.  The weak
+  dominator of the point `T2 = {w,g,a}` and `T8 = {u,a,e}` fail at first order
+  (`-2.7 tau`, `-3.7 tau`); `T6` (dependent) and `T7` are far.
+- [M] Exact block forms.  `T1`, `T3`, `T4` have block-diagonal gaps; their
+  decisive blocks have determinants
+  `D1 = (Lx - 1)(2Wq + L(1-x) - 1) - L^2 x(1-x)`,
+  `D3 = (2L(1-x) + Wq - 1)(Wn - 1) - Wq Wn`,
+  `D4 = (2Lx + P - 1)(y - 1) - P y`, and `T5` is decided by the Schur
+  complement along the spike, whose determinant `D5` carries one square root
+  `rho = sqrt(x(1-x) P y Wq Wn)`.  All four checked against direct eigenvalues.
+  The true margins are `D_i / trace_i`, so `lambda_1 ~ (3/2) tau D1`,
+  `lambda_3 ~ 3 tau D3`, `lambda_4 ~ tau D4`, `lambda_5 ~ D5`.
+- [M] THE HIERARCHY.  With `sigma = 2/3 + sum s_k tau^k`, `x = 3/4 + sum x_k tau^k`,
+  `y = 1 + sum y_k tau^k`:
+  * order `tau^0`: `D5 = 0` forces `9 s_1 + 8 x_1 = -24` (the ghost keeps
+    `P -> 2`), `D4 = 0` gives `y_1 = 2`, `D1 = 0` gives `x_1 = -11/8`,
+    `s_1 = -13/9`, and `D3/tau = 0` holds IDENTICALLY: a syzygy;
+  * order `tau^1`: again consistent, `s_2 = 272/27`, `x_2 = 11/16`, `y_2 = 0`: a
+    second syzygy;
+  * order `tau^2`: the four coefficients are affine in `(s_3, x_3, y_3)` and
+    satisfy the exact identity
+    `216 (D3/tau) + 432 D1 + 144 D4 + 1152 D5 = 4608` at this order.  So when
+    `T1, T4, T5` are non-strict the `T3` coefficient is at least `64/3`, with
+    equality at the vertex `s_3 = -2368/81`, `x_3 = 229/32`, `y_3 = -8`, and
+    `lambda_3 = 3 tau^2 (64/3) tau^2 = 64 tau^4`.  The multipliers are
+    `2, 2/3, 16/3` on `-D1, -D4, -D5`.
+- [M] The predicted optimal path `sigma = 2/3 - 13 tau/9 + 272 tau^2/27 - 2368 tau^3/81`,
+  `x = 3/4 - 11 tau/8 + 11 tau^2/16 + 229 tau^3/32`, `y = 1 + 2 tau - 8 tau^3`
+  gives `(0.653204, 0.736326, 1.019992)` at `tau = 0.01` against the solver's
+  `(0.65320, 0.73633, 1.01999)`, and `(0.641574, 0.722832, 1.039936)` at
+  `tau = 0.02` against `(0.64159, 0.72283, 1.03994)`.
+- [M] The combination `Phi = 216 D3/tau + 432 D1 + 144 D4 + 1152 D5` is not a
+  global certificate: away from the point the other orbits dominate and `Phi`
+  changes sign.  The local theorem is a max-min statement and needs a
+  multi-scale argument in the deviations, not one inequality.
+
+So the singular point is a third-order-degenerate critical point of the
+covering: two syzygies, then an LP with value `64/3`.  The binding triple is
+`{u, v, w}`, the two spikes with a heavy atom, and the three triples that
+squeeze it are `{w,g,u}`, `{u,v,a}` and `{w,u,a}`.
+
+Next action: land the symmetric family and its four exact block criteria in
+kernel (a genuine `WeightedDesign 6 3` with Parseval proved, and the four
+positive-definiteness equivalences), so that the local theorem becomes a
+named real-algebraic Prop over the four criteria.  Then the multi-scale
+argument.  The global pair family, interior branch B, and the final theorem
+remain open.
