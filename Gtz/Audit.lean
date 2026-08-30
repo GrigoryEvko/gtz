@@ -1784,6 +1784,7 @@ import Gtz.Wave.FourBlockCutRelabel
 import Gtz.Wave.PrimitiveFourFanKill
 import Gtz.Wave.QuantitativePairTieDichotomy
 import Gtz.Wave.FourBlockPartialShellBalance
+import Gtz.Wave.UniqueCircuitThreeFanBudget
 import Gtz.Wave.TwoSpikeCollapse
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
@@ -44632,6 +44633,16 @@ and the primitive tie package. -/
 #print axioms Gtz.sum_compl_weight_mul_partialShell_invReading_sub_one
 #print axioms Gtz.one_lt_distinguished_invReading_of_eraseGapDet_neg
 #print axioms Gtz.exists_compl_invReading_gt_one_of_partialShell
+
+-- Gtz/Wave/UniqueCircuitThreeFanBudget.lean: the exact determinant row and
+-- inverse-Lorentz certificate of the unique-circuit branch.
+#print axioms Gtz.pairBudget_eq_weight_mul_circuitGapDet_of_threeFan
+#print axioms Gtz.pairGapDetDebt_eq_weight_mul_neg_circuitGapDet_of_threeFan
+#print axioms Gtz.pairGapMinor_le_neg_tripleGapDet_of_dependent
+#print axioms Gtz.weight_mul_pairGapMinor_le_pairGapDetDebt_of_uniqueCircuit_threeFan
+#print axioms Gtz.oneTwentyFive_mul_weight_le_pairGapDetDebt_of_uniqueCircuit_threeFan
+#print axioms Gtz.exists_threeFan_invCrossProduct_lt_neg_one
+#print axioms Gtz.uniqueCircuit_threeFan_budget_and_invCrossProduct
 
 -- Gtz/Wave/TwoSpikeCollapse.lean: the exact laws of the two-spike collapse of the
 -- shared-pair cell, the share relation and the `2/3` threshold.

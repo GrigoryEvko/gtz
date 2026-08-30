@@ -7755,6 +7755,9 @@ import Gtz.Wave.QuantitativePairTieDichotomy
 -- partial-shell balance; a negative fourth removal forces an outside atom
 -- strictly above the inverse shell.
 import Gtz.Wave.FourBlockPartialShellBalance
+-- In the unique-circuit branch, the circuit pays the whole pair determinant
+-- debt and the three weak completions carry a strict Lorentz product.
+import Gtz.Wave.UniqueCircuitThreeFanBudget
 -- The exact laws of the two-spike collapse of the shared-pair cell: the
 -- share relation `sigma (1 + |c|) = 1` and the `2/3` threshold.
 import Gtz.Wave.TwoSpikeCollapse

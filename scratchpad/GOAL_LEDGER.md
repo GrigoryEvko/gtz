@@ -5041,3 +5041,66 @@ This yields an explicit weighted circuit-depth equality at a pair with
 `m_ab >= 1/25`.  The resulting finite Lorentz/Parseval package is the next
 strictly smaller circuit residual; the enemy branch routes separately to the
 coexistence overlap reduction.
+
+## 2026-08-30 (eighty-fifth entry): the unique circuit pays a quantitative debt and a strict Lorentz product
+
+`Gtz/Wave/UniqueCircuitThreeFanBudget.lean`, full
+`lake build Gtz Gtz.Audit` green at 10,522 jobs.  All seven added pins show
+exactly `[propext, Classical.choice, Quot.sound]`.
+
+- [K] `pairBudget_eq_weight_mul_circuitGapDet_of_threeFan`: the three weak
+  fan completions have zero gap determinant at the tie, so the pair-complement
+  row has exactly one nonzero term:
+
+      pairBudget(a,b) = t_c * d_abc.
+
+- [K] `pairGapDetDebt_eq_weight_mul_neg_circuitGapDet_of_threeFan`: in debt
+  currency this is an exact positive identity, not the previous one-sided
+  enemy budget.
+- [K] `exists_threeFan_invCrossProduct_lt_neg_one`: the three non-circuit
+  completions are named explicitly and now consume the formerly stranded
+  theorem `inv_cross_reading_product_lt_neg_one`; their three inverse
+  pair-metric cross readings have product strictly below `-1`.
+- [K] `pairGapMinor_le_neg_tripleGapDet_of_dependent`: for two heavy atoms
+  with positive pair minor and a dependent third atom,
+
+      m_ab <= -d_abc.
+
+  The proof is denominator-free.  With `W = det Gram(a,b)`, cleared Cramer
+  numerators `U,V`, and the target plane quadratic `Q`, it proves
+  `W^2 Q >= 0` from a `2x2` completed square whose leading minor is
+  `m_ab + (l_b-1)` and determinant is `W*m_ab`; the vanishing Gram determinant
+  then gives `d_abc + m_ab = -Q`.
+- [K] `weight_mul_pairGapMinor_le_pairGapDetDebt_of_uniqueCircuit_threeFan`
+  and
+  `oneTwentyFive_mul_weight_le_pairGapDetDebt_of_uniqueCircuit_threeFan`:
+
+      t_c * m_ab <= pairDebt(a,b),
+      t_c / 25   <= pairDebt(a,b)
+
+  at the forced quantitative pair.
+- [K] `uniqueCircuit_threeFan_budget_and_invCrossProduct` packages the exact
+  debt identity and strict Lorentz product for direct downstream use.
+
+Falsification/geometry [M]: `scratchpad/unique_circuit_search.py` parameterizes
+the circuit plane exactly, puts all three other completions exactly on the
+weak Lorentz shell, solves the six Parseval weights linearly, and enforces all
+twenty no-strict conditions.  Twenty-four starts at weight/pair floor `0.003`
+and leverage cap `60` found no feasible interior point.  SLSQP polished the
+best basin to maximum triple least eigenvalue `1.8e-10` but only by leaving a
+weight at `0.002998`, retaining weight-sum error `2.67e-4`, and sending two pair
+weights to `0.003, 0.0135`; another leverage reached `48.3`.  This is evidence
+for a two-light-atom escape, not an emptiness proof and not a counterexample.
+
+Next action: derive the Lorentz barycentric form of Parseval for the three fan
+completions.  In the pair-plane chart each completion is `(p_i,z_i)` with
+`z_i^2 = 1 + p_i^T A^-1 p_i`; setting `s_i=t_i z_i^2` gives
+
+    sum s_i = 1,       sum s_i (A^-1/2 p_i / z_i) = 0.
+
+Combine that exact positive barycenter with the strict inverse-product law and
+the debt floor.  The numerical escape says the certificate must force a
+second light atom (or a leverage blow-up), not a uniform margin.  That links
+the circuit lane to the landed two-spike collapse rather than to the false
+free four-block exchange jaw.  The independent-enemy branch remains the
+coexistence frontier; the final theorem is still open.
