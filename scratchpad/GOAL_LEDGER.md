@@ -4972,8 +4972,31 @@ The recursion faces are not worse than first order per light atom.  The
 of the `K_4` chart whose tie-freeness `DirectionChartIsTieFree kFourDirection`
 is open in the tree.  The two open questions meet at one point.
 
-Next action: pin the collapse constants at `tau = 0.005` (running), then land
-the exact collapse identity (`sigma (1 + |c|) = 1` from the rank of the
-two-atom defect moment, and the `2/3` threshold of the heavy-pair-plus-spike
-triple) as the first kernel piece of a two-spike face lane.  The global pair
-family, interior branch B, and the final theorem remain open.
+- [K] `Gtz/Wave/TwoSpikeCollapse.lean`, full `lake build Gtz Gtz.Audit` green
+  at 10,520 jobs, six pins exactly `[propext, Classical.choice, Quot.sound]`.
+  `share_mul_one_add_abs_eq_one_of_twoAtom_defect`: the two-atom defect
+  identity `(1/2)(A_w + A_g) = 1 - sigma (A_u + A_v)` forces
+  `sigma (1 + |c|) = 1` (rank two on the left, the Gram bound of two unit
+  vectors on the right).  `not_posDef_heavyPairSpikeGap_of_one_le` and
+  `posDef_heavyPairSpikeGap_of_lt`: the heavy pair with one spike of
+  leverage `L` is refused for every `L` when `1 <= 2 sigma (1 - c^2)`, and
+  is positive definite above an explicit threshold when
+  `2 sigma (1 - c^2) < 1`.  `collapse_threshold`: under the share relation
+  with `0 <= c` the strict case is `sigma < 2/3`, and it is `1/2 < c`.
+  `twoSpikeCollapse_dichotomy` composes the three at the actual triple gap
+  `A_w + A_g + L A_u - 1`.  `not_posDef_moderate_twoSpikes_of_normal_reading_le`
+  is the normal refusal of a moderate atom with two spikes.
+- [M] The runs at floor `0.005` and `0.01` with cap `400` fell into other
+  local optima (three heavy atoms, spike shares `0.55`).  The constants
+  `2/3` and `1/2` come from the exact analysis above, and the clean runs at
+  floors `0.1` to `0.03` approach them from below.
+
+Next action: build the two-spike compactness lane on this module.  A sequence
+of primitive ties with four vanishing weights, two spikes of unbounded
+leverage and floored heavy weights has a limit of the two-atom defect shape.
+The dichotomy then splits the limit: below share `2/3` the heavy pair with
+one spike is strict at large leverage, which contradicts the tie after a
+continuity step; at share `2/3` and above the moderate atoms must read the
+spike normal above unit, which is the finite content left at this corner.
+The `K_4` chart lane owns the same corner from the graphic side.  The global
+pair family, interior branch B, and the final theorem remain open.
