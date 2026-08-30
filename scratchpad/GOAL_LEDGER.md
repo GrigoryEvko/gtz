@@ -4384,3 +4384,54 @@ for its sole fourth completion.  Falsify first whether those identities force
 the fourth completion to dominate or force a parallel pair; retain the active
 equality pattern if not.  The enemy/circuit branches, global pair target, and
 final theorem remain open.
+
+## 2026-08-30 (seventy-third entry): equality names a strict pair with three dominators
+
+`Gtz/Wave/FourBlockEqualityIncidence.lean`, full
+`lake build Gtz Gtz.Audit` green at 10,511 jobs.  Both pins show exactly
+`[propext, Classical.choice, Quot.sound]`.
+
+- [K] `exists_strictPair_three_dominators_of_fourBlock_equality`: a crossing
+  equality exchange through an outside atom selects a two-atom subset `P` of
+  the block.  The exchange itself dominates, and the two erase-one block
+  triples obtained by deleting the two labels in `F \ P` also dominate.
+  These are three distinct triples, so `P` lies in at least three members of
+  `dominatingFamily D 3`.  Under strict internal minors the selected pair is
+  strict.
+- [K] `exists_strictPair_three_dominators_of_two_compl_fourBlock` discharges
+  the outside-shell equality from entry seventy-one and returns such a strict
+  pair directly from the total four-block hypotheses.  This is exactly the
+  incidence input of `inv_cross_reading_product_lt_neg_one`; no support law is
+  assumed.
+
+Falsification instrument [M]:
+`scratchpad/four_block_equality_fourth_test.py`, over the exact-Parseval
+four-unit chart of `strict_tetra_two_outside_chart.py`.  It imposes
+`q_0=q_1=1`, all twenty no-strict constraints, a chosen PSD crossing exchange,
+all fifteen strict pair floors, heaviness, positive weights and numerical
+primitivity, while forcing the sole fourth completion of the chosen pair to
+have negative determinant.
+
+- Four starts over every internal pair found the active pair `(2,4)` with
+  loss `1.79e-5`: the missing determinant is already `-0.2789`, while the
+  only positive triple eigenvalue is `1.29e-4` and one block weight is
+  `4.10e-4`.
+- Warm polishing with floors near zero reaches loss `1.38e-8`, missing
+  determinant `-0.27789`, largest forbidden eigenvalue `3.29e-6`, and light
+  block weight `1.21e-5`.  The simultaneous primitivity escape is the pair
+  `(outside 0, block 5)`, whose normalized wedge is `5.26e-5`.
+
+No exact feasible point was found, so this is not a counterexample.  It does
+show that “three dominated completions force the fourth” has no uniform
+interior margin on this chart: a strong fourth enemy survives all the way to
+the joint one-light/parallel boundary.  Any proof using the inverse-cross and
+weighted-row identities must price that boundary rather than merely average
+the four completions.
+
+Next action: identify the exact boundary object of the `(2,4)` chamber and
+compose the landed light-atom/merge exclusions with the incidence theorem.
+The measured active data say which labels to normalize: block atom `2` loses
+weight and outside atom `0` merges with block atom `5`.  Derive the first
+nonzero correction after the merge; a positive correction kills the fourth
+enemy wedge, while a zero correction gives an exact lower-rank residual.
+The enemy/circuit branches, global pair target, and final theorem remain open.

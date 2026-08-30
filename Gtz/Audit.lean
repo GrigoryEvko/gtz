@@ -1774,6 +1774,7 @@ import Gtz.Wave.HeavyOutsideExchangeDeterminant
 import Gtz.Wave.PositiveKernelZMatrixFour
 import Gtz.Wave.FourBlockOrientation
 import Gtz.Wave.PositiveKernelZMatrixRigidity
+import Gtz.Wave.FourBlockEqualityIncidence
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -44535,3 +44536,8 @@ and the primitive tie package. -/
 #print axioms Gtz.fourBlockExchangeSet_gap_eq
 #print axioms Gtz.fourBlock_outside_exists_exchange_dominator_of_isTie_of_invReading_eq_one
 #print axioms Gtz.two_compl_fourBlock_exists_exchange_dominators_of_isTie
+
+-- Gtz/Wave/FourBlockEqualityIncidence.lean: equality-shell exchange support
+-- supplies a strict internal pair lying in at least three weak dominators.
+#print axioms Gtz.exists_strictPair_three_dominators_of_fourBlock_equality
+#print axioms Gtz.exists_strictPair_three_dominators_of_two_compl_fourBlock

@@ -7724,3 +7724,6 @@ import Gtz.Wave.FourBlockOrientation
 -- all strict exchanges forces a singular weak exchange and hence grows the
 -- weak-dominator support through each outside atom.
 import Gtz.Wave.PositiveKernelZMatrixRigidity
+-- A crossing equality exchange chooses an internal strict pair already carried
+-- by two erase-one block triples, hence produces three dominated completions.
+import Gtz.Wave.FourBlockEqualityIncidence
