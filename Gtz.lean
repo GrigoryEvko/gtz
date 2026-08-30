@@ -7751,6 +7751,10 @@ import Gtz.Wave.PrimitiveFourFanKill
 -- With the fan removed, the forced `1/25` pair has either an independent
 -- enemy or one unique dependent completion and three weak dominators.
 import Gtz.Wave.QuantitativePairTieDichotomy
+-- A positive four-block with three tight removals has an exact weighted
+-- partial-shell balance; a negative fourth removal forces an outside atom
+-- strictly above the inverse shell.
+import Gtz.Wave.FourBlockPartialShellBalance
 -- The exact laws of the two-spike collapse of the shared-pair cell: the
 -- share relation `sigma (1 + |c|) = 1` and the `2/3` threshold.
 import Gtz.Wave.TwoSpikeCollapse

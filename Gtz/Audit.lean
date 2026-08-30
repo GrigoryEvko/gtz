@@ -1783,6 +1783,7 @@ import Gtz.Wave.FourBlockCutParseval
 import Gtz.Wave.FourBlockCutRelabel
 import Gtz.Wave.PrimitiveFourFanKill
 import Gtz.Wave.QuantitativePairTieDichotomy
+import Gtz.Wave.FourBlockPartialShellBalance
 import Gtz.Wave.TwoSpikeCollapse
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
@@ -44623,6 +44624,14 @@ and the primitive tie package. -/
 #print axioms Gtz.not_fourFan_of_primitiveTie_positivePair
 #print axioms Gtz.eq_of_two_circuitCompletions_of_primitiveTie
 #print axioms Gtz.exists_oneTwentyFivePair_enemy_or_uniqueCircuit_threeFan
+
+-- Gtz/Wave/FourBlockPartialShellBalance.lean: exact trace and weighted
+-- Parseval balance for the unique-circuit sharp block.
+#print axioms Gtz.fourBlock_member_invReading_eq_one_of_eraseGapDet_eq_zero
+#print axioms Gtz.trace_inv_fourBlock_eq_distinguishedReading
+#print axioms Gtz.sum_compl_weight_mul_partialShell_invReading_sub_one
+#print axioms Gtz.one_lt_distinguished_invReading_of_eraseGapDet_neg
+#print axioms Gtz.exists_compl_invReading_gt_one_of_partialShell
 
 -- Gtz/Wave/TwoSpikeCollapse.lean: the exact laws of the two-spike collapse of the
 -- shared-pair cell, the share relation and the `2/3` threshold.
