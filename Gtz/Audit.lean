@@ -1398,6 +1398,7 @@ import Gtz.Wave.FiveThreeProductCostExpansion
 import Gtz.Wave.FiveThreeProductStationary
 import Gtz.Wave.FiveThreeDoubletonShareFloor
 import Gtz.Wave.FiveThreeSplitSlopeDetection
+import Gtz.Planar.SilentVertexRigidity
 import Gtz.Wave.InvariantBudgets
 import Gtz.Wave.KTwoCapSum
 import Gtz.Wave.BracketContractionTax
@@ -45362,3 +45363,6 @@ and the primitive tie package. -/
 #print axioms Gtz.eq_zero_of_three_dotProduct_zero_of_tripleBracket_ne
 #print axioms Gtz.exists_adjacentDominator_nonzero_splitSlope_fiveThree
 #print axioms Gtz.exists_adjacentDominator_positive_signedSplitSlope_fiveThree
+
+-- One-point equality rigidity on the planar product conic
+#print axioms Gtz.silent_heavy_nonposDefect_is_cluster
