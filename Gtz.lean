@@ -7710,3 +7710,6 @@ import Gtz.Wave.FourTotalBlockInverseBalance
 -- The two outside inverse readings cross the unit shell together; an exact
 -- tetrahedral witness refutes every one-outside-atom exchange jaw.
 import Gtz.Wave.FourBlockOutsideReadingDichotomy
+-- Exact scalar determinant and positivity criterion for a heavy outside atom
+-- exchanging against two unit-shell block vectors.
+import Gtz.Wave.HeavyOutsideExchangeDeterminant

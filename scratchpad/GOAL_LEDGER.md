@@ -4162,3 +4162,62 @@ the full feasible set, mechanize the matrix identity first and extract a
 nonnegative multiplier over the twelve constraints; if it fails, certify the
 witness and split by its active pair.  The equality branch `q_x=q_y=1` and the
 global final theorem remain open.
+
+## 2026-08-30 (sixty-ninth entry): the heavy-outside exchange is one scalar
+
+`Gtz/Wave/HeavyOutsideExchangeDeterminant.lean`, full
+`lake build Gtz Gtz.Audit` green at 10,507 jobs.  All eight pins show exactly
+`[propext, Classical.choice, Quot.sound]`.
+
+- [K] `det_one_add_atomMatrix_sub_two_general` is the full polynomial identity
+  for `I+yy^T-uu^T-vv^T`.  Under the two unit-shell hypotheses it collapses to
+  `det_one_add_atomMatrix_sub_two_unit`:
+
+      det(I+yy^T-uu^T-vv^T)
+        = (u.v) (2 (u.y)(v.y) - (1+y.y)(u.v)).
+
+- [K] `det_one_add_atomMatrix_sub_one` and its unit corollary show
+
+      det(I+yy^T-uu^T) = (u.y)^2
+
+  when `u` is unit.
+- [K] `posDef_one_add_atomMatrix` and
+  `posDef_one_add_atomMatrix_sub_one_unit` make the inertia control explicit:
+  if `u.y != 0`, the first downdate is positive definite.
+- [K] `posDef_one_add_atomMatrix_sub_two_unit_iff_det_pos` therefore proves
+  that the final exchange is positive definite exactly when its determinant
+  is positive.  `posDef_one_add_atomMatrix_sub_two_unit_iff_scalar_pos` removes
+  the determinant as well.  The remaining jaw is a finite maximum of six
+  explicit scalars, not an eigenvalue problem.
+
+Measured falsification/selection data:
+
+- `scratchpad/strict_tetra_two_outside_chart.py` parameterizes the entire
+  total-four-block stratum with Parseval exact by construction.  It uses four
+  unit vectors, the minimum eigenvalue of their weighted frame operator, and
+  an `O(2)` factorization of the rank-two outside residual.  At imposed gap
+  `q_x <= .99 < 1.01 <= q_y`, forty starts found no feasible primitive tie.
+  The best point has loss `3.95e-5`, `q=(.9900068,1.0398985)`, a positive
+  exchange eigenvalue `3.26e-4`, and a minimum pair wedge `9.78e-6`.
+  The `q_y>1` atom is nearly antiparallel to one block atom; the three largest
+  violations are precisely exchanges through `y`.
+- A separate 227,741-point full-direction scan of four unit vectors with
+  `sum uu^T-I>0` found no counterexample to the corrected heavy-outside jaw.
+  Its best maximum exchange eigenvalue is still positive (`9.74e-4`) and is
+  approached only at `q_y=1.003742` and normalized wedge `9.63e-7` from one
+  block atom.  These are [M] readings, not a proof.
+
+Next action: prove the now-pure pair-selection theorem.  For four unit vectors
+`u_i` with `sum_i u_i u_i^T-I > 0` and a vector `y` with `1 < y.y`, show that
+some pair `i != j` satisfies
+
+    0 < (u_i.u_j)
+      * (2 (u_i.y)(u_j.y) - (1+y.y)(u_i.u_j)).
+
+The scalar criterion then gives a strict exchange.  Search first for an
+existing rank-two/sphere-dichotomy selector with this exact conclusion; if
+none exists, derive the nonnegative pair multiplier from the one-dimensional
+kernel of the `3x4` unit Gram matrix.  Boundary equality must be kept: the
+measured infimum occurs at `y.y -> 1` or `y` parallel to one block vector.
+Once this selector lands, the strict seesaw branch is impossible at a
+primitive tie and only `q_x=q_y=1` remains.  The global theorem is still open.
