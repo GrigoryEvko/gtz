@@ -5767,3 +5767,40 @@ positive-definiteness equivalences), so that the local theorem becomes a
 named real-algebraic Prop over the four criteria.  Then the multi-scale
 argument.  The global pair family, interior branch B, and the final theorem
 remain open.
+
+## 2026-08-30 (ninety-fifth entry): the finite twin radius is now semantic in atom coordinates
+
+- [K] `Gtz/Wave/CollapseTwinAtomDrift.lean`, full gate green at 10,533 jobs,
+  all printed declarations with the standard pins
+  `[propext, Classical.choice, Quot.sound]`.
+- `abs_mul_sub_mul_le_d_mul_two_B_add_d`: if two actual scalar coordinates
+  are within `d` of base coordinates bounded by `B`, their product moves by
+  at most `d (2B+d)`.
+- `abs_atomMatrix_sub_entry_le` transports that bound to every entry of a
+  rank-one atom matrix.
+- `collapsePerturbedGap_entry_drift_bound`: coordinatewise drift `d` of the
+  two heavy atoms and the ghost moves every entry of their triple gap by at
+  most `3 d (2B+d)`.
+- `collapsePerturbedHeavyPairGhostGap_posDef_of_atomClose`: combining this
+  with the exact LDL radius of entry ninety-four gives a fully semantic,
+  nonsymmetric open-neighborhood kill.  If
+
+      324 d (2B+d) < eta,
+      eta <= 1,
+      eta <= 2 r^2 - 1,
+      eta <= 2 (z^2 - 1),
+
+  then the actual perturbed heavy-pair-plus-ghost triple is positive
+  definite.  Thus a finite primitive tie cannot merely approach the twin
+  collapse while retaining positive transverse moments: it must either lose
+  one of the two LDL floors or leave this explicit atom-coordinate tube.
+
+This is an unconditional analytic theorem, not another residual Prop and not
+a symmetric-chart assumption.  It supplies the semantic bridge missing from
+the exact twin computation.  The next mathematical step is the extraction
+direction: show that a sequence in the finite circuit-atlas branch whose
+Lorentz/circuit prices vanish is forced into this twin tube (or into the exact
+singular coordinates).  That composition, rather than further four-block
+case splitting, is the shortest current route from the local kill back to
+R1/R2.  The enemy branch and the global pair family remain open;
+`GtzWeighted 6 3` is not yet proved.

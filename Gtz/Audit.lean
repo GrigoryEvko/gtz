@@ -1794,6 +1794,7 @@ import Gtz.Wave.CircuitThreeFanExcludedLabelBridge
 import Gtz.Wave.PrimitiveTieEnemyCircuitAtlas
 import Gtz.Wave.CollapseTwinPerturbation
 import Gtz.Wave.CollapseTwinRobustness
+import Gtz.Wave.CollapseTwinAtomDrift
 import Gtz.Wave.TwoSpikeCollapse
 import Gtz.Wave.CollapseSingularPoint
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
@@ -44719,6 +44720,14 @@ and the primitive tie package. -/
 #print axioms Gtz.collapseTwinHeavyPairGhostGap_apply
 #print axioms Gtz.collapseTwinLDL_congruence
 #print axioms Gtz.collapseTwinHeavyPairGhostGap_posDef_of_entryPerturbation
+
+-- Gtz/Wave/CollapseTwinAtomDrift.lean: atom-coordinate Lipschitz map into the
+-- explicit transverse LDL radius.
+#print axioms Gtz.collapsePerturbedHeavyPairGhostGap
+#print axioms Gtz.abs_mul_sub_mul_le_d_mul_two_B_add_d
+#print axioms Gtz.abs_atomMatrix_sub_entry_le
+#print axioms Gtz.collapsePerturbedGap_entry_drift_bound
+#print axioms Gtz.collapsePerturbedHeavyPairGhostGap_posDef_of_atomClose
 
 -- Gtz/Wave/TwoSpikeCollapse.lean: the exact laws of the two-spike collapse of the
 -- shared-pair cell, the share relation and the `2/3` threshold.

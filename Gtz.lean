@@ -7785,6 +7785,9 @@ import Gtz.Wave.CollapseTwinPerturbation
 -- The twin gap has an exact LDL certificate; the existing robustness theorem
 -- gives an explicit `108 eps` transverse entrywise neighborhood.
 import Gtz.Wave.CollapseTwinRobustness
+-- Coordinatewise drift of the two heavy atoms and one ghost moves the gap by
+-- at most `3 d (2B+d)`, giving a semantic nonsymmetric neighborhood kill.
+import Gtz.Wave.CollapseTwinAtomDrift
 -- The exact laws of the two-spike collapse of the shared-pair cell: the
 -- share relation `sigma (1 + |c|) = 1` and the `2/3` threshold.
 import Gtz.Wave.TwoSpikeCollapse
