@@ -7957,6 +7957,9 @@ import Gtz.Wave.FiveThreeProductStationary
 -- Strict half-share floor for every atom in either sharp doubleton class of a
 -- primitive five-three tie.
 import Gtz.Wave.FiveThreeDoubletonShareFloor
+-- Every nonzero centered atom split is detected with a strictly positive
+-- signed slope by an adjacent weak dominator of the primitive five-three tie.
+import Gtz.Wave.FiveThreeSplitSlopeDetection
 -- The circuit slice of the Klein-symmetric family: the exact `K4` incidence of the
 -- three-branch atlas, its chart relation, and its tie-freeness at light weights.
 import Gtz.Wave.SymmetricCollapseCircuitSlice

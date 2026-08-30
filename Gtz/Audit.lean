@@ -1397,6 +1397,7 @@ import Gtz.Wave.FiveThreeProductEndpointBridge
 import Gtz.Wave.FiveThreeProductCostExpansion
 import Gtz.Wave.FiveThreeProductStationary
 import Gtz.Wave.FiveThreeDoubletonShareFloor
+import Gtz.Wave.FiveThreeSplitSlopeDetection
 import Gtz.Wave.InvariantBudgets
 import Gtz.Wave.KTwoCapSum
 import Gtz.Wave.BracketContractionTax
@@ -45356,3 +45357,8 @@ and the primitive tie package. -/
 #print axioms Gtz.FiveThreeOrientedCheckerboardData.eq_singleton_of_share_le_half
 #print axioms Gtz.FiveThreeOrientedCheckerboardData.eq_of_both_share_le_half
 #print axioms Gtz.fiveThreeTie_atMostOne_share_le_half
+
+-- Exact local split-slope obstruction at every five-three atom
+#print axioms Gtz.eq_zero_of_three_dotProduct_zero_of_tripleBracket_ne
+#print axioms Gtz.exists_adjacentDominator_nonzero_splitSlope_fiveThree
+#print axioms Gtz.exists_adjacentDominator_positive_signedSplitSlope_fiveThree
