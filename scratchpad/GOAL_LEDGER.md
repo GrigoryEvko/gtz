@@ -7411,3 +7411,34 @@ is the only remaining scalar, and multiplier rescaling absorbs it in the
 assembly.  Next exact target: land the eight class-reading adjugate rows and
 their local-kernel proofs, then replay the five-equation dead-face elimination
 in a pure scalar module and compose it with this factorization.
+
+## 2026-08-30 (one-hundred-thirty-first entry): the three class block null rows are universal polynomials
+
+- [K] `Gtz/Wave/FiveThreeClassNullRows.lean`, full gate green at 10,564
+  jobs; all three public pins have exactly
+  `[propext, Classical.choice, Quot.sound]`.
+- The common cleared reading scale and its six canonical readings are named,
+  and the three block types are explicit `3 x 3` matrices.
+- `selectionClassClearedOneEachGap_mulVec_null` proves
+
+      K_one * (2abg, g, b) = 0.
+
+- `selectionClassClearedDoubleBetaGap_mulVec_null` proves
+
+      K_bbg * (-2bg, -2bg, 1) = 0.
+
+- `selectionClassClearedDoubleGammaGap_mulVec_null` proves
+
+      K_bgg * (1, -2bg, -2bg) = 0.
+
+  All three are polynomial ring identities with NO positivity and NO class
+  surface hypothesis.  They are substantially smaller than the adjugate
+  columns from which they were discovered.
+
+**THE EIGHT ACTIVE NULL DIRECTIONS NOW HAVE ONLY SIGN/RELABEL SEMANTICS LEFT.**
+For an actual sharp tie, multiply each class slot by its global orientation
+sign and, for labels `2` or `4`, its square-one member sign; embed the resulting
+three entries on the selected triple and co-root-descale.  Entry 130 then makes
+it a primal tight direction.  Next: land the raw representative coPairing
+formulas by cancelling the positive co-roots from entry 127, extend them with
+the two member signs, and package all eight semantic null rows.

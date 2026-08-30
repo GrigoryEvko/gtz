@@ -1368,6 +1368,7 @@ import Gtz.Wave.FiveThreeSharpHatClassReadings
 import Gtz.Wave.FiveThreeSharpProjectionClassReadings
 import Gtz.Wave.FiveThreeSharpMemberProjection
 import Gtz.Wave.FiveThreeSharpGapFactorization
+import Gtz.Wave.FiveThreeClassNullRows
 import Gtz.Wave.InvariantBudgets
 import Gtz.Wave.KTwoCapSum
 import Gtz.Wave.BracketContractionTax
@@ -45051,3 +45052,8 @@ and the primitive tie package. -/
 #print axioms Gtz.chartStationaryGap_mulVec_coRootDescale
 #print axioms Gtz.chartStationaryGap_mulVec_coRootDescale_eq_zero
 #print axioms Gtz.isChartTightDirection_coRootDescale_of_localKernel
+
+-- Explicit null rows of the three canonical class block types
+#print axioms Gtz.selectionClassClearedOneEachGap_mulVec_null
+#print axioms Gtz.selectionClassClearedDoubleBetaGap_mulVec_null
+#print axioms Gtz.selectionClassClearedDoubleGammaGap_mulVec_null

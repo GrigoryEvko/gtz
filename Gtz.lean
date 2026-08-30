@@ -7880,6 +7880,9 @@ import Gtz.Wave.FiveThreeSharpMemberProjection
 -- Exact co-root congruence between the primal chart gap and the sharp
 -- co-reading gap, with local-kernel transport to tight directions.
 import Gtz.Wave.FiveThreeSharpGapFactorization
+-- The three universal polynomial null rows of the cleared canonical
+-- one-each, double-beta, and double-gamma co-reading blocks.
+import Gtz.Wave.FiveThreeClassNullRows
 -- The circuit slice of the Klein-symmetric family: the exact `K4` incidence of the
 -- three-branch atlas, its chart relation, and its tie-freeness at light weights.
 import Gtz.Wave.SymmetricCollapseCircuitSlice
