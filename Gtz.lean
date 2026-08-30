@@ -7720,3 +7720,7 @@ import Gtz.Wave.PositiveKernelZMatrixFour
 -- positive dependency; the resulting exchange jaw kills the strict inverse
 -- seesaw at a tie and pins both outside readings to one.
 import Gtz.Wave.FourBlockOrientation
+-- Equality rigidity for the same selector: at inverse reading one, refusal of
+-- all strict exchanges forces a singular weak exchange and hence grows the
+-- weak-dominator support through each outside atom.
+import Gtz.Wave.PositiveKernelZMatrixRigidity

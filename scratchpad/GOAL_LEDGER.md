@@ -4327,3 +4327,60 @@ disconnection back into a parallel pair (or a smaller named partition
 residual).  On the primitive four-fan path this is the only remaining branch.
 The enemy/circuit branches, the global pair target, and the final theorem
 remain open.
+
+## 2026-08-30 (seventy-second entry): equality grows the dominator support
+
+`Gtz/Wave/PositiveKernelZMatrixRigidity.lean`, full
+`lake build Gtz Gtz.Audit` green at 10,510 jobs.  All eight pins show exactly
+`[propext, Classical.choice, Quot.sound]`.
+
+- [K] `kernel_eq_smul_of_offDiag_neg_of_pos_kernel_fin_four`: a symmetric
+  `4x4` matrix with a strictly positive kernel and all six off-diagonal
+  entries strictly negative has exactly one kernel line.  The proof reads the
+  landed six-square Laplacian identity at equality and obtains the three
+  ratio equations against label zero; no spectrum or graph theorem is used.
+- [K] `exists_zero_heavyOutside_scalar_of_oriented_four_halfEnergy`: at
+  outside energy exactly `1/2`, six nonpositive oriented exchange scalars
+  cannot all be strict.  Otherwise the selector defect is an irreducible PSD
+  Z-matrix.  A coefficient representation of the outside vector is a second
+  kernel vector, hence proportional to the positive circuit and represents
+  zero, contradicting its half energy.
+- [K] `exists_zero_exchangeScalar_of_unit_totalGap_posDef_unitOutside` and
+  `exists_posSemidef_exchange_of_unit_totalGap_posDef_unitOutside`: on the
+  actual unit shell, some full scalar
+
+      p_ij [2 r_i r_j - (1 + y.y) p_ij]
+
+  is zero.  The first downdate is positive definite, the second rank-one
+  reading is exactly one, and the selected exchange is positive semidefinite
+  and singular.
+- [K] `exists_posSemidef_exchange_of_fourBlock_inverseShell_unitOutside`
+  pulls this equality through an arbitrary positive four-block.  It assumes
+  only the four inverse-shell equalities, the outside equality, and strict
+  refusal of every exchange.
+- [K] `fourBlockExchangeSet_gap_eq` identifies the matrix with the actual
+  card-three subset obtained by deleting two block labels and inserting the
+  outside label.
+- [K]
+  `fourBlock_outside_exists_exchange_dominator_of_isTie_of_invReading_eq_one`:
+  at a tie, every outside atom on the inverse unit shell belongs to a new weak
+  exchange dominator with two block atoms.
+- [K] `two_compl_fourBlock_exists_exchange_dominators_of_isTie`: both
+  complement atoms of a tight positive four-block produce such weak exchange
+  dominators.  Thus the equality shell contains the four erase-one
+  dominators of the block plus at least one crossing dominator through each
+  outside atom.
+
+The equality branch is therefore no longer an analytic or scalar residual.
+Its remaining content is a finite weak-dominator incidence problem.  On the
+primitive four-fan sharp path the four block pairs are strict, and either
+crossing exchange chooses an internal pair already carried by its two
+erase-one block dominators, producing a strict pair with three dominated
+completions.
+
+Next action: land that three-completion extraction, then combine
+`inv_cross_reading_product_lt_neg_one` with the exact weighted complement row
+for its sole fourth completion.  Falsify first whether those identities force
+the fourth completion to dominate or force a parallel pair; retain the active
+equality pattern if not.  The enemy/circuit branches, global pair target, and
+final theorem remain open.

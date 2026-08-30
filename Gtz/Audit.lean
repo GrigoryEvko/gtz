@@ -1773,6 +1773,7 @@ import Gtz.Wave.FourBlockOutsideReadingDichotomy
 import Gtz.Wave.HeavyOutsideExchangeDeterminant
 import Gtz.Wave.PositiveKernelZMatrixFour
 import Gtz.Wave.FourBlockOrientation
+import Gtz.Wave.PositiveKernelZMatrixRigidity
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -44523,3 +44524,14 @@ and the primitive tie package. -/
 #print axioms Gtz.exists_posDef_exchange_of_fourBlock_inverseShell
 #print axioms Gtz.fourBlock_outside_invReading_le_one_of_isTie
 #print axioms Gtz.two_compl_fourBlock_invReading_eq_one_of_isTie
+
+-- Gtz/Wave/PositiveKernelZMatrixRigidity.lean: irreducible four-label
+-- Z-kernel rigidity and equality-shell support growth.
+#print axioms Gtz.kernel_eq_smul_of_offDiag_neg_of_pos_kernel_fin_four
+#print axioms Gtz.exists_zero_heavyOutside_scalar_of_oriented_four_halfEnergy
+#print axioms Gtz.exists_zero_exchangeScalar_of_unit_totalGap_posDef_unitOutside
+#print axioms Gtz.exists_posSemidef_exchange_of_unit_totalGap_posDef_unitOutside
+#print axioms Gtz.exists_posSemidef_exchange_of_fourBlock_inverseShell_unitOutside
+#print axioms Gtz.fourBlockExchangeSet_gap_eq
+#print axioms Gtz.fourBlock_outside_exists_exchange_dominator_of_isTie_of_invReading_eq_one
+#print axioms Gtz.two_compl_fourBlock_exists_exchange_dominators_of_isTie
