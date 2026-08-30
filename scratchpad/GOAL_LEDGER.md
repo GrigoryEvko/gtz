@@ -5439,3 +5439,57 @@ its proof must be exact at `m_S = m_H/2`, `kappa_M = kappa_H`.
 
 Next action unchanged: the exact perturbation theory at the singular point,
 now with the slice's quadruple point as the graphic shadow to match.
+
+## 2026-08-30 (eighty-ninth entry): Euclidean separation gives an explicit circuit-plane weight floor
+
+`Gtz/Wave/CircuitThreeFanEuclideanCollar.lean`, full
+`lake build Gtz Gtz.Audit` green at 10,527 jobs.  All four added pins show
+exactly `[propext, Classical.choice, Quot.sound]`.
+
+- [K] `crossNormSq_add_smul_right`: adding a multiple of the first vector does
+  not change its squared Euclidean wedge with the second.
+- [K] `crossNormSq_le_leverage_trace_mul_invCrossExcess`: for two vectors on
+  the inverse `-1` shell of an invertible symmetric form `K`, with
+  `K+x x^T` positive semidefinite,
+
+      crossNormSq x y
+        <= leverage(x) * trace(K+x x^T) * ((x^T K^-1 y)^2 - 1).
+
+  The proof combines the exact residual image and energy of entry
+  eighty-seven with the already-landed sharp PSD trace inequality
+  `psd_mulVec_normSq_le_trace_mul_quadForm`; no spectral theorem is added.
+- [K] `completionWedge_le_three_mul_leverageCap_sq_mul_invCrossExcess`: at two
+  weak completions of a positive pair, if the pair atoms and the first
+  completion have leverage at most `L`, then
+
+      crossNormSq(g_e,g_f) <= 3 L^2 (q_ef^2 - 1).
+
+- [K] `circuitPlane_weight_floor_of_completionWedge_of_caps`: combining the
+  preceding theorem with the sharp `2 tau^3` collar gives the actual
+  primitive-tie inequality
+
+      2 tau^3 delta
+        <= 3 L^2 (t_a+t_b+t_c)
+
+  whenever all three completion weights are at least `tau`, their leverages
+  are capped as stated, and `delta <= crossNormSq(g_e,g_f)`.
+
+Falsification [M]: 500,000 randomly generated positive pair gaps with two
+exact Lorentz-shell completions gave zero violations of the core wedge/trace
+bound.  The smallest observed slack was `2.81e-5`, tending to zero only toward
+the parallel boundary, in agreement with the exact equality theorem.
+
+This removes the planned abstract compactness/minimizer lemma from the
+collared circuit branch.  A sequence with `t_a+t_b+t_c -> 0`, floored
+completion weights, bounded leverage and a fixed Euclidean nonparallelism
+floor is now impossible by one explicit inequality.  Therefore every circuit
+collapse necessarily has a second light completion, leverage blow-up, or
+Euclidean merge; those are exactly the entries of the landed two-spike and
+exact singular-point atlases.
+
+Next action: compose this finite alternative with the quantitative-pair
+choice `excluded` (weight at least `1/6`) and the exact singular coordinates.
+This should reduce the unique-circuit branch to finitely many light-label
+patterns before perturbation.  In parallel the independent-enemy branch still
+requires the shared-pair coexistence kill, and the global pair family remains
+open.  `GtzWeighted 6 3` is not yet proved.

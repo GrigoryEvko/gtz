@@ -1788,6 +1788,7 @@ import Gtz.Wave.UniqueCircuitThreeFanBudget
 import Gtz.Wave.CircuitThreeFanLorentzBalance
 import Gtz.Wave.LorentzReverseCauchyGap
 import Gtz.Wave.CircuitThreeFanLorentzCollar
+import Gtz.Wave.CircuitThreeFanEuclideanCollar
 import Gtz.Wave.TwoSpikeCollapse
 import Gtz.Wave.CollapseSingularPoint
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
@@ -44672,6 +44673,13 @@ and the primitive tie package. -/
 #print axioms Gtz.threeWeight_lorentzCoefficient_floors
 #print axioms Gtz.lorentzWeight_excess_caps_of_weightFloor
 #print axioms Gtz.circuitPlane_lorentzExcess_caps_of_completionWeightFloor
+
+-- Gtz/Wave/CircuitThreeFanEuclideanCollar.lean: Euclidean pair separation
+-- priced by the Lorentz residual and the resulting plane-weight floor.
+#print axioms Gtz.crossNormSq_add_smul_right
+#print axioms Gtz.crossNormSq_le_leverage_trace_mul_invCrossExcess
+#print axioms Gtz.completionWedge_le_three_mul_leverageCap_sq_mul_invCrossExcess
+#print axioms Gtz.circuitPlane_weight_floor_of_completionWedge_of_caps
 
 -- Gtz/Wave/TwoSpikeCollapse.lean: the exact laws of the two-spike collapse of the
 -- shared-pair cell, the share relation and the `2/3` threshold.

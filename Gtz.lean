@@ -7767,6 +7767,9 @@ import Gtz.Wave.LorentzReverseCauchyGap
 -- Floored completion weights give the sharp `2 tau^3` coefficient floor,
 -- quantitatively trapping every Lorentz merge residual.
 import Gtz.Wave.CircuitThreeFanLorentzCollar
+-- The landed PSD trace bound converts Lorentz residual energy into an
+-- explicit Euclidean wedge floor and hence a circuit-plane weight floor.
+import Gtz.Wave.CircuitThreeFanEuclideanCollar
 -- The exact laws of the two-spike collapse of the shared-pair cell: the
 -- share relation `sigma (1 + |c|) = 1` and the `2/3` threshold.
 import Gtz.Wave.TwoSpikeCollapse
