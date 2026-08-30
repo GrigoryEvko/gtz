@@ -1370,6 +1370,7 @@ import Gtz.Wave.FiveThreeSharpMemberProjection
 import Gtz.Wave.FiveThreeSharpGapFactorization
 import Gtz.Wave.FiveThreeClassNullRows
 import Gtz.Wave.FiveThreeClassNullSemantic
+import Gtz.Wave.FiveThreeExplicitTightRows
 import Gtz.Wave.InvariantBudgets
 import Gtz.Wave.KTwoCapSum
 import Gtz.Wave.BracketContractionTax
@@ -45072,3 +45073,12 @@ and the primitive tie package. -/
 #print axioms Gtz.coPairingGap_mulVec_selectionRelabeledOrientedVector
 #print axioms Gtz.coPairingGap_relabeledOriented_localKernel
 #print axioms Gtz.coPairingGap_eight_relabeledOriented_localKernels
+
+-- Explicit normalized primal tight rows from the sharp class null rows
+#print axioms Gtz.isChartTightDirection_normalizedDirection_of_localKernel
+#print axioms Gtz.selectionRelabeledOrientedVector_support
+#print axioms Gtz.coRootDescale_selectionRelabeledOrientedVector_support
+#print axioms Gtz.coRootDescale_selectionRelabeledOrientedVector_ne_zero
+#print axioms Gtz.chartStationaryGap_coRootDescale_localKernel_of_sharp
+#print axioms Gtz.isChartTightDirection_of_explicitSharpNull
+#print axioms Gtz.exists_fiveThreeExplicitTightRowsData

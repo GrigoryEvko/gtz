@@ -7485,3 +7485,39 @@ prove their support/unit clauses, and choose them directly.  Rescale the
 resulting balanced multipliers back to the unnormalized rows (zero support and
 sign are preserved), then replay the exact five diagonal equations from entry
 130.  The residual is now purely scalar normalization plus elimination.
+
+## 2026-08-30 (one-hundred-thirty-third entry): the classified sharp tie supplies eight explicit primal tight directions
+
+- [K] `Gtz/Wave/FiveThreeExplicitTightRows.lean` and the completed semantic
+  tail of `FiveThreeClassNullSemantic.lean`, full gate green at 10,566 jobs;
+  all nineteen new pins have exactly
+  `[propext, Classical.choice, Quot.sound]`.
+- `selectionClassClearedLabelGap` distinguishes the two labels inside each
+  doubleton class.  Its actual pulled-back gap is a diagonal square-one sign
+  conjugate, entrywise and as a matrix action.
+- The eight canonical five-label rows are locally killed on exactly
+
+      013, 014, 023, 024, 123, 124, 134, 234.
+
+  `coPairingGap_eight_relabeledOriented_localKernels` transports all eight to
+  the actual sharp design.
+- `isChartTightDirection_normalizedDirection_of_localKernel` is the generic
+  normalization lemma: a nonzero supported local chart kernel vector becomes
+  an `IsChartTightDirection` at value zero.
+- Support survives sign/relabel and co-root descaling; a nonzero canonical
+  slot survives because both its orientation factor and co-root are nonzero.
+  `chartStationaryGap_coRootDescale_localKernel_of_sharp` supplies the primal
+  local kernel equation.
+- `isChartTightDirection_of_explicitSharpNull` composes those four steps.
+- `FiveThreeExplicitTightRowsData` carries the positive class parameters, all
+  four square-one signs, the full coPairing table, and the eight normalized
+  primal tight rows.  `exists_fiveThreeExplicitTightRowsData` constructs this
+  data from every classified sharp tie.
+
+**THE TIGHT-SELECTION DEBT IS CLOSED.**  Because
+`IsChartStrongStationaryData` balances EVERY tight selection, downstream may
+choose this exact eight-row selection.  No arbitrary null vector remains.
+Next: define the eight unnormalized row-square norms, convert the balanced
+unit multipliers `mu_T` to `nu_T = mu_T / norm_T^2`, and rewrite the five
+constant-diagonal equations as the exact linear system used by the symbolic
+elimination.  Then a dead moving row gives the commutator square of entry 130.

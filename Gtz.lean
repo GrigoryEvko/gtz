@@ -7886,6 +7886,9 @@ import Gtz.Wave.FiveThreeClassNullRows
 -- Raw five-label sharp coPairings, square-one sign conjugation, and all eight
 -- relabeled semantic local null rows.
 import Gtz.Wave.FiveThreeClassNullSemantic
+-- Support, nonvanishing, co-root descaling, normalization, and the existence
+-- bundle of all eight explicit primal chart-tight rows.
+import Gtz.Wave.FiveThreeExplicitTightRows
 -- The circuit slice of the Klein-symmetric family: the exact `K4` incidence of the
 -- three-branch atlas, its chart relation, and its tie-freeness at light weights.
 import Gtz.Wave.SymmetricCollapseCircuitSlice
