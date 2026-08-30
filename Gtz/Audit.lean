@@ -1775,6 +1775,7 @@ import Gtz.Wave.PositiveKernelZMatrixFour
 import Gtz.Wave.FourBlockOrientation
 import Gtz.Wave.PositiveKernelZMatrixRigidity
 import Gtz.Wave.FourBlockEqualityIncidence
+import Gtz.Wave.FourBlockEqualityPartition
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -44541,3 +44542,11 @@ and the primitive tie package. -/
 -- supplies a strict internal pair lying in at least three weak dominators.
 #print axioms Gtz.exists_strictPair_three_dominators_of_fourBlock_equality
 #print axioms Gtz.exists_strictPair_three_dominators_of_two_compl_fourBlock
+
+-- Gtz/Wave/FourBlockEqualityPartition.lean: isolated equality components are
+-- actual parallel pairs, in both half-energy and unit-shell normalization.
+#print axioms Gtz.heavyOutsideDefect_mulVec_dependency
+#print axioms Gtz.diag_eq_zero_of_posKernel_of_isolated
+#print axioms Gtz.atom_eq_smul_outside_of_isolated_heavyOutsideDefect
+#print axioms Gtz.unitOutsideDefect_mulVec_dependency
+#print axioms Gtz.atom_eq_reading_smul_outside_of_isolated_unitOutsideDefect

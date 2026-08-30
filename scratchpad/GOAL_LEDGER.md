@@ -4435,3 +4435,41 @@ weight and outside atom `0` merges with block atom `5`.  Derive the first
 nonzero correction after the merge; a positive correction kills the fourth
 enemy wedge, while a zero correction gives an exact lower-rank residual.
 The enemy/circuit branches, global pair target, and final theorem remain open.
+
+## 2026-08-30 (seventy-fourth entry): an isolated equality vertex is a parallel pair
+
+`Gtz/Wave/FourBlockEqualityPartition.lean`, full
+`lake build Gtz Gtz.Audit` green at 10,512 jobs.  All five pins show exactly
+`[propext, Classical.choice, Quot.sound]`.
+
+- [K] `heavyOutsideDefect_mulVec_dependency` and
+  `unitOutsideDefect_mulVec_dependency`: every coefficient dependency of the
+  four block atoms is a kernel vector of the normalized selector defect, both
+  at half energy and on the actual unit outside shell.
+- [K] `diag_eq_zero_of_posKernel_of_isolated`: if a matrix has a strictly
+  positive kernel vector and one off-diagonally isolated row, its diagonal
+  entry is zero.  This uses only the corresponding kernel equation.
+- [K] `eq_two_reading_smul_of_unit_of_halfEnergy` and
+  `eq_reading_smul_of_unit_of_unitEnergy`: the zero diagonal is equality in
+  Cauchy--Schwarz, hence the unit block atom is exactly a scalar multiple of
+  the outside atom.
+- [K] `atom_eq_smul_outside_of_isolated_heavyOutsideDefect` and
+  `atom_eq_reading_smul_outside_of_isolated_unitOutsideDefect`: the isolated
+  (`1+3`) equality-graph branch therefore contains an actual parallel pair.
+  It is impossible on the primitive path.
+
+The equality graph has not yet been exhausted in kernel: a disconnected graph
+on four labels can still have a genuine `2+2` cut.  The exact-Parseval chamber
+measurement was refined before this landing: the near-boundary escape has TWO
+simultaneous merges, not one.  In the normalized Gram data outside atom `0`
+approaches the negative of block atom `5`, outside atom `1` approaches block
+atom `4`, and block atom `2` loses its weight.  This is [M], not an exact
+counterexample.
+
+Next action: land the exact four-label graph exhaustion.  The six-square
+positive-kernel identity says a strict defect edge equates the normalized
+coordinates of any two kernel vectors.  A second, nonproportional kernel
+therefore forces either an isolated row (now killed by primitivity) or one of
+the three explicit `2+2` zero cuts.  Then combine the two outside defects and
+Parseval on that sole cut residual.  The enemy/circuit branches, global pair
+target, and final theorem remain open.

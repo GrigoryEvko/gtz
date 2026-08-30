@@ -7727,3 +7727,6 @@ import Gtz.Wave.PositiveKernelZMatrixRigidity
 -- A crossing equality exchange chooses an internal strict pair already carried
 -- by two erase-one block triples, hence produces three dominated completions.
 import Gtz.Wave.FourBlockEqualityIncidence
+-- In the equality-selector graph, an isolated block label has zero projection
+-- defect and is therefore exactly parallel to the outside unit-shell atom.
+import Gtz.Wave.FourBlockEqualityPartition
