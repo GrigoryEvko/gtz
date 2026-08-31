@@ -8025,6 +8025,9 @@ import Gtz.Wave.TieSubsetSignTransport
 -- The canonical singleton-class active rows plus the projection-range
 -- equations form an explicit invertible system on the sharp class surface.
 import Gtz.Wave.FiveThreeTargetZeroNullSpan
+-- The beta-doubleton range determinant is a positive target-weight factor;
+-- member swaps and class interchange close the other three target slots.
+import Gtz.Wave.FiveThreeTargetOneNullSpan
 -- Local planar equality rigidity: silence against a tight cluster triangle
 -- plus nonpositive product-conic defect forces an existing cluster atom.
 import Gtz.Planar.SilentVertexRigidity

@@ -1420,6 +1420,7 @@ import Gtz.Wave.FiveThreeSignedActiveDetSlope
 import Gtz.Wave.FiveThreeLiveSplitBalance
 import Gtz.Wave.TieSubsetSignTransport
 import Gtz.Wave.FiveThreeTargetZeroNullSpan
+import Gtz.Wave.FiveThreeTargetOneNullSpan
 import Gtz.Planar.SilentVertexRigidity
 import Gtz.Planar.SilentAtomRigidity
 import Gtz.Wave.InvariantBudgets
@@ -45531,6 +45532,13 @@ and the primitive tie package. -/
 #print axioms Gtz.targetZeroRangeMatrix_det_pos
 #print axioms Gtz.eq_zero_of_targetZeroRangeMatrix_mulVec_eq_zero
 #print axioms Gtz.eq_zero_of_targetZero_activeRows_and_range
+#print axioms Gtz.targetOneRangeMatrix_det_eq
+#print axioms Gtz.targetOneRangeMatrix_det_pos
+#print axioms Gtz.eq_zero_of_targetOneRangeMatrix_mulVec_eq_zero
+#print axioms Gtz.eq_zero_of_targetOne_activeRows_and_range
+#print axioms Gtz.eq_zero_of_targetTwo_activeRows_and_range
+#print axioms Gtz.eq_zero_of_targetThree_activeRows_and_range
+#print axioms Gtz.eq_zero_of_targetFour_activeRows_and_range
 
 -- One-point equality rigidity on the planar product conic
 #print axioms Gtz.silent_heavy_nonposDefect_is_cluster
