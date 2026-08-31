@@ -1422,6 +1422,7 @@ import Gtz.Wave.TieSubsetSignTransport
 import Gtz.Wave.FiveThreeTargetZeroNullSpan
 import Gtz.Wave.FiveThreeTargetOneNullSpan
 import Gtz.Wave.FiveThreeNullSpanSemantic
+import Gtz.Wave.FiveThreeCorrectedMergeTransversality
 import Gtz.Planar.SilentVertexRigidity
 import Gtz.Planar.SilentAtomRigidity
 import Gtz.Wave.InvariantBudgets
@@ -45562,6 +45563,14 @@ and the primitive tie package. -/
 #print axioms Gtz.FiveThreeOrientedCheckerboardData.velocity_eq_zero_of_targetThree_profile
 #print axioms Gtz.FiveThreeOrientedCheckerboardData.velocity_eq_zero_of_targetFour_profile
 #print axioms Gtz.FiveThreeOrientedCheckerboardData.velocity_eq_zero_of_fullSplitProfile
+#print axioms Gtz.FiveThreeOrientedCheckerboardData.velocity_eq_zero_of_twoSided_nonpos
+#print axioms Gtz.FiveThreeOrientedCheckerboardData.velocity_eq_zero_of_tendsto_twoSidedDet
+#print axioms Gtz.FiveThreeOrientedCheckerboardData.splitRatio_eq_zero_of_tendsto_twoSidedDet
+#print axioms Gtz.tendsto_projectionOfDesign_of_forall
+#print axioms Gtz.tendsto_designChartDisplacement_zero_of_forall
+#print axioms Gtz.normalized_designChartDisplacement_component_limits
+#print axioms Gtz.normalizedDifference_eq_zero_of_primitiveTie_correctedMerge
+#print axioms Gtz.exists_subseq_normalizedSplitRatio_tendsto_zero_of_simpleMergeBoundary
 
 -- One-point equality rigidity on the planar product conic
 #print axioms Gtz.silent_heavy_nonposDefect_is_cluster

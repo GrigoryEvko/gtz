@@ -15,7 +15,7 @@ set_option maxHeartbeats 6400000
 
 namespace Gtz
 
-open Matrix Finset
+open Matrix Finset Filter Topology
 
 /-- **PROFILE ZERO IMPLIES THE CHART-TIGHT READING IS ZERO.** -/
 theorem tightRow_dot_scaledAtomRows_eq_zero_of_fullSplitProfile_eq_zero
@@ -1113,5 +1113,127 @@ theorem FiveThreeOrientedCheckerboardData.velocity_eq_zero_of_fullSplitProfile
     · exact data.velocity_eq_zero_of_targetFour_profile velocity hslot
   apply hcanonical (data.relabel.symm target)
   simpa only [Equiv.apply_symm_apply] using hprofile
+
+/-- **NO BASE CHART TANGENT CAN HIDE A NONZERO FULL SPLIT ON BOTH SIGNS.**
+
+For the actual stationary rows of a classified primitive `(5,3)` tie, if
+both unequal signed split systems are nonpositive on all eight active
+triples, then the physical split velocity is zero.  This combines stationary
+balance with the all-target null-span theorem above. -/
+theorem FiveThreeOrientedCheckerboardData.velocity_eq_zero_of_twoSided_nonpos
+    {design : WeightedDesign 5 3}
+    (data : FiveThreeOrientedCheckerboardData design)
+    (directionMatrix : Matrix (Fin 5) (Fin 5) ℝ)
+    (directionWeight : Fin 5 → ℝ)
+    (htangent : IsChartTangent (projectionOfDesign design)
+      directionMatrix directionWeight)
+    (target : Fin 5) (velocity : Fin 3 → ℝ)
+    {plusFactor minusFactor : ℝ}
+    (hplusFactor : 0 < plusFactor) (hminusFactor : 0 < minusFactor)
+    (hplusNonpos : ∀ active,
+      fiveThreeActiveDeterminantScale design data.relabel active
+        * (chartTangentSlope (data.tightRow active)
+              directionMatrix directionWeight
+          + plusFactor * fiveThreeFullSplitDetProfile
+              design data.relabel target velocity active) ≤ 0)
+    (hminusNonpos : ∀ active,
+      fiveThreeActiveDeterminantScale design data.relabel active
+        * (chartTangentSlope (data.tightRow active)
+              directionMatrix directionWeight
+          - minusFactor * fiveThreeFullSplitDetProfile
+              design data.relabel target velocity active) ≤ 0) :
+    velocity = 0 := by
+  have hprofile := fiveThreeFullSplitDetProfile_eq_zero_of_twoSided_nonpos
+    design data.isTie data.isPrimitive data.relabel data.canonicalPattern
+      data.multiplier data.tightRow data.stationary data.multiplier_pos
+      directionMatrix directionWeight htangent target velocity
+      hplusFactor hminusFactor hplusNonpos hminusNonpos
+  exact data.velocity_eq_zero_of_fullSplitProfile target velocity hprofile
+
+/-- **TWO ACTUAL NONPOSITIVE DETERMINANT LIMITS FORCE ZERO SPLIT
+VELOCITY.**  This is the common-subsequence interface: once the kept and
+dropped determinant quotients have the two signed stationary limits, no
+nonzero limiting split direction can survive. -/
+theorem FiveThreeOrientedCheckerboardData.velocity_eq_zero_of_tendsto_twoSidedDet
+    {design : WeightedDesign 5 3}
+    (data : FiveThreeOrientedCheckerboardData design)
+    (directionMatrix : Matrix (Fin 5) (Fin 5) ℝ)
+    (directionWeight : Fin 5 → ℝ)
+    (htangent : IsChartTangent (projectionOfDesign design)
+      directionMatrix directionWeight)
+    (target : Fin 5) (velocity : Fin 3 → ℝ)
+    {plusFactor minusFactor : ℝ}
+    (hplusFactor : 0 < plusFactor) (hminusFactor : 0 < minusFactor)
+    {scale : ℕ → ℝ} (hscalePos : ∀ n, 0 < scale n)
+    (keptDet droppedDet : Fin 8 → ℕ → ℝ)
+    (hkeptLimit : ∀ active, Tendsto
+      (fun n => keptDet active n / scale n) atTop
+      (nhds (fiveThreeActiveDeterminantScale design data.relabel active
+        * (chartTangentSlope (data.tightRow active)
+              directionMatrix directionWeight
+          + plusFactor * fiveThreeFullSplitDetProfile
+              design data.relabel target velocity active))))
+    (hdroppedLimit : ∀ active, Tendsto
+      (fun n => droppedDet active n / scale n) atTop
+      (nhds (fiveThreeActiveDeterminantScale design data.relabel active
+        * (chartTangentSlope (data.tightRow active)
+              directionMatrix directionWeight
+          - minusFactor * fiveThreeFullSplitDetProfile
+              design data.relabel target velocity active))))
+    (hkeptNonpos : ∀ active, ∀ᶠ n in atTop, keptDet active n ≤ 0)
+    (hdroppedNonpos : ∀ active, ∀ᶠ n in atTop, droppedDet active n ≤ 0) :
+    velocity = 0 := by
+  have hprofile := fiveThreeFullSplitDetProfile_eq_zero_of_tendsto_twoSidedDet
+    design data.isTie data.isPrimitive data.relabel data.canonicalPattern
+      data.multiplier data.tightRow data.stationary data.multiplier_pos
+      directionMatrix directionWeight htangent target velocity
+      hplusFactor hminusFactor hscalePos keptDet droppedDet
+      hkeptLimit hdroppedLimit hkeptNonpos hdroppedNonpos
+  exact data.velocity_eq_zero_of_fullSplitProfile target velocity hprofile
+
+/-- If the normalized difference in the preceding determinant limits is a
+scalar multiple of a unit split direction, then its scalar split share is
+zero.  Thus every surviving near-parallel tie sequence is tangent, to first
+order, to the five-point tie family rather than transverse to the merge face. -/
+theorem FiveThreeOrientedCheckerboardData.splitRatio_eq_zero_of_tendsto_twoSidedDet
+    {design : WeightedDesign 5 3}
+    (data : FiveThreeOrientedCheckerboardData design)
+    (directionMatrix : Matrix (Fin 5) (Fin 5) ℝ)
+    (directionWeight : Fin 5 → ℝ)
+    (htangent : IsChartTangent (projectionOfDesign design)
+      directionMatrix directionWeight)
+    (target : Fin 5) (velocity : Fin 3 → ℝ)
+    (hvelocityUnit : velocity ⬝ᵥ velocity = 1)
+    (splitRatio : ℝ)
+    {plusFactor minusFactor : ℝ}
+    (hplusFactor : 0 < plusFactor) (hminusFactor : 0 < minusFactor)
+    {scale : ℕ → ℝ} (hscalePos : ∀ n, 0 < scale n)
+    (keptDet droppedDet : Fin 8 → ℕ → ℝ)
+    (hkeptLimit : ∀ active, Tendsto
+      (fun n => keptDet active n / scale n) atTop
+      (nhds (fiveThreeActiveDeterminantScale design data.relabel active
+        * (chartTangentSlope (data.tightRow active)
+              directionMatrix directionWeight
+          + plusFactor * fiveThreeFullSplitDetProfile
+              design data.relabel target (splitRatio • velocity) active))))
+    (hdroppedLimit : ∀ active, Tendsto
+      (fun n => droppedDet active n / scale n) atTop
+      (nhds (fiveThreeActiveDeterminantScale design data.relabel active
+        * (chartTangentSlope (data.tightRow active)
+              directionMatrix directionWeight
+          - minusFactor * fiveThreeFullSplitDetProfile
+              design data.relabel target (splitRatio • velocity) active))))
+    (hkeptNonpos : ∀ active, ∀ᶠ n in atTop, keptDet active n ≤ 0)
+    (hdroppedNonpos : ∀ active, ∀ᶠ n in atTop, droppedDet active n ≤ 0) :
+    splitRatio = 0 := by
+  have hscaled := data.velocity_eq_zero_of_tendsto_twoSidedDet
+    directionMatrix directionWeight htangent target (splitRatio • velocity)
+      hplusFactor hminusFactor hscalePos keptDet droppedDet
+      hkeptLimit hdroppedLimit hkeptNonpos hdroppedNonpos
+  have hvelocity : velocity ≠ 0 := by
+    intro hzero
+    rw [hzero, dotProduct_zero] at hvelocityUnit
+    norm_num at hvelocityUnit
+  exact (smul_eq_zero.mp hscaled).resolve_right hvelocity
 
 end Gtz

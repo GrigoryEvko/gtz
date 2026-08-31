@@ -8031,6 +8031,7 @@ import Gtz.Wave.FiveThreeTargetOneNullSpan
 -- Profile silence becomes explicit canonical active-row equations, while the
 -- scaled inserted vector supplies the exact co-root-squared class range rows.
 import Gtz.Wave.FiveThreeNullSpanSemantic
+import Gtz.Wave.FiveThreeCorrectedMergeTransversality
 -- Local planar equality rigidity: silence against a tight cluster triangle
 -- plus nonpositive product-conic defect forces an existing cluster atom.
 import Gtz.Planar.SilentVertexRigidity
