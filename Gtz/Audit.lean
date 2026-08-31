@@ -1418,6 +1418,7 @@ import Gtz.Wave.CorrectedMergeSignedLimit
 import Gtz.Wave.FiveThreeActiveCofactor
 import Gtz.Wave.FiveThreeSignedActiveDetSlope
 import Gtz.Wave.FiveThreeLiveSplitBalance
+import Gtz.Wave.TieSubsetSignTransport
 import Gtz.Planar.SilentVertexRigidity
 import Gtz.Planar.SilentAtomRigidity
 import Gtz.Wave.InvariantBudgets
@@ -45511,9 +45512,19 @@ and the primitive tie package. -/
 #print axioms Gtz.tendsto_subsetSum_of_forall_atom
 #print axioms Gtz.tendsto_keptActiveDet_div_scale
 #print axioms Gtz.tendsto_droppedActiveDet_div_scale
+#print axioms Gtz.tendsto_unsplitActiveDet_div_scale
 #print axioms Gtz.fiveThreeFullSplitDetProfile_eq_zero_of_twoSided_nonpos
 #print axioms Gtz.exists_fiveThreeFullSplitDetProfile_ne_zero_of_centered
 #print axioms Gtz.atom_dot_velocity_ne_zero_of_fullSplitProfile_eq_zero
+#print axioms Gtz.gapDet_nonpos_of_card_three_of_mem_pair
+#print axioms Gtz.Tendsto.pairGapMinor_finThree
+#print axioms Gtz.eventually_pairGapMinor_pos_of_tendsto
+#print axioms Gtz.eventually_gapDet_nonpos_of_primitiveTies_of_pairLimit_pos
+#print axioms Gtz.eventually_gapDet_nonpos_of_primitiveTies_cardThree_pairLimit
+#print axioms Gtz.eventually_twoSided_mergeLift_gapDet_nonpos
+#print axioms Gtz.det_transpose_mul_mul_nonpos
+#print axioms Gtz.eventually_twoSided_correctedMergePerturbation_det_nonpos
+#print axioms Gtz.eventually_unsplit_correctedMergeMetric_det_nonpos
 
 -- One-point equality rigidity on the planar product conic
 #print axioms Gtz.silent_heavy_nonposDefect_is_cluster
