@@ -8016,6 +8016,9 @@ import Gtz.Wave.CorrectedMergeSignedLimit
 -- cofactor, and kept/dropped determinant limits factor into stationary units.
 import Gtz.Wave.FiveThreeActiveCofactor
 import Gtz.Wave.FiveThreeSignedActiveDetSlope
+-- Strict stationarity kills every two-sided nonpositive full-split profile;
+-- any remaining profile-silent unit velocity is necessarily radial.
+import Gtz.Wave.FiveThreeLiveSplitBalance
 -- Local planar equality rigidity: silence against a tight cluster triangle
 -- plus nonpositive product-conic defect forces an existing cluster atom.
 import Gtz.Planar.SilentVertexRigidity
