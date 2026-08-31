@@ -1768,6 +1768,8 @@ import Gtz.Wave.FiniteDeflationSymmetricWeld
 import Gtz.Wave.FiniteDeflationSymmetricCoefficient
 import Gtz.Wave.FiniteDeflationAsymmetricPower
 import Gtz.Wave.FiniteDeflationAsymmetricMiddle
+import Gtz.Wave.FiniteDeflationAsymmetricBoundary
+import Gtz.Wave.FiniteDeflationAsymmetricBoundarySemantic
 import Gtz.Wave.PairFamilyBracketFloors
 import Gtz.Wave.BracketLayer
 import Gtz.Wave.FourSetPsdLayer
@@ -45758,3 +45760,17 @@ and the primitive tie package. -/
 #print axioms Gtz.planarBlochDirection_silent
 #print axioms Gtz.atomMatrix_eq_of_blochSquare_eq
 #print axioms Gtz.silent_planarAtom_nonposDefect_atomMatrix_eq_cluster
+
+-- The reduced asymmetric collar boundary at ratio one
+#print axioms Gtz.bernstein_fin_sum_eval_one
+#print axioms Gtz.asymmetricLargeEndpointPowerValue_one_eq_ratioLast
+#print axioms Gtz.asymmetricLargeEndpointBoundaryCore_pos
+#print axioms Gtz.asymmetricLargeEndpointBoundaryCore_eq_polynomial
+#print axioms Gtz.asymmetricBoundaryCorePolynomial_eq
+#print axioms Gtz.asymmetricBoundarySquaredResidual_cleared
+#print axioms Gtz.asymmetricBoundaryShape_neg
+#print axioms Gtz.asymmetricBoundaryCoefficientPolynomial_ge
+#print axioms Gtz.asymmetricBoundaryCoefficient_pos
+#print axioms Gtz.asymmetricBoundaryRadicand_pos
+#print axioms Gtz.asymmetricBoundarySquaredResidual_pos
+#print axioms Gtz.asymmetricBoundaryRadicalResidual_pos

@@ -8087,3 +8087,9 @@ import Gtz.Wave.SymmetricCollapseCircuitSlice
 -- The nine mixed-pair floors of the K4 incidence and their bounded-leverage
 -- angular separation.
 import Gtz.Wave.KFourIncidencePairSeparation
+-- Bernstein evaluation at one selects the last coefficient, which reduces the
+-- positive five-variable value to the signed outer slice `20` at ratio one.
+import Gtz.Wave.FiniteDeflationAsymmetricBoundary
+-- The reduced asymmetric collar boundary: the core polynomial is an exact
+-- discriminant, and the radical residual is positive on the unit box.
+import Gtz.Wave.FiniteDeflationAsymmetricBoundarySemantic
