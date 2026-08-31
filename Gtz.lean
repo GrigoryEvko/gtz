@@ -8048,6 +8048,7 @@ import Gtz.Wave.FiveThreeTieSectionOriginalRecentering
 import Gtz.Wave.FiveThreeSimpleMergeBoundaryExclusion
 import Gtz.Wave.FiveThreeDoubleMergeRecursion
 import Gtz.Wave.CorankOneTieSameWeightRigidity
+import Gtz.Wave.FourThreeTieSectionRecentering
 -- Local planar equality rigidity: silence against a tight cluster triangle
 -- plus nonpositive product-conic defect forces an existing cluster atom.
 import Gtz.Planar.SilentVertexRigidity
