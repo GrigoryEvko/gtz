@@ -146,4 +146,29 @@ theorem sum_weight_mul_reading_mul_normal_eq_zero {m : ℕ} (D : WeightedDesign 
   rw [hpairSum, zero_add, hparseval, hperp] at hsplit
   exact hsplit
 
+/-- **NO PAIR PLANE HOLDS THE WHOLE DESIGN.**  The selected atom reads the pair
+normal strictly, so its bracket against the pair does not vanish.  Every
+non-parallel pair therefore has an INDEPENDENT completion, which is what lets
+the co-minor family speak about it. -/
+theorem exists_independent_completion_of_pair {m : ℕ} (hm : 2 < m)
+    (D : WeightedDesign m 3) {left right : Fin m} (hne : left ≠ right)
+    (hnormalNe : bracketNormal (D.atom left) (D.atom right) ≠ 0) :
+    ∃ outside : Fin m, outside ≠ left ∧ outside ≠ right
+      ∧ tripleBracket (D.atom left) (D.atom right) (D.atom outside) ≠ 0 := by
+  obtain ⟨outside, hleft, hright, hbound⟩ :=
+    exists_reading_ge_of_pair_normal hm D hne
+  refine ⟨outside, hleft, hright, ?_⟩
+  set normal := bracketNormal (D.atom left) (D.atom right) with hnormal
+  have hnormPos : 0 < normal ⬝ᵥ normal := by
+    rcases (dotProduct_self_nonneg normal).lt_or_eq with hpos | hzero
+    · exact hpos
+    · exact absurd (eq_zero_of_dotProduct_self_eq_zero hzero.symm) hnormalNe
+  have hreadNe : D.atom outside ⬝ᵥ normal ≠ 0 := by
+    intro hzero
+    rw [hzero] at hbound
+    simp only [ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, mul_zero] at hbound
+    linarith
+  rw [tripleBracket_eq_bracketNormal_dotProduct, ← hnormal]
+  rwa [dotProduct_comm] at hreadNe
+
 end Gtz
