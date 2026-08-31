@@ -1577,6 +1577,7 @@ import Gtz.Wave.CircuitComplementTransverseFloor
 import Gtz.Wave.CircuitComplementSylvester
 import Gtz.Wave.NullExchangeFloor
 import Gtz.Wave.WeightedNormalFloor
+import Gtz.Wave.PairCoveringReduction
 import Gtz.Wave.EtwoRealnessGauge
 import Gtz.Wave.PairComplementBudget
 import Gtz.Wave.FourAtomRigidity
@@ -45809,3 +45810,10 @@ and the primitive tie package. -/
 #print axioms Gtz.weighted_normal_floor_general
 #print axioms Gtz.weighted_normal_floor_pair
 #print axioms Gtz.weighted_normal_floor_coupled
+
+-- The pair family as a covering question
+#print axioms Gtz.PairCoveredByDominators
+#print axioms Gtz.pairGapMinor_nonneg_of_covered
+#print axioms Gtz.pairMinorNonnegSixThree_of_covering
+#print axioms Gtz.three_pairGapMinor_nonneg
+#print axioms Gtz.twelve_pairGapMinor_nonneg_of_kFourIncidence

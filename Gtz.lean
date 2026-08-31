@@ -8106,3 +8106,6 @@ import Gtz.Wave.NullExchangeFloor
 -- Parseval at a plane normal has only three terms, which sharpens the height
 -- law into a floor that carries the weights.
 import Gtz.Wave.WeightedNormalFloor
+-- The pair family as a covering question: every pair inside a weak dominator is
+-- admissible, so the family follows from covering the pairs by dominators.
+import Gtz.Wave.PairCoveringReduction
