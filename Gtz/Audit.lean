@@ -1429,6 +1429,7 @@ import Gtz.Wave.FiveThreeTieSectionRecentering
 import Gtz.Wave.FiveThreeZeroWeightJacobian
 import Gtz.Wave.FiveThreeZeroWeightJacobianSemantic
 import Gtz.Wave.FiveThreeZeroWeightTangentRigidity
+import Gtz.Wave.FiveThreeRecenteredSecantRigidity
 import Gtz.Planar.SilentVertexRigidity
 import Gtz.Planar.SilentAtomRigidity
 import Gtz.Wave.InvariantBudgets
@@ -45644,6 +45645,10 @@ and the primitive tie package. -/
 #print axioms Gtz.FiveThreeOrientedCheckerboardData.canonicalRawRow_eq_jacobianDescaledRow
 #print axioms Gtz.FiveThreeOrientedCheckerboardData.directionMatrix_eq_zero_of_zeroWeight_of_allSlope_zero
 #print axioms Gtz.FiveThreeOrientedCheckerboardData.directionMatrix_eq_zero_of_zeroWeight_of_allSlope_nonpos
+#print axioms Gtz.projectorPairSecant_identity
+#print axioms Gtz.isChartTangent_zeroWeight_of_projectorPairSecants
+#print axioms Gtz.isChartTangent_zeroWeight_of_designProjectionPairSecants
+#print axioms Gtz.FiveThreeOrientedCheckerboardData.recenteredDirection_eq_zero_of_allSlope_nonpos
 
 -- One-point equality rigidity on the planar product conic
 #print axioms Gtz.silent_heavy_nonposDefect_is_cluster
