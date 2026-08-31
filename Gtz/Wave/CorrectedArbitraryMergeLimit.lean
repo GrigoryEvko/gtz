@@ -17,6 +17,44 @@ namespace Gtz
 
 open Matrix Filter Topology
 
+/-- Equal limiting atoms force the arbitrary merge to be eventually
+unsaturated. -/
+theorem eventually_arbitraryMerge_unsat_of_tendsto_equalAtoms
+    {m : ℕ} (design : ℕ → WeightedDesign (m+1) 3)
+    {keptLabel dropLabel : Fin (m+1)}
+    {atomLimit : Fin (m+1) → Fin 3 → ℝ}
+    (hatom : Tendsto (fun n => (design n).atom) atTop (nhds atomLimit))
+    {weightLimit : Fin (m+1) → ℝ}
+    (hweight : Tendsto (fun n => (design n).weight) atTop (nhds weightLimit))
+    (hweightKept : 0 < weightLimit keptLabel)
+    (hweightDrop : 0 < weightLimit dropLabel)
+    (hequal : atomLimit keptLabel = atomLimit dropLabel) :
+    ∀ᶠ n in atTop,
+      arbitraryMergeReducedMass (design n) keptLabel dropLabel
+        * leverageOf ((design n).atom keptLabel-(design n).atom dropLabel) < 1 := by
+  have hsum : weightLimit keptLabel+weightLimit dropLabel ≠ 0 := by
+    positivity
+  have hmass := tendsto_arbitraryMergeReducedMass
+    design keptLabel dropLabel hweight hsum
+  have hdifference : Tendsto
+      (fun n => (design n).atom keptLabel-(design n).atom dropLabel)
+      atTop (nhds 0) := by
+    have hraw := (hatom.apply_nhds keptLabel).sub
+      (hatom.apply_nhds dropLabel)
+    simpa only [hequal, sub_self] using hraw
+  have henergy : Tendsto (fun n =>
+      ((design n).atom keptLabel-(design n).atom dropLabel) ⬝ᵥ
+        ((design n).atom keptLabel-(design n).atom dropLabel))
+      atTop (nhds 0) := by
+    simpa only [dotProduct_zero] using
+      Gtz.Tendsto.dotProduct_finThree hdifference hdifference
+  have hproduct : Tendsto (fun n =>
+      arbitraryMergeReducedMass (design n) keptLabel dropLabel
+        * leverageOf ((design n).atom keptLabel-(design n).atom dropLabel))
+      atTop (nhds 0) := by
+    simpa only [leverageOf_eq_dotProduct, mul_zero] using hmass.mul henergy
+  exact (tendsto_order.1 hproduct).2 1 zero_lt_one
+
 /-- **GENERIC CORRECTED MERGES CONVERGE TO THE EQUAL-ATOM RAW MERGE.** -/
 theorem correctedArbitraryMergedDesign_tendsto
     {m : ℕ} (design : ℕ → WeightedDesign (m+1) 3)
