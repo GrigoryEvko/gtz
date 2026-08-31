@@ -1450,6 +1450,7 @@ import Gtz.Wave.FourThreeRecenteredTwoSplitKill
 import Gtz.Wave.SixThreeTwoPairSignGauge
 import Gtz.Wave.CorrectedArbitraryMergeLimit
 import Gtz.Wave.DoubleCorrectedMergeLimit
+import Gtz.Wave.FourThreePairMinorPositive
 import Gtz.Planar.SilentVertexRigidity
 import Gtz.Planar.SilentAtomRigidity
 import Gtz.Wave.InvariantBudgets
@@ -45722,6 +45723,7 @@ and the primitive tie package. -/
 #print axioms Gtz.primitiveTieDoubleCorrectedMergedDesign_weight
 #print axioms Gtz.primitiveTieDoubleCorrectedMergedDesign_atom
 #print axioms Gtz.primitiveTieDoubleCorrectedMergedDesign_tendsto
+#print axioms Gtz.pairGapMinor_pos_of_isTie_fourThree
 
 -- One-point equality rigidity on the planar product conic
 #print axioms Gtz.silent_heavy_nonposDefect_is_cluster
