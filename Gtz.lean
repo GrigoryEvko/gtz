@@ -8012,6 +8012,10 @@ import Gtz.Wave.CorrectedMergeCorrectionLimit
 -- The complete kept/dropped perturbations have unequal opposite line-pair
 -- limits, and add their adjugate readings to any known base determinant slope.
 import Gtz.Wave.CorrectedMergeSignedLimit
+-- Every canonical primitive five-three active block has a positive chart
+-- cofactor, and kept/dropped determinant limits factor into stationary units.
+import Gtz.Wave.FiveThreeActiveCofactor
+import Gtz.Wave.FiveThreeSignedActiveDetSlope
 -- Local planar equality rigidity: silence against a tight cluster triangle
 -- plus nonpositive product-conic defect forces an existing cluster atom.
 import Gtz.Planar.SilentVertexRigidity

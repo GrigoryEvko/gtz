@@ -1415,6 +1415,8 @@ import Gtz.Wave.SplitDeterminantIncrement
 import Gtz.Wave.FullSplitExtraction
 import Gtz.Wave.CorrectedMergeCorrectionLimit
 import Gtz.Wave.CorrectedMergeSignedLimit
+import Gtz.Wave.FiveThreeActiveCofactor
+import Gtz.Wave.FiveThreeSignedActiveDetSlope
 import Gtz.Planar.SilentVertexRigidity
 import Gtz.Planar.SilentAtomRigidity
 import Gtz.Wave.InvariantBudgets
@@ -45499,6 +45501,15 @@ and the primitive tie package. -/
 #print axioms Gtz.tendsto_det_add_perturbation_div_scale
 #print axioms Gtz.congruent_keptMergeLift_gap_eq_corrected_add_perturbation
 #print axioms Gtz.congruent_droppedMergeLift_gap_eq_corrected_add_perturbation
+#print axioms Gtz.det_projectionBlockGap_leadingPair_eq
+#print axioms Gtz.secondInvariant_projectionBlockGap_pos_of_dominates_of_pair
+#print axioms Gtz.secondInvariant_relabeledFiveThreeActiveTriple_pos
+#print axioms Gtz.fiveThreeActiveDeterminantScale_pos
+#print axioms Gtz.trace_activeAdjugate_linePairForm_eq_scale_mul_profile
+#print axioms Gtz.exists_positive_scaled_twoSidedSlope_of_strictBalance
+#print axioms Gtz.tendsto_subsetSum_of_forall_atom
+#print axioms Gtz.tendsto_keptActiveDet_div_scale
+#print axioms Gtz.tendsto_droppedActiveDet_div_scale
 
 -- One-point equality rigidity on the planar product conic
 #print axioms Gtz.silent_heavy_nonposDefect_is_cluster
