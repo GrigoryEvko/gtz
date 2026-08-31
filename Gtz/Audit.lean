@@ -1447,6 +1447,7 @@ import Gtz.Wave.FourThreeRecenteredTwoSplitExtraction
 import Gtz.Wave.FourThreeSplitProfileNullSpan
 import Gtz.Wave.FourThreeSplitProfileTransport
 import Gtz.Wave.FourThreeRecenteredTwoSplitKill
+import Gtz.Wave.SixThreeTwoPairSignGauge
 import Gtz.Planar.SilentVertexRigidity
 import Gtz.Planar.SilentAtomRigidity
 import Gtz.Wave.InvariantBudgets
@@ -45713,6 +45714,7 @@ and the primitive tie package. -/
 #print axioms Gtz.fourThreeUnitNullRow_reads_scaledAtom_nonzero
 #print axioms Gtz.fourThreeSplitProfile_eq_zero_of_trace
 #print axioms Gtz.false_of_fourThree_recenteredTwoSplit_nonpos
+#print axioms Gtz.exists_signFlip_two_equalPairs_of_isTie_sixThree
 
 -- One-point equality rigidity on the planar product conic
 #print axioms Gtz.silent_heavy_nonposDefect_is_cluster
