@@ -537,4 +537,51 @@ theorem exists_subseq_normalizedSplitRatio_tendsto_zero_of_simpleMergeBoundary
   refine ⟨subseq, hsubseq, ?_⟩
   simpa only [base, next, difference, hsplitRatio] using hratioLimit
 
+/-- **THE COMPLETE EQUAL-PAIR BOUNDARY DICHOTOMY.**  Without assuming that
+the merge face is simple, either a second parallel pair survives away from
+the dropped label (the recursion face), or the named pair can approach the
+face only tangentially in the precise normalized-rate sense above. -/
+theorem survivingCollision_or_subseq_normalizedSplitRatio_tendsto_zero
+    (design : ℕ → WeightedDesign 6 3)
+    (htie : ∀ n, IsTie (design n))
+    (hprimitive : ∀ n, IsPrimitiveDesign (design n))
+    (boundary : WeightedDesign 6 3) (hboundaryTie : IsTie boundary)
+    {keptLabel dropLabel : Fin 6} (hdistinct : keptLabel ≠ dropLabel)
+    {keptIndex : Fin 5}
+    (hkeptIndex : dropLabel.succAbove keptIndex = keptLabel)
+    (hdesignAtom : Tendsto (fun n => (design n).atom)
+      atTop (nhds boundary.atom))
+    (hdesignWeight : Tendsto (fun n => (design n).weight)
+      atTop (nhds boundary.weight))
+    (hparallel : boundary.atom dropLabel =
+      (1 : ℝ) • boundary.atom keptLabel) :
+    (∃ leftLabel rightLabel : Fin 6, ∃ ratio : ℝ,
+      leftLabel ≠ rightLabel ∧ leftLabel ≠ dropLabel
+        ∧ rightLabel ≠ dropLabel
+        ∧ boundary.atom rightLabel = ratio • boundary.atom leftLabel)
+      ∨ let base := mergedParallelDesign boundary keptLabel dropLabel 1
+          keptIndex hkeptIndex hparallel
+        ∃ subseq : ℕ → ℕ, StrictMono subseq ∧
+          Tendsto
+            (fun n => normalizedSplitRatio
+              (designChartDisplacement base
+                (primitiveTieCorrectedMergedDesign
+                  (design (subseq n)) (htie (subseq n))
+                  (hprimitive (subseq n)) hdistinct hkeptIndex))
+              (fullSplitScale
+                ((design (subseq n)).atom keptLabel
+                  - (design (subseq n)).atom dropLabel)))
+            atTop (nhds 0) := by
+  by_cases hnoSurviving : ∀ leftLabel rightLabel : Fin 6, ∀ ratio : ℝ,
+      leftLabel ≠ rightLabel → leftLabel ≠ dropLabel →
+      rightLabel ≠ dropLabel →
+        boundary.atom rightLabel ≠ ratio • boundary.atom leftLabel
+  · right
+    exact exists_subseq_normalizedSplitRatio_tendsto_zero_of_simpleMergeBoundary
+      design htie hprimitive boundary hboundaryTie hdistinct hkeptIndex
+        hdesignAtom hdesignWeight hparallel hnoSurviving
+  · left
+    push_neg at hnoSurviving
+    exact hnoSurviving
+
 end Gtz

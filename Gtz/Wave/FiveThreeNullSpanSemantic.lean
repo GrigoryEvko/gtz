@@ -1150,6 +1150,69 @@ theorem FiveThreeOrientedCheckerboardData.velocity_eq_zero_of_twoSided_nonpos
       hplusFactor hminusFactor hplusNonpos hminusNonpos
   exact data.velocity_eq_zero_of_fullSplitProfile target velocity hprofile
 
+/-- **ONE-SIDED SATURATION IS THE COMMON ZERO-SLOPE TANGENT SPACE.**
+If every active determinant slope of a chart tangent is nonpositive, the
+strictly positive stationary balance forces every one of the eight slopes to
+vanish.  This is the exact tangent condition left after the transverse split
+share has been shown to be zero. -/
+theorem FiveThreeOrientedCheckerboardData.chartTangentSlope_eq_zero_of_nonpos
+    {design : WeightedDesign 5 3}
+    (data : FiveThreeOrientedCheckerboardData design)
+    (directionMatrix : Matrix (Fin 5) (Fin 5) ℝ)
+    (directionWeight : Fin 5 → ℝ)
+    (htangent : IsChartTangent (projectionOfDesign design)
+      directionMatrix directionWeight)
+    (hnonpos : ∀ active,
+      fiveThreeActiveDeterminantScale design data.relabel active
+        * chartTangentSlope (data.tightRow active)
+            directionMatrix directionWeight ≤ 0) :
+    ∀ active, chartTangentSlope (data.tightRow active)
+      directionMatrix directionWeight = 0 := by
+  have hslopeNonpos : ∀ active,
+      chartTangentSlope (data.tightRow active)
+        directionMatrix directionWeight ≤ 0 := by
+    intro active
+    have hscale := fiveThreeActiveDeterminantScale_pos
+      design data.isTie data.isPrimitive data.relabel data.canonicalPattern active
+    nlinarith [hnonpos active]
+  have hbalanced : IsChartBalancedMultiplier (projectionOfDesign design)
+      (Finset.univ : Finset (Fin 8)) data.multiplier data.tightRow :=
+    (isChartBalancedMultiplier_iff data.stationary.isSymmetric
+      data.stationary.isIdempotent
+      (size_pos_of_isChartStationaryData data.stationary)
+      data.stationary.activeWeight_nonneg
+      data.stationary.activeWeight_sum_one
+      data.stationary.tightDir_unit).mpr
+        ⟨data.stationary.assembly_diagonal,
+          data.stationary.assembly_commutes⟩
+  have hsum : ∑ active : Fin 8,
+      data.multiplier active
+        * chartTangentSlope (data.tightRow active)
+            directionMatrix directionWeight = 0 := by
+    simpa using hbalanced.2.2 directionMatrix directionWeight htangent
+  have hnegNonneg : ∀ active ∈ (Finset.univ : Finset (Fin 8)),
+      0 ≤ -(data.multiplier active
+        * chartTangentSlope (data.tightRow active)
+            directionMatrix directionWeight) := by
+    intro active _
+    exact neg_nonneg.mpr (mul_nonpos_of_nonneg_of_nonpos
+      (data.multiplier_pos active).le (hslopeNonpos active))
+  have hnegSum : ∑ active ∈ (Finset.univ : Finset (Fin 8)),
+      -(data.multiplier active
+        * chartTangentSlope (data.tightRow active)
+            directionMatrix directionWeight) = 0 := by
+    rw [Finset.sum_neg_distrib]
+    simpa using congrArg Neg.neg hsum
+  intro active
+  have hterm := (Finset.sum_eq_zero_iff_of_nonneg hnegNonneg).mp
+    hnegSum active (Finset.mem_univ active)
+  have hproduct : data.multiplier active
+      * chartTangentSlope (data.tightRow active)
+          directionMatrix directionWeight = 0 := by
+    linarith
+  exact (mul_eq_zero.mp hproduct).resolve_left
+    (data.multiplier_pos active).ne'
+
 /-- **TWO ACTUAL NONPOSITIVE DETERMINANT LIMITS FORCE ZERO SPLIT
 VELOCITY.**  This is the common-subsequence interface: once the kept and
 dropped determinant quotients have the two signed stationary limits, no
