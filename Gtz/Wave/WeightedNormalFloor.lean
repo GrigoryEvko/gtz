@@ -175,4 +175,67 @@ theorem weighted_normal_floor_pair {m : ℕ} (D : WeightedDesign m 3)
   rw [Finset.sum_pair hfs] at hpartial
   linarith
 
+/-! ## Two dominating completions sharpen the floor -/
+
+/-- **THE COUPLED FLOOR.**  If a pair has TWO weakly dominating completions, the
+floor of each third atom improves from `1 - t` to `1 - t - t'`, and the other
+completion drops out of the budget entirely.
+
+The two general floors couple: each bounds the other's reading, and eliminating
+one leaves exactly the complementary mass of the two completions. -/
+theorem weighted_normal_floor_coupled {m : ℕ} (D : WeightedDesign m 3)
+    {left right third other : Fin m} (hlr : left ≠ right) (hlt : left ≠ third)
+    (hrt : right ≠ third) (hlo : left ≠ other) (hro : right ≠ other)
+    (hto : third ≠ other)
+    (hdomThird : Dominates D {left, right, third})
+    (hdomOther : Dominates D {left, right, other}) :
+    ∑ label ∈ (Finset.univ.erase third).erase other,
+        D.weight label
+          * (D.atom label ⬝ᵥ bracketNormal (D.atom left) (D.atom right)) ^ 2
+      ≤ (1 - D.weight third - D.weight other)
+        * (D.atom third ⬝ᵥ bracketNormal (D.atom left) (D.atom right)) ^ 2 := by
+  classical
+  set normal := bracketNormal (D.atom left) (D.atom right) with hnormal
+  set reading : Fin m → ℝ :=
+    fun label => D.weight label * (D.atom label ⬝ᵥ normal) ^ 2 with hreading
+  have hfloorThird := weighted_normal_floor_general D hlr hlt hrt hdomThird
+  have hfloorOther := weighted_normal_floor_general D hlr hlo hro hdomOther
+  have hotherMem : other ∈ Finset.univ.erase third :=
+    Finset.mem_erase.mpr ⟨Ne.symm hto, Finset.mem_univ _⟩
+  have hthirdMem : third ∈ Finset.univ.erase other :=
+    Finset.mem_erase.mpr ⟨hto, Finset.mem_univ _⟩
+  have hsplitThird : ∑ label ∈ Finset.univ.erase third, reading label
+      = reading other + ∑ label ∈ (Finset.univ.erase third).erase other, reading label :=
+    (Finset.add_sum_erase _ _ hotherMem).symm
+  have hsplitOther : ∑ label ∈ Finset.univ.erase other, reading label
+      = reading third + ∑ label ∈ (Finset.univ.erase other).erase third, reading label :=
+    (Finset.add_sum_erase _ _ hthirdMem).symm
+  have hswap : (Finset.univ.erase other).erase third
+      = (Finset.univ.erase third).erase other := by
+    ext label
+    simp only [Finset.mem_erase, Finset.mem_univ, and_true]
+    tauto
+  rw [hswap] at hsplitOther
+  rw [hsplitThird] at hfloorThird
+  rw [hsplitOther] at hfloorOther
+  have hotherPos : 0 < 1 - D.weight other := by
+    have hsum := D.weight_sum_one
+    have hpos : 0 < D.weight third := D.weight_pos _
+    have hle : D.weight other + D.weight third
+        ≤ ∑ label, D.weight label := by
+      rw [← Finset.sum_pair (Ne.symm hto)]
+      exact Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ _)
+        (fun label _ _ => (D.weight_pos label).le)
+    rw [hsum] at hle
+    linarith
+  have hreadThird : reading third
+      = D.weight third * (D.atom third ⬝ᵥ normal) ^ 2 := rfl
+  have hreadOther : reading other
+      = D.weight other * (D.atom other ⬝ᵥ normal) ^ 2 := rfl
+  rw [hreadOther] at hfloorThird
+  rw [hreadThird] at hfloorOther
+  have hscaledOther := mul_le_mul_of_nonneg_left hfloorOther (D.weight_pos other).le
+  have hscaledThird := mul_le_mul_of_nonneg_left hfloorThird hotherPos.le
+  nlinarith [hscaledOther, hscaledThird]
+
 end Gtz

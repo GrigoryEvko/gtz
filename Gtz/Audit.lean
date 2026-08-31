@@ -45808,3 +45808,4 @@ and the primitive tie package. -/
 #print axioms Gtz.weighted_normal_floor
 #print axioms Gtz.weighted_normal_floor_general
 #print axioms Gtz.weighted_normal_floor_pair
+#print axioms Gtz.weighted_normal_floor_coupled
