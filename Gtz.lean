@@ -8036,6 +8036,7 @@ import Gtz.Wave.FiveThreeSharpTieSection
 import Gtz.Wave.FiveThreeSharpTieBaseIdentification
 import Gtz.Wave.FiveThreeTieSectionRecentering
 import Gtz.Wave.FiveThreeZeroWeightJacobian
+import Gtz.Wave.FiveThreeZeroWeightJacobianSemantic
 -- Local planar equality rigidity: silence against a tight cluster triangle
 -- plus nonpositive product-conic defect forces an existing cluster atom.
 import Gtz.Planar.SilentVertexRigidity

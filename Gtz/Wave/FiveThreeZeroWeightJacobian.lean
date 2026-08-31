@@ -10,6 +10,7 @@ regions.
 -/
 import Gtz.Wave.FiveThreeTieSectionRecentering
 import Gtz.Wave.RankTwoClassPairForce
+import Gtz.Quantitative.JointChartIndexFloor
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -100,10 +101,273 @@ theorem eq_zero_of_grouped_tensor_readings
   have hcoord := congrFun htarget column
   simpa only [target, Pi.zero_apply, Matrix.zero_apply] using hcoord
 
+/-! ## From projector tangents to a `3 x 2` cross matrix -/
+
+noncomputable def chartCrossCoordinates
+    {size : ℕ}
+    (primalBasis : Matrix (Fin size) (Fin 3) ℝ)
+    (sharpBasis : Matrix (Fin size) (Fin 2) ℝ)
+    (primalMetric : Matrix (Fin 3) (Fin 3) ℝ)
+    (sharpMetric : Matrix (Fin 2) (Fin 2) ℝ)
+    (direction : Matrix (Fin size) (Fin size) ℝ) :
+    Matrix (Fin 3) (Fin 2) ℝ :=
+  primalMetric * primalBasisᵀ * direction * sharpBasis * sharpMetric
+
+/-- The projector's off-diagonal tangent corner factors through the explicit
+cross-coordinate matrix. -/
+theorem projection_tangent_corner_eq_basis_cross
+    {size : ℕ}
+    (projection direction : Matrix (Fin size) (Fin size) ℝ)
+    (primalBasis : Matrix (Fin size) (Fin 3) ℝ)
+    (sharpBasis : Matrix (Fin size) (Fin 2) ℝ)
+    (primalMetric : Matrix (Fin 3) (Fin 3) ℝ)
+    (sharpMetric : Matrix (Fin 2) (Fin 2) ℝ)
+    (hprojection : projection
+      = primalBasis * primalMetric * primalBasisᵀ)
+    (hcomplement : 1 - projection
+      = sharpBasis * sharpMetric * sharpBasisᵀ) :
+    projection * direction * (1 - projection)
+      = primalBasis
+        * chartCrossCoordinates primalBasis sharpBasis
+            primalMetric sharpMetric direction
+        * sharpBasisᵀ := by
+  rw [hcomplement, hprojection, chartCrossCoordinates]
+  simp only [Matrix.mul_assoc]
+
+/-- A tangent quadratic reading is twice its `3 x 2` cross-coordinate
+reading. -/
+theorem tangent_quadForm_eq_two_mul_crossCoordinates
+    {size : ℕ}
+    (projection direction : Matrix (Fin size) (Fin size) ℝ)
+    (primalBasis : Matrix (Fin size) (Fin 3) ℝ)
+    (sharpBasis : Matrix (Fin size) (Fin 2) ℝ)
+    (primalMetric : Matrix (Fin 3) (Fin 3) ℝ)
+    (sharpMetric : Matrix (Fin 2) (Fin 2) ℝ)
+    (hprojectionSymm : projectionᵀ = projection)
+    (hdirectionSymm : directionᵀ = direction)
+    (hrange : projection * direction * projection = 0)
+    (hkernel : (1-projection) * direction * (1-projection) = 0)
+    (hprojection : projection
+      = primalBasis * primalMetric * primalBasisᵀ)
+    (hcomplement : 1 - projection
+      = sharpBasis * sharpMetric * sharpBasisᵀ)
+    (reading : Fin size → ℝ) :
+    reading ⬝ᵥ (direction *ᵥ reading)
+      = 2 * ((primalBasisᵀ *ᵥ reading) ⬝ᵥ
+        (chartCrossCoordinates primalBasis sharpBasis
+            primalMetric sharpMetric direction *ᵥ
+          (sharpBasisᵀ *ᵥ reading))) := by
+  rw [dotProduct_mulVec_eq_two_mul_of_tangent
+    hprojectionSymm hdirectionSymm hrange hkernel]
+  rw [projection_tangent_corner_eq_basis_cross
+    projection direction primalBasis sharpBasis primalMetric sharpMetric
+      hprojection hcomplement]
+  have hbasic : reading ⬝ᵥ
+      ((primalBasis
+          * chartCrossCoordinates primalBasis sharpBasis
+              primalMetric sharpMetric direction
+          * sharpBasisᵀ) *ᵥ reading)
+      = (primalBasisᵀ *ᵥ reading) ⬝ᵥ
+          (chartCrossCoordinates primalBasis sharpBasis
+              primalMetric sharpMetric direction *ᵥ
+            (sharpBasisᵀ *ᵥ reading)) := by
+    let crossMatrix := primalBasis
+      * chartCrossCoordinates primalBasis sharpBasis
+          primalMetric sharpMetric direction
+      * sharpBasisᵀ
+    change reading ⬝ᵥ (crossMatrix *ᵥ reading)
+      = (primalBasisᵀ *ᵥ reading) ⬝ᵥ
+          (chartCrossCoordinates primalBasis sharpBasis
+              primalMetric sharpMetric direction *ᵥ
+            (sharpBasisᵀ *ᵥ reading))
+    dsimp only [crossMatrix]
+    rw [← Matrix.mulVec_mulVec, ← Matrix.mulVec_mulVec]
+    rw [Matrix.dotProduct_mulVec, ← Matrix.mulVec_transpose]
+  rw [hbasic]
+
+/-- If the cross coordinates vanish, all four tangent blocks vanish and so
+does the tangent itself. -/
+theorem direction_eq_zero_of_chartCrossCoordinates_eq_zero
+    {size : ℕ}
+    (projection direction : Matrix (Fin size) (Fin size) ℝ)
+    (primalBasis : Matrix (Fin size) (Fin 3) ℝ)
+    (sharpBasis : Matrix (Fin size) (Fin 2) ℝ)
+    (primalMetric : Matrix (Fin 3) (Fin 3) ℝ)
+    (sharpMetric : Matrix (Fin 2) (Fin 2) ℝ)
+    (hprojectionSymm : projectionᵀ = projection)
+    (hdirectionSymm : directionᵀ = direction)
+    (hrange : projection * direction * projection = 0)
+    (hkernel : (1-projection) * direction * (1-projection) = 0)
+    (hprojection : projection
+      = primalBasis * primalMetric * primalBasisᵀ)
+    (hcomplement : 1 - projection
+      = sharpBasis * sharpMetric * sharpBasisᵀ)
+    (hcross : chartCrossCoordinates primalBasis sharpBasis
+      primalMetric sharpMetric direction = 0) :
+    direction = 0 := by
+  have hoff : projection * direction * (1-projection) = 0 := by
+    rw [projection_tangent_corner_eq_basis_cross
+      projection direction primalBasis sharpBasis primalMetric sharpMetric
+        hprojection hcomplement, hcross, Matrix.mul_zero, Matrix.zero_mul]
+  have hmirror : (1-projection) * direction * projection = 0 := by
+    have htranspose := congrArg Matrix.transpose hoff
+    rw [Matrix.transpose_mul, Matrix.transpose_mul, hprojectionSymm,
+      hdirectionSymm, Matrix.transpose_sub, Matrix.transpose_one,
+      hprojectionSymm, Matrix.transpose_zero] at htranspose
+    simpa only [Matrix.mul_assoc] using htranspose
+  calc
+    direction = projection * direction * projection
+        + projection * direction * (1-projection)
+        + (1-projection) * direction * projection
+        + (1-projection) * direction * (1-projection) := by
+          noncomm_ring
+    _ = 0 := by rw [hrange, hoff, hmirror, hkernel]; abel
+
+/-- **A FULL-RANK FIXED BASIS RECONSTRUCTS A SYMMETRIC PROJECTION.** -/
+theorem projection_eq_basis_mul_gram_inv
+    {size rank : ℕ}
+    (projection : Matrix (Fin size) (Fin size) ℝ)
+    (basis : Matrix (Fin size) (Fin rank) ℝ)
+    (hsymm : projectionᵀ = projection)
+    (hidem : projection * projection = projection)
+    (htrace : Matrix.trace projection = (rank : ℝ))
+    (hfixed : projection * basis = basis)
+    (hgram : IsUnit (basisᵀ * basis).det) :
+    projection = basis * (basisᵀ * basis)⁻¹ * basisᵀ := by
+  let gram : Matrix (Fin rank) (Fin rank) ℝ := basisᵀ * basis
+  let recovered : Matrix (Fin size) (Fin size) ℝ :=
+    basis * gram⁻¹ * basisᵀ
+  have hgramSymm : gramᵀ = gram := by
+    dsimp only [gram]
+    rw [Matrix.transpose_mul, Matrix.transpose_transpose]
+  have hgramInvSymm : (gram⁻¹)ᵀ = gram⁻¹ := by
+    rw [Matrix.transpose_nonsing_inv, hgramSymm]
+  have hrecoveredSymm : recoveredᵀ = recovered := by
+    dsimp only [recovered]
+    rw [Matrix.transpose_mul, Matrix.transpose_mul,
+      Matrix.transpose_transpose, hgramInvSymm]
+    exact (Matrix.mul_assoc _ _ _).symm
+  have hrecoveredIdem : recovered * recovered = recovered := by
+    dsimp only [recovered, gram]
+    calc
+      (basis * (basisᵀ * basis)⁻¹ * basisᵀ)
+            * (basis * (basisᵀ * basis)⁻¹ * basisᵀ)
+          = basis * (((basisᵀ * basis)⁻¹ * (basisᵀ * basis))
+              * (basisᵀ * basis)⁻¹) * basisᵀ := by
+                simp only [Matrix.mul_assoc]
+      _ = basis * (basisᵀ * basis)⁻¹ * basisᵀ := by
+            rw [Matrix.nonsing_inv_mul _ hgram, Matrix.one_mul]
+  have hprojectionRecovered : projection * recovered = recovered := by
+    dsimp only [recovered]
+    calc
+      projection * (basis * gram⁻¹ * basisᵀ)
+          = (projection * basis) * gram⁻¹ * basisᵀ := by
+              simp only [Matrix.mul_assoc]
+      _ = basis * gram⁻¹ * basisᵀ := by rw [hfixed]
+  have hrecoveredProjection : recovered * projection = recovered := by
+    have htranspose := congrArg Matrix.transpose hprojectionRecovered
+    rw [Matrix.transpose_mul, hsymm, hrecoveredSymm] at htranspose
+    exact htranspose
+  have hrecoveredTrace : Matrix.trace recovered = (rank : ℝ) := by
+    dsimp only [recovered]
+    rw [Matrix.trace_mul_comm (basis * gram⁻¹) basisᵀ]
+    have hone : basisᵀ * (basis * gram⁻¹) = 1 := by
+      dsimp only [gram]
+      rw [← Matrix.mul_assoc, Matrix.mul_nonsing_inv _ hgram]
+    rw [hone, Matrix.trace_one, Fintype.card_fin]
+  have hdiffSymm : (projection-recovered)ᵀ = projection-recovered := by
+    rw [Matrix.transpose_sub, hsymm, hrecoveredSymm]
+  have hdiffIdem : (projection-recovered)*(projection-recovered)
+      = projection-recovered := by
+    rw [Matrix.sub_mul, Matrix.mul_sub, Matrix.mul_sub, hidem,
+      hprojectionRecovered, hrecoveredProjection, hrecoveredIdem]
+    abel
+  have hdiffTrace : Matrix.trace (projection-recovered) = 0 := by
+    rw [Matrix.trace_sub, htrace, hrecoveredTrace, sub_self]
+  have hzero := eq_zero_of_symm_idem_trace_zero
+    hdiffSymm hdiffIdem hdiffTrace
+  exact sub_eq_zero.mp hzero
+
+/-- Injective columns have an invertible Gram matrix. -/
+theorem isUnit_det_transpose_mul_self_of_mulVec_injective
+    {rows cols : ℕ} (matrix : Matrix (Fin rows) (Fin cols) ℝ)
+    (hinjective : Function.Injective matrix.mulVec) :
+    IsUnit (matrixᵀ * matrix).det := by
+  rw [isUnit_iff_ne_zero]
+  intro hdet
+  obtain ⟨vector, hvectorNe, hkernel⟩ :=
+    Matrix.exists_mulVec_eq_zero_iff.mpr hdet
+  have henergy : (matrix *ᵥ vector) ⬝ᵥ (matrix *ᵥ vector) = 0 := by
+    have hform := congrArg (fun candidate => vector ⬝ᵥ candidate) hkernel
+    rw [dotProduct_zero] at hform
+    rw [← Matrix.mulVec_mulVec, Matrix.dotProduct_mulVec,
+      ← Matrix.mulVec_transpose] at hform
+    exact hform
+  have hmatrixZero : matrix *ᵥ vector = 0 :=
+    eq_zero_of_dotProduct_self_eq_zero_fintype henergy
+  apply hvectorNe
+  apply hinjective
+  simpa only [Matrix.mulVec_zero] using hmatrixZero
+
 /-! ## The classified scalar instance -/
 
 noncomputable def fiveThreeJacobianRoot
     (r0 r1 r2 r3 r4 : ℝ) : Fin 5 → ℝ := ![r0, r1, r2, r3, r4]
+
+noncomputable def fiveThreeJacobianClassNull (a b g : ℝ) : Fin 3 → ℝ :=
+  ![a*(4*b^2*g^2-1), -b*(2*g^2+1), -g*(2*b^2+1)]
+
+/-- The class-reading Gram has the displayed null vector on the class
+surface. -/
+theorem selectionClassClearedReadingGram_mulVec_classNull
+    {a b g : ℝ}
+    (hclass : a^2+b^2+g^2+1 = 4*a^2*b^2*g^2) :
+    selectionClassClearedReadingGram a b g *ᵥ
+      fiveThreeJacobianClassNull a b g = 0 := by
+  funext row
+  fin_cases row
+  · simp [selectionClassClearedReadingGram, fiveThreeJacobianClassNull,
+      selectionClassReadingAA, selectionClassReadingAB,
+      selectionClassReadingAG, selectionClassReadingBB,
+      selectionClassReadingBG, Matrix.mulVec, dotProduct,
+      Fin.sum_univ_three, Matrix.cons_val_zero, Matrix.cons_val_one,
+      Matrix.cons_val_two]
+    linear_combination
+      -a*(16*b^2*g^2-1) * hclass
+  · simp [selectionClassClearedReadingGram, fiveThreeJacobianClassNull,
+      selectionClassReadingAA, selectionClassReadingAB,
+      selectionClassReadingAG, selectionClassReadingBB,
+      selectionClassReadingBG, Matrix.mulVec, dotProduct,
+      Fin.sum_univ_three, Matrix.cons_val_zero, Matrix.cons_val_one,
+      Matrix.cons_val_two]
+    ring
+  · simp [selectionClassClearedReadingGram, fiveThreeJacobianClassNull,
+      selectionClassReadingAA, selectionClassReadingAB,
+      selectionClassReadingAG, selectionClassReadingBB,
+      selectionClassReadingBG, Matrix.mulVec, dotProduct,
+      Fin.sum_univ_three, Matrix.cons_val_zero, Matrix.cons_val_one,
+      Matrix.cons_val_two]
+    ring
+
+/-- The first two class columns are independent on the positive class
+surface. -/
+theorem selectionClassReadingAA_mul_BB_sub_AB_sq_pos
+    {a b g : ℝ} (ha : 0 < a) (hb : 0 < b) (hg : 0 < g)
+    (hclass : a^2+b^2+g^2+1 = 4*a^2*b^2*g^2) :
+    0 < selectionClassReadingAA a b g * selectionClassReadingBB a b g
+      - selectionClassReadingAB a b g ^ 2 := by
+  have hscale : 0 < 16*b^2*g^2-1 := by
+    nlinarith [sq_pos_of_pos ha, sq_pos_of_pos hb, sq_pos_of_pos hg]
+  have hidentity : selectionClassReadingAA a b g
+        * selectionClassReadingBB a b g
+      - selectionClassReadingAB a b g ^ 2
+      = a^2*(16*b^2*g^2-1)*(a^2+b^2+1) := by
+    simp only [selectionClassReadingAA, selectionClassReadingBB,
+      selectionClassReadingAB]
+    linear_combination
+      -2*a^2*(16*b^2*g^2-1) * hclass
+  rw [hidentity]
+  positivity
 
 /-- Three explicit vectors spanning the primal range of the canonical
 projection: the class-level kernel and the two within-class contrasts. -/
