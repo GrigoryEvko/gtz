@@ -538,6 +538,462 @@ theorem FiveThreeOrientedCheckerboardData.canonicalReading_eq_zero_of_targetZero
   · exact hy3
   · exact hy4
 
+/-- **THE ACTUAL FIRST BETA-DOUBLET TARGET HAS NO NONZERO
+PROFILE-SILENT VELOCITY READING.**  Unlike the singleton target, the final
+`2 × 2` determinant is a positive multiple of the target atom's weight. -/
+theorem FiveThreeOrientedCheckerboardData.canonicalReading_eq_zero_of_targetOne_profile
+    {design : WeightedDesign 5 3}
+    (data : FiveThreeOrientedCheckerboardData design)
+    (velocity : Fin 3 → ℝ)
+    (hprofile : ∀ active : Fin 8,
+      fiveThreeFullSplitDetProfile design data.relabel (data.relabel 1)
+        velocity active = 0) :
+    data.canonicalInsertedReading velocity = 0 := by
+  let y := data.canonicalInsertedReading velocity
+  let a := data.explicitRows.a
+  let b := data.explicitRows.b
+  let g := data.explicitRows.g
+  have h123raw := data.canonicalRow_dot_reading_eq_zero_of_profile
+    (data.relabel 1) velocity 4
+      (by simp [relabeledFiveThreeActiveTriple, fiveThreeActiveTriple])
+      (hprofile 4)
+  have h124raw := data.canonicalRow_dot_reading_eq_zero_of_profile
+    (data.relabel 1) velocity 5
+      (by simp [relabeledFiveThreeActiveTriple, fiveThreeActiveTriple])
+      (hprofile 5)
+  have h134raw := data.canonicalRow_dot_reading_eq_zero_of_profile
+    (data.relabel 1) velocity 6
+      (by simp [relabeledFiveThreeActiveTriple, fiveThreeActiveTriple])
+      (hprofile 6)
+  have h123 : -(2*b*g)*y 1 -(2*b*g)*y 2 + y 3 = 0 := by
+    simp [fiveThreeCanonicalProductRow, selectionNull123, dotProduct,
+      Fin.sum_univ_five, a, b, g, y] at h123raw
+    linarith
+  have h124 : -(2*b*g)*y 1 -(2*b*g)*y 2 + y 4 = 0 := by
+    simp [fiveThreeCanonicalProductRow, selectionNull124, dotProduct,
+      Fin.sum_univ_five, a, b, g, y] at h124raw
+    linarith
+  have h134 : y 1 -(2*b*g)*y 3 -(2*b*g)*y 4 = 0 := by
+    simp [fiveThreeCanonicalProductRow, selectionNull134, dotProduct,
+      Fin.sum_univ_five, a, b, g, y] at h134raw
+    linarith
+  let classSum := y 1 + y 2
+  have hy3 : y 3 = 2*b*g*classSum := by
+    dsimp only [classSum]
+    linarith
+  have hy4 : y 4 = 2*b*g*classSum := by
+    dsimp only [classSum]
+    linarith
+  have hy1 : y 1 = 8*b^2*g^2*classSum := by
+    dsimp only [classSum]
+    rw [hy3, hy4] at h134
+    nlinarith
+  have hy2 : y 2 = (1-8*b^2*g^2)*classSum := by
+    dsimp only [classSum]
+    linarith
+  obtain ⟨ht0, hbetaWeight, hgammaWeight⟩ := data.classWeight_eqs
+  let targetWeight := design.weight (data.relabel 1)
+  have htargetWeight : 0 < targetWeight := by
+    dsimp only [targetWeight]
+    exact design.weight_pos _
+  have ht2 : design.weight (data.relabel 2)
+      = 1/(2*b^2+1) - targetWeight := by
+    dsimp only [b, targetWeight] at hbetaWeight ⊢
+    linarith
+  have ht4 : design.weight (data.relabel 4)
+      = 1/(2*g^2+1) - design.weight (data.relabel 3) := by
+    dsimp only [g] at hgammaWeight ⊢
+    linarith
+  have hbetaRaw := data.canonicalRangeEquation_beta velocity
+  have hgammaRaw := data.canonicalRangeEquation_gamma velocity
+  change selectionClassReadingAB a b g*(1-design.weight (data.relabel 0))*y 0
+      + selectionClassReadingBB a b g
+        *((1-design.weight (data.relabel 1))*y 1
+          +(1-design.weight (data.relabel 2))*y 2)
+      + selectionClassReadingBG a b g
+        *((1-design.weight (data.relabel 3))*y 3
+          +(1-design.weight (data.relabel 4))*y 4) = 0 at hbetaRaw
+  change selectionClassReadingAG a b g*(1-design.weight (data.relabel 0))*y 0
+      + selectionClassReadingBG a b g
+        *((1-design.weight (data.relabel 1))*y 1
+          +(1-design.weight (data.relabel 2))*y 2)
+      + selectionClassReadingBB a b g
+        *((1-design.weight (data.relabel 3))*y 3
+          +(1-design.weight (data.relabel 4))*y 4) = 0 at hgammaRaw
+  have hbeta : selectionClassReadingAB a b g*(1-1/(2*a^2+1))*y 0
+      + (selectionClassReadingBB a b g
+            * targetOneBetaCoefficient b g targetWeight
+          + selectionClassReadingBG a b g
+            * targetOneGammaCoefficient b g) * classSum = 0 := by
+    rw [ht0, ht2, ht4, hy1, hy2, hy3, hy4] at hbetaRaw
+    dsimp only [a, b, g, y, classSum, targetWeight] at hbetaRaw ⊢
+    simp only [targetOneBetaCoefficient, targetOneGammaCoefficient]
+    linear_combination hbetaRaw
+  have hgamma : selectionClassReadingAG a b g*(1-1/(2*a^2+1))*y 0
+      + (selectionClassReadingBG a b g
+            * targetOneBetaCoefficient b g targetWeight
+          + selectionClassReadingBB a b g
+            * targetOneGammaCoefficient b g) * classSum = 0 := by
+    rw [ht0, ht2, ht4, hy1, hy2, hy3, hy4] at hgammaRaw
+    dsimp only [a, b, g, y, classSum, targetWeight] at hgammaRaw ⊢
+    simp only [targetOneBetaCoefficient, targetOneGammaCoefficient]
+    linear_combination hgammaRaw
+  obtain ⟨hy0, hy1zero, hy2zero, hy3zero, hy4zero⟩ :=
+    eq_zero_of_targetOne_activeRows_and_range
+      data.explicitRows.a_pos data.explicitRows.b_pos data.explicitRows.g_pos
+      htargetWeight data.explicitRows.class_surface h123 h124 h134 hbeta hgamma
+  funext slot
+  fin_cases slot
+  · exact hy0
+  · exact hy1zero
+  · exact hy2zero
+  · exact hy3zero
+  · exact hy4zero
+
+/-- **THE ACTUAL SECOND BETA-DOUBLET TARGET HAS NO NONZERO
+PROFILE-SILENT VELOCITY READING.** -/
+theorem FiveThreeOrientedCheckerboardData.canonicalReading_eq_zero_of_targetTwo_profile
+    {design : WeightedDesign 5 3}
+    (data : FiveThreeOrientedCheckerboardData design)
+    (velocity : Fin 3 → ℝ)
+    (hprofile : ∀ active : Fin 8,
+      fiveThreeFullSplitDetProfile design data.relabel (data.relabel 2)
+        velocity active = 0) :
+    data.canonicalInsertedReading velocity = 0 := by
+  let y := data.canonicalInsertedReading velocity
+  let a := data.explicitRows.a
+  let b := data.explicitRows.b
+  let g := data.explicitRows.g
+  have h123raw := data.canonicalRow_dot_reading_eq_zero_of_profile
+    (data.relabel 2) velocity 4
+      (by simp [relabeledFiveThreeActiveTriple, fiveThreeActiveTriple])
+      (hprofile 4)
+  have h124raw := data.canonicalRow_dot_reading_eq_zero_of_profile
+    (data.relabel 2) velocity 5
+      (by simp [relabeledFiveThreeActiveTriple, fiveThreeActiveTriple])
+      (hprofile 5)
+  have h234raw := data.canonicalRow_dot_reading_eq_zero_of_profile
+    (data.relabel 2) velocity 7
+      (by simp [relabeledFiveThreeActiveTriple, fiveThreeActiveTriple])
+      (hprofile 7)
+  have h123 : -(2*b*g)*y 1 -(2*b*g)*y 2 + y 3 = 0 := by
+    simp [fiveThreeCanonicalProductRow, selectionNull123, dotProduct,
+      Fin.sum_univ_five] at h123raw
+    linarith
+  have h124 : -(2*b*g)*y 1 -(2*b*g)*y 2 + y 4 = 0 := by
+    simp [fiveThreeCanonicalProductRow, selectionNull124, dotProduct,
+      Fin.sum_univ_five] at h124raw
+    linarith
+  have h234 : y 2 -(2*b*g)*y 3 -(2*b*g)*y 4 = 0 := by
+    simp [fiveThreeCanonicalProductRow, selectionNull234, dotProduct,
+      Fin.sum_univ_five] at h234raw
+    linarith
+  let classSum := y 2 + y 1
+  have hy3 : y 3 = 2*b*g*classSum := by
+    dsimp only [classSum]
+    linarith
+  have hy4 : y 4 = 2*b*g*classSum := by
+    dsimp only [classSum]
+    linarith
+  have hy2 : y 2 = 8*b^2*g^2*classSum := by
+    dsimp only [classSum]
+    rw [hy3, hy4] at h234
+    nlinarith
+  have hy1 : y 1 = (1-8*b^2*g^2)*classSum := by
+    dsimp only [classSum]
+    linarith
+  obtain ⟨ht0, hbetaWeight, hgammaWeight⟩ := data.classWeight_eqs
+  let targetWeight := design.weight (data.relabel 2)
+  have htargetWeight : 0 < targetWeight := by
+    dsimp only [targetWeight]
+    exact design.weight_pos _
+  have ht1 : design.weight (data.relabel 1)
+      = 1/(2*b^2+1) - targetWeight := by
+    dsimp only [b, targetWeight] at hbetaWeight ⊢
+    linarith
+  have ht4 : design.weight (data.relabel 4)
+      = 1/(2*g^2+1) - design.weight (data.relabel 3) := by
+    dsimp only [g] at hgammaWeight ⊢
+    linarith
+  have hbetaRaw := data.canonicalRangeEquation_beta velocity
+  have hgammaRaw := data.canonicalRangeEquation_gamma velocity
+  change selectionClassReadingAB a b g*(1-design.weight (data.relabel 0))*y 0
+      + selectionClassReadingBB a b g
+        *((1-design.weight (data.relabel 1))*y 1
+          +(1-design.weight (data.relabel 2))*y 2)
+      + selectionClassReadingBG a b g
+        *((1-design.weight (data.relabel 3))*y 3
+          +(1-design.weight (data.relabel 4))*y 4) = 0 at hbetaRaw
+  change selectionClassReadingAG a b g*(1-design.weight (data.relabel 0))*y 0
+      + selectionClassReadingBG a b g
+        *((1-design.weight (data.relabel 1))*y 1
+          +(1-design.weight (data.relabel 2))*y 2)
+      + selectionClassReadingBB a b g
+        *((1-design.weight (data.relabel 3))*y 3
+          +(1-design.weight (data.relabel 4))*y 4) = 0 at hgammaRaw
+  have hbeta : selectionClassReadingAB a b g*(1-1/(2*a^2+1))*y 0
+      + (selectionClassReadingBB a b g
+            * targetOneBetaCoefficient b g targetWeight
+          + selectionClassReadingBG a b g
+            * targetOneGammaCoefficient b g) * classSum = 0 := by
+    rw [ht0, ht1, ht4, hy1, hy2, hy3, hy4] at hbetaRaw
+    dsimp only [a, b, g, y, classSum, targetWeight] at hbetaRaw ⊢
+    simp only [targetOneBetaCoefficient, targetOneGammaCoefficient]
+    linear_combination hbetaRaw
+  have hgamma : selectionClassReadingAG a b g*(1-1/(2*a^2+1))*y 0
+      + (selectionClassReadingBG a b g
+            * targetOneBetaCoefficient b g targetWeight
+          + selectionClassReadingBB a b g
+            * targetOneGammaCoefficient b g) * classSum = 0 := by
+    rw [ht0, ht1, ht4, hy1, hy2, hy3, hy4] at hgammaRaw
+    dsimp only [a, b, g, y, classSum, targetWeight] at hgammaRaw ⊢
+    simp only [targetOneBetaCoefficient, targetOneGammaCoefficient]
+    linear_combination hgammaRaw
+  obtain ⟨hy0, hy1zero, hy2zero, hy3zero, hy4zero⟩ :=
+    eq_zero_of_targetTwo_activeRows_and_range
+      data.explicitRows.a_pos data.explicitRows.b_pos data.explicitRows.g_pos
+      htargetWeight data.explicitRows.class_surface h123 h124 h234 hbeta hgamma
+  funext slot
+  fin_cases slot
+  · exact hy0
+  · exact hy1zero
+  · exact hy2zero
+  · exact hy3zero
+  · exact hy4zero
+
+/-- **THE ACTUAL FIRST GAMMA-DOUBLET TARGET HAS NO NONZERO
+PROFILE-SILENT VELOCITY READING.**  This is the beta calculation after the
+two doubleton classes, and hence the two canonical range rows, are exchanged. -/
+theorem FiveThreeOrientedCheckerboardData.canonicalReading_eq_zero_of_targetThree_profile
+    {design : WeightedDesign 5 3}
+    (data : FiveThreeOrientedCheckerboardData design)
+    (velocity : Fin 3 → ℝ)
+    (hprofile : ∀ active : Fin 8,
+      fiveThreeFullSplitDetProfile design data.relabel (data.relabel 3)
+        velocity active = 0) :
+    data.canonicalInsertedReading velocity = 0 := by
+  let y := data.canonicalInsertedReading velocity
+  let a := data.explicitRows.a
+  let b := data.explicitRows.b
+  let g := data.explicitRows.g
+  have h123raw := data.canonicalRow_dot_reading_eq_zero_of_profile
+    (data.relabel 3) velocity 4
+      (by simp [relabeledFiveThreeActiveTriple, fiveThreeActiveTriple])
+      (hprofile 4)
+  have h134raw := data.canonicalRow_dot_reading_eq_zero_of_profile
+    (data.relabel 3) velocity 6
+      (by simp [relabeledFiveThreeActiveTriple, fiveThreeActiveTriple])
+      (hprofile 6)
+  have h234raw := data.canonicalRow_dot_reading_eq_zero_of_profile
+    (data.relabel 3) velocity 7
+      (by simp [relabeledFiveThreeActiveTriple, fiveThreeActiveTriple])
+      (hprofile 7)
+  have h123 : -(2*b*g)*y 1 -(2*b*g)*y 2 + y 3 = 0 := by
+    simp [fiveThreeCanonicalProductRow, selectionNull123, dotProduct,
+      Fin.sum_univ_five] at h123raw
+    linarith
+  have h134 : y 1 -(2*b*g)*y 3 -(2*b*g)*y 4 = 0 := by
+    simp [fiveThreeCanonicalProductRow, selectionNull134, dotProduct,
+      Fin.sum_univ_five] at h134raw
+    linarith
+  have h234 : y 2 -(2*b*g)*y 3 -(2*b*g)*y 4 = 0 := by
+    simp [fiveThreeCanonicalProductRow, selectionNull234, dotProduct,
+      Fin.sum_univ_five] at h234raw
+    linarith
+  let classSum := y 3 + y 4
+  have hy1 : y 1 = 2*b*g*classSum := by
+    dsimp only [classSum]
+    linarith
+  have hy2 : y 2 = 2*b*g*classSum := by
+    dsimp only [classSum]
+    linarith
+  have hy3 : y 3 = 8*b^2*g^2*classSum := by
+    dsimp only [classSum]
+    rw [hy1, hy2] at h123
+    nlinarith
+  have hy4 : y 4 = (1-8*b^2*g^2)*classSum := by
+    dsimp only [classSum]
+    linarith
+  obtain ⟨ht0, hbetaWeight, hgammaWeight⟩ := data.classWeight_eqs
+  let targetWeight := design.weight (data.relabel 3)
+  have htargetWeight : 0 < targetWeight := by
+    dsimp only [targetWeight]
+    exact design.weight_pos _
+  have ht2 : design.weight (data.relabel 2)
+      = 1/(2*b^2+1) - design.weight (data.relabel 1) := by
+    dsimp only [b] at hbetaWeight ⊢
+    linarith
+  have ht4 : design.weight (data.relabel 4)
+      = 1/(2*g^2+1) - targetWeight := by
+    dsimp only [g, targetWeight] at hgammaWeight ⊢
+    linarith
+  have hbetaRaw := data.canonicalRangeEquation_beta velocity
+  have hgammaRaw := data.canonicalRangeEquation_gamma velocity
+  change selectionClassReadingAB a b g*(1-design.weight (data.relabel 0))*y 0
+      + selectionClassReadingBB a b g
+        *((1-design.weight (data.relabel 1))*y 1
+          +(1-design.weight (data.relabel 2))*y 2)
+      + selectionClassReadingBG a b g
+        *((1-design.weight (data.relabel 3))*y 3
+          +(1-design.weight (data.relabel 4))*y 4) = 0 at hbetaRaw
+  change selectionClassReadingAG a b g*(1-design.weight (data.relabel 0))*y 0
+      + selectionClassReadingBG a b g
+        *((1-design.weight (data.relabel 1))*y 1
+          +(1-design.weight (data.relabel 2))*y 2)
+      + selectionClassReadingBB a b g
+        *((1-design.weight (data.relabel 3))*y 3
+          +(1-design.weight (data.relabel 4))*y 4) = 0 at hgammaRaw
+  have hgammaClass : selectionClassReadingAB a g b*(1-1/(2*a^2+1))*y 0
+      + (selectionClassReadingBB a g b
+            * targetOneBetaCoefficient g b targetWeight
+          + selectionClassReadingBG a g b
+            * targetOneGammaCoefficient g b) * classSum = 0 := by
+    rw [ht0, ht2, ht4, hy1, hy2, hy3, hy4] at hgammaRaw
+    dsimp only [a, b, g, y, classSum, targetWeight] at hgammaRaw ⊢
+    simp only [targetOneBetaCoefficient, targetOneGammaCoefficient,
+      selectionClassReadingAB, selectionClassReadingAG,
+      selectionClassReadingBB, selectionClassReadingBG] at hgammaRaw ⊢
+    linear_combination hgammaRaw
+  have hbetaClass : selectionClassReadingAG a g b*(1-1/(2*a^2+1))*y 0
+      + (selectionClassReadingBG a g b
+            * targetOneBetaCoefficient g b targetWeight
+          + selectionClassReadingBB a g b
+            * targetOneGammaCoefficient g b) * classSum = 0 := by
+    rw [ht0, ht2, ht4, hy1, hy2, hy3, hy4] at hbetaRaw
+    dsimp only [a, b, g, y, classSum, targetWeight] at hbetaRaw ⊢
+    simp only [targetOneBetaCoefficient, targetOneGammaCoefficient,
+      selectionClassReadingAB, selectionClassReadingAG,
+      selectionClassReadingBB, selectionClassReadingBG] at hbetaRaw ⊢
+    linear_combination hbetaRaw
+  obtain ⟨hy0, hy1zero, hy2zero, hy3zero, hy4zero⟩ :=
+    eq_zero_of_targetThree_activeRows_and_range
+      data.explicitRows.a_pos data.explicitRows.b_pos data.explicitRows.g_pos
+      htargetWeight data.explicitRows.class_surface h123 h134 h234
+      hgammaClass hbetaClass
+  funext slot
+  fin_cases slot
+  · exact hy0
+  · exact hy1zero
+  · exact hy2zero
+  · exact hy3zero
+  · exact hy4zero
+
+/-- **THE ACTUAL SECOND GAMMA-DOUBLET TARGET HAS NO NONZERO
+PROFILE-SILENT VELOCITY READING.** -/
+theorem FiveThreeOrientedCheckerboardData.canonicalReading_eq_zero_of_targetFour_profile
+    {design : WeightedDesign 5 3}
+    (data : FiveThreeOrientedCheckerboardData design)
+    (velocity : Fin 3 → ℝ)
+    (hprofile : ∀ active : Fin 8,
+      fiveThreeFullSplitDetProfile design data.relabel (data.relabel 4)
+        velocity active = 0) :
+    data.canonicalInsertedReading velocity = 0 := by
+  let y := data.canonicalInsertedReading velocity
+  let a := data.explicitRows.a
+  let b := data.explicitRows.b
+  let g := data.explicitRows.g
+  have h124raw := data.canonicalRow_dot_reading_eq_zero_of_profile
+    (data.relabel 4) velocity 5
+      (by simp [relabeledFiveThreeActiveTriple, fiveThreeActiveTriple])
+      (hprofile 5)
+  have h134raw := data.canonicalRow_dot_reading_eq_zero_of_profile
+    (data.relabel 4) velocity 6
+      (by simp [relabeledFiveThreeActiveTriple, fiveThreeActiveTriple])
+      (hprofile 6)
+  have h234raw := data.canonicalRow_dot_reading_eq_zero_of_profile
+    (data.relabel 4) velocity 7
+      (by simp [relabeledFiveThreeActiveTriple, fiveThreeActiveTriple])
+      (hprofile 7)
+  have h124 : -(2*b*g)*y 1 -(2*b*g)*y 2 + y 4 = 0 := by
+    simp [fiveThreeCanonicalProductRow, selectionNull124, dotProduct,
+      Fin.sum_univ_five] at h124raw
+    linarith
+  have h134 : y 1 -(2*b*g)*y 3 -(2*b*g)*y 4 = 0 := by
+    simp [fiveThreeCanonicalProductRow, selectionNull134, dotProduct,
+      Fin.sum_univ_five] at h134raw
+    linarith
+  have h234 : y 2 -(2*b*g)*y 3 -(2*b*g)*y 4 = 0 := by
+    simp [fiveThreeCanonicalProductRow, selectionNull234, dotProduct,
+      Fin.sum_univ_five] at h234raw
+    linarith
+  let classSum := y 4 + y 3
+  have hy1 : y 1 = 2*b*g*classSum := by
+    dsimp only [classSum]
+    linarith
+  have hy2 : y 2 = 2*b*g*classSum := by
+    dsimp only [classSum]
+    linarith
+  have hy4 : y 4 = 8*b^2*g^2*classSum := by
+    dsimp only [classSum]
+    rw [hy1, hy2] at h124
+    nlinarith
+  have hy3 : y 3 = (1-8*b^2*g^2)*classSum := by
+    dsimp only [classSum]
+    linarith
+  obtain ⟨ht0, hbetaWeight, hgammaWeight⟩ := data.classWeight_eqs
+  let targetWeight := design.weight (data.relabel 4)
+  have htargetWeight : 0 < targetWeight := by
+    dsimp only [targetWeight]
+    exact design.weight_pos _
+  have ht2 : design.weight (data.relabel 2)
+      = 1/(2*b^2+1) - design.weight (data.relabel 1) := by
+    dsimp only [b] at hbetaWeight ⊢
+    linarith
+  have ht3 : design.weight (data.relabel 3)
+      = 1/(2*g^2+1) - targetWeight := by
+    dsimp only [g, targetWeight] at hgammaWeight ⊢
+    linarith
+  have hbetaRaw := data.canonicalRangeEquation_beta velocity
+  have hgammaRaw := data.canonicalRangeEquation_gamma velocity
+  change selectionClassReadingAB a b g*(1-design.weight (data.relabel 0))*y 0
+      + selectionClassReadingBB a b g
+        *((1-design.weight (data.relabel 1))*y 1
+          +(1-design.weight (data.relabel 2))*y 2)
+      + selectionClassReadingBG a b g
+        *((1-design.weight (data.relabel 3))*y 3
+          +(1-design.weight (data.relabel 4))*y 4) = 0 at hbetaRaw
+  change selectionClassReadingAG a b g*(1-design.weight (data.relabel 0))*y 0
+      + selectionClassReadingBG a b g
+        *((1-design.weight (data.relabel 1))*y 1
+          +(1-design.weight (data.relabel 2))*y 2)
+      + selectionClassReadingBB a b g
+        *((1-design.weight (data.relabel 3))*y 3
+          +(1-design.weight (data.relabel 4))*y 4) = 0 at hgammaRaw
+  have hgammaClass : selectionClassReadingAB a g b*(1-1/(2*a^2+1))*y 0
+      + (selectionClassReadingBB a g b
+            * targetOneBetaCoefficient g b targetWeight
+          + selectionClassReadingBG a g b
+            * targetOneGammaCoefficient g b) * classSum = 0 := by
+    rw [ht0, ht2, ht3, hy1, hy2, hy3, hy4] at hgammaRaw
+    dsimp only [a, b, g, y, classSum, targetWeight] at hgammaRaw ⊢
+    simp only [targetOneBetaCoefficient, targetOneGammaCoefficient,
+      selectionClassReadingAB, selectionClassReadingAG,
+      selectionClassReadingBB, selectionClassReadingBG] at hgammaRaw ⊢
+    linear_combination hgammaRaw
+  have hbetaClass : selectionClassReadingAG a g b*(1-1/(2*a^2+1))*y 0
+      + (selectionClassReadingBG a g b
+            * targetOneBetaCoefficient g b targetWeight
+          + selectionClassReadingBB a g b
+            * targetOneGammaCoefficient g b) * classSum = 0 := by
+    rw [ht0, ht2, ht3, hy1, hy2, hy3, hy4] at hbetaRaw
+    dsimp only [a, b, g, y, classSum, targetWeight] at hbetaRaw ⊢
+    simp only [targetOneBetaCoefficient, targetOneGammaCoefficient,
+      selectionClassReadingAB, selectionClassReadingAG,
+      selectionClassReadingBB, selectionClassReadingBG] at hbetaRaw ⊢
+    linear_combination hbetaRaw
+  obtain ⟨hy0, hy1zero, hy2zero, hy3zero, hy4zero⟩ :=
+    eq_zero_of_targetFour_activeRows_and_range
+      data.explicitRows.a_pos data.explicitRows.b_pos data.explicitRows.g_pos
+      htargetWeight data.explicitRows.class_surface h124 h134 h234
+      hgammaClass hbetaClass
+  funext slot
+  fin_cases slot
+  · exact hy0
+  · exact hy1zero
+  · exact hy2zero
+  · exact hy3zero
+  · exact hy4zero
+
 /-- Zero canonical inserted readings force the inserted physical vector to
 vanish. -/
 theorem FiveThreeOrientedCheckerboardData.inserted_eq_zero_of_canonicalReading_eq_zero
@@ -585,5 +1041,77 @@ theorem FiveThreeOrientedCheckerboardData.velocity_eq_zero_of_targetZero_profile
     velocity = 0 :=
   data.inserted_eq_zero_of_canonicalReading_eq_zero velocity
     (data.canonicalReading_eq_zero_of_targetZero_profile velocity hprofile)
+
+/-- The first beta-class target admits no nonzero profile-silent velocity. -/
+theorem FiveThreeOrientedCheckerboardData.velocity_eq_zero_of_targetOne_profile
+    {design : WeightedDesign 5 3}
+    (data : FiveThreeOrientedCheckerboardData design)
+    (velocity : Fin 3 → ℝ)
+    (hprofile : ∀ active : Fin 8,
+      fiveThreeFullSplitDetProfile design data.relabel (data.relabel 1)
+        velocity active = 0) :
+    velocity = 0 :=
+  data.inserted_eq_zero_of_canonicalReading_eq_zero velocity
+    (data.canonicalReading_eq_zero_of_targetOne_profile velocity hprofile)
+
+/-- The second beta-class target admits no nonzero profile-silent velocity. -/
+theorem FiveThreeOrientedCheckerboardData.velocity_eq_zero_of_targetTwo_profile
+    {design : WeightedDesign 5 3}
+    (data : FiveThreeOrientedCheckerboardData design)
+    (velocity : Fin 3 → ℝ)
+    (hprofile : ∀ active : Fin 8,
+      fiveThreeFullSplitDetProfile design data.relabel (data.relabel 2)
+        velocity active = 0) :
+    velocity = 0 :=
+  data.inserted_eq_zero_of_canonicalReading_eq_zero velocity
+    (data.canonicalReading_eq_zero_of_targetTwo_profile velocity hprofile)
+
+/-- The first gamma-class target admits no nonzero profile-silent velocity. -/
+theorem FiveThreeOrientedCheckerboardData.velocity_eq_zero_of_targetThree_profile
+    {design : WeightedDesign 5 3}
+    (data : FiveThreeOrientedCheckerboardData design)
+    (velocity : Fin 3 → ℝ)
+    (hprofile : ∀ active : Fin 8,
+      fiveThreeFullSplitDetProfile design data.relabel (data.relabel 3)
+        velocity active = 0) :
+    velocity = 0 :=
+  data.inserted_eq_zero_of_canonicalReading_eq_zero velocity
+    (data.canonicalReading_eq_zero_of_targetThree_profile velocity hprofile)
+
+/-- The second gamma-class target admits no nonzero profile-silent velocity. -/
+theorem FiveThreeOrientedCheckerboardData.velocity_eq_zero_of_targetFour_profile
+    {design : WeightedDesign 5 3}
+    (data : FiveThreeOrientedCheckerboardData design)
+    (velocity : Fin 3 → ℝ)
+    (hprofile : ∀ active : Fin 8,
+      fiveThreeFullSplitDetProfile design data.relabel (data.relabel 4)
+        velocity active = 0) :
+    velocity = 0 :=
+  data.inserted_eq_zero_of_canonicalReading_eq_zero velocity
+    (data.canonicalReading_eq_zero_of_targetFour_profile velocity hprofile)
+
+/-- **NO CLASSIFIED PRIMITIVE `(5,3)` TIE HAS A NONZERO PROFILE-SILENT
+SPLIT VELOCITY, AT ANY TARGET ATOM.**  This invariant capstone eliminates
+the five canonical target cases behind the checkerboard relabelling. -/
+theorem FiveThreeOrientedCheckerboardData.velocity_eq_zero_of_fullSplitProfile
+    {design : WeightedDesign 5 3}
+    (data : FiveThreeOrientedCheckerboardData design)
+    (target : Fin 5) (velocity : Fin 3 → ℝ)
+    (hprofile : ∀ active : Fin 8,
+      fiveThreeFullSplitDetProfile design data.relabel target velocity active = 0) :
+    velocity = 0 := by
+  have hcanonical : ∀ slot : Fin 5,
+      (∀ active : Fin 8,
+        fiveThreeFullSplitDetProfile design data.relabel (data.relabel slot)
+          velocity active = 0) → velocity = 0 := by
+    intro slot hslot
+    fin_cases slot
+    · exact data.velocity_eq_zero_of_targetZero_profile velocity hslot
+    · exact data.velocity_eq_zero_of_targetOne_profile velocity hslot
+    · exact data.velocity_eq_zero_of_targetTwo_profile velocity hslot
+    · exact data.velocity_eq_zero_of_targetThree_profile velocity hslot
+    · exact data.velocity_eq_zero_of_targetFour_profile velocity hslot
+  apply hcanonical (data.relabel.symm target)
+  simpa only [Equiv.apply_symm_apply] using hprofile
 
 end Gtz
