@@ -18,7 +18,7 @@ set_option relaxedAutoImplicit false
 
 namespace Gtz
 
-open Matrix Finset
+open Matrix Finset Filter Topology
 
 /-- **TWO-SIDED NONPOSITIVE ACTIVE DETERMINANTS KILL THE FULL SPLIT
 PROFILE.** -/
@@ -162,5 +162,66 @@ theorem atom_dot_velocity_ne_zero_of_fullSplitProfile_eq_zero
     exists_fiveThreeFullSplitDetProfile_ne_zero_of_centered
       design htie hprimitive relabel pattern target velocity hvelocity hcenter
   exact hlive (hprofile active)
+
+/-- **COMMON-SUBSEQUENCE CAPSTONE.**  If the two actual determinant quotients
+converge to the signed stationary expressions and the finite determinants are
+eventually nonpositive, then the full split profile vanishes. -/
+theorem fiveThreeFullSplitDetProfile_eq_zero_of_tendsto_twoSidedDet
+    (design : WeightedDesign 5 3) (htie : IsTie design)
+    (hprimitive : IsPrimitiveDesign design)
+    (relabel : Equiv.Perm (Fin 5))
+    (pattern : CanonicalFiveThreeBracketPattern design relabel)
+    (multiplier : Fin 8 → ℝ) (tightRow : Fin 8 → Fin 5 → ℝ)
+    (hstationary : IsChartStationaryData 3 (projectionOfDesign design)
+      design.weight 0 (Finset.univ : Finset (Fin 8))
+      (relabeledFiveThreeActiveTriple relabel) multiplier tightRow)
+    (hmultiplierPos : ∀ active, 0 < multiplier active)
+    (directionMatrix : Matrix (Fin 5) (Fin 5) ℝ)
+    (directionWeight : Fin 5 → ℝ)
+    (htangent : IsChartTangent (projectionOfDesign design)
+      directionMatrix directionWeight)
+    (target : Fin 5) (velocity : Fin 3 → ℝ)
+    {plusFactor minusFactor : ℝ}
+    (hplusFactor : 0 < plusFactor) (hminusFactor : 0 < minusFactor)
+    {scale : ℕ → ℝ} (hscalePos : ∀ n, 0 < scale n)
+    (keptDet droppedDet : Fin 8 → ℕ → ℝ)
+    (hkeptLimit : ∀ active, Tendsto
+      (fun n => keptDet active n / scale n) atTop
+      (nhds (fiveThreeActiveDeterminantScale design relabel active
+        * (chartTangentSlope (tightRow active) directionMatrix directionWeight
+          + plusFactor * fiveThreeFullSplitDetProfile
+              design relabel target velocity active))))
+    (hdroppedLimit : ∀ active, Tendsto
+      (fun n => droppedDet active n / scale n) atTop
+      (nhds (fiveThreeActiveDeterminantScale design relabel active
+        * (chartTangentSlope (tightRow active) directionMatrix directionWeight
+          - minusFactor * fiveThreeFullSplitDetProfile
+              design relabel target velocity active))))
+    (hkeptNonpos : ∀ active, ∀ᶠ n in atTop, keptDet active n ≤ 0)
+    (hdroppedNonpos : ∀ active, ∀ᶠ n in atTop, droppedDet active n ≤ 0) :
+    ∀ active,
+      fiveThreeFullSplitDetProfile design relabel target velocity active = 0 := by
+  have hplusNonpos : ∀ active,
+      fiveThreeActiveDeterminantScale design relabel active
+        * (chartTangentSlope (tightRow active) directionMatrix directionWeight
+          + plusFactor * fiveThreeFullSplitDetProfile
+              design relabel target velocity active) ≤ 0 := by
+    intro active
+    apply le_of_tendsto (hkeptLimit active)
+    filter_upwards [hkeptNonpos active] with n hdet
+    exact div_nonpos_of_nonpos_of_nonneg hdet (hscalePos n).le
+  have hminusNonpos : ∀ active,
+      fiveThreeActiveDeterminantScale design relabel active
+        * (chartTangentSlope (tightRow active) directionMatrix directionWeight
+          - minusFactor * fiveThreeFullSplitDetProfile
+              design relabel target velocity active) ≤ 0 := by
+    intro active
+    apply le_of_tendsto (hdroppedLimit active)
+    filter_upwards [hdroppedNonpos active] with n hdet
+    exact div_nonpos_of_nonpos_of_nonneg hdet (hscalePos n).le
+  exact fiveThreeFullSplitDetProfile_eq_zero_of_twoSided_nonpos
+    design htie hprimitive relabel pattern multiplier tightRow hstationary
+      hmultiplierPos directionMatrix directionWeight htangent target velocity
+      hplusFactor hminusFactor hplusNonpos hminusNonpos
 
 end Gtz
