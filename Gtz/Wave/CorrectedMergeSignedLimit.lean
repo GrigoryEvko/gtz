@@ -38,6 +38,53 @@ noncomputable def droppedMergePerturbation
     + (-(leftWeight / (leftWeight + rightWeight)))^2 •
         (frameᵀ * atomMatrix difference * frame)
 
+/-- The exact actual kept-copy lift is the corrected merged gap plus the
+packaged kept perturbation. -/
+theorem congruent_keptMergeLift_gap_eq_corrected_add_perturbation
+    {m : ℕ} (D : WeightedDesign (m+1) 3)
+    {keptLabel dropLabel : Fin (m+1)} {keptIndex : Fin m}
+    (hkeptIndex : dropLabel.succAbove keptIndex = keptLabel)
+    (hunsat : arbitraryMergeReducedMass D keptLabel dropLabel
+        * leverageOf (D.atom keptLabel - D.atom dropLabel) < 1)
+    {selected : Finset (Fin m)} (hmem : keptIndex ∈ selected) :
+    (arbitraryMergeWhitener D keptLabel dropLabel)ᵀ
+        * (subsetSum D (keptMergeLift keptLabel dropLabel keptIndex selected) - 1)
+        * arbitraryMergeWhitener D keptLabel dropLabel
+      = (subsetSum (correctedArbitraryMergedDesign D keptLabel dropLabel
+            keptIndex hkeptIndex hunsat) selected - 1)
+        + keptMergePerturbation
+            (arbitraryMergeWhitener D keptLabel dropLabel)
+            (D.weight keptLabel) (D.weight dropLabel)
+            (mergedAtom (D.weight keptLabel) (D.weight dropLabel)
+              (D.atom keptLabel) (D.atom dropLabel))
+            (D.atom keptLabel - D.atom dropLabel) := by
+  rw [congruent_keptMergeLift_gap_expansion D hkeptIndex hunsat hmem,
+    keptMergePerturbation]
+  abel
+
+/-- The corresponding exact dropped-copy identity. -/
+theorem congruent_droppedMergeLift_gap_eq_corrected_add_perturbation
+    {m : ℕ} (D : WeightedDesign (m+1) 3)
+    {keptLabel dropLabel : Fin (m+1)} {keptIndex : Fin m}
+    (hkeptIndex : dropLabel.succAbove keptIndex = keptLabel)
+    (hunsat : arbitraryMergeReducedMass D keptLabel dropLabel
+        * leverageOf (D.atom keptLabel - D.atom dropLabel) < 1)
+    {selected : Finset (Fin m)} (hmem : keptIndex ∈ selected) :
+    (arbitraryMergeWhitener D keptLabel dropLabel)ᵀ
+        * (subsetSum D (droppedMergeLift dropLabel keptIndex selected) - 1)
+        * arbitraryMergeWhitener D keptLabel dropLabel
+      = (subsetSum (correctedArbitraryMergedDesign D keptLabel dropLabel
+            keptIndex hkeptIndex hunsat) selected - 1)
+        + droppedMergePerturbation
+            (arbitraryMergeWhitener D keptLabel dropLabel)
+            (D.weight keptLabel) (D.weight dropLabel)
+            (mergedAtom (D.weight keptLabel) (D.weight dropLabel)
+              (D.atom keptLabel) (D.atom dropLabel))
+            (D.atom keptLabel - D.atom dropLabel) := by
+  rw [congruent_droppedMergeLift_gap_expansion D hkeptIndex hunsat hmem,
+    droppedMergePerturbation]
+  abel
+
 /-- **THE KEPT-COPY PERTURBATION LIMIT.** -/
 theorem tendsto_inv_scale_smul_keptMergePerturbation
     {commonScale : ℕ → ℝ}

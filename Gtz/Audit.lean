@@ -45497,6 +45497,8 @@ and the primitive tie package. -/
 #print axioms Gtz.tendsto_inv_scale_smul_keptMergePerturbation
 #print axioms Gtz.tendsto_inv_scale_smul_droppedMergePerturbation
 #print axioms Gtz.tendsto_det_add_perturbation_div_scale
+#print axioms Gtz.congruent_keptMergeLift_gap_eq_corrected_add_perturbation
+#print axioms Gtz.congruent_droppedMergeLift_gap_eq_corrected_add_perturbation
 
 -- One-point equality rigidity on the planar product conic
 #print axioms Gtz.silent_heavy_nonposDefect_is_cluster
