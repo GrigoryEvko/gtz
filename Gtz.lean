@@ -8028,6 +8028,9 @@ import Gtz.Wave.FiveThreeTargetZeroNullSpan
 -- The beta-doubleton range determinant is a positive target-weight factor;
 -- member swaps and class interchange close the other three target slots.
 import Gtz.Wave.FiveThreeTargetOneNullSpan
+-- Profile silence becomes explicit canonical active-row equations, while the
+-- scaled inserted vector supplies the exact co-root-squared class range rows.
+import Gtz.Wave.FiveThreeNullSpanSemantic
 -- Local planar equality rigidity: silence against a tight cluster triangle
 -- plus nonpositive product-conic defect forces an existing cluster atom.
 import Gtz.Planar.SilentVertexRigidity

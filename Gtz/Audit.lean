@@ -1421,6 +1421,7 @@ import Gtz.Wave.FiveThreeLiveSplitBalance
 import Gtz.Wave.TieSubsetSignTransport
 import Gtz.Wave.FiveThreeTargetZeroNullSpan
 import Gtz.Wave.FiveThreeTargetOneNullSpan
+import Gtz.Wave.FiveThreeNullSpanSemantic
 import Gtz.Planar.SilentVertexRigidity
 import Gtz.Planar.SilentAtomRigidity
 import Gtz.Wave.InvariantBudgets
@@ -45539,6 +45540,16 @@ and the primitive tie package. -/
 #print axioms Gtz.eq_zero_of_targetTwo_activeRows_and_range
 #print axioms Gtz.eq_zero_of_targetThree_activeRows_and_range
 #print axioms Gtz.eq_zero_of_targetFour_activeRows_and_range
+#print axioms Gtz.tightRow_dot_scaledAtomRows_eq_zero_of_fullSplitProfile_eq_zero
+#print axioms Gtz.FiveThreeOrientedCheckerboardData.canonicalPattern
+#print axioms Gtz.FiveThreeOrientedCheckerboardData.canonicalRow_dot_reading_eq_zero_of_profile
+#print axioms Gtz.FiveThreeOrientedCheckerboardData.canonicalScaledVector_eq
+#print axioms Gtz.FiveThreeOrientedCheckerboardData.canonicalProjection_mulVec_scaled_eq
+#print axioms Gtz.FiveThreeOrientedCheckerboardData.canonicalRangeEquation
+#print axioms Gtz.FiveThreeOrientedCheckerboardData.classWeight_eqs
+#print axioms Gtz.FiveThreeOrientedCheckerboardData.coRoot_sq_eq
+#print axioms Gtz.FiveThreeOrientedCheckerboardData.canonicalRangeEquation_beta
+#print axioms Gtz.FiveThreeOrientedCheckerboardData.canonicalRangeEquation_gamma
 
 -- One-point equality rigidity on the planar product conic
 #print axioms Gtz.silent_heavy_nonposDefect_is_cluster
