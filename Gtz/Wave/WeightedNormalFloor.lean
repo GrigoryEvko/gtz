@@ -104,4 +104,75 @@ theorem weighted_normal_floor (D : WeightedDesign 6 3)
     mul_nonneg (D.weight_pos _).le (sq_nonneg _)
   nlinarith [hheight, hthree, hother]
 
+/-! ## The general weighted floor -/
+
+/-- **ONE ATOM OF A WEAK DOMINATOR CARRIES ITS PLANE NORMAL.**  Let `{p, q, w}`
+dominate weakly and let `n` be the normal of the pair `{p, q}`.  Then the third
+atom `w` carries, in the direction `n`, at least the whole weighted energy of
+every other atom of the design.
+
+No chart, no tie, no primitivity, no incidence.  The height law bounds the
+reading of `w` below by the squared norm of `n`, and Parseval expands that
+squared norm as the total weighted energy, of which `w` itself already supplies
+`t_w` times its own reading. -/
+theorem weighted_normal_floor_general {m : ℕ} (D : WeightedDesign m 3)
+    {left right third : Fin m} (hlr : left ≠ right) (hlt : left ≠ third)
+    (hrt : right ≠ third) (hdom : Dominates D {left, right, third}) :
+    ∑ label ∈ Finset.univ.erase third,
+        D.weight label
+          * (D.atom label ⬝ᵥ bracketNormal (D.atom left) (D.atom right)) ^ 2
+      ≤ (1 - D.weight third)
+        * (D.atom third ⬝ᵥ bracketNormal (D.atom left) (D.atom right)) ^ 2 := by
+  classical
+  set normal := bracketNormal (D.atom left) (D.atom right) with hnormal
+  have hleftRead : D.atom left ⬝ᵥ normal = 0 := by
+    rw [dotProduct_comm, hnormal]; exact bracketNormal_dotProduct_left _ _
+  have hrightRead : D.atom right ⬝ᵥ normal = 0 := by
+    rw [dotProduct_comm, hnormal]; exact bracketNormal_dotProduct_right _ _
+  have hheight := sq_reading_ge_of_dominates_of_orthogonal D hlr hlt hrt hdom
+    hleftRead hrightRead
+  have hparseval := sum_weight_mul_reading_mul_reading D normal normal
+  have hsq : ∀ label : Fin m,
+      D.weight label * (D.atom label ⬝ᵥ normal) * (D.atom label ⬝ᵥ normal)
+        = D.weight label * (D.atom label ⬝ᵥ normal) ^ 2 := fun label => by ring
+  simp only [hsq] at hparseval
+  have hsplit : ∑ label, D.weight label * (D.atom label ⬝ᵥ normal) ^ 2
+      = D.weight third * (D.atom third ⬝ᵥ normal) ^ 2
+        + ∑ label ∈ Finset.univ.erase third,
+            D.weight label * (D.atom label ⬝ᵥ normal) ^ 2 :=
+    (Finset.add_sum_erase _ _ (Finset.mem_univ third)).symm
+  rw [hsplit] at hparseval
+  nlinarith [hheight, hparseval]
+
+/-- Two atoms outside the dominator already saturate the floor of the third. -/
+theorem weighted_normal_floor_pair {m : ℕ} (D : WeightedDesign m 3)
+    {left right third first second : Fin m} (hlr : left ≠ right)
+    (hlt : left ≠ third) (hrt : right ≠ third)
+    (hft : first ≠ third) (hst : second ≠ third) (hfs : first ≠ second)
+    (hdom : Dominates D {left, right, third}) :
+    D.weight first
+        * (D.atom first ⬝ᵥ bracketNormal (D.atom left) (D.atom right)) ^ 2
+      + D.weight second
+        * (D.atom second ⬝ᵥ bracketNormal (D.atom left) (D.atom right)) ^ 2
+      ≤ (1 - D.weight third)
+        * (D.atom third ⬝ᵥ bracketNormal (D.atom left) (D.atom right)) ^ 2 := by
+  classical
+  have hfull := weighted_normal_floor_general D hlr hlt hrt hdom
+  have hsub : ({first, second} : Finset (Fin m)) ⊆ Finset.univ.erase third := by
+    intro label hlabel
+    simp only [Finset.mem_insert, Finset.mem_singleton] at hlabel
+    rcases hlabel with rfl | rfl
+    · exact Finset.mem_erase.mpr ⟨hft, Finset.mem_univ _⟩
+    · exact Finset.mem_erase.mpr ⟨hst, Finset.mem_univ _⟩
+  have hpartial : ∑ label ∈ ({first, second} : Finset (Fin m)),
+        D.weight label
+          * (D.atom label ⬝ᵥ bracketNormal (D.atom left) (D.atom right)) ^ 2
+      ≤ ∑ label ∈ Finset.univ.erase third,
+        D.weight label
+          * (D.atom label ⬝ᵥ bracketNormal (D.atom left) (D.atom right)) ^ 2 :=
+    Finset.sum_le_sum_of_subset_of_nonneg hsub
+      (fun label _ _ => mul_nonneg (D.weight_pos label).le (sq_nonneg _))
+  rw [Finset.sum_pair hfs] at hpartial
+  linarith
+
 end Gtz

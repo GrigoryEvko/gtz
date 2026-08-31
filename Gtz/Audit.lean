@@ -45806,3 +45806,5 @@ and the primitive tie package. -/
 -- The weighted floor of a plane normal
 #print axioms Gtz.sq_norm_normal_eq_three_readings
 #print axioms Gtz.weighted_normal_floor
+#print axioms Gtz.weighted_normal_floor_general
+#print axioms Gtz.weighted_normal_floor_pair
