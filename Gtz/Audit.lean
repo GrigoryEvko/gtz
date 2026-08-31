@@ -1410,6 +1410,7 @@ import Gtz.Wave.CorrectedMergeLimit
 import Gtz.Wave.CorrectedMergeBoundaryTie
 import Gtz.Wave.CorrectedMergeBlockExpansion
 import Gtz.Wave.CorrectedMergeSubsetTransport
+import Gtz.Wave.ProjectionBlockSecantSlope
 import Gtz.Planar.SilentVertexRigidity
 import Gtz.Planar.SilentAtomRigidity
 import Gtz.Wave.InvariantBudgets
@@ -45460,6 +45461,14 @@ and the primitive tie package. -/
 #print axioms Gtz.congruent_keptMergeLift_gap_expansion
 #print axioms Gtz.congruent_droppedMergeLift_gap_expansion
 #print axioms Gtz.congruent_succAboveLift_gap_expansion
+#print axioms Gtz.tendsto_det_div_scale_of_matrixSecant
+#print axioms Gtz.tendsto_projectionBlockGap_secant
+#print axioms Gtz.chartTangentSlope_eq_localBlockDirection
+#print axioms Gtz.trace_adjugate_projectionBlockGapDirection_eq
+#print axioms Gtz.tendsto_det_projectionBlockGap_div_scale
+#print axioms Gtz.det_projectionBlockGap_eq_weightProduct_mul_gapDet
+#print axioms Gtz.tendsto_weight_of_tendsto_div_scale
+#print axioms Gtz.tendsto_gapDet_div_scale_of_chartTangent
 
 -- One-point equality rigidity on the planar product conic
 #print axioms Gtz.silent_heavy_nonposDefect_is_cluster

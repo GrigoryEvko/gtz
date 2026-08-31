@@ -7997,6 +7997,9 @@ import Gtz.Wave.CorrectedMergeBlockExpansion
 -- cardinality; their corrected gaps satisfy the exact signed expansions and
 -- inherit both tie refusals through an invertible merge whitener.
 import Gtz.Wave.CorrectedMergeSubsetTransport
+-- Rotation-free first-order bridge: projection-block secants and physical
+-- gap determinants have the chart tangent slope as their exact coefficient.
+import Gtz.Wave.ProjectionBlockSecantSlope
 -- Local planar equality rigidity: silence against a tight cluster triangle
 -- plus nonpositive product-conic defect forces an existing cluster atom.
 import Gtz.Planar.SilentVertexRigidity
