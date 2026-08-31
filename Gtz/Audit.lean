@@ -1574,6 +1574,7 @@ import Gtz.Wave.BranchBProductKill
 import Gtz.Wave.InadmissibleParallelJoint
 import Gtz.Wave.InadmissiblePairSeparation
 import Gtz.Wave.CircuitComplementTransverseFloor
+import Gtz.Wave.CircuitComplementSylvester
 import Gtz.Wave.EtwoRealnessGauge
 import Gtz.Wave.PairComplementBudget
 import Gtz.Wave.FourAtomRigidity
@@ -45783,3 +45784,12 @@ and the primitive tie package. -/
 #print axioms Gtz.complementTriple_normal_form_ge
 #print axioms Gtz.complementTriple_normal_form_pos
 #print axioms Gtz.kFourIncidence_complement_three_floors
+
+-- The Sylvester reduction of the circuit complement to one determinant
+#print axioms Gtz.sum_weight_mul_reading_mul_reading
+#print axioms Gtz.dotProduct_eq_single_weighted_reading
+#print axioms Gtz.gap_form_triple_pair
+#print axioms Gtz.normalRows_det
+#print axioms Gtz.normalRows_congruence_entry
+#print axioms Gtz.complementTriple_posDef_of_gapDet_pos
+#print axioms Gtz.complementTriple_gapDet_nonpos_of_isTie

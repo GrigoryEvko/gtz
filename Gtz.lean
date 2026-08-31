@@ -8096,3 +8096,7 @@ import Gtz.Wave.FiniteDeflationAsymmetricBoundarySemantic
 -- The height law of a weak dominator, and the transverse floor it gives the
 -- complement triple of a `K4` circuit incidence along the three plane normals.
 import Gtz.Wave.CircuitComplementTransverseFloor
+-- The normal frame of a `K4` circuit incidence: Parseval makes every
+-- off-diagonal entry of the complement gap carry a single circuit atom, so the
+-- two leading minors are positive and only the determinant decides.
+import Gtz.Wave.CircuitComplementSylvester
