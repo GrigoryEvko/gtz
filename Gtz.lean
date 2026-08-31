@@ -7990,6 +7990,9 @@ import Gtz.Wave.CorrectedMergeLimit
 -- Equal-atom raw limits coincide with `mergedParallelDesign` and therefore
 -- inherit the solved five-three tie property.
 import Gtz.Wave.CorrectedMergeBoundaryTie
+-- Exact plus/minus expansion of original-copy triple gaps around the
+-- corrected merged active block.
+import Gtz.Wave.CorrectedMergeBlockExpansion
 -- Local planar equality rigidity: silence against a tight cluster triangle
 -- plus nonpositive product-conic defect forces an existing cluster atom.
 import Gtz.Planar.SilentVertexRigidity
