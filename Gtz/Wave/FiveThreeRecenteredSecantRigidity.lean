@@ -427,5 +427,153 @@ theorem FiveThreeOrientedCheckerboardData.recenteredDirection_eq_zero_of_activeG
     first second hfirstProjection hsecondProjection scale direction
       hsecant hnonpos
 
+/-- **LOCAL SEQUENTIAL UNIQUENESS OF THE FIVE-THREE TIE SECTION.**
+
+Under the eight one-sided active determinant constraints, a same-weight path
+and a moving exact-tie baseline through a primitive `(5,3)` tie have identical
+projection charts eventually.  Thus there is no square-root or higher-order
+escape hidden beyond the first-order theorem. -/
+theorem FiveThreeOrientedCheckerboardData.eventually_projection_eq_of_activeGapDets
+    {base : WeightedDesign 5 3}
+    (data : FiveThreeOrientedCheckerboardData base)
+    (first second : ℕ → WeightedDesign 5 3)
+    (hfirstProjection : Tendsto (fun n => projectionOfDesign (first n))
+      atTop (nhds (projectionOfDesign base)))
+    (hsecondProjection : Tendsto (fun n => projectionOfDesign (second n))
+      atTop (nhds (projectionOfDesign base)))
+    (hsecondWeight : Tendsto (fun n => (second n).weight)
+      atTop (nhds base.weight))
+    (hsameWeight : ∀ n, (first n).weight = (second n).weight)
+    (hfirstGap : ∀ n active,
+      (subsetSum (first n)
+        (relabeledFiveThreeActiveTriple data.relabel active)-1).det ≤ 0)
+    (hsecondGap : ∀ n active,
+      (subsetSum (second n)
+        (relabeledFiveThreeActiveTriple data.relabel active)-1).det = 0) :
+    ∀ᶠ n in atTop,
+      projectionOfDesign (first n) = projectionOfDesign (second n) := by
+  by_contra hnot
+  push Not at hnot
+  obtain ⟨ψ, hψ, hne⟩ := extraction_of_frequently_atTop hnot
+  let residual : ℕ → Matrix (Fin 5) (Fin 5) ℝ := fun n =>
+    projectionOfDesign (first (ψ n))-projectionOfDesign (second (ψ n))
+  let residualVec : ℕ → EuclideanSpace ℝ (Fin 5 × Fin 5) := fun n =>
+    WithLp.toLp 2 (fun coordinate => residual n coordinate.1 coordinate.2)
+  let scale : ℕ → ℝ := fun n => ‖residualVec n‖
+  let secantVec : ℕ → EuclideanSpace ℝ (Fin 5 × Fin 5) := fun n =>
+    (scale n)⁻¹ • residualVec n
+  have hresidualNe : ∀ n, residual n ≠ 0 := by
+    intro n
+    exact sub_ne_zero.mpr (hne n)
+  have hresidualVecNe : ∀ n, residualVec n ≠ 0 := by
+    intro n hzero
+    apply hresidualNe n
+    ext row column
+    have hentry := congrArg
+      (fun vector => vector.ofLp (row, column)) hzero
+    simpa only [residualVec, WithLp.ofLp_toLp, WithLp.ofLp_zero, Pi.zero_apply,
+      Matrix.zero_apply] using hentry
+  have hscalePos : ∀ n, 0 < scale n := by
+    intro n
+    exact norm_pos_iff.mpr (hresidualVecNe n)
+  have hresidualZero : Tendsto residual atTop (nhds 0) := by
+    have hraw := (hfirstProjection.sub hsecondProjection).comp
+      hψ.tendsto_atTop
+    simpa only [residual, Function.comp_def, sub_self] using hraw
+  have hresidualFlatZero : Tendsto
+      (fun n (coordinate : Fin 5 × Fin 5) =>
+        residual n coordinate.1 coordinate.2)
+      atTop (nhds (0 : (Fin 5 × Fin 5) → ℝ)) := by
+    apply tendsto_pi_nhds.mpr
+    intro coordinate
+    exact tendsto_pi_nhds.mp (tendsto_pi_nhds.mp hresidualZero
+      coordinate.1) coordinate.2
+  have hresidualVecZero : Tendsto residualVec atTop (nhds 0) := by
+    have hcontinuous : Continuous
+        ((WithLp.linearEquiv 2 ℝ ((Fin 5 × Fin 5) → ℝ)).symm) :=
+      (WithLp.linearEquiv 2 ℝ
+        ((Fin 5 × Fin 5) → ℝ)).symm.toLinearMap
+          |>.continuous_of_finiteDimensional
+    have hlift := (hcontinuous.tendsto 0).comp hresidualFlatZero
+    have hpath :
+        ((WithLp.linearEquiv 2 ℝ ((Fin 5 × Fin 5) → ℝ)).symm ∘
+          fun n coordinate => residual n coordinate.1 coordinate.2)
+          = residualVec := by
+      funext n
+      rfl
+    rw [hpath] at hlift
+    simpa only [map_zero] using hlift
+  have hscaleZero : Tendsto scale atTop (nhds 0) := by
+    simpa only [scale, Function.comp_def, norm_zero] using
+      (continuous_norm.tendsto 0).comp hresidualVecZero
+  have hsecantNorm (n : ℕ) : ‖secantVec n‖ = 1 := by
+    have hnormNe : ‖residualVec n‖ ≠ 0 := (hscalePos n).ne'
+    change ‖(‖residualVec n‖)⁻¹ • residualVec n‖ = 1
+    rw [norm_smul, Real.norm_eq_abs, abs_inv,
+      abs_of_nonneg (norm_nonneg _), inv_mul_cancel₀ hnormNe]
+  have hsecantMem : ∀ n, secantVec n ∈ Metric.closedBall 0 1 := by
+    intro n
+    rw [Metric.mem_closedBall, dist_zero_right, hsecantNorm]
+  obtain ⟨directionVec, _hdirectionMem, φ, hφ, hdirectionVec⟩ :=
+    (isCompact_closedBall
+      (0 : EuclideanSpace ℝ (Fin 5 × Fin 5)) 1).tendsto_subseq
+      hsecantMem
+  let direction : Matrix (Fin 5) (Fin 5) ℝ := fun row column =>
+    directionVec.ofLp (row, column)
+  let firstSub : ℕ → WeightedDesign 5 3 := fun n => first (ψ (φ n))
+  let secondSub : ℕ → WeightedDesign 5 3 := fun n => second (ψ (φ n))
+  let scaleSub : ℕ → ℝ := fun n => scale (φ n)
+  have hfirstSub : Tendsto (fun n => projectionOfDesign (firstSub n))
+      atTop (nhds (projectionOfDesign base)) := by
+    exact hfirstProjection.comp (hψ.comp hφ).tendsto_atTop
+  have hsecondSub : Tendsto (fun n => projectionOfDesign (secondSub n))
+      atTop (nhds (projectionOfDesign base)) := by
+    exact hsecondProjection.comp (hψ.comp hφ).tendsto_atTop
+  have hsecondWeightSub : Tendsto (fun n => (secondSub n).weight)
+      atTop (nhds base.weight) := by
+    exact hsecondWeight.comp (hψ.comp hφ).tendsto_atTop
+  have hsecantSub : Tendsto
+      (fun n => projectorPairSecant
+        (projectionOfDesign (firstSub n)) (projectionOfDesign (secondSub n))
+        (scaleSub n)) atTop (nhds direction) := by
+    apply tendsto_pi_nhds.mpr
+    intro row
+    apply tendsto_pi_nhds.mpr
+    intro column
+    have hcoordinate :=
+      ((PiLp.continuous_apply 2
+        (fun _ : Fin 5 × Fin 5 => ℝ) (row, column)).tendsto directionVec).comp
+          hdirectionVec
+    simpa only [Function.comp_def, secantVec, residualVec,
+      WithLp.ofLp_smul, WithLp.ofLp_toLp, Pi.smul_apply, smul_eq_mul,
+      projectorPairSecant, Matrix.smul_apply, Matrix.sub_apply,
+      firstSub, secondSub, scaleSub, scale, residual, direction,
+      div_eq_inv_mul] using hcoordinate
+  have hdirectionZero := data.recenteredDirection_eq_zero_of_activeGapDets
+    firstSub secondSub hfirstSub hsecondSub hsecondWeightSub
+    (fun n => hsameWeight (ψ (φ n)))
+    (fun n => hscalePos (φ n)) (hscaleZero.comp hφ.tendsto_atTop)
+    direction hsecantSub
+    (fun n active => hfirstGap (ψ (φ n)) active)
+    (fun n active => hsecondGap (ψ (φ n)) active)
+  have hnormLimit : Tendsto (fun n => ‖secantVec (φ n)‖)
+      atTop (nhds ‖directionVec‖) :=
+    (continuous_norm.tendsto directionVec).comp hdirectionVec
+  have honeLimit : Tendsto (fun n => ‖secantVec (φ n)‖)
+      atTop (nhds 1) := by
+    simpa only [hsecantNorm] using
+      (tendsto_const_nhds : Tendsto (fun _ : ℕ => (1 : ℝ)) atTop (nhds 1))
+  have hnormDirection : ‖directionVec‖ = 1 :=
+    tendsto_nhds_unique hnormLimit honeLimit
+  have hdirectionVecZero : directionVec = 0 := by
+    apply WithLp.ofLp_injective
+    funext coordinate
+    have hentry := congrArg
+      (fun matrix => matrix coordinate.1 coordinate.2) hdirectionZero
+    simpa only [direction, WithLp.ofLp_zero, Pi.zero_apply,
+      Matrix.zero_apply] using hentry
+  rw [hdirectionVecZero, norm_zero] at hnormDirection
+  norm_num at hnormDirection
+
 
 end Gtz
