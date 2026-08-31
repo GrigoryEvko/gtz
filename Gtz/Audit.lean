@@ -1451,6 +1451,11 @@ import Gtz.Wave.SixThreeTwoPairSignGauge
 import Gtz.Wave.CorrectedArbitraryMergeLimit
 import Gtz.Wave.DoubleCorrectedMergeLimit
 import Gtz.Wave.FourThreePairMinorPositive
+import Gtz.Wave.NestedMergeLift
+import Gtz.Wave.NestedMergeTieSign
+import Gtz.Wave.NestedCorrectedMergeTransport
+import Gtz.Wave.NestedCorrectedMergeTieSign
+import Gtz.Wave.FourThreeRecenteredTwoSplitAsymmetricKill
 import Gtz.Planar.SilentVertexRigidity
 import Gtz.Planar.SilentAtomRigidity
 import Gtz.Wave.InvariantBudgets
@@ -45724,6 +45729,26 @@ and the primitive tie package. -/
 #print axioms Gtz.primitiveTieDoubleCorrectedMergedDesign_atom
 #print axioms Gtz.primitiveTieDoubleCorrectedMergedDesign_tendsto
 #print axioms Gtz.pairGapMinor_pos_of_isTie_fourThree
+#print axioms Gtz.mergeChoiceLabel_injective
+#print axioms Gtz.mergeChoiceLift_card
+#print axioms Gtz.mergeChoiceLabel_mem_lift
+#print axioms Gtz.atom_mergeChoiceLabel_eq_mergedParallelDesign
+#print axioms Gtz.nestedMergeChoiceLabel_injective
+#print axioms Gtz.nestedMergeChoiceLift_card
+#print axioms Gtz.nestedMergeChoiceLabel_mem_lift
+#print axioms Gtz.atom_nestedMergeChoiceLabel_eq_doubleMerged
+#print axioms Gtz.eventually_nestedMergeChoiceLift_gapDet_nonpos
+#print axioms Gtz.mergeChoiceLift_eq_kept
+#print axioms Gtz.mergeChoiceLift_eq_dropped
+#print axioms Gtz.mergeChoiceLift_eq_unsplit
+#print axioms Gtz.congruent_mergeChoiceLift_gap_eq_corrected_add_perturbation
+#print axioms Gtz.nestedMergeChoiceLift_eq_iterated
+#print axioms Gtz.congruent_nestedMergeChoiceLift_gap_eq_doubleCorrected
+#print axioms Gtz.doubleCorrectedPackage_det_nonpos_of_nestedLift
+#print axioms Gtz.eventually_doubleCorrectedPackage_det_nonpos
+#print axioms Gtz.center_nonpos_of_asymmetric_four_corners
+#print axioms Gtz.eq_zero_of_asymmetric_four_corners_of_center_zero
+#print axioms Gtz.false_of_fourThree_recenteredTwoSplit_asymmetric_nonpos
 
 -- One-point equality rigidity on the planar product conic
 #print axioms Gtz.silent_heavy_nonposDefect_is_cluster

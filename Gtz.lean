@@ -8060,6 +8060,21 @@ import Gtz.Wave.SixThreeTwoPairSignGauge
 import Gtz.Wave.CorrectedArbitraryMergeLimit
 import Gtz.Wave.DoubleCorrectedMergeLimit
 import Gtz.Wave.FourThreePairMinorPositive
+-- Every final four-point triple has four injective lifts through two merges;
+-- their atoms agree exactly with the twice-merged boundary design.
+import Gtz.Wave.NestedMergeLift
+-- Strict pair minors of the final four-three tie transport the primitive-tie
+-- determinant sign to every nested copy choice.
+import Gtz.Wave.NestedMergeTieSign
+-- One uniform kept/dropped/unsplit perturbation gives an exact congruence
+-- through one merge and, by iteration, through both corrected merges.
+import Gtz.Wave.NestedCorrectedMergeTransport
+-- Nonpositive original lifted determinants imply nonpositive determinants of
+-- all four full double-corrected packages, pointwise and along tie sequences.
+import Gtz.Wave.NestedCorrectedMergeTieSign
+-- Four asymmetric weighted-copy inequalities kill the common four-three
+-- tangent and both split profiles; equal split weights are not required.
+import Gtz.Wave.FourThreeRecenteredTwoSplitAsymmetricKill
 -- Local planar equality rigidity: silence against a tight cluster triangle
 -- plus nonpositive product-conic defect forces an existing cluster atom.
 import Gtz.Planar.SilentVertexRigidity
