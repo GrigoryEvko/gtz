@@ -8006,6 +8006,9 @@ import Gtz.Wave.SplitDeterminantIncrement
 -- Normalize the full pair difference (including its radial component) and
 -- extract it jointly with a genuine corrected-design chart tangent.
 import Gtz.Wave.FullSplitExtraction
+-- At the joint full-split/chart scale, the merge shear, metric correction,
+-- and quadratic atom remainder vanish; only the signed line-pair term remains.
+import Gtz.Wave.CorrectedMergeCorrectionLimit
 -- Local planar equality rigidity: silence against a tight cluster triangle
 -- plus nonpositive product-conic defect forces an existing cluster atom.
 import Gtz.Planar.SilentVertexRigidity
