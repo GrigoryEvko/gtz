@@ -1926,6 +1926,7 @@ import Gtz.Wave.SymmetricCollapseSwap
 import Gtz.Wave.SymmetricCollapseFarRegion
 import Gtz.Wave.SymmetricCollapseCircuitSlice
 import Gtz.Wave.KFourIncidencePairSeparation
+import Gtz.Wave.LeverageSpectralFloor
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -45830,3 +45831,17 @@ and the primitive tie package. -/
 #print axioms Gtz.exists_dominating_completion_of_pairBudget_nonneg
 #print axioms Gtz.pairBudget_neg_of_no_dominating_completion
 #print axioms Gtz.pairCoveredByDominators_of_budgets
+
+-- The leverage spectral floor of the pair family
+#print axioms Gtz.leverageTotal_eq_trace_unweightedFrame
+#print axioms Gtz.pairingTotal_eq_sq_unweightedFrame_total
+#print axioms Gtz.sq_leverageTotal_le_three_mul_pairingTotal
+#print axioms Gtz.sum_leverage_sub_one_sixThree
+#print axioms Gtz.sum_offDiag_pairGapMinor_sixThree
+#print axioms Gtz.sum_offDiag_weighted_pairGapMinor_sixThree
+#print axioms Gtz.six_lt_leverageTotal_of_isTie
+#print axioms Gtz.leverageTotal_quadratic_of_pairMinorNonneg
+#print axioms Gtz.leverageTotal_ge_of_pairMinorNonneg
+#print axioms Gtz.two_mul_leverageTotal_ge_of_pairMinorNonneg
+#print axioms Gtz.gapDet_nonpos_of_pairMinorNonneg
+#print axioms Gtz.exists_dependent_triple_of_coMinorNonneg

@@ -8115,3 +8115,6 @@ import Gtz.Wave.PairNormalSelector
 -- The pair budget decides the covering: a nonnegative budget produces a
 -- dominating completion, so an uncovered pair has a strictly negative budget.
 import Gtz.Wave.PairBudgetCovering
+-- The pair family is one spectral inequality on the unweighted frame operator.
+-- It forces a leverage total of at least (15 + 3 sqrt 5) / 2 at a primitive tie.
+import Gtz.Wave.LeverageSpectralFloor
