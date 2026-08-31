@@ -1412,6 +1412,7 @@ import Gtz.Wave.CorrectedMergeBlockExpansion
 import Gtz.Wave.CorrectedMergeSubsetTransport
 import Gtz.Wave.ProjectionBlockSecantSlope
 import Gtz.Wave.SplitDeterminantIncrement
+import Gtz.Wave.FullSplitExtraction
 import Gtz.Planar.SilentVertexRigidity
 import Gtz.Planar.SilentAtomRigidity
 import Gtz.Wave.InvariantBudgets
@@ -45474,6 +45475,15 @@ and the primitive tie package. -/
 #print axioms Gtz.tendsto_det_add_scaledDirection_div_scale
 #print axioms Gtz.trace_adjugate_mul_linePairForm_eq
 #print axioms Gtz.trace_adjugate_mul_linePairForm_ne_zero
+#print axioms Gtz.fullSplitScale_pos
+#print axioms Gtz.fullSplitDirection_unit
+#print axioms Gtz.fullSplitScale_smul_direction
+#print axioms Gtz.inv_splitChartScale_smul_difference_eq
+#print axioms Gtz.tendsto_inv_splitChartScale_smul_difference
+#print axioms Gtz.atom_sub_ne_zero_of_isPrimitiveDesign
+#print axioms Gtz.tendsto_fullSplitScale_zero
+#print axioms Gtz.exists_fullSplitDirection_subseq
+#print axioms Gtz.exists_designFullSplitChart_tangent_subseq
 
 -- One-point equality rigidity on the planar product conic
 #print axioms Gtz.silent_heavy_nonposDefect_is_cluster
