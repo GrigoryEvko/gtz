@@ -1928,6 +1928,7 @@ import Gtz.Wave.SymmetricCollapseCircuitSlice
 import Gtz.Wave.KFourIncidencePairSeparation
 import Gtz.Wave.LeverageSpectralFloor
 import Gtz.Wave.LeverageCeiling
+import Gtz.Wave.LeverageFloorFence
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -45856,3 +45857,8 @@ and the primitive tie package. -/
 #print axioms Gtz.sum_erase_weight_mul_sq_pairing_eq
 #print axioms Gtz.leverage_mul_one_sub_share_le_of_pairMinorNonneg
 #print axioms Gtz.zero_le_leverage_mul_one_sub_share
+
+-- Two fences on the leverage package of the pair family
+#print axioms Gtz.leverage_le_leverageTotal_sub_five_of_allHeavy
+#print axioms Gtz.leverageTotal_ge_of_isTie
+#print axioms Gtz.half_share_leverage_bound

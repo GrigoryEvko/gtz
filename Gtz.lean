@@ -8121,3 +8121,6 @@ import Gtz.Wave.LeverageSpectralFloor
 -- The pair family caps every leverage of a primitive tie by the leverage total
 -- less five: the first ceiling of the campaign.
 import Gtz.Wave.LeverageCeiling
+-- Two fences: the plain leverage ceiling and the numeric floor of the pair
+-- family both hold with no pair family. The share exclusion survives.
+import Gtz.Wave.LeverageFloorFence
