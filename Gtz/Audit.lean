@@ -1409,6 +1409,7 @@ import Gtz.Wave.RankOneMergeWhitening
 import Gtz.Wave.CorrectedMergeLimit
 import Gtz.Wave.CorrectedMergeBoundaryTie
 import Gtz.Wave.CorrectedMergeBlockExpansion
+import Gtz.Wave.CorrectedMergeSubsetTransport
 import Gtz.Planar.SilentVertexRigidity
 import Gtz.Planar.SilentAtomRigidity
 import Gtz.Wave.InvariantBudgets
@@ -45442,6 +45443,23 @@ and the primitive tie package. -/
 #print axioms Gtz.congruent_rightAtom_sub_merged_expansion
 #print axioms Gtz.congruent_leftSplitGap_expansion
 #print axioms Gtz.congruent_rightSplitGap_expansion
+#print axioms Gtz.keptLabel_not_mem_mergeRestLift
+#print axioms Gtz.dropLabel_not_mem_mergeRestLift
+#print axioms Gtz.keptMergeLift_card_eq
+#print axioms Gtz.droppedMergeLift_card_eq
+#print axioms Gtz.subsetSum_keptMergeLift_eq
+#print axioms Gtz.subsetSum_droppedMergeLift_eq
+#print axioms Gtz.sum_arbitraryMergedAtomMatrix_of_mem
+#print axioms Gtz.sum_arbitraryMergedAtomMatrix_of_not_mem
+#print axioms Gtz.subsetSum_correctedArbitraryMergedDesign_of_mem
+#print axioms Gtz.subsetSum_correctedArbitraryMergedDesign_of_not_mem
+#print axioms Gtz.arbitraryMergeWhitener_det_isUnit
+#print axioms Gtz.not_posDef_congruent_keptMergeLift_of_isTie
+#print axioms Gtz.not_posDef_congruent_droppedMergeLift_of_isTie
+#print axioms Gtz.not_posDef_congruent_succAboveLift_of_isTie
+#print axioms Gtz.congruent_keptMergeLift_gap_expansion
+#print axioms Gtz.congruent_droppedMergeLift_gap_expansion
+#print axioms Gtz.congruent_succAboveLift_gap_expansion
 
 -- One-point equality rigidity on the planar product conic
 #print axioms Gtz.silent_heavy_nonposDefect_is_cluster

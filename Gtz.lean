@@ -7993,6 +7993,10 @@ import Gtz.Wave.CorrectedMergeBoundaryTie
 -- Exact plus/minus expansion of original-copy triple gaps around the
 -- corrected merged active block.
 import Gtz.Wave.CorrectedMergeBlockExpansion
+-- Actual downstairs subsets lift through either split copy with preserved
+-- cardinality; their corrected gaps satisfy the exact signed expansions and
+-- inherit both tie refusals through an invertible merge whitener.
+import Gtz.Wave.CorrectedMergeSubsetTransport
 -- Local planar equality rigidity: silence against a tight cluster triangle
 -- plus nonpositive product-conic defect forces an existing cluster atom.
 import Gtz.Planar.SilentVertexRigidity
