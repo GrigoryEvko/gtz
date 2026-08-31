@@ -8000,6 +8000,9 @@ import Gtz.Wave.CorrectedMergeSubsetTransport
 -- Rotation-free first-order bridge: projection-block secants and physical
 -- gap determinants have the chart tangent slope as their exact coefficient.
 import Gtz.Wave.ProjectionBlockSecantSlope
+-- Determinant additivity at first order along a moving singular base, and the
+-- exact adjugate coefficient of a signed line-pair split.
+import Gtz.Wave.SplitDeterminantIncrement
 -- Local planar equality rigidity: silence against a tight cluster triangle
 -- plus nonpositive product-conic defect forces an existing cluster atom.
 import Gtz.Planar.SilentVertexRigidity
