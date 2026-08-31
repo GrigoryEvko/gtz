@@ -1576,6 +1576,7 @@ import Gtz.Wave.InadmissiblePairSeparation
 import Gtz.Wave.CircuitComplementTransverseFloor
 import Gtz.Wave.CircuitComplementSylvester
 import Gtz.Wave.NullExchangeFloor
+import Gtz.Wave.WeightedNormalFloor
 import Gtz.Wave.EtwoRealnessGauge
 import Gtz.Wave.PairComplementBudget
 import Gtz.Wave.FourAtomRigidity
@@ -45801,3 +45802,7 @@ and the primitive tie package. -/
 #print axioms Gtz.sq_reading_le_of_null_exchange
 #print axioms Gtz.base_exchange_eq
 #print axioms Gtz.kFourIncidence_null_exchange_floors
+
+-- The weighted floor of a plane normal
+#print axioms Gtz.sq_norm_normal_eq_three_readings
+#print axioms Gtz.weighted_normal_floor

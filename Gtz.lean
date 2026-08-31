@@ -8103,3 +8103,6 @@ import Gtz.Wave.CircuitComplementSylvester
 -- The exchange floor at a null direction: an exchange that keeps a weak
 -- dominator weak cannot lose reading, and the six floors of a `K4` incidence.
 import Gtz.Wave.NullExchangeFloor
+-- Parseval at a plane normal has only three terms, which sharpens the height
+-- law into a floor that carries the weights.
+import Gtz.Wave.WeightedNormalFloor
