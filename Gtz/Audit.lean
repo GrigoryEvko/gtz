@@ -1579,6 +1579,7 @@ import Gtz.Wave.NullExchangeFloor
 import Gtz.Wave.WeightedNormalFloor
 import Gtz.Wave.PairCoveringReduction
 import Gtz.Wave.PairNormalSelector
+import Gtz.Wave.PairBudgetCovering
 import Gtz.Wave.EtwoRealnessGauge
 import Gtz.Wave.PairComplementBudget
 import Gtz.Wave.FourAtomRigidity
@@ -45822,3 +45823,8 @@ and the primitive tie package. -/
 -- The pair-normal selector, from Parseval alone
 #print axioms Gtz.exists_reading_ge_of_pair_normal
 #print axioms Gtz.exists_leverage_ge_of_pair_normal
+
+-- The pair budget decides the covering
+#print axioms Gtz.exists_dominating_completion_of_pairBudget_nonneg
+#print axioms Gtz.pairBudget_neg_of_no_dominating_completion
+#print axioms Gtz.pairCoveredByDominators_of_budgets

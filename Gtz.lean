@@ -8112,3 +8112,6 @@ import Gtz.Wave.PairCoveringReduction
 -- From Parseval alone, some atom outside every pair outreads the pair's plane
 -- normal, with the complementary mass of the pair as the factor.
 import Gtz.Wave.PairNormalSelector
+-- The pair budget decides the covering: a nonnegative budget produces a
+-- dominating completion, so an uncovered pair has a strictly negative budget.
+import Gtz.Wave.PairBudgetCovering
