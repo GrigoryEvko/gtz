@@ -1414,6 +1414,7 @@ import Gtz.Wave.ProjectionBlockSecantSlope
 import Gtz.Wave.SplitDeterminantIncrement
 import Gtz.Wave.FullSplitExtraction
 import Gtz.Wave.CorrectedMergeCorrectionLimit
+import Gtz.Wave.CorrectedMergeSignedLimit
 import Gtz.Planar.SilentVertexRigidity
 import Gtz.Planar.SilentAtomRigidity
 import Gtz.Wave.InvariantBudgets
@@ -45493,6 +45494,9 @@ and the primitive tie package. -/
 #print axioms Gtz.tendsto_inv_scale_smul_one_sub_transpose_mul_zero
 #print axioms Gtz.tendsto_inv_scale_smul_mergeShear_sub_one_zero
 #print axioms Gtz.tendsto_inv_scale_smul_mergeMetric_zero
+#print axioms Gtz.tendsto_inv_scale_smul_keptMergePerturbation
+#print axioms Gtz.tendsto_inv_scale_smul_droppedMergePerturbation
+#print axioms Gtz.tendsto_det_add_perturbation_div_scale
 
 -- One-point equality rigidity on the planar product conic
 #print axioms Gtz.silent_heavy_nonposDefect_is_cluster

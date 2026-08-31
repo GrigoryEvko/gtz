@@ -8009,6 +8009,9 @@ import Gtz.Wave.FullSplitExtraction
 -- At the joint full-split/chart scale, the merge shear, metric correction,
 -- and quadratic atom remainder vanish; only the signed line-pair term remains.
 import Gtz.Wave.CorrectedMergeCorrectionLimit
+-- The complete kept/dropped perturbations have unequal opposite line-pair
+-- limits, and add their adjugate readings to any known base determinant slope.
+import Gtz.Wave.CorrectedMergeSignedLimit
 -- Local planar equality rigidity: silence against a tight cluster triangle
 -- plus nonpositive product-conic defect forces an existing cluster atom.
 import Gtz.Planar.SilentVertexRigidity
