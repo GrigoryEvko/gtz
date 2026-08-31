@@ -8093,3 +8093,6 @@ import Gtz.Wave.FiniteDeflationAsymmetricBoundary
 -- The reduced asymmetric collar boundary: the core polynomial is an exact
 -- discriminant, and the radical residual is positive on the unit box.
 import Gtz.Wave.FiniteDeflationAsymmetricBoundarySemantic
+-- The height law of a weak dominator, and the transverse floor it gives the
+-- complement triple of a `K4` circuit incidence along the three plane normals.
+import Gtz.Wave.CircuitComplementTransverseFloor

@@ -1573,6 +1573,7 @@ import Gtz.Wave.CoherentHornRepayScope
 import Gtz.Wave.BranchBProductKill
 import Gtz.Wave.InadmissibleParallelJoint
 import Gtz.Wave.InadmissiblePairSeparation
+import Gtz.Wave.CircuitComplementTransverseFloor
 import Gtz.Wave.EtwoRealnessGauge
 import Gtz.Wave.PairComplementBudget
 import Gtz.Wave.FourAtomRigidity
@@ -45774,3 +45775,11 @@ and the primitive tie package. -/
 #print axioms Gtz.asymmetricBoundaryRadicand_pos
 #print axioms Gtz.asymmetricBoundarySquaredResidual_pos
 #print axioms Gtz.asymmetricBoundaryRadicalResidual_pos
+
+-- The height law and the transverse floor of a circuit complement
+#print axioms Gtz.gap_form_triple
+#print axioms Gtz.sq_reading_sum_ge_of_dominates
+#print axioms Gtz.sq_reading_ge_of_dominates_of_orthogonal
+#print axioms Gtz.complementTriple_normal_form_ge
+#print axioms Gtz.complementTriple_normal_form_pos
+#print axioms Gtz.kFourIncidence_complement_three_floors
