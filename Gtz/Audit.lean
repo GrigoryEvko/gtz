@@ -1426,6 +1426,7 @@ import Gtz.Wave.FiveThreeCorrectedMergeTransversality
 import Gtz.Wave.FiveThreeSharpTieSection
 import Gtz.Wave.FiveThreeSharpTieBaseIdentification
 import Gtz.Wave.FiveThreeTieSectionRecentering
+import Gtz.Wave.FiveThreeZeroWeightJacobian
 import Gtz.Planar.SilentVertexRigidity
 import Gtz.Planar.SilentAtomRigidity
 import Gtz.Wave.InvariantBudgets
@@ -45615,6 +45616,19 @@ and the primitive tie package. -/
 #print axioms Gtz.FiveThreeOrientedCheckerboardData.exists_gauged_eq_primalTieSection
 #print axioms Gtz.Tendsto.signedRelabelMatrix
 #print axioms Gtz.FiveThreeOrientedCheckerboardData.exists_sameWeightTie_recenter
+#print axioms Gtz.planeWedge_smul_add_identity
+#print axioms Gtz.eq_zero_of_forall_row_dotProduct_eq_zero_three
+#print axioms Gtz.eq_zero_of_grouped_tensor_readings
+#print axioms Gtz.planeWedge_fiveThreeJacobian_first_second
+#print axioms Gtz.planeWedge_fiveThreeJacobian_first_third
+#print axioms Gtz.fiveThreeJacobianFirstRows_det_cleared
+#print axioms Gtz.fiveThreeJacobianFirstNumerator_eq
+#print axioms Gtz.fiveThreeJacobianFirstRows_det_pos
+#print axioms Gtz.fiveThreeJacobianSecondRows_det_cleared
+#print axioms Gtz.fiveThreeJacobianSecondBracket_eq
+#print axioms Gtz.fiveThreeJacobianSecondBracket_pos
+#print axioms Gtz.fiveThreeJacobianSecondRows_det_pos
+#print axioms Gtz.eq_zero_of_fiveThreeJacobian_grouped_readings
 
 -- One-point equality rigidity on the planar product conic
 #print axioms Gtz.silent_heavy_nonposDefect_is_cluster
