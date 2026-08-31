@@ -45550,6 +45550,9 @@ and the primitive tie package. -/
 #print axioms Gtz.FiveThreeOrientedCheckerboardData.coRoot_sq_eq
 #print axioms Gtz.FiveThreeOrientedCheckerboardData.canonicalRangeEquation_beta
 #print axioms Gtz.FiveThreeOrientedCheckerboardData.canonicalRangeEquation_gamma
+#print axioms Gtz.FiveThreeOrientedCheckerboardData.canonicalReading_eq_zero_of_targetZero_profile
+#print axioms Gtz.FiveThreeOrientedCheckerboardData.inserted_eq_zero_of_canonicalReading_eq_zero
+#print axioms Gtz.FiveThreeOrientedCheckerboardData.velocity_eq_zero_of_targetZero_profile
 
 -- One-point equality rigidity on the planar product conic
 #print axioms Gtz.silent_heavy_nonposDefect_is_cluster
