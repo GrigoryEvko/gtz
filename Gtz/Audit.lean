@@ -1575,6 +1575,7 @@ import Gtz.Wave.InadmissibleParallelJoint
 import Gtz.Wave.InadmissiblePairSeparation
 import Gtz.Wave.CircuitComplementTransverseFloor
 import Gtz.Wave.CircuitComplementSylvester
+import Gtz.Wave.NullExchangeFloor
 import Gtz.Wave.EtwoRealnessGauge
 import Gtz.Wave.PairComplementBudget
 import Gtz.Wave.FourAtomRigidity
@@ -45794,3 +45795,9 @@ and the primitive tie package. -/
 #print axioms Gtz.normalRows_congruence_entry
 #print axioms Gtz.complementTriple_posDef_of_gapDet_pos
 #print axioms Gtz.complementTriple_gapDet_nonpos_of_isTie
+
+-- The exchange floor at a null direction
+#print axioms Gtz.subsetSum_exchange
+#print axioms Gtz.sq_reading_le_of_null_exchange
+#print axioms Gtz.base_exchange_eq
+#print axioms Gtz.kFourIncidence_null_exchange_floors

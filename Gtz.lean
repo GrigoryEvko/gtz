@@ -8100,3 +8100,6 @@ import Gtz.Wave.CircuitComplementTransverseFloor
 -- off-diagonal entry of the complement gap carry a single circuit atom, so the
 -- two leading minors are positive and only the determinant decides.
 import Gtz.Wave.CircuitComplementSylvester
+-- The exchange floor at a null direction: an exchange that keeps a weak
+-- dominator weak cannot lose reading, and the six floors of a `K4` incidence.
+import Gtz.Wave.NullExchangeFloor
