@@ -8124,3 +8124,6 @@ import Gtz.Wave.LeverageCeiling
 -- Two fences: the plain leverage ceiling and the numeric floor of the pair
 -- family both hold with no pair family. The share exclusion survives.
 import Gtz.Wave.LeverageFloorFence
+-- The open surface is ONE Prop: the support law alone closes the cell. The
+-- pair family is replaced by the weaker second-invariant family.
+import Gtz.Wave.SupportLawSurface

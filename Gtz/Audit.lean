@@ -1929,6 +1929,7 @@ import Gtz.Wave.KFourIncidencePairSeparation
 import Gtz.Wave.LeverageSpectralFloor
 import Gtz.Wave.LeverageCeiling
 import Gtz.Wave.LeverageFloorFence
+import Gtz.Wave.SupportLawSurface
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -45862,3 +45863,13 @@ and the primitive tie package. -/
 #print axioms Gtz.leverage_le_leverageTotal_sub_five_of_allHeavy
 #print axioms Gtz.leverageTotal_ge_of_isTie
 #print axioms Gtz.half_share_leverage_bound
+
+-- The open surface is one Prop: the support law
+#print axioms Gtz.not_isTie_isPrimitive_of_supportLaw
+#print axioms Gtz.hingeHoldsAtSize_six_three_of_supportLaw
+#print axioms Gtz.gtzWeighted_six_three_of_supportLaw
+#print axioms Gtz.secondInvariantNonnegSixThree_of_pairMinorNonneg
+#print axioms Gtz.dominates_of_isTie_of_secondInvariant_nonneg_of_gapDet_nonneg
+#print axioms Gtz.supportLawSixThree_of_secondInvariantNonneg_of_coMinorNonneg
+#print axioms Gtz.gtzWeighted_six_three_of_secondInvariantNonneg_of_coMinorNonneg
+#print axioms Gtz.gapDet_nonpos_of_isTie_of_secondInvariant_nonneg
