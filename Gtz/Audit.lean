@@ -45823,6 +45823,7 @@ and the primitive tie package. -/
 -- The pair-normal selector, from Parseval alone
 #print axioms Gtz.exists_reading_ge_of_pair_normal
 #print axioms Gtz.exists_leverage_ge_of_pair_normal
+#print axioms Gtz.sum_weight_mul_reading_mul_normal_eq_zero
 
 -- The pair budget decides the covering
 #print axioms Gtz.exists_dominating_completion_of_pairBudget_nonneg

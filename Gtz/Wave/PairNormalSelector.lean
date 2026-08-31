@@ -115,4 +115,35 @@ theorem exists_leverage_ge_of_pair_normal {m : ℕ} (hm : 2 < m)
     nlinarith [sq_nonneg (D.atom outside ⬝ᵥ normal)]
   nlinarith [hbound, hcauchy, hnormPos, hmassPos]
 
+/-! ## The cross block of Parseval at a pair plane -/
+
+/-- **THE CROSS BLOCK VANISHES.**  Test Parseval against a plane direction and
+the plane normal.  The two atoms of the pair read the normal as zero, so the
+outside atoms alone carry the pairing, and that pairing is the inner product of
+the two probes, which vanishes.
+
+In words: over the atoms outside a pair, the heights above the pair plane and
+the in-plane parts are uncorrelated in the weighted sense. -/
+theorem sum_weight_mul_reading_mul_normal_eq_zero {m : ℕ} (D : WeightedDesign m 3)
+    {left right : Fin m} (hne : left ≠ right) {probe : Fin 3 → ℝ}
+    (hperp : probe ⬝ᵥ bracketNormal (D.atom left) (D.atom right) = 0) :
+    ∑ label ∈ ({left, right} : Finset (Fin m))ᶜ,
+      D.weight label * (D.atom label ⬝ᵥ probe)
+        * (D.atom label ⬝ᵥ bracketNormal (D.atom left) (D.atom right)) = 0 := by
+  classical
+  set normal := bracketNormal (D.atom left) (D.atom right) with hnormal
+  have hleftRead : D.atom left ⬝ᵥ normal = 0 := by
+    rw [dotProduct_comm, hnormal]; exact bracketNormal_dotProduct_left _ _
+  have hrightRead : D.atom right ⬝ᵥ normal = 0 := by
+    rw [dotProduct_comm, hnormal]; exact bracketNormal_dotProduct_right _ _
+  have hparseval := sum_weight_mul_reading_mul_reading D probe normal
+  have hpairSum : ∑ label ∈ ({left, right} : Finset (Fin m)),
+      D.weight label * (D.atom label ⬝ᵥ probe) * (D.atom label ⬝ᵥ normal) = 0 := by
+    rw [Finset.sum_pair hne, hleftRead, hrightRead]
+    ring
+  have hsplit := Finset.sum_add_sum_compl ({left, right} : Finset (Fin m))
+    (fun label => D.weight label * (D.atom label ⬝ᵥ probe) * (D.atom label ⬝ᵥ normal))
+  rw [hpairSum, zero_add, hparseval, hperp] at hsplit
+  exact hsplit
+
 end Gtz
