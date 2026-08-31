@@ -1425,6 +1425,7 @@ import Gtz.Wave.FiveThreeNullSpanSemantic
 import Gtz.Wave.FiveThreeCorrectedMergeTransversality
 import Gtz.Wave.FiveThreeSharpTieSection
 import Gtz.Wave.FiveThreeSharpTieBaseIdentification
+import Gtz.Wave.FiveThreeTieSectionRecentering
 import Gtz.Planar.SilentVertexRigidity
 import Gtz.Planar.SilentAtomRigidity
 import Gtz.Wave.InvariantBudgets
@@ -45612,6 +45613,8 @@ and the primitive tie package. -/
 #print axioms Gtz.FiveThreeOrientedCheckerboardData.exists_sharpSectionSign
 #print axioms Gtz.FiveThreeOrientedCheckerboardData.exists_primalSectionSign
 #print axioms Gtz.FiveThreeOrientedCheckerboardData.exists_gauged_eq_primalTieSection
+#print axioms Gtz.Tendsto.signedRelabelMatrix
+#print axioms Gtz.FiveThreeOrientedCheckerboardData.exists_sameWeightTie_recenter
 
 -- One-point equality rigidity on the planar product conic
 #print axioms Gtz.silent_heavy_nonposDefect_is_cluster
