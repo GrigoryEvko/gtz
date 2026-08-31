@@ -1423,6 +1423,8 @@ import Gtz.Wave.FiveThreeTargetZeroNullSpan
 import Gtz.Wave.FiveThreeTargetOneNullSpan
 import Gtz.Wave.FiveThreeNullSpanSemantic
 import Gtz.Wave.FiveThreeCorrectedMergeTransversality
+import Gtz.Wave.FiveThreeSharpTieSection
+import Gtz.Wave.FiveThreeSharpTieBaseIdentification
 import Gtz.Planar.SilentVertexRigidity
 import Gtz.Planar.SilentAtomRigidity
 import Gtz.Wave.InvariantBudgets
@@ -45573,6 +45575,43 @@ and the primitive tie package. -/
 #print axioms Gtz.normalizedDifference_eq_zero_of_primitiveTie_correctedMerge
 #print axioms Gtz.exists_subseq_normalizedSplitRatio_tendsto_zero_of_simpleMergeBoundary
 #print axioms Gtz.survivingCollision_or_subseq_normalizedSplitRatio_tendsto_zero
+#print axioms Gtz.Tendsto.matrix_inv_of_det_ne_zero
+#print axioms Gtz.Tendsto.classTotalWeight
+#print axioms Gtz.Tendsto.tieDefect
+#print axioms Gtz.dotProduct_simplexTieAtom
+#print axioms Gtz.projectionOfDesign_splitClassDesign_apply
+#print axioms Gtz.fiveThreeSharpClass_surjective
+#print axioms Gtz.classTotalWeight_fiveThreeSharpClass
+#print axioms Gtz.fiveThreeSharpTieSection_weight
+#print axioms Gtz.fiveThreeSharpTieSection_isTie
+#print axioms Gtz.projectionOfDesign_fiveThreeSharpTieSection_apply
+#print axioms Gtz.tendsto_projectionOfDesign_fiveThreeSharpTieSection
+#print axioms Gtz.fiveThreePrimalTieSection_weight
+#print axioms Gtz.fiveThreePrimalTieSection_isTie
+#print axioms Gtz.projectionOfDesign_fiveThreePrimalTieSection
+#print axioms Gtz.projectionOfDesign_fiveThreePrimalTieSection_eq
+#print axioms Gtz.projectionOfDesign_fiveThreePrimalTieSection_eq_negConjInv
+#print axioms Gtz.tendsto_projectionOfDesign_fiveThreePrimalTieSection
+#print axioms Gtz.exists_sign_signedRelabel_projection_eq_of_isTie_threeTwo
+#print axioms Gtz.signedRelabelMatrix_one
+#print axioms Gtz.signedRelabelMatrix_add
+#print axioms Gtz.signedRelabelMatrix_sub
+#print axioms Gtz.signedRelabelMatrix_neg
+#print axioms Gtz.signedRelabelMatrix_diagonal
+#print axioms Gtz.signedRelabelMatrix_inv
+#print axioms Gtz.projectionOfDesign_eq_negConjInv_naimarkSharpDesign
+#print axioms Gtz.projectionOfDesign_signFlip_relabelDesign
+#print axioms Gtz.FiveThreeOrientedCheckerboardData.compressedSharpDesign_weight
+#print axioms Gtz.FiveThreeOrientedCheckerboardData.compressedSharpDesign_atom
+#print axioms Gtz.FiveThreeOrientedCheckerboardData.subsetSum_compressedSharpDesign
+#print axioms Gtz.FiveThreeOrientedCheckerboardData.compressedSharpDesign_isTie
+#print axioms Gtz.FiveThreeOrientedCheckerboardData.canonicalSharpWeight_pos
+#print axioms Gtz.FiveThreeOrientedCheckerboardData.canonicalSharpWeight_sum
+#print axioms Gtz.FiveThreeOrientedCheckerboardData.classTotalWeight_canonicalSharpWeight
+#print axioms Gtz.FiveThreeOrientedCheckerboardData.exists_compressedSharpClassSign
+#print axioms Gtz.FiveThreeOrientedCheckerboardData.exists_sharpSectionSign
+#print axioms Gtz.FiveThreeOrientedCheckerboardData.exists_primalSectionSign
+#print axioms Gtz.FiveThreeOrientedCheckerboardData.exists_gauged_eq_primalTieSection
 
 -- One-point equality rigidity on the planar product conic
 #print axioms Gtz.silent_heavy_nonposDefect_is_cluster
