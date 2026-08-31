@@ -1438,6 +1438,7 @@ import Gtz.Wave.FiveThreeTieSectionActiveGaps
 import Gtz.Wave.FiveThreeTieSectionOriginalRecentering
 import Gtz.Wave.FiveThreeSimpleMergeBoundaryExclusion
 import Gtz.Wave.FiveThreeDoubleMergeRecursion
+import Gtz.Wave.CorankOneTieSameWeightRigidity
 import Gtz.Planar.SilentVertexRigidity
 import Gtz.Planar.SilentAtomRigidity
 import Gtz.Wave.InvariantBudgets
@@ -45682,6 +45683,8 @@ and the primitive tie package. -/
 #print axioms Gtz.false_of_simpleMergeBoundary_primitiveTie_sequence
 #print axioms Gtz.exists_survivingCollision_of_equalPairBoundary_primitiveTie_sequence
 #print axioms Gtz.exists_doubleMerged_fourThreeTie_of_equalPairBoundary_sequence
+#print axioms Gtz.exists_sign_signedRelabel_projection_eq_of_isTie_corankOne
+#print axioms Gtz.exists_sign_projection_eq_of_isTie_fourThree_sameWeight
 
 -- One-point equality rigidity on the planar product conic
 #print axioms Gtz.silent_heavy_nonposDefect_is_cluster
