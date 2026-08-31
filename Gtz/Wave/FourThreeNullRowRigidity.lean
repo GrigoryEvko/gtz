@@ -150,4 +150,50 @@ theorem eq_zero_of_fourThreeNullRow_readings_nonpos
   · exact hv2
   · exact hv3
 
+/-- Three rows through one split target already kill a range vector: the
+weighted row identity recovers the omitted fourth reading. -/
+theorem eq_zero_of_fourThreeNullRow_three_readings
+    (weight coVector vector : Fin 4 → ℝ)
+    (hpos : ∀ label, 0 < weight label)
+    (hsum : ∑ label, weight label = 1)
+    (hsq : ∀ label, 3*coVector label^2 = 1-weight label)
+    (horth : coVector ⬝ᵥ vector = 0)
+    (target : Fin 4)
+    (hread : ∀ excluded, excluded ≠ target →
+      vector ⬝ᵥ fourThreeNullRow coVector excluded = 0) :
+    vector = 0 := by
+  have hrowSum := sum_weight_smul_fourThreeNullRow
+    weight coVector hpos hsum hsq
+  have hbalance : ∑ excluded,
+      weight excluded
+        * (vector ⬝ᵥ fourThreeNullRow coVector excluded) = 0 := by
+    calc
+      _ = vector ⬝ᵥ (∑ excluded,
+          weight excluded • fourThreeNullRow coVector excluded) := by
+            rw [dotProduct_sum]
+            apply Finset.sum_congr rfl
+            intro excluded _
+            rw [dotProduct_smul]
+            simp only [smul_eq_mul]
+      _ = vector ⬝ᵥ coVector := by rw [hrowSum]
+      _ = 0 := by rw [dotProduct_comm, horth]
+  have hsingle : ∑ excluded,
+      weight excluded
+        * (vector ⬝ᵥ fourThreeNullRow coVector excluded)
+      = weight target
+          * (vector ⬝ᵥ fourThreeNullRow coVector target) := by
+    rw [Finset.sum_eq_single target]
+    · intro excluded _ hne
+      rw [hread excluded hne, mul_zero]
+    · simp
+  rw [hsingle] at hbalance
+  have htarget : vector ⬝ᵥ fourThreeNullRow coVector target = 0 :=
+    (mul_eq_zero.mp hbalance).resolve_left (hpos target).ne'
+  apply eq_zero_of_fourThreeNullRow_readings_nonpos
+    weight coVector vector hpos hsum hsq horth
+  intro excluded
+  by_cases h : excluded = target
+  · rw [h, htarget]
+  · rw [hread excluded h]
+
 end Gtz
