@@ -276,6 +276,108 @@ theorem tendsto_projectionBlockGap_pairSecant
     (selected.orderEmbOfFin hcard left))
       (selected.orderEmbOfFin hcard right)
 
+/-- **THE PHYSICAL GAP-DETERMINANT DIFFERENCE ALONG A RECENTERED SECANT.**
+
+For same-weight paths, the moving baseline cancels exactly.  The coefficient
+is the usual block second invariant divided by the positive base weight
+product, times the zero-weight tangent slope. -/
+theorem tendsto_gapDet_sub_gapDet_div_scale_of_recentered
+    {size : ℕ} (base : WeightedDesign size 3)
+    (first second : ℕ → WeightedDesign size 3)
+    (selected : Finset (Fin size)) (hcard : selected.card = 3)
+    (tightRow : Fin size → ℝ)
+    (htight : IsChartTightDirection (projectionOfDesign base)
+      base.weight 0 selected tightRow)
+    (hfirstProjection : Tendsto (fun n => projectionOfDesign (first n))
+      atTop (nhds (projectionOfDesign base)))
+    (hsecondProjection : Tendsto (fun n => projectionOfDesign (second n))
+      atTop (nhds (projectionOfDesign base)))
+    (hsecondWeight : Tendsto (fun n => (second n).weight)
+      atTop (nhds base.weight))
+    (hsameWeight : ∀ n, (first n).weight = (second n).weight)
+    {scale : ℕ → ℝ} (hscalePos : ∀ n, 0 < scale n)
+    (hscale : Tendsto scale atTop (nhds 0))
+    {direction : Matrix (Fin size) (Fin size) ℝ}
+    (hsecant : Tendsto
+      (fun n => projectorPairSecant
+        (projectionOfDesign (first n)) (projectionOfDesign (second n))
+        (scale n)) atTop (nhds direction)) :
+    Tendsto (fun n =>
+        ((subsetSum (first n) selected-1).det
+          -(subsetSum (second n) selected-1).det) / scale n)
+      atTop (nhds
+        ((secondInvariantOfThree (projectionBlockGap base selected hcard)
+            * chartTangentSlope tightRow direction 0)
+          / (∏ label ∈ selected, base.weight label))) := by
+  let baseBlock := projectionBlockGap base selected hcard
+  let secondBlock : ℕ → Matrix (Fin 3) (Fin 3) ℝ := fun n =>
+    projectionBlockGap (second n) selected hcard
+  let firstBlock : ℕ → Matrix (Fin 3) (Fin 3) ℝ := fun n =>
+    projectionBlockGap (first n) selected hcard
+  let blockDirection := direction.submatrix
+    (selected.orderEmbOfFin hcard) (selected.orderEmbOfFin hcard)
+  have hbaseBlock : Tendsto secondBlock atTop (nhds baseBlock) := by
+    simpa only [secondBlock, baseBlock] using
+      tendsto_projectionBlockGap_of_projection_weight
+        base second selected hcard hsecondProjection hsecondWeight
+  have hblockDirection : Tendsto
+      (fun n => matrixSecant (secondBlock n) firstBlock scale n)
+      atTop (nhds blockDirection) := by
+    simpa only [secondBlock, firstBlock, blockDirection] using
+      tendsto_projectionBlockGap_pairSecant first second selected hcard
+        hsameWeight scale hsecant
+  have hincrement := tendsto_det_increment_div_scale
+    secondBlock hbaseBlock
+    (fun n => matrixSecant (secondBlock n) firstBlock scale n)
+    hblockDirection hscalePos hscale
+  have hfirstEq (n : ℕ) : secondBlock n
+      + scale n • matrixSecant (secondBlock n) firstBlock scale n
+      = firstBlock n := by
+    rw [matrixSecant, smul_smul,
+      mul_inv_cancel₀ (hscalePos n).ne', one_smul]
+    abel
+  have hblockLimit : Tendsto
+      (fun n => ((firstBlock n).det-(secondBlock n).det)/scale n)
+      atTop (nhds (Matrix.trace (baseBlock.adjugate*blockDirection))) := by
+    exact hincrement.congr' (Filter.Eventually.of_forall fun n => by
+      rw [hfirstEq n])
+  have hdirectionSymm : directionᵀ = direction :=
+    (isChartTangent_zeroWeight_of_designProjectionPairSecants
+      base first second hfirstProjection hsecondProjection scale hsecant).isSymmetric
+  have hblockDirectionEq : blockDirection
+      = projectionBlockGapDirection selected hcard direction 0 := by
+    ext left right
+    simp [blockDirection, projectionBlockGapDirection,
+      chartStationaryGap]
+  have hcoefficient : Matrix.trace (baseBlock.adjugate*blockDirection)
+      = secondInvariantOfThree baseBlock
+          * chartTangentSlope tightRow direction 0 := by
+    dsimp only [baseBlock]
+    rw [hblockDirectionEq]
+    exact trace_adjugate_projectionBlockGapDirection_eq
+      base selected hcard tightRow htight direction 0 hdirectionSymm
+  rw [hcoefficient] at hblockLimit
+  have hweights : Tendsto
+      (fun n => ∏ label ∈ selected, (second n).weight label)
+      atTop (nhds (∏ label ∈ selected, base.weight label)) :=
+    tendsto_finset_prod selected fun label _ => hsecondWeight.apply_nhds label
+  have hbaseProductPos : 0 < ∏ label ∈ selected, base.weight label :=
+    Finset.prod_pos fun label _ => base.weight_pos label
+  have hquotient := hblockLimit.div hweights hbaseProductPos.ne'
+  refine hquotient.congr' (Filter.Eventually.of_forall fun n => ?_)
+  dsimp only [firstBlock, secondBlock]
+  change (((projectionBlockGap (first n) selected hcard).det
+        -(projectionBlockGap (second n) selected hcard).det) / scale n)
+      / (∏ label ∈ selected, (second n).weight label)
+    = ((subsetSum (first n) selected-1).det
+        -(subsetSum (second n) selected-1).det) / scale n
+  rw [det_projectionBlockGap_eq_weightProduct_mul_gapDet,
+    det_projectionBlockGap_eq_weightProduct_mul_gapDet,
+    hsameWeight n]
+  field_simp [Finset.prod_ne_zero_iff.mpr
+    (fun label _ => (second n).weight_pos label |>.ne'),
+    (hscalePos n).ne']
+
 /-- **A NONPOSITIVE DETERMINANT AGAINST A MOVING SAME-WEIGHT SINGULAR
 BASELINE HAS NONPOSITIVE RECENTERED SLOPE.** -/
 theorem chartTangentSlope_nonpos_of_recentered_blockDet
