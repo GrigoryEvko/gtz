@@ -45788,6 +45788,7 @@ and the primitive tie package. -/
 -- The Sylvester reduction of the circuit complement to one determinant
 #print axioms Gtz.sum_weight_mul_reading_mul_reading
 #print axioms Gtz.dotProduct_eq_single_weighted_reading
+#print axioms Gtz.subsetSum_sub_one_eq
 #print axioms Gtz.gap_form_triple_pair
 #print axioms Gtz.normalRows_det
 #print axioms Gtz.normalRows_congruence_entry

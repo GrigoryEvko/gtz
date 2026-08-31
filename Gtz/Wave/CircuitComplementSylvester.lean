@@ -56,6 +56,21 @@ theorem dotProduct_eq_single_weighted_reading {m k : ℕ} (D : WeightedDesign m 
   refine Finset.sum_eq_single single (fun c _ hc => ?_) (fun h => absurd (Finset.mem_univ single) h)
   rcases hvanish c hc with h | h <;> rw [h] <;> ring
 
+/-- **THE GAP IS A DIFFERENCE OF TWO WEIGHTED ATOM SUMS.**  Parseval rewrites
+the gap of any subset without a chart: the members enter with the complementary
+weight `1 - t`, and the outside atoms enter negatively with their own weight. -/
+theorem subsetSum_sub_one_eq {m k : ℕ} (D : WeightedDesign m k) (C : Finset (Fin m)) :
+    subsetSum D C - 1
+      = (∑ c ∈ C, (1 - D.weight c) • atomMatrix (D.atom c))
+        - ∑ c ∈ Cᶜ, D.weight c • atomMatrix (D.atom c) := by
+  have hsplit := Finset.sum_add_sum_compl C (fun c => D.weight c • atomMatrix (D.atom c))
+  have hin : ∑ c ∈ C, (1 - D.weight c) • atomMatrix (D.atom c)
+      = (∑ c ∈ C, atomMatrix (D.atom c)) - ∑ c ∈ C, D.weight c • atomMatrix (D.atom c) := by
+    rw [← Finset.sum_sub_distrib]
+    exact Finset.sum_congr rfl fun c _ => by rw [sub_smul, one_smul]
+  rw [subsetSum, ← D.isParseval, ← hsplit, hin]
+  abel
+
 /-! ## 2. The bilinear gap form of a triple -/
 
 /-- The gap form of a three-label subset, read at two probes. -/
