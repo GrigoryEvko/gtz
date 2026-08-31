@@ -8118,3 +8118,6 @@ import Gtz.Wave.PairBudgetCovering
 -- The pair family is one spectral inequality on the unweighted frame operator.
 -- It forces a leverage total of at least (15 + 3 sqrt 5) / 2 at a primitive tie.
 import Gtz.Wave.LeverageSpectralFloor
+-- The pair family caps every leverage of a primitive tie by the leverage total
+-- less five: the first ceiling of the campaign.
+import Gtz.Wave.LeverageCeiling
