@@ -45433,6 +45433,8 @@ and the primitive tie package. -/
 #print axioms Gtz.mergeScaleSq_one
 #print axioms Gtz.arbitraryMergedAtom_eq_mergedParallelDesign_atom_of_atoms_eq
 #print axioms Gtz.arbitraryMergedWeight_eq_mergedParallelDesign_weight
+#print axioms Gtz.exists_survivingParallelPair_of_mergedParallelDesign
+#print axioms Gtz.isPrimitiveDesign_mergedParallelDesign_of_noSurvivingParallel
 #print axioms Gtz.exists_boundaryTie_of_correctedMergedDesign_tendsto
 
 -- One-point equality rigidity on the planar product conic

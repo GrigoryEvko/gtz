@@ -65,6 +65,67 @@ theorem arbitraryMergedWeight_eq_mergedParallelDesign_weight
       = (mergedParallelDesign D keptLabel dropLabel 1 keptIndex
           hkeptIndex hparallel).weight index := rfl
 
+/-- Every parallel pair created downstairs comes from a parallel pair between
+two labels that survived upstairs.  Thus merging cannot create a new line
+collision. -/
+theorem exists_survivingParallelPair_of_mergedParallelDesign
+    {size rank : ℕ} (D : WeightedDesign (size+1) rank)
+    {keptLabel dropLabel : Fin (size+1)} {ratio : ℝ}
+    (keptIndex : Fin size)
+    (hkeptIndex : dropLabel.succAbove keptIndex = keptLabel)
+    (hparallel : D.atom dropLabel = ratio • D.atom keptLabel)
+    (hmerged : HasParallelPair
+      (mergedParallelDesign D keptLabel dropLabel ratio
+        keptIndex hkeptIndex hparallel)) :
+    ∃ leftLabel rightLabel : Fin (size+1), ∃ liftedRatio : ℝ,
+      leftLabel ≠ rightLabel
+        ∧ leftLabel ≠ dropLabel ∧ rightLabel ≠ dropLabel
+        ∧ D.atom rightLabel = liftedRatio • D.atom leftLabel := by
+  obtain ⟨leftIndex, rightIndex, mergedRatio, hindexDistinct, hpair⟩ := hmerged
+  let leftLabel := dropLabel.succAbove leftIndex
+  let rightLabel := dropLabel.succAbove rightIndex
+  obtain ⟨leftScale, hleftScale, hleft⟩ :=
+    mergedParallelDesign_atom_eq_posSmul D keptLabel dropLabel ratio
+      keptIndex hkeptIndex hparallel leftIndex
+  obtain ⟨rightScale, hrightScale, hright⟩ :=
+    mergedParallelDesign_atom_eq_posSmul D keptLabel dropLabel ratio
+      keptIndex hkeptIndex hparallel rightIndex
+  have hlabelDistinct : leftLabel ≠ rightLabel :=
+    Fin.succAbove_right_injective.ne hindexDistinct
+  have hlift : D.atom rightLabel
+      = (mergedRatio * leftScale / rightScale) • D.atom leftLabel := by
+    rw [hleft, hright] at hpair
+    funext coordinate
+    have hcoordinate := congrFun hpair coordinate
+    simp only [Pi.smul_apply, smul_eq_mul] at hcoordinate ⊢
+    field_simp [hleftScale.ne', hrightScale.ne']
+    nlinarith
+  exact ⟨leftLabel, rightLabel, mergedRatio * leftScale / rightScale,
+    hlabelDistinct, Fin.succAbove_ne dropLabel leftIndex,
+    Fin.succAbove_ne dropLabel rightIndex, hlift⟩
+
+/-- **NO SECOND SURVIVING COLLISION MAKES THE MERGED DESIGN PRIMITIVE.** -/
+theorem isPrimitiveDesign_mergedParallelDesign_of_noSurvivingParallel
+    {size rank : ℕ} (D : WeightedDesign (size+1) rank)
+    {keptLabel dropLabel : Fin (size+1)} {ratio : ℝ}
+    (keptIndex : Fin size)
+    (hkeptIndex : dropLabel.succAbove keptIndex = keptLabel)
+    (hparallel : D.atom dropLabel = ratio • D.atom keptLabel)
+    (hnoSurviving : ∀ leftLabel rightLabel : Fin (size+1), ∀ liftedRatio : ℝ,
+      leftLabel ≠ rightLabel → leftLabel ≠ dropLabel → rightLabel ≠ dropLabel →
+        D.atom rightLabel ≠ liftedRatio • D.atom leftLabel) :
+    IsPrimitiveDesign
+      (mergedParallelDesign D keptLabel dropLabel ratio
+        keptIndex hkeptIndex hparallel) := by
+  rw [isPrimitiveDesign_iff_not_hasParallelPair]
+  intro hmerged
+  obtain ⟨leftLabel, rightLabel, liftedRatio, hdistinct,
+      hleft, hright, hpair⟩ :=
+    exists_survivingParallelPair_of_mergedParallelDesign
+      D keptIndex hkeptIndex hparallel hmerged
+  exact hnoSurviving leftLabel rightLabel liftedRatio
+    hdistinct hleft hright hpair
+
 /-- **CORRECTED PRIMITIVE-TIE MERGES CONVERGE TO A GENUINE FIVE-THREE TIE.** -/
 theorem exists_boundaryTie_of_correctedMergedDesign_tendsto
     (D : ℕ → WeightedDesign 6 3)
