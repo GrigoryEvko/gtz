@@ -45649,6 +45649,11 @@ and the primitive tie package. -/
 #print axioms Gtz.isChartTangent_zeroWeight_of_projectorPairSecants
 #print axioms Gtz.isChartTangent_zeroWeight_of_designProjectionPairSecants
 #print axioms Gtz.FiveThreeOrientedCheckerboardData.recenteredDirection_eq_zero_of_allSlope_nonpos
+#print axioms Gtz.tendsto_projectionBlockGap_of_projection_weight
+#print axioms Gtz.projectionBlockGap_sub_eq_projection_submatrix_of_weight_eq
+#print axioms Gtz.tendsto_projectionBlockGap_pairSecant
+#print axioms Gtz.chartTangentSlope_nonpos_of_recentered_blockDet
+#print axioms Gtz.FiveThreeOrientedCheckerboardData.recenteredDirection_eq_zero_of_activeGapDets
 
 -- One-point equality rigidity on the planar product conic
 #print axioms Gtz.silent_heavy_nonposDefect_is_cluster
