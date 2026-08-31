@@ -1578,6 +1578,7 @@ import Gtz.Wave.CircuitComplementSylvester
 import Gtz.Wave.NullExchangeFloor
 import Gtz.Wave.WeightedNormalFloor
 import Gtz.Wave.PairCoveringReduction
+import Gtz.Wave.PairNormalSelector
 import Gtz.Wave.EtwoRealnessGauge
 import Gtz.Wave.PairComplementBudget
 import Gtz.Wave.FourAtomRigidity
@@ -45817,3 +45818,7 @@ and the primitive tie package. -/
 #print axioms Gtz.pairMinorNonnegSixThree_of_covering
 #print axioms Gtz.three_pairGapMinor_nonneg
 #print axioms Gtz.twelve_pairGapMinor_nonneg_of_kFourIncidence
+
+-- The pair-normal selector, from Parseval alone
+#print axioms Gtz.exists_reading_ge_of_pair_normal
+#print axioms Gtz.exists_leverage_ge_of_pair_normal

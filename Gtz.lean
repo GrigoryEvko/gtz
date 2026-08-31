@@ -8109,3 +8109,6 @@ import Gtz.Wave.WeightedNormalFloor
 -- The pair family as a covering question: every pair inside a weak dominator is
 -- admissible, so the family follows from covering the pairs by dominators.
 import Gtz.Wave.PairCoveringReduction
+-- From Parseval alone, some atom outside every pair outreads the pair's plane
+-- normal, with the complementary mass of the pair as the factor.
+import Gtz.Wave.PairNormalSelector
