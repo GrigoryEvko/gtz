@@ -1939,6 +1939,7 @@ import Gtz.Wave.PolarPlanarTiePattern
 import Gtz.Wave.PolarPlanarCrossFlat
 import Gtz.Wave.PolarStrictBranchTilt
 import Gtz.Wave.PolarTiltMatching
+import Gtz.Wave.RankTwoTransversalParseval
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -45943,3 +45944,10 @@ and the primitive tie package. -/
 #print axioms Gtz.crossPair_matching_heavy
 #print axioms Gtz.crossPair_matching_heavyThird
 #print axioms Gtz.tieBranch_pole_threshold
+
+-- A transversal of a rank-two tie reproduces Parseval
+#print axioms Gtz.sq_dotProduct_eq_of_pairBracket_eq_zero_of_isTie
+#print axioms Gtz.transversal_parseval_of_isTie_rankTwo
+#print axioms Gtz.transversal_cover_of_isTie_rankTwo
+#print axioms Gtz.transversal_planar_parseval_of_polarPlanarDesignAt_isTie
+#print axioms Gtz.transversal_planar_cover_of_polarPlanarDesignAt_isTie

@@ -8154,3 +8154,6 @@ import Gtz.Wave.PolarStrictBranchTilt
 -- The tilt budget as a fractional matching law: the weak tilt law, the
 -- dominating pair mass, and the (4,3) threshold at a tie-branch pole.
 import Gtz.Wave.PolarTiltMatching
+-- A transversal of a rank-two tie reproduces Parseval with the class weights,
+-- and the transversal at a tie-branch pole covers the plane of the pole.
+import Gtz.Wave.RankTwoTransversalParseval
