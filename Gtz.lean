@@ -8099,6 +8099,9 @@ import Gtz.Wave.FourThreeRecenteredDetSlope
 -- the exact limiting inequality: positive-scaled chart slope plus the two
 -- physical adjugate split traces is nonpositive.
 import Gtz.Wave.FourThreeNestedTraceInequality
+-- The four true/false nested copy choices rewrite to the four asymmetric
+-- physical-trace corners and close the abstract two-split limit at once.
+import Gtz.Wave.FourThreeFourChoiceTraceKill
 -- Local planar equality rigidity: silence against a tight cluster triangle
 -- plus nonpositive product-conic defect forces an existing cluster atom.
 import Gtz.Planar.SilentVertexRigidity
