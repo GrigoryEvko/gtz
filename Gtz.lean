@@ -8109,6 +8109,9 @@ import Gtz.Wave.ActualDoubleMergePerturbations
 -- The literal later whitener tends to the identity and both actual merge
 -- perturbations have the exact four-choice first-order limits.
 import Gtz.Wave.ActualDoubleMergePerturbationLimits
+-- The abstract four-choice contradiction instantiated with the two literal
+-- corrected merges and their inherited primitive-tie determinant signs.
+import Gtz.Wave.ActualDoubleMergeFourChoiceKill
 -- Local planar equality rigidity: silence against a tight cluster triangle
 -- plus nonpositive product-conic defect forces an existing cluster atom.
 import Gtz.Planar.SilentVertexRigidity

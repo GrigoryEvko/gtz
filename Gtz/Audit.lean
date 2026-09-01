@@ -1465,6 +1465,7 @@ import Gtz.Wave.FourThreeNestedTraceInequality
 import Gtz.Wave.FourThreeFourChoiceTraceKill
 import Gtz.Wave.ActualDoubleMergePerturbations
 import Gtz.Wave.ActualDoubleMergePerturbationLimits
+import Gtz.Wave.ActualDoubleMergeFourChoiceKill
 import Gtz.Planar.SilentVertexRigidity
 import Gtz.Planar.SilentAtomRigidity
 import Gtz.Wave.InvariantBudgets
@@ -45804,6 +45805,7 @@ and the primitive tie package. -/
 #print axioms Gtz.eventually_actualDoubleMerge_package_det_nonpos
 #print axioms Gtz.mergeChoiceLabel_mem_lift_iff
 #print axioms Gtz.actualDoubleMerge_perturbation_limits
+#print axioms Gtz.false_of_actualDoubleMerge_fourChoice_limit
 
 -- One-point equality rigidity on the planar product conic
 #print axioms Gtz.silent_heavy_nonposDefect_is_cluster
