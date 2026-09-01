@@ -45908,7 +45908,7 @@ and the primitive tie package. -/
 
 -- The tie branch at a pole
 #print axioms Gtz.frameMatrix_transpose_mul_self
-#print axioms Gtz.sq_tripleBracket_eq_sq_normalReading_mul_sq_frameDet
+#print axioms Gtz.sq_tripleBracket_eq_sq_normalReading_mul_sq_planeFrameDet
 #print axioms Gtz.pairBracket_polarPlanarDesignAt
 #print axioms Gtz.mem_parallelClass_polarPlanarDesignAt_iff
 #print axioms Gtz.polarPlanarDesignAt_isTie_structure
