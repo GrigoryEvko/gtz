@@ -12,10 +12,11 @@ pair gives an explicit tie-free region of the family:
 * the spike pair, when `bp² < 1` and `bq² < 1`;
 * the ghost pair, when `ap² < 1` and `an² < 1`.
 
-At the singular point `wq² = 1` and `wn² = 2/3`: the heavy-pair region has
+At the singular point `wq² = 2/3` and `wn² = 1`: the heavy-pair region has
 the singular point on its boundary, where the heavy pair is dominated with
-equality along the `q` axis.  Through the `q` axis Parseval equation, the
-heavy-pair condition `wq² < 1` reads `bq² > 1 + ta / tb`.
+equality along the `n` axis.  Through the axis Parseval equations, the
+heavy-pair conditions `wq² < 1` and `wn² < 1` read `bq² > 1 + ta / tb` and
+`an² > 1 + tb / ta`.  The second one is the boundary at the singular point.
 -/
 import Gtz.Wave.DominatedPair
 import Gtz.Wave.SymmetricCollapseFamily
@@ -130,7 +131,7 @@ theorem strictlyDominatedPair_ghost (hp : d.ap ^ 2 < 1) (hn : d.an ^ 2 < 1) :
   · exact mul_pos (mul_pos two_pos hta) (by linarith)
 
 /-- **NO TIE WITH SHORT HEAVY ATOMS.**  The region `wq² < 1`, `wn² < 1` of the
-family is tie-free.  The singular point (`wq² = 1`, `wn² = 2/3`) sits on its
+family is tie-free.  The singular point (`wq² = 2/3`, `wn² = 1`) sits on its
 boundary. -/
 theorem not_isTie_of_heavy_short (hq : d.wq ^ 2 < 1) (hn : d.wn ^ 2 < 1) :
     ¬ IsTie d.design :=
