@@ -8095,6 +8095,10 @@ import Gtz.Wave.FourThreeNestedTraceKill
 -- and same-weight recentering turns its physical determinant derivative into
 -- that scale times the explicit four-three chart tangent slope.
 import Gtz.Wave.FourThreeRecenteredDetSlope
+-- Eventual nonpositivity of one complete nested physical package passes to
+-- the exact limiting inequality: positive-scaled chart slope plus the two
+-- physical adjugate split traces is nonpositive.
+import Gtz.Wave.FourThreeNestedTraceInequality
 -- Local planar equality rigidity: silence against a tight cluster triangle
 -- plus nonpositive product-conic defect forces an existing cluster atom.
 import Gtz.Planar.SilentVertexRigidity
