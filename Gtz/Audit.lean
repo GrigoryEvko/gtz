@@ -46044,3 +46044,13 @@ and the primitive tie package. -/
 #print axioms Gtz.SymmetricCollapseData.gapBFA_posDef_of_ray
 #print axioms Gtz.SymmetricCollapseData.gapBFW_posDef_of_ray
 #print axioms Gtz.SymmetricCollapseData.not_isTie_of_singularRay
+
+-- The kernel over-read: a dominated pair whose complement over-reads every
+-- probe on which the deficit vanishes gives a strict dominator, and the closed
+-- halves wn^2 <= 1 and wq^2 <= 1 of the Klein family are tie-free
+#print axioms Gtz.exists_posDef_of_dominatedPair_of_overread
+#print axioms Gtz.not_isTie_of_dominatedPair_of_overread
+#print axioms Gtz.SymmetricCollapseData.not_isTie_of_heavy_singular_n
+#print axioms Gtz.SymmetricCollapseData.not_isTie_of_heavy_singular_q
+#print axioms Gtz.SymmetricCollapseData.not_isTie_of_wn_sq_le_one
+#print axioms Gtz.SymmetricCollapseData.not_isTie_of_wq_sq_le_one

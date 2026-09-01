@@ -270,4 +270,73 @@ theorem gtzWeighted_six_three_of_overweighted
     obtain ⟨T, hT, -, hdomT⟩ := exists_dominates_of_dominatedPair D hef hdom
     exact ⟨T, hT, hdomT⟩
 
+/-! ## 7. A singularly dominated pair whose complement over-reads the kernel -/
+
+/-- The scaled form of the gap of a triple is the scaled-gap form plus the
+deficit form. -/
+theorem smul_gap_form_eq (D : WeightedDesign 6 3) (T : Finset (Fin 6)) (e f : Fin 6)
+    (w : Fin 3 → ℝ) :
+    (1 - D.weight e - D.weight f) * (w ⬝ᵥ ((subsetSum D T - 1) *ᵥ w))
+      = w ⬝ᵥ (((1 - D.weight e - D.weight f) • subsetSum D T
+          - (1 - D.weight e • atomMatrix (D.atom e) - D.weight f • atomMatrix (D.atom f))) *ᵥ w)
+        + w ⬝ᵥ (pairDeficit D e f *ᵥ w) := by
+  rw [← dotProduct_add, ← Matrix.add_mulVec, ← smul_gap_eq_scaledGap_add_pairDeficit,
+    Matrix.smul_mulVec, dotProduct_smul, smul_eq_mul]
+
+/-- **THE KERNEL OVER-READ GIVES A STRICT DOMINATOR.**  If the pair `{e, f}` is
+dominated and every triple of its complement over-reads every nonzero probe on
+which the pair deficit form vanishes, then the four-set selector of the
+complement dominates strictly. -/
+theorem exists_posDef_of_dominatedPair_of_overread (D : WeightedDesign 6 3) {e f : Fin 6}
+    (hef : e ≠ f) (hdom : DominatedPair D e f)
+    (hread : ∀ T : Finset (Fin 6), T.card = 3 → T ⊆ ({e, f} : Finset (Fin 6))ᶜ →
+      ∀ w : Fin 3 → ℝ, w ≠ 0 → w ⬝ᵥ (pairDeficit D e f *ᵥ w) = 0 →
+        w ⬝ᵥ w < ∑ x ∈ T, (D.atom x ⬝ᵥ w) ^ 2) :
+    ∃ T : Finset (Fin 6), T.card = 3 ∧ T ⊆ ({e, f} : Finset (Fin 6))ᶜ ∧
+      (subsetSum D T - 1).PosDef := by
+  classical
+  have hcard : (({e, f} : Finset (Fin 6))ᶜ).card = 4 := by
+    rw [Finset.card_compl, Finset.card_pair hef]
+    rfl
+  obtain ⟨a, b, c, d, hab, hac, had, hbc, hbd, hcd, hcompl⟩ := Finset.card_eq_four.mp hcard
+  have hspan := not_fourCoplanar_of_dominatedPair D hab hac had hbc hbd hcd hef hcompl hdom
+  obtain ⟨T, hT, hsub, hpsd⟩ :=
+    exists_pairComplement_scaledGap_posSemidef D hab hac had hbc hbd hcd hef hcompl hspan
+  have hsub' : T ⊆ ({e, f} : Finset (Fin 6))ᶜ := by
+    rw [hcompl]
+    exact hsub
+  refine ⟨T, hT, hsub', ?_⟩
+  have hτ := one_sub_pair_weight_pos D hef
+  refine Matrix.posDef_iff_dotProduct_mulVec.mpr ⟨?_, fun w hw => ?_⟩
+  · exact isHermitian_of_transpose_eq (by
+      rw [Matrix.transpose_sub, subsetSum_transpose, Matrix.transpose_one])
+  · rw [star_trivial]
+    have hscaled := (Matrix.posSemidef_iff_dotProduct_mulVec.mp hpsd).2 w
+    rw [star_trivial] at hscaled
+    have hdef := (Matrix.posSemidef_iff_dotProduct_mulVec.mp hdom).2 w
+    rw [star_trivial] at hdef
+    have hpos : 0 < w ⬝ᵥ (((1 - D.weight e - D.weight f) • subsetSum D T
+        - (1 - D.weight e • atomMatrix (D.atom e) - D.weight f • atomMatrix (D.atom f))) *ᵥ w)
+        + w ⬝ᵥ (pairDeficit D e f *ᵥ w) := by
+      rcases lt_or_eq_of_le hdef with hlt | heq
+      · linarith
+      · have hover := hread T hT hsub' w hw heq.symm
+        have hform := pairDeficit_form D e f w
+        rw [← heq] at hform
+        rw [pairScaledGap_form, ← heq]
+        have hscale := mul_lt_mul_of_pos_left hover hτ
+        linarith
+    rw [← smul_gap_form_eq] at hpos
+    exact (mul_pos_iff_of_pos_left hτ).mp hpos
+
+/-- **NO TIE WITH A DOMINATED PAIR WHOSE COMPLEMENT OVER-READS THE KERNEL.** -/
+theorem not_isTie_of_dominatedPair_of_overread (D : WeightedDesign 6 3) {e f : Fin 6}
+    (hef : e ≠ f) (hdom : DominatedPair D e f)
+    (hread : ∀ T : Finset (Fin 6), T.card = 3 → T ⊆ ({e, f} : Finset (Fin 6))ᶜ →
+      ∀ w : Fin 3 → ℝ, w ≠ 0 → w ⬝ᵥ (pairDeficit D e f *ᵥ w) = 0 →
+        w ⬝ᵥ w < ∑ x ∈ T, (D.atom x ⬝ᵥ w) ^ 2) : ¬ IsTie D := by
+  intro htie
+  obtain ⟨T, hT, -, hpd⟩ := exists_posDef_of_dominatedPair_of_overread D hef hdom hread
+  exact htie.2 T hT hpd
+
 end Gtz

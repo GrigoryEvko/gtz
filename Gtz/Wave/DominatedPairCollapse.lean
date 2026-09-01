@@ -190,6 +190,194 @@ theorem not_isTie_of_long_spike_and_ghost (hq : 1 + d.ta / d.tb < d.bq ^ 2)
     (hn : 1 + d.tb / d.ta < d.an ^ 2) : ¬ IsTie d.design :=
   d.not_isTie_of_heavy_short (d.wq_sq_lt_one_iff.mpr hq) (d.wn_sq_lt_one_iff.mpr hn)
 
+/-! ## 4a. The singular surfaces `wn² = 1` and `wq² = 1` are tie-free
+
+On `wn² = 1` with `wq² < 1`, the heavy pair is dominated and its deficit form
+vanishes exactly along the `n` axis.  Every triple of the complement
+`{b, f, a, e}` contains a ghost, and a ghost reads `n` at `an² = 1 + tb / ta > 1`.
+So the four-set selector of the complement dominates strictly.  The mirror
+statement holds on `wq² = 1` with `wn² < 1` through the spikes. -/
+
+/-- A symmetric `3 x 3` matrix whose form is a nonnegative combination of the three
+squared coordinates is positive semidefinite. -/
+theorem posSemidef_of_form_eq_weighted_sq {M : Matrix (Fin 3) (Fin 3) ℝ} (hsym : Mᵀ = M)
+    {c0 c1 c2 : ℝ} (h0 : 0 ≤ c0) (h1 : 0 ≤ c1) (h2 : 0 ≤ c2)
+    (hform : ∀ w : Fin 3 → ℝ,
+      w ⬝ᵥ (M *ᵥ w) = c0 * w 0 ^ 2 + c1 * w 1 ^ 2 + c2 * w 2 ^ 2) :
+    M.PosSemidef := by
+  refine Matrix.posSemidef_iff_dotProduct_mulVec.mpr
+    ⟨isHermitian_of_transpose_eq hsym, fun w => ?_⟩
+  rw [star_trivial, hform]
+  have e0 := mul_nonneg h0 (sq_nonneg (w 0))
+  have e1 := mul_nonneg h1 (sq_nonneg (w 1))
+  have e2 := mul_nonneg h2 (sq_nonneg (w 2))
+  linarith
+
+/-- Every triple of `{2, 3, 4, 5}` contains a ghost (`4` or `5`). -/
+theorem ghost_mem_of_triple {T : Finset (Fin 6)} (hT : T.card = 3)
+    (hsub : T ⊆ ({0, 1} : Finset (Fin 6))ᶜ) : (4 : Fin 6) ∈ T ∨ (5 : Fin 6) ∈ T := by
+  by_contra h
+  push Not at h
+  have hsub2 : T ⊆ ({2, 3} : Finset (Fin 6)) := by
+    intro x hx
+    have hx' := hsub hx
+    simp only [Finset.mem_compl, Finset.mem_insert, Finset.mem_singleton, not_or] at hx'
+    simp only [Finset.mem_insert, Finset.mem_singleton]
+    fin_cases x <;> simp_all
+  have := Finset.card_le_card hsub2
+  rw [hT, Finset.card_pair (by decide)] at this
+  omega
+
+/-- Every triple of `{2, 3, 4, 5}` contains a spike (`2` or `3`). -/
+theorem spike_mem_of_triple {T : Finset (Fin 6)} (hT : T.card = 3)
+    (hsub : T ⊆ ({0, 1} : Finset (Fin 6))ᶜ) : (2 : Fin 6) ∈ T ∨ (3 : Fin 6) ∈ T := by
+  by_contra h
+  push Not at h
+  have hsub2 : T ⊆ ({4, 5} : Finset (Fin 6)) := by
+    intro x hx
+    have hx' := hsub hx
+    simp only [Finset.mem_compl, Finset.mem_insert, Finset.mem_singleton, not_or] at hx'
+    simp only [Finset.mem_insert, Finset.mem_singleton]
+    fin_cases x <;> simp_all
+  have := Finset.card_le_card hsub2
+  rw [hT, Finset.card_pair (by decide)] at this
+  omega
+
+theorem heavyPair_dominated_of_le (hq : d.wq ^ 2 ≤ 1) (hn : d.wn ^ 2 ≤ 1) :
+    DominatedPair d.design 0 1 := by
+  have htw : 0 < d.tw := d.tw_pos
+  refine posSemidef_of_form_eq_weighted_sq (pairDeficit_transpose _ _ _) ?_ ?_ ?_
+    (heavyPairDeficit_form d)
+  · positivity
+  · exact mul_nonneg (mul_nonneg (by norm_num) htw.le) (by linarith)
+  · exact mul_nonneg (mul_nonneg (by norm_num) htw.le) (by linarith)
+
+/-- A ghost reads the `n` axis above one when `wn² = 1`: `an² = 1 + tb / ta`. -/
+theorem one_lt_an_sq_of_wn (hn : d.wn ^ 2 = 1) : 1 < d.an ^ 2 := by
+  have hta := d.ta_pos
+  have htb := d.tb_pos
+  have hN := d.parseval_n
+  rw [hn] at hN
+  by_contra h
+  push Not at h
+  have := mul_le_mul_of_nonneg_left h hta.le
+  nlinarith
+
+/-- A spike reads the `q` axis above one when `wq² = 1`: `bq² = 1 + ta / tb`. -/
+theorem one_lt_bq_sq_of_wq (hq : d.wq ^ 2 = 1) : 1 < d.bq ^ 2 := by
+  have hta := d.ta_pos
+  have htb := d.tb_pos
+  have hQ := d.parseval_q
+  rw [hq] at hQ
+  by_contra h
+  push Not at h
+  have := mul_le_mul_of_nonneg_left h htb.le
+  nlinarith
+
+/-- **NO TIE ON THE SURFACE `wn² = 1`** (with `wq² < 1`). -/
+theorem not_isTie_of_heavy_singular_n (hq : d.wq ^ 2 < 1) (hn : d.wn ^ 2 = 1) :
+    ¬ IsTie d.design := by
+  have htw : 0 < d.tw := d.tw_pos
+  have han := d.one_lt_an_sq_of_wn hn
+  refine not_isTie_of_dominatedPair_of_overread d.design (by decide)
+    (d.heavyPair_dominated_of_le hq.le hn.le) ?_
+  intro T hT hsub w hw hform
+  rw [heavyPairDeficit_form, hn] at hform
+  have hc1 : 0 < 2 * d.tw * (1 - d.wq ^ 2) := mul_pos (by positivity) (by linarith)
+  have e0 : 0 ≤ 2 * d.tw * w 0 ^ 2 := by positivity
+  have e1 : 0 ≤ 2 * d.tw * (1 - d.wq ^ 2) * w 1 ^ 2 := mul_nonneg hc1.le (sq_nonneg _)
+  have h0 : w 0 = 0 := by
+    have : 2 * d.tw * w 0 ^ 2 = 0 := by linarith
+    rcases mul_eq_zero.mp this with h | h
+    · linarith
+    · exact pow_eq_zero_iff (by norm_num) |>.mp h
+  have h1 : w 1 = 0 := by
+    have : 2 * d.tw * (1 - d.wq ^ 2) * w 1 ^ 2 = 0 := by linarith
+    rcases mul_eq_zero.mp this with h | h
+    · linarith
+    · exact pow_eq_zero_iff (by norm_num) |>.mp h
+  have h2 : w 2 ≠ 0 := by
+    intro h2
+    exact hw (by
+      ext i
+      fin_cases i <;> simp [h0, h1, h2])
+  have hw2 : 0 < w 2 ^ 2 := lt_of_le_of_ne (sq_nonneg _) (Ne.symm (pow_ne_zero 2 h2))
+  have hnorm : w ⬝ᵥ w = w 2 ^ 2 := by
+    simp [dotProduct, Fin.sum_univ_three, h0, h1]
+    ring
+  have hghost : ∀ c : Fin 6, c = 4 ∨ c = 5 → (d.design.atom c ⬝ᵥ w) ^ 2 = d.an ^ 2 * w 2 ^ 2 := by
+    intro c hc
+    rcases hc with rfl | rfl <;>
+      simp [design, atom, dotProduct, Fin.sum_univ_three, h0, h1] <;> ring
+  rcases ghost_mem_of_triple hT hsub with hmem | hmem
+  · have hle := Finset.single_le_sum (fun x _ => sq_nonneg (d.design.atom x ⬝ᵥ w)) hmem
+    rw [hghost 4 (Or.inl rfl)] at hle
+    rw [hnorm]
+    nlinarith
+  · have hle := Finset.single_le_sum (fun x _ => sq_nonneg (d.design.atom x ⬝ᵥ w)) hmem
+    rw [hghost 5 (Or.inr rfl)] at hle
+    rw [hnorm]
+    nlinarith
+
+/-- **NO TIE ON THE SURFACE `wq² = 1`** (with `wn² < 1`). -/
+theorem not_isTie_of_heavy_singular_q (hq : d.wq ^ 2 = 1) (hn : d.wn ^ 2 < 1) :
+    ¬ IsTie d.design := by
+  have htw : 0 < d.tw := d.tw_pos
+  have hbq := d.one_lt_bq_sq_of_wq hq
+  refine not_isTie_of_dominatedPair_of_overread d.design (by decide)
+    (d.heavyPair_dominated_of_le hq.le hn.le) ?_
+  intro T hT hsub w hw hform
+  rw [heavyPairDeficit_form, hq] at hform
+  have hc2 : 0 < 2 * d.tw * (1 - d.wn ^ 2) := mul_pos (by positivity) (by linarith)
+  have e0 : 0 ≤ 2 * d.tw * w 0 ^ 2 := by positivity
+  have e2 : 0 ≤ 2 * d.tw * (1 - d.wn ^ 2) * w 2 ^ 2 := mul_nonneg hc2.le (sq_nonneg _)
+  have h0 : w 0 = 0 := by
+    have : 2 * d.tw * w 0 ^ 2 = 0 := by linarith
+    rcases mul_eq_zero.mp this with h | h
+    · linarith
+    · exact pow_eq_zero_iff (by norm_num) |>.mp h
+  have h2 : w 2 = 0 := by
+    have : 2 * d.tw * (1 - d.wn ^ 2) * w 2 ^ 2 = 0 := by linarith
+    rcases mul_eq_zero.mp this with h | h
+    · linarith
+    · exact pow_eq_zero_iff (by norm_num) |>.mp h
+  have h1 : w 1 ≠ 0 := by
+    intro h1
+    exact hw (by
+      ext i
+      fin_cases i <;> simp [h0, h1, h2])
+  have hw1 : 0 < w 1 ^ 2 := lt_of_le_of_ne (sq_nonneg _) (Ne.symm (pow_ne_zero 2 h1))
+  have hnorm : w ⬝ᵥ w = w 1 ^ 2 := by
+    simp [dotProduct, Fin.sum_univ_three, h0, h2]
+    ring
+  have hspike : ∀ c : Fin 6, c = 2 ∨ c = 3 → (d.design.atom c ⬝ᵥ w) ^ 2 = d.bq ^ 2 * w 1 ^ 2 := by
+    intro c hc
+    rcases hc with rfl | rfl <;>
+      simp [design, atom, dotProduct, Fin.sum_univ_three, h0, h2] <;> ring
+  rcases spike_mem_of_triple hT hsub with hmem | hmem
+  · have hle := Finset.single_le_sum (fun x _ => sq_nonneg (d.design.atom x ⬝ᵥ w)) hmem
+    rw [hspike 2 (Or.inl rfl)] at hle
+    rw [hnorm]
+    nlinarith
+  · have hle := Finset.single_le_sum (fun x _ => sq_nonneg (d.design.atom x ⬝ᵥ w)) hmem
+    rw [hspike 3 (Or.inr rfl)] at hle
+    rw [hnorm]
+    nlinarith
+
+/-- **THE CLOSED HALF `wn² ≤ 1` IS TIE-FREE** (with `wq² < 1`). -/
+theorem not_isTie_of_wn_sq_le_one (hq : d.wq ^ 2 < 1) (hn : d.wn ^ 2 ≤ 1) :
+    ¬ IsTie d.design := by
+  rcases lt_or_eq_of_le hn with h | h
+  · exact d.not_isTie_of_heavy_short hq h
+  · exact d.not_isTie_of_heavy_singular_n hq h
+
+/-- **THE CLOSED HALF `wq² ≤ 1` IS TIE-FREE** (with `wn² < 1`). -/
+theorem not_isTie_of_wq_sq_le_one (hq : d.wq ^ 2 ≤ 1) (hn : d.wn ^ 2 < 1) :
+    ¬ IsTie d.design := by
+  rcases lt_or_eq_of_le hq with h | h
+  · exact d.not_isTie_of_heavy_short h hn
+  · exact d.not_isTie_of_heavy_singular_q h hn
+
 /-! ## 5. The singular ray is tie-free
 
 On the ray `wq² = 2/3`, `ap² = 2` through the singular point, with `X = wn² − 1`:
