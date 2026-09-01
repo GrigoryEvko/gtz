@@ -8133,3 +8133,6 @@ import Gtz.Wave.WeightedProjectionCovering
 -- The polar cover at the exact margin t/(1 - t), with no share parameter. At a
 -- tie every exact cover carries the full tilt budget and holds a light atom.
 import Gtz.Wave.ExactPolarCover
+-- The weight total one is critical in the projection chart: every tie refutes
+-- the chart statement at every total above one.
+import Gtz.Wave.ProjectionCoveringTotalFence
