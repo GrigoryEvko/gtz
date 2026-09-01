@@ -1954,6 +1954,7 @@ import Gtz.Wave.PolarSylvester
 import Gtz.Wave.TieBranchDeterminantSigns
 import Gtz.Wave.FourSetSelector
 import Gtz.Wave.DominatedPair
+import Gtz.Wave.DominatedPairCollapse
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -46032,3 +46033,11 @@ and the primitive tie package. -/
 #print axioms Gtz.not_isTie_of_strictlyDominatedPair
 #print axioms Gtz.exists_pair_overread_probe_of_isTie
 #print axioms Gtz.gtzWeighted_six_three_of_overweighted
+
+-- The mirror pairs of the Klein-symmetric family: three explicit tie-free
+-- regions, the heavy-pair region in spike and ghost coordinates
+#print axioms Gtz.posDef_of_form_eq_weighted_sq
+#print axioms Gtz.SymmetricCollapseData.not_isTie_of_heavy_short
+#print axioms Gtz.SymmetricCollapseData.not_isTie_of_spike_short
+#print axioms Gtz.SymmetricCollapseData.not_isTie_of_ghost_short
+#print axioms Gtz.SymmetricCollapseData.not_isTie_of_long_spike_and_ghost

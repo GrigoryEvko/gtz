@@ -8207,3 +8207,7 @@ import Gtz.Wave.FourSetSelector
 -- complement, no tie has a strictly dominated pair, and the cell reduces to
 -- the overweighted designs.
 import Gtz.Wave.DominatedPair
+-- The three mirror pairs of the Klein-symmetric family are strictly dominated
+-- on explicit coordinate regions; the heavy-pair region touches the singular
+-- point.
+import Gtz.Wave.DominatedPairCollapse
