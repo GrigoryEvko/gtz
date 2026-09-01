@@ -8079,6 +8079,10 @@ import Gtz.Wave.FourThreeRecenteredTwoSplitAsymmetricKill
 -- normalized limit; conjugation by the later whitener preserves the earlier
 -- limit, so the two nested split profiles add at first order.
 import Gtz.Wave.MergeChoicePerturbationLimit
+-- If a spike share tends to one half, finite pigeonhole selects one fixed
+-- second atom whose weight tends to zero along a strict subsequence; this is
+-- the sequence interface for the two-light/double-merge recursion.
+import Gtz.Wave.SpikeFaceSecondLightExtraction
 -- Local planar equality rigidity: silence against a tight cluster triangle
 -- plus nonpositive product-conic defect forces an existing cluster atom.
 import Gtz.Planar.SilentVertexRigidity
