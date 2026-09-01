@@ -8200,3 +8200,6 @@ import Gtz.Wave.PolarSylvester
 -- Every independent triple through a tie-branch pole has nonpositive gap
 -- determinant, and so does every independent triple in the K_4 pattern.
 import Gtz.Wave.TieBranchDeterminantSigns
+-- The four-set law: the triple of the largest selector value dominates the
+-- scaled Parseval block of its four-set, and the over-read floor at a tie.
+import Gtz.Wave.FourSetSelector

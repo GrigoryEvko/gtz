@@ -1952,6 +1952,7 @@ import Gtz.Wave.PolarTiltMatching
 import Gtz.Wave.RankTwoTransversalParseval
 import Gtz.Wave.PolarSylvester
 import Gtz.Wave.TieBranchDeterminantSigns
+import Gtz.Wave.FourSetSelector
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -46000,3 +46001,13 @@ and the primitive tie package. -/
 -- Determinant signs through a tie-branch pole
 #print axioms Gtz.gapDet_nonpos_of_tieBranch_pole_of_bracket_ne_zero
 #print axioms Gtz.gapDet_nonpos_of_allTieBranch
+
+-- The four-set selector law and its consumers
+#print axioms Gtz.fourSet_scaledGap_posSemidef_of_average_le
+#print axioms Gtz.fourSet_scaledGap_posDef_of_average_lt
+#print axioms Gtz.fourSet_scaledGap_posSemidef_of_max
+#print axioms Gtz.exists_fourSet_scaledGap_posSemidef
+#print axioms Gtz.exists_pairComplement_scaledGap_posSemidef
+#print axioms Gtz.exists_overread_probe_of_isTie
+#print axioms Gtz.exists_overread_probe_of_isPrimitiveDesign_of_isTie
+#print axioms Gtz.selectorValue_eq_of_isTie_fourThree
