@@ -46041,3 +46041,6 @@ and the primitive tie package. -/
 #print axioms Gtz.SymmetricCollapseData.not_isTie_of_spike_short
 #print axioms Gtz.SymmetricCollapseData.not_isTie_of_ghost_short
 #print axioms Gtz.SymmetricCollapseData.not_isTie_of_long_spike_and_ghost
+#print axioms Gtz.SymmetricCollapseData.gapBFA_posDef_of_ray
+#print axioms Gtz.SymmetricCollapseData.gapBFW_posDef_of_ray
+#print axioms Gtz.SymmetricCollapseData.not_isTie_of_singularRay

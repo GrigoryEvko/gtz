@@ -190,6 +190,99 @@ theorem not_isTie_of_long_spike_and_ghost (hq : 1 + d.ta / d.tb < d.bq ^ 2)
     (hn : 1 + d.tb / d.ta < d.an ^ 2) : ¬ IsTie d.design :=
   d.not_isTie_of_heavy_short (d.wq_sq_lt_one_iff.mpr hq) (d.wn_sq_lt_one_iff.mpr hn)
 
+/-! ## 5. The singular ray is tie-free
+
+On the ray `wq² = 2/3`, `ap² = 2` through the singular point, with `X = wn² − 1`:
+the heavy pair is strictly dominated for `X < 0`, the orbit `{b, f, a}` is strict
+for `(1 − 2ta − 2tb)(1 − 4ta − tb) X < 2tb (1 − 6ta − tb)`, and the orbit
+`{w, b, f}` is strict for `(1 + 4ta + tb) X > 2tb`.  The two orbit regions
+overlap for `ta, tb ≤ 1/10`, by the polynomial margin
+`4ta + 3tb − 32ta² − 20 ta tb − 3tb² > 0`.  The three regions cover the ray. -/
+
+/-- The orbit `{b, f, a}` is strict on the ray when `(1 + 4ta + tb)(wn² − 1) ≤ 2tb`. -/
+theorem gapBFA_posDef_of_ray (hq : d.wq ^ 2 = 2 / 3) (hp : d.ap ^ 2 = 2)
+    (hta : d.ta ≤ 1 / 10) (htb : d.tb ≤ 1 / 10)
+    (hX : (d.wn ^ 2 - 1) * (1 + 4 * d.ta + d.tb) ≤ 2 * d.tb) : d.gapBFA.PosDef := by
+  have hta0 := d.ta_pos
+  have htb0 := d.tb_pos
+  have hP := d.parseval_p
+  have hQ := d.parseval_q
+  have hN := d.parseval_n
+  rw [hp] at hP
+  rw [hq] at hQ
+  rw [gapBFA_posDef_iff, hp]
+  refine ⟨?_, ?_, ?_⟩
+  · nlinarith [sq_nonneg d.bp]
+  · by_contra h
+    push Not at h
+    have := mul_le_mul_of_nonneg_left h htb0.le
+    nlinarith
+  · have hK : 0 ≤ (1 - 2 * d.ta - 2 * d.tb) * (1 - 4 * d.ta - d.tb) :=
+      mul_nonneg (by linarith) (by linarith)
+    have h1 := mul_le_mul_of_nonneg_left hX hK
+    have hpoly : 0 < 2 * d.tb * (4 * d.ta + 3 * d.tb - 32 * d.ta ^ 2 - 20 * d.ta * d.tb
+        - 3 * d.tb ^ 2) := by
+      apply mul_pos (by linarith)
+      nlinarith [mul_pos hta0 (by linarith : (0 : ℝ) < 1 - 8 * d.ta),
+        mul_pos htb0 (by linarith : (0 : ℝ) < 3 - 20 * d.ta - 3 * d.tb)]
+    have hR : 0 < (1 + 4 * d.ta + d.tb) * (2 * d.tb * (1 - 6 * d.ta - d.tb)
+        - (1 - 2 * d.ta - 2 * d.tb) * (1 - 4 * d.ta - d.tb) * (d.wn ^ 2 - 1)) := by
+      nlinarith [h1, hpoly]
+    have hRHS : 0 < 2 * d.tb * (1 - 6 * d.ta - d.tb)
+        - (1 - 2 * d.ta - 2 * d.tb) * (1 - 4 * d.ta - d.tb) * (d.wn ^ 2 - 1) :=
+      (mul_pos_iff_of_pos_left (by linarith)).mp hR
+    have hid : 2 * d.ta * d.tb * ((2 * d.bp ^ 2 + 2 - 1) * (d.an ^ 2 - 1) - 2 * d.an ^ 2)
+        = 2 * d.tb * (1 - 6 * d.ta - d.tb)
+          - (1 - 2 * d.ta - 2 * d.tb) * (1 - 4 * d.ta - d.tb) * (d.wn ^ 2 - 1) := by
+      linear_combination (2 * d.ta * (d.an ^ 2 - 1)) * hP + (1 - 4 * d.ta - d.tb) * hN
+    have hpos : 0 < 2 * d.ta * d.tb := by positivity
+    rw [← hid] at hRHS
+    exact (mul_pos_iff_of_pos_left hpos).mp hRHS
+
+/-- The orbit `{w, b, f}` is strict on the ray when `(1 + 4ta + tb)(wn² − 1) > 2tb`. -/
+theorem gapBFW_posDef_of_ray (hq : d.wq ^ 2 = 2 / 3) (hp : d.ap ^ 2 = 2)
+    (hta : d.ta ≤ 1 / 10) (htb : d.tb ≤ 1 / 10)
+    (hX : 2 * d.tb < (d.wn ^ 2 - 1) * (1 + 4 * d.ta + d.tb)) : d.gapBFW.PosDef := by
+  have hta0 := d.ta_pos
+  have htb0 := d.tb_pos
+  have hP := d.parseval_p
+  have hQ := d.parseval_q
+  rw [hp] at hP
+  rw [hq] at hQ
+  rw [gapBFW_posDef_iff, hq]
+  have hbq : 1 < 2 * d.bq ^ 2 := by
+    by_contra h
+    push Not at h
+    have := mul_le_mul_of_nonneg_left h htb0.le
+    nlinarith
+  refine ⟨?_, ?_, ?_⟩
+  · by_contra h
+    push Not at h
+    have := mul_le_mul_of_nonneg_left h htb0.le
+    nlinarith
+  · linarith
+  · have hid : 3 * d.tb * ((2 * d.bq ^ 2 + 2 / 3 - 1) * (d.wn ^ 2 - 1) - 2 / 3 * d.wn ^ 2)
+        = (1 + 4 * d.ta + d.tb) * (d.wn ^ 2 - 1) - 2 * d.tb := by
+      linear_combination (3 * (d.wn ^ 2 - 1)) * hQ
+    have hpos : 0 < 3 * d.tb := by positivity
+    have hR : 0 < (1 + 4 * d.ta + d.tb) * (d.wn ^ 2 - 1) - 2 * d.tb := by linarith
+    rw [← hid] at hR
+    exact (mul_pos_iff_of_pos_left hpos).mp hR
+
+/-- **THE SINGULAR RAY IS TIE-FREE.**  On the ray `wq² = 2/3`, `ap² = 2` with
+`ta, tb ≤ 1/10`, no member of the family is a tie: below `wn² = 1` the heavy
+pair is strictly dominated, and above it one of the orbits `{b, f, a}` and
+`{w, b, f}` is strict. -/
+theorem not_isTie_of_singularRay (hq : d.wq ^ 2 = 2 / 3) (hp : d.ap ^ 2 = 2)
+    (hta : d.ta ≤ 1 / 10) (htb : d.tb ≤ 1 / 10) : ¬ IsTie d.design := by
+  by_cases hn : d.wn ^ 2 < 1
+  · exact d.not_isTie_of_heavy_short (by rw [hq]; norm_num) hn
+  · refine d.not_isTie_of_orbitStrict ?_
+    by_cases hX : (d.wn ^ 2 - 1) * (1 + 4 * d.ta + d.tb) ≤ 2 * d.tb
+    · exact Or.inr (Or.inr (Or.inr (Or.inl (d.gapBFA_posDef_of_ray hq hp hta htb hX))))
+    · push Not at hX
+      exact Or.inr (Or.inr (Or.inl (d.gapBFW_posDef_of_ray hq hp hta htb hX)))
+
 end SymmetricCollapseData
 
 end Gtz
