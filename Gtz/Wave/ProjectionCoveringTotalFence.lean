@@ -148,4 +148,74 @@ theorem not_weightedProjectionCoveringAtTotal_of_one_lt {total : ℝ} (htotal : 
     ¬ WeightedProjectionCoveringAtTotal total :=
   not_weightedProjectionCoveringAtTotal_of_isTie uniformTieDesign uniformTieDesign_isTie htotal
 
+/-! ## 4. The threshold is exactly one -/
+
+/-- **THE CHART IS MONOTONE IN THE TOTAL.**  A covering at total one gives a
+covering at every positive total at most one: scale the weights up to total
+one, take the block, and the scaled diagonal dominates the original one. -/
+theorem weightedProjectionCoveringAtTotal_of_le_one (hone : WeightedProjectionCoveringSixThree)
+    {total : ℝ} (hpos : 0 < total) (hle : total ≤ 1) :
+    WeightedProjectionCoveringAtTotal total := by
+  intro projection weight hsymm hidem htrace hweight hsum
+  obtain ⟨pick, hinj, hblock⟩ := hone projection (fun c => weight c / total) hsymm hidem htrace
+    (fun c => div_pos (hweight c) hpos)
+    (by rw [← Finset.sum_div, hsum, div_self hpos.ne'])
+  refine ⟨pick, hinj, ?_⟩
+  have hgap : Matrix.diagonal (fun index => weight (pick index) / total)
+      - Matrix.diagonal (fun index => weight (pick index))
+      = Matrix.diagonal (fun index => weight (pick index) / total - weight (pick index)) := by
+    rw [Matrix.diagonal_sub]
+  have hdiagPsd : (Matrix.diagonal (fun index => weight (pick index) / total
+      - weight (pick index))).PosSemidef := by
+    refine Matrix.posSemidef_diagonal_iff.mpr fun index => ?_
+    have hw := hweight (pick index)
+    rw [sub_nonneg, le_div_iff₀ hpos]
+    nlinarith
+  have hsplit : projection.submatrix pick pick
+        - Matrix.diagonal (fun index => weight (pick index))
+      = (projection.submatrix pick pick
+          - Matrix.diagonal (fun index => weight (pick index) / total))
+        + Matrix.diagonal (fun index => weight (pick index) / total - weight (pick index)) := by
+    rw [← hgap]
+    abel
+  rw [hsplit]
+  exact hblock.add hdiagPsd
+
+/-- **THE LOEWNER RELAXATION AT A TOTAL.**  The relaxation of
+`Gtz.LoewnerBlockCoveringSixThree` with the weight total a parameter. -/
+def LoewnerBlockCoveringAtTotal (total : ℝ) : Prop :=
+  ∀ (form : Matrix (Fin 6) (Fin 6) ℝ) (weight : Fin 6 → ℝ),
+    form.PosSemidef → ((1 : Matrix (Fin 6) (Fin 6) ℝ) - form).PosSemidef →
+    Matrix.trace form = 3 →
+    (∀ label : Fin 6, 0 < weight label) → (∑ label, weight label = total) →
+      ∃ rowPick : Fin 3 → Fin 6, Function.Injective rowPick ∧
+        (form.submatrix rowPick rowPick
+          - Matrix.diagonal (fun index => weight (rowPick index))).PosSemidef
+
+/-- The relaxation at a total contains the chart at that total. -/
+theorem weightedProjectionCoveringAtTotal_of_loewner {total : ℝ}
+    (hloewner : LoewnerBlockCoveringAtTotal total) : WeightedProjectionCoveringAtTotal total := by
+  intro projection weight hsymm hidem htrace hweight hsum
+  refine hloewner projection weight ?_ ?_ htrace hweight hsum
+  · have hsq : projectionᵀ * projection = projection := by rw [hsymm, hidem]
+    have := Matrix.posSemidef_conjTranspose_mul_self projection
+    rwa [Matrix.conjTranspose_eq_transpose_of_trivial, hsq] at this
+  · have hsq : ((1 : Matrix (Fin 6) (Fin 6) ℝ) - projection)
+        * ((1 : Matrix (Fin 6) (Fin 6) ℝ) - projection) = 1 - projection := by
+      rw [Matrix.sub_mul, Matrix.mul_sub, Matrix.mul_sub, Matrix.one_mul, Matrix.one_mul,
+        Matrix.mul_one, hidem]
+      abel
+    have hsy : ((1 : Matrix (Fin 6) (Fin 6) ℝ) - projection)ᵀ = 1 - projection := by
+      rw [Matrix.transpose_sub, Matrix.transpose_one, hsymm]
+    have := Matrix.posSemidef_conjTranspose_mul_self
+      ((1 : Matrix (Fin 6) (Fin 6) ℝ) - projection)
+    rwa [Matrix.conjTranspose_eq_transpose_of_trivial, hsy, hsq] at this
+
+/-- **THE RELAXATION FAILS AT EVERY TOTAL ABOVE ONE.**  The tie witness of the
+chart is a Loewner point, so the relaxation falls with the chart. -/
+theorem not_loewnerBlockCoveringAtTotal_of_one_lt {total : ℝ} (htotal : 1 < total) :
+    ¬ LoewnerBlockCoveringAtTotal total := fun hloewner =>
+  not_weightedProjectionCoveringAtTotal_of_one_lt htotal
+    (weightedProjectionCoveringAtTotal_of_loewner hloewner)
+
 end Gtz

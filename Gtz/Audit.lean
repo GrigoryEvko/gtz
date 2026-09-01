@@ -45890,3 +45890,6 @@ and the primitive tie package. -/
 #print axioms Gtz.subsetSum_sub_smul_one_posSemidef_of_projectionBlock
 #print axioms Gtz.not_weightedProjectionCoveringAtTotal_of_isTie
 #print axioms Gtz.not_weightedProjectionCoveringAtTotal_of_one_lt
+#print axioms Gtz.weightedProjectionCoveringAtTotal_of_le_one
+#print axioms Gtz.weightedProjectionCoveringAtTotal_of_loewner
+#print axioms Gtz.not_loewnerBlockCoveringAtTotal_of_one_lt
