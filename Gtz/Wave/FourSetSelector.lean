@@ -27,6 +27,7 @@ import Gtz.Ties.RankTwoTripleGapSplit
 import Gtz.Wave.PrimitiveTiePackage
 import Gtz.Wave.KOneWedgeCeiling
 import Gtz.Design.RigidityBridge
+import Gtz.Wave.SelfDualCocircuitExchange
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -1282,5 +1283,59 @@ theorem selectorValue_eq_iff_forall_not_posDef (D : WeightedDesign m 3) {a b c d
     · exact mul_left_cancel₀ hτpos.ne' (by linarith)
     · exact mul_left_cancel₀ hτpos.ne' (by linarith)
     · exact mul_left_cancel₀ hτpos.ne' (by linarith)
+
+/-! ## 10. The dual over-read floor: the co-atoms read the same pair -/
+
+/-- A sharp atom reads a probe as the co-atom, scaled, reads the whitened probe. -/
+theorem naimarkSharpAtom_dotProduct {k r : ℕ} {D : WeightedDesign m k} {N : NaimarkDual D r}
+    (F : SharpFrame N) (c : Fin m) (p : Fin r → ℝ) :
+    naimarkSharpAtom F c ⬝ᵥ p = sharpScale D c * (N.co c ⬝ᵥ (F.whiten *ᵥ p)) := by
+  rw [naimarkSharpAtom, Matrix.mulVec_transpose, ← Matrix.dotProduct_mulVec, smul_dotProduct,
+    smul_eq_mul]
+
+/-- The squared length of a probe is the sharp-target form of the whitened probe. -/
+theorem dotProduct_self_eq_sharpTarget_form {k r : ℕ} {D : WeightedDesign m k}
+    {N : NaimarkDual D r} (F : SharpFrame N) (p : Fin r → ℝ) :
+    p ⬝ᵥ p = (F.whiten *ᵥ p) ⬝ᵥ (naimarkSharpTarget N *ᵥ (F.whiten *ᵥ p)) := by
+  rw [Matrix.mulVec_mulVec, ← Matrix.vecMul_transpose, Matrix.dotProduct_mulVec,
+    Matrix.vecMul_vecMul, ← Matrix.mul_assoc, F.spec, Matrix.vecMul_one]
+
+/-- **THE DUAL OVER-READ FLOOR.**  At a primitive `(6,3)` tie, for every pair
+`{e, f}` there is a triple of the complement and a nonzero probe `q` of the
+co-design such that the triple reads at most the sharp-target form of `q`,
+while the pair reads at least the pair weight times that form.  This is the
+over-read floor of the sharp design, read through the co-atoms. -/
+theorem exists_dual_overread_probe_of_isPrimitiveDesign_of_isTie (D : WeightedDesign 6 3)
+    (hprim : IsPrimitiveDesign D) (htie : IsTie D) {N : NaimarkDual D 3} (F : SharpFrame N)
+    {e f : Fin 6} (hef : e ≠ f) :
+    ∃ T : Finset (Fin 6), T.card = 3 ∧ T ⊆ ({e, f} : Finset (Fin 6))ᶜ ∧
+      ∃ q : Fin 3 → ℝ, q ≠ 0 ∧
+        ∑ x ∈ T, D.weight x / (1 - D.weight x) * (N.co x ⬝ᵥ q) ^ 2
+            ≤ q ⬝ᵥ (naimarkSharpTarget N *ᵥ q) ∧
+        (D.weight e + D.weight f) * (q ⬝ᵥ (naimarkSharpTarget N *ᵥ q))
+          ≤ D.weight e * (D.weight e / (1 - D.weight e) * (N.co e ⬝ᵥ q) ^ 2)
+            + D.weight f * (D.weight f / (1 - D.weight f) * (N.co f ⬝ᵥ q) ^ 2) := by
+  have hsix : (2 : ℕ) ≤ 6 := by norm_num
+  have hEprim : IsPrimitiveDesign (naimarkSharpDesign F hsix) :=
+    isPrimitiveDesign_naimarkSharpDesign_of_isPrimitiveDesign_of_isTie D N F hsix hprim htie
+  have hEtie : IsTie (naimarkSharpDesign F hsix) :=
+    (isTie_naimarkSharpDesign_iff_selfDual D F hsix).mpr htie
+  obtain ⟨T, hcard, hsub, p, hp, hle, hfloor⟩ :=
+    exists_overread_probe_of_isPrimitiveDesign_of_isTie (naimarkSharpDesign F hsix) hEprim hEtie
+      hef
+  have hsq : ∀ c : Fin 6, ((naimarkSharpDesign F hsix).atom c ⬝ᵥ p) ^ 2
+      = D.weight c / (1 - D.weight c) * (N.co c ⬝ᵥ (F.whiten *ᵥ p)) ^ 2 := by
+    intro c
+    rw [naimarkSharpDesign_atom, naimarkSharpAtom_dotProduct, mul_pow, sharpScale,
+      Real.sq_sqrt (sharpScale_nonneg D hsix c)]
+  have hnorm := dotProduct_self_eq_sharpTarget_form F p
+  refine ⟨T, hcard, hsub, F.whiten *ᵥ p, ?_, ?_, ?_⟩
+  · intro h0
+    rw [h0, Matrix.mulVec_zero, dotProduct_zero] at hnorm
+    exact hp (eq_zero_of_dotProduct_self_eq_zero hnorm)
+  · rw [← hnorm, ← Finset.sum_congr rfl fun x _ => hsq x]
+    exact hle
+  · rw [← hnorm, ← hsq e, ← hsq f]
+    exact hfloor
 
 end Gtz

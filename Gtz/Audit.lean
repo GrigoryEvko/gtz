@@ -46017,3 +46017,6 @@ and the primitive tie package. -/
 #print axioms Gtz.fourSet_scaledGap_posSemidef_iff
 #print axioms Gtz.fourSet_scaledGap_posDef_iff
 #print axioms Gtz.selectorValue_eq_iff_forall_not_posDef
+#print axioms Gtz.naimarkSharpAtom_dotProduct
+#print axioms Gtz.dotProduct_self_eq_sharpTarget_form
+#print axioms Gtz.exists_dual_overread_probe_of_isPrimitiveDesign_of_isTie
