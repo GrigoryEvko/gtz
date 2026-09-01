@@ -8075,6 +8075,10 @@ import Gtz.Wave.NestedCorrectedMergeTieSign
 -- Four asymmetric weighted-copy inequalities kill the common four-three
 -- tangent and both split profiles; equal split weights are not required.
 import Gtz.Wave.FourThreeRecenteredTwoSplitAsymmetricKill
+-- Kept, dropped, and unsplit corrected-merge perturbations have one uniform
+-- normalized limit; conjugation by the later whitener preserves the earlier
+-- limit, so the two nested split profiles add at first order.
+import Gtz.Wave.MergeChoicePerturbationLimit
 -- Local planar equality rigidity: silence against a tight cluster triangle
 -- plus nonpositive product-conic defect forces an existing cluster atom.
 import Gtz.Planar.SilentVertexRigidity

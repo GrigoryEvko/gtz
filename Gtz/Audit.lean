@@ -1456,6 +1456,7 @@ import Gtz.Wave.NestedMergeTieSign
 import Gtz.Wave.NestedCorrectedMergeTransport
 import Gtz.Wave.NestedCorrectedMergeTieSign
 import Gtz.Wave.FourThreeRecenteredTwoSplitAsymmetricKill
+import Gtz.Wave.MergeChoicePerturbationLimit
 import Gtz.Planar.SilentVertexRigidity
 import Gtz.Planar.SilentAtomRigidity
 import Gtz.Wave.InvariantBudgets
@@ -45772,6 +45773,13 @@ and the primitive tie package. -/
 #print axioms Gtz.center_nonpos_of_asymmetric_four_corners
 #print axioms Gtz.eq_zero_of_asymmetric_four_corners_of_center_zero
 #print axioms Gtz.false_of_fourThree_recenteredTwoSplit_asymmetric_nonpos
+#print axioms Gtz.mergeChoiceSignedCoefficient_true
+#print axioms Gtz.mergeChoiceSignedCoefficient_false
+#print axioms Gtz.mergeChoiceCoefficients_pos
+#print axioms Gtz.mergeChoicePlus_add_minus_eq_one
+#print axioms Gtz.tendsto_inv_scale_smul_mergeChoicePerturbation
+#print axioms Gtz.tendsto_inv_scale_smul_congruent_perturbation
+#print axioms Gtz.tendsto_inv_scale_smul_add_congruent_perturbations
 
 -- One-point equality rigidity on the planar product conic
 #print axioms Gtz.silent_heavy_nonposDefect_is_cluster
