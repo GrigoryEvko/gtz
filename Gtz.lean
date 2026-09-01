@@ -8083,6 +8083,10 @@ import Gtz.Wave.MergeChoicePerturbationLimit
 -- second atom whose weight tends to zero along a strict subsequence; this is
 -- the sequence interface for the two-light/double-merge recursion.
 import Gtz.Wave.SpikeFaceSecondLightExtraction
+-- The moving final gap and both sequential corrected-merge perturbations have
+-- one determinant derivative; its two adjugate profile readings split
+-- additively in the limit.
+import Gtz.Wave.NestedCorrectedMergeSlopeLimit
 -- Local planar equality rigidity: silence against a tight cluster triangle
 -- plus nonpositive product-conic defect forces an existing cluster atom.
 import Gtz.Planar.SilentVertexRigidity

@@ -1458,6 +1458,7 @@ import Gtz.Wave.NestedCorrectedMergeTieSign
 import Gtz.Wave.FourThreeRecenteredTwoSplitAsymmetricKill
 import Gtz.Wave.MergeChoicePerturbationLimit
 import Gtz.Wave.SpikeFaceSecondLightExtraction
+import Gtz.Wave.NestedCorrectedMergeSlopeLimit
 import Gtz.Planar.SilentVertexRigidity
 import Gtz.Planar.SilentAtomRigidity
 import Gtz.Wave.InvariantBudgets
@@ -45783,6 +45784,9 @@ and the primitive tie package. -/
 #print axioms Gtz.tendsto_inv_scale_smul_add_congruent_perturbations
 #print axioms Gtz.frequently_exists_second_light_of_spikeShare_tendsto_half
 #print axioms Gtz.exists_fixed_second_light_subseq_of_spikeShare_tendsto_half
+#print axioms Gtz.trace_adjugate_mul_add
+#print axioms Gtz.tendsto_det_add_nestedPerturbations_div_scale
+#print axioms Gtz.tendsto_det_add_nestedPerturbations_div_scale_split
 
 -- One-point equality rigidity on the planar product conic
 #print axioms Gtz.silent_heavy_nonposDefect_is_cluster
