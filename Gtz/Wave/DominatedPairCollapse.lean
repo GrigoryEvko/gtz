@@ -457,6 +457,72 @@ theorem gapBFW_posDef_of_ray (hq : d.wq ^ 2 = 2 / 3) (hp : d.ap ^ 2 = 2)
     rw [← hid] at hR
     exact (mul_pos_iff_of_pos_left hpos).mp hR
 
+/-! ## 5a. The two-orbit overlap, off the ray
+
+With `X = wn² − 1`, the orbit `{w, b, f}` is strict when `(2bq² − 1) X > wq²`
+and the orbit `{b, f, a}` is strict when `(2bp² − 1)(tb − tw X) > ap² ta`, both
+affine in `X`.  The two half-lines overlap when the root of the first sits
+below the root of the second:
+`wq² tw (2bp² − 1) < (2bq² − 1)(tb (2bp² − 1) − ap² ta)`.
+Then every `X ≥ 0` has a strict orbit, and `X < 0` has the heavy pair. -/
+
+/-- The orbit `{b, f, a}` is strict when `(2bp² − 1)(tb − tw X) > ap² ta`. -/
+theorem gapBFA_posDef_of_affine (hbp : 1 < 2 * d.bp ^ 2) (hbq : 1 < 2 * d.bq ^ 2)
+    (hA : d.ap ^ 2 * d.ta
+      < (2 * d.bp ^ 2 - 1) * (d.tb - (1 / 2 - d.ta - d.tb) * (d.wn ^ 2 - 1))) :
+    d.gapBFA.PosDef := by
+  have hta := d.ta_pos
+  have hN := d.parseval_n
+  rw [gapBFA_posDef_iff]
+  refine ⟨by nlinarith [sq_nonneg d.ap], hbq, ?_⟩
+  have hid : d.ta * ((2 * d.bp ^ 2 + d.ap ^ 2 - 1) * (d.an ^ 2 - 1) - d.ap ^ 2 * d.an ^ 2)
+      = (2 * d.bp ^ 2 - 1) * (d.tb - (1 / 2 - d.ta - d.tb) * (d.wn ^ 2 - 1))
+        - d.ap ^ 2 * d.ta := by
+    linear_combination (2 * d.bp ^ 2 - 1) / 2 * hN
+  have hpos : 0 < d.ta * ((2 * d.bp ^ 2 + d.ap ^ 2 - 1) * (d.an ^ 2 - 1)
+      - d.ap ^ 2 * d.an ^ 2) := by
+    rw [hid]
+    linarith
+  exact (mul_pos_iff_of_pos_left hta).mp hpos
+
+/-- The orbit `{w, b, f}` is strict when `(2bq² − 1) X > wq²`. -/
+theorem gapBFW_posDef_of_affine (hbp : 1 < 2 * d.bp ^ 2) (hbq : 1 < 2 * d.bq ^ 2)
+    (hB : d.wq ^ 2 < (2 * d.bq ^ 2 - 1) * (d.wn ^ 2 - 1)) : d.gapBFW.PosDef := by
+  rw [gapBFW_posDef_iff]
+  refine ⟨hbp, by nlinarith [sq_nonneg d.wq], ?_⟩
+  have hid : (2 * d.bq ^ 2 + d.wq ^ 2 - 1) * (d.wn ^ 2 - 1) - d.wq ^ 2 * d.wn ^ 2
+      = (2 * d.bq ^ 2 - 1) * (d.wn ^ 2 - 1) - d.wq ^ 2 := by ring
+  rw [hid]
+  linarith
+
+/-- **THE TWO-ORBIT OVERLAP KILLS THE MEMBER.**  When the half-lines of
+`{w, b, f}` and `{b, f, a}` overlap, no value of `wn²` gives a tie. -/
+theorem not_isTie_of_orbit_overlap (hq : d.wq ^ 2 < 1) (hbp : 1 < 2 * d.bp ^ 2)
+    (hbq : 1 < 2 * d.bq ^ 2)
+    (hΦ : d.wq ^ 2 * (1 / 2 - d.ta - d.tb) * (2 * d.bp ^ 2 - 1)
+      < (2 * d.bq ^ 2 - 1) * (d.tb * (2 * d.bp ^ 2 - 1) - d.ap ^ 2 * d.ta)) :
+    ¬ IsTie d.design := by
+  have hta := d.ta_pos
+  have htw : 0 < 1 / 2 - d.ta - d.tb := d.tw_pos
+  by_cases hn : d.wn ^ 2 < 1
+  · exact d.not_isTie_of_heavy_short hq hn
+  · refine d.not_isTie_of_orbitStrict ?_
+    by_cases hX : (2 * d.bq ^ 2 - 1) * (d.wn ^ 2 - 1) ≤ d.wq ^ 2
+    · refine Or.inr (Or.inr (Or.inr (Or.inl (d.gapBFA_posDef_of_affine hbp hbq ?_))))
+      have hK : 0 ≤ (1 / 2 - d.ta - d.tb) * (2 * d.bp ^ 2 - 1) :=
+        mul_nonneg htw.le (by linarith)
+      have h1 := mul_le_mul_of_nonneg_left hX hK
+      have hbq' : 0 < 2 * d.bq ^ 2 - 1 := by linarith
+      have h2 : (1 / 2 - d.ta - d.tb) * (2 * d.bp ^ 2 - 1) * (d.wn ^ 2 - 1)
+          < d.tb * (2 * d.bp ^ 2 - 1) - d.ap ^ 2 * d.ta := by
+        by_contra hcon
+        push Not at hcon
+        have := mul_le_mul_of_nonneg_left hcon hbq'.le
+        nlinarith
+      nlinarith
+    · push Not at hX
+      exact Or.inr (Or.inr (Or.inl (d.gapBFW_posDef_of_affine hbp hbq hX)))
+
 /-- **THE SINGULAR RAY IS TIE-FREE.**  On the ray `wq² = 2/3`, `ap² = 2` with
 `ta, tb ≤ 1/10`, no member of the family is a tie: below `wn² = 1` the heavy
 pair is strictly dominated, and above it one of the orbits `{b, f, a}` and

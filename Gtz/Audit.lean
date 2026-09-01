@@ -46054,3 +46054,9 @@ and the primitive tie package. -/
 #print axioms Gtz.SymmetricCollapseData.not_isTie_of_heavy_singular_q
 #print axioms Gtz.SymmetricCollapseData.not_isTie_of_wn_sq_le_one
 #print axioms Gtz.SymmetricCollapseData.not_isTie_of_wq_sq_le_one
+
+-- The two-orbit overlap off the ray: the half-lines of {w,b,f} and {b,f,a}
+-- in wn^2 - 1 overlap under one polynomial inequality, at every weight
+#print axioms Gtz.SymmetricCollapseData.gapBFA_posDef_of_affine
+#print axioms Gtz.SymmetricCollapseData.gapBFW_posDef_of_affine
+#print axioms Gtz.SymmetricCollapseData.not_isTie_of_orbit_overlap
