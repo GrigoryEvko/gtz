@@ -8087,6 +8087,10 @@ import Gtz.Wave.SpikeFaceSecondLightExtraction
 -- one determinant derivative; its two adjugate profile readings split
 -- additively in the limit.
 import Gtz.Wave.NestedCorrectedMergeSlopeLimit
+-- Four asymmetric nested determinant inequalities may be kept in physical
+-- adjugate-trace units with arbitrary positive per-block scales; zero traces
+-- transport to the explicit four-three split profiles and force contradiction.
+import Gtz.Wave.FourThreeNestedTraceKill
 -- Local planar equality rigidity: silence against a tight cluster triangle
 -- plus nonpositive product-conic defect forces an existing cluster atom.
 import Gtz.Planar.SilentVertexRigidity
