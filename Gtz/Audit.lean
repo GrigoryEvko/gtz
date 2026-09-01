@@ -1940,6 +1940,7 @@ import Gtz.Wave.PolarPlanarCrossFlat
 import Gtz.Wave.PolarStrictBranchTilt
 import Gtz.Wave.PolarTiltMatching
 import Gtz.Wave.RankTwoTransversalParseval
+import Gtz.Wave.PolarSylvester
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -45951,3 +45952,12 @@ and the primitive tie package. -/
 #print axioms Gtz.transversal_cover_of_isTie_rankTwo
 #print axioms Gtz.transversal_planar_parseval_of_polarPlanarDesignAt_isTie
 #print axioms Gtz.transversal_planar_cover_of_polarPlanarDesignAt_isTie
+
+-- Sylvester in the frame of a pole
+#print axioms Gtz.posDef_fin_three_iff_planar
+#print axioms Gtz.gapForm_eq_sum_sub
+#print axioms Gtz.posDef_iff_gapDet_pos_of_planar_cover
+#print axioms Gtz.crossLift_posDef_iff_gapDet_pos
+#print axioms Gtz.crossLift_gapDet_nonpos_of_isTie
+#print axioms Gtz.spikeTriple_posDef_iff_gapDet_pos
+#print axioms Gtz.spikeTriple_gapDet_nonpos_of_isTie

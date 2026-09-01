@@ -8157,3 +8157,6 @@ import Gtz.Wave.PolarTiltMatching
 -- A transversal of a rank-two tie reproduces Parseval with the class weights,
 -- and the transversal at a tie-branch pole covers the plane of the pole.
 import Gtz.Wave.RankTwoTransversalParseval
+-- Sylvester in the frame of a pole: a planar cover leaves one determinant sign,
+-- for the cross lifts and the spike triples at a tie-branch pole.
+import Gtz.Wave.PolarSylvester
