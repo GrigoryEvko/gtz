@@ -8148,3 +8148,6 @@ import Gtz.Wave.PolarPlanarTiePattern
 -- Cross flatness at a tie-branch pole: the bracket of the pole with a pair
 -- not coplanar with it is pinned by the two cross norms.
 import Gtz.Wave.PolarPlanarCrossFlat
+-- The strict branch at a pole pays its planar margin in tilt, and the pole
+-- dichotomy at a primitive tie is one theorem.
+import Gtz.Wave.PolarStrictBranchTilt
