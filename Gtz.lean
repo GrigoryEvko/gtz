@@ -8136,3 +8136,7 @@ import Gtz.Wave.ExactPolarCover
 -- The weight total one is critical in the projection chart: every tie refutes
 -- the chart statement at every total above one.
 import Gtz.Wave.ProjectionCoveringTotalFence
+-- The exact planar design at a pole: a genuine rank-two design on the other
+-- atoms, whose pairs dominate exactly at the margin 1/(1 - t_e). At a long
+-- pole it is a rank-two tie or has a strict pair.
+import Gtz.Wave.PolarPlanarDesign
