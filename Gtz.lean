@@ -8140,3 +8140,6 @@ import Gtz.Wave.ProjectionCoveringTotalFence
 -- atoms, whose pairs dominate exactly at the margin 1/(1 - t_e). At a long
 -- pole it is a rank-two tie or has a strict pair.
 import Gtz.Wave.PolarPlanarDesign
+-- The tie branch at a pole: the parallel classes of the planar design are the
+-- atoms coplanar with the pole, with the rank-two class weight law.
+import Gtz.Wave.PolarPlanarTieStructure
