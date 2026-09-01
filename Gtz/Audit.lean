@@ -1931,6 +1931,7 @@ import Gtz.Wave.LeverageCeiling
 import Gtz.Wave.LeverageFloorFence
 import Gtz.Wave.SupportLawSurface
 import Gtz.Wave.WeightedProjectionCovering
+import Gtz.Wave.PlanarLift
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -45877,3 +45878,12 @@ and the primitive tie package. -/
 #print axioms Gtz.weightedProjectionCoveringSixThree_of_loewnerBlockCovering
 #print axioms Gtz.gtzWeighted_six_three_of_weightedProjectionCovering
 #print axioms Gtz.gtzWeighted_six_three_of_loewnerBlockCovering
+
+-- The planar lift
+#print axioms Gtz.sum_erase_weight_mul_sq_reading_eq_of_orthogonal
+#print axioms Gtz.sum_erase_weight_mul_pairing_mul_reading_eq_zero
+#print axioms Gtz.sum_erase_weight_mul_sq_pairing_left_eq
+#print axioms Gtz.planar_reading_ge_of_dominates
+#print axioms Gtz.planar_lift_quadratic
+#print axioms Gtz.dominates_of_planarDominatesAt_of_pairing_le
+#print axioms Gtz.gtzWeighted_six_three_of_planarCovering

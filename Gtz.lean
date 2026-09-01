@@ -8130,3 +8130,6 @@ import Gtz.Wave.SupportLawSurface
 -- The weighted projection chart: a matrix statement with no design vocabulary
 -- closes the cell, and its convex Loewner relaxation closes it too.
 import Gtz.Wave.WeightedProjectionCovering
+-- The planar lift: a planar dominator at an atom lifts to a dominator of the
+-- design under one pairing bound. The planar covering target closes the cell.
+import Gtz.Wave.PlanarLift
