@@ -8203,3 +8203,7 @@ import Gtz.Wave.TieBranchDeterminantSigns
 -- The four-set law: the triple of the largest selector value dominates the
 -- scaled Parseval block of its four-set, and the over-read floor at a tie.
 import Gtz.Wave.FourSetSelector
+-- The dominated pair: a pair below its weight gives a dominator in its
+-- complement, no tie has a strictly dominated pair, and the cell reduces to
+-- the overweighted designs.
+import Gtz.Wave.DominatedPair

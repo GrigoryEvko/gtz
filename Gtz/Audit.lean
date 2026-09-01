@@ -1953,6 +1953,7 @@ import Gtz.Wave.RankTwoTransversalParseval
 import Gtz.Wave.PolarSylvester
 import Gtz.Wave.TieBranchDeterminantSigns
 import Gtz.Wave.FourSetSelector
+import Gtz.Wave.DominatedPair
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -46020,3 +46021,14 @@ and the primitive tie package. -/
 #print axioms Gtz.naimarkSharpAtom_dotProduct
 #print axioms Gtz.dotProduct_self_eq_sharpTarget_form
 #print axioms Gtz.exists_dual_overread_probe_of_isPrimitiveDesign_of_isTie
+
+-- The dominated pair: a dominator in the complement, no strictly dominated pair
+-- at a tie, the pair floor, and the reduction of the cell to the overweighted
+-- designs
+#print axioms Gtz.smul_gap_eq_scaledGap_add_pairDeficit
+#print axioms Gtz.dominates_compl_of_dominatedPair
+#print axioms Gtz.exists_dominates_of_dominatedPair
+#print axioms Gtz.exists_posDef_of_strictlyDominatedPair
+#print axioms Gtz.not_isTie_of_strictlyDominatedPair
+#print axioms Gtz.exists_pair_overread_probe_of_isTie
+#print axioms Gtz.gtzWeighted_six_three_of_overweighted
