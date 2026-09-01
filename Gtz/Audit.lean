@@ -1938,6 +1938,7 @@ import Gtz.Wave.PolarPlanarTieStructure
 import Gtz.Wave.PolarPlanarTiePattern
 import Gtz.Wave.PolarPlanarCrossFlat
 import Gtz.Wave.PolarStrictBranchTilt
+import Gtz.Wave.PolarTiltMatching
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -45932,3 +45933,13 @@ and the primitive tie package. -/
 #print axioms Gtz.tilt_ge_of_posDef_planar_pair_of_isTie
 #print axioms Gtz.one_lt_selfDotProduct_of_isPrimitiveDesign_of_isTie
 #print axioms Gtz.pole_dichotomy_of_isPrimitiveDesign_of_isTie
+
+-- The tilt budget as a fractional matching law
+#print axioms Gtz.tilt_ge_of_dominates_planar_pair_of_isTie
+#print axioms Gtz.sum_succAbove_weight_mul_sq_pairing
+#print axioms Gtz.matching_budget_law
+#print axioms Gtz.dominatingPairMass_le_of_isTie
+#print axioms Gtz.crossPair_matching_balanced
+#print axioms Gtz.crossPair_matching_heavy
+#print axioms Gtz.crossPair_matching_heavyThird
+#print axioms Gtz.tieBranch_pole_threshold

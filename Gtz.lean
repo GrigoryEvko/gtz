@@ -8151,3 +8151,6 @@ import Gtz.Wave.PolarPlanarCrossFlat
 -- The strict branch at a pole pays its planar margin in tilt, and the pole
 -- dichotomy at a primitive tie is one theorem.
 import Gtz.Wave.PolarStrictBranchTilt
+-- The tilt budget as a fractional matching law: the weak tilt law, the
+-- dominating pair mass, and the (4,3) threshold at a tie-branch pole.
+import Gtz.Wave.PolarTiltMatching
