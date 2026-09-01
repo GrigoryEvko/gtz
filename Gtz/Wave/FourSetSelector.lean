@@ -25,6 +25,8 @@ import Gtz.Reduction.PolarCrossWitness
 import Gtz.Design.MarginTransfer
 import Gtz.Ties.RankTwoTripleGapSplit
 import Gtz.Wave.PrimitiveTiePackage
+import Gtz.Wave.KOneWedgeCeiling
+import Gtz.Design.RigidityBridge
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -269,6 +271,119 @@ theorem readingEnergy_pos_of_ne_zero (D : WeightedDesign m 3) {a b c : Fin m}
   · exact habc h
   · exact hw (eq_zero_of_dotProduct_self_eq_zero h)
 
+/-! ## 3a. The criterion, cleared of its denominators -/
+
+/-- The four selector values with their denominators cleared. -/
+theorem selectorValue_mul_tripleWeightSum (D : WeightedDesign m 3) (x y z : Fin m) :
+    selectorValue D x y z * (D.weight x + D.weight y + D.weight z)
+      = D.weight x * D.weight y * D.weight z * atomBracket D x y z ^ 2 := by
+  unfold selectorValue tripleWeightSum volumeMass
+  exact div_mul_cancel₀ _ (tripleWeightSum_pos D x y z).ne'
+
+/-- The cleared coefficient energy, as the weighted average times the three
+triple weights. -/
+theorem fourSet_cleared_left (D : WeightedDesign m 3) (a b c d : Fin m) :
+    (D.weight a * D.weight b * D.weight c)
+      * (D.weight d * (atomBracket D b c d ^ 2 * (D.weight a + D.weight c + D.weight d)
+            * (D.weight a + D.weight b + D.weight d)
+          + atomBracket D a c d ^ 2 * (D.weight b + D.weight c + D.weight d)
+            * (D.weight a + D.weight b + D.weight d)
+          + atomBracket D a b d ^ 2 * (D.weight b + D.weight c + D.weight d)
+            * (D.weight a + D.weight c + D.weight d)))
+      = (D.weight b + D.weight c + D.weight d) * (D.weight a + D.weight c + D.weight d)
+          * (D.weight a + D.weight b + D.weight d)
+        * (D.weight a * selectorValue D b c d + D.weight b * selectorValue D a c d
+            + D.weight c * selectorValue D a b d) := by
+  have ea := selectorValue_mul_tripleWeightSum D b c d
+  have eb := selectorValue_mul_tripleWeightSum D a c d
+  have ec := selectorValue_mul_tripleWeightSum D a b d
+  linear_combination
+    (-(D.weight a * (D.weight a + D.weight c + D.weight d)
+        * (D.weight a + D.weight b + D.weight d))) * ea
+    - (D.weight b * (D.weight b + D.weight c + D.weight d)
+        * (D.weight a + D.weight b + D.weight d)) * eb
+    - (D.weight c * (D.weight b + D.weight c + D.weight d)
+        * (D.weight a + D.weight c + D.weight d)) * ec
+
+/-- The cleared bracket energy of the selected triple, as its weight times its
+selector value times the three triple weights. -/
+theorem fourSet_cleared_right (D : WeightedDesign m 3) (a b c d : Fin m) :
+    (D.weight a * D.weight b * D.weight c)
+      * (atomBracket D a b c ^ 2 * (D.weight b + D.weight c + D.weight d)
+          * (D.weight a + D.weight c + D.weight d) * (D.weight a + D.weight b + D.weight d))
+      = (D.weight b + D.weight c + D.weight d) * (D.weight a + D.weight c + D.weight d)
+          * (D.weight a + D.weight b + D.weight d)
+        * ((D.weight a + D.weight b + D.weight c) * selectorValue D a b c) := by
+  have ed := selectorValue_mul_tripleWeightSum D a b c
+  linear_combination
+    (-((D.weight b + D.weight c + D.weight d) * (D.weight a + D.weight c + D.weight d)
+        * (D.weight a + D.weight b + D.weight d))) * ed
+
+/-- **THE CRITERION, CLEARED.**  The weighted-average inequality of the four
+selector values is the cleared coefficient bound of the Cauchy–Schwarz step. -/
+theorem fourSet_average_le_iff_cleared (D : WeightedDesign m 3) (a b c d : Fin m) :
+    (D.weight a * selectorValue D b c d + D.weight b * selectorValue D a c d
+        + D.weight c * selectorValue D a b d
+      ≤ (D.weight a + D.weight b + D.weight c) * selectorValue D a b c)
+    ↔ D.weight d * (atomBracket D b c d ^ 2 * (D.weight a + D.weight c + D.weight d)
+            * (D.weight a + D.weight b + D.weight d)
+          + atomBracket D a c d ^ 2 * (D.weight b + D.weight c + D.weight d)
+            * (D.weight a + D.weight b + D.weight d)
+          + atomBracket D a b d ^ 2 * (D.weight b + D.weight c + D.weight d)
+            * (D.weight a + D.weight c + D.weight d))
+      ≤ atomBracket D a b c ^ 2 * (D.weight b + D.weight c + D.weight d)
+          * (D.weight a + D.weight c + D.weight d) * (D.weight a + D.weight b + D.weight d) := by
+  have hta := D.weight_pos a
+  have htb := D.weight_pos b
+  have htc := D.weight_pos c
+  have htd := D.weight_pos d
+  have hL := fourSet_cleared_left D a b c d
+  have hR := fourSet_cleared_right D a b c d
+  have hlll : 0 < (D.weight b + D.weight c + D.weight d) * (D.weight a + D.weight c + D.weight d)
+      * (D.weight a + D.weight b + D.weight d) := by positivity
+  have httt : 0 < D.weight a * D.weight b * D.weight c := by positivity
+  constructor
+  · intro h
+    have hmul := mul_le_mul_of_nonneg_left h hlll.le
+    rw [← hL, ← hR] at hmul
+    exact le_of_mul_le_mul_left hmul httt
+  · intro h
+    have hmul := mul_le_mul_of_nonneg_left h httt.le
+    rw [hL, hR] at hmul
+    exact le_of_mul_le_mul_left hmul hlll
+
+/-- The strict form of the cleared criterion. -/
+theorem fourSet_average_lt_iff_cleared (D : WeightedDesign m 3) (a b c d : Fin m) :
+    (D.weight a * selectorValue D b c d + D.weight b * selectorValue D a c d
+        + D.weight c * selectorValue D a b d
+      < (D.weight a + D.weight b + D.weight c) * selectorValue D a b c)
+    ↔ D.weight d * (atomBracket D b c d ^ 2 * (D.weight a + D.weight c + D.weight d)
+            * (D.weight a + D.weight b + D.weight d)
+          + atomBracket D a c d ^ 2 * (D.weight b + D.weight c + D.weight d)
+            * (D.weight a + D.weight b + D.weight d)
+          + atomBracket D a b d ^ 2 * (D.weight b + D.weight c + D.weight d)
+            * (D.weight a + D.weight c + D.weight d))
+      < atomBracket D a b c ^ 2 * (D.weight b + D.weight c + D.weight d)
+          * (D.weight a + D.weight c + D.weight d) * (D.weight a + D.weight b + D.weight d) := by
+  have hta := D.weight_pos a
+  have htb := D.weight_pos b
+  have htc := D.weight_pos c
+  have htd := D.weight_pos d
+  have hL := fourSet_cleared_left D a b c d
+  have hR := fourSet_cleared_right D a b c d
+  have hlll : 0 < (D.weight b + D.weight c + D.weight d) * (D.weight a + D.weight c + D.weight d)
+      * (D.weight a + D.weight b + D.weight d) := by positivity
+  have httt : 0 < D.weight a * D.weight b * D.weight c := by positivity
+  constructor
+  · intro h
+    have hmul := mul_lt_mul_of_pos_left h hlll
+    rw [← hL, ← hR] at hmul
+    exact lt_of_mul_lt_mul_left hmul httt.le
+  · intro h
+    have hmul := mul_lt_mul_of_pos_left h httt
+    rw [hL, hR] at hmul
+    exact lt_of_mul_lt_mul_left hmul hlll.le
+
 /-- **THE FOUR-SET LAW, SUM FORM.**  Inside the four-set `{a, b, c, d}`, if the
 weighted average of the selector values of the three triples through `d` is at
 most the weight of `{a, b, c}` times its selector value, then
@@ -286,63 +401,7 @@ theorem fourSet_scaledGap_posSemidef_of_average_le (D : WeightedDesign m 3) {a b
   have hla : 0 < D.weight b + D.weight c + D.weight d := by linarith
   have hlb : 0 < D.weight a + D.weight c + D.weight d := by linarith
   have hlc : 0 < D.weight a + D.weight b + D.weight d := by linarith
-  have hld : 0 < D.weight a + D.weight b + D.weight c := by linarith
-  have ea : selectorValue D b c d * (D.weight b + D.weight c + D.weight d)
-      = D.weight b * D.weight c * D.weight d * atomBracket D b c d ^ 2 := by
-    unfold selectorValue tripleWeightSum volumeMass
-    exact div_mul_cancel₀ _ hla.ne'
-  have eb : selectorValue D a c d * (D.weight a + D.weight c + D.weight d)
-      = D.weight a * D.weight c * D.weight d * atomBracket D a c d ^ 2 := by
-    unfold selectorValue tripleWeightSum volumeMass
-    exact div_mul_cancel₀ _ hlb.ne'
-  have ec : selectorValue D a b d * (D.weight a + D.weight b + D.weight d)
-      = D.weight a * D.weight b * D.weight d * atomBracket D a b d ^ 2 := by
-    unfold selectorValue tripleWeightSum volumeMass
-    exact div_mul_cancel₀ _ hlc.ne'
-  have ed : selectorValue D a b c * (D.weight a + D.weight b + D.weight c)
-      = D.weight a * D.weight b * D.weight c * atomBracket D a b c ^ 2 := by
-    unfold selectorValue tripleWeightSum volumeMass
-    exact div_mul_cancel₀ _ hld.ne'
-  have hL : (D.weight a * D.weight b * D.weight c)
-      * (D.weight d * (atomBracket D b c d ^ 2 * (D.weight a + D.weight c + D.weight d)
-            * (D.weight a + D.weight b + D.weight d)
-          + atomBracket D a c d ^ 2 * (D.weight b + D.weight c + D.weight d)
-            * (D.weight a + D.weight b + D.weight d)
-          + atomBracket D a b d ^ 2 * (D.weight b + D.weight c + D.weight d)
-            * (D.weight a + D.weight c + D.weight d)))
-      = (D.weight b + D.weight c + D.weight d) * (D.weight a + D.weight c + D.weight d)
-          * (D.weight a + D.weight b + D.weight d)
-        * (D.weight a * selectorValue D b c d + D.weight b * selectorValue D a c d
-            + D.weight c * selectorValue D a b d) := by
-    linear_combination
-      (-(D.weight a * (D.weight a + D.weight c + D.weight d)
-          * (D.weight a + D.weight b + D.weight d))) * ea
-      - (D.weight b * (D.weight b + D.weight c + D.weight d)
-          * (D.weight a + D.weight b + D.weight d)) * eb
-      - (D.weight c * (D.weight b + D.weight c + D.weight d)
-          * (D.weight a + D.weight c + D.weight d)) * ec
-  have hR : (D.weight a * D.weight b * D.weight c)
-      * (atomBracket D a b c ^ 2 * (D.weight b + D.weight c + D.weight d)
-          * (D.weight a + D.weight c + D.weight d) * (D.weight a + D.weight b + D.weight d))
-      = (D.weight b + D.weight c + D.weight d) * (D.weight a + D.weight c + D.weight d)
-          * (D.weight a + D.weight b + D.weight d)
-        * ((D.weight a + D.weight b + D.weight c) * selectorValue D a b c) := by
-    linear_combination
-      (-((D.weight b + D.weight c + D.weight d) * (D.weight a + D.weight c + D.weight d)
-          * (D.weight a + D.weight b + D.weight d))) * ed
-  have hmul : (D.weight a * D.weight b * D.weight c)
-      * (D.weight d * (atomBracket D b c d ^ 2 * (D.weight a + D.weight c + D.weight d)
-            * (D.weight a + D.weight b + D.weight d)
-          + atomBracket D a c d ^ 2 * (D.weight b + D.weight c + D.weight d)
-            * (D.weight a + D.weight b + D.weight d)
-          + atomBracket D a b d ^ 2 * (D.weight b + D.weight c + D.weight d)
-            * (D.weight a + D.weight c + D.weight d)))
-      ≤ (D.weight a * D.weight b * D.weight c)
-      * (atomBracket D a b c ^ 2 * (D.weight b + D.weight c + D.weight d)
-          * (D.weight a + D.weight c + D.weight d) * (D.weight a + D.weight b + D.weight d)) := by
-    rw [hL, hR]
-    exact mul_le_mul_of_nonneg_left havg (by positivity)
-  have hcoef := le_of_mul_le_mul_left hmul (by positivity)
+  have hcoef := (fourSet_average_le_iff_cleared D a b c d).mp havg
   refine Matrix.posSemidef_iff_dotProduct_mulVec.mpr
     ⟨isHermitian_of_transpose_eq (scaledGap_transpose D _ a b c d), fun w => ?_⟩
   rw [star_trivial, scaledGap_form D hab hac hbc d w]
@@ -377,63 +436,7 @@ theorem fourSet_scaledGap_posDef_of_average_lt (D : WeightedDesign m 3) {a b c d
   have hla : 0 < D.weight b + D.weight c + D.weight d := by linarith
   have hlb : 0 < D.weight a + D.weight c + D.weight d := by linarith
   have hlc : 0 < D.weight a + D.weight b + D.weight d := by linarith
-  have hld : 0 < D.weight a + D.weight b + D.weight c := by linarith
-  have ea : selectorValue D b c d * (D.weight b + D.weight c + D.weight d)
-      = D.weight b * D.weight c * D.weight d * atomBracket D b c d ^ 2 := by
-    unfold selectorValue tripleWeightSum volumeMass
-    exact div_mul_cancel₀ _ hla.ne'
-  have eb : selectorValue D a c d * (D.weight a + D.weight c + D.weight d)
-      = D.weight a * D.weight c * D.weight d * atomBracket D a c d ^ 2 := by
-    unfold selectorValue tripleWeightSum volumeMass
-    exact div_mul_cancel₀ _ hlb.ne'
-  have ec : selectorValue D a b d * (D.weight a + D.weight b + D.weight d)
-      = D.weight a * D.weight b * D.weight d * atomBracket D a b d ^ 2 := by
-    unfold selectorValue tripleWeightSum volumeMass
-    exact div_mul_cancel₀ _ hlc.ne'
-  have ed : selectorValue D a b c * (D.weight a + D.weight b + D.weight c)
-      = D.weight a * D.weight b * D.weight c * atomBracket D a b c ^ 2 := by
-    unfold selectorValue tripleWeightSum volumeMass
-    exact div_mul_cancel₀ _ hld.ne'
-  have hL : (D.weight a * D.weight b * D.weight c)
-      * (D.weight d * (atomBracket D b c d ^ 2 * (D.weight a + D.weight c + D.weight d)
-            * (D.weight a + D.weight b + D.weight d)
-          + atomBracket D a c d ^ 2 * (D.weight b + D.weight c + D.weight d)
-            * (D.weight a + D.weight b + D.weight d)
-          + atomBracket D a b d ^ 2 * (D.weight b + D.weight c + D.weight d)
-            * (D.weight a + D.weight c + D.weight d)))
-      = (D.weight b + D.weight c + D.weight d) * (D.weight a + D.weight c + D.weight d)
-          * (D.weight a + D.weight b + D.weight d)
-        * (D.weight a * selectorValue D b c d + D.weight b * selectorValue D a c d
-            + D.weight c * selectorValue D a b d) := by
-    linear_combination
-      (-(D.weight a * (D.weight a + D.weight c + D.weight d)
-          * (D.weight a + D.weight b + D.weight d))) * ea
-      - (D.weight b * (D.weight b + D.weight c + D.weight d)
-          * (D.weight a + D.weight b + D.weight d)) * eb
-      - (D.weight c * (D.weight b + D.weight c + D.weight d)
-          * (D.weight a + D.weight c + D.weight d)) * ec
-  have hR : (D.weight a * D.weight b * D.weight c)
-      * (atomBracket D a b c ^ 2 * (D.weight b + D.weight c + D.weight d)
-          * (D.weight a + D.weight c + D.weight d) * (D.weight a + D.weight b + D.weight d))
-      = (D.weight b + D.weight c + D.weight d) * (D.weight a + D.weight c + D.weight d)
-          * (D.weight a + D.weight b + D.weight d)
-        * ((D.weight a + D.weight b + D.weight c) * selectorValue D a b c) := by
-    linear_combination
-      (-((D.weight b + D.weight c + D.weight d) * (D.weight a + D.weight c + D.weight d)
-          * (D.weight a + D.weight b + D.weight d))) * ed
-  have hmul : (D.weight a * D.weight b * D.weight c)
-      * (D.weight d * (atomBracket D b c d ^ 2 * (D.weight a + D.weight c + D.weight d)
-            * (D.weight a + D.weight b + D.weight d)
-          + atomBracket D a c d ^ 2 * (D.weight b + D.weight c + D.weight d)
-            * (D.weight a + D.weight b + D.weight d)
-          + atomBracket D a b d ^ 2 * (D.weight b + D.weight c + D.weight d)
-            * (D.weight a + D.weight c + D.weight d)))
-      < (D.weight a * D.weight b * D.weight c)
-      * (atomBracket D a b c ^ 2 * (D.weight b + D.weight c + D.weight d)
-          * (D.weight a + D.weight c + D.weight d) * (D.weight a + D.weight b + D.weight d)) := by
-    rw [hL, hR]
-    exact mul_lt_mul_of_pos_left havg (by positivity)
-  have hcoef := lt_of_mul_lt_mul_left hmul (by positivity)
+  have hcoef := (fourSet_average_lt_iff_cleared D a b c d).mp havg
   refine Matrix.posDef_iff_dotProduct_mulVec.mpr
     ⟨isHermitian_of_transpose_eq (scaledGap_transpose D _ a b c d), fun w hw => ?_⟩
   rw [star_trivial, scaledGap_form D hab hac hbc d w]
@@ -885,5 +888,399 @@ theorem selectorValue_eq_of_isTie_fourThree (D : WeightedDesign 4 3) (htie : IsT
     · exact absurd h ht3.ne'
     · exact h
   exact ⟨by linarith, by linarith, by linarith⟩
+
+/-! ## 8. The probe with prescribed readings, and the exact criterion -/
+
+/-- The probe whose readings at an independent triple are prescribed. -/
+noncomputable def readingProbe (D : WeightedDesign m 3) (a b c : Fin m) (ra rb rc : ℝ) :
+    Fin 3 → ℝ :=
+  (atomBracket D a b c)⁻¹ • (ra • bracketNormal (D.atom b) (D.atom c)
+    + rb • bracketNormal (D.atom c) (D.atom a) + rc • bracketNormal (D.atom a) (D.atom b))
+
+/-- The prescribed readings of the probe at the three atoms. -/
+theorem atom_dotProduct_readingProbe (D : WeightedDesign m 3) {a b c : Fin m}
+    (habc : atomBracket D a b c ≠ 0) (ra rb rc : ℝ) :
+    D.atom a ⬝ᵥ readingProbe D a b c ra rb rc = ra
+      ∧ D.atom b ⬝ᵥ readingProbe D a b c ra rb rc = rb
+      ∧ D.atom c ⬝ᵥ readingProbe D a b c ra rb rc = rc := by
+  have habc' : tripleBracket (D.atom a) (D.atom b) (D.atom c) = atomBracket D a b c := rfl
+  have hbca : tripleBracket (D.atom b) (D.atom c) (D.atom a) = atomBracket D a b c :=
+    (tripleBracket_rotate (D.atom a) (D.atom b) (D.atom c)).symm
+  have hcab : tripleBracket (D.atom c) (D.atom a) (D.atom b) = atomBracket D a b c := by
+    unfold atomBracket
+    rw [tripleBracket_rotate (D.atom a), tripleBracket_rotate (D.atom b)]
+  have hzero : ∀ u v : Fin 3 → ℝ, tripleBracket u v u = 0 ∧ tripleBracket u v v = 0 := by
+    intro u v
+    constructor <;> simp only [tripleBracket_eq] <;> ring
+  simp only [readingProbe, dotProduct_smul, dotProduct_add, dotProduct_bracketNormal_third,
+    smul_eq_mul]
+  refine ⟨?_, ?_, ?_⟩
+  · rw [hbca, (hzero (D.atom c) (D.atom a)).2, (hzero (D.atom a) (D.atom b)).1]
+    field_simp
+    try ring
+  · rw [(hzero (D.atom b) (D.atom c)).1, hcab, (hzero (D.atom a) (D.atom b)).2]
+    field_simp
+    try ring
+  · rw [(hzero (D.atom b) (D.atom c)).2, (hzero (D.atom c) (D.atom a)).1, habc']
+    field_simp
+    try ring
+
+/-- **THE CRITERION IS NECESSARY.**  If the scaled gap of an independent triple
+is positive semidefinite, the weighted average of the four selector values is at
+most the weight of the triple times its selector value. -/
+theorem average_le_of_fourSet_scaledGap_posSemidef (D : WeightedDesign m 3) {a b c d : Fin m}
+    (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c) (habc : atomBracket D a b c ≠ 0)
+    (hpsd : (fourWeight D a b c d • subsetSum D {a, b, c} - fourBlock D a b c d).PosSemidef) :
+    D.weight a * selectorValue D b c d + D.weight b * selectorValue D a c d
+      + D.weight c * selectorValue D a b d
+      ≤ (D.weight a + D.weight b + D.weight c) * selectorValue D a b c := by
+  rw [fourSet_average_le_iff_cleared D a b c d]
+  have hta := D.weight_pos a
+  have htb := D.weight_pos b
+  have htc := D.weight_pos c
+  have htd := D.weight_pos d
+  have hla : 0 < D.weight b + D.weight c + D.weight d := by linarith
+  have hlb : 0 < D.weight a + D.weight c + D.weight d := by linarith
+  have hlc : 0 < D.weight a + D.weight b + D.weight d := by linarith
+  have hla' : D.weight b + D.weight c + D.weight d ≠ 0 := hla.ne'
+  have hlb' : D.weight a + D.weight c + D.weight d ≠ 0 := hlb.ne'
+  have hlc' : D.weight a + D.weight b + D.weight d ≠ 0 := hlc.ne'
+  obtain ⟨hra, hrb, hrc⟩ := atom_dotProduct_readingProbe D habc
+    (atomBracket D b c d / (D.weight b + D.weight c + D.weight d))
+    (-atomBracket D a c d / (D.weight a + D.weight c + D.weight d))
+    (atomBracket D a b d / (D.weight a + D.weight b + D.weight d))
+  set w := readingProbe D a b c
+    (atomBracket D b c d / (D.weight b + D.weight c + D.weight d))
+    (-atomBracket D a c d / (D.weight a + D.weight c + D.weight d))
+    (atomBracket D a b d / (D.weight a + D.weight b + D.weight d)) with hw
+  have hform := (Matrix.posSemidef_iff_dotProduct_mulVec.mp hpsd).2 w
+  rw [star_trivial, scaledGap_form D hab hac hbc d w, hra, hrb, hrc] at hform
+  have hcramer : atomBracket D b c d * (D.atom a ⬝ᵥ w) - atomBracket D a c d * (D.atom b ⬝ᵥ w)
+      + atomBracket D a b d * (D.atom c ⬝ᵥ w) - atomBracket D a b c * (D.atom d ⬝ᵥ w) = 0 :=
+    tripleBracket_cramer_dot (D.atom a) (D.atom b) (D.atom c) (D.atom d) w
+  rw [hra, hrb, hrc] at hcramer
+  have hval : D.weight d * (D.atom d ⬝ᵥ w) ^ 2
+      ≤ atomBracket D b c d ^ 2 / (D.weight b + D.weight c + D.weight d)
+        + atomBracket D a c d ^ 2 / (D.weight a + D.weight c + D.weight d)
+        + atomBracket D a b d ^ 2 / (D.weight a + D.weight b + D.weight d) := by
+    have hid : fourWeight D a b c d
+          * ((atomBracket D b c d / (D.weight b + D.weight c + D.weight d)) ^ 2
+            + (-atomBracket D a c d / (D.weight a + D.weight c + D.weight d)) ^ 2
+            + (atomBracket D a b d / (D.weight a + D.weight b + D.weight d)) ^ 2)
+        - (D.weight a * (atomBracket D b c d / (D.weight b + D.weight c + D.weight d)) ^ 2
+            + D.weight b * (-atomBracket D a c d / (D.weight a + D.weight c + D.weight d)) ^ 2
+            + D.weight c * (atomBracket D a b d / (D.weight a + D.weight b + D.weight d)) ^ 2
+            + D.weight d * (D.atom d ⬝ᵥ w) ^ 2)
+        = atomBracket D b c d ^ 2 / (D.weight b + D.weight c + D.weight d)
+          + atomBracket D a c d ^ 2 / (D.weight a + D.weight c + D.weight d)
+          + atomBracket D a b d ^ 2 / (D.weight a + D.weight b + D.weight d)
+          - D.weight d * (D.atom d ⬝ᵥ w) ^ 2 := by
+      unfold fourWeight
+      field_simp
+      try ring
+    linarith [hform, hid]
+  have hKud : atomBracket D a b c * (D.atom d ⬝ᵥ w)
+      = atomBracket D b c d ^ 2 / (D.weight b + D.weight c + D.weight d)
+        + atomBracket D a c d ^ 2 / (D.weight a + D.weight c + D.weight d)
+        + atomBracket D a b d ^ 2 / (D.weight a + D.weight b + D.weight d) := by
+    linear_combination (-1 : ℝ) * hcramer
+  set K := atomBracket D a b c with hK
+  set Ba := atomBracket D b c d with hBa
+  set Bb := atomBracket D a c d with hBb
+  set Bc := atomBracket D a b d with hBc
+  set la := D.weight b + D.weight c + D.weight d with hla_def
+  set lb := D.weight a + D.weight c + D.weight d with hlb_def
+  set lc := D.weight a + D.weight b + D.weight d with hlc_def
+  set td := D.weight d with htd_def
+  set ud := D.atom d ⬝ᵥ w with hud_def
+  set S := Ba ^ 2 / la + Bb ^ 2 / lb + Bc ^ 2 / lc with hS
+  have hSnn : 0 ≤ S := by
+    rw [hS]
+    positivity
+  rcases eq_or_lt_of_le hSnn with hS0 | hSpos
+  · have h1 : 0 ≤ Ba ^ 2 / la := by positivity
+    have h2 : 0 ≤ Bb ^ 2 / lb := by positivity
+    have h3 : 0 ≤ Bc ^ 2 / lc := by positivity
+    have hBa0 : Ba = 0 := by
+      have : Ba ^ 2 / la = 0 := by linarith
+      rcases div_eq_zero_iff.mp this with h | h
+      · exact pow_eq_zero_iff (by norm_num) |>.mp h
+      · exact absurd h hla'
+    have hBb0 : Bb = 0 := by
+      have : Bb ^ 2 / lb = 0 := by linarith
+      rcases div_eq_zero_iff.mp this with h | h
+      · exact pow_eq_zero_iff (by norm_num) |>.mp h
+      · exact absurd h hlb'
+    have hBc0 : Bc = 0 := by
+      have : Bc ^ 2 / lc = 0 := by linarith
+      rcases div_eq_zero_iff.mp this with h | h
+      · exact pow_eq_zero_iff (by norm_num) |>.mp h
+      · exact absurd h hlc'
+    rw [hBa0, hBb0, hBc0]
+    calc td * (0 ^ 2 * lb * lc + 0 ^ 2 * la * lc + 0 ^ 2 * la * lb) = 0 := by ring
+      _ ≤ K ^ 2 * la * lb * lc := by positivity
+  · have hud : ud = S / K := by
+      rw [eq_div_iff habc, mul_comm]
+      exact hKud
+    have h2 : td * S * S ≤ K ^ 2 * S := by
+      have hmul := mul_le_mul_of_nonneg_left hval (sq_nonneg K)
+      calc td * S * S = K ^ 2 * (td * ud ^ 2) := by
+            rw [hud]
+            field_simp
+            try ring
+        _ ≤ K ^ 2 * S := hmul
+    have h1 : td * S ≤ K ^ 2 := le_of_mul_le_mul_right h2 hSpos
+    have hexp : Ba ^ 2 * lb * lc + Bb ^ 2 * la * lc + Bc ^ 2 * la * lb = S * (la * lb * lc) := by
+      rw [hS]
+      field_simp
+      try ring
+    calc td * (Ba ^ 2 * lb * lc + Bb ^ 2 * la * lc + Bc ^ 2 * la * lb)
+        = (td * S) * (la * lb * lc) := by rw [hexp]; ring
+      _ ≤ K ^ 2 * (la * lb * lc) := mul_le_mul_of_nonneg_right h1 (by positivity)
+      _ = K ^ 2 * la * lb * lc := by ring
+
+/-- **THE STRICT CRITERION IS NECESSARY.**  A positive definite scaled gap of an
+independent triple forces the strict weighted-average inequality. -/
+theorem average_lt_of_fourSet_scaledGap_posDef (D : WeightedDesign m 3) {a b c d : Fin m}
+    (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c) (habc : atomBracket D a b c ≠ 0)
+    (hpd : (fourWeight D a b c d • subsetSum D {a, b, c} - fourBlock D a b c d).PosDef) :
+    D.weight a * selectorValue D b c d + D.weight b * selectorValue D a c d
+      + D.weight c * selectorValue D a b d
+      < (D.weight a + D.weight b + D.weight c) * selectorValue D a b c := by
+  rw [fourSet_average_lt_iff_cleared D a b c d]
+  have hta := D.weight_pos a
+  have htb := D.weight_pos b
+  have htc := D.weight_pos c
+  have htd := D.weight_pos d
+  have hla : 0 < D.weight b + D.weight c + D.weight d := by linarith
+  have hlb : 0 < D.weight a + D.weight c + D.weight d := by linarith
+  have hlc : 0 < D.weight a + D.weight b + D.weight d := by linarith
+  have hla' : D.weight b + D.weight c + D.weight d ≠ 0 := hla.ne'
+  have hlb' : D.weight a + D.weight c + D.weight d ≠ 0 := hlb.ne'
+  have hlc' : D.weight a + D.weight b + D.weight d ≠ 0 := hlc.ne'
+  obtain ⟨hra, hrb, hrc⟩ := atom_dotProduct_readingProbe D habc
+    (atomBracket D b c d / (D.weight b + D.weight c + D.weight d))
+    (-atomBracket D a c d / (D.weight a + D.weight c + D.weight d))
+    (atomBracket D a b d / (D.weight a + D.weight b + D.weight d))
+  set w := readingProbe D a b c
+    (atomBracket D b c d / (D.weight b + D.weight c + D.weight d))
+    (-atomBracket D a c d / (D.weight a + D.weight c + D.weight d))
+    (atomBracket D a b d / (D.weight a + D.weight b + D.weight d)) with hw
+  have hcramer : atomBracket D b c d * (D.atom a ⬝ᵥ w) - atomBracket D a c d * (D.atom b ⬝ᵥ w)
+      + atomBracket D a b d * (D.atom c ⬝ᵥ w) - atomBracket D a b c * (D.atom d ⬝ᵥ w) = 0 :=
+    tripleBracket_cramer_dot (D.atom a) (D.atom b) (D.atom c) (D.atom d) w
+  rw [hra, hrb, hrc] at hcramer
+  have hKud : atomBracket D a b c * (D.atom d ⬝ᵥ w)
+      = atomBracket D b c d ^ 2 / (D.weight b + D.weight c + D.weight d)
+        + atomBracket D a c d ^ 2 / (D.weight a + D.weight c + D.weight d)
+        + atomBracket D a b d ^ 2 / (D.weight a + D.weight b + D.weight d) := by
+    linear_combination (-1 : ℝ) * hcramer
+  have hid : fourWeight D a b c d
+        * ((atomBracket D b c d / (D.weight b + D.weight c + D.weight d)) ^ 2
+          + (-atomBracket D a c d / (D.weight a + D.weight c + D.weight d)) ^ 2
+          + (atomBracket D a b d / (D.weight a + D.weight b + D.weight d)) ^ 2)
+      - (D.weight a * (atomBracket D b c d / (D.weight b + D.weight c + D.weight d)) ^ 2
+          + D.weight b * (-atomBracket D a c d / (D.weight a + D.weight c + D.weight d)) ^ 2
+          + D.weight c * (atomBracket D a b d / (D.weight a + D.weight b + D.weight d)) ^ 2
+          + D.weight d * (D.atom d ⬝ᵥ w) ^ 2)
+      = atomBracket D b c d ^ 2 / (D.weight b + D.weight c + D.weight d)
+        + atomBracket D a c d ^ 2 / (D.weight a + D.weight c + D.weight d)
+        + atomBracket D a b d ^ 2 / (D.weight a + D.weight b + D.weight d)
+        - D.weight d * (D.atom d ⬝ᵥ w) ^ 2 := by
+    unfold fourWeight
+    field_simp
+    try ring
+  set K := atomBracket D a b c with hK
+  set Ba := atomBracket D b c d with hBa
+  set Bb := atomBracket D a c d with hBb
+  set Bc := atomBracket D a b d with hBc
+  set la := D.weight b + D.weight c + D.weight d with hla_def
+  set lb := D.weight a + D.weight c + D.weight d with hlb_def
+  set lc := D.weight a + D.weight b + D.weight d with hlc_def
+  set td := D.weight d with htd_def
+  set ud := D.atom d ⬝ᵥ w with hud_def
+  set S := Ba ^ 2 / la + Bb ^ 2 / lb + Bc ^ 2 / lc with hS
+  have hSnn : 0 ≤ S := by
+    rw [hS]
+    positivity
+  rcases eq_or_lt_of_le hSnn with hS0 | hSpos
+  · have h1 : 0 ≤ Ba ^ 2 / la := by positivity
+    have h2 : 0 ≤ Bb ^ 2 / lb := by positivity
+    have h3 : 0 ≤ Bc ^ 2 / lc := by positivity
+    have hBa0 : Ba = 0 := by
+      have : Ba ^ 2 / la = 0 := by linarith
+      rcases div_eq_zero_iff.mp this with h | h
+      · exact pow_eq_zero_iff (by norm_num) |>.mp h
+      · exact absurd h hla'
+    have hBb0 : Bb = 0 := by
+      have : Bb ^ 2 / lb = 0 := by linarith
+      rcases div_eq_zero_iff.mp this with h | h
+      · exact pow_eq_zero_iff (by norm_num) |>.mp h
+      · exact absurd h hlb'
+    have hBc0 : Bc = 0 := by
+      have : Bc ^ 2 / lc = 0 := by linarith
+      rcases div_eq_zero_iff.mp this with h | h
+      · exact pow_eq_zero_iff (by norm_num) |>.mp h
+      · exact absurd h hlc'
+    rw [hBa0, hBb0, hBc0]
+    calc td * (0 ^ 2 * lb * lc + 0 ^ 2 * la * lc + 0 ^ 2 * la * lb) = 0 := by ring
+      _ < K ^ 2 * la * lb * lc := by
+          have : 0 < K ^ 2 := lt_of_le_of_ne (sq_nonneg _) (Ne.symm (pow_ne_zero 2 habc))
+          positivity
+  · have hwne : w ≠ 0 := by
+      intro hw0
+      rw [hw0, dotProduct_zero] at hra hrb hrc
+      have hBa0 : Ba = 0 := by
+        rcases div_eq_zero_iff.mp hra.symm with h | h
+        · exact h
+        · exact absurd h hla'
+      have hBb0 : Bb = 0 := by
+        rcases div_eq_zero_iff.mp hrb.symm with h | h
+        · exact neg_eq_zero.mp h
+        · exact absurd h hlb'
+      have hBc0 : Bc = 0 := by
+        rcases div_eq_zero_iff.mp hrc.symm with h | h
+        · exact h
+        · exact absurd h hlc'
+      rw [hS, hBa0, hBb0, hBc0] at hSpos
+      norm_num at hSpos
+    have hform := (Matrix.posDef_iff_dotProduct_mulVec.mp hpd).2 hwne
+    rw [star_trivial, scaledGap_form D hab hac hbc d w, hra, hrb, hrc] at hform
+    have hval : td * ud ^ 2 < S := by linarith [hform, hid]
+    have hud : ud = S / K := by
+      rw [eq_div_iff habc, mul_comm]
+      exact hKud
+    have h2 : td * S * S < K ^ 2 * S := by
+      have hK2 : 0 < K ^ 2 := lt_of_le_of_ne (sq_nonneg _) (Ne.symm (pow_ne_zero 2 habc))
+      have hmul := mul_lt_mul_of_pos_left hval hK2
+      calc td * S * S = K ^ 2 * (td * ud ^ 2) := by
+            rw [hud]
+            field_simp
+            try ring
+        _ < K ^ 2 * S := hmul
+    have h1 : td * S < K ^ 2 := lt_of_mul_lt_mul_right h2 hSpos.le
+    have hexp : Ba ^ 2 * lb * lc + Bb ^ 2 * la * lc + Bc ^ 2 * la * lb = S * (la * lb * lc) := by
+      rw [hS]
+      field_simp
+      try ring
+    calc td * (Ba ^ 2 * lb * lc + Bb ^ 2 * la * lc + Bc ^ 2 * la * lb)
+        = (td * S) * (la * lb * lc) := by rw [hexp]; ring
+      _ < K ^ 2 * (la * lb * lc) := mul_lt_mul_of_pos_right h1 (by positivity)
+      _ = K ^ 2 * la * lb * lc := by ring
+
+/-- **THE EXACT CRITERION.**  For an independent triple, the scaled gap is
+positive semidefinite exactly when the weighted average of the four selector
+values is at most the weight of the triple times its value. -/
+theorem fourSet_scaledGap_posSemidef_iff (D : WeightedDesign m 3) {a b c d : Fin m}
+    (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c) (habc : atomBracket D a b c ≠ 0) :
+    (fourWeight D a b c d • subsetSum D {a, b, c} - fourBlock D a b c d).PosSemidef
+      ↔ D.weight a * selectorValue D b c d + D.weight b * selectorValue D a c d
+          + D.weight c * selectorValue D a b d
+        ≤ (D.weight a + D.weight b + D.weight c) * selectorValue D a b c :=
+  ⟨average_le_of_fourSet_scaledGap_posSemidef D hab hac hbc habc,
+    fourSet_scaledGap_posSemidef_of_average_le D hab hac hbc habc⟩
+
+/-- **THE EXACT STRICT CRITERION.** -/
+theorem fourSet_scaledGap_posDef_iff (D : WeightedDesign m 3) {a b c d : Fin m}
+    (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c) (habc : atomBracket D a b c ≠ 0) :
+    (fourWeight D a b c d • subsetSum D {a, b, c} - fourBlock D a b c d).PosDef
+      ↔ D.weight a * selectorValue D b c d + D.weight b * selectorValue D a c d
+          + D.weight c * selectorValue D a b d
+        < (D.weight a + D.weight b + D.weight c) * selectorValue D a b c :=
+  ⟨average_lt_of_fourSet_scaledGap_posDef D hab hac hbc habc,
+    fourSet_scaledGap_posDef_of_average_lt D hab hac hbc habc⟩
+
+/-! ## 9. The four-set tie: no strict scaled gap exactly when the four values agree -/
+
+/-- **THE FOUR-SET TIE.**  In a four-set whose four triples are independent, no
+triple has a positive definite scaled gap exactly when the four selector values
+agree. -/
+theorem selectorValue_eq_iff_forall_not_posDef (D : WeightedDesign m 3) {a b c d : Fin m}
+    (hab : a ≠ b) (hac : a ≠ c) (had : a ≠ d) (hbc : b ≠ c) (hbd : b ≠ d) (hcd : c ≠ d)
+    (habc : atomBracket D a b c ≠ 0) (habd : atomBracket D a b d ≠ 0)
+    (hacd : atomBracket D a c d ≠ 0) (hbcd : atomBracket D b c d ≠ 0) :
+    (selectorValue D b c d = selectorValue D a b c
+        ∧ selectorValue D a c d = selectorValue D a b c
+        ∧ selectorValue D a b d = selectorValue D a b c)
+      ↔ (¬ (fourWeight D a b c d • subsetSum D {a, b, c} - fourBlock D a b c d).PosDef
+        ∧ ¬ (fourWeight D a b c d • subsetSum D {a, b, d} - fourBlock D a b c d).PosDef
+        ∧ ¬ (fourWeight D a b c d • subsetSum D {a, c, d} - fourBlock D a b c d).PosDef
+        ∧ ¬ (fourWeight D a b c d • subsetSum D {b, c, d} - fourBlock D a b c d).PosDef) := by
+  have hta := D.weight_pos a
+  have htb := D.weight_pos b
+  have htc := D.weight_pos c
+  have htd := D.weight_pos d
+  have hiff_d := fourSet_scaledGap_posDef_iff D hab hac hbc habc (d := d)
+  have hiff_c := fourSet_scaledGap_posDef_iff D hab had hbd habd (d := c)
+  have hiff_b := fourSet_scaledGap_posDef_iff D hac had hcd hacd (d := b)
+  have hiff_a := fourSet_scaledGap_posDef_iff D hbc hbd hcd hbcd (d := a)
+  rw [fourWeight_perm_abdc, fourBlock_perm_abdc] at hiff_c
+  rw [fourWeight_perm_acdb, fourBlock_perm_acdb] at hiff_b
+  rw [fourWeight_perm_bcda, fourBlock_perm_bcda] at hiff_a
+  rw [← selectorValue_swapRight D b c d, ← selectorValue_swapRight D a c d] at hiff_c
+  rw [selectorValue_cycle D c d b, selectorValue_cycle D d b c, ← selectorValue_swapRight D a b d,
+    ← selectorValue_swapRight D a b c] at hiff_b
+  rw [selectorValue_cycle D c d a, selectorValue_cycle D d a c, selectorValue_cycle D b d a,
+    selectorValue_cycle D d a b, selectorValue_cycle D b c a, selectorValue_cycle D c a b] at hiff_a
+  rw [hiff_d, hiff_c, hiff_b, hiff_a]
+  constructor
+  · rintro ⟨h1, h2, h3⟩
+    rw [h1, h2, h3]
+    refine ⟨?_, ?_, ?_, ?_⟩ <;> exact not_lt.mpr (le_of_eq (by ring))
+  · rintro ⟨hd, hc, hb, ha⟩
+    rw [not_lt] at hd hc hb ha
+    set s0 := selectorValue D b c d with hs0
+    set s1 := selectorValue D a c d with hs1
+    set s2 := selectorValue D a b d with hs2
+    set s3 := selectorValue D a b c with hs3
+    set τ := D.weight a + D.weight b + D.weight c + D.weight d with hτ
+    set μ := D.weight a * s0 + D.weight b * s1 + D.weight c * s2 + D.weight d * s3 with hμ
+    have m3 : τ * s3 ≤ μ := by
+      rw [hτ, hμ]
+      linarith
+    have m2 : τ * s2 ≤ μ := by
+      rw [hτ, hμ]
+      linarith
+    have m1 : τ * s1 ≤ μ := by
+      rw [hτ, hμ]
+      linarith
+    have m0 : τ * s0 ≤ μ := by
+      rw [hτ, hμ]
+      linarith
+    have hzero : D.weight a * (μ - τ * s0) + D.weight b * (μ - τ * s1)
+        + D.weight c * (μ - τ * s2) + D.weight d * (μ - τ * s3) = 0 := by
+      rw [hτ, hμ]
+      ring
+    have p0 : 0 ≤ D.weight a * (μ - τ * s0) := mul_nonneg hta.le (by linarith)
+    have p1 : 0 ≤ D.weight b * (μ - τ * s1) := mul_nonneg htb.le (by linarith)
+    have p2 : 0 ≤ D.weight c * (μ - τ * s2) := mul_nonneg htc.le (by linarith)
+    have p3 : 0 ≤ D.weight d * (μ - τ * s3) := mul_nonneg htd.le (by linarith)
+    have q0 : μ - τ * s0 = 0 := by
+      have hz : D.weight a * (μ - τ * s0) = 0 := by linarith
+      rcases mul_eq_zero.mp hz with h | h
+      · exact absurd h hta.ne'
+      · exact h
+    have q1 : μ - τ * s1 = 0 := by
+      have hz : D.weight b * (μ - τ * s1) = 0 := by linarith
+      rcases mul_eq_zero.mp hz with h | h
+      · exact absurd h htb.ne'
+      · exact h
+    have q2 : μ - τ * s2 = 0 := by
+      have hz : D.weight c * (μ - τ * s2) = 0 := by linarith
+      rcases mul_eq_zero.mp hz with h | h
+      · exact absurd h htc.ne'
+      · exact h
+    have q3 : μ - τ * s3 = 0 := by
+      have hz : D.weight d * (μ - τ * s3) = 0 := by linarith
+      rcases mul_eq_zero.mp hz with h | h
+      · exact absurd h htd.ne'
+      · exact h
+    have hτpos : 0 < τ := by
+      rw [hτ]
+      linarith
+    refine ⟨?_, ?_, ?_⟩
+    · exact mul_left_cancel₀ hτpos.ne' (by linarith)
+    · exact mul_left_cancel₀ hτpos.ne' (by linarith)
+    · exact mul_left_cancel₀ hτpos.ne' (by linarith)
 
 end Gtz

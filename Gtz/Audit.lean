@@ -46011,3 +46011,9 @@ and the primitive tie package. -/
 #print axioms Gtz.exists_overread_probe_of_isTie
 #print axioms Gtz.exists_overread_probe_of_isPrimitiveDesign_of_isTie
 #print axioms Gtz.selectorValue_eq_of_isTie_fourThree
+#print axioms Gtz.atom_dotProduct_readingProbe
+#print axioms Gtz.average_le_of_fourSet_scaledGap_posSemidef
+#print axioms Gtz.average_lt_of_fourSet_scaledGap_posDef
+#print axioms Gtz.fourSet_scaledGap_posSemidef_iff
+#print axioms Gtz.fourSet_scaledGap_posDef_iff
+#print axioms Gtz.selectorValue_eq_iff_forall_not_posDef
