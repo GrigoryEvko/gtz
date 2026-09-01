@@ -1930,6 +1930,7 @@ import Gtz.Wave.LeverageSpectralFloor
 import Gtz.Wave.LeverageCeiling
 import Gtz.Wave.LeverageFloorFence
 import Gtz.Wave.SupportLawSurface
+import Gtz.Wave.WeightedProjectionCovering
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -7486,8 +7487,6 @@ import Gtz.Wave.SupportLawSurface
 #print axioms Gtz.eigenvalue_le_one_of_posSemidef_one_sub
 #print axioms Gtz.det_le_eigenvalue_of_posSemidef_of_posSemidef_one_sub
 #print axioms Gtz.det_le_dotProduct_mulVec_of_posSemidef_of_posSemidef_one_sub
-#print axioms Gtz.posSemidef_projectionOfDesign
-#print axioms Gtz.posSemidef_one_sub_projectionOfDesign
 #print axioms Gtz.shadowDeterminant_le_dotProduct_mulVec_of_pick
 #print axioms Gtz.shadowDeterminant_le_dotProduct_mulVec_of_support
 #print axioms Gtz.rank_pos_of_isChartArgmaxValue
@@ -45873,3 +45872,8 @@ and the primitive tie package. -/
 #print axioms Gtz.supportLawSixThree_of_secondInvariantNonneg_of_coMinorNonneg
 #print axioms Gtz.gtzWeighted_six_three_of_secondInvariantNonneg_of_coMinorNonneg
 #print axioms Gtz.gapDet_nonpos_of_isTie_of_secondInvariant_nonneg
+
+-- The weighted projection chart of the cell
+#print axioms Gtz.weightedProjectionCoveringSixThree_of_loewnerBlockCovering
+#print axioms Gtz.gtzWeighted_six_three_of_weightedProjectionCovering
+#print axioms Gtz.gtzWeighted_six_three_of_loewnerBlockCovering

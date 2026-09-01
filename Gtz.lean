@@ -8127,3 +8127,6 @@ import Gtz.Wave.LeverageFloorFence
 -- The open surface is ONE Prop: the support law alone closes the cell. The
 -- pair family is replaced by the weaker second-invariant family.
 import Gtz.Wave.SupportLawSurface
+-- The weighted projection chart: a matrix statement with no design vocabulary
+-- closes the cell, and its convex Loewner relaxation closes it too.
+import Gtz.Wave.WeightedProjectionCovering
