@@ -8102,6 +8102,10 @@ import Gtz.Wave.FourThreeNestedTraceInequality
 -- The four true/false nested copy choices rewrite to the four asymmetric
 -- physical-trace corners and close the abstract two-split limit at once.
 import Gtz.Wave.FourThreeFourChoiceTraceKill
+-- Literal paths, later whitener, and first/second perturbation families for an
+-- actual double corrected merge; their complete packages inherit the
+-- primitive six-point tie sign.
+import Gtz.Wave.ActualDoubleMergePerturbations
 -- Local planar equality rigidity: silence against a tight cluster triangle
 -- plus nonpositive product-conic defect forces an existing cluster atom.
 import Gtz.Planar.SilentVertexRigidity
