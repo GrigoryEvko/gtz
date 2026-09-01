@@ -8160,3 +8160,6 @@ import Gtz.Wave.RankTwoTransversalParseval
 -- Sylvester in the frame of a pole: a planar cover leaves one determinant sign,
 -- for the cross lifts and the spike triples at a tie-branch pole.
 import Gtz.Wave.PolarSylvester
+-- Every independent triple through a tie-branch pole has nonpositive gap
+-- determinant, and so does every independent triple in the K_4 pattern.
+import Gtz.Wave.TieBranchDeterminantSigns
