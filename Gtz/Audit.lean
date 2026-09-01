@@ -1935,6 +1935,7 @@ import Gtz.Wave.ExactPolarCover
 import Gtz.Wave.ProjectionCoveringTotalFence
 import Gtz.Wave.PolarPlanarDesign
 import Gtz.Wave.PolarPlanarTieStructure
+import Gtz.Wave.PolarPlanarTiePattern
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -45914,3 +45915,7 @@ and the primitive tie package. -/
 #print axioms Gtz.polarPlanarDesignAt_isTie_structure
 #print axioms Gtz.exists_coplanar_of_polarPlanarDesignAt_isTie
 #print axioms Gtz.exists_posDef_pair_of_polarPlanarDesignAt_of_noCoplanar
+
+-- The tie branch at a pole of a primitive tie
+#print axioms Gtz.parallelClass_card_le_two_of_polarPlanarDesignAt_isTie
+#print axioms Gtz.two_coplanar_pairs_of_polarPlanarDesignAt_isTie

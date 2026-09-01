@@ -8143,3 +8143,5 @@ import Gtz.Wave.PolarPlanarDesign
 -- The tie branch at a pole: the parallel classes of the planar design are the
 -- atoms coplanar with the pole, with the rank-two class weight law.
 import Gtz.Wave.PolarPlanarTieStructure
+-- At a primitive tie a tie-branch pole carries exactly two coplanar pairs.
+import Gtz.Wave.PolarPlanarTiePattern
