@@ -8145,3 +8145,6 @@ import Gtz.Wave.PolarPlanarDesign
 import Gtz.Wave.PolarPlanarTieStructure
 -- At a primitive tie a tie-branch pole carries exactly two coplanar pairs.
 import Gtz.Wave.PolarPlanarTiePattern
+-- Cross flatness at a tie-branch pole: the bracket of the pole with a pair
+-- not coplanar with it is pinned by the two cross norms.
+import Gtz.Wave.PolarPlanarCrossFlat
