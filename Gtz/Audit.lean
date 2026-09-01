@@ -1931,6 +1931,7 @@ import Gtz.Wave.LeverageCeiling
 import Gtz.Wave.LeverageFloorFence
 import Gtz.Wave.SupportLawSurface
 import Gtz.Wave.WeightedProjectionCovering
+import Gtz.Wave.ExactPolarCover
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -45877,3 +45878,8 @@ and the primitive tie package. -/
 #print axioms Gtz.weightedProjectionCoveringSixThree_of_loewnerBlockCovering
 #print axioms Gtz.gtzWeighted_six_three_of_weightedProjectionCovering
 #print axioms Gtz.gtzWeighted_six_three_of_loewnerBlockCovering
+
+-- The polar cover at the exact margin
+#print axioms Gtz.exists_exactPolarCover
+#print axioms Gtz.exactPolarCover_tilt_ge_of_isTie
+#print axioms Gtz.exactPolarCover_light_atom_of_isTie

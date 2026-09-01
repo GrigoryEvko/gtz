@@ -8130,3 +8130,6 @@ import Gtz.Wave.SupportLawSurface
 -- The weighted projection chart: a matrix statement with no design vocabulary
 -- closes the cell, and its convex Loewner relaxation closes it too.
 import Gtz.Wave.WeightedProjectionCovering
+-- The polar cover at the exact margin t/(1 - t), with no share parameter. At a
+-- tie every exact cover carries the full tilt budget and holds a light atom.
+import Gtz.Wave.ExactPolarCover
