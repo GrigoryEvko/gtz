@@ -1460,6 +1460,7 @@ import Gtz.Wave.MergeChoicePerturbationLimit
 import Gtz.Wave.SpikeFaceSecondLightExtraction
 import Gtz.Wave.NestedCorrectedMergeSlopeLimit
 import Gtz.Wave.FourThreeNestedTraceKill
+import Gtz.Wave.FourThreeRecenteredDetSlope
 import Gtz.Planar.SilentVertexRigidity
 import Gtz.Planar.SilentAtomRigidity
 import Gtz.Wave.InvariantBudgets
@@ -45789,6 +45790,9 @@ and the primitive tie package. -/
 #print axioms Gtz.tendsto_det_add_nestedPerturbations_div_scale
 #print axioms Gtz.tendsto_det_add_nestedPerturbations_div_scale_split
 #print axioms Gtz.false_of_fourThree_recenteredTwoSplit_asymmetric_trace_nonpos
+#print axioms Gtz.fourThreeTotalTriple_card
+#print axioms Gtz.fourThreeDeterminantScale_pos
+#print axioms Gtz.tendsto_fourThree_recenteredTotalGapDet_div_scale
 
 -- One-point equality rigidity on the planar product conic
 #print axioms Gtz.silent_heavy_nonposDefect_is_cluster

@@ -8091,6 +8091,10 @@ import Gtz.Wave.NestedCorrectedMergeSlopeLimit
 -- adjugate-trace units with arbitrary positive per-block scales; zero traces
 -- transport to the explicit four-three split profiles and force contradiction.
 import Gtz.Wave.FourThreeNestedTraceKill
+-- Every total triple of a four-three tie has a positive determinant scale,
+-- and same-weight recentering turns its physical determinant derivative into
+-- that scale times the explicit four-three chart tangent slope.
+import Gtz.Wave.FourThreeRecenteredDetSlope
 -- Local planar equality rigidity: silence against a tight cluster triangle
 -- plus nonpositive product-conic defect forces an existing cluster atom.
 import Gtz.Planar.SilentVertexRigidity
