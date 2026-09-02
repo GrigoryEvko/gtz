@@ -8225,3 +8225,6 @@ import Gtz.Wave.ChartStationaryAtomQuadric
 -- The elliptic strict level cell in the projection chart: the shifted point of a
 -- chart stationary datum, its chart quadric, and the reduction of (6,3) to the cell
 import Gtz.Wave.EllipticLevelChartCell
+-- A crux has at most one floor atom, so the level cell needs only the elliptic chart
+-- points with at most one zero weight
+import Gtz.Wave.CruxFloorAtoms

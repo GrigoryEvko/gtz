@@ -1959,6 +1959,7 @@ import Gtz.Wave.SymmetricCollapseRotate
 import Gtz.Wave.CriticalQuadricDetermination
 import Gtz.Wave.ChartStationaryAtomQuadric
 import Gtz.Wave.EllipticLevelChartCell
+import Gtz.Wave.CruxFloorAtoms
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -46118,3 +46119,13 @@ and the primitive tie package. -/
 #print axioms Gtz.exists_posDef_chartLevelGap_submatrix_of_chartGtz
 #print axioms Gtz.exists_posDef_chartLevelGap_submatrix_of_gtzWeighted_six_three
 #print axioms Gtz.isEllipticChartPoint_chartPointOfDesign_of_isEllipticDesign
+
+-- A crux has at most one floor atom, a zero shifted weight is a floor atom, and the
+-- level cell with at most one zero weight gives weighted GTZ at (6,3)
+#print axioms Gtz.SixThreeCrux.false_of_two_floor_atoms
+#print axioms Gtz.weight_eq_neg_value_of_shiftedChartPoint_weight_eq_zero
+#print axioms Gtz.SixThreeCrux.hasAtMostOneZeroWeight_shiftedChartPoint
+#print axioms Gtz.ellipticStrictLevelChartCellAtMostOneZero_of_ellipticStrictLevelChartCell
+#print axioms Gtz.SixThreeCrux.false_of_ellipticStrictLevelChartCellAtMostOneZero
+#print axioms Gtz.isEmpty_sixThreeCrux_of_ellipticStrictLevelChartCellAtMostOneZero
+#print axioms Gtz.gtzWeighted_six_three_of_ellipticStrictLevelChartCellAtMostOneZero
