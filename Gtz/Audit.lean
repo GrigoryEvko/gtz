@@ -1970,6 +1970,7 @@ import Gtz.Wave.PlanarFrameLaw
 import Gtz.Wave.PlanarClosedLaws
 import Gtz.Wave.PlanarChartBridge
 import Gtz.Wave.SummedConicPositive
+import Gtz.Wave.CruxUnitNormalForm
 import Gtz.Wave.IcosahedralFakeCrux
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
@@ -46280,3 +46281,21 @@ and the primitive tie package. -/
 #print axioms Gtz.SixThreeCrux.isStressFreeDesign
 #print axioms Gtz.SixThreeCrux.summedConic_posSemidef_of_crux
 #print axioms Gtz.SixThreeCrux.exists_posSemidef_summedConic
+
+-- The unit-norm normal form of a crux: the five-atom frame at a general value, the strict
+-- positivity of the summed conic of a crux, the root of a positive definite form, the
+-- unit length of the congruated atoms, the transport of the subset sum, of Parseval, of
+-- domination, the trace of the frame operator, and the reduction of the target
+#print axioms Gtz.fiveFrame_sub_level_eq_sum_excess_of_value
+#print axioms Gtz.SixThreeCrux.summedConic_posDef
+#print axioms Gtz.SixThreeCrux.exists_posDef_summedConic
+#print axioms Gtz.exists_root_of_posDef
+#print axioms Gtz.dotProduct_normalizedAtom_self
+#print axioms Gtz.normalizedAtom_unit
+#print axioms Gtz.subsetSum_normalizedAtom
+#print axioms Gtz.sum_weight_smul_atomMatrix_normalizedAtom
+#print axioms Gtz.trace_normalizedFrame
+#print axioms Gtz.posDef_normalizedFrame
+#print axioms Gtz.dominates_iff_normalized
+#print axioms Gtz.SixThreeCrux.exists_unitNormalForm
+#print axioms Gtz.gtzWeighted_six_three_of_unitNormalForm

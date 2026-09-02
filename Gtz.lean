@@ -8261,6 +8261,10 @@ import Gtz.Wave.PlanarChartBridge
 -- The summed conic law: at a tie of a stress-free design, the symmetric matrix that reads
 -- one at every atom is positive semidefinite, through the five-atom frame law.
 import Gtz.Wave.SummedConicPositive
+-- The unit-norm normal form of a crux: the summed conic of a crux is positive definite,
+-- and its root congruates the six atoms to unit vectors with a positive definite frame
+-- operator of trace one. The target follows from the normal form statement.
+import Gtz.Wave.CruxUnitNormalForm
 -- The icosahedral fake crux: the exact record of the closed-law scoreboard, with the
 -- two frame laws through trace certificates, and a chart objective above the level.
 import Gtz.Wave.IcosahedralFakeCrux
