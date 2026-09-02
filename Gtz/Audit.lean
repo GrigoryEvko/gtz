@@ -1955,6 +1955,7 @@ import Gtz.Wave.TieBranchDeterminantSigns
 import Gtz.Wave.FourSetSelector
 import Gtz.Wave.DominatedPair
 import Gtz.Wave.DominatedPairCollapse
+import Gtz.Wave.SymmetricCollapseRotate
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -46060,3 +46061,16 @@ and the primitive tie package. -/
 #print axioms Gtz.SymmetricCollapseData.gapBFA_posDef_of_affine
 #print axioms Gtz.SymmetricCollapseData.gapBFW_posDef_of_affine
 #print axioms Gtz.SymmetricCollapseData.not_isTie_of_orbit_overlap
+
+-- The three-fold symmetry of the Klein-symmetric family: the coordinate
+-- permutation of a design, the rotation, its tie equivalence, the orbit map,
+-- and the two-light-pairs kill
+#print axioms Gtz.isTie_coordPermDesign_iff
+#print axioms Gtz.posDef_fin_three_iff''
+#print axioms Gtz.SymmetricCollapseData.design_rotate
+#print axioms Gtz.SymmetricCollapseData.isTie_rotate_iff
+#print axioms Gtz.SymmetricCollapseData.orbitStrict_rotate_iff
+#print axioms Gtz.SymmetricCollapseData.not_isTie_of_two_light
+#print axioms Gtz.SymmetricCollapseData.not_isTie_of_rotate_inTubeSmall
+#print axioms Gtz.SymmetricCollapseData.not_isTie_of_rotate_orbit_overlap
+#print axioms Gtz.SymmetricCollapseData.not_isTie_of_rotate_rotate_orbit_overlap

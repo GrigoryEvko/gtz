@@ -8211,3 +8211,8 @@ import Gtz.Wave.DominatedPair
 -- on explicit coordinate regions; the heavy-pair region touches the singular
 -- point.
 import Gtz.Wave.DominatedPairCollapse
+-- The three-fold symmetry of the Klein-symmetric family: a permutation of the
+-- coordinates of any design preserves the tie predicate, the 3-cycle of the
+-- pairs is a member of the family, and every kill transports to two rotated
+-- weight corners.
+import Gtz.Wave.SymmetricCollapseRotate
