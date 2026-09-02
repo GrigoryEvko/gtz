@@ -8284,3 +8284,6 @@ import Gtz.Wave.LevelConicPencil
 -- The icosahedral fake crux: the exact record of the closed-law scoreboard, with the
 -- two frame laws through trace certificates, and a chart objective above the level.
 import Gtz.Wave.IcosahedralFakeCrux
+-- The far region of the Klein-symmetric family: two leaves of the light kill hold at
+-- every weight under a short spike, and the six symmetric images exclude a tie.
+import Gtz.Wave.SymmetricCollapseGlobal

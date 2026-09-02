@@ -1976,6 +1976,7 @@ import Gtz.Wave.ConicLeverageFloor
 import Gtz.Wave.StrictAllHeavyTie
 import Gtz.Wave.LevelConicPencil
 import Gtz.Wave.IcosahedralFakeCrux
+import Gtz.Wave.SymmetricCollapseGlobal
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -46374,3 +46375,17 @@ and the primitive tie package. -/
 #print axioms Gtz.SixThreeCrux.exists_pencil_bound
 #print axioms Gtz.SixThreeCrux.neg_value_le_weight_of_pencil
 #print axioms Gtz.isSummedConic_iff_isPrescribedConic
+#print axioms Gtz.SymmetricCollapseData.tw_mul_wq_sq_sub_one
+#print axioms Gtz.SymmetricCollapseData.one_lt_wq_sq_of_short_q
+#print axioms Gtz.SymmetricCollapseData.one_lt_two_mul_wq_sq_sub_one_of_short_q
+#print axioms Gtz.SymmetricCollapseData.gapWGB_posDef_of_short_q
+#print axioms Gtz.SymmetricCollapseData.gapWAE_posDef_of_short_q
+#print axioms Gtz.SymmetricCollapseData.orbitStrict_of_short_q
+#print axioms Gtz.SymmetricCollapseData.not_isTie_of_short_q
+#print axioms Gtz.SymmetricCollapseData.orbitStrict_of_short_n
+#print axioms Gtz.SymmetricCollapseData.orbitStrict_of_short_ghost_p
+#print axioms Gtz.SymmetricCollapseData.orbitStrict_of_short_heavy_n
+#print axioms Gtz.SymmetricCollapseData.orbitStrict_of_short_spike_p
+#print axioms Gtz.SymmetricCollapseData.orbitStrict_of_short_heavy_q
+#print axioms Gtz.SymmetricCollapseData.not_isTie_of_short_coordinate
+#print axioms Gtz.symmetricCollapseShortSpikeLeaves_holds
