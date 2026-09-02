@@ -8251,6 +8251,9 @@ import Gtz.Wave.FiveAtomFrameLaw
 -- The planar frame law: a reweighted planar frame at an axis above its padded level puts
 -- the value below the chart objective, through the proved (5,2) case, at every crux.
 import Gtz.Wave.PlanarFrameLaw
+-- The summed conic law: at a tie of a stress-free design, the symmetric matrix that reads
+-- one at every atom is positive semidefinite, through the five-atom frame law.
+import Gtz.Wave.SummedConicPositive
 -- The icosahedral fake crux: the exact record of the closed-law scoreboard, with the
 -- two frame laws through trace certificates, and a chart objective above the level.
 import Gtz.Wave.IcosahedralFakeCrux

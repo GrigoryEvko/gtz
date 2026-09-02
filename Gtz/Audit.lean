@@ -1967,6 +1967,7 @@ import Gtz.Wave.DatumWitnessSqrtTwo
 import Gtz.Wave.LevelDeterminantSum
 import Gtz.Wave.FiveAtomFrameLaw
 import Gtz.Wave.PlanarFrameLaw
+import Gtz.Wave.SummedConicPositive
 import Gtz.Wave.IcosahedralFakeCrux
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
@@ -46237,3 +46238,16 @@ and the primitive tie package. -/
 #print axioms Gtz.SixThreeCrux.planarFrame_not_posSemidef
 #print axioms Gtz.planarFrame_one
 #print axioms Gtz.SixThreeCrux.one_le_cornerPaddedTotal
+
+-- The summed conic law: existence of the summed conic at a stress-free design, its trace,
+-- the expansion of a symmetric matrix in the atom matrices, the spanning lemma for a matrix
+-- orthogonal to the conic, the positivity law in contrapositive form, at a tie, packaged
+-- with the trace, and at a crux
+#print axioms Gtz.exists_summedConic_of_stressFree
+#print axioms Gtz.trace_summedConic
+#print axioms Gtz.exists_expansion_of_stressFree
+#print axioms Gtz.exists_coefficients_of_orthogonal_summedConic
+#print axioms Gtz.chartObjective_pos_of_not_posSemidef_summedConic
+#print axioms Gtz.summedConic_posSemidef_of_tie
+#print axioms Gtz.exists_posSemidef_summedConic_of_tie
+#print axioms Gtz.SixThreeCrux.summedConic_posSemidef
