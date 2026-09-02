@@ -1968,6 +1968,7 @@ import Gtz.Wave.LevelDeterminantSum
 import Gtz.Wave.FiveAtomFrameLaw
 import Gtz.Wave.PlanarFrameLaw
 import Gtz.Wave.PlanarClosedLaws
+import Gtz.Wave.AsymmetricPaddedPair
 import Gtz.Wave.PlanarChartBridge
 import Gtz.Wave.SummedConicPositive
 import Gtz.Wave.CruxUnitNormalForm
@@ -46299,3 +46300,17 @@ and the primitive tie package. -/
 #print axioms Gtz.dominates_iff_normalized
 #print axioms Gtz.SixThreeCrux.exists_unitNormalForm
 #print axioms Gtz.gtzWeighted_six_three_of_unitNormalForm
+
+-- The asymmetric padded pair law: the padded weights at a ratio and its reciprocal, the
+-- symmetric case recovered at ratio one, the two Schur identities at a general ratio, the
+-- two level minors above zero, the law itself, and the crux consumer at every ratio
+#print axioms Gtz.planarPaddedWeightR_one
+#print axioms Gtz.paddedPlanarDiagR_one
+#print axioms Gtz.paddedPlanarPairMinorR_one
+#print axioms Gtz.levelPairMinor_eq_paddedR
+#print axioms Gtz.levelTripleMinor_eq_paddedR
+#print axioms Gtz.levelPairMinor_pos_of_paddedPairR
+#print axioms Gtz.levelTripleMinor_pos_of_paddedPairR
+#print axioms Gtz.lt_chartObjective_of_paddedPairR
+#print axioms Gtz.SixThreeCrux.not_paddedPlanarPairR_pos
+#print axioms Gtz.lt_chartObjective_of_paddedPair_of_paddedPairR

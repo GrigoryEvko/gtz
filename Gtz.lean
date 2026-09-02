@@ -8254,6 +8254,9 @@ import Gtz.Wave.PlanarFrameLaw
 -- The closed corollaries of the planar frame law: the padded pair law in chart
 -- coordinates, and the isotropic planar frame law with weights that can vanish.
 import Gtz.Wave.PlanarClosedLaws
+-- The asymmetric padded pair law: the rank-one term of the Schur complement splits between
+-- the two atoms of a pair at any positive ratio, and the symmetric law is the ratio one.
+import Gtz.Wave.AsymmetricPaddedPair
 -- The bridge between the chart plane and the design plane: the transport of the plane
 -- projector, the strict trace certificate, the landed planar law at the icosahedral
 -- witness, and the summed conic of a crux with no stress-free hypothesis.
