@@ -1960,6 +1960,7 @@ import Gtz.Wave.CriticalQuadricDetermination
 import Gtz.Wave.ChartStationaryAtomQuadric
 import Gtz.Wave.EllipticLevelChartCell
 import Gtz.Wave.CruxFloorAtoms
+import Gtz.Wave.CruxNoFloorAtom
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -46129,3 +46130,19 @@ and the primitive tie package. -/
 #print axioms Gtz.SixThreeCrux.false_of_ellipticStrictLevelChartCellAtMostOneZero
 #print axioms Gtz.isEmpty_sixThreeCrux_of_ellipticStrictLevelChartCellAtMostOneZero
 #print axioms Gtz.gtzWeighted_six_three_of_ellipticStrictLevelChartCellAtMostOneZero
+
+-- The planar chart point at an axis atom, the corner Schur identity, the strict floor
+-- law, the strict weight floor at a crux, and the equivalence of (6,3) with the
+-- elliptic strict level cell on positive weights
+#print axioms Gtz.planarChart_mul_self
+#print axioms Gtz.trace_planarChart
+#print axioms Gtz.corner_schur_identity
+#print axioms Gtz.posDef_gap_triple_sub_smul_of_planar_pair
+#print axioms Gtz.value_lt_chartObjective_of_posDef_gap_submatrix_sub_smul_of_injective
+#print axioms Gtz.neg_weight_lt_chartObjective_of_unique_lightest
+#print axioms Gtz.SixThreeCrux.weight_add_value_pos
+#print axioms Gtz.SixThreeCrux.shiftedChartPoint_weight_pos
+#print axioms Gtz.SixThreeCrux.false_of_ellipticStrictLevelChartCellPositive
+#print axioms Gtz.gtzWeighted_six_three_of_ellipticStrictLevelChartCellPositive
+#print axioms Gtz.ellipticStrictLevelChartCellPositive_of_gtzWeighted_six_three
+#print axioms Gtz.gtzWeighted_six_three_iff_ellipticStrictLevelChartCellPositive

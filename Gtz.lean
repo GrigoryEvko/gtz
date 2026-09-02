@@ -8228,3 +8228,6 @@ import Gtz.Wave.EllipticLevelChartCell
 -- A crux has at most one floor atom, so the level cell needs only the elliptic chart
 -- points with at most one zero weight
 import Gtz.Wave.CruxFloorAtoms
+-- The strict weight floor at a crux through rank-two GTZ on the plane orthogonal to
+-- a floor atom, and the equivalence of (6,3) with the positive-weight level cell
+import Gtz.Wave.CruxNoFloorAtom
