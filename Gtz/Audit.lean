@@ -46373,3 +46373,4 @@ and the primitive tie package. -/
 #print axioms Gtz.SixThreeCrux.neg_value_mul_quadForm_le
 #print axioms Gtz.SixThreeCrux.exists_pencil_bound
 #print axioms Gtz.SixThreeCrux.neg_value_le_weight_of_pencil
+#print axioms Gtz.isSummedConic_iff_isPrescribedConic

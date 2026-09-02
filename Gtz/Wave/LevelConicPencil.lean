@@ -18,8 +18,9 @@ BOUND: for every probe `x`,
     `(-v) · xᵀ Λ x ≤ xᵀ N x`.
 
 At the atom `x = g_c` the pencil bound reads `(-v) / t_c ≤ 1`, the weight floor. At a
-uniform weight `Λ = 6 N` and the pencil bound is the floor. At a nonuniform weight the
-pencil bound is a closed law of its own.
+uniform weight `Λ = 6 N` and the pencil bound is the floor. Measured, not proved: at a
+nonuniform weight the pencil bound is stronger than the floor
+(`scratchpad/fakecrux/qaudit_pencil.jl`). No theorem of this module states that.
 
 ## The proof
 
@@ -66,7 +67,8 @@ def IsInverseWeightConic (design : WeightedDesign 6 3) (conic : Matrix (Fin 3) (
     Prop :=
   IsPrescribedConic design (fun atomIndex => (design.weight atomIndex)⁻¹) conic
 
-/-- The summed conic is the prescribed conic with reading one. -/
+/-- The summed conic is the prescribed conic with reading one. No consumer at this time:
+the crux theorems read the summed conic directly. -/
 theorem isSummedConic_iff_isPrescribedConic (design : WeightedDesign 6 3)
     (conic : Matrix (Fin 3) (Fin 3) ℝ) :
     IsSummedConic design conic ↔ IsPrescribedConic design (fun _ => 1) conic :=
