@@ -8238,3 +8238,7 @@ import Gtz.Wave.CornerThresholdLaw
 -- form, a positive sum gives a triple strictly above the level, and a crux has a
 -- nonpositive sum at every pair whose level block is positive definite
 import Gtz.Wave.PairAveragingLaw
+-- The kernel witness in `Q(√2)`: a full stationary datum at a negative value that
+-- satisfies every closed law and is not a crux, so a kill must consume the argmax
+-- condition.
+import Gtz.Wave.DatumWitnessSqrtTwo

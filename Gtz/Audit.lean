@@ -1963,6 +1963,7 @@ import Gtz.Wave.CruxFloorAtoms
 import Gtz.Wave.CruxNoFloorAtom
 import Gtz.Wave.CornerThresholdLaw
 import Gtz.Wave.PairAveragingLaw
+import Gtz.Wave.DatumWitnessSqrtTwo
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -46177,3 +46178,14 @@ and the primitive tie package. -/
 #print axioms Gtz.lt_chartObjective_of_outsideMinorSum_pos
 #print axioms Gtz.SixThreeCrux.outsideMinorSum_nonpos
 #print axioms Gtz.SixThreeCrux.pair_average_bound
+
+-- The kernel witness in `Q(√2)`: the chart, the full first-order datum at a negative
+-- value, the four closed laws at the witness, the positive definite level block that
+-- puts the value below the objective, and the closed door
+#print axioms Gtz.datumWitnessChart_mul_self
+#print axioms Gtz.datumWitness_isChartStationaryData
+#print axioms Gtz.datumWitnessValue_neg
+#print axioms Gtz.datumWitness_corner_slack
+#print axioms Gtz.datumWitness_outsideMinorSum_nonpos
+#print axioms Gtz.datumWitnessValue_lt_chartObjective
+#print axioms Gtz.datum_and_closed_laws_do_not_exclude_negative_value
