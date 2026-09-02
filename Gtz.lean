@@ -8276,6 +8276,11 @@ import Gtz.Wave.ConicLeverageFloor
 -- deflation give a strict dominator at an atom of leverage one. The unit-leverage residue
 -- is discharged at every pattern that forbids a parallel pair.
 import Gtz.Wave.StrictAllHeavyTie
+-- The level conic of a crux and the pencil value bound: a stress-free design carries one
+-- conic for every prescription of atom readings, the level conic at the crux value is the
+-- range block of the assembly and is positive semidefinite, and the pencil bound
+-- `(-v) x^T Lambda x <= x^T N x` holds at every probe.
+import Gtz.Wave.LevelConicPencil
 -- The icosahedral fake crux: the exact record of the closed-law scoreboard, with the
 -- two frame laws through trace certificates, and a chart objective above the level.
 import Gtz.Wave.IcosahedralFakeCrux

@@ -1974,6 +1974,7 @@ import Gtz.Wave.SummedConicPositive
 import Gtz.Wave.CruxUnitNormalForm
 import Gtz.Wave.ConicLeverageFloor
 import Gtz.Wave.StrictAllHeavyTie
+import Gtz.Wave.LevelConicPencil
 import Gtz.Wave.IcosahedralFakeCrux
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
@@ -46348,3 +46349,27 @@ and the primitive tie package. -/
 #print axioms Gtz.stratumIsTieFreeAtUnitLeverage_of_patternForbidsParallelPair
 #print axioms Gtz.stratumIsTieFreeAtUnitLeverage_lineFamiliesSix
 #print axioms Gtz.hingeHoldsAtSize_of_allHeavyLedger_sixThree
+-- The level conic of a crux and the pencil value bound: existence, trace and uniqueness of
+-- a prescribed conic, the identity of the level conic as the summed conic plus the value
+-- times the inverse-weight conic, the range block of the assembly, positivity of the level
+-- conic at a crux, the pencil bound at every probe, and the weight floor as its atom reading
+#print axioms Gtz.exists_prescribedConic_of_stressFree
+#print axioms Gtz.trace_prescribedConic
+#print axioms Gtz.trace_levelConic
+#print axioms Gtz.eq_zero_of_readings_eq_zero_of_stressFree
+#print axioms Gtz.prescribedConic_unique_of_stressFree
+#print axioms Gtz.isLevelConic_add_smul
+#print axioms Gtz.levelConic_eq_add_smul_of_stressFree
+#print axioms Gtz.inverseWeightConic_eq_six_smul_summedConic_of_uniform
+#print axioms Gtz.mul_mul_transpose_apply_diag
+#print axioms Gtz.assemblyRangeBlock_posSemidef
+#print axioms Gtz.assemblyRangeBlock_transpose
+#print axioms Gtz.projection_mul_assembly_mul_projection
+#print axioms Gtz.dotProduct_assemblyRangeBlock_mulVec
+#print axioms Gtz.isLevelConic_six_smul_assemblyRangeBlock
+#print axioms Gtz.SixThreeCrux.levelConic_posSemidef
+#print axioms Gtz.SixThreeCrux.exists_posSemidef_levelConic
+#print axioms Gtz.SixThreeCrux.exists_inverseWeightConic
+#print axioms Gtz.SixThreeCrux.neg_value_mul_quadForm_le
+#print axioms Gtz.SixThreeCrux.exists_pencil_bound
+#print axioms Gtz.SixThreeCrux.neg_value_le_weight_of_pencil
