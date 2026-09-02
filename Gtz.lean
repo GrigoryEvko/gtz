@@ -8231,3 +8231,6 @@ import Gtz.Wave.CruxFloorAtoms
 -- The strict weight floor at a crux through rank-two GTZ on the plane orthogonal to
 -- a floor atom, and the equivalence of (6,3) with the positive-weight level cell
 import Gtz.Wave.CruxNoFloorAtom
+-- The corner threshold law: an atom with positive corner slack lies in a triple strictly
+-- above the level, and the crux value is above minus thirty-seven thousandths
+import Gtz.Wave.CornerThresholdLaw

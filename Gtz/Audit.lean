@@ -1961,6 +1961,7 @@ import Gtz.Wave.ChartStationaryAtomQuadric
 import Gtz.Wave.EllipticLevelChartCell
 import Gtz.Wave.CruxFloorAtoms
 import Gtz.Wave.CruxNoFloorAtom
+import Gtz.Wave.CornerThresholdLaw
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -46146,3 +46147,20 @@ and the primitive tie package. -/
 #print axioms Gtz.gtzWeighted_six_three_of_ellipticStrictLevelChartCellPositive
 #print axioms Gtz.ellipticStrictLevelChartCellPositive_of_gtzWeighted_six_three
 #print axioms Gtz.gtzWeighted_six_three_iff_ellipticStrictLevelChartCellPositive
+
+-- The corner threshold law: the padded planar chart point, the corner identity at a
+-- level, the strict triple from a weak padded pair, the law itself, and the crux value
+-- bound above minus thirty-seven thousandths
+#print axioms Gtz.cornerPaddedTotal_eq
+#print axioms Gtz.cornerPaddedTotal_lt_one
+#print axioms Gtz.corner_level_identity
+#print axioms Gtz.quadForm_padded_pair
+#print axioms Gtz.posDef_gap_triple_sub_smul_of_padded_pair
+#print axioms Gtz.exists_posDef_gap_triple_sub_smul_of_corner_slack
+#print axioms Gtz.lt_chartObjective_of_corner_slack
+#print axioms Gtz.SixThreeCrux.cornerEntry_pos
+#print axioms Gtz.SixThreeCrux.corner_slack_nonneg
+#print axioms Gtz.SixThreeCrux.three_mul_share_le
+#print axioms Gtz.tangent_share_bound
+#print axioms Gtz.SixThreeCrux.quadratic_value_bound
+#print axioms Gtz.SixThreeCrux.neg_thirty_seven_thousandths_lt_value
