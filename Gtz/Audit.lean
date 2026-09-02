@@ -1966,6 +1966,7 @@ import Gtz.Wave.PairAveragingLaw
 import Gtz.Wave.DatumWitnessSqrtTwo
 import Gtz.Wave.LevelDeterminantSum
 import Gtz.Wave.FiveAtomFrameLaw
+import Gtz.Wave.PlanarFrameLaw
 import Gtz.Wave.IcosahedralFakeCrux
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
@@ -46222,3 +46223,17 @@ and the primitive tie package. -/
 #print axioms Gtz.ico_planar_not_posDef
 #print axioms Gtz.icoValue_lt_chartObjective
 #print axioms Gtz.closed_laws_do_not_exclude_negative_value
+
+-- The planar frame law: the square identity at a planar image, the reweighted planar chart
+-- point, the pullback of the dominating pair, the corner identity at a scaled pair, the law
+-- itself, the two crux consumers, and the uniform case that is the corner law
+#print axioms Gtz.planar_norm_bound
+#print axioms Gtz.lam_mul_transpose_mulVec_le
+#print axioms Gtz.planarFrameChartPoint
+#print axioms Gtz.exists_scaled_pair_of_planarFrame
+#print axioms Gtz.posDef_gap_triple_sub_smul_of_scaled_pair
+#print axioms Gtz.lt_chartObjective_of_planarFrame
+#print axioms Gtz.SixThreeCrux.planarFrame_level_le
+#print axioms Gtz.SixThreeCrux.planarFrame_not_posSemidef
+#print axioms Gtz.planarFrame_one
+#print axioms Gtz.SixThreeCrux.one_le_cornerPaddedTotal

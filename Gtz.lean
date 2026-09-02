@@ -8248,6 +8248,9 @@ import Gtz.Wave.LevelDeterminantSum
 -- The five-atom frame law: a frame of five atoms above its level puts the value below
 -- the chart objective, through the proved (5,3) case, so a crux carries no such frame.
 import Gtz.Wave.FiveAtomFrameLaw
+-- The planar frame law: a reweighted planar frame at an axis above its padded level puts
+-- the value below the chart objective, through the proved (5,2) case, at every crux.
+import Gtz.Wave.PlanarFrameLaw
 -- The icosahedral fake crux: the exact record of the closed-law scoreboard, with the
 -- two frame laws through trace certificates, and a chart objective above the level.
 import Gtz.Wave.IcosahedralFakeCrux
