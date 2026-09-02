@@ -8245,3 +8245,6 @@ import Gtz.Wave.DatumWitnessSqrtTwo
 -- The level determinant sign law: the argmax condition of a crux read on every triple
 -- with a positive pair minor, and the closed sum of the twenty level determinants.
 import Gtz.Wave.LevelDeterminantSum
+-- The five-atom frame law: a frame of five atoms above its level puts the value below
+-- the chart objective, through the proved (5,3) case, so a crux carries no such frame.
+import Gtz.Wave.FiveAtomFrameLaw

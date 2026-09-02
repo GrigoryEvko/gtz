@@ -1965,6 +1965,7 @@ import Gtz.Wave.CornerThresholdLaw
 import Gtz.Wave.PairAveragingLaw
 import Gtz.Wave.DatumWitnessSqrtTwo
 import Gtz.Wave.LevelDeterminantSum
+import Gtz.Wave.FiveAtomFrameLaw
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -46200,3 +46201,12 @@ and the primitive tie package. -/
 #print axioms Gtz.SixThreeCrux.levelTripleMinor_nonpos
 #print axioms Gtz.SixThreeCrux.levelDistinctSum_nonpos
 #print axioms Gtz.SixThreeCrux.level_cubic_bound
+
+-- The five-atom frame law: the Loewner transport through the proved (5,3) case, the
+-- diagonal congruence to the chart gap block, the law itself, and the two crux consumers
+#print axioms Gtz.exists_posDef_shiftedSubsetSum_of_fiveFrame
+#print axioms Gtz.diagonal_mul_gapBlock
+#print axioms Gtz.lt_chartObjective_of_posDef_shiftedSubsetSum
+#print axioms Gtz.lt_chartObjective_of_fiveFrame
+#print axioms Gtz.SixThreeCrux.fiveFrame_not_posDef
+#print axioms Gtz.SixThreeCrux.fiveFrame_leadingMinor_nonpos
