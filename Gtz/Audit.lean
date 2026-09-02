@@ -1962,6 +1962,7 @@ import Gtz.Wave.EllipticLevelChartCell
 import Gtz.Wave.CruxFloorAtoms
 import Gtz.Wave.CruxNoFloorAtom
 import Gtz.Wave.CornerThresholdLaw
+import Gtz.Wave.PairAveragingLaw
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -46164,3 +46165,15 @@ and the primitive tie package. -/
 #print axioms Gtz.tangent_share_bound
 #print axioms Gtz.SixThreeCrux.quadratic_value_bound
 #print axioms Gtz.SixThreeCrux.neg_thirty_seven_thousandths_lt_value
+
+-- The pair averaging law: the chart sums, the pair averaging identity, the
+-- three-by-three certificate from leading minors, the strict block from a positive
+-- triple minor, the law itself, and the crux bound at every positive pair block
+#print axioms Gtz.sum_chart_mul_chart
+#print axioms Gtz.sum_levelDiag
+#print axioms Gtz.outsideMinorSum_eq
+#print axioms Gtz.posDef_of_leading_minors_three
+#print axioms Gtz.posDef_levelBlock_of_levelTripleMinor_pos
+#print axioms Gtz.lt_chartObjective_of_outsideMinorSum_pos
+#print axioms Gtz.SixThreeCrux.outsideMinorSum_nonpos
+#print axioms Gtz.SixThreeCrux.pair_average_bound

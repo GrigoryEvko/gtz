@@ -8234,3 +8234,7 @@ import Gtz.Wave.CruxNoFloorAtom
 -- The corner threshold law: an atom with positive corner slack lies in a triple strictly
 -- above the level, and the crux value is above minus thirty-seven thousandths
 import Gtz.Wave.CornerThresholdLaw
+-- The pair averaging law: the four level triple minors outside a pair sum to a closed
+-- form, a positive sum gives a triple strictly above the level, and a crux has a
+-- nonpositive sum at every pair whose level block is positive definite
+import Gtz.Wave.PairAveragingLaw
