@@ -1968,6 +1968,7 @@ import Gtz.Wave.LevelDeterminantSum
 import Gtz.Wave.FiveAtomFrameLaw
 import Gtz.Wave.PlanarFrameLaw
 import Gtz.Wave.PlanarClosedLaws
+import Gtz.Wave.PlanarChartBridge
 import Gtz.Wave.SummedConicPositive
 import Gtz.Wave.IcosahedralFakeCrux
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
@@ -46263,3 +46264,19 @@ and the primitive tie package. -/
 #print axioms Gtz.SixThreeCrux.not_paddedPlanarPair_pos
 #print axioms Gtz.lt_chartObjective_of_isotropicPlanarFrame
 #print axioms Gtz.SixThreeCrux.isotropicPlanarFrame_level_le
+
+-- The planar chart bridge: the strict trace certificate, the closed trace of the planar
+-- gap, the transport of the plane projector through the scaled frame, the equality of the
+-- two padded weights, the planar form at a planar probe, the landed planar law at the
+-- icosahedral witness with its closed door, and the summed conic of a crux
+#print axioms Gtz.not_posSemidef_of_trace_certificate
+#print axioms Gtz.trace_axisPlaneProjector_mul_planarFrame_sub
+#print axioms Gtz.not_posSemidef_planarFrame_sub_of_mass_lt
+#print axioms Gtz.planeProjector_mul_scaledAtomRows
+#print axioms Gtz.cornerPaddedWeightRaw_eq_planarPaddedWeight
+#print axioms Gtz.planarFrame_quadForm_eq
+#print axioms Gtz.ico_planarFrame_not_posSemidef
+#print axioms Gtz.icosahedral_closed_laws_landed
+#print axioms Gtz.SixThreeCrux.isStressFreeDesign
+#print axioms Gtz.SixThreeCrux.summedConic_posSemidef_of_crux
+#print axioms Gtz.SixThreeCrux.exists_posSemidef_summedConic
