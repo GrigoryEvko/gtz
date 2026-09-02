@@ -8251,6 +8251,9 @@ import Gtz.Wave.FiveAtomFrameLaw
 -- The planar frame law: a reweighted planar frame at an axis above its padded level puts
 -- the value below the chart objective, through the proved (5,2) case, at every crux.
 import Gtz.Wave.PlanarFrameLaw
+-- The closed corollaries of the planar frame law: the padded pair law in chart
+-- coordinates, and the isotropic planar frame law with weights that can vanish.
+import Gtz.Wave.PlanarClosedLaws
 -- The summed conic law: at a tie of a stress-free design, the symmetric matrix that reads
 -- one at every atom is positive semidefinite, through the five-atom frame law.
 import Gtz.Wave.SummedConicPositive

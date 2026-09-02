@@ -1967,6 +1967,7 @@ import Gtz.Wave.DatumWitnessSqrtTwo
 import Gtz.Wave.LevelDeterminantSum
 import Gtz.Wave.FiveAtomFrameLaw
 import Gtz.Wave.PlanarFrameLaw
+import Gtz.Wave.PlanarClosedLaws
 import Gtz.Wave.SummedConicPositive
 import Gtz.Wave.IcosahedralFakeCrux
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
@@ -46251,3 +46252,14 @@ and the primitive tie package. -/
 #print axioms Gtz.summedConic_posSemidef_of_tie
 #print axioms Gtz.exists_posSemidef_summedConic_of_tie
 #print axioms Gtz.SixThreeCrux.summedConic_posSemidef
+
+-- The closed corollaries of the planar frame law: the two Schur identities of the level
+-- minors at an axis, the binary form of the padded bracket, the padded pair law with its
+-- crux consumer, and the isotropic planar frame law with its crux consumer
+#print axioms Gtz.levelPairMinor_eq_padded
+#print axioms Gtz.levelTripleMinor_eq_padded
+#print axioms Gtz.quadForm_nonneg_of_pos_of_det_pos
+#print axioms Gtz.lt_chartObjective_of_paddedPair
+#print axioms Gtz.SixThreeCrux.not_paddedPlanarPair_pos
+#print axioms Gtz.lt_chartObjective_of_isotropicPlanarFrame
+#print axioms Gtz.SixThreeCrux.isotropicPlanarFrame_level_le
