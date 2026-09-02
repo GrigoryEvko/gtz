@@ -1958,6 +1958,7 @@ import Gtz.Wave.DominatedPairCollapse
 import Gtz.Wave.SymmetricCollapseRotate
 import Gtz.Wave.CriticalQuadricDetermination
 import Gtz.Wave.ChartStationaryAtomQuadric
+import Gtz.Wave.EllipticLevelChartCell
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -46103,3 +46104,17 @@ and the primitive tie package. -/
 #print axioms Gtz.posSemidef_of_isDeformedReadingQuadric_of_isChartStationaryData
 #print axioms Gtz.not_isChartStationaryData_of_not_posSemidef_deformedReading
 #print axioms Gtz.SixThreeCrux.exists_posSemidef_deformedReadingQuadric
+
+-- The elliptic strict level cell: the shift identity, the block-above-value law,
+-- the chart quadric of a stationary datum, the crux exclusion, the (6,3) capstone,
+-- the converse on positive weights, and the chart form of an elliptic design
+#print axioms Gtz.chartLevelGap_shiftedChartPoint
+#print axioms Gtz.value_lt_chartObjective_of_posDef_gap_submatrix_sub_smul
+#print axioms Gtz.isChartQuadric_shiftedChartPoint_of_isChartStationaryData
+#print axioms Gtz.false_of_ellipticStrictLevelChartCell_of_isChartStationaryData
+#print axioms Gtz.SixThreeCrux.false_of_ellipticStrictLevelChartCell
+#print axioms Gtz.isEmpty_sixThreeCrux_of_ellipticStrictLevelChartCell
+#print axioms Gtz.gtzWeighted_six_three_of_ellipticStrictLevelChartCell
+#print axioms Gtz.exists_posDef_chartLevelGap_submatrix_of_chartGtz
+#print axioms Gtz.exists_posDef_chartLevelGap_submatrix_of_gtzWeighted_six_three
+#print axioms Gtz.isEllipticChartPoint_chartPointOfDesign_of_isEllipticDesign

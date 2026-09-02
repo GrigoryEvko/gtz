@@ -8222,3 +8222,6 @@ import Gtz.Wave.CriticalQuadricDetermination
 -- The atom quadric of a chart stationary datum: the reading law, its determination
 -- off every conic, and the positive semidefinite deformed quadric at every crux
 import Gtz.Wave.ChartStationaryAtomQuadric
+-- The elliptic strict level cell in the projection chart: the shifted point of a
+-- chart stationary datum, its chart quadric, and the reduction of (6,3) to the cell
+import Gtz.Wave.EllipticLevelChartCell
