@@ -2,9 +2,12 @@
 # The closed corollaries of the planar frame law
 
 The planar frame law of `Gtz/Wave/PlanarFrameLaw.lean` reweights the five atoms off
-an axis by a positive vector `ν` and consumes the proved rank-two case. Its optimum
-is always attained at a support of size two or three (ledger addendum forty-eight).
-This module lands the two closed forms of those two supports.
+an axis by a positive vector `ν` and consumes the proved rank-two case. This module lands
+the closed forms of the law at a support of size two and at a support of size three.
+
+Measured, not proved: ledger addendum forty-eight measured that the optimum of the law
+sits at a support of size two or three. No theorem of the tree states that, and this
+module does not depend on it.
 
 ## The padded pair law, in chart coordinates
 

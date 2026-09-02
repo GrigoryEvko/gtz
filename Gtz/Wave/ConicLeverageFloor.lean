@@ -10,7 +10,15 @@ consequences of that conic when it is positive semidefinite.
 * **The floor.** Every atom of the design has leverage at least one.
 * **The equality case.** One atom of leverage exactly one forces `N` to be the rank-one
   conic of that atom, and then every atom reads `±1` against that atom.
-* **The strict floor.** Every atom of a `SixThreeCrux` has leverage more than one.
+* **The strict floor at a crux, a second proof.** Every atom of a `SixThreeCrux` has
+  leverage more than one. This is not a new fact. The crux structure carries the field
+  `SixThreeCrux.isAllHeavy : AllHeavy design`, and `AllHeavy` says exactly that every atom
+  has leverage strictly more than one. The producer of the field is
+  `exists_allHeavy_minimiser_sixThree`. The two theorems here read the same field from the
+  positive definite conic.
+
+The live content of this module is the equality case. It is consumed at a stress-free tie
+by `Gtz/Wave/StrictAllHeavyTie.lean`.
 
 ## The proof
 
@@ -33,9 +41,10 @@ has all three readings zero. A positive semidefinite form kills its own null pro
 `N` kills that plane. The vector `N *ᵥ x - x` lies in the plane and has zero length, so
 `N *ᵥ x = x` and `N` is the rank-one conic `x xᵀ`.
 
-The strict floor follows. The summed conic of a crux is positive definite, by
-`SixThreeCrux.summedConic_posDef`. A rank-one conic reads zero at a companion of its own
-axis, and the companion is nonzero. Equality is impossible, so the floor is strict.
+The second proof of the crux field follows. The summed conic of a crux is positive
+definite, by `SixThreeCrux.summedConic_posDef`. A rank-one conic reads zero at a companion
+of its own axis, and the companion is nonzero. Equality is impossible, so the floor is
+strict. The same conclusion is the field `SixThreeCrux.isAllHeavy`.
 
 ## Dependence
 
@@ -294,7 +303,11 @@ theorem sq_inner_eq_one_of_leverage_eq_one (design : WeightedDesign 6 3)
   exact hread
 
 /-- **THE PACKAGED EQUALITY CASE.** One atom of leverage exactly one gives a unit vector
-whose rank-one conic is the summed conic, and every atom reads `±1` against it. -/
+whose rank-one conic is the summed conic, and every atom reads `±1` against it.
+
+No consumer at this time. The consumers of the equality case use the two ingredients
+`summedConic_eq_atomMatrix_of_leverage_eq_one` and `sq_inner_eq_one_of_leverage_eq_one`
+directly. -/
 theorem exists_unit_rankOne_summedConic_of_leverage_eq_one (design : WeightedDesign 6 3)
     (conic : Matrix (Fin 3) (Fin 3) ℝ) (hconic : IsSummedConic design conic)
     (hpsd : conic.PosSemidef) (atomIndex : Fin 6)
@@ -309,9 +322,11 @@ theorem exists_unit_rankOne_summedConic_of_leverage_eq_one (design : WeightedDes
 
 /-! ### The strict floor at a crux -/
 
-/-- **THE STRICT LEVERAGE FLOOR AT A CRUX.** Every atom of a crux has leverage more than
-one. The summed conic of a crux is positive definite. Equality would make it the rank-one
-conic of the atom, and a rank-one conic reads zero at a companion of its own axis. -/
+/-- **THE CRUX FIELD `isAllHeavy`, READ FROM THE CONIC.** Every atom of a crux has
+leverage more than one. This is the crux field `SixThreeCrux.isAllHeavy`, and this theorem
+is a second proof of it. The summed conic of a crux is positive definite. Equality would
+make it the rank-one conic of the atom, and a rank-one conic reads zero at a companion of
+its own axis. -/
 theorem SixThreeCrux.one_lt_leverage (crux : SixThreeCrux)
     (conic : Matrix (Fin 3) (Fin 3) ℝ) (hconic : IsSummedConic crux.design conic)
     (atomIndex : Fin 6) : 1 < leverageOf (crux.design.atom atomIndex) := by
@@ -334,8 +349,9 @@ theorem SixThreeCrux.one_lt_leverage (crux : SixThreeCrux)
         dotProduct_companionThree_eq_zero] at hpos
       simp at hpos
 
-/-- **THE STRICT FLOOR, WITH NO CONIC IN THE STATEMENT.** A crux is stress-free, so it
-carries a summed conic, and the strict floor holds at every atom. -/
+/-- **THE CRUX FIELD `isAllHeavy`, WITH NO CONIC IN THE STATEMENT.** A crux is
+stress-free, so it carries a summed conic, and the strict floor holds at every atom. The
+statement is the field `SixThreeCrux.isAllHeavy` at one atom, proved a second time. -/
 theorem SixThreeCrux.one_lt_leverage_atom (crux : SixThreeCrux) (atomIndex : Fin 6) :
     1 < leverageOf (crux.design.atom atomIndex) := by
   obtain ⟨conic, hconic⟩ := exists_summedConic_of_stressFree crux.design crux.isStressFreeDesign

@@ -46,9 +46,10 @@ input.
 
 ## What is not here
 
-The existence criterion for a good ratio, `2 β² (|s| √(M₁₁ M₂₂) + s M₁₂) < det M` with
-`s = α_x α_y`, needs the Schur complement as a named object and two square roots. It
-is not in this module.
+Measured, not proved: the ledger records a candidate existence criterion for a good
+ratio, `2 β² (|s| √(M₁₁ M₂₂) + s M₁₂) < det M` with `s = α_x α_y`. No theorem of the tree
+proves that formula. It needs the Schur complement as a named object and two square
+roots, and it is not in this module.
 -/
 import Gtz.Wave.PlanarClosedLaws
 
@@ -248,7 +249,11 @@ theorem SixThreeCrux.not_paddedPlanarPairR_pos (crux : SixThreeCrux)
     har hlr hratio (crux.levelDiag_pos axisIndex)
     (crux.weight_add_value_pos hdata axisIndex).le hdiag hminor)
 
-/-- The landed symmetric law is a corollary of the family at `ratio = 1`. -/
+/-- The landed symmetric law is a corollary of the family at `ratio = 1`.
+
+No consumer at this time. The tree consumes the symmetric law of
+`Gtz/Wave/PlanarClosedLaws.lean` directly, and this theorem only records the agreement
+of the two laws. -/
 theorem lt_chartObjective_of_paddedPair_of_paddedPairR (point : ChartPoint 6 3) (value : ℝ)
     {axisIndex left right : Fin 6} (hal : axisIndex ≠ left) (har : axisIndex ≠ right)
     (hlr : left ≠ right) (hq : 0 < levelDiag point value axisIndex)

@@ -235,7 +235,10 @@ theorem cornerPaddedWeightRaw_eq_planarPaddedWeight (design : WeightedDesign 6 3
   rfl
 
 /-- **THE PLANAR FRAME FORM AT A PLANAR PROBE.** The projections drop out: on the plane the
-planar frame reads the plain atoms. -/
+planar frame reads the plain atoms.
+
+No consumer at this time. The icosahedral clause below reads the planar frame through
+`cornerPaddedWeightRaw_eq_planarPaddedWeight` and not through this identity. -/
 theorem planarFrame_quadForm_eq (design : WeightedDesign 6 3) (axisIndex : Fin 6)
     (nu : Fin 5 → ℝ) {probe : Fin 3 → ℝ} (hprobe : design.atom axisIndex ⬝ᵥ probe = 0) :
     probe ⬝ᵥ (planarFrame design axisIndex nu *ᵥ probe)
