@@ -1964,6 +1964,7 @@ import Gtz.Wave.CruxNoFloorAtom
 import Gtz.Wave.CornerThresholdLaw
 import Gtz.Wave.PairAveragingLaw
 import Gtz.Wave.DatumWitnessSqrtTwo
+import Gtz.Wave.LevelDeterminantSum
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -46189,3 +46190,13 @@ and the primitive tie package. -/
 #print axioms Gtz.datumWitness_outsideMinorSum_nonpos
 #print axioms Gtz.datumWitnessValue_lt_chartObjective
 #print axioms Gtz.datum_and_closed_laws_do_not_exclude_negative_value
+
+-- The level determinant sign law and the sum of the twenty level determinants: the
+-- closed full sum, the closed repeated sum, the decomposition into distinct triples,
+-- the per-triple sign law of a crux, and the closed cubic bound of a crux
+#print axioms Gtz.levelTripleSum_eq
+#print axioms Gtz.levelRepeatedSum_eq
+#print axioms Gtz.levelTripleSum_eq_distinct
+#print axioms Gtz.SixThreeCrux.levelTripleMinor_nonpos
+#print axioms Gtz.SixThreeCrux.levelDistinctSum_nonpos
+#print axioms Gtz.SixThreeCrux.level_cubic_bound

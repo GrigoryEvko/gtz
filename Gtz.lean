@@ -8242,3 +8242,6 @@ import Gtz.Wave.PairAveragingLaw
 -- satisfies every closed law and is not a crux, so a kill must consume the argmax
 -- condition.
 import Gtz.Wave.DatumWitnessSqrtTwo
+-- The level determinant sign law: the argmax condition of a crux read on every triple
+-- with a positive pair minor, and the closed sum of the twenty level determinants.
+import Gtz.Wave.LevelDeterminantSum
