@@ -8219,3 +8219,6 @@ import Gtz.Wave.SymmetricCollapseRotate
 -- The critical quadric at size six is the unit-reading quadric: its determination
 -- off every conic, and ellipticity at every atom-chart stationary datum
 import Gtz.Wave.CriticalQuadricDetermination
+-- The atom quadric of a chart stationary datum: the reading law, its determination
+-- off every conic, and the positive semidefinite deformed quadric at every crux
+import Gtz.Wave.ChartStationaryAtomQuadric

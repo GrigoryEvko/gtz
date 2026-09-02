@@ -1957,6 +1957,7 @@ import Gtz.Wave.DominatedPair
 import Gtz.Wave.DominatedPairCollapse
 import Gtz.Wave.SymmetricCollapseRotate
 import Gtz.Wave.CriticalQuadricDetermination
+import Gtz.Wave.ChartStationaryAtomQuadric
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -46089,3 +46090,16 @@ and the primitive tie package. -/
 #print axioms Gtz.isEllipticDesign_iff_of_hasNoCommonQuadric
 #print axioms Gtz.exists_isUnitReadingQuadric_of_hasNoCommonQuadric
 #print axioms Gtz.not_isQuadricStationaryData_of_not_posSemidef_of_hasNoCommonQuadric
+
+-- The atom quadric of a chart stationary datum: positivity, the reading law,
+-- the deformed reading quadric, its uniqueness off every conic, the exclusion,
+-- and the positive semidefinite deformed quadric at every (6,3) crux
+#print axioms Gtz.posSemidef_chartAtomQuadric
+#print axioms Gtz.scaledAtom_reading_chartAtomQuadric
+#print axioms Gtz.atom_reading_chartAtomQuadric_of_isChartStationaryData
+#print axioms Gtz.isUnitReadingQuadric_of_isDeformedReadingQuadric_zero
+#print axioms Gtz.isDeformedReadingQuadric_unique
+#print axioms Gtz.isDeformedReadingQuadric_chartAtomQuadric_of_isChartStationaryData
+#print axioms Gtz.posSemidef_of_isDeformedReadingQuadric_of_isChartStationaryData
+#print axioms Gtz.not_isChartStationaryData_of_not_posSemidef_deformedReading
+#print axioms Gtz.SixThreeCrux.exists_posSemidef_deformedReadingQuadric
