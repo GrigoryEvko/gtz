@@ -8216,3 +8216,6 @@ import Gtz.Wave.DominatedPairCollapse
 -- pairs is a member of the family, and every kill transports to two rotated
 -- weight corners.
 import Gtz.Wave.SymmetricCollapseRotate
+-- The critical quadric at size six is the unit-reading quadric: its determination
+-- off every conic, and ellipticity at every atom-chart stationary datum
+import Gtz.Wave.CriticalQuadricDetermination

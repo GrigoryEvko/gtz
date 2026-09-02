@@ -1956,6 +1956,7 @@ import Gtz.Wave.FourSetSelector
 import Gtz.Wave.DominatedPair
 import Gtz.Wave.DominatedPairCollapse
 import Gtz.Wave.SymmetricCollapseRotate
+import Gtz.Wave.CriticalQuadricDetermination
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -46074,3 +46075,17 @@ and the primitive tie package. -/
 #print axioms Gtz.SymmetricCollapseData.not_isTie_of_rotate_inTubeSmall
 #print axioms Gtz.SymmetricCollapseData.not_isTie_of_rotate_orbit_overlap
 #print axioms Gtz.SymmetricCollapseData.not_isTie_of_rotate_rotate_orbit_overlap
+
+-- The critical quadric at size six is the unit-reading quadric: determination
+-- off every conic, the trace-one law, ellipticity at every atom-chart
+-- stationary datum of nonzero value, existence off every conic, the exclusion
+#print axioms Gtz.eq_of_hasNoCommonQuadric_of_forall_form_eq
+#print axioms Gtz.isUnitReadingQuadric_unique
+#print axioms Gtz.trace_eq_one_of_isUnitReadingQuadric
+#print axioms Gtz.multiplierMatrix_eq_value_smul_of_isQuadricStationaryData
+#print axioms Gtz.posSemidef_of_isQuadricStationaryData_of_isUnitReadingQuadric
+#print axioms Gtz.isEllipticDesign_of_isQuadricStationaryData
+#print axioms Gtz.not_isQuadricStationaryData_of_not_isEllipticDesign
+#print axioms Gtz.isEllipticDesign_iff_of_hasNoCommonQuadric
+#print axioms Gtz.exists_isUnitReadingQuadric_of_hasNoCommonQuadric
+#print axioms Gtz.not_isQuadricStationaryData_of_not_posSemidef_of_hasNoCommonQuadric
