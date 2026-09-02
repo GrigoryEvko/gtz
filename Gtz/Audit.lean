@@ -1973,6 +1973,7 @@ import Gtz.Wave.PlanarChartBridge
 import Gtz.Wave.SummedConicPositive
 import Gtz.Wave.CruxUnitNormalForm
 import Gtz.Wave.ConicLeverageFloor
+import Gtz.Wave.StrictAllHeavyTie
 import Gtz.Wave.IcosahedralFakeCrux
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
@@ -46335,3 +46336,15 @@ and the primitive tie package. -/
 #print axioms Gtz.exists_unit_rankOne_summedConic_of_leverage_eq_one
 #print axioms Gtz.SixThreeCrux.one_lt_leverage
 #print axioms Gtz.SixThreeCrux.one_lt_leverage_atom
+-- Every stress-free (6,3) tie is strictly all-heavy: the strictness lemma, the strict floor,
+-- the collapse of the dichotomy, the primitive form, and the unit-leverage residue at every
+-- pattern that forbids a parallel pair, at every catalogue entry, and in the six-point ledger
+#print axioms Gtz.posDef_of_posSemidef_sub_smul_one_sub_atomMatrix
+#print axioms Gtz.one_lt_leverage_of_isTie_stressFree
+#print axioms Gtz.allHeavy_of_isTie_stressFree
+#print axioms Gtz.not_exists_leverage_eq_one_of_isTie_stressFree
+#print axioms Gtz.allHeavy_of_isTie_of_isPrimitiveDesign
+#print axioms Gtz.allHeavy_of_isTie_of_not_hasParallelPair
+#print axioms Gtz.stratumIsTieFreeAtUnitLeverage_of_patternForbidsParallelPair
+#print axioms Gtz.stratumIsTieFreeAtUnitLeverage_lineFamiliesSix
+#print axioms Gtz.hingeHoldsAtSize_of_allHeavyLedger_sixThree

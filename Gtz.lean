@@ -8272,6 +8272,10 @@ import Gtz.Wave.CruxUnitNormalForm
 -- every leverage at one or more, leverage exactly one makes the conic the rank-one conic
 -- of that atom, and the floor is strict at every atom of a crux.
 import Gtz.Wave.ConicLeverageFloor
+-- Every stress-free (6,3) tie is strictly all-heavy: the conic equality case and the
+-- deflation give a strict dominator at an atom of leverage one. The unit-leverage residue
+-- is discharged at every pattern that forbids a parallel pair.
+import Gtz.Wave.StrictAllHeavyTie
 -- The icosahedral fake crux: the exact record of the closed-law scoreboard, with the
 -- two frame laws through trace certificates, and a chart objective above the level.
 import Gtz.Wave.IcosahedralFakeCrux
