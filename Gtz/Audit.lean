@@ -1972,6 +1972,7 @@ import Gtz.Wave.AsymmetricPaddedPair
 import Gtz.Wave.PlanarChartBridge
 import Gtz.Wave.SummedConicPositive
 import Gtz.Wave.CruxUnitNormalForm
+import Gtz.Wave.ConicLeverageFloor
 import Gtz.Wave.IcosahedralFakeCrux
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
@@ -46314,3 +46315,23 @@ and the primitive tie package. -/
 #print axioms Gtz.lt_chartObjective_of_paddedPairR
 #print axioms Gtz.SixThreeCrux.not_paddedPlanarPairR_pos
 #print axioms Gtz.lt_chartObjective_of_paddedPair_of_paddedPairR
+
+-- The leverage floor from the summed conic: the three companion probes and their
+-- orthogonality, the companion identity, the floor at a positive semidefinite conic, the
+-- floor at a stress-free tie, the equality case with its two-plane reading, and the strict
+-- floor at every atom of a crux
+#print axioms Gtz.dotProduct_companionOne_eq_zero
+#print axioms Gtz.dotProduct_companionThree_eq_zero
+#print axioms Gtz.companion_ne_zero_of_ne_zero
+#print axioms Gtz.trace_mul_dotProduct_sub_quadForm
+#print axioms Gtz.dotProduct_mulVec_comm
+#print axioms Gtz.quadForm_pos_of_posDef_probe
+#print axioms Gtz.mulVec_eq_zero_of_orthogonal
+#print axioms Gtz.one_le_leverage_of_summedConic_posSemidef
+#print axioms Gtz.one_le_leverage_of_isTie_conic
+#print axioms Gtz.atom_ne_zero_of_summedConic
+#print axioms Gtz.summedConic_eq_atomMatrix_of_leverage_eq_one
+#print axioms Gtz.sq_inner_eq_one_of_leverage_eq_one
+#print axioms Gtz.exists_unit_rankOne_summedConic_of_leverage_eq_one
+#print axioms Gtz.SixThreeCrux.one_lt_leverage
+#print axioms Gtz.SixThreeCrux.one_lt_leverage_atom

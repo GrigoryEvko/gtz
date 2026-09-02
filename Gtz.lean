@@ -8268,6 +8268,10 @@ import Gtz.Wave.SummedConicPositive
 -- and its root congruates the six atoms to unit vectors with a positive definite frame
 -- operator of trace one. The target follows from the normal form statement.
 import Gtz.Wave.CruxUnitNormalForm
+-- The leverage floor from the summed conic: a positive semidefinite summed conic puts
+-- every leverage at one or more, leverage exactly one makes the conic the rank-one conic
+-- of that atom, and the floor is strict at every atom of a crux.
+import Gtz.Wave.ConicLeverageFloor
 -- The icosahedral fake crux: the exact record of the closed-law scoreboard, with the
 -- two frame laws through trace certificates, and a chart objective above the level.
 import Gtz.Wave.IcosahedralFakeCrux
