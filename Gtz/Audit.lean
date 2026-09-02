@@ -1966,6 +1966,7 @@ import Gtz.Wave.PairAveragingLaw
 import Gtz.Wave.DatumWitnessSqrtTwo
 import Gtz.Wave.LevelDeterminantSum
 import Gtz.Wave.FiveAtomFrameLaw
+import Gtz.Wave.IcosahedralFakeCrux
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -46210,3 +46211,14 @@ and the primitive tie package. -/
 #print axioms Gtz.lt_chartObjective_of_fiveFrame
 #print axioms Gtz.SixThreeCrux.fiveFrame_not_posDef
 #print axioms Gtz.SixThreeCrux.fiveFrame_leadingMinor_nonpos
+
+-- The icosahedral fake crux: the trace certificate, the range form of the five-atom frame,
+-- the plane vector of a failed planar gap, the two frame laws at the witness, the chart
+-- objective above the level, and the closed door
+#print axioms Gtz.not_posDef_of_trace_certificate
+#print axioms Gtz.fiveFrame_not_posDef_of_rangeForm
+#print axioms Gtz.exists_planeVector_of_not_posDef
+#print axioms Gtz.ico_fiveFrame_not_posDef
+#print axioms Gtz.ico_planar_not_posDef
+#print axioms Gtz.icoValue_lt_chartObjective
+#print axioms Gtz.closed_laws_do_not_exclude_negative_value
