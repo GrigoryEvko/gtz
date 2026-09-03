@@ -46675,3 +46675,8 @@ and the primitive tie package. -/
 #print axioms Gtz.dotProduct_single_mulVec
 #print axioms Gtz.sum_single_pairing_eq
 #print axioms Gtz.sum_weightDirection_pairing_eq
+
+-- Fork LR, the trace certificate in the family form: a finite family of critical directions
+-- with a negative total second-order average gives the average law and the count-six rung
+#print axioms Gtz.averageDescentLawSixThree_of_traceDescentLaw
+#print axioms Gtz.isSixThreeActiveCountExcluded_six_of_traceDescentLaw

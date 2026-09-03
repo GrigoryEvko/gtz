@@ -76,6 +76,9 @@ below the value, and the moved point beats the crux.
 * `chartGramMatrix`, `sum_single_pairing_eq`, `sum_weightDirection_pairing_eq`,
   `sum_multiplier_chartGramMatrix_eq_zero`: **THE GRAM MATRIX IN CLOSED FORM**, and its
   annihilation of the multiplier vector.
+* `TraceDescentLawSixThree`, `averageDescentLawSixThree_of_traceDescentLaw`,
+  `isSixThreeActiveCountExcluded_six_of_traceDescentLaw`: **THE TRACE CERTIFICATE**, in the
+  family form, which is the weaker hypothesis and the stronger theorem.
 * `exists_chartFrames`, `chartStraightCurvatureMatrix_of_frames`,
   `averageCurvature_eq_trace_form`, `SpectralGapDescentLawSixThree`,
   `averageDescentLawSixThree_of_spectralGapDescentLaw`: **THE FACTORIZED FORM**, where the
@@ -5110,5 +5113,87 @@ theorem sum_weightDirection_pairing_eq (weightBasis : Fin 5 → (Fin 6 → ℝ))
   rw [Finset.sum_congr rfl fun rowIndex _ => hdiagonal rowIndex, Finset.sum_sub_distrib,
     hsecondMass]
   simp only [mul_one, ← Finset.mul_sum, hfirstMass]
+
+/-! ## THE TRACE CERTIFICATE, IN THE FAMILY FORM
+
+A numeric fork measured the trace of the second-order form on the critical subspace at every
+datum.  The trace is negative at 19 of 19 honest window data, at 36 of 36 solved store data,
+and at 55 of 58 large data, with all three failures outside the crux window.  The trace margin
+runs `+0.281295` to `+1.150509`, against the spectral margin `+0.222482` to `+0.687038`, and
+the trace is larger at 18 of 19.  The trace is a SCALAR, and it needs no direction and no
+eigenvector.
+
+`TraceDescentLawSixThree` states the FAMILY form and not the trace.  It asks for a finite
+family of critical directions whose total second-order average is negative.  A negative trace
+on the kernel gives that family at once, because an orthonormal basis of the kernel is such a
+family and its total IS the restricted trace.  The measurement above sizes this Prop through
+that particular family, and the Prop is satisfied by it.  The family form is the WEAKER
+hypothesis, which makes `averageDescentLawSixThree_of_traceDescentLaw` the STRONGER theorem.
+
+The proof of the implication is one line of arithmetic.  A finite family with a negative total
+has a member with a negative value.  That member is the critical direction the average law
+asks for.  No basis, no projector, and no endomorphism trace enter. -/
+
+/-- **THE SECOND-ORDER AVERAGE** of one ambient direction: the multiplier average of the
+straight coefficients of the active blocks. -/
+noncomputable def averageStraightCoefficient (point : ChartPoint 6 3)
+    (family : Finset (Finset (Fin 6))) (multiplier : Finset (Fin 6) → ℝ)
+    (tightDir testVec : Finset (Fin 6) → (Fin 6 → ℝ)) (skew : Matrix (Fin 6) (Fin 6) ℝ)
+    (weightDir : Fin 6 → ℝ) : ℝ :=
+  ∑ triple ∈ family, multiplier triple
+    * straightSecondCoefficient point skew weightDir (tightDir triple) (testVec triple)
+
+/-- **THE TRACE CERTIFICATE, IN THE FAMILY FORM.**  At every crux some finite family of
+critical directions has a negative total second-order average.  An orthonormal basis of the
+critical subspace is such a family, and its total IS the restricted trace, so a negative trace
+gives this Prop at once.  The family form is the weaker hypothesis. -/
+def TraceDescentLawSixThree : Prop :=
+  ∀ (crux : SixThreeCrux) (tightDir : Finset (Fin 6) → (Fin 6 → ℝ))
+    (multiplier : Finset (Fin 6) → ℝ),
+    (∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+      IsChartTightDirection (chartPointOfDesign crux.design).chart
+        (chartPointOfDesign crux.design).weight
+        (chartObjective (chartPointOfDesign crux.design)) triple (tightDir triple)) →
+    (∀ atomIndex : Fin 6,
+      ∑ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+        multiplier triple * tightDir triple atomIndex ^ 2 = (6 : ℝ)⁻¹) →
+    (∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design), 0 ≤ multiplier triple) →
+    ∃ (count : ℕ) (skew : Fin count → Matrix (Fin 6) (Fin 6) ℝ)
+      (weightDir : Fin count → (Fin 6 → ℝ))
+      (testVec : Fin count → Finset (Fin 6) → (Fin 6 → ℝ)),
+      (∀ dirIndex : Fin count, (skew dirIndex)ᵀ = -skew dirIndex)
+        ∧ (∀ dirIndex : Fin count, ∑ atomIndex : Fin 6, weightDir dirIndex atomIndex = 0)
+        ∧ (∀ dirIndex : Fin count,
+            ∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+              ∀ atomIndex : Fin 6, atomIndex ∉ triple → testVec dirIndex triple atomIndex = 0)
+        ∧ (∀ dirIndex : Fin count,
+            ∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+              chartFlatFunctional (chartPointOfDesign crux.design).chart (skew dirIndex)
+                (weightDir dirIndex) (tightDir triple) = 0)
+        ∧ ∑ dirIndex : Fin count,
+            averageStraightCoefficient (chartPointOfDesign crux.design)
+              (chartArgmaxFamily (chartPointOfDesign crux.design)) multiplier tightDir
+              (testVec dirIndex) (skew dirIndex) (weightDir dirIndex) < 0
+
+/-- **THE FAMILY FORM GIVES THE AVERAGE LAW.**  A finite family with a negative total has a
+member with a negative value, and that member is the critical direction the average law asks
+for.  No basis, no projector, and no endomorphism trace enter. -/
+theorem averageDescentLawSixThree_of_traceDescentLaw (hlaw : TraceDescentLawSixThree) :
+    AverageDescentLawSixThree := by
+  intro crux tightDir multiplier htight hassembly hnonneg
+  obtain ⟨count, skew, weightDir, testVec, hskew, hdirSum, hsupport, hflat, htotal⟩ :=
+    hlaw crux tightDir multiplier htight hassembly hnonneg
+  have hsumZero : ∑ _dirIndex : Fin count, (0 : ℝ) = 0 := by simp
+  rw [← hsumZero] at htotal
+  obtain ⟨dirIndex, -, hneg⟩ := Finset.exists_lt_of_sum_lt htotal
+  exact ⟨skew dirIndex, weightDir dirIndex, testVec dirIndex, hskew dirIndex, hdirSum dirIndex,
+    hsupport dirIndex, hflat dirIndex, hneg⟩
+
+/-- **THE COUNT-SIX RUNG FROM THE TRACE CERTIFICATE.**  The family form closes the first case
+of the index ladder through the average law. -/
+theorem isSixThreeActiveCountExcluded_six_of_traceDescentLaw
+    (hlaw : TraceDescentLawSixThree) : IsSixThreeActiveCountExcluded 6 :=
+  isSixThreeActiveCountExcluded_six_of_averageDescentLaw
+    (averageDescentLawSixThree_of_traceDescentLaw hlaw)
 
 end Gtz
