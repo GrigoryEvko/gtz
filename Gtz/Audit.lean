@@ -46580,7 +46580,17 @@ and the primitive tie package. -/
 #print axioms Gtz.trace_transpose_mul_mul_le
 #print axioms Gtz.le_trace_mul_mul_transpose
 #print axioms Gtz.sum_multiplier_mul_straightSecondCoefficient_eq
-#print axioms Gtz.averageDescentLawSixThree_of_spectralGapDescentLaw
+#print axioms Gtz.averageDescentLawSixThree_of_gapValueDescentLaw
 #print axioms Gtz.isSixThreeActiveCountExcluded_six_of_spectralGapDescentLaw
 #print axioms Gtz.rangeDescentLawSixThree_of_assemblyUnique_of_spectralGapDescentLaw
 #print axioms Gtz.spectralGapDescentLawSixThree_of_gtzWeighted
+-- The chart factorization closes the curvature cap: the two orthonormal frames of the
+-- chart and of its complement, the straight curvature matrix in those frames, the averaged
+-- curvature as a trace form against the two blocks of the assembly, and the purely spectral
+-- law that gives the gap value law through the two Rayleigh bounds
+#print axioms Gtz.eq_zero_of_mul_transpose_eq_zero
+#print axioms Gtz.exists_chartFrames
+#print axioms Gtz.chartStraightCurvatureMatrix_of_frames
+#print axioms Gtz.averageCurvature_eq_trace_form
+#print axioms Gtz.gapValueDescentLawSixThree_of_spectralGapDescentLaw
+#print axioms Gtz.averageDescentLawSixThree_of_spectralGapDescentLaw

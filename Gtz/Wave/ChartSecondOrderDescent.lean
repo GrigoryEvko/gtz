@@ -49,9 +49,12 @@ below the value, and the moved point beats the crux.
   `gtzWeighted_six_three_of_straightSecondOrderDescentLaw`: the corollary with no
   second-order correction, which is the form the measured law takes.
 * `trace_transpose_mul_mul_le`, `le_trace_mul_mul_transpose`, `averageCurvature`,
-  `averageConcavity`, `SpectralGapDescentLawSixThree`,
-  `averageDescentLawSixThree_of_spectralGapDescentLaw`: **THE SPECTRAL GAP RUNG**, the
+  `averageConcavity`, `GapValueDescentLawSixThree`: **THE SPECTRAL GAP RUNG**, the
   sufficient condition that the measurement supports at every crux level.
+* `exists_chartFrames`, `chartStraightCurvatureMatrix_of_frames`,
+  `averageCurvature_eq_trace_form`, `SpectralGapDescentLawSixThree`,
+  `averageDescentLawSixThree_of_spectralGapDescentLaw`: **THE FACTORIZED FORM**, where the
+  curvature cap is a theorem and the law is purely spectral.
 * `sum_coeff_mul_chartFlatFunctional_eq`, `commute_of_annihilates`,
   `constant_diagonal_of_annihilates`, `exists_correction_of_assemblyUniqueUpToScale`,
   `isSixThreeActiveCountExcluded_seven_of_rangeDescentLaw`: **THE UNIQUENESS FORM** of the
@@ -156,9 +159,11 @@ vector and a concavity part with no chart direction.  A numeric fork measured a 
 sufficient conditions for a negative average, and one rung survives at every datum with a
 crux level: `lambda_N > lambda_max(Kb) - lambda_min(R)`.  The measurement gives 19 of 19 at
 the honest window data and 55 of 58 at the large families, with the three failures at
-levels outside the crux window.  `SpectralGapDescentLawSixThree` carries the rung, and
-`averageDescentLawSixThree_of_spectralGapDescentLaw` feeds the average law, hence the
-count-six rung with no covering and the range law under the covering.
+levels outside the crux window.  `SpectralGapDescentLawSixThree` carries the rung in the frames of the chart
+factorization, where the curvature cap is a theorem and the hypothesis is spectral.  It
+feeds the average law, hence the count-six rung with no covering and the range law under
+the covering.  The traces are pinned: `tr R = 1/6 + v` and `tr Kb = 5/6 - v`, and the nine
+eigenvalues of the curvature form are the differences `kb_i - r_j`.
 
 ## Two measured facts about the crude law
 
@@ -3107,10 +3112,11 @@ two Rayleigh bounds `trace_transpose_mul_mul_le` and `le_trace_mul_mul_transpose
 part carries no curvature and only adds to that length.  At the unit top eigenvector of the
 concavity the average is then at most `(lambda_max(Kb) - lambda_min(R)) - lambda_N < 0`.
 
-NOT here: the identification of the curvature part with `tr(X^T Kb X) - tr(X R X^T)`.  That
-step needs the chart factorization `P = V0 V0^T`, which this module does not carry.  The
-two Rayleigh bounds are landed as standalone tools, and the cap enters
-`SpectralGapDescentLawSixThree` as a hypothesis on the averaged curvature.
+The identification is a THEOREM here, not a hypothesis.  The kernel factorization gives the
+two frames, the block algebra gives the curvature matrix in them, and
+`averageCurvature_eq_trace_form` reads the average as the trace form.  So
+`SpectralGapDescentLawSixThree` asks only for the two spectral bounds on the blocks of the
+assembly, and `GapValueDescentLawSixThree` is the older form with the cap as a hypothesis.
 
 One structural note from the same fork.  The top eigenvector of the concavity is a LENGTH
 AND WEIGHT change.  Where the diagonal family is a proper subspace of the critical subspace
@@ -3221,10 +3227,10 @@ theorem sum_multiplier_mul_straightSecondCoefficient_eq (point : ChartPoint 6 3)
   rw [straightSecondCoefficient, rayleighCoefficientTwo]
   ring
 
-/-- **THE SPECTRAL GAP LAW.**  At every crux and every tight selection with a constant
+/-- **THE GAP VALUE LAW.**  At every crux and every tight selection with a constant
 assembly diagonal there is a critical direction, and a gap value that caps the averaged
 curvature and stays below the averaged concavity. -/
-def SpectralGapDescentLawSixThree : Prop :=
+def GapValueDescentLawSixThree : Prop :=
   ∀ (crux : SixThreeCrux) (tightDir : Finset (Fin 6) → (Fin 6 → ℝ))
     (multiplier : Finset (Fin 6) → ℝ),
     (∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
@@ -3250,10 +3256,10 @@ def SpectralGapDescentLawSixThree : Prop :=
             (chartArgmaxFamily (chartPointOfDesign crux.design)) multiplier tightDir testVec
             skew weightDir
 
-/-- **THE SPECTRAL GAP LAW GIVES THE AVERAGE LAW.**  The gap value sits between the two
+/-- **THE GAP VALUE LAW GIVES THE AVERAGE LAW.**  The gap value sits between the two
 parts, so the average is strictly negative. -/
-theorem averageDescentLawSixThree_of_spectralGapDescentLaw
-    (hlaw : SpectralGapDescentLawSixThree) : AverageDescentLawSixThree := by
+theorem averageDescentLawSixThree_of_gapValueDescentLaw
+    (hlaw : GapValueDescentLawSixThree) : AverageDescentLawSixThree := by
   intro crux tightDir multiplier htight hassembly
   obtain ⟨skew, weightDir, testVec, gapValue, hskew, hdirSum, hsupport, hflat, hcap, hgap⟩ :=
     hlaw crux tightDir multiplier htight hassembly
@@ -3261,13 +3267,262 @@ theorem averageDescentLawSixThree_of_spectralGapDescentLaw
   rw [sum_multiplier_mul_straightSecondCoefficient_eq]
   linarith
 
-/-- **THE COUNT-SIX RUNG FROM THE SPECTRAL GAP LAW**, with no covering hypothesis. -/
+
+/-! ## THE CHART FACTORIZATION AND THE CURVATURE TRACE FORM
+
+The kernel factors a chart as `P = V0 V0^T` with an orthonormal frame
+(`Gtz.exists_orthonormalFrame_of_symmetric_idempotent`).  The complement `1 - P` is a
+symmetric idempotent of trace three at `(6,3)`, so the same theorem gives a second frame
+`K0`, and `V0^T K0 = 0` follows from `P (1 - P) = 0`.
+
+With the two frames a skew generator with no diagonal block reads
+`K = K0 X V0^T - V0 X^T K0^T`, and the block algebra gives
+
+    `P K K = -V0 X^T X V0^T`,   `K P K = -K0 X X^T K0^T`,
+
+so the straight curvature matrix is `4 (K0 X X^T K0^T - V0 X^T X V0^T)`.  Against the
+assembly the average then reads
+
+    `averageCurvature = 4 tr(X^T Kb X) - 4 tr(X R X^T)`,   `Kb = K0^T Xi K0`,
+    `R = V0^T Xi V0`,
+
+and the two Rayleigh bounds cap it by `4 (lambda_max(Kb) - lambda_min(R))` times the
+squared Frobenius length of `X`.  The factor four is the speed of the Cayley curve, which
+runs at twice the exponential one.
+
+Two remarks.  The traces are pinned: `tr R = 1/6 + v` and `tr Kb = 5/6 - v`, because
+`tr(Xi P) = sum_T mu_T y_T^T P y_T = sum_T mu_T (tau_T + v)` and the assembly diagonal
+gives `sum_T mu_T tau_T = 1/6`.  And the nine eigenvalues of the curvature form are the
+differences `kb_i - r_j`, so the trace of that form over the nine chart directions is
+`2 - 6v` in the exponential normalization, and four times that here. -/
+
+/-- A real matrix with vanishing outer square is zero. -/
+theorem eq_zero_of_mul_transpose_eq_zero {rows cols : ℕ}
+    {block : Matrix (Fin rows) (Fin cols) ℝ} (hzero : block * blockᵀ = 0) : block = 0 := by
+  ext rowIndex colIndex
+  have hdiagonal : ∑ index : Fin cols, block rowIndex index ^ 2 = 0 := by
+    have hentry := congrFun (congrFun hzero rowIndex) rowIndex
+    rw [Matrix.mul_apply, Matrix.zero_apply] at hentry
+    rw [← hentry]
+    exact Finset.sum_congr rfl fun index _ => by
+      rw [Matrix.transpose_apply, pow_two]
+  have hall := (Finset.sum_eq_zero_iff_of_nonneg
+    (fun index _ => sq_nonneg (block rowIndex index))).mp hdiagonal
+  exact pow_eq_zero_iff (n := 2) (by norm_num) |>.mp
+    (hall colIndex (Finset.mem_univ _))
+
+/-- **THE TWO CHART FRAMES.**  A `(6,3)` chart point carries an orthonormal frame of its
+chart and an orthonormal frame of the complement, and the two frames are orthogonal. -/
+theorem exists_chartFrames (point : ChartPoint 6 3) :
+    ∃ frameV frameK : Matrix (Fin 6) (Fin 3) ℝ,
+      frameVᵀ * frameV = 1 ∧ frameV * frameVᵀ = point.chart
+        ∧ frameKᵀ * frameK = 1 ∧ frameK * frameKᵀ = 1 - point.chart
+        ∧ frameVᵀ * frameK = 0 := by
+  obtain ⟨frameV, hunitV, hchartV⟩ := exists_orthonormalFrame_of_symmetric_idempotent
+    point.chart point.isSymmetric point.isIdempotent point.hasTraceRank
+  have hcomplementSymmetric : ((1 : Matrix (Fin 6) (Fin 6) ℝ) - point.chart)ᵀ = 1 - point.chart := by
+    rw [Matrix.transpose_sub, Matrix.transpose_one, point.isSymmetric]
+  have hcomplementIdempotent :
+      ((1 : Matrix (Fin 6) (Fin 6) ℝ) - point.chart) * (1 - point.chart) = 1 - point.chart := by
+    rw [Matrix.sub_mul, Matrix.mul_sub, Matrix.mul_sub, Matrix.one_mul, Matrix.mul_one,
+      Matrix.one_mul, point.isIdempotent]
+    abel
+  have hcomplementTrace :
+      Matrix.trace ((1 : Matrix (Fin 6) (Fin 6) ℝ) - point.chart) = (3 : ℝ) := by
+    rw [Matrix.trace_sub, Matrix.trace_one, point.hasTraceRank]
+    norm_num
+  obtain ⟨frameK, hunitK, hchartK⟩ := exists_orthonormalFrame_of_symmetric_idempotent
+    ((1 : Matrix (Fin 6) (Fin 6) ℝ) - point.chart) hcomplementSymmetric hcomplementIdempotent
+    hcomplementTrace
+  refine ⟨frameV, frameK, hunitV, hchartV, hunitK, hchartK, ?_⟩
+  refine eq_zero_of_mul_transpose_eq_zero ?_
+  rw [Matrix.transpose_mul, Matrix.transpose_transpose,
+    show frameVᵀ * frameK * (frameKᵀ * frameV) = frameVᵀ * (frameK * frameKᵀ) * frameV from by
+      simp [Matrix.mul_assoc],
+    hchartK, Matrix.mul_sub, Matrix.mul_one, Matrix.sub_mul,
+    show frameVᵀ * point.chart * frameV = (frameVᵀ * frameV) * (frameVᵀ * frameV) from by
+      rw [← hchartV]
+      simp [Matrix.mul_assoc],
+    hunitV, Matrix.one_mul, sub_self]
+
+/-- **THE STRAIGHT CURVATURE MATRIX IN THE TWO FRAMES.** -/
+theorem chartStraightCurvatureMatrix_of_frames {chart : Matrix (Fin 6) (Fin 6) ℝ}
+    {frameV frameK : Matrix (Fin 6) (Fin 3) ℝ} (X : Matrix (Fin 3) (Fin 3) ℝ)
+    (hunitV : frameVᵀ * frameV = 1) (hchartV : frameV * frameVᵀ = chart)
+    (hunitK : frameKᵀ * frameK = 1) (hcross : frameVᵀ * frameK = 0) :
+    chartStraightCurvatureMatrix chart (frameK * X * frameVᵀ - frameV * Xᵀ * frameKᵀ)
+      = (4 : ℝ) • (frameK * X * Xᵀ * frameKᵀ) - (4 : ℝ) • (frameV * Xᵀ * X * frameVᵀ) := by
+  have hcrossOther : frameKᵀ * frameV = 0 := by
+    have hstep : (frameVᵀ * frameK)ᵀ = (0 : Matrix (Fin 3) (Fin 3) ℝ)ᵀ := by rw [hcross]
+    rw [Matrix.transpose_mul, Matrix.transpose_transpose, Matrix.transpose_zero] at hstep
+    exact hstep
+  have hchartSkew : chart * (frameK * X * frameVᵀ - frameV * Xᵀ * frameKᵀ)
+      = -(frameV * Xᵀ * frameKᵀ) := by
+    rw [← hchartV, Matrix.mul_sub,
+      show frameV * frameVᵀ * (frameK * X * frameVᵀ)
+        = frameV * ((frameVᵀ * frameK) * (X * frameVᵀ)) from by simp [Matrix.mul_assoc],
+      hcross, Matrix.zero_mul, Matrix.mul_zero, zero_sub,
+      show frameV * frameVᵀ * (frameV * Xᵀ * frameKᵀ)
+        = frameV * ((frameVᵀ * frameV) * (Xᵀ * frameKᵀ)) from by simp [Matrix.mul_assoc],
+      hunitV, Matrix.one_mul]
+    simp [Matrix.mul_assoc]
+  have hskewChart : (frameK * X * frameVᵀ - frameV * Xᵀ * frameKᵀ) * chart
+      = frameK * X * frameVᵀ := by
+    rw [← hchartV, Matrix.sub_mul,
+      show frameK * X * frameVᵀ * (frameV * frameVᵀ)
+        = frameK * (X * ((frameVᵀ * frameV) * frameVᵀ)) from by simp [Matrix.mul_assoc],
+      hunitV, Matrix.one_mul,
+      show frameV * Xᵀ * frameKᵀ * (frameV * frameVᵀ)
+        = frameV * (Xᵀ * ((frameKᵀ * frameV) * frameVᵀ)) from by simp [Matrix.mul_assoc],
+      hcrossOther, Matrix.zero_mul, Matrix.mul_zero, Matrix.mul_zero, sub_zero]
+    simp [Matrix.mul_assoc]
+  have hfirst : chart * (frameK * X * frameVᵀ - frameV * Xᵀ * frameKᵀ)
+        * (frameK * X * frameVᵀ - frameV * Xᵀ * frameKᵀ)
+      = -(frameV * Xᵀ * X * frameVᵀ) := by
+    rw [hchartSkew, Matrix.neg_mul, Matrix.mul_sub,
+      show frameV * Xᵀ * frameKᵀ * (frameK * X * frameVᵀ)
+        = frameV * (Xᵀ * ((frameKᵀ * frameK) * (X * frameVᵀ))) from by simp [Matrix.mul_assoc],
+      hunitK, Matrix.one_mul,
+      show frameV * Xᵀ * frameKᵀ * (frameV * Xᵀ * frameKᵀ)
+        = frameV * (Xᵀ * ((frameKᵀ * frameV) * (Xᵀ * frameKᵀ))) from by simp [Matrix.mul_assoc],
+      hcrossOther, Matrix.zero_mul, Matrix.mul_zero, Matrix.mul_zero, sub_zero]
+    simp [Matrix.mul_assoc]
+  have hsecond : (frameK * X * frameVᵀ - frameV * Xᵀ * frameKᵀ) * chart
+        * (frameK * X * frameVᵀ - frameV * Xᵀ * frameKᵀ)
+      = -(frameK * X * Xᵀ * frameKᵀ) := by
+    rw [hskewChart, Matrix.mul_sub,
+      show frameK * X * frameVᵀ * (frameK * X * frameVᵀ)
+        = frameK * (X * ((frameVᵀ * frameK) * (X * frameVᵀ))) from by simp [Matrix.mul_assoc],
+      hcross, Matrix.zero_mul, Matrix.mul_zero, Matrix.mul_zero, zero_sub,
+      show frameK * X * frameVᵀ * (frameV * Xᵀ * frameKᵀ)
+        = frameK * (X * ((frameVᵀ * frameV) * (Xᵀ * frameKᵀ))) from by simp [Matrix.mul_assoc],
+      hunitV, Matrix.one_mul]
+    simp [Matrix.mul_assoc]
+  rw [chartStraightCurvatureMatrix, hfirst, hsecond, smul_neg, smul_neg, sub_neg_eq_add,
+    neg_add_eq_sub]
+
+/-- **THE AVERAGED CURVATURE IS A TRACE FORM IN THE TWO FRAMES.**  Against the assembly the
+averaged curvature reads `4 tr(X^T Kb X) - 4 tr(X R X^T)`, with `Kb` and `R` the two blocks
+of the assembly.  The factor four is the speed of the Cayley curve. -/
+theorem averageCurvature_eq_trace_form (point : ChartPoint 6 3)
+    (family : Finset (Finset (Fin 6))) (multiplier : Finset (Fin 6) → ℝ)
+    (tightDir : Finset (Fin 6) → (Fin 6 → ℝ))
+    {frameV frameK : Matrix (Fin 6) (Fin 3) ℝ} (X : Matrix (Fin 3) (Fin 3) ℝ)
+    (hunitV : frameVᵀ * frameV = 1) (hchartV : frameV * frameVᵀ = point.chart)
+    (hunitK : frameKᵀ * frameK = 1) (hcross : frameVᵀ * frameK = 0) :
+    averageCurvature point family multiplier tightDir
+        (frameK * X * frameVᵀ - frameV * Xᵀ * frameKᵀ)
+      = 4 * Matrix.trace (Xᵀ
+            * (frameKᵀ * chartAssemblyMatrix family multiplier tightDir * frameK) * X)
+        - 4 * Matrix.trace (X
+            * (frameVᵀ * chartAssemblyMatrix family multiplier tightDir * frameV) * Xᵀ) := by
+  have hkeyOne : Matrix.trace (frameK * X * Xᵀ * frameKᵀ
+        * chartAssemblyMatrix family multiplier tightDir)
+      = Matrix.trace (Xᵀ
+          * (frameKᵀ * chartAssemblyMatrix family multiplier tightDir * frameK) * X) := by
+    rw [show frameK * X * Xᵀ * frameKᵀ * chartAssemblyMatrix family multiplier tightDir
+        = (frameK * X) * (Xᵀ * frameKᵀ * chartAssemblyMatrix family multiplier tightDir) from by
+      simp [Matrix.mul_assoc], Matrix.trace_mul_comm]
+    congr 1
+    simp [Matrix.mul_assoc]
+  have hkeyTwo : Matrix.trace (frameV * Xᵀ * X * frameVᵀ
+        * chartAssemblyMatrix family multiplier tightDir)
+      = Matrix.trace (X
+          * (frameVᵀ * chartAssemblyMatrix family multiplier tightDir * frameV) * Xᵀ) := by
+    rw [show frameV * Xᵀ * X * frameVᵀ * chartAssemblyMatrix family multiplier tightDir
+        = (frameV * Xᵀ) * (X * frameVᵀ * chartAssemblyMatrix family multiplier tightDir) from by
+      simp [Matrix.mul_assoc], Matrix.trace_mul_comm]
+    congr 1
+    simp [Matrix.mul_assoc]
+  rw [averageCurvature, sum_coeff_mul_dotProduct_mulVec_eq_trace,
+    chartStraightCurvatureMatrix_of_frames X hunitV hchartV hunitK hcross, Matrix.sub_mul,
+    Matrix.trace_sub, Matrix.smul_mul, Matrix.smul_mul, Matrix.trace_smul, Matrix.trace_smul,
+    smul_eq_mul, smul_eq_mul, hkeyOne, hkeyTwo]
+
+/-- **THE SPECTRAL GAP LAW.**  At every crux, every tight selection with a constant assembly
+diagonal, and every pair of chart frames, there is a chart direction `X`, a weight
+direction, test vectors, and two spectral bounds on the blocks of the assembly, with the
+gap times the squared length of `X` strictly below the averaged concavity.  No cap on the
+curvature is assumed: the two Rayleigh bounds give it. -/
+def SpectralGapDescentLawSixThree : Prop :=
+  ∀ (crux : SixThreeCrux) (tightDir : Finset (Fin 6) → (Fin 6 → ℝ))
+    (multiplier : Finset (Fin 6) → ℝ),
+    (∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+      IsChartTightDirection (chartPointOfDesign crux.design).chart
+        (chartPointOfDesign crux.design).weight
+        (chartObjective (chartPointOfDesign crux.design)) triple (tightDir triple)) →
+    (∀ atomIndex : Fin 6,
+      ∑ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+        multiplier triple * tightDir triple atomIndex ^ 2 = (6 : ℝ)⁻¹) →
+    ∀ frameV frameK : Matrix (Fin 6) (Fin 3) ℝ,
+      frameVᵀ * frameV = 1 → frameV * frameVᵀ = (chartPointOfDesign crux.design).chart →
+      frameKᵀ * frameK = 1 → frameVᵀ * frameK = 0 →
+      ∃ (X : Matrix (Fin 3) (Fin 3) ℝ) (weightDir : Fin 6 → ℝ)
+        (testVec : Finset (Fin 6) → (Fin 6 → ℝ)) (blockCap blockFloor : ℝ),
+        (∑ atomIndex : Fin 6, weightDir atomIndex = 0)
+          ∧ (∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+              ∀ atomIndex : Fin 6, atomIndex ∉ triple → testVec triple atomIndex = 0)
+          ∧ (∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+              chartFlatFunctional (chartPointOfDesign crux.design).chart
+                (frameK * X * frameVᵀ - frameV * Xᵀ * frameKᵀ) weightDir (tightDir triple) = 0)
+          ∧ (∀ probe : Fin 3 → ℝ,
+              probe ⬝ᵥ ((frameKᵀ
+                  * chartAssemblyMatrix (chartArgmaxFamily (chartPointOfDesign crux.design))
+                    multiplier tightDir * frameK) *ᵥ probe)
+                ≤ blockCap * (probe ⬝ᵥ probe))
+          ∧ (∀ probe : Fin 3 → ℝ,
+              blockFloor * (probe ⬝ᵥ probe)
+                ≤ probe ⬝ᵥ ((frameVᵀ
+                  * chartAssemblyMatrix (chartArgmaxFamily (chartPointOfDesign crux.design))
+                    multiplier tightDir * frameV) *ᵥ probe))
+          ∧ 4 * ((blockCap - blockFloor)
+              * ∑ rowIndex : Fin 3, ∑ colIndex : Fin 3, X rowIndex colIndex ^ 2)
+            < averageConcavity (chartPointOfDesign crux.design)
+                (chartArgmaxFamily (chartPointOfDesign crux.design)) multiplier tightDir testVec
+                (frameK * X * frameVᵀ - frameV * Xᵀ * frameKᵀ) weightDir
+
+/-- **THE SPECTRAL LAW GIVES THE GAP VALUE LAW.**  The two Rayleigh bounds turn the two
+spectral bounds on the blocks of the assembly into the cap on the averaged curvature. -/
+theorem gapValueDescentLawSixThree_of_spectralGapDescentLaw
+    (hlaw : SpectralGapDescentLawSixThree) : GapValueDescentLawSixThree := by
+  intro crux tightDir multiplier htight hassembly
+  obtain ⟨frameV, frameK, hunitV, hchartV, hunitK, -, hcross⟩ :=
+    exists_chartFrames (chartPointOfDesign crux.design)
+  obtain ⟨X, weightDir, testVec, blockCap, blockFloor, hdirSum, hsupport, hflat, hcap, hfloor,
+    hgap⟩ := hlaw crux tightDir multiplier htight hassembly frameV frameK hunitV hchartV
+      hunitK hcross
+  refine ⟨frameK * X * frameVᵀ - frameV * Xᵀ * frameKᵀ, weightDir, testVec,
+    4 * ((blockCap - blockFloor)
+      * ∑ rowIndex : Fin 3, ∑ colIndex : Fin 3, X rowIndex colIndex ^ 2),
+    ?_, hdirSum, hsupport, hflat, ?_, hgap⟩
+  · rw [Matrix.transpose_sub, Matrix.transpose_mul, Matrix.transpose_mul,
+      Matrix.transpose_mul, Matrix.transpose_mul, Matrix.transpose_transpose,
+      Matrix.transpose_transpose, neg_sub]
+    simp [Matrix.mul_assoc]
+  · rw [averageCurvature_eq_trace_form (chartPointOfDesign crux.design)
+      (chartArgmaxFamily (chartPointOfDesign crux.design)) multiplier tightDir X hunitV hchartV
+      hunitK hcross]
+    have hcapTrace := trace_transpose_mul_mul_le
+      (frameKᵀ * chartAssemblyMatrix (chartArgmaxFamily (chartPointOfDesign crux.design))
+        multiplier tightDir * frameK) X hcap
+    have hfloorTrace := le_trace_mul_mul_transpose
+      (frameVᵀ * chartAssemblyMatrix (chartArgmaxFamily (chartPointOfDesign crux.design))
+        multiplier tightDir * frameV) X hfloor
+    nlinarith [hcapTrace, hfloorTrace]
+
+/-- **THE SPECTRAL LAW GIVES THE AVERAGE LAW.** -/
+theorem averageDescentLawSixThree_of_spectralGapDescentLaw
+    (hlaw : SpectralGapDescentLawSixThree) : AverageDescentLawSixThree :=
+  averageDescentLawSixThree_of_gapValueDescentLaw
+    (gapValueDescentLawSixThree_of_spectralGapDescentLaw hlaw)
+
+/-- **THE COUNT-SIX RUNG FROM THE SPECTRAL LAW**, with no covering hypothesis. -/
 theorem isSixThreeActiveCountExcluded_six_of_spectralGapDescentLaw
     (hlaw : SpectralGapDescentLawSixThree) : IsSixThreeActiveCountExcluded 6 :=
   isSixThreeActiveCountExcluded_six_of_averageDescentLaw
     (averageDescentLawSixThree_of_spectralGapDescentLaw hlaw)
 
-/-- **THE RANGE LAW FROM THE SPECTRAL GAP LAW UNDER UNIQUENESS.** -/
+/-- **THE RANGE LAW FROM THE SPECTRAL LAW UNDER UNIQUENESS.** -/
 theorem rangeDescentLawSixThree_of_assemblyUnique_of_spectralGapDescentLaw
     (huniq : AssemblyUniqueLawSixThree) (hlaw : SpectralGapDescentLawSixThree) :
     RangeDescentLawSixThree :=
