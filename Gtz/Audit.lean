@@ -39856,7 +39856,7 @@ run_cmd do
 #print axioms Gtz.block_wedge_row
 #print axioms Gtz.exists_three_pairwise_nonParallel
 #print axioms Gtz.dotProduct_symm_mulVec
-#print axioms Gtz.dotProduct_single_mulVec_single
+#print axioms Gtz.dotProduct_single_mulVec_single_diagonal
 #print axioms Gtz.FormNonneg
 #print axioms Gtz.FormNonneg
 #print axioms Gtz.FormNonneg
@@ -46594,3 +46594,24 @@ and the primitive tie package. -/
 #print axioms Gtz.averageCurvature_eq_trace_form
 #print axioms Gtz.gapValueDescentLawSixThree_of_spectralGapDescentLaw
 #print axioms Gtz.averageDescentLawSixThree_of_spectralGapDescentLaw
+-- The three tools of the open inequality: the pinned traces of the two blocks of the
+-- assembly, the Loewner bound of the assembly by the diagonal of its atom masses, the
+-- closed form of the concavity with no pseudo-inverse, the split of the spectral law at one
+-- half, and the per-atom split of the assembly diagonal between the two blocks
+#print axioms Gtz.dotProduct_chart_mulVec_of_isChartTightDirection
+#print axioms Gtz.trace_chart_mul_chartAssemblyMatrix_eq
+#print axioms Gtz.trace_chartAssemblyMatrix_eq
+#print axioms Gtz.trace_frameBlock_assembly_eq
+#print axioms Gtz.trace_complementFrameBlock_assembly_eq
+#print axioms Gtz.dotProduct_chartAssemblyMatrix_mulVec_eq
+#print axioms Gtz.nonneg_dotProduct_chartAssemblyMatrix_mulVec
+#print axioms Gtz.dotProduct_frameBlock_mulVec
+#print axioms Gtz.assembly_le_diagonal_mass
+#print axioms Gtz.spectralGapDescentLaw_of_assemblyHalf_of_concavityHalf
+#print axioms Gtz.one_sub_atomMatrix_mulVec_of_orthogonal
+#print axioms Gtz.mulVec_levelPseudoInverse_mulVec
+#print axioms Gtz.dotProduct_levelPseudoInverse_mulVec
+#print axioms Gtz.le_dotProduct_levelPseudoInverse_mulVec
+#print axioms Gtz.dotProduct_frameBlock_mulVec_pair
+#print axioms Gtz.dotProduct_single_mulVec_single_diagonal
+#print axioms Gtz.dotProduct_chartBlock_add_complementBlock_eq

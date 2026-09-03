@@ -51,6 +51,18 @@ below the value, and the moved point beats the crux.
 * `trace_transpose_mul_mul_le`, `le_trace_mul_mul_transpose`, `averageCurvature`,
   `averageConcavity`, `GapValueDescentLawSixThree`: **THE SPECTRAL GAP RUNG**, the
   sufficient condition that the measurement supports at every crux level.
+* `trace_frameBlock_assembly_eq`, `trace_complementFrameBlock_assembly_eq`: **THE PINNED
+  TRACES** of the two blocks of the assembly, `1/6 + v` and `5/6 - v`.
+* `assembly_le_diagonal_mass`: **THE LOEWNER BOUND** `Xi <= diag(m)` by Cauchy-Schwarz on
+  each triple.
+* `AssemblyTopEigenvalueHalf`, `ConcavityTopEigenvalueHalf`,
+  `spectralGapDescentLaw_of_assemblyHalf_of_concavityHalf`: **THE SPLIT AT ONE HALF**, each
+  half about ONE object.
+* `levelPseudoInverse`, `mulVec_levelPseudoInverse_mulVec`,
+  `dotProduct_levelPseudoInverse_mulVec`: **THE CONCAVITY IN CLOSED FORM**, with no
+  pseudo-inverse and no eigenvalue in the reading.
+* `dotProduct_chartBlock_add_complementBlock_eq`: **THE PER-ATOM SPLIT** of the assembly
+  diagonal between the two blocks.
 * `exists_chartFrames`, `chartStraightCurvatureMatrix_of_frames`,
   `averageCurvature_eq_trace_form`, `SpectralGapDescentLawSixThree`,
   `averageDescentLawSixThree_of_spectralGapDescentLaw`: **THE FACTORIZED FORM**, where the
@@ -164,6 +176,19 @@ factorization, where the curvature cap is a theorem and the hypothesis is spectr
 feeds the average law, hence the count-six rung with no covering and the range law under
 the covering.  The traces are pinned: `tr R = 1/6 + v` and `tr Kb = 5/6 - v`, and the nine
 eigenvalues of the curvature form are the differences `kb_i - r_j`.
+
+## The split at one half
+
+The right side of the spectral law is at most the top eigenvalue of the complement block of
+the assembly, because the chart block is positive semidefinite.  So the law splits into two
+halves, and each half mentions ONE object: `lambda_max(K0^T Xi K0) <= 1/2`, measured at 77
+of 77 data with slack at least `0.0488`, and `lambda_max(N on S) > 1/2`, measured at 23 of
+23 data inside the crux window with margin at least `0.1088`.  The constant one half is
+TIGHT for the first half, at two disjoint triples with equal multipliers.
+
+The combinatorial rung above the mass bound is REFUTED.  `Xi <= diag(m)` is a theorem, but
+`lambda_max(N on S) > max_c m_c` fails at 5 of 19 honest window data and at 30 of 58 large
+families, because the Cauchy-Schwarz step is too lossy.  The Loewner bound stays as a tool.
 
 ## Two measured facts about the crude law
 
@@ -2384,21 +2409,30 @@ theorem SixThreeCrux.exists_tightSelection_assembly_annihilator (crux : SixThree
       ∧ (∀ direction : Fin 6 → ℝ, (∑ atomIndex : Fin 6, direction atomIndex = 0) →
         (∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
           ∑ atomIndex : Fin 6, direction atomIndex * tightDir triple atomIndex ^ 2 = 0) →
-        direction = 0) := by
+        direction = 0)
+      ∧ (∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design), 0 ≤ multiplier triple)
+      ∧ (∑ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design), multiplier triple = 1)
+      ∧ (∑ atomIndex : Fin 6, (chartPointOfDesign crux.design).weight atomIndex = 1) := by
   classical
   obtain ⟨tightVec, hunit, hEigen⟩ :=
     exists_unit_chartBlockEigenvectorFamily (chartPointOfDesign crux.design)
-  obtain ⟨multiplier, hassembly⟩ :=
-    crux.exists_multiplier_assembly_totalEigenSquareRow tightVec hunit hEigen
+  obtain ⟨multiplier, hdata⟩ :=
+    exists_multiplier_isChartStationaryData_of_isChartStrongStationaryData
+      crux.isChartStrongStationaryData (ambientTightSelection tightVec)
+      (fun triple hmem =>
+        isChartTightDirection_ambientTightSelection crux tightVec hunit hEigen hmem)
   refine ⟨ambientTightSelection tightVec, multiplier, fun triple hmem =>
-    isChartTightDirection_ambientTightSelection crux tightVec hunit hEigen hmem, ?_, ?_⟩
+    isChartTightDirection_ambientTightSelection crux tightVec hunit hEigen hmem, ?_, ?_,
+    hdata.activeWeight_nonneg, hdata.activeWeight_sum_one, hdata.weight_sum_one⟩
   · intro atomIndex
+    have hkernel := assemblyDiagonal_of_isChartStationaryData_of_rowEq hdata
+      (fun triple atomIndex =>
+        ambientTightSelection tightVec triple atomIndex
+          * ambientTightSelection tightVec triple atomIndex)
+      (fun _ _ _ => rfl) atomIndex
     have hcast : (((6 : ℕ) : ℝ))⁻¹ = (6 : ℝ)⁻¹ := by norm_num
-    rw [← hcast, ← hassembly atomIndex]
-    refine Finset.sum_congr rfl fun triple hmem => ?_
-    have hcard : triple.card = 3 :=
-      ((mem_chartArgmaxFamily_iff (chartPointOfDesign crux.design) triple).mp hmem).1
-    rw [totalEigenSquareRow_eq_sq_ambientTightSelection tightVec hcard atomIndex]
+    rw [← hcast, ← hkernel]
+    exact Finset.sum_congr rfl fun triple _ => by rw [pow_two]
   · intro direction hsum hrows
     refine crux.eigenSquareRow_annihilator_eq_zero tightVec hunit hEigen direction hsum ?_
     intro triple hmem
@@ -2428,6 +2462,7 @@ theorem SixThreeCrux.false_of_neg_average_of_card_eq_six (crux : SixThreeCrux)
       (∀ atomIndex : Fin 6,
         ∑ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
           multiplier triple * tightDir triple atomIndex ^ 2 = (6 : ℝ)⁻¹) →
+      (∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design), 0 ≤ multiplier triple) →
       ∃ (skew : Matrix (Fin 6) (Fin 6) ℝ) (weightDir : Fin 6 → ℝ)
         (testVec : Finset (Fin 6) → (Fin 6 → ℝ)),
         skewᵀ = -skew
@@ -2442,10 +2477,10 @@ theorem SixThreeCrux.false_of_neg_average_of_card_eq_six (crux : SixThreeCrux)
                 skew weightDir (tightDir triple) (testVec triple) < 0) :
     False := by
   classical
-  obtain ⟨tightDir, multiplier, htight, hassembly, hannihilator⟩ :=
+  obtain ⟨tightDir, multiplier, htight, hassembly, hannihilator, hnonneg, -, -⟩ :=
     crux.exists_tightSelection_assembly_annihilator
   obtain ⟨skew, weightDir, testVec, hskew, hdirSum, hsupport, hflat, hneg⟩ :=
-    hdescent tightDir multiplier htight hassembly
+    hdescent tightDir multiplier htight hassembly hnonneg
   have hunitSum : ∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
       ∑ atomIndex : Fin 6, tightDir triple atomIndex ^ 2 = 1 := by
     intro triple hmem
@@ -2473,6 +2508,7 @@ def AverageDescentLawSixThree : Prop :=
       (∀ atomIndex : Fin 6,
         ∑ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
           multiplier triple * tightDir triple atomIndex ^ 2 = (6 : ℝ)⁻¹) →
+      (∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design), 0 ≤ multiplier triple) →
       ∃ (skew : Matrix (Fin 6) (Fin 6) ℝ) (weightDir : Fin 6 → ℝ)
         (testVec : Finset (Fin 6) → (Fin 6 → ℝ)),
         skewᵀ = -skew
@@ -2902,10 +2938,10 @@ def AssemblyUniqueLawSixThree : Prop :=
 theorem SixThreeCrux.false_of_averageDescentLaw_of_assemblyUnique (crux : SixThreeCrux)
     (huniq : AssemblyUniqueLawSixThree) (hlaw : AverageDescentLawSixThree) : False := by
   classical
-  obtain ⟨tightDir, multiplier, htight, hassembly, -⟩ :=
+  obtain ⟨tightDir, multiplier, htight, hassembly, -, hnonneg, -, -⟩ :=
     crux.exists_tightSelection_assembly_annihilator
   obtain ⟨skew, weightDir, testVec, hskew, hdirSum, hsupport, hflat, hneg⟩ :=
-    hlaw crux tightDir multiplier htight hassembly
+    hlaw crux tightDir multiplier htight hassembly hnonneg
   have hunitSum : ∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
       ∑ atomIndex : Fin 6, tightDir triple atomIndex ^ 2 = 1 := by
     intro triple hmem
@@ -3033,10 +3069,10 @@ theorem rangeDescentLawSixThree_of_assemblyUnique_of_averageDescentLaw
     RangeDescentLawSixThree := by
   classical
   intro crux
-  obtain ⟨tightDir, multiplier, htight, hassembly, -⟩ :=
+  obtain ⟨tightDir, multiplier, htight, hassembly, -, hnonneg, -, -⟩ :=
     crux.exists_tightSelection_assembly_annihilator
   obtain ⟨skew, weightDir, testVec, hskew, hdirSum, hsupport, hflat, hneg⟩ :=
-    hlaw crux tightDir multiplier htight hassembly
+    hlaw crux tightDir multiplier htight hassembly hnonneg
   have hunitSum : ∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
       ∑ atomIndex : Fin 6, tightDir triple atomIndex ^ 2 = 1 := by
     intro triple hmem
@@ -3240,6 +3276,7 @@ def GapValueDescentLawSixThree : Prop :=
     (∀ atomIndex : Fin 6,
       ∑ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
         multiplier triple * tightDir triple atomIndex ^ 2 = (6 : ℝ)⁻¹) →
+    (∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design), 0 ≤ multiplier triple) →
     ∃ (skew : Matrix (Fin 6) (Fin 6) ℝ) (weightDir : Fin 6 → ℝ)
       (testVec : Finset (Fin 6) → (Fin 6 → ℝ)) (gapValue : ℝ),
       skewᵀ = -skew
@@ -3260,9 +3297,9 @@ def GapValueDescentLawSixThree : Prop :=
 parts, so the average is strictly negative. -/
 theorem averageDescentLawSixThree_of_gapValueDescentLaw
     (hlaw : GapValueDescentLawSixThree) : AverageDescentLawSixThree := by
-  intro crux tightDir multiplier htight hassembly
+  intro crux tightDir multiplier htight hassembly hnonneg
   obtain ⟨skew, weightDir, testVec, gapValue, hskew, hdirSum, hsupport, hflat, hcap, hgap⟩ :=
-    hlaw crux tightDir multiplier htight hassembly
+    hlaw crux tightDir multiplier htight hassembly hnonneg
   refine ⟨skew, weightDir, testVec, hskew, hdirSum, hsupport, hflat, ?_⟩
   rw [sum_multiplier_mul_straightSecondCoefficient_eq]
   linarith
@@ -3454,6 +3491,7 @@ def SpectralGapDescentLawSixThree : Prop :=
     (∀ atomIndex : Fin 6,
       ∑ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
         multiplier triple * tightDir triple atomIndex ^ 2 = (6 : ℝ)⁻¹) →
+    (∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design), 0 ≤ multiplier triple) →
     ∀ frameV frameK : Matrix (Fin 6) (Fin 3) ℝ,
       frameVᵀ * frameV = 1 → frameV * frameVᵀ = (chartPointOfDesign crux.design).chart →
       frameKᵀ * frameK = 1 → frameVᵀ * frameK = 0 →
@@ -3485,11 +3523,11 @@ def SpectralGapDescentLawSixThree : Prop :=
 spectral bounds on the blocks of the assembly into the cap on the averaged curvature. -/
 theorem gapValueDescentLawSixThree_of_spectralGapDescentLaw
     (hlaw : SpectralGapDescentLawSixThree) : GapValueDescentLawSixThree := by
-  intro crux tightDir multiplier htight hassembly
+  intro crux tightDir multiplier htight hassembly hnonneg
   obtain ⟨frameV, frameK, hunitV, hchartV, hunitK, -, hcross⟩ :=
     exists_chartFrames (chartPointOfDesign crux.design)
   obtain ⟨X, weightDir, testVec, blockCap, blockFloor, hdirSum, hsupport, hflat, hcap, hfloor,
-    hgap⟩ := hlaw crux tightDir multiplier htight hassembly frameV frameK hunitV hchartV
+    hgap⟩ := hlaw crux tightDir multiplier htight hassembly hnonneg frameV frameK hunitV hchartV
       hunitK hcross
   refine ⟨frameK * X * frameVᵀ - frameV * Xᵀ * frameKᵀ, weightDir, testVec,
     4 * ((blockCap - blockFloor)
@@ -3533,5 +3571,450 @@ theorem rangeDescentLawSixThree_of_assemblyUnique_of_spectralGapDescentLaw
 theorem spectralGapDescentLawSixThree_of_gtzWeighted (hgtz : GtzWeighted 6 3) :
     SpectralGapDescentLawSixThree :=
   fun crux => (not_gtzWeighted_six_three_of_sixThreeCrux crux hgtz).elim
+
+/-! ## THE PINNED TRACES AND THE MASS BOUND
+
+Three tools that any proof of the open inequality needs.
+
+The traces of the two blocks of the assembly are PINNED by the level.  The chart block has
+trace `1/6 + v` and the complement block has trace `5/6 - v`, because
+`tr(Xi P) = sum_T mu_T y_T^T P y_T = sum_T mu_T (tau_T + v)`, the assembly diagonal gives
+`sum_T mu_T tau_T = 1/6`, and the multipliers sum to one.
+
+The assembly is dominated by the diagonal of its atom masses.  With
+`m_c = sum_{T contains c} mu_T`, Cauchy-Schwarz on each triple gives
+`z^T Xi z <= sum_c m_c z_c^2`, so `Xi <= diag(m)` in the Loewner order.  A compression to
+an orthonormal frame cannot raise a Rayleigh quotient, so the top eigenvalue of either
+block is at most the largest mass.  The masses sum to three, so the largest is at least one
+half, and each is at least one sixth, because the assembly diagonal is one sixth and every
+squared coordinate is at most one. -/
+
+/-- The chart form of a tight direction is the level plus the weight energy of the block. -/
+theorem dotProduct_chart_mulVec_of_isChartTightDirection {point : ChartPoint 6 3} {value : ℝ}
+    {subset : Finset (Fin 6)} {tightVec : Fin 6 → ℝ}
+    (htight : IsChartTightDirection point.chart point.weight value subset tightVec) :
+    tightVec ⬝ᵥ (point.chart *ᵥ tightVec)
+      = value + ∑ atomIndex : Fin 6, point.weight atomIndex * tightVec atomIndex ^ 2 := by
+  have hgap := dotProduct_chartStationaryGap_mulVec_of_isChartTightVector
+    (isChartTightVector_of_isChartTightDirection htight)
+  rw [htight.isUnit, mul_one] at hgap
+  have hsplit := dotProduct_chartStationaryGap_mulVec_eq point.chart point.weight tightVec
+  rw [hgap] at hsplit
+  linarith
+
+/-- **THE CHART TRACE OF THE ASSEMBLY IS PINNED**: `tr(P Xi) = 1/6 + v`. -/
+theorem trace_chart_mul_chartAssemblyMatrix_eq {point : ChartPoint 6 3} {value : ℝ}
+    {family : Finset (Finset (Fin 6))} {multiplier : Finset (Fin 6) → ℝ}
+    {tightDir : Finset (Fin 6) → (Fin 6 → ℝ)}
+    (htight : ∀ triple ∈ family,
+      IsChartTightDirection point.chart point.weight value triple (tightDir triple))
+    (hmulSum : ∑ triple ∈ family, multiplier triple = 1)
+    (hassembly : ∀ atomIndex : Fin 6,
+      ∑ triple ∈ family, multiplier triple * tightDir triple atomIndex ^ 2 = (6 : ℝ)⁻¹)
+    (hweightSum : ∑ atomIndex : Fin 6, point.weight atomIndex = 1) :
+    Matrix.trace (point.chart * chartAssemblyMatrix family multiplier tightDir)
+      = (6 : ℝ)⁻¹ + value := by
+  rw [← sum_coeff_mul_dotProduct_mulVec_eq_trace]
+  have hterm : ∀ triple ∈ family,
+      multiplier triple * (tightDir triple ⬝ᵥ (point.chart *ᵥ tightDir triple))
+        = multiplier triple * value
+          + ∑ atomIndex : Fin 6,
+            point.weight atomIndex * (multiplier triple * tightDir triple atomIndex ^ 2) := by
+    intro triple hmem
+    rw [dotProduct_chart_mulVec_of_isChartTightDirection (htight triple hmem), mul_add,
+      Finset.mul_sum]
+    refine congrArg₂ (· + ·) rfl (Finset.sum_congr rfl fun atomIndex _ => by ring)
+  rw [Finset.sum_congr rfl hterm, Finset.sum_add_distrib, ← Finset.sum_mul, hmulSum, one_mul,
+    Finset.sum_comm]
+  have hinner : ∀ atomIndex : Fin 6,
+      ∑ triple ∈ family,
+          point.weight atomIndex * (multiplier triple * tightDir triple atomIndex ^ 2)
+        = point.weight atomIndex * (6 : ℝ)⁻¹ := by
+    intro atomIndex
+    rw [← Finset.mul_sum, hassembly atomIndex]
+  rw [Finset.sum_congr rfl fun atomIndex _ => hinner atomIndex, ← Finset.sum_mul, hweightSum,
+    one_mul, add_comm]
+
+/-- The trace of the assembly is one, because every tight direction is a unit vector. -/
+theorem trace_chartAssemblyMatrix_eq {family : Finset (Finset (Fin 6))}
+    {multiplier : Finset (Fin 6) → ℝ} {tightDir : Finset (Fin 6) → (Fin 6 → ℝ)}
+    (hunit : ∀ triple ∈ family, tightDir triple ⬝ᵥ tightDir triple = 1)
+    (hmulSum : ∑ triple ∈ family, multiplier triple = 1) :
+    Matrix.trace (chartAssemblyMatrix family multiplier tightDir) = 1 := by
+  have hform := sum_coeff_mul_dotProduct_mulVec_eq_trace family multiplier tightDir 1
+  rw [Matrix.one_mul] at hform
+  rw [← hform, ← hmulSum]
+  refine Finset.sum_congr rfl fun triple hmem => ?_
+  rw [Matrix.one_mulVec, hunit triple hmem, mul_one]
+
+/-- **THE TRACE OF THE CHART BLOCK**: `tr(V0^T Xi V0) = 1/6 + v`. -/
+theorem trace_frameBlock_assembly_eq {point : ChartPoint 6 3} {value : ℝ}
+    {family : Finset (Finset (Fin 6))} {multiplier : Finset (Fin 6) → ℝ}
+    {tightDir : Finset (Fin 6) → (Fin 6 → ℝ)} {frameV : Matrix (Fin 6) (Fin 3) ℝ}
+    (hchartV : frameV * frameVᵀ = point.chart)
+    (htight : ∀ triple ∈ family,
+      IsChartTightDirection point.chart point.weight value triple (tightDir triple))
+    (hmulSum : ∑ triple ∈ family, multiplier triple = 1)
+    (hassembly : ∀ atomIndex : Fin 6,
+      ∑ triple ∈ family, multiplier triple * tightDir triple atomIndex ^ 2 = (6 : ℝ)⁻¹)
+    (hweightSum : ∑ atomIndex : Fin 6, point.weight atomIndex = 1) :
+    Matrix.trace (frameVᵀ * chartAssemblyMatrix family multiplier tightDir * frameV)
+      = (6 : ℝ)⁻¹ + value := by
+  rw [show frameVᵀ * chartAssemblyMatrix family multiplier tightDir * frameV
+      = frameVᵀ * (chartAssemblyMatrix family multiplier tightDir * frameV) from by
+    simp [Matrix.mul_assoc], Matrix.trace_mul_comm,
+    show chartAssemblyMatrix family multiplier tightDir * frameV * frameVᵀ
+      = chartAssemblyMatrix family multiplier tightDir * (frameV * frameVᵀ) from by
+    simp [Matrix.mul_assoc], hchartV, Matrix.trace_mul_comm]
+  exact trace_chart_mul_chartAssemblyMatrix_eq htight hmulSum hassembly hweightSum
+
+/-- **THE TRACE OF THE COMPLEMENT BLOCK**: `tr(K0^T Xi K0) = 5/6 - v`. -/
+theorem trace_complementFrameBlock_assembly_eq {point : ChartPoint 6 3} {value : ℝ}
+    {family : Finset (Finset (Fin 6))} {multiplier : Finset (Fin 6) → ℝ}
+    {tightDir : Finset (Fin 6) → (Fin 6 → ℝ)} {frameK : Matrix (Fin 6) (Fin 3) ℝ}
+    (hchartK : frameK * frameKᵀ = 1 - point.chart)
+    (htight : ∀ triple ∈ family,
+      IsChartTightDirection point.chart point.weight value triple (tightDir triple))
+    (hmulSum : ∑ triple ∈ family, multiplier triple = 1)
+    (hassembly : ∀ atomIndex : Fin 6,
+      ∑ triple ∈ family, multiplier triple * tightDir triple atomIndex ^ 2 = (6 : ℝ)⁻¹)
+    (hweightSum : ∑ atomIndex : Fin 6, point.weight atomIndex = 1) :
+    Matrix.trace (frameKᵀ * chartAssemblyMatrix family multiplier tightDir * frameK)
+      = 1 - ((6 : ℝ)⁻¹ + value) := by
+  have hunit : ∀ triple ∈ family, tightDir triple ⬝ᵥ tightDir triple = 1 :=
+    fun triple hmem => (htight triple hmem).isUnit
+  rw [show frameKᵀ * chartAssemblyMatrix family multiplier tightDir * frameK
+      = frameKᵀ * (chartAssemblyMatrix family multiplier tightDir * frameK) from by
+    simp [Matrix.mul_assoc], Matrix.trace_mul_comm,
+    show chartAssemblyMatrix family multiplier tightDir * frameK * frameKᵀ
+      = chartAssemblyMatrix family multiplier tightDir * (frameK * frameKᵀ) from by
+    simp [Matrix.mul_assoc], hchartK, Matrix.mul_sub, Matrix.mul_one, Matrix.trace_sub,
+    trace_chartAssemblyMatrix_eq hunit hmulSum, Matrix.trace_mul_comm,
+    trace_chart_mul_chartAssemblyMatrix_eq htight hmulSum hassembly hweightSum]
+
+/-- **THE ATOM MASS** `m_c = sum_{T contains c} mu_T`. -/
+noncomputable def assemblyAtomMass (family : Finset (Finset (Fin 6)))
+    (multiplier : Finset (Fin 6) → ℝ) (atomIndex : Fin 6) : ℝ :=
+  ∑ triple ∈ family, if atomIndex ∈ triple then multiplier triple else 0
+
+/-- **THE ASSEMBLY FORM IS A WEIGHTED SUM OF SQUARES.** -/
+theorem dotProduct_chartAssemblyMatrix_mulVec_eq (family : Finset (Finset (Fin 6)))
+    (multiplier : Finset (Fin 6) → ℝ) (tightDir : Finset (Fin 6) → (Fin 6 → ℝ))
+    (probe : Fin 6 → ℝ) :
+    probe ⬝ᵥ (chartAssemblyMatrix family multiplier tightDir *ᵥ probe)
+      = ∑ triple ∈ family, multiplier triple * (tightDir triple ⬝ᵥ probe) ^ 2 := by
+  rw [chartAssemblyMatrix, Matrix.sum_mulVec, dotProduct_sum]
+  refine Finset.sum_congr rfl fun triple _ => ?_
+  rw [Matrix.smul_mulVec, dotProduct_smul, smul_eq_mul,
+    dotProduct_atomMatrix_mulVec_eq_sq (tightDir triple) probe]
+
+/-- **THE ASSEMBLY IS POSITIVE SEMIDEFINITE** when the multipliers are nonnegative. -/
+theorem nonneg_dotProduct_chartAssemblyMatrix_mulVec {family : Finset (Finset (Fin 6))}
+    {multiplier : Finset (Fin 6) → ℝ} {tightDir : Finset (Fin 6) → (Fin 6 → ℝ)}
+    (hnonneg : ∀ triple ∈ family, 0 ≤ multiplier triple) (probe : Fin 6 → ℝ) :
+    0 ≤ probe ⬝ᵥ (chartAssemblyMatrix family multiplier tightDir *ᵥ probe) := by
+  rw [dotProduct_chartAssemblyMatrix_mulVec_eq]
+  exact Finset.sum_nonneg fun triple hmem => mul_nonneg (hnonneg triple hmem) (sq_nonneg _)
+
+/-- A frame compression of a quadratic form is the form at the spread probe. -/
+theorem dotProduct_frameBlock_mulVec (frame : Matrix (Fin 6) (Fin 3) ℝ)
+    (form : Matrix (Fin 6) (Fin 6) ℝ) (probe : Fin 3 → ℝ) :
+    probe ⬝ᵥ ((frameᵀ * form * frame) *ᵥ probe)
+      = (frame *ᵥ probe) ⬝ᵥ (form *ᵥ (frame *ᵥ probe)) := by
+  rw [show frameᵀ * form * frame = frameᵀ * (form * frame) from by simp [Matrix.mul_assoc],
+    ← Matrix.mulVec_mulVec, ← Matrix.mulVec_mulVec, dotProduct_comm,
+    dotProduct_mulVec_transpose frame (form *ᵥ (frame *ᵥ probe)) probe, dotProduct_comm]
+
+/-- **THE ASSEMBLY IS BELOW THE DIAGONAL OF ITS MASSES.**  Cauchy-Schwarz on each triple,
+then one exchange of the two sums. -/
+theorem assembly_le_diagonal_mass {family : Finset (Finset (Fin 6))}
+    {multiplier : Finset (Fin 6) → ℝ} {tightDir : Finset (Fin 6) → (Fin 6 → ℝ)}
+    (hnonneg : ∀ triple ∈ family, 0 ≤ multiplier triple)
+    (hunit : ∀ triple ∈ family, tightDir triple ⬝ᵥ tightDir triple = 1)
+    (hsupport : ∀ triple ∈ family, ∀ atomIndex : Fin 6,
+      atomIndex ∉ triple → tightDir triple atomIndex = 0)
+    (probe : Fin 6 → ℝ) :
+    probe ⬝ᵥ (chartAssemblyMatrix family multiplier tightDir *ᵥ probe)
+      ≤ ∑ atomIndex : Fin 6, assemblyAtomMass family multiplier atomIndex * probe atomIndex ^ 2 := by
+  classical
+  have hform := dotProduct_chartAssemblyMatrix_mulVec_eq family multiplier tightDir probe
+  have hblock : ∀ triple ∈ family,
+      multiplier triple * (tightDir triple ⬝ᵥ probe) ^ 2
+        ≤ ∑ atomIndex : Fin 6,
+          (if atomIndex ∈ triple then multiplier triple else 0) * probe atomIndex ^ 2 := by
+    intro triple hmem
+    have hrestrict : tightDir triple ⬝ᵥ probe
+        = ∑ atomIndex ∈ triple, tightDir triple atomIndex * probe atomIndex := by
+      rw [dotProduct]
+      exact (Finset.sum_subset (Finset.subset_univ triple) fun atomIndex _ hnot => by
+        rw [hsupport triple hmem atomIndex hnot, zero_mul]).symm
+    have hlengthTriple : ∑ atomIndex ∈ triple, tightDir triple atomIndex ^ 2 = 1 := by
+      rw [← hunit triple hmem, dotProduct]
+      refine Eq.trans ?_ (Finset.sum_subset (Finset.subset_univ triple)
+        fun atomIndex _ hnot => by rw [hsupport triple hmem atomIndex hnot]; ring)
+      exact Finset.sum_congr rfl fun atomIndex _ => pow_two (tightDir triple atomIndex)
+    have hcauchy := Finset.sum_mul_sq_le_sq_mul_sq triple (fun atomIndex => tightDir triple atomIndex)
+      (fun atomIndex => probe atomIndex)
+    rw [hlengthTriple, one_mul] at hcauchy
+    have hmass : ∑ atomIndex : Fin 6,
+        (if atomIndex ∈ triple then multiplier triple else 0) * probe atomIndex ^ 2
+        = multiplier triple * ∑ atomIndex ∈ triple, probe atomIndex ^ 2 := by
+      rw [Finset.mul_sum, ← Finset.sum_subset (Finset.subset_univ triple)
+        (fun atomIndex _ hnot => by rw [if_neg hnot, zero_mul])]
+      exact Finset.sum_congr rfl fun atomIndex hmemAtom => by rw [if_pos hmemAtom]
+    rw [hmass, hrestrict]
+    exact mul_le_mul_of_nonneg_left hcauchy (hnonneg triple hmem)
+  rw [hform]
+  refine le_trans (Finset.sum_le_sum hblock) ?_
+  rw [Finset.sum_comm]
+  refine le_of_eq (Finset.sum_congr rfl fun atomIndex _ => ?_)
+  simp only [assemblyAtomMass, Finset.sum_mul]
+
+/-! ## THE SPLIT AT ONE HALF
+
+The right side of the spectral law is at most the top eigenvalue of the complement block,
+because the chart block of the assembly is positive semidefinite.  So the law splits into
+two halves, and each half mentions ONE object:
+
+* the assembly alone: `lambda_max(K0^T Xi K0) <= 1/2`, measured at 77 of 77 data with slack
+  at least `0.0488`;
+* the concavity alone: `lambda_max(N on S) > 1/2`, measured at 23 of 23 data inside the
+  crux window with margin at least `0.1088`.
+
+The constant one half is TIGHT for the first half.  Two disjoint triples, each with
+multiplier one half and a tight vector with three equal entries, give an assembly with
+diagonal one sixth, trace one, and both eigenvalues exactly one half.
+
+The combinatorial rung above the mass bound is REFUTED.  The bound
+`lambda_max(K0^T Xi K0) <= max_c m_c` is a theorem, but the rung
+`lambda_max(N on S) > max_c m_c` fails at 5 of 19 honest window data, worst deficit
+`-0.1818`, and at 30 of 58 large families, because the Cauchy-Schwarz step is too lossy:
+the slack `max_c m_c - lambda_max(Xi)` lies in `[0.1509, 0.8256]`.  The Loewner inequality
+itself stays as a tool. -/
+
+/-- **THE ASSEMBLY HALF.**  At every crux the complement block of the assembly has top
+eigenvalue at most one half. -/
+def AssemblyTopEigenvalueHalf : Prop :=
+  ∀ (crux : SixThreeCrux) (tightDir : Finset (Fin 6) → (Fin 6 → ℝ))
+    (multiplier : Finset (Fin 6) → ℝ),
+    (∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+      IsChartTightDirection (chartPointOfDesign crux.design).chart
+        (chartPointOfDesign crux.design).weight
+        (chartObjective (chartPointOfDesign crux.design)) triple (tightDir triple)) →
+    (∀ atomIndex : Fin 6,
+      ∑ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+        multiplier triple * tightDir triple atomIndex ^ 2 = (6 : ℝ)⁻¹) →
+    (∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design), 0 ≤ multiplier triple) →
+    ∀ frameV frameK : Matrix (Fin 6) (Fin 3) ℝ,
+      frameVᵀ * frameV = 1 → frameV * frameVᵀ = (chartPointOfDesign crux.design).chart →
+      frameKᵀ * frameK = 1 → frameVᵀ * frameK = 0 →
+      ∀ probe : Fin 3 → ℝ,
+        probe ⬝ᵥ ((frameKᵀ
+            * chartAssemblyMatrix (chartArgmaxFamily (chartPointOfDesign crux.design))
+              multiplier tightDir * frameK) *ᵥ probe)
+          ≤ 2⁻¹ * (probe ⬝ᵥ probe)
+
+/-- **THE CONCAVITY HALF.**  At every crux some critical direction of length at most one in
+the exponential normalization has concavity above one half. -/
+def ConcavityTopEigenvalueHalf : Prop :=
+  ∀ (crux : SixThreeCrux) (tightDir : Finset (Fin 6) → (Fin 6 → ℝ))
+    (multiplier : Finset (Fin 6) → ℝ),
+    (∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+      IsChartTightDirection (chartPointOfDesign crux.design).chart
+        (chartPointOfDesign crux.design).weight
+        (chartObjective (chartPointOfDesign crux.design)) triple (tightDir triple)) →
+    (∀ atomIndex : Fin 6,
+      ∑ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+        multiplier triple * tightDir triple atomIndex ^ 2 = (6 : ℝ)⁻¹) →
+    (∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design), 0 ≤ multiplier triple) →
+    ∀ frameV frameK : Matrix (Fin 6) (Fin 3) ℝ,
+      frameVᵀ * frameV = 1 → frameV * frameVᵀ = (chartPointOfDesign crux.design).chart →
+      frameKᵀ * frameK = 1 → frameVᵀ * frameK = 0 →
+      ∃ (X : Matrix (Fin 3) (Fin 3) ℝ) (weightDir : Fin 6 → ℝ)
+        (testVec : Finset (Fin 6) → (Fin 6 → ℝ)),
+        (∑ atomIndex : Fin 6, weightDir atomIndex = 0)
+          ∧ (∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+              ∀ atomIndex : Fin 6, atomIndex ∉ triple → testVec triple atomIndex = 0)
+          ∧ (∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+              chartFlatFunctional (chartPointOfDesign crux.design).chart
+                (frameK * X * frameVᵀ - frameV * Xᵀ * frameKᵀ) weightDir (tightDir triple) = 0)
+          ∧ 4 * (∑ rowIndex : Fin 3, ∑ colIndex : Fin 3, X rowIndex colIndex ^ 2) ≤ 1
+          ∧ 2⁻¹ < averageConcavity (chartPointOfDesign crux.design)
+              (chartArgmaxFamily (chartPointOfDesign crux.design)) multiplier tightDir testVec
+              (frameK * X * frameVᵀ - frameV * Xᵀ * frameKᵀ) weightDir
+
+/-- **THE TWO HALVES GIVE THE SPECTRAL LAW.**  The chart block of the assembly is positive
+semidefinite, so its smallest eigenvalue is a floor at zero, and the gap is at most one
+half. -/
+theorem spectralGapDescentLaw_of_assemblyHalf_of_concavityHalf
+    (hassemblyHalf : AssemblyTopEigenvalueHalf) (hconcavityHalf : ConcavityTopEigenvalueHalf) :
+    SpectralGapDescentLawSixThree := by
+  intro crux tightDir multiplier htight hassembly hnonneg frameV frameK hunitV hchartV hunitK
+    hcross
+  obtain ⟨X, weightDir, testVec, hdirSum, hsupport, hflat, hlength, hconcavity⟩ :=
+    hconcavityHalf crux tightDir multiplier htight hassembly hnonneg frameV frameK hunitV
+      hchartV hunitK hcross
+  refine ⟨X, weightDir, testVec, 2⁻¹, 0, hdirSum, hsupport, hflat,
+    hassemblyHalf crux tightDir multiplier htight hassembly hnonneg frameV frameK hunitV hchartV
+      hunitK hcross, fun probe => ?_, ?_⟩
+  · rw [zero_mul, dotProduct_frameBlock_mulVec]
+    exact nonneg_dotProduct_chartAssemblyMatrix_mulVec hnonneg _
+  · have hnonnegLength : 0 ≤ ∑ rowIndex : Fin 3, ∑ colIndex : Fin 3, X rowIndex colIndex ^ 2 :=
+      Finset.sum_nonneg fun rowIndex _ => Finset.sum_nonneg fun colIndex _ => sq_nonneg _
+    nlinarith [hlength, hconcavity]
+
+/-! ## THE CONCAVITY IN CLOSED FORM
+
+A level block is positive semidefinite with the tight vector in its kernel, so its
+determinant vanishes.  Cayley-Hamilton at determinant zero then reads
+
+    `tr M * M - M * M = e2 * (1 - y y^T)`,
+
+with `e2` the sum of the three two by two principal minors, which is the product of the two
+positive eigenvalues.  That relation is the whole input, and it gives the pseudo-inverse in
+closed form, with no eigenvalue and no limit:
+
+    `M^+ = (tr M (1 - y y^T) - M)/e2`.
+
+A numeric fork verified the two identities at 256 bits: the product `M M^+` equals the
+projector off the tight vector to `5.8e-77`, and `M^+` annihilates the tight vector to
+`3.5e-77`. -/
+
+/-- **THE LEVEL BLOCK PSEUDO-INVERSE** in closed form. -/
+noncomputable def levelPseudoInverse (level : Matrix (Fin 3) (Fin 3) ℝ)
+    (tightVec : Fin 3 → ℝ) (secondInvariant : ℝ) : Matrix (Fin 3) (Fin 3) ℝ :=
+  secondInvariant⁻¹ • (Matrix.trace level • (1 - atomMatrix tightVec) - level)
+
+/-- The projector off the tight vector fixes every orthogonal probe. -/
+theorem one_sub_atomMatrix_mulVec_of_orthogonal {tightVec probe : Fin 3 → ℝ}
+    (horthogonal : tightVec ⬝ᵥ probe = 0) :
+    ((1 : Matrix (Fin 3) (Fin 3) ℝ) - atomMatrix tightVec) *ᵥ probe = probe := by
+  rw [Matrix.sub_mulVec, Matrix.one_mulVec, atomMatrix_mulVec_eq_dotProduct_smul, horthogonal,
+    zero_smul, sub_zero]
+
+/-- **THE PSEUDO-INVERSE INVERTS THE LEVEL BLOCK OFF THE TIGHT VECTOR.** -/
+theorem mulVec_levelPseudoInverse_mulVec {level : Matrix (Fin 3) (Fin 3) ℝ}
+    {tightVec : Fin 3 → ℝ} {secondInvariant : ℝ} (hsecond : secondInvariant ≠ 0)
+    (hrelation : Matrix.trace level • level - level * level
+      = secondInvariant • ((1 : Matrix (Fin 3) (Fin 3) ℝ) - atomMatrix tightVec))
+    {probe : Fin 3 → ℝ} (horthogonal : tightVec ⬝ᵥ probe = 0) :
+    level *ᵥ (levelPseudoInverse level tightVec secondInvariant *ᵥ probe) = probe := by
+  have hinner : levelPseudoInverse level tightVec secondInvariant *ᵥ probe
+      = secondInvariant⁻¹ • (Matrix.trace level • probe - level *ᵥ probe) := by
+    rw [levelPseudoInverse, Matrix.smul_mulVec, Matrix.sub_mulVec, Matrix.smul_mulVec,
+      one_sub_atomMatrix_mulVec_of_orthogonal horthogonal]
+  have houter : level *ᵥ (Matrix.trace level • probe - level *ᵥ probe)
+      = (Matrix.trace level • level - level * level) *ᵥ probe := by
+    rw [Matrix.mulVec_sub, Matrix.mulVec_smul, Matrix.mulVec_mulVec, Matrix.sub_mulVec,
+      Matrix.smul_mulVec]
+  rw [hinner, Matrix.mulVec_smul, houter, hrelation, Matrix.smul_mulVec,
+    one_sub_atomMatrix_mulVec_of_orthogonal horthogonal, smul_smul,
+    inv_mul_cancel₀ hsecond, one_smul]
+
+/-- **THE CONCAVITY OF A MOTION IN CLOSED FORM**, with no pseudo-inverse in the reading:
+`|u|^2` in the `M^+` norm is `(tr M |u|^2 - u^T M u)/e2`. -/
+theorem dotProduct_levelPseudoInverse_mulVec (level : Matrix (Fin 3) (Fin 3) ℝ)
+    (tightVec : Fin 3 → ℝ) (secondInvariant : ℝ) {probe : Fin 3 → ℝ}
+    (horthogonal : tightVec ⬝ᵥ probe = 0) :
+    probe ⬝ᵥ (levelPseudoInverse level tightVec secondInvariant *ᵥ probe)
+      = (Matrix.trace level * (probe ⬝ᵥ probe) - probe ⬝ᵥ (level *ᵥ probe))
+        / secondInvariant := by
+  rw [levelPseudoInverse, Matrix.smul_mulVec, Matrix.sub_mulVec, Matrix.smul_mulVec,
+    one_sub_atomMatrix_mulVec_of_orthogonal horthogonal, dotProduct_smul, dotProduct_sub,
+    dotProduct_smul, smul_eq_mul, smul_eq_mul, div_eq_inv_mul]
+
+/-- **THE CONCAVITY FLOOR.**  With a Rayleigh cap on the level block, the concavity of a
+motion is at least the trace minus the cap, over the second invariant. -/
+theorem le_dotProduct_levelPseudoInverse_mulVec {level : Matrix (Fin 3) (Fin 3) ℝ}
+    {tightVec : Fin 3 → ℝ} {secondInvariant cap : ℝ} (hsecond : 0 < secondInvariant)
+    {probe : Fin 3 → ℝ} (horthogonal : tightVec ⬝ᵥ probe = 0)
+    (hcap : probe ⬝ᵥ (level *ᵥ probe) ≤ cap * (probe ⬝ᵥ probe)) :
+    (Matrix.trace level - cap) * (probe ⬝ᵥ probe) / secondInvariant
+      ≤ probe ⬝ᵥ (levelPseudoInverse level tightVec secondInvariant *ᵥ probe) := by
+  rw [dotProduct_levelPseudoInverse_mulVec level tightVec secondInvariant horthogonal]
+  have hkey : (Matrix.trace level - cap) * (probe ⬝ᵥ probe)
+      ≤ Matrix.trace level * (probe ⬝ᵥ probe) - probe ⬝ᵥ (level *ᵥ probe) := by
+    nlinarith [hcap]
+  gcongr
+
+/-! ## THE PER-ATOM SPLIT OF THE ASSEMBLY DIAGONAL
+
+The assembly diagonal is one sixth at every atom, and the two frames split it:
+
+    `k_c^T (K0^T Xi K0) k_c = 1/6 - v_c^T (V0^T Xi V0) v_c`,   `k_c = K0^T e_c`,
+    `v_c = V0^T e_c`.
+
+The cross term vanishes exactly when `V0^T Xi K0 = 0`, which is the commutation of the
+assembly with the chart.  So the complement block reaches one at an atom only when the
+chart block vanishes there, which forces the level to be minus one sixth, and the kernel
+bound `v > -37/1000` excludes it.  This is the first step of any proof of the assembly
+half. -/
+
+/-- A frame compression pairs the spread probes, with two frames and two probes. -/
+theorem dotProduct_frameBlock_mulVec_pair (frameLeft frameRight : Matrix (Fin 6) (Fin 3) ℝ)
+    (form : Matrix (Fin 6) (Fin 6) ℝ) (probeLeft probeRight : Fin 3 → ℝ) :
+    probeLeft ⬝ᵥ ((frameLeftᵀ * form * frameRight) *ᵥ probeRight)
+      = (frameLeft *ᵥ probeLeft) ⬝ᵥ (form *ᵥ (frameRight *ᵥ probeRight)) := by
+  rw [show frameLeftᵀ * form * frameRight = frameLeftᵀ * (form * frameRight) from by
+      simp [Matrix.mul_assoc],
+    ← Matrix.mulVec_mulVec, ← Matrix.mulVec_mulVec, dotProduct_comm,
+    dotProduct_mulVec_transpose frameLeft (form *ᵥ (frameRight *ᵥ probeRight)) probeLeft,
+    dotProduct_comm]
+
+/-- The coordinate probe reads the diagonal entry of a form. -/
+theorem dotProduct_single_mulVec_single_diagonal (form : Matrix (Fin 6) (Fin 6) ℝ) (atomIndex : Fin 6) :
+    (Pi.single atomIndex (1 : ℝ)) ⬝ᵥ (form *ᵥ Pi.single atomIndex (1 : ℝ))
+      = form atomIndex atomIndex := by
+  rw [Matrix.mulVec_single, single_dotProduct]
+  simp
+
+/-- **THE PER-ATOM SPLIT.**  With the two frames complete and the cross block of the
+assembly zero, the two block forms at an atom add to the assembly diagonal. -/
+theorem dotProduct_chartBlock_add_complementBlock_eq {family : Finset (Finset (Fin 6))}
+    {multiplier : Finset (Fin 6) → ℝ} {tightDir : Finset (Fin 6) → (Fin 6 → ℝ)}
+    {frameV frameK : Matrix (Fin 6) (Fin 3) ℝ}
+    (hcomplete : frameV * frameVᵀ + frameK * frameKᵀ = 1)
+    (hcrossBlock : frameVᵀ * chartAssemblyMatrix family multiplier tightDir * frameK = 0)
+    (atomIndex : Fin 6) :
+    (frameVᵀ *ᵥ Pi.single atomIndex (1 : ℝ))
+        ⬝ᵥ ((frameVᵀ * chartAssemblyMatrix family multiplier tightDir * frameV)
+          *ᵥ (frameVᵀ *ᵥ Pi.single atomIndex (1 : ℝ)))
+      + (frameKᵀ *ᵥ Pi.single atomIndex (1 : ℝ))
+        ⬝ᵥ ((frameKᵀ * chartAssemblyMatrix family multiplier tightDir * frameK)
+          *ᵥ (frameKᵀ *ᵥ Pi.single atomIndex (1 : ℝ)))
+      = chartAssemblyMatrix family multiplier tightDir atomIndex atomIndex := by
+  have hsplit : frameV *ᵥ (frameVᵀ *ᵥ Pi.single atomIndex (1 : ℝ))
+      + frameK *ᵥ (frameKᵀ *ᵥ Pi.single atomIndex (1 : ℝ)) = Pi.single atomIndex (1 : ℝ) := by
+    rw [Matrix.mulVec_mulVec, Matrix.mulVec_mulVec, ← Matrix.add_mulVec, hcomplete,
+      Matrix.one_mulVec]
+  have hcrossOther : frameKᵀ * chartAssemblyMatrix family multiplier tightDir * frameV = 0 := by
+    have hstep : (frameVᵀ * chartAssemblyMatrix family multiplier tightDir * frameK)ᵀ
+        = (0 : Matrix (Fin 3) (Fin 3) ℝ)ᵀ := by rw [hcrossBlock]
+    rw [Matrix.transpose_mul, Matrix.transpose_mul, Matrix.transpose_transpose,
+      transpose_chartAssemblyMatrix, Matrix.transpose_zero, ← Matrix.mul_assoc] at hstep
+    exact hstep
+  have hcrossVK : (frameV *ᵥ (frameVᵀ *ᵥ Pi.single atomIndex (1 : ℝ)))
+      ⬝ᵥ (chartAssemblyMatrix family multiplier tightDir
+        *ᵥ (frameK *ᵥ (frameKᵀ *ᵥ Pi.single atomIndex (1 : ℝ)))) = 0 := by
+    rw [← dotProduct_frameBlock_mulVec_pair frameV frameK, hcrossBlock, Matrix.zero_mulVec,
+      dotProduct_zero]
+  have hcrossKV : (frameK *ᵥ (frameKᵀ *ᵥ Pi.single atomIndex (1 : ℝ)))
+      ⬝ᵥ (chartAssemblyMatrix family multiplier tightDir
+        *ᵥ (frameV *ᵥ (frameVᵀ *ᵥ Pi.single atomIndex (1 : ℝ)))) = 0 := by
+    rw [← dotProduct_frameBlock_mulVec_pair frameK frameV, hcrossOther, Matrix.zero_mulVec,
+      dotProduct_zero]
+  have hexpand : Pi.single atomIndex (1 : ℝ)
+        ⬝ᵥ (chartAssemblyMatrix family multiplier tightDir *ᵥ Pi.single atomIndex (1 : ℝ))
+      = (frameV *ᵥ (frameVᵀ *ᵥ Pi.single atomIndex (1 : ℝ)))
+          ⬝ᵥ (chartAssemblyMatrix family multiplier tightDir
+            *ᵥ (frameV *ᵥ (frameVᵀ *ᵥ Pi.single atomIndex (1 : ℝ))))
+        + (frameK *ᵥ (frameKᵀ *ᵥ Pi.single atomIndex (1 : ℝ)))
+          ⬝ᵥ (chartAssemblyMatrix family multiplier tightDir
+            *ᵥ (frameK *ᵥ (frameKᵀ *ᵥ Pi.single atomIndex (1 : ℝ)))) := by
+    conv_lhs => rw [← hsplit]
+    rw [Matrix.mulVec_add, dotProduct_add, add_dotProduct, add_dotProduct, hcrossVK, hcrossKV]
+    ring
+  rw [dotProduct_frameBlock_mulVec_pair, dotProduct_frameBlock_mulVec_pair, ← hexpand,
+    dotProduct_single_mulVec_single_diagonal]
 
 end Gtz
