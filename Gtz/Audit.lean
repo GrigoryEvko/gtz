@@ -46615,3 +46615,16 @@ and the primitive tie package. -/
 #print axioms Gtz.dotProduct_frameBlock_mulVec_pair
 #print axioms Gtz.dotProduct_single_mulVec_single_diagonal
 #print axioms Gtz.dotProduct_chartBlock_add_complementBlock_eq
+
+-- Fork LR, the two discharges: the three by three Cayley-Hamilton relation, the
+-- pseudo-inverse identity at a level block with a simple kernel line, the vanishment of the
+-- cross block of a form that commutes with the chart, and the per-atom split of the assembly
+-- diagonal, unconditional at a crux
+#print axioms Gtz.chartAssemblyMatrix_eq_chartMultiplierAssembly
+#print axioms Gtz.crossBlock_eq_zero_of_commute
+#print axioms Gtz.mulVec_single_one_eq_entry
+#print axioms Gtz.cayleyHamiltonThree
+#print axioms Gtz.trace_smul_sub_mul_self_eq_secondInvariant_smul
+#print axioms Gtz.mulVec_levelPseudoInverse_mulVec_of_kernel
+#print axioms Gtz.dotProduct_chartBlock_add_complementBlock_eq_inv_six
+#print axioms Gtz.SixThreeCrux.exists_frames_chartBlock_add_complementBlock_eq_inv_six

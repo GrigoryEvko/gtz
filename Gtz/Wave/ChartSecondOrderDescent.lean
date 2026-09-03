@@ -190,6 +190,22 @@ The combinatorial rung above the mass bound is REFUTED.  `Xi <= diag(m)` is a th
 `lambda_max(N on S) > max_c m_c` fails at 5 of 19 honest window data and at 30 of 58 large
 families, because the Cauchy-Schwarz step is too lossy.  The Loewner bound stays as a tool.
 
+## Nothing else is open
+
+Two hypotheses of the earlier form are theorems at this landing.  `cayleyHamiltonThree`
+gives the three by three relation, and `trace_smul_sub_mul_self_eq_secondInvariant_smul`
+turns it into the pseudo-inverse identity at a level block with a simple kernel line.  The
+commutation of the assembly with the chart is a field of the kernel datum, so
+`SixThreeCrux.exists_tightSelection_assembly_annihilator` supplies it, and
+`SixThreeCrux.exists_frames_chartBlock_add_complementBlock_eq_inv_six` makes the per-atom
+split `k_c^T Kb k_c + v_c^T R v_c = 1/6` unconditional at a crux.
+
+The only open statements in the whole chain are the two halves at one half.  The assembly
+half `lambda_max(K0^T Xi K0) <= 1/2` holds at 77 of 77 data with slack at least `0.0488`.
+The concavity half `lambda_max(N on S) > 1/2` holds at 23 of 23 data inside the crux window
+with margin at least `0.1088`.  Every other step from a crux to `GtzWeighted 6 3` is a
+theorem of this module or a citation of the kernel.
+
 ## Two measured facts about the crude law
 
 The crude law of this module is stated at a CRUX, and the quantifier is not decoration.
@@ -2412,7 +2428,12 @@ theorem SixThreeCrux.exists_tightSelection_assembly_annihilator (crux : SixThree
         direction = 0)
       ∧ (∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design), 0 ≤ multiplier triple)
       ∧ (∑ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design), multiplier triple = 1)
-      ∧ (∑ atomIndex : Fin 6, (chartPointOfDesign crux.design).weight atomIndex = 1) := by
+      ∧ (∑ atomIndex : Fin 6, (chartPointOfDesign crux.design).weight atomIndex = 1)
+      ∧ (chartPointOfDesign crux.design).chart
+          * chartMultiplierAssembly (chartArgmaxFamily (chartPointOfDesign crux.design)) multiplier
+            tightDir
+        = chartMultiplierAssembly (chartArgmaxFamily (chartPointOfDesign crux.design)) multiplier
+            tightDir * (chartPointOfDesign crux.design).chart := by
   classical
   obtain ⟨tightVec, hunit, hEigen⟩ :=
     exists_unit_chartBlockEigenvectorFamily (chartPointOfDesign crux.design)
@@ -2423,7 +2444,8 @@ theorem SixThreeCrux.exists_tightSelection_assembly_annihilator (crux : SixThree
         isChartTightDirection_ambientTightSelection crux tightVec hunit hEigen hmem)
   refine ⟨ambientTightSelection tightVec, multiplier, fun triple hmem =>
     isChartTightDirection_ambientTightSelection crux tightVec hunit hEigen hmem, ?_, ?_,
-    hdata.activeWeight_nonneg, hdata.activeWeight_sum_one, hdata.weight_sum_one⟩
+    hdata.activeWeight_nonneg, hdata.activeWeight_sum_one, hdata.weight_sum_one,
+    hdata.assembly_commutes⟩
   · intro atomIndex
     have hkernel := assemblyDiagonal_of_isChartStationaryData_of_rowEq hdata
       (fun triple atomIndex =>
@@ -2477,7 +2499,7 @@ theorem SixThreeCrux.false_of_neg_average_of_card_eq_six (crux : SixThreeCrux)
                 skew weightDir (tightDir triple) (testVec triple) < 0) :
     False := by
   classical
-  obtain ⟨tightDir, multiplier, htight, hassembly, hannihilator, hnonneg, -, -⟩ :=
+  obtain ⟨tightDir, multiplier, htight, hassembly, hannihilator, hnonneg, -, -, -⟩ :=
     crux.exists_tightSelection_assembly_annihilator
   obtain ⟨skew, weightDir, testVec, hskew, hdirSum, hsupport, hflat, hneg⟩ :=
     hdescent tightDir multiplier htight hassembly hnonneg
@@ -2938,7 +2960,7 @@ def AssemblyUniqueLawSixThree : Prop :=
 theorem SixThreeCrux.false_of_averageDescentLaw_of_assemblyUnique (crux : SixThreeCrux)
     (huniq : AssemblyUniqueLawSixThree) (hlaw : AverageDescentLawSixThree) : False := by
   classical
-  obtain ⟨tightDir, multiplier, htight, hassembly, -, hnonneg, -, -⟩ :=
+  obtain ⟨tightDir, multiplier, htight, hassembly, -, hnonneg, -, -, -⟩ :=
     crux.exists_tightSelection_assembly_annihilator
   obtain ⟨skew, weightDir, testVec, hskew, hdirSum, hsupport, hflat, hneg⟩ :=
     hlaw crux tightDir multiplier htight hassembly hnonneg
@@ -3069,7 +3091,7 @@ theorem rangeDescentLawSixThree_of_assemblyUnique_of_averageDescentLaw
     RangeDescentLawSixThree := by
   classical
   intro crux
-  obtain ⟨tightDir, multiplier, htight, hassembly, -, hnonneg, -, -⟩ :=
+  obtain ⟨tightDir, multiplier, htight, hassembly, -, hnonneg, -, -, -⟩ :=
     crux.exists_tightSelection_assembly_annihilator
   obtain ⟨skew, weightDir, testVec, hskew, hdirSum, hsupport, hflat, hneg⟩ :=
     hlaw crux tightDir multiplier htight hassembly hnonneg
@@ -4016,5 +4038,203 @@ theorem dotProduct_chartBlock_add_complementBlock_eq {family : Finset (Finset (F
     ring
   rw [dotProduct_frameBlock_mulVec_pair, dotProduct_frameBlock_mulVec_pair, ← hexpand,
     dotProduct_single_mulVec_single_diagonal]
+
+/-! ## THE TWO HYPOTHESES DISCHARGED
+
+The Cayley-Hamilton relation of a three by three block is a theorem, by the entrywise
+expansion of the determinant.  At a kernel vector of the block the determinant vanishes, so
+
+    `M (M^2 - (tr M) M + e_2(M)) = 0`.
+
+If the kernel is the line through the tight vector, the second factor is `e_2` times the
+projector onto that line, which is the relation the closed form of the pseudo-inverse
+needs.  For a positive semidefinite block the kernel condition is exactly `e_2 <> 0`,
+because `e_2` is the product of the two other eigenvalues.
+
+The commutation of the assembly with the chart is a FIELD of the kernel stationarity datum
+(`Gtz.IsChartStationaryData.assembly_commutes`), and the kernel assembly is this module's
+assembly matrix.  So the cross block of the assembly between the two frames vanishes at
+every crux, and the per-atom split is unconditional there. -/
+
+/-- The assembly matrix of this module is the kernel's multiplier assembly. -/
+theorem chartAssemblyMatrix_eq_chartMultiplierAssembly (family : Finset (Finset (Fin 6)))
+    (multiplier : Finset (Fin 6) → ℝ) (tightDir : Finset (Fin 6) → (Fin 6 → ℝ)) :
+    chartAssemblyMatrix family multiplier tightDir
+      = chartMultiplierAssembly family multiplier tightDir := rfl
+
+/-- **THE CROSS BLOCK VANISHES UNDER COMMUTATION.**  A form that commutes with the chart
+has no block between the chart frame and the complement frame. -/
+theorem crossBlock_eq_zero_of_commute {chart form : Matrix (Fin 6) (Fin 6) ℝ}
+    {frameV frameK : Matrix (Fin 6) (Fin 3) ℝ} (hunitV : frameVᵀ * frameV = 1)
+    (hchartV : frameV * frameVᵀ = chart) (hcross : frameVᵀ * frameK = 0)
+    (hcommute : chart * form = form * chart) :
+    frameVᵀ * form * frameK = 0 := by
+  have hstep : frameVᵀ * (chart * form) * frameK = frameVᵀ * (form * chart) * frameK := by
+    rw [hcommute]
+  rw [← hchartV,
+    show frameVᵀ * (frameV * frameVᵀ * form) * frameK
+      = (frameVᵀ * frameV) * (frameVᵀ * form * frameK) from by simp [Matrix.mul_assoc],
+    hunitV, Matrix.one_mul,
+    show frameVᵀ * (form * (frameV * frameVᵀ)) * frameK
+      = (frameVᵀ * form * frameV) * (frameVᵀ * frameK) from by simp [Matrix.mul_assoc],
+    hcross, Matrix.mul_zero] at hstep
+  exact hstep
+
+/-- A matrix reads its entry against a coordinate probe. -/
+theorem mulVec_single_one_eq_entry {size : ℕ} (form : Matrix (Fin size) (Fin size) ℝ)
+    (colIndex rowIndex : Fin size) :
+    (form *ᵥ Pi.single colIndex (1 : ℝ)) rowIndex = form rowIndex colIndex := by
+  simp [Matrix.mulVec, dotProduct, Pi.single_apply, Finset.sum_ite_eq']
+
+/-- **CAYLEY-HAMILTON AT SIZE THREE**, by the entrywise expansion of the determinant. -/
+theorem cayleyHamiltonThree (form : Matrix (Fin 3) (Fin 3) ℝ) :
+    form * form * form - Matrix.trace form • (form * form) + secondInvariantThree form • form
+      = form.det • (1 : Matrix (Fin 3) (Fin 3) ℝ) := by
+  ext rowIndex colIndex
+  fin_cases rowIndex <;> fin_cases colIndex <;>
+    simp [Matrix.mul_apply, Matrix.one_apply, Fin.sum_univ_three, Matrix.trace_fin_three,
+      Matrix.det_fin_three, secondInvariantThree] <;> ring
+
+/-- **THE KERNEL RELATION OF A LEVEL BLOCK.**  A symmetric block whose kernel is the line
+through a unit vector obeys `tr M * M - M * M = e_2 (1 - y y^T)`. -/
+theorem trace_smul_sub_mul_self_eq_secondInvariant_smul {level : Matrix (Fin 3) (Fin 3) ℝ}
+    (hsymmetric : levelᵀ = level) {tightVec : Fin 3 → ℝ}
+    (hunit : tightVec ⬝ᵥ tightVec = 1) (hkernel : level *ᵥ tightVec = 0)
+    (hsimple : ∀ probe : Fin 3 → ℝ,
+      level *ᵥ probe = 0 → probe = (tightVec ⬝ᵥ probe) • tightVec) :
+    Matrix.trace level • level - level * level
+      = secondInvariantThree level • ((1 : Matrix (Fin 3) (Fin 3) ℝ) - atomMatrix tightVec) := by
+  classical
+  have hnonzero : tightVec ≠ 0 := by
+    intro hzero
+    rw [hzero] at hunit
+    simp at hunit
+  have hdet : level.det = 0 :=
+    (Matrix.exists_mulVec_eq_zero_iff).mp ⟨tightVec, hnonzero, hkernel⟩
+  have hcayley := cayleyHamiltonThree level
+  rw [hdet, zero_smul] at hcayley
+  have hproduct : level * (level * level - Matrix.trace level • level
+      + secondInvariantThree level • (1 : Matrix (Fin 3) (Fin 3) ℝ)) = 0 := by
+    rw [Matrix.mul_add, Matrix.mul_sub, Matrix.mul_smul, Matrix.mul_smul, Matrix.mul_one,
+      ← Matrix.mul_assoc]
+    exact hcayley
+  have hsecondSym : (level * level - Matrix.trace level • level
+        + secondInvariantThree level • (1 : Matrix (Fin 3) (Fin 3) ℝ))ᵀ
+      = level * level - Matrix.trace level • level
+        + secondInvariantThree level • (1 : Matrix (Fin 3) (Fin 3) ℝ) := by
+    rw [Matrix.transpose_add, Matrix.transpose_sub, Matrix.transpose_mul, Matrix.transpose_smul,
+      Matrix.transpose_smul, Matrix.transpose_one, hsymmetric]
+  have hsecondTight : (level * level - Matrix.trace level • level
+        + secondInvariantThree level • (1 : Matrix (Fin 3) (Fin 3) ℝ)) *ᵥ tightVec
+      = secondInvariantThree level • tightVec := by
+    rw [Matrix.add_mulVec, Matrix.sub_mulVec, Matrix.smul_mulVec, Matrix.smul_mulVec,
+      Matrix.one_mulVec, ← Matrix.mulVec_mulVec, hkernel, Matrix.mulVec_zero, smul_zero,
+      sub_zero, zero_add]
+  have hcolumns : ∀ probe : Fin 3 → ℝ,
+      (level * level - Matrix.trace level • level
+          + secondInvariantThree level • (1 : Matrix (Fin 3) (Fin 3) ℝ)) *ᵥ probe
+        = secondInvariantThree level • (atomMatrix tightVec *ᵥ probe) := by
+    intro probe
+    have hin : level *ᵥ ((level * level - Matrix.trace level • level
+        + secondInvariantThree level • (1 : Matrix (Fin 3) (Fin 3) ℝ)) *ᵥ probe) = 0 := by
+      rw [Matrix.mulVec_mulVec, hproduct, Matrix.zero_mulVec]
+    have hline := hsimple _ hin
+    have hpair : tightVec ⬝ᵥ ((level * level - Matrix.trace level • level
+          + secondInvariantThree level • (1 : Matrix (Fin 3) (Fin 3) ℝ)) *ᵥ probe)
+        = secondInvariantThree level * (tightVec ⬝ᵥ probe) := by
+      have hadjoint := dotProduct_mulVec_transpose (level * level
+        - Matrix.trace level • level
+        + secondInvariantThree level • (1 : Matrix (Fin 3) (Fin 3) ℝ)) tightVec probe
+      rw [hsecondSym, hsecondTight, smul_dotProduct, smul_eq_mul] at hadjoint
+      exact hadjoint.symm
+    rw [hline, hpair, atomMatrix_mulVec_eq_dotProduct_smul, smul_smul]
+  have hmatrix : level * level - Matrix.trace level • level
+        + secondInvariantThree level • (1 : Matrix (Fin 3) (Fin 3) ℝ)
+      = secondInvariantThree level • atomMatrix tightVec := by
+    ext rowIndex colIndex
+    have hentry := congrFun (hcolumns (Pi.single colIndex 1)) rowIndex
+    rw [mulVec_single_one_eq_entry, Pi.smul_apply, mulVec_single_one_eq_entry, smul_eq_mul] at hentry
+    rw [Matrix.smul_apply, smul_eq_mul]
+    exact hentry
+  have hrearrange : Matrix.trace level • level - level * level
+      = secondInvariantThree level • (1 : Matrix (Fin 3) (Fin 3) ℝ)
+        - (level * level - Matrix.trace level • level
+          + secondInvariantThree level • (1 : Matrix (Fin 3) (Fin 3) ℝ)) := by
+    abel
+  rw [hrearrange, hmatrix, smul_sub]
+
+/-- **THE PSEUDO-INVERSE INVERTS THE BLOCK, WITH NO RELATION ASSUMED.** -/
+theorem mulVec_levelPseudoInverse_mulVec_of_kernel {level : Matrix (Fin 3) (Fin 3) ℝ}
+    (hsymmetric : levelᵀ = level) {tightVec : Fin 3 → ℝ}
+    (hunit : tightVec ⬝ᵥ tightVec = 1) (hkernel : level *ᵥ tightVec = 0)
+    (hsimple : ∀ probe : Fin 3 → ℝ,
+      level *ᵥ probe = 0 → probe = (tightVec ⬝ᵥ probe) • tightVec)
+    (hsecond : secondInvariantThree level ≠ 0)
+    {probe : Fin 3 → ℝ} (horthogonal : tightVec ⬝ᵥ probe = 0) :
+    level *ᵥ (levelPseudoInverse level tightVec (secondInvariantThree level) *ᵥ probe)
+      = probe :=
+  mulVec_levelPseudoInverse_mulVec hsecond
+    (trace_smul_sub_mul_self_eq_secondInvariant_smul hsymmetric hunit hkernel hsimple) horthogonal
+
+/-- **THE PER-ATOM SPLIT AT A COMMUTING ASSEMBLY.**  With the two frames complete and the
+assembly commuting with the chart, the two block forms at an atom add to one sixth. -/
+theorem dotProduct_chartBlock_add_complementBlock_eq_inv_six
+    {chart : Matrix (Fin 6) (Fin 6) ℝ} {family : Finset (Finset (Fin 6))}
+    {multiplier : Finset (Fin 6) → ℝ} {tightDir : Finset (Fin 6) → (Fin 6 → ℝ)}
+    {frameV frameK : Matrix (Fin 6) (Fin 3) ℝ} (hunitV : frameVᵀ * frameV = 1)
+    (hchartV : frameV * frameVᵀ = chart) (hchartK : frameK * frameKᵀ = 1 - chart)
+    (hcross : frameVᵀ * frameK = 0)
+    (hcommute : chart * chartAssemblyMatrix family multiplier tightDir
+      = chartAssemblyMatrix family multiplier tightDir * chart)
+    (hassembly : ∀ atomIndex : Fin 6,
+      ∑ triple ∈ family, multiplier triple * tightDir triple atomIndex ^ 2 = (6 : ℝ)⁻¹)
+    (atomIndex : Fin 6) :
+    (frameVᵀ *ᵥ Pi.single atomIndex (1 : ℝ))
+        ⬝ᵥ ((frameVᵀ * chartAssemblyMatrix family multiplier tightDir * frameV)
+          *ᵥ (frameVᵀ *ᵥ Pi.single atomIndex (1 : ℝ)))
+      + (frameKᵀ *ᵥ Pi.single atomIndex (1 : ℝ))
+        ⬝ᵥ ((frameKᵀ * chartAssemblyMatrix family multiplier tightDir * frameK)
+          *ᵥ (frameKᵀ *ᵥ Pi.single atomIndex (1 : ℝ)))
+      = (6 : ℝ)⁻¹ := by
+  have hcomplete : frameV * frameVᵀ + frameK * frameKᵀ = 1 := by
+    rw [hchartV, hchartK]
+    abel
+  rw [dotProduct_chartBlock_add_complementBlock_eq hcomplete
+      (crossBlock_eq_zero_of_commute hunitV hchartV hcross hcommute) atomIndex,
+    chartAssemblyMatrix_diagonal_eq, hassembly atomIndex]
+
+/-- **THE PER-ATOM SPLIT AT A CRUX**, with no hypothesis at all: the kernel datum supplies
+the commutation and the assembly diagonal, and the kernel factorization supplies the two
+frames. -/
+theorem SixThreeCrux.exists_frames_chartBlock_add_complementBlock_eq_inv_six
+    (crux : SixThreeCrux) :
+    ∃ (tightDir : Finset (Fin 6) → (Fin 6 → ℝ)) (multiplier : Finset (Fin 6) → ℝ)
+      (frameV frameK : Matrix (Fin 6) (Fin 3) ℝ),
+      (∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+        IsChartTightDirection (chartPointOfDesign crux.design).chart
+          (chartPointOfDesign crux.design).weight
+          (chartObjective (chartPointOfDesign crux.design)) triple (tightDir triple))
+      ∧ frameVᵀ * frameV = 1 ∧ frameV * frameVᵀ = (chartPointOfDesign crux.design).chart
+      ∧ frameKᵀ * frameK = 1 ∧ frameK * frameKᵀ = 1 - (chartPointOfDesign crux.design).chart
+      ∧ frameVᵀ * frameK = 0
+      ∧ ∀ atomIndex : Fin 6,
+        (frameVᵀ *ᵥ Pi.single atomIndex (1 : ℝ))
+            ⬝ᵥ ((frameVᵀ * chartAssemblyMatrix (chartArgmaxFamily (chartPointOfDesign crux.design))
+              multiplier tightDir * frameV) *ᵥ (frameVᵀ *ᵥ Pi.single atomIndex (1 : ℝ)))
+          + (frameKᵀ *ᵥ Pi.single atomIndex (1 : ℝ))
+            ⬝ᵥ ((frameKᵀ * chartAssemblyMatrix (chartArgmaxFamily (chartPointOfDesign crux.design))
+              multiplier tightDir * frameK) *ᵥ (frameKᵀ *ᵥ Pi.single atomIndex (1 : ℝ)))
+          = (6 : ℝ)⁻¹ := by
+  obtain ⟨tightDir, multiplier, htight, hassembly, -, -, -, -, hcommute⟩ :=
+    crux.exists_tightSelection_assembly_annihilator
+  obtain ⟨frameV, frameK, hunitV, hchartV, hunitK, hchartK, hcross⟩ :=
+    exists_chartFrames (chartPointOfDesign crux.design)
+  have hcommuteBlock : (chartPointOfDesign crux.design).chart
+      * chartAssemblyMatrix (chartArgmaxFamily (chartPointOfDesign crux.design)) multiplier tightDir
+      = chartAssemblyMatrix (chartArgmaxFamily (chartPointOfDesign crux.design)) multiplier tightDir
+        * (chartPointOfDesign crux.design).chart := hcommute
+  exact ⟨tightDir, multiplier, frameV, frameK, htight, hunitV, hchartV, hunitK, hchartK, hcross,
+    fun atomIndex => dotProduct_chartBlock_add_complementBlock_eq_inv_six hunitV hchartV hchartK
+      hcross hcommuteBlock hassembly atomIndex⟩
 
 end Gtz
