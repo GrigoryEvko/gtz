@@ -46546,3 +46546,30 @@ and the primitive tie package. -/
 #print axioms Gtz.SixThreeCrux.false_of_neg_average_of_card_eq_six
 #print axioms Gtz.isSixThreeActiveCountExcluded_six_of_averageDescentLaw
 #print axioms Gtz.averageDescentLawSixThree_of_gtzWeighted
+-- The covering hypothesis of the average law in its checkable form, and the weaker range
+-- condition that replaces it: a coefficient vector annihilates the flat functional exactly
+-- when its assembly commutes with the chart and has a constant diagonal, the covering is
+-- the uniqueness of the assembly up to scale, and the range condition closes the rungs at
+-- seven and eight active blocks
+#print axioms Gtz.chartAssemblyMatrix_apply
+#print axioms Gtz.chartAssemblyMatrix_diagonal_eq
+#print axioms Gtz.transpose_chartAssemblyMatrix
+#print axioms Gtz.dotProduct_mulVec_eq_trace_atomMatrix
+#print axioms Gtz.sum_coeff_mul_dotProduct_mulVec_eq_trace
+#print axioms Gtz.chartFlatFunctional_eq
+#print axioms Gtz.sum_coeff_mul_chartFlatFunctional_eq
+#print axioms Gtz.constant_diagonal_of_annihilates
+#print axioms Gtz.commute_of_annihilates
+#print axioms Gtz.dual_apply_eq_sum_family
+#print axioms Gtz.exists_correction_of_assemblyUniqueUpToScale
+#print axioms Gtz.SixThreeCrux.false_of_averageDescentLaw_of_assemblyUnique
+#print axioms Gtz.isSixThreeActiveCountExcluded_of_averageDescentLaw_of_assemblyUnique
+#print axioms Gtz.assemblyUniqueLawSixThree_of_gtzWeighted
+#print axioms Gtz.nonempty_secondOrderDescentCertificate_of_range
+#print axioms Gtz.gtzWeighted_six_three_of_rangeDescentLaw
+#print axioms Gtz.rangeDescentLawSixThree_of_gtzWeighted
+#print axioms Gtz.gtzWeighted_six_three_iff_rangeDescentLaw
+#print axioms Gtz.rangeDescentLawSixThree_of_assemblyUnique_of_averageDescentLaw
+#print axioms Gtz.isSixThreeActiveCountExcluded_of_rangeDescentLaw
+#print axioms Gtz.isSixThreeActiveCountExcluded_seven_of_rangeDescentLaw
+#print axioms Gtz.isSixThreeActiveCountExcluded_eight_of_rangeDescentLaw

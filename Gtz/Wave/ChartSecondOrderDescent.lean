@@ -48,6 +48,11 @@ below the value, and the moved point beats the crux.
 * `StraightSecondOrderDescentLawSixThree`,
   `gtzWeighted_six_three_of_straightSecondOrderDescentLaw`: the corollary with no
   second-order correction, which is the form the measured law takes.
+* `sum_coeff_mul_chartFlatFunctional_eq`, `commute_of_annihilates`,
+  `constant_diagonal_of_annihilates`, `exists_correction_of_assemblyUniqueUpToScale`,
+  `isSixThreeActiveCountExcluded_seven_of_rangeDescentLaw`: **THE UNIQUENESS FORM** of the
+  covering hypothesis, the weaker RANGE condition that the measurement supports, and the
+  rungs at seven and eight active blocks.
 * `rayleighCoefficientTwo_correction_split`, `nonempty_secondOrderDescentCertificate_of_neg_average`,
   `gtzWeighted_six_three_of_weakSecondOrderDescentLaw`: **THE AVERAGE REDUCTION**, one
   scalar inequality for the whole active family.
@@ -111,6 +116,49 @@ target both have dimension six, so the map is onto.
 `isSixThreeActiveCountExcluded_six_of_averageDescentLaw` close the count-six rung of the
 index ladder, which the kernel floor `Gtz.SixThreeCrux.six_le_card_chartArgmaxFamily` makes
 the first case.
+
+## The covering hypothesis is the uniqueness of the assembly
+
+A coefficient vector `c` annihilates the image of the flat functional exactly when its
+assembly matrix `Xi_c = sum_T c_T y_T y_T^T` commutes with the chart and has a constant
+diagonal.  The weight half of the functional reads the diagonal, and the skew half reads
+the commutator, through `sum_coeff_mul_chartFlatFunctional_eq`.  The multiplier satisfies
+the two conditions, so the covering holds exactly when no other coefficient vector does:
+
+    the covering holds  iff  the assembly is unique up to scale.
+
+`AssemblyUniqueUpToScale` is that Prop, and `exists_correction_of_assemblyUniqueUpToScale`
+gives the covering from it.  A numeric fork then measured the cokernel over sixty data: it
+has dimension two at ten of them and dimension four at one, at ten and at twelve active
+blocks.  THE UNIQUENESS IS FALSE, and the covering is a sufficient condition only.
+
+## The range condition is the operative form
+
+The collapse never needed the covering.  It needs ONE target in the range of the first
+order map: the gap between a strictly negative level and the straight coefficients.  The
+same fork measured that weaker statement at every datum with a larger cokernel, and the
+target is orthogonal to the whole cokernel to `1e-71` while the correction solves to
+`8e-61`.  `RangeDescentLawSixThree` and `gtzWeighted_six_three_of_rangeDescentLaw` carry
+this form, `rangeDescentLawSixThree_of_assemblyUnique_of_averageDescentLaw` gives it from
+the covering, and `isSixThreeActiveCountExcluded_seven_of_rangeDescentLaw` with its
+count-eight sibling names the two counts the honest calibration data occupy.  The count-six
+rung needs neither, because at six blocks the weight half of the functional covers a
+six-dimensional target on its own.
+
+## Two measured facts about the crude law
+
+The crude law of this module is stated at a CRUX, and the quantifier is not decoration.
+Over stationary data the crude law is FALSE.  At ten active blocks, uniform weights one
+sixth, in the field `Q(sqrt3, u)` with `8u^4 + 180u^2 = 81`, the datum with diagonal chart
+entries `(3 +- u)/6` and level `(2 - (2 + sqrt3)u)/6` carries the rational combination
+`w = [2,0,1,0,2,0,1,2,1,0]/9` of the block forms.  That combination is positive definite on
+the five-dimensional critical subspace, by exact rational principal minors.  So no test
+vector makes every block descend there, and only the crux quantifier saves the crude law.
+
+The collapse of this module WORKS at that same point.  The multiplier average of the
+straight coefficients is negative there, and the correction levels all ten coefficients at
+it exactly.  The correction is not optional, and the average is the quantity that carries
+the descent.
 
 ## The measured quantity
 
@@ -2429,5 +2477,597 @@ theorem isSixThreeActiveCountExcluded_six_of_averageDescentLaw
 theorem averageDescentLawSixThree_of_gtzWeighted (hgtz : GtzWeighted 6 3) :
     AverageDescentLawSixThree :=
   fun crux => (not_gtzWeighted_six_three_of_sixThreeCrux crux hgtz).elim
+
+/-! ## THE COVERING HYPOTHESIS IS THE UNIQUENESS OF THE ASSEMBLY
+
+A coefficient vector `c` annihilates the image of the flat functional exactly when its
+assembly matrix `Xi_c = sum_T c_T y_T y_T^T` commutes with the chart and has a constant
+diagonal.  The weight half of the functional reads the diagonal, and the skew half reads
+the commutator.  The stationarity multiplier satisfies the two conditions, so the covering
+of the multiplier complement holds exactly when no other coefficient vector does:
+
+    the covering holds  iff  the assembly is unique up to scale. -/
+
+/-- **THE ASSEMBLY MATRIX** `Xi_c = sum_T c_T y_T y_T^T` of a coefficient vector. -/
+noncomputable def chartAssemblyMatrix (family : Finset (Finset (Fin 6)))
+    (coeff : Finset (Fin 6) → ℝ) (tightDir : Finset (Fin 6) → (Fin 6 → ℝ)) :
+    Matrix (Fin 6) (Fin 6) ℝ :=
+  ∑ triple ∈ family, coeff triple • atomMatrix (tightDir triple)
+
+theorem chartAssemblyMatrix_apply (family : Finset (Finset (Fin 6)))
+    (coeff : Finset (Fin 6) → ℝ) (tightDir : Finset (Fin 6) → (Fin 6 → ℝ))
+    (rowIndex colIndex : Fin 6) :
+    chartAssemblyMatrix family coeff tightDir rowIndex colIndex
+      = ∑ triple ∈ family,
+        coeff triple * (tightDir triple rowIndex * tightDir triple colIndex) := by
+  simp only [chartAssemblyMatrix, Matrix.sum_apply, Matrix.smul_apply, atomMatrix,
+    Matrix.vecMulVec_apply, smul_eq_mul]
+
+/-- The diagonal of the assembly matrix is the block energy row. -/
+theorem chartAssemblyMatrix_diagonal_eq (family : Finset (Finset (Fin 6)))
+    (coeff : Finset (Fin 6) → ℝ) (tightDir : Finset (Fin 6) → (Fin 6 → ℝ))
+    (atomIndex : Fin 6) :
+    chartAssemblyMatrix family coeff tightDir atomIndex atomIndex
+      = ∑ triple ∈ family, coeff triple * tightDir triple atomIndex ^ 2 := by
+  rw [chartAssemblyMatrix_apply]
+  exact Finset.sum_congr rfl fun triple _ => by ring
+
+/-- The assembly matrix is symmetric. -/
+theorem transpose_chartAssemblyMatrix (family : Finset (Finset (Fin 6)))
+    (coeff : Finset (Fin 6) → ℝ) (tightDir : Finset (Fin 6) → (Fin 6 → ℝ)) :
+    (chartAssemblyMatrix family coeff tightDir)ᵀ = chartAssemblyMatrix family coeff tightDir := by
+  ext rowIndex colIndex
+  rw [Matrix.transpose_apply, chartAssemblyMatrix_apply, chartAssemblyMatrix_apply]
+  exact Finset.sum_congr rfl fun triple _ => by ring
+
+/-- The quadratic form of a matrix at a vector is its trace against the atom matrix. -/
+theorem dotProduct_mulVec_eq_trace_atomMatrix (form : Matrix (Fin 6) (Fin 6) ℝ)
+    (vector : Fin 6 → ℝ) :
+    vector ⬝ᵥ (form *ᵥ vector) = Matrix.trace (form * atomMatrix vector) := by
+  simp only [Matrix.trace, Matrix.diag_apply, Matrix.mul_apply, atomMatrix,
+    Matrix.vecMulVec_apply, dotProduct, Matrix.mulVec]
+  refine Finset.sum_congr rfl fun rowIndex _ => ?_
+  rw [Finset.mul_sum]
+  exact Finset.sum_congr rfl fun colIndex _ => by ring
+
+/-- The weighted sum of the block quadratic forms is the trace against the assembly. -/
+theorem sum_coeff_mul_dotProduct_mulVec_eq_trace (family : Finset (Finset (Fin 6)))
+    (coeff : Finset (Fin 6) → ℝ) (tightDir : Finset (Fin 6) → (Fin 6 → ℝ))
+    (form : Matrix (Fin 6) (Fin 6) ℝ) :
+    ∑ triple ∈ family, coeff triple * (tightDir triple ⬝ᵥ (form *ᵥ tightDir triple))
+      = Matrix.trace (form * chartAssemblyMatrix family coeff tightDir) := by
+  rw [chartAssemblyMatrix, Finset.mul_sum, Matrix.trace_sum]
+  refine Finset.sum_congr rfl fun triple _ => ?_
+  rw [dotProduct_mulVec_eq_trace_atomMatrix, Matrix.mul_smul, Matrix.trace_smul, smul_eq_mul]
+
+/-- The flat functional splits into a commutator form and a weight form. -/
+theorem chartFlatFunctional_eq (projection skew : Matrix (Fin size) (Fin size) ℝ)
+    (weightDir tightVec : Fin size → ℝ) :
+    chartFlatFunctional projection skew weightDir tightVec
+      = 2 * (tightVec ⬝ᵥ ((skew * projection - projection * skew) *ᵥ tightVec))
+        - ∑ atomIndex : Fin size, weightDir atomIndex * tightVec atomIndex ^ 2 := by
+  rw [chartFlatFunctional, chartSlopeMatrix, Matrix.sub_mulVec, Matrix.smul_mulVec,
+    dotProduct_sub, dotProduct_smul, smul_eq_mul, dotProduct_diagonal_mulVec_self]
+
+/-- **THE PAIRING OF A COEFFICIENT VECTOR WITH THE FLAT FUNCTIONAL** reads the commutator
+of the assembly and the diagonal of the assembly, and nothing else. -/
+theorem sum_coeff_mul_chartFlatFunctional_eq (family : Finset (Finset (Fin 6)))
+    (coeff : Finset (Fin 6) → ℝ) (tightDir : Finset (Fin 6) → (Fin 6 → ℝ))
+    (projection skew : Matrix (Fin 6) (Fin 6) ℝ) (weightDir : Fin 6 → ℝ) :
+    ∑ triple ∈ family,
+        coeff triple * chartFlatFunctional projection skew weightDir (tightDir triple)
+      = 2 * Matrix.trace ((skew * projection - projection * skew)
+            * chartAssemblyMatrix family coeff tightDir)
+        - ∑ atomIndex : Fin 6,
+            weightDir atomIndex * chartAssemblyMatrix family coeff tightDir atomIndex atomIndex := by
+  have hsplit : ∀ triple : Finset (Fin 6),
+      coeff triple * chartFlatFunctional projection skew weightDir (tightDir triple)
+        = 2 * (coeff triple
+            * (tightDir triple ⬝ᵥ ((skew * projection - projection * skew) *ᵥ tightDir triple)))
+          - ∑ atomIndex : Fin 6,
+              weightDir atomIndex * (coeff triple * tightDir triple atomIndex ^ 2) := by
+    intro triple
+    rw [chartFlatFunctional_eq, mul_sub, Finset.mul_sum]
+    refine congrArg₂ (· - ·) (by ring) (Finset.sum_congr rfl fun atomIndex _ => by ring)
+  rw [Finset.sum_congr rfl fun triple _ => hsplit triple, Finset.sum_sub_distrib,
+    ← Finset.mul_sum, sum_coeff_mul_dotProduct_mulVec_eq_trace]
+  refine congrArg₂ (· - ·) rfl ?_
+  rw [Finset.sum_comm]
+  refine Finset.sum_congr rfl fun atomIndex _ => ?_
+  rw [chartAssemblyMatrix_diagonal_eq, Finset.mul_sum]
+
+/-- **THE DIAGONAL HALF.**  A coefficient vector that annihilates every weight direction of
+coordinate sum zero has a constant assembly diagonal. -/
+theorem constant_diagonal_of_annihilates (family : Finset (Finset (Fin 6)))
+    (coeff : Finset (Fin 6) → ℝ) (tightDir : Finset (Fin 6) → (Fin 6 → ℝ))
+    (projection : Matrix (Fin 6) (Fin 6) ℝ)
+    (hannihilates : ∀ weightDir : Fin 6 → ℝ, (∑ atomIndex : Fin 6, weightDir atomIndex = 0) →
+      ∑ triple ∈ family,
+        coeff triple * chartFlatFunctional projection 0 weightDir (tightDir triple) = 0)
+    (firstAtom secondAtom : Fin 6) :
+    chartAssemblyMatrix family coeff tightDir firstAtom firstAtom
+      = chartAssemblyMatrix family coeff tightDir secondAtom secondAtom := by
+  classical
+  by_cases hsame : firstAtom = secondAtom
+  · rw [hsame]
+  · have hprobe := hannihilates
+      (fun atomIndex => if atomIndex = firstAtom then 1 else
+        if atomIndex = secondAtom then -1 else 0) ?_
+    · rw [sum_coeff_mul_chartFlatFunctional_eq] at hprobe
+      rw [Matrix.zero_mul, Matrix.mul_zero, sub_self, Matrix.zero_mul, Matrix.trace_zero,
+        mul_zero, zero_sub, neg_eq_zero] at hprobe
+      rw [Finset.sum_eq_add_of_mem firstAtom secondAtom (Finset.mem_univ _) (Finset.mem_univ _)
+        hsame (fun atomIndex _ hother => by
+          rw [if_neg hother.1, if_neg hother.2, zero_mul])] at hprobe
+      rw [if_pos rfl, if_neg (fun heq : secondAtom = firstAtom => hsame heq.symm),
+        if_pos rfl] at hprobe
+      linarith
+    · rw [Finset.sum_eq_add_of_mem firstAtom secondAtom (Finset.mem_univ _) (Finset.mem_univ _)
+        hsame (fun atomIndex _ hother => by rw [if_neg hother.1, if_neg hother.2])]
+      rw [if_pos rfl, if_neg (fun heq : secondAtom = firstAtom => hsame heq.symm), if_pos rfl]
+      ring
+
+/-- **THE SKEW HALF.**  A coefficient vector that annihilates every skew generator has an
+assembly matrix that commutes with the chart. -/
+theorem commute_of_annihilates (family : Finset (Finset (Fin 6)))
+    (coeff : Finset (Fin 6) → ℝ) (tightDir : Finset (Fin 6) → (Fin 6 → ℝ))
+    {projection : Matrix (Fin 6) (Fin 6) ℝ} (hsymmetric : projectionᵀ = projection)
+    (hannihilates : ∀ skew : Matrix (Fin 6) (Fin 6) ℝ, skewᵀ = -skew →
+      ∑ triple ∈ family, coeff triple * chartFlatFunctional projection skew 0 (tightDir triple)
+        = 0) :
+    projection * chartAssemblyMatrix family coeff tightDir
+      = chartAssemblyMatrix family coeff tightDir * projection := by
+  set assembly := chartAssemblyMatrix family coeff tightDir with hassembly
+  set commutator := projection * assembly - assembly * projection with hcommutator
+  have hskew : commutatorᵀ = -commutator := by
+    rw [hcommutator, Matrix.transpose_sub, Matrix.transpose_mul, Matrix.transpose_mul,
+      hsymmetric, hassembly, transpose_chartAssemblyMatrix, neg_sub]
+  have hpairing := hannihilates commutator hskew
+  rw [sum_coeff_mul_chartFlatFunctional_eq] at hpairing
+  have hweightZero : ∑ atomIndex : Fin 6,
+      (0 : Fin 6 → ℝ) atomIndex * assembly atomIndex atomIndex = 0 :=
+    Finset.sum_eq_zero fun atomIndex _ => by rw [Pi.zero_apply, zero_mul]
+  rw [hweightZero, sub_zero, ← hassembly] at hpairing
+  have hcyclic : Matrix.trace ((commutator * projection - projection * commutator) * assembly)
+      = Matrix.trace (commutator * commutator) := by
+    rw [Matrix.sub_mul, Matrix.trace_sub, Matrix.mul_assoc, Matrix.mul_assoc,
+      Matrix.trace_mul_comm projection (commutator * assembly), Matrix.mul_assoc,
+      ← Matrix.trace_sub, ← Matrix.mul_sub, ← hcommutator]
+  rw [hcyclic] at hpairing
+  have hsquare : Matrix.trace (commutator * commutator)
+      = -∑ rowIndex : Fin 6, ∑ colIndex : Fin 6, commutator rowIndex colIndex ^ 2 := by
+    simp only [Matrix.trace, Matrix.diag_apply, Matrix.mul_apply, ← Finset.sum_neg_distrib]
+    refine Finset.sum_congr rfl fun rowIndex _ => Finset.sum_congr rfl fun colIndex _ => ?_
+    have hentry : commutator colIndex rowIndex = -commutator rowIndex colIndex := by
+      have := congrFun (congrFun hskew rowIndex) colIndex
+      simpa [Matrix.transpose_apply] using this
+    rw [hentry]
+    ring
+  rw [hsquare, mul_neg, neg_eq_zero] at hpairing
+  have hentries : ∀ rowIndex : Fin 6, ∀ colIndex : Fin 6,
+      commutator rowIndex colIndex = 0 := by
+    have hnonneg : ∀ rowIndex ∈ (Finset.univ : Finset (Fin 6)),
+        0 ≤ ∑ colIndex : Fin 6, commutator rowIndex colIndex ^ 2 :=
+      fun rowIndex _ => Finset.sum_nonneg fun colIndex _ => sq_nonneg _
+    have htotal : ∑ rowIndex : Fin 6, ∑ colIndex : Fin 6, commutator rowIndex colIndex ^ 2 = 0 := by
+      linarith
+    intro rowIndex colIndex
+    have hrow := (Finset.sum_eq_zero_iff_of_nonneg hnonneg).mp htotal rowIndex (Finset.mem_univ _)
+    have hcol := (Finset.sum_eq_zero_iff_of_nonneg
+      (fun colIndex _ => sq_nonneg (commutator rowIndex colIndex))).mp hrow colIndex
+      (Finset.mem_univ _)
+    exact pow_eq_zero_iff (n := 2) (by norm_num) |>.mp hcol
+  have hzero : commutator = 0 := by
+    ext rowIndex colIndex
+    rw [hentries rowIndex colIndex, Matrix.zero_apply]
+  rw [hcommutator, sub_eq_zero] at hzero
+  exact hzero
+
+/-- **THE ASSEMBLY IS UNIQUE UP TO SCALE.**  Every coefficient vector whose assembly matrix
+commutes with the chart and has a constant diagonal is a multiple of the multiplier.  This
+is the checkable form of the covering hypothesis of the average law. -/
+def AssemblyUniqueUpToScale (projection : Matrix (Fin 6) (Fin 6) ℝ)
+    (family : Finset (Finset (Fin 6))) (tightDir : Finset (Fin 6) → (Fin 6 → ℝ))
+    (multiplier : Finset (Fin 6) → ℝ) : Prop :=
+  ∀ coeff : Finset (Fin 6) → ℝ,
+    projection * chartAssemblyMatrix family coeff tightDir
+        = chartAssemblyMatrix family coeff tightDir * projection →
+    (∀ firstAtom secondAtom : Fin 6,
+      chartAssemblyMatrix family coeff tightDir firstAtom firstAtom
+        = chartAssemblyMatrix family coeff tightDir secondAtom secondAtom) →
+    ∃ scale : ℝ, ∀ triple ∈ family, coeff triple = scale * multiplier triple
+
+/-- The skew generators paired with the weight directions of coordinate sum zero. -/
+def chartCorrectionPairs : Submodule ℝ (Matrix (Fin 6) (Fin 6) ℝ × (Fin 6 → ℝ)) where
+  carrier := {pair | pair.1ᵀ = -pair.1 ∧ ∑ atomIndex : Fin 6, pair.2 atomIndex = 0}
+  add_mem' := by
+    rintro ⟨firstSkew, firstWeight⟩ ⟨secondSkew, secondWeight⟩ ⟨hfirstSkew, hfirstSum⟩
+      ⟨hsecondSkew, hsecondSum⟩
+    refine ⟨?_, ?_⟩
+    · show (firstSkew + secondSkew)ᵀ = -(firstSkew + secondSkew)
+      rw [Matrix.transpose_add, hfirstSkew, hsecondSkew, neg_add]
+    · show ∑ atomIndex : Fin 6, (firstWeight + secondWeight) atomIndex = 0
+      rw [Finset.sum_congr rfl fun atomIndex _ => Pi.add_apply firstWeight secondWeight atomIndex,
+        Finset.sum_add_distrib, hfirstSum, hsecondSum, add_zero]
+  zero_mem' := by
+    refine ⟨?_, ?_⟩
+    · show (0 : Matrix (Fin 6) (Fin 6) ℝ)ᵀ = -0
+      rw [Matrix.transpose_zero, neg_zero]
+    · show ∑ _atomIndex : Fin 6, (0 : ℝ) = 0
+      exact Finset.sum_const_zero
+  smul_mem' := by
+    rintro scale ⟨skew, weight⟩ ⟨hskew, hsum⟩
+    refine ⟨?_, ?_⟩
+    · show (scale • skew)ᵀ = -(scale • skew)
+      rw [Matrix.transpose_smul, hskew, smul_neg]
+    · show ∑ atomIndex : Fin 6, (scale • weight) atomIndex = 0
+      rw [Finset.sum_congr rfl fun atomIndex _ => Pi.smul_apply scale weight atomIndex,
+        ← Finset.smul_sum, hsum, smul_zero]
+
+/-- **THE FLAT FUNCTIONAL AS A LINEAR MAP** on the correction pairs. -/
+noncomputable def chartFlatMap (projection : Matrix (Fin 6) (Fin 6) ℝ)
+    (family : Finset (Finset (Fin 6))) (tightDir : Finset (Fin 6) → (Fin 6 → ℝ)) :
+    chartCorrectionPairs →ₗ[ℝ] ({triple : Finset (Fin 6) // triple ∈ family} → ℝ) where
+  toFun := fun pair triple =>
+    chartFlatFunctional projection (pair : Matrix (Fin 6) (Fin 6) ℝ × (Fin 6 → ℝ)).1
+      (pair : Matrix (Fin 6) (Fin 6) ℝ × (Fin 6 → ℝ)).2 (tightDir (triple : Finset (Fin 6)))
+  map_add' := by
+    intro firstPair secondPair
+    funext triple
+    simp only [Submodule.coe_add, Prod.fst_add, Prod.snd_add, chartFlatFunctional_eq,
+      Matrix.add_mul, Matrix.mul_add, Pi.add_apply]
+    rw [show (firstPair : Matrix (Fin 6) (Fin 6) ℝ × (Fin 6 → ℝ)).1 * projection
+          + (secondPair : Matrix (Fin 6) (Fin 6) ℝ × (Fin 6 → ℝ)).1 * projection
+          - (projection * (firstPair : Matrix (Fin 6) (Fin 6) ℝ × (Fin 6 → ℝ)).1
+            + projection * (secondPair : Matrix (Fin 6) (Fin 6) ℝ × (Fin 6 → ℝ)).1)
+        = ((firstPair : Matrix (Fin 6) (Fin 6) ℝ × (Fin 6 → ℝ)).1 * projection
+            - projection * (firstPair : Matrix (Fin 6) (Fin 6) ℝ × (Fin 6 → ℝ)).1)
+          + ((secondPair : Matrix (Fin 6) (Fin 6) ℝ × (Fin 6 → ℝ)).1 * projection
+            - projection * (secondPair : Matrix (Fin 6) (Fin 6) ℝ × (Fin 6 → ℝ)).1) from by abel,
+      Matrix.add_mulVec, dotProduct_add]
+    rw [Finset.sum_congr rfl fun atomIndex _ => (by ring :
+      ((firstPair : Matrix (Fin 6) (Fin 6) ℝ × (Fin 6 → ℝ)).2 atomIndex
+          + (secondPair : Matrix (Fin 6) (Fin 6) ℝ × (Fin 6 → ℝ)).2 atomIndex)
+        * tightDir (triple : Finset (Fin 6)) atomIndex ^ 2
+      = (firstPair : Matrix (Fin 6) (Fin 6) ℝ × (Fin 6 → ℝ)).2 atomIndex
+          * tightDir (triple : Finset (Fin 6)) atomIndex ^ 2
+        + (secondPair : Matrix (Fin 6) (Fin 6) ℝ × (Fin 6 → ℝ)).2 atomIndex
+          * tightDir (triple : Finset (Fin 6)) atomIndex ^ 2), Finset.sum_add_distrib]
+    ring
+  map_smul' := by
+    intro scale pair
+    funext triple
+    simp only [SetLike.val_smul, Prod.smul_fst, Prod.smul_snd, chartFlatFunctional_eq,
+      RingHom.id_apply, Pi.smul_apply, smul_eq_mul, Matrix.smul_mul, Matrix.mul_smul]
+    rw [show scale • ((pair : Matrix (Fin 6) (Fin 6) ℝ × (Fin 6 → ℝ)).1 * projection)
+          - scale • (projection * (pair : Matrix (Fin 6) (Fin 6) ℝ × (Fin 6 → ℝ)).1)
+        = scale • ((pair : Matrix (Fin 6) (Fin 6) ℝ × (Fin 6 → ℝ)).1 * projection
+          - projection * (pair : Matrix (Fin 6) (Fin 6) ℝ × (Fin 6 → ℝ)).1) from by
+        rw [smul_sub], Matrix.smul_mulVec, dotProduct_smul, smul_eq_mul]
+    rw [show (∑ atomIndex : Fin 6,
+          scale * (pair : Matrix (Fin 6) (Fin 6) ℝ × (Fin 6 → ℝ)).2 atomIndex
+            * tightDir (triple : Finset (Fin 6)) atomIndex ^ 2)
+        = scale * ∑ atomIndex : Fin 6,
+            (pair : Matrix (Fin 6) (Fin 6) ℝ × (Fin 6 → ℝ)).2 atomIndex
+              * tightDir (triple : Finset (Fin 6)) atomIndex ^ 2 from by
+      rw [Finset.mul_sum]
+      exact Finset.sum_congr rfl fun atomIndex _ => by ring]
+    ring
+
+/-- The coefficient vector of a linear functional on the block space. -/
+noncomputable def dualCoefficient {family : Finset (Finset (Fin 6))}
+    (functional : ({triple : Finset (Fin 6) // triple ∈ family} → ℝ) →ₗ[ℝ] ℝ)
+    (triple : Finset (Fin 6)) : ℝ :=
+  if hmem : triple ∈ family then
+    functional (fun other => if (⟨triple, hmem⟩ : {x : Finset (Fin 6) // x ∈ family}) = other
+      then 1 else 0)
+  else 0
+
+/-- A linear functional on the block space is the pairing with its coefficient vector. -/
+theorem dual_apply_eq_sum_family {family : Finset (Finset (Fin 6))}
+    (functional : ({triple : Finset (Fin 6) // triple ∈ family} → ℝ) →ₗ[ℝ] ℝ)
+    (value : Finset (Fin 6) → ℝ) :
+    functional (fun triple => value (triple : Finset (Fin 6)))
+      = ∑ triple ∈ family, dualCoefficient functional triple * value triple := by
+  classical
+  rw [LinearMap.pi_apply_eq_sum_univ functional (fun triple => value (triple : Finset (Fin 6))),
+    ← Finset.sum_coe_sort family
+      (fun triple => dualCoefficient functional triple * value triple)]
+  refine Finset.sum_congr rfl fun index _ => ?_
+  rw [smul_eq_mul, dualCoefficient, dif_pos index.2, mul_comm]
+
+/-- **THE UNIQUENESS OF THE ASSEMBLY GIVES THE COVERING.**  A functional that kills the
+image of the flat map has a coefficient vector whose assembly commutes with the chart and
+has a constant diagonal.  Uniqueness makes that vector a multiple of the multiplier, and
+the multiple kills every target orthogonal to the multiplier. -/
+theorem exists_correction_of_assemblyUniqueUpToScale
+    {family : Finset (Finset (Fin 6))} {tightDir : Finset (Fin 6) → (Fin 6 → ℝ)}
+    {multiplier : Finset (Fin 6) → ℝ} {projection : Matrix (Fin 6) (Fin 6) ℝ}
+    (hsymmetric : projectionᵀ = projection)
+    (hunique : AssemblyUniqueUpToScale projection family tightDir multiplier)
+    (target : Finset (Fin 6) → ℝ)
+    (hperp : ∑ triple ∈ family, multiplier triple * target triple = 0) :
+    ∃ (correction : Matrix (Fin 6) (Fin 6) ℝ) (weightCorr : Fin 6 → ℝ),
+      correctionᵀ = -correction
+        ∧ (∑ atomIndex : Fin 6, weightCorr atomIndex = 0)
+        ∧ ∀ triple ∈ family,
+            chartFlatFunctional projection correction weightCorr (tightDir triple)
+              = target triple := by
+  classical
+  by_contra hcontra
+  have hnotMem :
+      (fun triple : {x : Finset (Fin 6) // x ∈ family} => target (triple : Finset (Fin 6)))
+        ∉ LinearMap.range (chartFlatMap projection family tightDir) := by
+    rintro ⟨pair, hpair⟩
+    refine hcontra ⟨(pair : Matrix (Fin 6) (Fin 6) ℝ × (Fin 6 → ℝ)).1,
+      (pair : Matrix (Fin 6) (Fin 6) ℝ × (Fin 6 → ℝ)).2, pair.2.1, pair.2.2,
+      fun triple hmem => ?_⟩
+    have hentry := congrFun hpair ⟨triple, hmem⟩
+    simpa [chartFlatMap] using hentry
+  obtain ⟨functional, hvalue, hkill⟩ :=
+    Submodule.exists_dual_map_eq_bot_of_notMem hnotMem inferInstance
+  have hzeroOnRange : ∀ pair : chartCorrectionPairs,
+      functional (chartFlatMap projection family tightDir pair) = 0 := by
+    intro pair
+    have hmemMap : functional (chartFlatMap projection family tightDir pair)
+        ∈ Submodule.map functional
+          (LinearMap.range (chartFlatMap projection family tightDir)) :=
+      Submodule.mem_map_of_mem ⟨pair, rfl⟩
+    rw [hkill] at hmemMap
+    exact (Submodule.mem_bot ℝ).mp hmemMap
+  have hann : ∀ skew : Matrix (Fin 6) (Fin 6) ℝ, skewᵀ = -skew →
+      ∀ weightDir : Fin 6 → ℝ, (∑ atomIndex : Fin 6, weightDir atomIndex = 0) →
+      ∑ triple ∈ family, dualCoefficient functional triple
+        * chartFlatFunctional projection skew weightDir (tightDir triple) = 0 := by
+    intro skew hskew weightDir hsum
+    have hpair := hzeroOnRange ⟨(skew, weightDir), ⟨hskew, hsum⟩⟩
+    rw [← dual_apply_eq_sum_family functional
+      (fun triple => chartFlatFunctional projection skew weightDir (tightDir triple))]
+    simpa [chartFlatMap] using hpair
+  obtain ⟨scale, hscale⟩ := hunique (dualCoefficient functional)
+    (commute_of_annihilates family (dualCoefficient functional) tightDir hsymmetric
+      (fun skew hskew => hann skew hskew 0 (by simp)))
+    (constant_diagonal_of_annihilates family (dualCoefficient functional) tightDir projection
+      (fun weightDir hsum =>
+        hann 0 (by rw [Matrix.transpose_zero, neg_zero]) weightDir hsum))
+  refine hvalue ?_
+  rw [dual_apply_eq_sum_family functional target]
+  have hstep : ∑ triple ∈ family, dualCoefficient functional triple * target triple
+      = scale * ∑ triple ∈ family, multiplier triple * target triple := by
+    rw [Finset.mul_sum]
+    refine Finset.sum_congr rfl fun triple hmem => ?_
+    rw [hscale triple hmem]
+    ring
+  rw [hstep, hperp, mul_zero]
+
+/-! ## THE RUNGS AT SEVEN AND EIGHT ACTIVE BLOCKS
+
+The honest calibration data of the numeric forks occupy the counts SEVEN and EIGHT, and
+the kernel floor `Gtz.SixThreeCrux.six_le_card_chartArgmaxFamily` makes six the first case.
+The count-six rung needs no uniqueness, because the weight half of the flat functional
+alone covers a six-dimensional target.  At seven and eight the target is larger than the
+six weight directions, so the skew half has to carry the rest, and the covering becomes
+the uniqueness of the assembly.
+
+The kernel gives a multiplier whose positive support carries linearly independent atom
+matrices (`Gtz.SixThreeCrux.exists_multiplier_isChartStationaryData_independent_positive_support`).
+That independence does NOT discharge the uniqueness.  It says the map from coefficient
+vectors to assembly matrices is injective on the positive support.  Uniqueness says
+something else: that the assemblies in the span which commute with the chart and carry a
+constant diagonal form a LINE.  Independence turns the second statement into a statement
+about that span, and it leaves it open.
+
+THE UNIQUENESS IS FALSE AT LARGER ACTIVE FAMILIES.  A numeric fork measured the cokernel
+over sixty data.  It has dimension one at forty-nine of them, dimension two at ten, and
+dimension four at one, with the larger cokernels at ten and at twelve active blocks.  So
+the covering is a sufficient condition and not a route, and the operative hypothesis is
+the range condition of the next section. -/
+
+/-- **THE UNIQUENESS LAW.**  At every crux, and for every tight selection with a constant
+assembly diagonal, the assembly is unique up to scale. -/
+def AssemblyUniqueLawSixThree : Prop :=
+  ∀ (crux : SixThreeCrux) (tightDir : Finset (Fin 6) → (Fin 6 → ℝ))
+    (multiplier : Finset (Fin 6) → ℝ),
+    (∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+      IsChartTightDirection (chartPointOfDesign crux.design).chart
+        (chartPointOfDesign crux.design).weight
+        (chartObjective (chartPointOfDesign crux.design)) triple (tightDir triple)) →
+    (∀ atomIndex : Fin 6,
+      ∑ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+        multiplier triple * tightDir triple atomIndex ^ 2 = (6 : ℝ)⁻¹) →
+    AssemblyUniqueUpToScale (chartPointOfDesign crux.design).chart
+      (chartArgmaxFamily (chartPointOfDesign crux.design)) tightDir multiplier
+
+/-- **THE AVERAGE LAW UNDER UNIQUENESS EMPTIES THE CRUX CELL AT EVERY COUNT.** -/
+theorem SixThreeCrux.false_of_averageDescentLaw_of_assemblyUnique (crux : SixThreeCrux)
+    (huniq : AssemblyUniqueLawSixThree) (hlaw : AverageDescentLawSixThree) : False := by
+  classical
+  obtain ⟨tightDir, multiplier, htight, hassembly, -⟩ :=
+    crux.exists_tightSelection_assembly_annihilator
+  obtain ⟨skew, weightDir, testVec, hskew, hdirSum, hsupport, hflat, hneg⟩ :=
+    hlaw crux tightDir multiplier htight hassembly
+  have hunitSum : ∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+      ∑ atomIndex : Fin 6, tightDir triple atomIndex ^ 2 = 1 := by
+    intro triple hmem
+    have hunit := (htight triple hmem).isUnit
+    rw [dotProduct] at hunit
+    rw [← hunit]
+    exact Finset.sum_congr rfl fun atomIndex _ => pow_two (tightDir triple atomIndex)
+  have hmulSum := sum_multiplier_eq_one_of_assembly hassembly hunitSum
+  exact (nonempty_secondOrderDescentCertificate_of_neg_average crux hskew hdirSum htight
+    hsupport hflat hmulSum
+    (fun target hperp => exists_correction_of_assemblyUniqueUpToScale
+      (chartPointOfDesign crux.design).isSymmetric
+      (huniq crux tightDir multiplier htight hassembly) target hperp) hneg).elim
+    crux.false_of_secondOrderDescentCertificate
+
+/-- **EVERY RUNG OF THE INDEX LADDER FALLS UNDER THE TWO LAWS.** -/
+theorem isSixThreeActiveCountExcluded_of_averageDescentLaw_of_assemblyUnique
+    (huniq : AssemblyUniqueLawSixThree) (hlaw : AverageDescentLawSixThree) (count : ℕ) :
+    IsSixThreeActiveCountExcluded count :=
+  fun crux _ => crux.false_of_averageDescentLaw_of_assemblyUnique huniq hlaw
+
+/-- The target gives the uniqueness law, because the target leaves no crux. -/
+theorem assemblyUniqueLawSixThree_of_gtzWeighted (hgtz : GtzWeighted 6 3) :
+    AssemblyUniqueLawSixThree :=
+  fun crux => (not_gtzWeighted_six_three_of_sixThreeCrux crux hgtz).elim
+
+/-! ## THE RANGE CONDITION: THE OPERATIVE FORM
+
+The covering asks that EVERY target orthogonal to the multiplier is reached.  The collapse
+asks much less: that ONE target is reached, the gap between a strictly negative level and
+the straight coefficients.  The numeric forks measure the weaker statement and it holds at
+every datum, while the covering fails.  So the range condition is the primary form, the
+covering is a sufficient condition, and the count-six case is the corollary where the
+covering is free. -/
+
+/-- **THE RANGE CONDITION BUILDS THE CERTIFICATE.**  A correction whose flat functional is
+the gap between a strictly negative level and the straight coefficients levels every block
+coefficient at that level.  No multiplier, no covering, and no uniqueness. -/
+theorem nonempty_secondOrderDescentCertificate_of_range (crux : SixThreeCrux)
+    {skew correction : Matrix (Fin 6) (Fin 6) ℝ} (hskew : skewᵀ = -skew)
+    (hcorrSkew : correctionᵀ = -correction)
+    {weightDir weightCorr : Fin 6 → ℝ}
+    (hdirSum : ∑ atomIndex : Fin 6, weightDir atomIndex = 0)
+    (hcorrSum : ∑ atomIndex : Fin 6, weightCorr atomIndex = 0)
+    {tightDir testVec : Finset (Fin 6) → (Fin 6 → ℝ)}
+    (htight : ∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+      IsChartTightDirection (chartPointOfDesign crux.design).chart
+        (chartPointOfDesign crux.design).weight
+        (chartObjective (chartPointOfDesign crux.design)) triple (tightDir triple))
+    (hsupport : ∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+      ∀ atomIndex : Fin 6, atomIndex ∉ triple → testVec triple atomIndex = 0)
+    (hflat : ∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+      chartFlatFunctional (chartPointOfDesign crux.design).chart skew weightDir
+        (tightDir triple) = 0)
+    {level : ℝ} (hlevel : level < 0)
+    (hrange : ∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+      chartFlatFunctional (chartPointOfDesign crux.design).chart correction weightCorr
+          (tightDir triple)
+        = level - straightSecondCoefficient (chartPointOfDesign crux.design) skew weightDir
+            (tightDir triple) (testVec triple)) :
+    Nonempty (SecondOrderDescentCertificate crux) := by
+  refine ⟨⟨skew, hskew, correction, hcorrSkew, weightDir, hdirSum, weightCorr, hcorrSum,
+    tightDir, htight, testVec, hsupport, hflat, fun triple hmem => ?_⟩⟩
+  rw [rayleighCoefficientTwo_eq_straight_add_flat, hrange triple hmem]
+  have hcancel : straightSecondCoefficient (chartPointOfDesign crux.design) skew weightDir
+        (tightDir triple) (testVec triple)
+      + (level - straightSecondCoefficient (chartPointOfDesign crux.design) skew weightDir
+          (tightDir triple) (testVec triple))
+      = level := by
+    ring
+  rw [hcancel]
+  exact hlevel
+
+/-- **THE RANGE LAW.**  Every crux carries a critical direction, a strictly negative level,
+and a correction that reaches the gap between the level and the straight coefficients. -/
+def RangeDescentLawSixThree : Prop :=
+  ∀ crux : SixThreeCrux,
+    ∃ (skew correction : Matrix (Fin 6) (Fin 6) ℝ) (weightDir weightCorr : Fin 6 → ℝ)
+      (tightDir testVec : Finset (Fin 6) → (Fin 6 → ℝ)) (level : ℝ),
+      skewᵀ = -skew
+      ∧ correctionᵀ = -correction
+      ∧ (∑ atomIndex : Fin 6, weightDir atomIndex = 0)
+      ∧ (∑ atomIndex : Fin 6, weightCorr atomIndex = 0)
+      ∧ (∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+          IsChartTightDirection (chartPointOfDesign crux.design).chart
+            (chartPointOfDesign crux.design).weight
+            (chartObjective (chartPointOfDesign crux.design)) triple (tightDir triple))
+      ∧ (∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+          ∀ atomIndex : Fin 6, atomIndex ∉ triple → testVec triple atomIndex = 0)
+      ∧ (∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+          chartFlatFunctional (chartPointOfDesign crux.design).chart skew weightDir
+            (tightDir triple) = 0)
+      ∧ level < 0
+      ∧ (∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+          chartFlatFunctional (chartPointOfDesign crux.design).chart correction weightCorr
+              (tightDir triple)
+            = level - straightSecondCoefficient (chartPointOfDesign crux.design) skew weightDir
+                (tightDir triple) (testVec triple))
+
+/-- **THE REDUCTION UNDER THE RANGE LAW.** -/
+theorem gtzWeighted_six_three_of_rangeDescentLaw (hlaw : RangeDescentLawSixThree) :
+    GtzWeighted 6 3 := by
+  refine gtzWeighted_six_three_of_isEmpty_sixThreeCrux ⟨fun crux => ?_⟩
+  obtain ⟨skew, correction, weightDir, weightCorr, tightDir, testVec, level, hskew, hcorrSkew,
+    hdirSum, hcorrSum, htight, hsupport, hflat, hlevel, hrange⟩ := hlaw crux
+  exact (nonempty_secondOrderDescentCertificate_of_range crux hskew hcorrSkew hdirSum hcorrSum
+    htight hsupport hflat hlevel hrange).elim crux.false_of_secondOrderDescentCertificate
+
+/-- The target gives the range law, because the target leaves no crux. -/
+theorem rangeDescentLawSixThree_of_gtzWeighted (hgtz : GtzWeighted 6 3) :
+    RangeDescentLawSixThree :=
+  fun crux => (not_gtzWeighted_six_three_of_sixThreeCrux crux hgtz).elim
+
+/-- **THE RANGE LAW IS THE TARGET.** -/
+theorem gtzWeighted_six_three_iff_rangeDescentLaw :
+    GtzWeighted 6 3 ↔ RangeDescentLawSixThree :=
+  ⟨rangeDescentLawSixThree_of_gtzWeighted, gtzWeighted_six_three_of_rangeDescentLaw⟩
+
+/-- **THE COVERING IS A SUFFICIENT CONDITION FOR THE RANGE LAW.**  Under uniqueness the
+correction of the average law reaches the gap, with the level the weighted average.  The
+measurement refutes uniqueness at larger active families, so this implication is a
+sufficient condition and not a route. -/
+theorem rangeDescentLawSixThree_of_assemblyUnique_of_averageDescentLaw
+    (huniq : AssemblyUniqueLawSixThree) (hlaw : AverageDescentLawSixThree) :
+    RangeDescentLawSixThree := by
+  classical
+  intro crux
+  obtain ⟨tightDir, multiplier, htight, hassembly, -⟩ :=
+    crux.exists_tightSelection_assembly_annihilator
+  obtain ⟨skew, weightDir, testVec, hskew, hdirSum, hsupport, hflat, hneg⟩ :=
+    hlaw crux tightDir multiplier htight hassembly
+  have hunitSum : ∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+      ∑ atomIndex : Fin 6, tightDir triple atomIndex ^ 2 = 1 := by
+    intro triple hmem
+    have hunit := (htight triple hmem).isUnit
+    rw [dotProduct] at hunit
+    rw [← hunit]
+    exact Finset.sum_congr rfl fun atomIndex _ => pow_two (tightDir triple atomIndex)
+  have hmulSum := sum_multiplier_eq_one_of_assembly hassembly hunitSum
+  have hperp : ∑ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+      multiplier triple
+        * ((∑ other ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+              multiplier other * straightSecondCoefficient (chartPointOfDesign crux.design) skew
+                weightDir (tightDir other) (testVec other))
+          - straightSecondCoefficient (chartPointOfDesign crux.design) skew weightDir
+              (tightDir triple) (testVec triple)) = 0 := by
+    have hrewrite : ∀ triple : Finset (Fin 6),
+        multiplier triple
+          * ((∑ other ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+                multiplier other * straightSecondCoefficient (chartPointOfDesign crux.design) skew
+                  weightDir (tightDir other) (testVec other))
+            - straightSecondCoefficient (chartPointOfDesign crux.design) skew weightDir
+                (tightDir triple) (testVec triple))
+        = (∑ other ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+              multiplier other * straightSecondCoefficient (chartPointOfDesign crux.design) skew
+                weightDir (tightDir other) (testVec other)) * multiplier triple
+          - multiplier triple * straightSecondCoefficient (chartPointOfDesign crux.design) skew
+              weightDir (tightDir triple) (testVec triple) := by
+      intro triple
+      ring
+    rw [Finset.sum_congr rfl fun triple _ => hrewrite triple, Finset.sum_sub_distrib,
+      ← Finset.mul_sum, hmulSum, mul_one, sub_self]
+  obtain ⟨correction, weightCorr, hcorrSkew, hcorrSum, hphi⟩ :=
+    exists_correction_of_assemblyUniqueUpToScale (chartPointOfDesign crux.design).isSymmetric
+      (huniq crux tightDir multiplier htight hassembly) _ hperp
+  exact ⟨skew, correction, weightDir, weightCorr, tightDir, testVec, _, hskew, hcorrSkew,
+    hdirSum, hcorrSum, htight, hsupport, hflat, hneg, hphi⟩
+
+/-- **EVERY RUNG OF THE INDEX LADDER FALLS UNDER THE RANGE LAW.** -/
+theorem isSixThreeActiveCountExcluded_of_rangeDescentLaw (hlaw : RangeDescentLawSixThree)
+    (count : ℕ) : IsSixThreeActiveCountExcluded count :=
+  fun crux _ => not_gtzWeighted_six_three_of_sixThreeCrux crux
+    (gtzWeighted_six_three_of_rangeDescentLaw hlaw)
+
+/-- **THE COUNT-SEVEN RUNG**, one of the two counts the honest calibration data occupy. -/
+theorem isSixThreeActiveCountExcluded_seven_of_rangeDescentLaw
+    (hlaw : RangeDescentLawSixThree) : IsSixThreeActiveCountExcluded 7 :=
+  isSixThreeActiveCountExcluded_of_rangeDescentLaw hlaw 7
+
+/-- **THE COUNT-EIGHT RUNG**, the other count the honest calibration data occupy. -/
+theorem isSixThreeActiveCountExcluded_eight_of_rangeDescentLaw
+    (hlaw : RangeDescentLawSixThree) : IsSixThreeActiveCountExcluded 8 :=
+  isSixThreeActiveCountExcluded_of_rangeDescentLaw hlaw 8
 
 end Gtz
