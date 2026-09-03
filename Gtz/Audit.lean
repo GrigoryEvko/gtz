@@ -46573,3 +46573,14 @@ and the primitive tie package. -/
 #print axioms Gtz.isSixThreeActiveCountExcluded_of_rangeDescentLaw
 #print axioms Gtz.isSixThreeActiveCountExcluded_seven_of_rangeDescentLaw
 #print axioms Gtz.isSixThreeActiveCountExcluded_eight_of_rangeDescentLaw
+-- The spectral gap rung of the averaged law: the two Rayleigh bounds on a symmetric form
+-- conjugated by a rectangular matrix, the split of the average into a curvature part and a
+-- concavity part, and the law that a gap value between the two parts gives the average law,
+-- the count-six rung with no covering, and the range law under the covering
+#print axioms Gtz.trace_transpose_mul_mul_le
+#print axioms Gtz.le_trace_mul_mul_transpose
+#print axioms Gtz.sum_multiplier_mul_straightSecondCoefficient_eq
+#print axioms Gtz.averageDescentLawSixThree_of_spectralGapDescentLaw
+#print axioms Gtz.isSixThreeActiveCountExcluded_six_of_spectralGapDescentLaw
+#print axioms Gtz.rangeDescentLawSixThree_of_assemblyUnique_of_spectralGapDescentLaw
+#print axioms Gtz.spectralGapDescentLawSixThree_of_gtzWeighted

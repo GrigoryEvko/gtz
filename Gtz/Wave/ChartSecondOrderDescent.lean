@@ -48,6 +48,10 @@ below the value, and the moved point beats the crux.
 * `StraightSecondOrderDescentLawSixThree`,
   `gtzWeighted_six_three_of_straightSecondOrderDescentLaw`: the corollary with no
   second-order correction, which is the form the measured law takes.
+* `trace_transpose_mul_mul_le`, `le_trace_mul_mul_transpose`, `averageCurvature`,
+  `averageConcavity`, `SpectralGapDescentLawSixThree`,
+  `averageDescentLawSixThree_of_spectralGapDescentLaw`: **THE SPECTRAL GAP RUNG**, the
+  sufficient condition that the measurement supports at every crux level.
 * `sum_coeff_mul_chartFlatFunctional_eq`, `commute_of_annihilates`,
   `constant_diagonal_of_annihilates`, `exists_correction_of_assemblyUniqueUpToScale`,
   `isSixThreeActiveCountExcluded_seven_of_rangeDescentLaw`: **THE UNIQUENESS FORM** of the
@@ -144,6 +148,17 @@ the covering, and `isSixThreeActiveCountExcluded_seven_of_rangeDescentLaw` with 
 count-eight sibling names the two counts the honest calibration data occupy.  The count-six
 rung needs neither, because at six blocks the weight half of the functional covers a
 six-dimensional target on its own.
+
+## The spectral gap rung
+
+The averaged coefficient splits as `Q(d) = C(d) - N(d)`, a curvature part with no test
+vector and a concavity part with no chart direction.  A numeric fork measured a ladder of
+sufficient conditions for a negative average, and one rung survives at every datum with a
+crux level: `lambda_N > lambda_max(Kb) - lambda_min(R)`.  The measurement gives 19 of 19 at
+the honest window data and 55 of 58 at the large families, with the three failures at
+levels outside the crux window.  `SpectralGapDescentLawSixThree` carries the rung, and
+`averageDescentLawSixThree_of_spectralGapDescentLaw` feeds the average law, hence the
+count-six rung with no covering and the range law under the covering.
 
 ## Two measured facts about the crude law
 
@@ -3069,5 +3084,199 @@ theorem isSixThreeActiveCountExcluded_seven_of_rangeDescentLaw
 theorem isSixThreeActiveCountExcluded_eight_of_rangeDescentLaw
     (hlaw : RangeDescentLawSixThree) : IsSixThreeActiveCountExcluded 8 :=
   isSixThreeActiveCountExcluded_of_rangeDescentLaw hlaw 8
+
+/-! ## THE SPECTRAL GAP RUNG
+
+The averaged coefficient splits into a curvature part and a concavity part,
+`Q(d) = C(d) - N(d)`.  The curvature part carries no test vector, and the concavity part
+carries no chart direction.  A numeric fork measured a ladder of sufficient conditions for
+a negative average, and one rung survives at every datum with a crux level:
+
+    `lambda_N > lambda_max(Kb) - lambda_min(R)`,
+
+with `Xi` the multiplier assembly, `R = V0^T Xi V0`, `Kb = K0^T Xi K0`, and `lambda_N` the
+largest eigenvalue of the concavity form on the critical subspace.  The measurement gives
+19 of 19 at the honest window data and 55 of 58 at the large families.  The three failures
+sit at levels OUTSIDE the crux window `v > -37/1000`, so at a crux level the rung holds
+everywhere measured.
+
+The reason is elementary and needs no eigenvalue decomposition of the curvature.  In the
+chart factorization the curvature part reads `C(X) = tr(X^T Kb X) - tr(X R X^T)`, and the
+two Rayleigh bounds `trace_transpose_mul_mul_le` and `le_trace_mul_mul_transpose` cap it by
+`(lambda_max(Kb) - lambda_min(R))` times the squared length of the direction.  The weight
+part carries no curvature and only adds to that length.  At the unit top eigenvector of the
+concavity the average is then at most `(lambda_max(Kb) - lambda_min(R)) - lambda_N < 0`.
+
+NOT here: the identification of the curvature part with `tr(X^T Kb X) - tr(X R X^T)`.  That
+step needs the chart factorization `P = V0 V0^T`, which this module does not carry.  The
+two Rayleigh bounds are landed as standalone tools, and the cap enters
+`SpectralGapDescentLawSixThree` as a hypothesis on the averaged curvature.
+
+One structural note from the same fork.  The top eigenvector of the concavity is a LENGTH
+AND WEIGHT change.  Where the diagonal family is a proper subspace of the critical subspace
+it contains that eigenvector with cosine one, at every such datum.  This is the mechanism
+that fork R2 proved exactly in rank two, where length changes along a stress give the
+descent. -/
+
+/-- **THE COLUMN RAYLEIGH BOUND.**  A Rayleigh cap on a symmetric form caps the trace of
+its conjugate by a rectangular matrix, with the squared Frobenius length as the factor. -/
+theorem trace_transpose_mul_mul_le {rows cols : ℕ}
+    (form : Matrix (Fin rows) (Fin rows) ℝ) (block : Matrix (Fin rows) (Fin cols) ℝ)
+    {cap : ℝ} (hcap : ∀ probe : Fin rows → ℝ, probe ⬝ᵥ (form *ᵥ probe) ≤ cap * (probe ⬝ᵥ probe)) :
+    Matrix.trace (blockᵀ * form * block)
+      ≤ cap * ∑ rowIndex : Fin rows, ∑ colIndex : Fin cols, block rowIndex colIndex ^ 2 := by
+  have hcolumn : ∀ colIndex : Fin cols,
+      (blockᵀ * form * block) colIndex colIndex
+        = (fun rowIndex => block rowIndex colIndex)
+          ⬝ᵥ (form *ᵥ fun rowIndex => block rowIndex colIndex) := by
+    intro colIndex
+    simp only [Matrix.mul_apply, Matrix.transpose_apply, dotProduct, Matrix.mulVec,
+      Finset.sum_mul]
+    rw [Finset.sum_comm]
+    refine Finset.sum_congr rfl fun firstIndex _ => ?_
+    rw [Finset.mul_sum]
+    exact Finset.sum_congr rfl fun secondIndex _ => by ring
+  have hlength : ∀ colIndex : Fin cols,
+      (fun rowIndex => block rowIndex colIndex) ⬝ᵥ (fun rowIndex => block rowIndex colIndex)
+        = ∑ rowIndex : Fin rows, block rowIndex colIndex ^ 2 := by
+    intro colIndex
+    rw [dotProduct]
+    exact Finset.sum_congr rfl fun rowIndex _ => (pow_two (block rowIndex colIndex)).symm
+  have hstep : Matrix.trace (blockᵀ * form * block)
+      ≤ ∑ colIndex : Fin cols, cap * ∑ rowIndex : Fin rows, block rowIndex colIndex ^ 2 := by
+    rw [Matrix.trace]
+    refine Finset.sum_le_sum fun colIndex _ => ?_
+    rw [Matrix.diag_apply, hcolumn colIndex, ← hlength colIndex]
+    exact hcap _
+  refine le_trans hstep ?_
+  rw [← Finset.mul_sum, Finset.sum_comm]
+
+/-- **THE ROW RAYLEIGH BOUND.**  A Rayleigh floor on a symmetric form floors the trace of
+its conjugate by a rectangular matrix, with the squared Frobenius length as the factor. -/
+theorem le_trace_mul_mul_transpose {rows cols : ℕ}
+    (form : Matrix (Fin cols) (Fin cols) ℝ) (block : Matrix (Fin rows) (Fin cols) ℝ)
+    {floorValue : ℝ}
+    (hfloor : ∀ probe : Fin cols → ℝ,
+      floorValue * (probe ⬝ᵥ probe) ≤ probe ⬝ᵥ (form *ᵥ probe)) :
+    floorValue * ∑ rowIndex : Fin rows, ∑ colIndex : Fin cols, block rowIndex colIndex ^ 2
+      ≤ Matrix.trace (block * form * blockᵀ) := by
+  have hrow : ∀ rowIndex : Fin rows,
+      (block * form * blockᵀ) rowIndex rowIndex
+        = (fun colIndex => block rowIndex colIndex)
+          ⬝ᵥ (form *ᵥ fun colIndex => block rowIndex colIndex) := by
+    intro rowIndex
+    simp only [Matrix.mul_apply, Matrix.transpose_apply, dotProduct, Matrix.mulVec,
+      Finset.sum_mul]
+    rw [Finset.sum_comm]
+    refine Finset.sum_congr rfl fun firstIndex _ => ?_
+    rw [Finset.mul_sum]
+    exact Finset.sum_congr rfl fun secondIndex _ => by ring
+  have hlength : ∀ rowIndex : Fin rows,
+      (fun colIndex => block rowIndex colIndex) ⬝ᵥ (fun colIndex => block rowIndex colIndex)
+        = ∑ colIndex : Fin cols, block rowIndex colIndex ^ 2 := by
+    intro rowIndex
+    rw [dotProduct]
+    exact Finset.sum_congr rfl fun colIndex _ => (pow_two (block rowIndex colIndex)).symm
+  have hstep : ∑ rowIndex : Fin rows,
+      floorValue * ∑ colIndex : Fin cols, block rowIndex colIndex ^ 2
+        ≤ Matrix.trace (block * form * blockᵀ) := by
+    rw [Matrix.trace]
+    refine Finset.sum_le_sum fun rowIndex _ => ?_
+    rw [Matrix.diag_apply, hrow rowIndex, ← hlength rowIndex]
+    exact hfloor _
+  refine le_trans ?_ hstep
+  rw [← Finset.mul_sum]
+
+/-- **THE CURVATURE PART** of the averaged coefficient: the multiplier average of the
+straight curvature forms.  It carries no test vector. -/
+noncomputable def averageCurvature (point : ChartPoint 6 3) (family : Finset (Finset (Fin 6)))
+    (multiplier : Finset (Fin 6) → ℝ) (tightDir : Finset (Fin 6) → (Fin 6 → ℝ))
+    (skew : Matrix (Fin 6) (Fin 6) ℝ) : ℝ :=
+  ∑ triple ∈ family, multiplier triple
+    * (tightDir triple ⬝ᵥ (chartStraightCurvatureMatrix point.chart skew *ᵥ tightDir triple))
+
+/-- **THE CONCAVITY PART** of the averaged coefficient: the negated multiplier average of
+the test-vector terms.  At the test vector that solves the normal equation of each block it
+is the measured concavity `sum_T mu_T |u_T|^2` in the pseudo-inverse metric. -/
+noncomputable def averageConcavity (point : ChartPoint 6 3) (family : Finset (Finset (Fin 6)))
+    (multiplier : Finset (Fin 6) → ℝ) (tightDir testVec : Finset (Fin 6) → (Fin 6 → ℝ))
+    (skew : Matrix (Fin 6) (Fin 6) ℝ) (weightDir : Fin 6 → ℝ) : ℝ :=
+  -∑ triple ∈ family, multiplier triple
+    * (testVec triple
+        ⬝ᵥ (chartShiftedGap point.chart point.weight (chartObjective point) *ᵥ testVec triple)
+      + testVec triple ⬝ᵥ (chartSlopeMatrix point.chart skew weightDir *ᵥ tightDir triple)
+      + tightDir triple ⬝ᵥ (chartSlopeMatrix point.chart skew weightDir *ᵥ testVec triple))
+
+/-- **THE AVERAGE IS THE CURVATURE MINUS THE CONCAVITY.** -/
+theorem sum_multiplier_mul_straightSecondCoefficient_eq (point : ChartPoint 6 3)
+    (family : Finset (Finset (Fin 6))) (multiplier : Finset (Fin 6) → ℝ)
+    (tightDir testVec : Finset (Fin 6) → (Fin 6 → ℝ))
+    (skew : Matrix (Fin 6) (Fin 6) ℝ) (weightDir : Fin 6 → ℝ) :
+    ∑ triple ∈ family, multiplier triple
+        * straightSecondCoefficient point skew weightDir (tightDir triple) (testVec triple)
+      = averageCurvature point family multiplier tightDir skew
+        - averageConcavity point family multiplier tightDir testVec skew weightDir := by
+  rw [averageCurvature, averageConcavity, sub_neg_eq_add, ← Finset.sum_add_distrib]
+  refine Finset.sum_congr rfl fun triple _ => ?_
+  rw [straightSecondCoefficient, rayleighCoefficientTwo]
+  ring
+
+/-- **THE SPECTRAL GAP LAW.**  At every crux and every tight selection with a constant
+assembly diagonal there is a critical direction, and a gap value that caps the averaged
+curvature and stays below the averaged concavity. -/
+def SpectralGapDescentLawSixThree : Prop :=
+  ∀ (crux : SixThreeCrux) (tightDir : Finset (Fin 6) → (Fin 6 → ℝ))
+    (multiplier : Finset (Fin 6) → ℝ),
+    (∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+      IsChartTightDirection (chartPointOfDesign crux.design).chart
+        (chartPointOfDesign crux.design).weight
+        (chartObjective (chartPointOfDesign crux.design)) triple (tightDir triple)) →
+    (∀ atomIndex : Fin 6,
+      ∑ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+        multiplier triple * tightDir triple atomIndex ^ 2 = (6 : ℝ)⁻¹) →
+    ∃ (skew : Matrix (Fin 6) (Fin 6) ℝ) (weightDir : Fin 6 → ℝ)
+      (testVec : Finset (Fin 6) → (Fin 6 → ℝ)) (gapValue : ℝ),
+      skewᵀ = -skew
+        ∧ (∑ atomIndex : Fin 6, weightDir atomIndex = 0)
+        ∧ (∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+            ∀ atomIndex : Fin 6, atomIndex ∉ triple → testVec triple atomIndex = 0)
+        ∧ (∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+            chartFlatFunctional (chartPointOfDesign crux.design).chart skew weightDir
+              (tightDir triple) = 0)
+        ∧ averageCurvature (chartPointOfDesign crux.design)
+            (chartArgmaxFamily (chartPointOfDesign crux.design)) multiplier tightDir skew
+          ≤ gapValue
+        ∧ gapValue < averageConcavity (chartPointOfDesign crux.design)
+            (chartArgmaxFamily (chartPointOfDesign crux.design)) multiplier tightDir testVec
+            skew weightDir
+
+/-- **THE SPECTRAL GAP LAW GIVES THE AVERAGE LAW.**  The gap value sits between the two
+parts, so the average is strictly negative. -/
+theorem averageDescentLawSixThree_of_spectralGapDescentLaw
+    (hlaw : SpectralGapDescentLawSixThree) : AverageDescentLawSixThree := by
+  intro crux tightDir multiplier htight hassembly
+  obtain ⟨skew, weightDir, testVec, gapValue, hskew, hdirSum, hsupport, hflat, hcap, hgap⟩ :=
+    hlaw crux tightDir multiplier htight hassembly
+  refine ⟨skew, weightDir, testVec, hskew, hdirSum, hsupport, hflat, ?_⟩
+  rw [sum_multiplier_mul_straightSecondCoefficient_eq]
+  linarith
+
+/-- **THE COUNT-SIX RUNG FROM THE SPECTRAL GAP LAW**, with no covering hypothesis. -/
+theorem isSixThreeActiveCountExcluded_six_of_spectralGapDescentLaw
+    (hlaw : SpectralGapDescentLawSixThree) : IsSixThreeActiveCountExcluded 6 :=
+  isSixThreeActiveCountExcluded_six_of_averageDescentLaw
+    (averageDescentLawSixThree_of_spectralGapDescentLaw hlaw)
+
+/-- **THE RANGE LAW FROM THE SPECTRAL GAP LAW UNDER UNIQUENESS.** -/
+theorem rangeDescentLawSixThree_of_assemblyUnique_of_spectralGapDescentLaw
+    (huniq : AssemblyUniqueLawSixThree) (hlaw : SpectralGapDescentLawSixThree) :
+    RangeDescentLawSixThree :=
+  rangeDescentLawSixThree_of_assemblyUnique_of_averageDescentLaw huniq
+    (averageDescentLawSixThree_of_spectralGapDescentLaw hlaw)
+
+/-- The target gives the spectral gap law, because the target leaves no crux. -/
+theorem spectralGapDescentLawSixThree_of_gtzWeighted (hgtz : GtzWeighted 6 3) :
+    SpectralGapDescentLawSixThree :=
+  fun crux => (not_gtzWeighted_six_three_of_sixThreeCrux crux hgtz).elim
 
 end Gtz
