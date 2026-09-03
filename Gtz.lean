@@ -8291,3 +8291,12 @@ import Gtz.Wave.SymmetricCollapseGlobal
 -- argmax blocks, and under active full support no flat direction exists and the argmax
 -- family has at least six members.
 import Gtz.Wave.FlatWeightExclusion
+-- The second-order descent reduction at a (6,3) crux: the composed Cayley curve, the
+-- second-order expansion with an explicit error constant, the descent lemma, the
+-- certificate with a free test vector, and the crude certificate with no pseudo-inverse
+-- and no eigenvalue.
+import Gtz.Wave.ChartSecondOrderDescent
+-- The flat-weight exclusion with no support hypothesis: a chain of perturbed cruxes, a
+-- repeat by pigeonhole, and the two-step kernel lemma. No crux has a nonzero flat weight
+-- direction, the active count is at least six, and the count-five rung closes.
+import Gtz.Wave.FlatWeightExclusionGeneral

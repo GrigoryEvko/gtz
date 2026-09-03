@@ -1978,6 +1978,8 @@ import Gtz.Wave.LevelConicPencil
 import Gtz.Wave.IcosahedralFakeCrux
 import Gtz.Wave.SymmetricCollapseGlobal
 import Gtz.Wave.FlatWeightExclusion
+import Gtz.Wave.FlatWeightExclusionGeneral
+import Gtz.Wave.ChartSecondOrderDescent
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -46430,3 +46432,94 @@ and the primitive tie package. -/
 #print axioms Gtz.SixThreeCrux.flatWeightDirection_eq_zero_of_activeFullSupport
 #print axioms Gtz.SixThreeCrux.eigenSquareRow_injective_of_activeFullSupport
 #print axioms Gtz.SixThreeCrux.six_le_card_chartArgmaxFamily_of_activeFullSupport
+-- The second-order descent reduction at a (6,3) crux: the second-order expansion of the
+-- composed Cayley curve with its error constant, the Rayleigh coefficients, the descent
+-- lemma, the certificate and its law, the corollary with no correction, the normal test
+-- vector, the level cap, and the crude certificate with no pseudo-inverse
+#print axioms Gtz.chartCurvatureMatrix_zero_correction
+#print axioms Gtz.rayleighPolynomial_expand
+#print axioms Gtz.abs_rayleighPolynomial_tail_le
+#print axioms Gtz.rayleigh_sub_model_eq
+#print axioms Gtz.abs_chartCayleyProjection_form_sub_le_general
+#print axioms Gtz.chartCayleyProjection_sub_mulVec_dotProduct_self_le
+#print axioms Gtz.abs_commutator_form_sub_le
+#print axioms Gtz.abs_chartCayleyProjection_form_sub_secondOrder_le
+#print axioms Gtz.chartSecondOrderCap_nonneg
+#print axioms Gtz.dotProduct_chartCurvatureCore_mulVec
+#print axioms Gtz.abs_chartSecondOrderCurve_form_sub_le
+#print axioms Gtz.abs_commutator_form_le_of_unit
+#print axioms Gtz.abs_chartCurvatureCore_form_le_of_unit
+#print axioms Gtz.abs_sum_direction_mul_sq_le_of_unit
+#print axioms Gtz.chartInactiveCap_nonneg
+#print axioms Gtz.abs_chartSecondOrder_gap_form_sub_le_of_unit
+#print axioms Gtz.chartActiveTailCap_nonneg
+#print axioms Gtz.add_smul_dotProduct_self_le
+#print axioms Gtz.rayleigh_le_of_coefficients
+#print axioms Gtz.transpose_chartShiftedGap
+#print axioms Gtz.transpose_chartSlopeMatrix
+#print axioms Gtz.rayleighCoefficientZero_eq_zero_of_isChartTightDirection
+#print axioms Gtz.dotProduct_chartShiftedGap_mulVec_eq_zero_of_support
+#print axioms Gtz.rayleighCoefficientOne_eq_of_isChartTightDirection
+#print axioms Gtz.mul_lt_of_le_div_add_one
+#print axioms Gtz.rayleigh_neg_of_step_le
+#print axioms Gtz.exists_chartSecondOrderCurve_descent
+#print axioms Gtz.SixThreeCrux.false_of_secondOrderDescentCertificate
+#print axioms Gtz.gtzWeighted_six_three_of_secondOrderDescentLaw
+#print axioms Gtz.secondOrderDescentLawSixThree_of_gtzWeighted
+#print axioms Gtz.gtzWeighted_six_three_iff_secondOrderDescentLaw
+#print axioms Gtz.secondOrderDescentLawSixThree_of_straight
+#print axioms Gtz.gtzWeighted_six_three_of_straightSecondOrderDescentLaw
+#print axioms Gtz.rayleighCoefficientTwo_eq_add_of_normal
+#print axioms Gtz.rayleighCoefficientTwo_normal_le
+#print axioms Gtz.rayleighCoefficientTwo_normal_eq
+#print axioms Gtz.SixThreeCrux.nonneg_chartShiftedGap_form_of_mem_chartArgmaxFamily
+#print axioms Gtz.isChartTangent_commutator
+#print axioms Gtz.dotProduct_chartSlopeMatrix_mulVec_eq_chartTangentSlope
+#print axioms Gtz.dotProduct_chartStraightCurvatureMatrix_mulVec
+#print axioms Gtz.chartBlockRestriction_eq_zero_of_not_mem
+#print axioms Gtz.dotProduct_chartBlockRestriction_eq_sum
+#print axioms Gtz.dotProduct_chartBlockRestriction_self
+#print axioms Gtz.dotProduct_chartShiftedGap_mulVec_le_smul
+#print axioms Gtz.rayleighCoefficientTwo_le_of_chartBlockRestriction
+#print axioms Gtz.SixThreeCrux.dotProduct_chartShiftedGap_mulVec_le_self
+#print axioms Gtz.SecondOrderDescentCertificate.ofCrude
+#print axioms Gtz.SixThreeCrux.false_of_crudeDescentCertificate
+#print axioms Gtz.gtzWeighted_six_three_of_crudeDescentLaw
+#print axioms Gtz.crudeDescentLawSixThree_of_gtzWeighted
+#print axioms Gtz.gtzWeighted_six_three_iff_crudeDescentLaw
+-- The flat-weight exclusion with no support hypothesis: the level block and its
+-- definiteness reading of the argmax family, the two-step kernel lemma, the perturbed
+-- argmax family and its growth as the step shrinks, the pigeonhole on a monotone family,
+-- the exclusion of every nonzero flat weight direction, the unconditional six-block floor,
+-- the count-five rung with the fifteen-rung spine, and the upper bound on a level block
+#print axioms Gtz.chartLevelBlock
+#print axioms Gtz.chartLevelBlock_transpose
+#print axioms Gtz.posSemidef_chartLevelBlock_iff_mem_chartArgmaxFamily
+#print axioms Gtz.chartPointGap_perturbedWeightChartPoint
+#print axioms Gtz.chartLevelBlock_perturbedWeightChartPoint
+#print axioms Gtz.posSemidef_add_of_posSemidef
+#print axioms Gtz.posSemidef_smul_of_posSemidef
+#print axioms Gtz.posSemidef_sub_smul_of_le_of_posSemidef_sub_smul
+#print axioms Gtz.mulVec_eq_zero_of_posSemidef_of_posSemidef_sub_smul
+#print axioms Gtz.perturbedArgmaxFamily
+#print axioms Gtz.perturbedArgmaxFamily_of_nonneg
+#print axioms Gtz.IsAdmissibleWeightStep
+#print axioms Gtz.exists_pos_stepBound_isAdmissibleWeightStep
+#print axioms Gtz.nonneg_of_isAdmissibleWeightStep
+#print axioms Gtz.SixThreeCrux.chartObjective_perturbedArgmax_eq
+#print axioms Gtz.SixThreeCrux.perturbedArgmaxFamily_subset_of_le
+#print axioms Gtz.SixThreeCrux.five_le_card_perturbedArgmaxFamily
+#print axioms Gtz.SixThreeCrux.card_perturbedArgmaxFamily_le_twenty
+#print axioms Gtz.card_add_le_card_of_forall_ne
+#print axioms Gtz.exists_eq_succ_of_monotone_of_card_le
+#print axioms Gtz.SixThreeCrux.flatWeightDirection_eq_zero
+#print axioms Gtz.SixThreeCrux.six_le_card_chartArgmaxFamily
+#print axioms Gtz.SixThreeCrux.eigenSquareRow_annihilator_eq_zero
+#print axioms Gtz.SixThreeCrux.card_chartArgmaxFamily_mem_sixWindow
+#print axioms Gtz.isSixThreeActiveCountExcluded_five
+#print axioms Gtz.isSixThreeActiveCountExcluded_of_lt_six
+#print axioms Gtz.false_of_sixThreeCrux_of_forall_isSixThreeActiveCountExcluded_six_to_twenty
+#print axioms Gtz.gtzWeighted_six_three_of_forall_isSixThreeActiveCountExcluded_six_to_twenty
+#print axioms Gtz.forall_isSixThreeActiveCountExcluded_six_to_twenty_iff_gtzWeighted_six_three
+#print axioms Gtz.posSemidef_one_sub_chart_submatrix
+#print axioms Gtz.SixThreeCrux.levelBlock_le_smul_one
