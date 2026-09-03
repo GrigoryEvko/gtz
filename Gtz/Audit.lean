@@ -1977,6 +1977,7 @@ import Gtz.Wave.StrictAllHeavyTie
 import Gtz.Wave.LevelConicPencil
 import Gtz.Wave.IcosahedralFakeCrux
 import Gtz.Wave.SymmetricCollapseGlobal
+import Gtz.Wave.FlatWeightExclusion
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -46389,3 +46390,43 @@ and the primitive tie package. -/
 #print axioms Gtz.SymmetricCollapseData.orbitStrict_of_short_heavy_q
 #print axioms Gtz.SymmetricCollapseData.not_isTie_of_short_coordinate
 #print axioms Gtz.symmetricCollapseShortSpikeLeaves_holds
+-- The flat-weight exclusion at a crux: the crux constructor from an interior chart
+-- minimiser, the objective along a weight direction with nonnegative slopes, the
+-- perturbed crux along a flat direction, the annihilated argmax family with its two
+-- inclusions, five annihilated blocks from the kernel floor, and under active full
+-- support no flat direction and six or more active blocks
+#print axioms Gtz.zero_le_chartObjective_of_dominates
+#print axioms Gtz.not_dominates_of_chartObjective_neg
+#print axioms Gtz.SixThreeCrux.ofChartMinimiser
+#print axioms Gtz.SixThreeCrux.design_ofChartMinimiser
+#print axioms Gtz.exists_sixThreeCrux_of_chartPoint
+#print axioms Gtz.chartObjective_le_of_forall_chartBlockValue_le
+#print axioms Gtz.dotProduct_sub_smul_mulVec_tightVec
+#print axioms Gtz.lambdaMinMat_sub_smul_le_of_slope_nonneg
+#print axioms Gtz.chartObjective_perturbedWeight_le_of_slope_nonneg
+#print axioms Gtz.chartObjective_perturbedWeight_le_of_flat
+#print axioms Gtz.exists_pos_stepBound_forall_lt
+#print axioms Gtz.exists_pos_stepBound_chartObjective_perturbedWeight_le
+#print axioms Gtz.SixThreeCrux.chartObjective_perturbedWeight_eq_of_flat
+#print axioms Gtz.SixThreeCrux.exists_perturbed_of_flat
+#print axioms Gtz.SixThreeCrux.exists_stepBound_perturbed_of_flatWeightDirection
+#print axioms Gtz.annihilatedArgmaxFamily
+#print axioms Gtz.mem_annihilatedArgmaxFamily_iff
+#print axioms Gtz.annihilatedArgmaxFamily_subset
+#print axioms Gtz.dotProduct_eq_zero_of_mem_annihilatedArgmaxFamily
+#print axioms Gtz.chartArgmaxFamily_perturbedWeight_subset_annihilated
+#print axioms Gtz.dotProduct_mulVec_swap_of_symmetric
+#print axioms Gtz.dotProduct_mulVec_sub_smul_of_mulVec_eq_zero
+#print axioms Gtz.posSemidef_sub_smul_of_annihilated_of_gap
+#print axioms Gtz.dotProduct_submatrix_diagonal_mulVec_le_chartWeightCap
+#print axioms Gtz.chartBlockValue_perturbedWeight_eq_of_annihilated_of_gap
+#print axioms Gtz.chartArgmaxFamily_perturbedWeight_eq_annihilated_of_gap
+#print axioms Gtz.SixThreeCrux.five_le_card_annihilatedArgmaxFamily
+#print axioms Gtz.SixThreeCrux.annihilatedArgmaxFamily_nonempty
+#print axioms Gtz.annihilated_subset_zeroSet_of_fullSupport
+#print axioms Gtz.two_le_card_support_of_ne_zero_of_sum_eq_zero
+#print axioms Gtz.card_zeroSet_le_four
+#print axioms Gtz.card_annihilatedArgmaxFamily_le_four_of_fullSupport
+#print axioms Gtz.SixThreeCrux.flatWeightDirection_eq_zero_of_activeFullSupport
+#print axioms Gtz.SixThreeCrux.eigenSquareRow_injective_of_activeFullSupport
+#print axioms Gtz.SixThreeCrux.six_le_card_chartArgmaxFamily_of_activeFullSupport

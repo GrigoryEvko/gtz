@@ -8287,3 +8287,7 @@ import Gtz.Wave.IcosahedralFakeCrux
 -- The far region of the Klein-symmetric family: two leaves of the light kill hold at
 -- every weight under a short spike, and the six symmetric images exclude a tie.
 import Gtz.Wave.SymmetricCollapseGlobal
+-- The flat-weight exclusion at a crux: a flat weight direction annihilates at least five
+-- argmax blocks, and under active full support no flat direction exists and the argmax
+-- family has at least six members.
+import Gtz.Wave.FlatWeightExclusion
