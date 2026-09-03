@@ -46607,7 +46607,7 @@ and the primitive tie package. -/
 #print axioms Gtz.nonneg_dotProduct_chartAssemblyMatrix_mulVec
 #print axioms Gtz.dotProduct_frameBlock_mulVec
 #print axioms Gtz.assembly_le_diagonal_mass
-#print axioms Gtz.spectralGapDescentLaw_of_assemblyHalf_of_concavityHalf
+#print axioms Gtz.spectralGapDescentLaw_of_concavityHalf
 #print axioms Gtz.one_sub_atomMatrix_mulVec_of_orthogonal
 #print axioms Gtz.mulVec_levelPseudoInverse_mulVec
 #print axioms Gtz.dotProduct_levelPseudoInverse_mulVec
@@ -46628,3 +46628,10 @@ and the primitive tie package. -/
 #print axioms Gtz.mulVec_levelPseudoInverse_mulVec_of_kernel
 #print axioms Gtz.dotProduct_chartBlock_add_complementBlock_eq_inv_six
 #print axioms Gtz.SixThreeCrux.exists_frames_chartBlock_add_complementBlock_eq_inv_six
+
+-- Fork LR, HALF ONE IS PROVED: Cauchy-Schwarz against the all-ones vector on each triple
+-- gives the assembly below three times its own diagonal, the pinned diagonal one sixth gives
+-- one half, and a compression to an orthonormal frame keeps it
+#print axioms Gtz.assembly_le_three_smul_diagonal
+#print axioms Gtz.assembly_le_half_smul_one
+#print axioms Gtz.frameBlock_assembly_le_half

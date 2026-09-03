@@ -55,9 +55,11 @@ below the value, and the moved point beats the crux.
   TRACES** of the two blocks of the assembly, `1/6 + v` and `5/6 - v`.
 * `assembly_le_diagonal_mass`: **THE LOEWNER BOUND** `Xi <= diag(m)` by Cauchy-Schwarz on
   each triple.
-* `AssemblyTopEigenvalueHalf`, `ConcavityTopEigenvalueHalf`,
-  `spectralGapDescentLaw_of_assemblyHalf_of_concavityHalf`: **THE SPLIT AT ONE HALF**, each
-  half about ONE object.
+* `assembly_le_three_smul_diagonal`, `assembly_le_half_smul_one`,
+  `frameBlock_assembly_le_half`: **THE ASSEMBLY HALF, PROVED**.  The complement block of
+  the assembly has top eigenvalue at most one half.
+* `ConcavityTopEigenvalueHalf`, `spectralGapDescentLaw_of_concavityHalf`: **THE ONE OPEN
+  STATEMENT** of the chain at active count six.
 * `levelPseudoInverse`, `mulVec_levelPseudoInverse_mulVec`,
   `dotProduct_levelPseudoInverse_mulVec`: **THE CONCAVITY IN CLOSED FORM**, with no
   pseudo-inverse and no eigenvalue in the reading.
@@ -200,10 +202,10 @@ commutation of the assembly with the chart is a field of the kernel datum, so
 `SixThreeCrux.exists_frames_chartBlock_add_complementBlock_eq_inv_six` makes the per-atom
 split `k_c^T Kb k_c + v_c^T R v_c = 1/6` unconditional at a crux.
 
-The only open statements in the whole chain are the two halves at one half.  The assembly
-half `lambda_max(K0^T Xi K0) <= 1/2` holds at 77 of 77 data with slack at least `0.0488`.
-The concavity half `lambda_max(N on S) > 1/2` holds at 23 of 23 data inside the crux window
-with margin at least `0.1088`.  Every other step from a crux to `GtzWeighted 6 3` is a
+At active count six the ONLY open statement in the whole chain is the concavity half
+`lambda_max(N on S) > 1/2`.  It holds at 23 of 23 data inside the crux window with margin at
+least `0.1088`, and at 74 of 77 data overall.  The assembly half is a theorem, by
+`frameBlock_assembly_le_half`.  Every other step from a crux to `GtzWeighted 6 3` is a
 theorem of this module or a citation of the kernel.
 
 ## Two measured facts about the crude law
@@ -3792,20 +3794,39 @@ theorem assembly_le_diagonal_mass {family : Finset (Finset (Fin 6))}
   refine le_of_eq (Finset.sum_congr rfl fun atomIndex _ => ?_)
   simp only [assemblyAtomMass, Finset.sum_mul]
 
-/-! ## THE SPLIT AT ONE HALF
+/-! ## THE SPLIT AT ONE HALF, AND HALF ONE IS PROVED
 
 The right side of the spectral law is at most the top eigenvalue of the complement block,
-because the chart block of the assembly is positive semidefinite.  So the law splits into
-two halves, and each half mentions ONE object:
+because the chart block of the assembly is positive semidefinite.  The law splits into two
+halves, and each half mentions ONE object:
 
-* the assembly alone: `lambda_max(K0^T Xi K0) <= 1/2`, measured at 77 of 77 data with slack
-  at least `0.0488`;
+* the assembly alone: `lambda_max(K0^T Xi K0) <= 1/2`, and this half is a THEOREM;
 * the concavity alone: `lambda_max(N on S) > 1/2`, measured at 23 of 23 data inside the
-  crux window with margin at least `0.1088`.
+  crux window with margin at least `0.1088`, and at 74 of 77 overall.
 
-The constant one half is TIGHT for the first half.  Two disjoint triples, each with
-multiplier one half and a tight vector with three equal entries, give an assembly with
-diagonal one sixth, trace one, and both eigenvalues exactly one half.
+The proof of the first half is three lines.  Each tight vector is supported on its triple.
+Cauchy-Schwarz against the all-ones vector on three terms then gives
+
+    `(y_T . n)^2 <= 3 * sum_{c in T} y_{T,c}^2 n_c^2`.
+
+An average against the multipliers and one exchange of the two sums give
+
+    `n^T Xi n <= 3 * sum_c n_c^2 Xi[c,c] = |n|^2/2`,
+
+because the diagonal of the assembly is one sixth at a crux.  The Loewner order then reads
+`Xi <= (1/2) 1`, and a compression to an orthonormal frame cannot raise the top eigenvalue.
+Nothing else enters: no level, no active count, no design, and not the unit norm of the
+tight vectors.  `assembly_le_three_smul_diagonal` carries the general form with the constant
+`3 max_c Xi[c,c]`, which is the strongest, and the one half form follows from the pinned
+diagonal alone.  A numeric fork verified the two steps at 256 bits over 600 random
+assemblies, in `scratchpad/fakecrux/logs/qmain_half1.log`.
+
+The constant one half is SHARP.  Two disjoint triples, each with multiplier one half and a
+tight vector with three equal entries, give an assembly with diagonal one sixth, trace one,
+and both eigenvalues exactly one half.  The crux level window does NOT improve it.  A hill
+climb over triple-supported assemblies with a level inside the window reaches `0.4999978`.
+An earlier claim that the window pushes the maximum strictly below one half is REFUTED, and
+the sharp constant is exactly what the chain needs.
 
 The combinatorial rung above the mass bound is REFUTED.  The bound
 `lambda_max(K0^T Xi K0) <= max_c m_c` is a theorem, but the rung
@@ -3814,27 +3835,110 @@ The combinatorial rung above the mass bound is REFUTED.  The bound
 the slack `max_c m_c - lambda_max(Xi)` lies in `[0.1509, 0.8256]`.  The Loewner inequality
 itself stays as a tool. -/
 
-/-- **THE ASSEMBLY HALF.**  At every crux the complement block of the assembly has top
-eigenvalue at most one half. -/
-def AssemblyTopEigenvalueHalf : Prop :=
-  ∀ (crux : SixThreeCrux) (tightDir : Finset (Fin 6) → (Fin 6 → ℝ))
-    (multiplier : Finset (Fin 6) → ℝ),
-    (∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
-      IsChartTightDirection (chartPointOfDesign crux.design).chart
-        (chartPointOfDesign crux.design).weight
-        (chartObjective (chartPointOfDesign crux.design)) triple (tightDir triple)) →
-    (∀ atomIndex : Fin 6,
-      ∑ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
-        multiplier triple * tightDir triple atomIndex ^ 2 = (6 : ℝ)⁻¹) →
-    (∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design), 0 ≤ multiplier triple) →
-    ∀ frameV frameK : Matrix (Fin 6) (Fin 3) ℝ,
-      frameVᵀ * frameV = 1 → frameV * frameVᵀ = (chartPointOfDesign crux.design).chart →
-      frameKᵀ * frameK = 1 → frameVᵀ * frameK = 0 →
-      ∀ probe : Fin 3 → ℝ,
-        probe ⬝ᵥ ((frameKᵀ
-            * chartAssemblyMatrix (chartArgmaxFamily (chartPointOfDesign crux.design))
-              multiplier tightDir * frameK) *ᵥ probe)
-          ≤ 2⁻¹ * (probe ⬝ᵥ probe)
+/-- **THE ASSEMBLY IS BELOW THREE TIMES ITS OWN DIAGONAL.**  Cauchy-Schwarz against the
+all-ones vector on each triple, then one exchange of the two sums.  The tight vectors need
+no unit norm here, and no level and no design enter. -/
+theorem assembly_le_three_smul_diagonal {family : Finset (Finset (Fin 6))}
+    {multiplier : Finset (Fin 6) → ℝ} {tightDir : Finset (Fin 6) → (Fin 6 → ℝ)}
+    (hnonneg : ∀ triple ∈ family, 0 ≤ multiplier triple)
+    (hcard : ∀ triple ∈ family, triple.card ≤ 3)
+    (hsupport : ∀ triple ∈ family, ∀ atomIndex : Fin 6,
+      atomIndex ∉ triple → tightDir triple atomIndex = 0)
+    (probe : Fin 6 → ℝ) :
+    probe ⬝ᵥ (chartAssemblyMatrix family multiplier tightDir *ᵥ probe)
+      ≤ 3 * ∑ atomIndex : Fin 6,
+          chartAssemblyMatrix family multiplier tightDir atomIndex atomIndex
+            * probe atomIndex ^ 2 := by
+  classical
+  have hform := dotProduct_chartAssemblyMatrix_mulVec_eq family multiplier tightDir probe
+  have hblock : ∀ triple ∈ family,
+      multiplier triple * (tightDir triple ⬝ᵥ probe) ^ 2
+        ≤ 3 * ∑ atomIndex : Fin 6,
+            multiplier triple * (tightDir triple atomIndex ^ 2 * probe atomIndex ^ 2) := by
+    intro triple hmem
+    have hrestrict : tightDir triple ⬝ᵥ probe
+        = ∑ atomIndex ∈ triple, 1 * (tightDir triple atomIndex * probe atomIndex) := by
+      rw [dotProduct]
+      refine Eq.trans (Finset.sum_subset (Finset.subset_univ triple)
+        fun atomIndex _ hnot => by rw [hsupport triple hmem atomIndex hnot, zero_mul]).symm ?_
+      exact Finset.sum_congr rfl fun atomIndex _ => (one_mul _).symm
+    have hcauchy := Finset.sum_mul_sq_le_sq_mul_sq triple (fun _ : Fin 6 => (1 : ℝ))
+      (fun atomIndex => tightDir triple atomIndex * probe atomIndex)
+    have hones : ∑ _atomIndex ∈ triple, (1 : ℝ) ^ 2 = (triple.card : ℝ) := by simp
+    rw [hones] at hcauchy
+    have hextend : ∑ atomIndex ∈ triple, (tightDir triple atomIndex * probe atomIndex) ^ 2
+        = ∑ atomIndex : Fin 6, tightDir triple atomIndex ^ 2 * probe atomIndex ^ 2 := by
+      have hsquare : ∑ atomIndex ∈ triple, (tightDir triple atomIndex * probe atomIndex) ^ 2
+          = ∑ atomIndex ∈ triple, tightDir triple atomIndex ^ 2 * probe atomIndex ^ 2 :=
+        Finset.sum_congr rfl fun atomIndex _ => by ring
+      rw [hsquare]
+      exact Finset.sum_subset (Finset.subset_univ triple) fun atomIndex _ hnot => by
+        rw [hsupport triple hmem atomIndex hnot]; ring
+    have hmass : 0 ≤ ∑ atomIndex : Fin 6,
+        tightDir triple atomIndex ^ 2 * probe atomIndex ^ 2 :=
+      Finset.sum_nonneg fun atomIndex _ => mul_nonneg (sq_nonneg _) (sq_nonneg _)
+    have hcardReal : (triple.card : ℝ) ≤ 3 := by exact_mod_cast hcard triple hmem
+    have hsq : (tightDir triple ⬝ᵥ probe) ^ 2
+        ≤ 3 * ∑ atomIndex : Fin 6, tightDir triple atomIndex ^ 2 * probe atomIndex ^ 2 := by
+      rw [hrestrict]
+      refine le_trans hcauchy ?_
+      rw [hextend]
+      exact mul_le_mul_of_nonneg_right hcardReal hmass
+    have hscaled := mul_le_mul_of_nonneg_left hsq (hnonneg triple hmem)
+    refine le_trans hscaled (le_of_eq ?_)
+    rw [← Finset.mul_sum]
+    ring
+  rw [hform]
+  refine le_trans (Finset.sum_le_sum hblock) (le_of_eq ?_)
+  rw [← Finset.mul_sum]
+  congr 1
+  rw [Finset.sum_comm]
+  refine Finset.sum_congr rfl fun atomIndex _ => ?_
+  rw [chartAssemblyMatrix_diagonal_eq, Finset.sum_mul]
+  exact Finset.sum_congr rfl fun triple _ => by ring
+
+/-- **THE ASSEMBLY IS BELOW ONE HALF.**  The pinned diagonal one sixth turns the general
+constant `3 max_c Xi[c,c]` into one half. -/
+theorem assembly_le_half_smul_one {family : Finset (Finset (Fin 6))}
+    {multiplier : Finset (Fin 6) → ℝ} {tightDir : Finset (Fin 6) → (Fin 6 → ℝ)}
+    (hnonneg : ∀ triple ∈ family, 0 ≤ multiplier triple)
+    (hcard : ∀ triple ∈ family, triple.card ≤ 3)
+    (hsupport : ∀ triple ∈ family, ∀ atomIndex : Fin 6,
+      atomIndex ∉ triple → tightDir triple atomIndex = 0)
+    (hassembly : ∀ atomIndex : Fin 6,
+      ∑ triple ∈ family, multiplier triple * tightDir triple atomIndex ^ 2 = (6 : ℝ)⁻¹)
+    (probe : Fin 6 → ℝ) :
+    probe ⬝ᵥ (chartAssemblyMatrix family multiplier tightDir *ᵥ probe)
+      ≤ 2⁻¹ * (probe ⬝ᵥ probe) := by
+  refine le_trans (assembly_le_three_smul_diagonal hnonneg hcard hsupport probe) (le_of_eq ?_)
+  have hdiagonal : ∀ atomIndex : Fin 6,
+      chartAssemblyMatrix family multiplier tightDir atomIndex atomIndex = (6 : ℝ)⁻¹ :=
+    fun atomIndex => by
+      rw [chartAssemblyMatrix_diagonal_eq]; exact hassembly atomIndex
+  rw [dotProduct, Finset.mul_sum, Finset.mul_sum]
+  refine Finset.sum_congr rfl fun atomIndex _ => ?_
+  rw [hdiagonal atomIndex]
+  ring
+
+/-- **THE ASSEMBLY HALF IS A THEOREM.**  A compression to an orthonormal frame cannot raise
+the top eigenvalue, so the complement block is below one half as well. -/
+theorem frameBlock_assembly_le_half {family : Finset (Finset (Fin 6))}
+    {multiplier : Finset (Fin 6) → ℝ} {tightDir : Finset (Fin 6) → (Fin 6 → ℝ)}
+    (hnonneg : ∀ triple ∈ family, 0 ≤ multiplier triple)
+    (hcard : ∀ triple ∈ family, triple.card ≤ 3)
+    (hsupport : ∀ triple ∈ family, ∀ atomIndex : Fin 6,
+      atomIndex ∉ triple → tightDir triple atomIndex = 0)
+    (hassembly : ∀ atomIndex : Fin 6,
+      ∑ triple ∈ family, multiplier triple * tightDir triple atomIndex ^ 2 = (6 : ℝ)⁻¹)
+    {frameK : Matrix (Fin 6) (Fin 3) ℝ} (hunitK : frameKᵀ * frameK = 1)
+    (probe : Fin 3 → ℝ) :
+    probe ⬝ᵥ ((frameKᵀ * chartAssemblyMatrix family multiplier tightDir * frameK) *ᵥ probe)
+      ≤ 2⁻¹ * (probe ⬝ᵥ probe) := by
+  rw [dotProduct_frameBlock_mulVec]
+  refine le_trans (assembly_le_half_smul_one hnonneg hcard hsupport hassembly _) (le_of_eq ?_)
+  have hisometry := dotProduct_frameBlock_mulVec frameK 1 probe
+  rw [Matrix.mul_one, hunitK, Matrix.one_mulVec, Matrix.one_mulVec] at hisometry
+  rw [← hisometry]
 
 /-- **THE CONCAVITY HALF.**  At every crux some critical direction of length at most one in
 the exponential normalization has concavity above one half. -/
@@ -3865,20 +3969,25 @@ def ConcavityTopEigenvalueHalf : Prop :=
               (chartArgmaxFamily (chartPointOfDesign crux.design)) multiplier tightDir testVec
               (frameK * X * frameVᵀ - frameV * Xᵀ * frameKᵀ) weightDir
 
-/-- **THE TWO HALVES GIVE THE SPECTRAL LAW.**  The chart block of the assembly is positive
-semidefinite, so its smallest eigenvalue is a floor at zero, and the gap is at most one
-half. -/
-theorem spectralGapDescentLaw_of_assemblyHalf_of_concavityHalf
-    (hassemblyHalf : AssemblyTopEigenvalueHalf) (hconcavityHalf : ConcavityTopEigenvalueHalf) :
+/-- **THE CONCAVITY HALF GIVES THE SPECTRAL LAW.**  The assembly half is a theorem, and the
+chart block of the assembly is positive semidefinite, so its smallest eigenvalue is a floor
+at zero.  The gap is at most one half. -/
+theorem spectralGapDescentLaw_of_concavityHalf (hconcavityHalf : ConcavityTopEigenvalueHalf) :
     SpectralGapDescentLawSixThree := by
   intro crux tightDir multiplier htight hassembly hnonneg frameV frameK hunitV hchartV hunitK
     hcross
   obtain ⟨X, weightDir, testVec, hdirSum, hsupport, hflat, hlength, hconcavity⟩ :=
     hconcavityHalf crux tightDir multiplier htight hassembly hnonneg frameV frameK hunitV
       hchartV hunitK hcross
+  have hcard : ∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+      triple.card ≤ 3 := fun triple hmem =>
+    le_of_eq ((mem_chartArgmaxFamily_iff (chartPointOfDesign crux.design) triple).mp hmem).1
+  have hsupportTight : ∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+      ∀ atomIndex : Fin 6, atomIndex ∉ triple → tightDir triple atomIndex = 0 :=
+    fun triple hmem => (htight triple hmem).hasSupport
   refine ⟨X, weightDir, testVec, 2⁻¹, 0, hdirSum, hsupport, hflat,
-    hassemblyHalf crux tightDir multiplier htight hassembly hnonneg frameV frameK hunitV hchartV
-      hunitK hcross, fun probe => ?_, ?_⟩
+    fun probe => frameBlock_assembly_le_half hnonneg hcard hsupportTight hassembly hunitK probe,
+    fun probe => ?_, ?_⟩
   · rw [zero_mul, dotProduct_frameBlock_mulVec]
     exact nonneg_dotProduct_chartAssemblyMatrix_mulVec hnonneg _
   · have hnonnegLength : 0 ≤ ∑ rowIndex : Fin 3, ∑ colIndex : Fin 3, X rowIndex colIndex ^ 2 :=
@@ -4092,7 +4201,7 @@ theorem cayleyHamiltonThree (form : Matrix (Fin 3) (Fin 3) ℝ) :
       = form.det • (1 : Matrix (Fin 3) (Fin 3) ℝ) := by
   ext rowIndex colIndex
   fin_cases rowIndex <;> fin_cases colIndex <;>
-    simp [Matrix.mul_apply, Matrix.one_apply, Fin.sum_univ_three, Matrix.trace_fin_three,
+    simp [Matrix.mul_apply, Fin.sum_univ_three, Matrix.trace_fin_three,
       Matrix.det_fin_three, secondInvariantThree] <;> ring
 
 /-- **THE KERNEL RELATION OF A LEVEL BLOCK.**  A symmetric block whose kernel is the line
