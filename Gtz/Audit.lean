@@ -46654,3 +46654,14 @@ and the primitive tie package. -/
 #print axioms Gtz.sum_trace_single_conj
 #print axioms Gtz.chartStraightCurvatureMatrix_zero
 #print axioms Gtz.sum_traceCurvature_eq
+
+-- Fork LR, the weight block: a sum-zero weight direction of zero concavity commutes with the
+-- assembly, a connected assembly graph kills it, and the kernel of the first-order map meets
+-- the weight block in zero when the squared tight vectors span the sum-zero space
+#print axioms Gtz.mul_vecMulVec_eq
+#print axioms Gtz.vecMulVec_mul_eq
+#print axioms Gtz.diagonal_commute_chartAssemblyMatrix
+#print axioms Gtz.weightDir_eq_of_chartAssemblyMatrix_ne_zero
+#print axioms Gtz.weightDir_eq_of_assemblyLinked
+#print axioms Gtz.weightDir_eq_zero_of_assemblyConnected
+#print axioms Gtz.weightDir_eq_zero_of_squares_span

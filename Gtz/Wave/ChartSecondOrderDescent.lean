@@ -70,6 +70,9 @@ below the value, and the moved point beats the crux.
 * `sum_chartVelocityMatrix_atomMatrix_eq`, `sum_weightDirection_atomMatrix_eq`,
   `dotProduct_frameChartBlock_sq_eq`, `sum_traceCurvature_eq`: **THE AMBIENT TRACE IN CLOSED
   FORM**, with no projector and with no pseudo-inverse of the Gram matrix.
+* `diagonal_commute_chartAssemblyMatrix`, `weightDir_eq_zero_of_assemblyConnected`,
+  `weightDir_eq_zero_of_squares_span`: **THE WEIGHT BLOCK IS TRANSVERSE**.  A connected
+  assembly graph kills a weight direction of zero concavity.
 * `exists_chartFrames`, `chartStraightCurvatureMatrix_of_frames`,
   `averageCurvature_eq_trace_form`, `SpectralGapDescentLawSixThree`,
   `averageDescentLawSixThree_of_spectralGapDescentLaw`: **THE FACTORIZED FORM**, where the
@@ -4638,5 +4641,157 @@ theorem sum_traceCurvature_eq {point : ChartPoint 6 3} {value : ℝ}
     trace_complementFrameBlock_assembly_eq hchartK htight hmulSum hassembly hweightSum,
     trace_frameBlock_assembly_eq hchartV htight hmulSum hassembly hweightSum]
   ring
+
+/-! ## THE WEIGHT BLOCK IS TRANSVERSE
+
+The five sum-zero weight directions carry no curvature.  The ambient form there IS the
+concavity.  Two short facts pin that block.
+
+The first fact is the connectivity law.  At a crux, take a sum-zero weight direction with
+zero concavity.  The concavity term of a block vanishes only when the motion lies in the
+kernel of the level block.  Each active block then reads `diagonal(dt) y_T = alpha_T y_T`.
+That relation makes `diagonal(dt)` commute with the assembly.  One entry of the commutator
+reads `dt_r Xi[r,c] = Xi[r,c] dt_c`.
+
+The direction is then constant along every nonzero entry of the assembly.  A connected
+assembly graph forces `dt = 0`, and the concavity is positive definite on the five weight
+directions.  The connectivity holds at 18 of 18 window data and at 57 of 58 large data.  Do
+NOT state a positive floor on the off-diagonal entries of the assembly.  The smallest
+absolute off-diagonal entry reaches exactly zero at some window data.
+
+The second fact is the transversality law.  A sum-zero weight direction in the kernel of the
+first-order map is orthogonal to every squared tight vector.  The squared tight vectors span
+the sum-zero space at the measured data.  A direction orthogonal to its own span is zero.
+The weight block meets the critical subspace in ZERO.  That is the reason the certificate
+does not reduce to a count of positive directions. -/
+
+/-- A matrix applied on the left of an outer product moves onto the left vector. -/
+theorem mul_vecMulVec_eq (form : Matrix (Fin 6) (Fin 6) ℝ) (vecLeft vecRight : Fin 6 → ℝ) :
+    form * Matrix.vecMulVec vecLeft vecRight = Matrix.vecMulVec (form *ᵥ vecLeft) vecRight := by
+  ext rowIndex colIndex
+  simp only [Matrix.mul_apply, Matrix.vecMulVec_apply, Matrix.mulVec, dotProduct, Finset.sum_mul]
+  exact Finset.sum_congr rfl fun _ _ => by ring
+
+/-- A matrix applied on the right of an outer product moves onto the right vector. -/
+theorem vecMulVec_mul_eq (form : Matrix (Fin 6) (Fin 6) ℝ) (vecLeft vecRight : Fin 6 → ℝ) :
+    Matrix.vecMulVec vecLeft vecRight * form
+      = Matrix.vecMulVec vecLeft (formᵀ *ᵥ vecRight) := by
+  ext rowIndex colIndex
+  simp [Matrix.mul_apply, Matrix.vecMulVec_apply, Matrix.mulVec, dotProduct, Matrix.transpose_apply,
+    Finset.mul_sum]
+  exact Finset.sum_congr rfl fun _ _ => by ring
+
+/-- **A WEIGHT DIRECTION WITH ZERO CONCAVITY COMMUTES WITH THE ASSEMBLY.**  The concavity
+term of a block vanishes only when the motion lies in the kernel of the level block.  Each
+active block then reads `diagonal(dt) y_T = alpha_T y_T`, which is the hypothesis here. -/
+theorem diagonal_commute_chartAssemblyMatrix {family : Finset (Finset (Fin 6))}
+    {multiplier : Finset (Fin 6) → ℝ} {tightDir : Finset (Fin 6) → (Fin 6 → ℝ)}
+    {weightDir : Fin 6 → ℝ}
+    (heigen : ∀ triple ∈ family, ∃ scale : ℝ,
+      Matrix.diagonal weightDir *ᵥ tightDir triple = scale • tightDir triple) :
+    Matrix.diagonal weightDir * chartAssemblyMatrix family multiplier tightDir
+      = chartAssemblyMatrix family multiplier tightDir * Matrix.diagonal weightDir := by
+  simp only [chartAssemblyMatrix, Finset.mul_sum, Finset.sum_mul, Matrix.mul_smul,
+    Matrix.smul_mul]
+  refine Finset.sum_congr rfl fun triple hmem => ?_
+  obtain ⟨scale, hscale⟩ := heigen triple hmem
+  rw [atomMatrix, mul_vecMulVec_eq, vecMulVec_mul_eq, Matrix.diagonal_transpose, hscale]
+  congr 1
+  ext rowIndex colIndex
+  simp [Matrix.vecMulVec_apply]
+  ring
+
+/-- **THE COMMUTATOR ENTRY.**  The weight direction takes the same value at the two ends of
+every nonzero entry of the assembly. -/
+theorem weightDir_eq_of_chartAssemblyMatrix_ne_zero {family : Finset (Finset (Fin 6))}
+    {multiplier : Finset (Fin 6) → ℝ} {tightDir : Finset (Fin 6) → (Fin 6 → ℝ)}
+    {weightDir : Fin 6 → ℝ}
+    (hcommute : Matrix.diagonal weightDir * chartAssemblyMatrix family multiplier tightDir
+      = chartAssemblyMatrix family multiplier tightDir * Matrix.diagonal weightDir)
+    {rowIndex colIndex : Fin 6}
+    (hne : chartAssemblyMatrix family multiplier tightDir rowIndex colIndex ≠ 0) :
+    weightDir rowIndex = weightDir colIndex := by
+  have hentry := congrFun (congrFun hcommute rowIndex) colIndex
+  rw [Matrix.mul_apply, Matrix.mul_apply] at hentry
+  simp only [Matrix.diagonal_apply, ite_mul, zero_mul, mul_ite, mul_zero,
+    Finset.sum_ite_eq, Finset.sum_ite_eq', Finset.mem_univ, ite_true] at hentry
+  exact mul_right_cancel₀ hne (by linarith [hentry])
+
+/-- The weight direction is constant along every chain of nonzero assembly entries. -/
+theorem weightDir_eq_of_assemblyLinked {family : Finset (Finset (Fin 6))}
+    {multiplier : Finset (Fin 6) → ℝ} {tightDir : Finset (Fin 6) → (Fin 6 → ℝ)}
+    {weightDir : Fin 6 → ℝ}
+    (hcommute : Matrix.diagonal weightDir * chartAssemblyMatrix family multiplier tightDir
+      = chartAssemblyMatrix family multiplier tightDir * Matrix.diagonal weightDir)
+    {rowIndex colIndex : Fin 6}
+    (hlink : Relation.ReflTransGen
+      (fun first second => chartAssemblyMatrix family multiplier tightDir first second ≠ 0)
+      rowIndex colIndex) :
+    weightDir rowIndex = weightDir colIndex := by
+  induction hlink with
+  | refl => rfl
+  | tail _ hlast ih => exact ih.trans (weightDir_eq_of_chartAssemblyMatrix_ne_zero hcommute hlast)
+
+/-- **A CONNECTED ASSEMBLY GRAPH KILLS THE DIRECTION.**  The weight direction is constant,
+and it sums to zero, so it vanishes.  The concavity is then positive definite on the five
+sum-zero weight directions.  The connectivity holds at 18 of 18 window data and at 57 of 58
+large data.  A positive floor on the off-diagonal entries is FALSE, because the smallest
+absolute off-diagonal entry reaches exactly zero at some window data. -/
+theorem weightDir_eq_zero_of_assemblyConnected {family : Finset (Finset (Fin 6))}
+    {multiplier : Finset (Fin 6) → ℝ} {tightDir : Finset (Fin 6) → (Fin 6 → ℝ)}
+    {weightDir : Fin 6 → ℝ}
+    (hcommute : Matrix.diagonal weightDir * chartAssemblyMatrix family multiplier tightDir
+      = chartAssemblyMatrix family multiplier tightDir * Matrix.diagonal weightDir)
+    (hconnected : ∀ first second : Fin 6, Relation.ReflTransGen
+      (fun left right => chartAssemblyMatrix family multiplier tightDir left right ≠ 0)
+      first second)
+    (hsum : ∑ atomIndex : Fin 6, weightDir atomIndex = 0) :
+    weightDir = 0 := by
+  have hconstant : ∀ atomIndex : Fin 6, weightDir atomIndex = weightDir 0 :=
+    fun atomIndex => weightDir_eq_of_assemblyLinked hcommute (hconnected atomIndex 0)
+  have hsix : (6 : ℝ) * weightDir 0 = 0 := by
+    rw [← hsum, Finset.sum_congr rfl fun atomIndex _ => hconstant atomIndex]
+    simp
+  funext atomIndex
+  rw [hconstant atomIndex, Pi.zero_apply]
+  linarith
+
+/-- **THE WEIGHT BLOCK IS TRANSVERSE TO THE CRITICAL SUBSPACE.**  A sum-zero weight direction
+in the kernel of the first-order map is orthogonal to every squared tight vector.  The
+squared tight vectors span the sum-zero space at the measured data, and a direction
+orthogonal to its own span is zero.  The five positive directions of the ambient form are
+entirely transverse to the critical subspace, which is the reason the certificate does not
+reduce to a count of positive directions. -/
+theorem weightDir_eq_zero_of_squares_span {family : Finset (Finset (Fin 6))}
+    {tightDir : Finset (Fin 6) → (Fin 6 → ℝ)} {weightDir : Fin 6 → ℝ}
+    (hsum : ∑ atomIndex : Fin 6, weightDir atomIndex = 0)
+    (hflat : ∀ triple ∈ family,
+      ∑ atomIndex : Fin 6, weightDir atomIndex * tightDir triple atomIndex ^ 2 = 0)
+    (hspan : ∃ coeff : Finset (Fin 6) → ℝ, weightDir
+      = fun atomIndex => ∑ triple ∈ family,
+          coeff triple * (tightDir triple atomIndex ^ 2 - (6 : ℝ)⁻¹)) :
+    weightDir = 0 := by
+  obtain ⟨coeff, hcoeff⟩ := hspan
+  have hzero : ∑ atomIndex : Fin 6, weightDir atomIndex * weightDir atomIndex = 0 := by
+    have hstep : ∀ atomIndex : Fin 6, weightDir atomIndex * weightDir atomIndex
+        = ∑ triple ∈ family,
+          (coeff triple * (weightDir atomIndex * tightDir triple atomIndex ^ 2)
+            - coeff triple * ((6 : ℝ)⁻¹ * weightDir atomIndex)) := by
+      intro atomIndex
+      rw [show weightDir atomIndex = ∑ triple ∈ family,
+          coeff triple * (tightDir triple atomIndex ^ 2 - (6 : ℝ)⁻¹) from
+        congrFun hcoeff atomIndex, Finset.sum_mul]
+      exact Finset.sum_congr rfl fun triple _ => by ring
+    rw [Finset.sum_congr rfl fun atomIndex _ => hstep atomIndex, Finset.sum_comm]
+    refine Finset.sum_eq_zero fun triple hmem => ?_
+    rw [Finset.sum_sub_distrib]
+    simp only [← Finset.mul_sum]
+    rw [hflat triple hmem, hsum]
+    ring
+  funext atomIndex
+  have hnonneg : ∀ other : Fin 6, other ∈ Finset.univ →
+      0 ≤ weightDir other * weightDir other := fun other _ => mul_self_nonneg _
+  have hterm := (Finset.sum_eq_zero_iff_of_nonneg hnonneg).mp hzero atomIndex (Finset.mem_univ _)
+  simpa using mul_self_eq_zero.mp hterm
 
 end Gtz
