@@ -46639,3 +46639,18 @@ and the primitive tie package. -/
 -- Fork LR, the floor that the joint form leans on: the chart block of the assembly is
 -- positive semidefinite, because the assembly is a nonnegative combination of outer squares
 #print axioms Gtz.nonneg_frameBlock_assembly
+
+-- Fork LR, the ambient trace in closed form: the outer square of the chart velocity summed
+-- over the nine matrix units, the outer square of the weight motion summed over the five
+-- sum-zero directions, the two level scalars, and the curvature half of the ambient trace
+#print axioms Gtz.mulVec_update_zero_apply
+#print axioms Gtz.chartVelocityMatrix_single_mulVec_apply
+#print axioms Gtz.sum_chartVelocityMatrix_atomMatrix_eq
+#print axioms Gtz.dotProduct_frameChartBlock_sq_eq
+#print axioms Gtz.dotProduct_frameComplementBlock_sq_eq
+#print axioms Gtz.sum_weightDirection_atomMatrix_eq
+#print axioms Gtz.vecMulVec_mulVec_mulVec
+#print axioms Gtz.sum_trace_single_transpose_conj
+#print axioms Gtz.sum_trace_single_conj
+#print axioms Gtz.chartStraightCurvatureMatrix_zero
+#print axioms Gtz.sum_traceCurvature_eq

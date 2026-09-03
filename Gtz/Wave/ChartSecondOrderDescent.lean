@@ -67,6 +67,9 @@ below the value, and the moved point beats the crux.
   pseudo-inverse and no eigenvalue in the reading.
 * `dotProduct_chartBlock_add_complementBlock_eq`: **THE PER-ATOM SPLIT** of the assembly
   diagonal between the two blocks.
+* `sum_chartVelocityMatrix_atomMatrix_eq`, `sum_weightDirection_atomMatrix_eq`,
+  `dotProduct_frameChartBlock_sq_eq`, `sum_traceCurvature_eq`: **THE AMBIENT TRACE IN CLOSED
+  FORM**, with no projector and with no pseudo-inverse of the Gram matrix.
 * `exists_chartFrames`, `chartStraightCurvatureMatrix_of_frames`,
   `averageCurvature_eq_trace_form`, `SpectralGapDescentLawSixThree`,
   `averageDescentLawSixThree_of_spectralGapDescentLaw`: **THE FACTORIZED FORM**, where the
@@ -218,6 +221,14 @@ commutation of the assembly with the chart is a field of the kernel datum, so
 `SixThreeCrux.exists_tightSelection_assembly_annihilator` supplies it, and
 `SixThreeCrux.exists_frames_chartBlock_add_complementBlock_eq_inv_six` makes the per-atom
 split `k_c^T Kb k_c + v_c^T R v_c = 1/6` unconditional at a crux.
+
+Three routes to the averaged law are measured.  The index count is REFUTED, at 0 of 58 large
+data, because the curvature is positive definite on the nine chart dimensions and the index
+pins near six while the rank grows.  The spectral gap holds at 19 of 19 with margin `+0.222`
+to `+0.687`, and it needs an eigenvector.  The TRACE certificate holds at 19 of 19 with margin
+`+0.281` to `+1.151`, it is a scalar with no direction and no eigenvector, and it needs the
+pseudo-inverse for two normal-space terms only.  The trace is the next target, and this module
+carries the two ambient identities that make its curvature half exact.
 
 At active count six the ONLY open statement in the whole chain is
 `SpectralGapDescentLawSixThree`, the JOINT form.  It asks for a critical direction with a
@@ -4380,5 +4391,252 @@ theorem SixThreeCrux.exists_frames_chartBlock_add_complementBlock_eq_inv_six
   exact ⟨tightDir, multiplier, frameV, frameK, htight, hunitV, hchartV, hunitK, hchartK, hcross,
     fun atomIndex => dotProduct_chartBlock_add_complementBlock_eq_inv_six hunitV hchartV hchartK
       hcross hcommuteBlock hassembly atomIndex⟩
+
+/-! ## THE AMBIENT TRACE IN CLOSED FORM
+
+The trace certificate needs the ambient sum of the second-order form over a basis of the
+fourteen ambient directions: the nine chart directions and the five sum-zero weight
+directions.  Two identities make that sum closed form in datum quantities, with no projector
+and with no pseudo-inverse of the Gram matrix.  A numeric fork confirmed the two at 256 bits,
+with residual `5.5e-73` and `5.2e-77`.
+
+The first identity sums the outer square of the velocity over the nine chart directions.
+With `P1(X) = K0 X V0^T + V0 X^T K0^T`, and `a_T` and `b_T` the two frame parts of the tight
+vector,
+
+    sum_X P1(X) y_T (P1(X) y_T)^T
+      = |a_T|^2 (1 - P) + |b_T|^2 P + (1 - P) y_T y_T^T P + P y_T y_T^T (1 - P).
+
+The proof is four term-by-term sums over the matrix units.  The two scalars are the LEVEL
+READING `s_T = sum_{c in T} (t_c + v) (y_T c)^2`, which is `y_T^T P y_T`, and its complement
+`1 - s_T`.  The plain weight sum `tau_T + v` is NOT the correct scalar.  The two agree only
+when the tight vector is flat on its triple.
+
+The second identity sums over the five sum-zero weight directions, with the product of two
+vectors taken atom by atom:
+
+    sum_dt (dt y_T)(dt y_T)^T = diagonal(y_T^2) - y_T y_T^T / 6.
+
+The hypothesis is the completeness relation of the five directions together with the
+normalized all-ones direction, and that relation is the only content the proof uses.
+
+The curvature half of the ambient trace is exact and short.  The curvature vanishes on the
+weight directions, because it depends on the chart part alone.  Over the nine chart
+directions the two trace terms give `3 tr(Kb)` and `3 tr(R)`.  The pinned traces
+`tr(R) = 1/6 + v` and `tr(Kb) + tr(R) = 1` leave `2 - 6 v`.  `averageCurvature` carries a
+factor four beside this reading, from the Cayley normalization.
+
+This section does NOT state the trace certificate.  That is a separate open statement. -/
+
+/-- A matrix applied to a one-point update of the zero vector reads one column entry. -/
+theorem mulVec_update_zero_apply {rows cols : ℕ} (form : Matrix (Fin rows) (Fin cols) ℝ)
+    (colIndex : Fin cols) (value : ℝ) (rowIndex : Fin rows) :
+    (form *ᵥ Function.update (0 : Fin cols → ℝ) colIndex value) rowIndex
+      = form rowIndex colIndex * value := by
+  rw [Matrix.mulVec, dotProduct, Finset.sum_eq_single colIndex]
+  · simp
+  · intro other _ hne
+    simp [hne]
+  · intro hnot
+    exact absurd (Finset.mem_univ colIndex) hnot
+
+/-- **THE CHART VELOCITY** `P1(X) = K0 X V0^T + V0 X^T K0^T` of a chart direction. -/
+noncomputable def chartVelocityMatrix (frameV frameK : Matrix (Fin 6) (Fin 3) ℝ)
+    (dir : Matrix (Fin 3) (Fin 3) ℝ) : Matrix (Fin 6) (Fin 6) ℝ :=
+  frameK * dir * frameVᵀ + frameV * dirᵀ * frameKᵀ
+
+/-- The velocity of a matrix unit reads one column of each frame. -/
+theorem chartVelocityMatrix_single_mulVec_apply (frameV frameK : Matrix (Fin 6) (Fin 3) ℝ)
+    (rowDir colDir : Fin 3) (tightVec : Fin 6 → ℝ) (atomIndex : Fin 6) :
+    (chartVelocityMatrix frameV frameK (Matrix.single rowDir colDir (1 : ℝ)) *ᵥ tightVec)
+        atomIndex
+      = frameK atomIndex rowDir * (frameVᵀ *ᵥ tightVec) colDir
+        + frameV atomIndex colDir * (frameKᵀ *ᵥ tightVec) rowDir := by
+  rw [chartVelocityMatrix, Matrix.add_mulVec, Pi.add_apply, Matrix.mul_assoc, Matrix.mul_assoc,
+    ← Matrix.mulVec_mulVec, ← Matrix.mulVec_mulVec, ← Matrix.mulVec_mulVec,
+    ← Matrix.mulVec_mulVec, Matrix.transpose_single, Matrix.single_mulVec, Matrix.single_mulVec,
+    mulVec_update_zero_apply, mulVec_update_zero_apply]
+  ring
+
+/-- **THE FIRST AMBIENT IDENTITY.**  The outer square of the velocity, summed over the nine
+matrix units, is closed form in the two frame parts of the tight vector.  No projector and
+no pseudo-inverse enter. -/
+theorem sum_chartVelocityMatrix_atomMatrix_eq {chart : Matrix (Fin 6) (Fin 6) ℝ}
+    {frameV frameK : Matrix (Fin 6) (Fin 3) ℝ} (hchartV : frameV * frameVᵀ = chart)
+    (hchartK : frameK * frameKᵀ = 1 - chart) (tightVec : Fin 6 → ℝ) :
+    ∑ rowDir : Fin 3, ∑ colDir : Fin 3,
+        atomMatrix (chartVelocityMatrix frameV frameK
+          (Matrix.single rowDir colDir (1 : ℝ)) *ᵥ tightVec)
+      = ((frameVᵀ *ᵥ tightVec) ⬝ᵥ (frameVᵀ *ᵥ tightVec)) • (1 - chart)
+        + ((frameKᵀ *ᵥ tightVec) ⬝ᵥ (frameKᵀ *ᵥ tightVec)) • chart
+        + Matrix.vecMulVec ((1 - chart) *ᵥ tightVec) (chart *ᵥ tightVec)
+        + Matrix.vecMulVec (chart *ᵥ tightVec) ((1 - chart) *ᵥ tightVec) := by
+  have hcomplement : ∀ rowIndex colIndex : Fin 6,
+      ∑ dirIndex : Fin 3, frameK rowIndex dirIndex * frameK colIndex dirIndex
+        = (1 - chart) rowIndex colIndex := by
+    intro rowIndex colIndex
+    rw [← hchartK]
+    simp [Matrix.mul_apply, Matrix.transpose_apply]
+  have hchart : ∀ rowIndex colIndex : Fin 6,
+      ∑ dirIndex : Fin 3, frameV rowIndex dirIndex * frameV colIndex dirIndex
+        = chart rowIndex colIndex := by
+    intro rowIndex colIndex
+    rw [← hchartV]
+    simp [Matrix.mul_apply, Matrix.transpose_apply]
+  have hcomplementVec : ∀ rowIndex : Fin 6,
+      ∑ dirIndex : Fin 3, frameK rowIndex dirIndex * (frameKᵀ *ᵥ tightVec) dirIndex
+        = ((1 - chart) *ᵥ tightVec) rowIndex := by
+    intro rowIndex
+    rw [← hchartK, ← Matrix.mulVec_mulVec]
+    rfl
+  have hchartVec : ∀ rowIndex : Fin 6,
+      ∑ dirIndex : Fin 3, frameV rowIndex dirIndex * (frameVᵀ *ᵥ tightVec) dirIndex
+        = (chart *ᵥ tightVec) rowIndex := by
+    intro rowIndex
+    rw [← hchartV, ← Matrix.mulVec_mulVec]
+    rfl
+  have hchartLength : (frameVᵀ *ᵥ tightVec) ⬝ᵥ (frameVᵀ *ᵥ tightVec)
+      = ∑ dirIndex : Fin 3, (frameVᵀ *ᵥ tightVec) dirIndex * (frameVᵀ *ᵥ tightVec) dirIndex :=
+    rfl
+  have hcomplementLength : (frameKᵀ *ᵥ tightVec) ⬝ᵥ (frameKᵀ *ᵥ tightVec)
+      = ∑ dirIndex : Fin 3, (frameKᵀ *ᵥ tightVec) dirIndex * (frameKᵀ *ᵥ tightVec) dirIndex :=
+    rfl
+  ext rowIndex colIndex
+  simp only [Matrix.sum_apply, Matrix.add_apply, Matrix.smul_apply, smul_eq_mul, atomMatrix,
+    Matrix.vecMulVec_apply, chartVelocityMatrix_single_mulVec_apply,
+    ← hcomplement, ← hchart, ← hcomplementVec, ← hchartVec, hchartLength, hcomplementLength,
+    Fin.sum_univ_three]
+  ring
+
+/-- **THE FIRST SCALAR IS THE LEVEL READING** `s_T = sum_c (t_c + v) (y_T c)^2`, and not the
+plain weight sum of the triple. -/
+theorem dotProduct_frameChartBlock_sq_eq {point : ChartPoint 6 3} {value : ℝ}
+    {subset : Finset (Fin 6)} {tightVec : Fin 6 → ℝ} {frameV : Matrix (Fin 6) (Fin 3) ℝ}
+    (hchartV : frameV * frameVᵀ = point.chart)
+    (htight : IsChartTightDirection point.chart point.weight value subset tightVec) :
+    (frameVᵀ *ᵥ tightVec) ⬝ᵥ (frameVᵀ *ᵥ tightVec)
+      = value + ∑ atomIndex : Fin 6, point.weight atomIndex * tightVec atomIndex ^ 2 := by
+  rw [dotProduct_mulVec_transpose frameV tightVec (frameVᵀ *ᵥ tightVec), Matrix.mulVec_mulVec,
+    hchartV, dotProduct_chart_mulVec_of_isChartTightDirection htight]
+
+/-- **THE SECOND SCALAR IS THE COMPLEMENT** `1 - s_T`, because the tight vector is a unit
+vector. -/
+theorem dotProduct_frameComplementBlock_sq_eq {point : ChartPoint 6 3} {value : ℝ}
+    {subset : Finset (Fin 6)} {tightVec : Fin 6 → ℝ} {frameK : Matrix (Fin 6) (Fin 3) ℝ}
+    (hchartK : frameK * frameKᵀ = 1 - point.chart)
+    (htight : IsChartTightDirection point.chart point.weight value subset tightVec) :
+    (frameKᵀ *ᵥ tightVec) ⬝ᵥ (frameKᵀ *ᵥ tightVec)
+      = 1 - (value + ∑ atomIndex : Fin 6, point.weight atomIndex * tightVec atomIndex ^ 2) := by
+  rw [dotProduct_mulVec_transpose frameK tightVec (frameKᵀ *ᵥ tightVec), Matrix.mulVec_mulVec,
+    hchartK, Matrix.sub_mulVec, Matrix.one_mulVec, dotProduct_sub, htight.isUnit,
+    dotProduct_chart_mulVec_of_isChartTightDirection htight]
+
+/-- **THE SECOND AMBIENT IDENTITY.**  The outer square of the weight motion, summed over the
+five sum-zero directions, is the diagonal of the squared tight vector minus one sixth of its
+outer square.  The hypothesis is the completeness relation of the five directions together
+with the normalized all-ones direction. -/
+theorem sum_weightDirection_atomMatrix_eq (weightBasis : Fin 5 → (Fin 6 → ℝ))
+    (tightVec : Fin 6 → ℝ)
+    (hcomplete : ∀ rowIndex colIndex : Fin 6,
+      (∑ dirIndex : Fin 5, weightBasis dirIndex rowIndex * weightBasis dirIndex colIndex)
+          + (6 : ℝ)⁻¹
+        = if rowIndex = colIndex then 1 else 0) :
+    ∑ dirIndex : Fin 5,
+        atomMatrix (fun atomIndex => weightBasis dirIndex atomIndex * tightVec atomIndex)
+      = Matrix.diagonal (fun atomIndex => tightVec atomIndex ^ 2)
+        - (6 : ℝ)⁻¹ • atomMatrix tightVec := by
+  ext rowIndex colIndex
+  have hbasis : ∑ dirIndex : Fin 5, weightBasis dirIndex rowIndex * weightBasis dirIndex colIndex
+      = (if rowIndex = colIndex then (1 : ℝ) else 0) - (6 : ℝ)⁻¹ := by
+    rw [← hcomplete rowIndex colIndex]; ring
+  simp only [Matrix.sum_apply, Matrix.sub_apply, Matrix.smul_apply, smul_eq_mul, atomMatrix,
+    Matrix.vecMulVec_apply, Matrix.diagonal_apply]
+  have hfactor : ∀ dirIndex : Fin 5,
+      weightBasis dirIndex rowIndex * tightVec rowIndex
+          * (weightBasis dirIndex colIndex * tightVec colIndex)
+        = (tightVec rowIndex * tightVec colIndex)
+          * (weightBasis dirIndex rowIndex * weightBasis dirIndex colIndex) :=
+    fun dirIndex => by ring
+  rw [Finset.sum_congr rfl fun dirIndex _ => hfactor dirIndex, ← Finset.mul_sum, hbasis]
+  by_cases hsame : rowIndex = colIndex
+  · subst hsame; simp; ring
+  · simp [hsame]; ring
+
+/-- The outer product of two images is the conjugate of the outer product. -/
+theorem vecMulVec_mulVec_mulVec {rows cols : ℕ} (left right : Matrix (Fin rows) (Fin cols) ℝ)
+    (vecLeft vecRight : Fin cols → ℝ) :
+    Matrix.vecMulVec (left *ᵥ vecLeft) (right *ᵥ vecRight)
+      = left * Matrix.vecMulVec vecLeft vecRight * rightᵀ := by
+  ext rowIndex colIndex
+  simp only [Matrix.vecMulVec_apply, Matrix.mul_apply, Matrix.mulVec, dotProduct,
+    Matrix.transpose_apply, Finset.sum_mul, Finset.mul_sum]
+  exact Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun _ _ => by ring
+
+/-- The conjugate of a form by the matrix units, summed, is three times its trace. -/
+theorem sum_trace_single_transpose_conj (form : Matrix (Fin 3) (Fin 3) ℝ) :
+    ∑ rowDir : Fin 3, ∑ colDir : Fin 3,
+        Matrix.trace ((Matrix.single rowDir colDir (1 : ℝ))ᵀ * form
+          * Matrix.single rowDir colDir (1 : ℝ))
+      = 3 * Matrix.trace form := by
+  simp [Matrix.trace, Matrix.diag, Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_three]
+  ring
+
+/-- The other conjugate of a form by the matrix units, summed, is three times its trace. -/
+theorem sum_trace_single_conj (form : Matrix (Fin 3) (Fin 3) ℝ) :
+    ∑ rowDir : Fin 3, ∑ colDir : Fin 3,
+        Matrix.trace (Matrix.single rowDir colDir (1 : ℝ) * form
+          * (Matrix.single rowDir colDir (1 : ℝ))ᵀ)
+      = 3 * Matrix.trace form := by
+  simp [Matrix.trace, Matrix.diag, Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_three]
+  ring
+
+/-- **THE CURVATURE VANISHES ON THE WEIGHT DIRECTIONS.**  It depends on the chart part alone,
+so the ambient form on the five sum-zero weight directions IS the concavity. -/
+theorem chartStraightCurvatureMatrix_zero (projection : Matrix (Fin 6) (Fin 6) ℝ) :
+    chartStraightCurvatureMatrix projection (0 : Matrix (Fin 6) (Fin 6) ℝ) = 0 := by
+  simp [chartStraightCurvatureMatrix]
+
+/-- **THE CURVATURE HALF OF THE AMBIENT TRACE IS `2 - 6 v`.**  The two trace terms give three
+times each block trace, and the pinned traces `tr(R) = 1/6 + v` and `tr(Kb) + tr(R) = 1`
+leave `2 - 6 v`.  `averageCurvature` carries a factor four beside this reading. -/
+theorem sum_traceCurvature_eq {point : ChartPoint 6 3} {value : ℝ}
+    {family : Finset (Finset (Fin 6))} {multiplier : Finset (Fin 6) → ℝ}
+    {tightDir : Finset (Fin 6) → (Fin 6 → ℝ)} {frameV frameK : Matrix (Fin 6) (Fin 3) ℝ}
+    (hchartV : frameV * frameVᵀ = point.chart)
+    (hchartK : frameK * frameKᵀ = 1 - point.chart)
+    (htight : ∀ triple ∈ family,
+      IsChartTightDirection point.chart point.weight value triple (tightDir triple))
+    (hmulSum : ∑ triple ∈ family, multiplier triple = 1)
+    (hassembly : ∀ atomIndex : Fin 6,
+      ∑ triple ∈ family, multiplier triple * tightDir triple atomIndex ^ 2 = (6 : ℝ)⁻¹)
+    (hweightSum : ∑ atomIndex : Fin 6, point.weight atomIndex = 1) :
+    ∑ rowDir : Fin 3, ∑ colDir : Fin 3,
+        (Matrix.trace ((Matrix.single rowDir colDir (1 : ℝ))ᵀ
+            * (frameKᵀ * chartAssemblyMatrix family multiplier tightDir * frameK)
+            * Matrix.single rowDir colDir (1 : ℝ))
+          - Matrix.trace (Matrix.single rowDir colDir (1 : ℝ)
+            * (frameVᵀ * chartAssemblyMatrix family multiplier tightDir * frameV)
+            * (Matrix.single rowDir colDir (1 : ℝ))ᵀ))
+      = 2 - 6 * value := by
+  have hsplit : ∑ rowDir : Fin 3, ∑ colDir : Fin 3,
+      (Matrix.trace ((Matrix.single rowDir colDir (1 : ℝ))ᵀ
+          * (frameKᵀ * chartAssemblyMatrix family multiplier tightDir * frameK)
+          * Matrix.single rowDir colDir (1 : ℝ))
+        - Matrix.trace (Matrix.single rowDir colDir (1 : ℝ)
+          * (frameVᵀ * chartAssemblyMatrix family multiplier tightDir * frameV)
+          * (Matrix.single rowDir colDir (1 : ℝ))ᵀ))
+      = (∑ rowDir : Fin 3, ∑ colDir : Fin 3,
+          Matrix.trace ((Matrix.single rowDir colDir (1 : ℝ))ᵀ
+            * (frameKᵀ * chartAssemblyMatrix family multiplier tightDir * frameK)
+            * Matrix.single rowDir colDir (1 : ℝ)))
+        - ∑ rowDir : Fin 3, ∑ colDir : Fin 3,
+          Matrix.trace (Matrix.single rowDir colDir (1 : ℝ)
+            * (frameVᵀ * chartAssemblyMatrix family multiplier tightDir * frameV)
+            * (Matrix.single rowDir colDir (1 : ℝ))ᵀ) := by
+    simp only [Finset.sum_sub_distrib]
+  rw [hsplit, sum_trace_single_transpose_conj, sum_trace_single_conj,
+    trace_complementFrameBlock_assembly_eq hchartK htight hmulSum hassembly hweightSum,
+    trace_frameBlock_assembly_eq hchartV htight hmulSum hassembly hweightSum]
+  ring
 
 end Gtz
