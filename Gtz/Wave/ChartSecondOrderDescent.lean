@@ -58,8 +58,10 @@ below the value, and the moved point beats the crux.
 * `assembly_le_three_smul_diagonal`, `assembly_le_half_smul_one`,
   `frameBlock_assembly_le_half`: **THE ASSEMBLY HALF, PROVED**.  The complement block of
   the assembly has top eigenvalue at most one half.
-* `ConcavityTopEigenvalueHalf`, `spectralGapDescentLaw_of_concavityHalf`: **THE ONE OPEN
-  STATEMENT** of the chain at active count six.
+* `nonneg_frameBlock_assembly`: **THE FLOOR** `lambda_min(R) >= 0`, which the joint form
+  leans on directly.
+* `ConcavityTopEigenvalueHalf`, `spectralGapDescentLaw_of_concavityHalf`: **A SUFFICIENT
+  CONDITION** for the joint form, and no more.  It is wasteful, and the header says why.
 * `levelPseudoInverse`, `mulVec_levelPseudoInverse_mulVec`,
   `dotProduct_levelPseudoInverse_mulVec`: **THE CONCAVITY IN CLOSED FORM**, with no
   pseudo-inverse and no eigenvalue in the reading.
@@ -68,7 +70,8 @@ below the value, and the moved point beats the crux.
 * `exists_chartFrames`, `chartStraightCurvatureMatrix_of_frames`,
   `averageCurvature_eq_trace_form`, `SpectralGapDescentLawSixThree`,
   `averageDescentLawSixThree_of_spectralGapDescentLaw`: **THE FACTORIZED FORM**, where the
-  curvature cap is a theorem and the law is purely spectral.
+  curvature cap is a theorem and the law is purely spectral.  `SpectralGapDescentLawSixThree`
+  is **THE OPEN STATEMENT** of the chain at active count six.
 * `sum_coeff_mul_chartFlatFunctional_eq`, `commute_of_annihilates`,
   `constant_diagonal_of_annihilates`, `exists_correction_of_assemblyUniqueUpToScale`,
   `isSixThreeActiveCountExcluded_seven_of_rangeDescentLaw`: **THE UNIQUENESS FORM** of the
@@ -174,25 +177,39 @@ sufficient conditions for a negative average, and one rung survives at every dat
 crux level: `lambda_N > lambda_max(Kb) - lambda_min(R)`.  The measurement gives 19 of 19 at
 the honest window data and 55 of 58 at the large families, with the three failures at
 levels outside the crux window.  `SpectralGapDescentLawSixThree` carries the rung in the frames of the chart
-factorization, where the curvature cap is a theorem and the hypothesis is spectral.  It
-feeds the average law, hence the count-six rung with no covering and the range law under
-the covering.  The traces are pinned: `tr R = 1/6 + v` and `tr Kb = 5/6 - v`, and the nine
+factorization, where the curvature cap is a theorem and the hypothesis is spectral.  It is
+THE open statement of the chain at active count six.  It feeds the average law, hence the
+count-six rung with no covering and the range law under the covering.  The traces are pinned: `tr R = 1/6 + v` and `tr Kb = 5/6 - v`, and the nine
 eigenvalues of the curvature form are the differences `kb_i - r_j`.
 
-## The split at one half
+## The split at one half is sufficient, and wasteful
 
 The right side of the spectral law is at most the top eigenvalue of the complement block of
-the assembly, because the chart block is positive semidefinite.  So the law splits into two
-halves, and each half mentions ONE object: `lambda_max(K0^T Xi K0) <= 1/2`, measured at 77
-of 77 data with slack at least `0.0488`, and `lambda_max(N on S) > 1/2`, measured at 23 of
-23 data inside the crux window with margin at least `0.1088`.  The constant one half is
-TIGHT for the first half, at two disjoint triples with equal multipliers.
+the assembly, because the chart block is positive semidefinite.  The law then splits into
+two halves, and each half mentions ONE object.  The first half `lambda_max(K0^T Xi K0) <=
+1/2` is a THEOREM, `frameBlock_assembly_le_half`.  The second half `lambda_max(N on S) >
+1/2` holds at 23 of 23 data inside the crux window with margin at least `0.1088`, and at 74
+of 77 data overall.
+
+The split is WASTEFUL, and that is why it is not the statement of the chain.  The true
+requirement `lambda_max(Kb) - lambda_min(R)` lies in `[0.235702, 0.408535]` on the honest
+window, far below one half.  The constant one half discards the whole of `lambda_min(R)` and
+about `0.1` of `lambda_max(Kb)`.  The consequence is concrete.  The single projected
+direction clears the true requirement at 19 of 19 window data.  It clears one half at only
+18 of 19, and no explicit direction at all clears one half everywhere.
+
+The best explicit direction is the span of the critical parts of the top TWO ambient
+eigenvectors of the concavity.  It gives `[0.616563, 1.050528]`, and it clears one half at
+19 of 19 and the true requirement at 19 of 19.  At the large families it clears them at 47
+and at 48 of 58, and every miss is a known refuter outside the crux window.  ONE eigenvector
+is not enough and TWO are, which is why the open statement is not a single named direction.
+The pinned traces hold to `9.2e-74`, and the assembly bound `Xi <= (1/2) 1` is proved.
 
 The combinatorial rung above the mass bound is REFUTED.  `Xi <= diag(m)` is a theorem, but
 `lambda_max(N on S) > max_c m_c` fails at 5 of 19 honest window data and at 30 of 58 large
 families, because the Cauchy-Schwarz step is too lossy.  The Loewner bound stays as a tool.
 
-## Nothing else is open
+## The open statement is the joint form
 
 Two hypotheses of the earlier form are theorems at this landing.  `cayleyHamiltonThree`
 gives the three by three relation, and `trace_smul_sub_mul_self_eq_secondInvariant_smul`
@@ -202,11 +219,14 @@ commutation of the assembly with the chart is a field of the kernel datum, so
 `SixThreeCrux.exists_frames_chartBlock_add_complementBlock_eq_inv_six` makes the per-atom
 split `k_c^T Kb k_c + v_c^T R v_c = 1/6` unconditional at a crux.
 
-At active count six the ONLY open statement in the whole chain is the concavity half
-`lambda_max(N on S) > 1/2`.  It holds at 23 of 23 data inside the crux window with margin at
-least `0.1088`, and at 74 of 77 data overall.  The assembly half is a theorem, by
-`frameBlock_assembly_le_half`.  Every other step from a crux to `GtzWeighted 6 3` is a
-theorem of this module or a citation of the kernel.
+At active count six the ONLY open statement in the whole chain is
+`SpectralGapDescentLawSixThree`, the JOINT form.  It asks for a critical direction with a
+concavity above `lambda_max(Kb) - lambda_min(R)`, in the frames of the chart factorization.
+`ConcavityTopEigenvalueHalf` is a sufficient condition for it and no more, through
+`spectralGapDescentLaw_of_concavityHalf` and the proved assembly bound.  The joint form
+leans on the floor `lambda_min(R) >= 0`, and `nonneg_frameBlock_assembly` supplies it.  Every
+other step from a crux to `GtzWeighted 6 3` is a theorem of this module or a citation of the
+kernel.
 
 ## Two measured facts about the crude law
 
@@ -3749,6 +3769,17 @@ theorem dotProduct_frameBlock_mulVec (frame : Matrix (Fin 6) (Fin 3) ℝ)
     ← Matrix.mulVec_mulVec, ← Matrix.mulVec_mulVec, dotProduct_comm,
     dotProduct_mulVec_transpose frame (form *ᵥ (frame *ᵥ probe)) probe, dotProduct_comm]
 
+/-- **THE CHART BLOCK OF THE ASSEMBLY IS POSITIVE SEMIDEFINITE.**  The assembly is a
+nonnegative combination of outer squares, and a frame compression keeps that.  This is the
+floor `lambda_min(R) >= 0` that the joint spectral law leans on. -/
+theorem nonneg_frameBlock_assembly {family : Finset (Finset (Fin 6))}
+    {multiplier : Finset (Fin 6) → ℝ} {tightDir : Finset (Fin 6) → (Fin 6 → ℝ)}
+    (hnonneg : ∀ triple ∈ family, 0 ≤ multiplier triple)
+    (frame : Matrix (Fin 6) (Fin 3) ℝ) (probe : Fin 3 → ℝ) :
+    0 ≤ probe ⬝ᵥ ((frameᵀ * chartAssemblyMatrix family multiplier tightDir * frame) *ᵥ probe) := by
+  rw [dotProduct_frameBlock_mulVec]
+  exact nonneg_dotProduct_chartAssemblyMatrix_mulVec hnonneg _
+
 /-- **THE ASSEMBLY IS BELOW THE DIAGONAL OF ITS MASSES.**  Cauchy-Schwarz on each triple,
 then one exchange of the two sums. -/
 theorem assembly_le_diagonal_mass {family : Finset (Finset (Fin 6))}
@@ -3941,7 +3972,8 @@ theorem frameBlock_assembly_le_half {family : Finset (Finset (Fin 6))}
   rw [← hisometry]
 
 /-- **THE CONCAVITY HALF.**  At every crux some critical direction of length at most one in
-the exponential normalization has concavity above one half. -/
+the exponential normalization has concavity above one half.  This is a SUFFICIENT condition
+for the joint form, and it is stronger than the joint form needs. -/
 def ConcavityTopEigenvalueHalf : Prop :=
   ∀ (crux : SixThreeCrux) (tightDir : Finset (Fin 6) → (Fin 6 → ℝ))
     (multiplier : Finset (Fin 6) → ℝ),
@@ -3969,9 +4001,12 @@ def ConcavityTopEigenvalueHalf : Prop :=
               (chartArgmaxFamily (chartPointOfDesign crux.design)) multiplier tightDir testVec
               (frameK * X * frameVᵀ - frameV * Xᵀ * frameKᵀ) weightDir
 
-/-- **THE CONCAVITY HALF GIVES THE SPECTRAL LAW.**  The assembly half is a theorem, and the
-chart block of the assembly is positive semidefinite, so its smallest eigenvalue is a floor
-at zero.  The gap is at most one half. -/
+/-- **THE CONCAVITY HALF IS A SUFFICIENT CONDITION FOR THE SPECTRAL LAW.**  The assembly half
+is a theorem, and the chart block of the assembly is positive semidefinite, so its smallest
+eigenvalue is a floor at zero.  The gap is at most one half.  The route is wasteful, because
+the true requirement `lambda_max(Kb) - lambda_min(R)` lies in `[0.235702, 0.408535]` on the
+honest window.  The open statement of the chain is the joint form
+`SpectralGapDescentLawSixThree`, not this one. -/
 theorem spectralGapDescentLaw_of_concavityHalf (hconcavityHalf : ConcavityTopEigenvalueHalf) :
     SpectralGapDescentLawSixThree := by
   intro crux tightDir multiplier htight hassembly hnonneg frameV frameK hunitV hchartV hunitK
@@ -3988,8 +4023,8 @@ theorem spectralGapDescentLaw_of_concavityHalf (hconcavityHalf : ConcavityTopEig
   refine ⟨X, weightDir, testVec, 2⁻¹, 0, hdirSum, hsupport, hflat,
     fun probe => frameBlock_assembly_le_half hnonneg hcard hsupportTight hassembly hunitK probe,
     fun probe => ?_, ?_⟩
-  · rw [zero_mul, dotProduct_frameBlock_mulVec]
-    exact nonneg_dotProduct_chartAssemblyMatrix_mulVec hnonneg _
+  · rw [zero_mul]
+    exact nonneg_frameBlock_assembly hnonneg frameV probe
   · have hnonnegLength : 0 ≤ ∑ rowIndex : Fin 3, ∑ colIndex : Fin 3, X rowIndex colIndex ^ 2 :=
       Finset.sum_nonneg fun rowIndex _ => Finset.sum_nonneg fun colIndex _ => sq_nonneg _
     nlinarith [hlength, hconcavity]

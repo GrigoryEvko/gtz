@@ -46635,3 +46635,7 @@ and the primitive tie package. -/
 #print axioms Gtz.assembly_le_three_smul_diagonal
 #print axioms Gtz.assembly_le_half_smul_one
 #print axioms Gtz.frameBlock_assembly_le_half
+
+-- Fork LR, the floor that the joint form leans on: the chart block of the assembly is
+-- positive semidefinite, because the assembly is a nonnegative combination of outer squares
+#print axioms Gtz.nonneg_frameBlock_assembly
