@@ -4446,7 +4446,8 @@ theorem mulVec_update_zero_apply {rows cols : ℕ} (form : Matrix (Fin rows) (Fi
   · intro hnot
     exact absurd (Finset.mem_univ colIndex) hnot
 
-/-- **THE CHART VELOCITY** `P1(X) = K0 X V0^T + V0 X^T K0^T` of a chart direction. -/
+/-- **THE CHART VELOCITY** `P1(X) = K0 X V0^T + V0 X^T K0^T` of a chart direction.  The
+definition carries NO factor, so the summed identity below is the plain one. -/
 noncomputable def chartVelocityMatrix (frameV frameK : Matrix (Fin 6) (Fin 3) ℝ)
     (dir : Matrix (Fin 3) (Fin 3) ℝ) : Matrix (Fin 6) (Fin 6) ℝ :=
   frameK * dir * frameVᵀ + frameV * dirᵀ * frameKᵀ
@@ -4466,7 +4467,8 @@ theorem chartVelocityMatrix_single_mulVec_apply (frameV frameK : Matrix (Fin 6) 
 
 /-- **THE FIRST AMBIENT IDENTITY.**  The outer square of the velocity, summed over the nine
 matrix units, is closed form in the two frame parts of the tight vector.  No projector and
-no pseudo-inverse enter. -/
+no pseudo-inverse enter.  The velocity is the plain `P1(X)`, with no factor, so the right side
+carries no factor either. -/
 theorem sum_chartVelocityMatrix_atomMatrix_eq {chart : Matrix (Fin 6) (Fin 6) ℝ}
     {frameV frameK : Matrix (Fin 6) (Fin 3) ℝ} (hchartV : frameV * frameVᵀ = chart)
     (hchartK : frameK * frameKᵀ = 1 - chart) (tightVec : Fin 6 → ℝ) :
@@ -4822,10 +4824,20 @@ state the certificate with a plain matrix inverse, because that inverse does not
 right ambient index set is the orthogonal complement of the multiplier, of dimension one less
 than the active count, where the Gram is invertible at 17 of 18 window data.
 
-The Gram is a bounded object.  Its smallest nonzero eigenvalue runs `0.082731` to `0.666667`,
-and its condition number runs `1.750` to `17.091`.  The floor is at `orb8_59612_184`, eight
-active blocks at level minus `0.025276`.  The largest value is exactly two thirds to `2.6e-77`
-at `orb8_93048_260`, which has a signed symmetry group of order twelve. -/
+THE CONVENTION, because two objects live here and only one carries the numbers.
+`chartGramMatrix` is the Gram of `Phi`, whose chart reading has the coefficient TWO.
+`sum_single_pairing_eq` states that coefficient in the pairing, so the two agree.  The flat
+functional of this module is a DIFFERENT map.  `chartFlatFunctional_of_frames` reads it as
+`4 b_T^T X a_T - <dt, y_T^2>`, which is `Phi(2X, dt)`, the chart direction doubled by the
+Cayley normalization.  Its Gram over the matrix units has the chart half `16 (a . a')(b . b')`,
+four times the chart half here.
+
+The Gram is a bounded object, and these numbers are the coefficient-two numbers, so they
+describe `chartGramMatrix` and not the flat functional of the module.  Its smallest nonzero
+eigenvalue runs `0.082731` to `0.666667`, and its condition number runs `1.750` to `17.091`.
+The floor is at `orb8_59612_184`, eight active blocks at level minus `0.025276`.  The largest
+value is exactly two thirds to `2.6e-77` at `orb8_93048_260`, which has a signed symmetry
+group of order twelve. -/
 
 /-- The quadratic reading of an outer product is the product of the two dot products. -/
 theorem dotProduct_vecMulVec_mulVec_self_pair (vecLeft vecRight probe : Fin 6 → ℝ) :
@@ -4834,10 +4846,11 @@ theorem dotProduct_vecMulVec_mulVec_self_pair (vecLeft vecRight probe : Fin 6 �
   rw [vecMulVec_mulVec_eq, dotProduct_smul, smul_eq_mul, dotProduct_comm vecRight probe]
   ring
 
-/-- **THE GRAM MATRIX** of the first-order map, in closed form:
+/-- **THE GRAM MATRIX** of the first-order map `Phi`, in closed form:
 `Gram(T,T') = 4 (a_T . a_T')(b_T . b_T') + <y_T^2, y_T'^2> - 1/6`.  The two chart readings are
 `a_T . a_T' = y_T^T P y_T'` and `b_T . b_T' = y_T^T (1 - P) y_T'`, so the definition mentions
-no frame.  Never build this object through the first-order map. -/
+no frame.  The chart reading of `Phi` carries the coefficient TWO, and the flat functional of
+this module is not `Phi`.  Never build this object through the first-order map. -/
 noncomputable def chartGramMatrix (chart : Matrix (Fin 6) (Fin 6) ℝ)
     (tightDir : Finset (Fin 6) → (Fin 6 → ℝ)) (first second : Finset (Fin 6)) : ℝ :=
   4 * ((tightDir first ⬝ᵥ (chart *ᵥ tightDir second))
@@ -4944,8 +4957,10 @@ theorem sum_multiplier_chartGramMatrix_eq_zero {chart : Matrix (Fin 6) (Fin 6) �
   ring
 
 /-- **THE FLAT FUNCTIONAL IN THE FRAMES.**  At the skew of a chart direction the functional
-reads `4 b_T^T X a_T - <dt, y_T^2>`.  That is the first-order map with the chart direction
-doubled, and the factor two is the Cayley normalization the module carries throughout. -/
+reads `4 b_T^T X a_T - <dt, y_T^2>`, which is `Phi(2X, dt)`.  The chart direction is doubled
+by the Cayley normalization the module carries throughout.  So this functional is NOT the map
+whose Gram `chartGramMatrix` carries.  Its own Gram over the matrix units has the chart half
+`16 (a . a')(b . b')`. -/
 theorem chartFlatFunctional_of_frames {chart : Matrix (Fin 6) (Fin 6) ℝ}
     {frameV frameK : Matrix (Fin 6) (Fin 3) ℝ} (hunitV : frameVᵀ * frameV = 1)
     (hchartV : frameV * frameVᵀ = chart) (hcross : frameVᵀ * frameK = 0)
@@ -5013,7 +5028,8 @@ theorem dotProduct_single_mulVec (vecLeft : Fin 3 → ℝ) (rowDir colDir : Fin 
     exact absurd (Finset.mem_univ rowDir) hnot
 
 /-- **THE CHART HALF OF THE GRAM.**  The pairing of two first-order readings over the nine
-matrix units is `4 (a_T . a_T')(b_T . b_T')`. -/
+matrix units is `4 (a_T . a_T')(b_T . b_T')`.  The coefficient TWO of the reading is explicit
+in the statement, and it is what makes the constant four correct. -/
 theorem sum_single_pairing_eq (chartFirst chartSecond complementFirst complementSecond :
     Fin 3 → ℝ) :
     ∑ rowDir : Fin 3, ∑ colDir : Fin 3,
