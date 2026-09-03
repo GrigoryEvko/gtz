@@ -38344,7 +38344,7 @@ run_cmd do
 -- so every Gram quantity may be read in frame coordinates
 #print axioms Gtz.orthonormal_three_resolution
 #print axioms Gtz.orthonormal_three_entry
-#print axioms Gtz.dotProduct_vecMulVec_mulVec_pair
+#print axioms Gtz.dotProduct_vecMulVec_mulVec_self_pair
 #print axioms Gtz.dotProduct_eq_frame_coords
 #print axioms Gtz.tripleGram_eq_frame_coords
 #print axioms Gtz.tripleGapDet_eq_frame_coords
@@ -46665,3 +46665,13 @@ and the primitive tie package. -/
 #print axioms Gtz.weightDir_eq_of_assemblyLinked
 #print axioms Gtz.weightDir_eq_zero_of_assemblyConnected
 #print axioms Gtz.weightDir_eq_zero_of_squares_span
+
+-- Fork LR, the Gram matrix of the first-order map: the closed form, the two pairing halves,
+-- the reading of the flat functional in the frames, and the annihilation of the multiplier
+#print axioms Gtz.dotProduct_vecMulVec_mulVec_self_pair
+#print axioms Gtz.chart_mul_assembly_mul_one_sub_chart_eq_zero
+#print axioms Gtz.sum_multiplier_chartGramMatrix_eq_zero
+#print axioms Gtz.chartFlatFunctional_of_frames
+#print axioms Gtz.dotProduct_single_mulVec
+#print axioms Gtz.sum_single_pairing_eq
+#print axioms Gtz.sum_weightDirection_pairing_eq

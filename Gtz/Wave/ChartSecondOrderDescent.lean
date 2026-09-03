@@ -73,6 +73,9 @@ below the value, and the moved point beats the crux.
 * `diagonal_commute_chartAssemblyMatrix`, `weightDir_eq_zero_of_assemblyConnected`,
   `weightDir_eq_zero_of_squares_span`: **THE WEIGHT BLOCK IS TRANSVERSE**.  A connected
   assembly graph kills a weight direction of zero concavity.
+* `chartGramMatrix`, `sum_single_pairing_eq`, `sum_weightDirection_pairing_eq`,
+  `sum_multiplier_chartGramMatrix_eq_zero`: **THE GRAM MATRIX IN CLOSED FORM**, and its
+  annihilation of the multiplier vector.
 * `exists_chartFrames`, `chartStraightCurvatureMatrix_of_frames`,
   `averageCurvature_eq_trace_form`, `SpectralGapDescentLawSixThree`,
   `averageDescentLawSixThree_of_spectralGapDescentLaw`: **THE FACTORIZED FORM**, where the
@@ -4793,5 +4796,303 @@ theorem weightDir_eq_zero_of_squares_span {family : Finset (Finset (Fin 6))}
       0 ≤ weightDir other * weightDir other := fun other _ => mul_self_nonneg _
   have hterm := (Finset.sum_eq_zero_iff_of_nonneg hnonneg).mp hzero atomIndex (Finset.mem_univ _)
   simpa using mul_self_eq_zero.mp hterm
+
+/-! ## THE GRAM MATRIX OF THE FIRST-ORDER MAP
+
+The first-order map sends an ambient direction `(X, dt)` to the active index, with
+`Phi_T(X, dt) = 2 b_T^T X a_T - <dt, y_T^2>`.  Its Gram matrix has a closed form in datum
+quantities:
+
+    Gram(T, T') = 4 (a_T . a_T')(b_T . b_T') + <y_T^2, y_T'^2> - 1/6.
+
+`chartGramMatrix` carries that form with no frame in the definition.
+`sum_single_pairing_eq` gives the chart half over the nine matrix units, and
+`sum_weightDirection_pairing_eq` gives the weight half over the five sum-zero directions.
+
+THE GRAM ANNIHILATES THE MULTIPLIER VECTOR.  Stationarity is exactly `Phi^*(mu) = 0`.  The
+chart half of the adjoint is the cross block of the assembly, and the chart stationarity
+kills it.  The weight half is the sum-zero projection of the assembly diagonal, which is one
+sixth times the all-ones vector.  `sum_multiplier_chartGramMatrix_eq_zero` carries the
+consequence `Gram mu = 0`.
+
+Three consequences follow.  The Gram has rank at most one less than the active count BY
+CONSTRUCTION.  A numeric fork reports a deficiency of exactly one at 17 of 18 window data,
+along the multiplier direction, which is neither a degeneracy nor a special case.  NEVER
+state the certificate with a plain matrix inverse, because that inverse does not exist.  The
+right ambient index set is the orthogonal complement of the multiplier, of dimension one less
+than the active count, where the Gram is invertible at 17 of 18 window data.
+
+The Gram is a bounded object.  Its smallest nonzero eigenvalue runs `0.082731` to `0.666667`,
+and its condition number runs `1.750` to `17.091`.  The floor is at `orb8_59612_184`, eight
+active blocks at level minus `0.025276`.  The largest value is exactly two thirds to `2.6e-77`
+at `orb8_93048_260`, which has a signed symmetry group of order twelve. -/
+
+/-- The quadratic reading of an outer product is the product of the two dot products. -/
+theorem dotProduct_vecMulVec_mulVec_self_pair (vecLeft vecRight probe : Fin 6 → ℝ) :
+    probe ⬝ᵥ (Matrix.vecMulVec vecLeft vecRight *ᵥ probe)
+      = (probe ⬝ᵥ vecLeft) * (probe ⬝ᵥ vecRight) := by
+  rw [vecMulVec_mulVec_eq, dotProduct_smul, smul_eq_mul, dotProduct_comm vecRight probe]
+  ring
+
+/-- **THE GRAM MATRIX** of the first-order map, in closed form:
+`Gram(T,T') = 4 (a_T . a_T')(b_T . b_T') + <y_T^2, y_T'^2> - 1/6`.  The two chart readings are
+`a_T . a_T' = y_T^T P y_T'` and `b_T . b_T' = y_T^T (1 - P) y_T'`, so the definition mentions
+no frame.  Never build this object through the first-order map. -/
+noncomputable def chartGramMatrix (chart : Matrix (Fin 6) (Fin 6) ℝ)
+    (tightDir : Finset (Fin 6) → (Fin 6 → ℝ)) (first second : Finset (Fin 6)) : ℝ :=
+  4 * ((tightDir first ⬝ᵥ (chart *ᵥ tightDir second))
+      * (tightDir first ⬝ᵥ ((1 - chart) *ᵥ tightDir second)))
+    + (∑ atomIndex : Fin 6,
+        tightDir first atomIndex ^ 2 * tightDir second atomIndex ^ 2)
+    - (6 : ℝ)⁻¹
+
+/-- A form that commutes with an idempotent has a vanishing cross block. -/
+theorem chart_mul_assembly_mul_one_sub_chart_eq_zero {chart : Matrix (Fin 6) (Fin 6) ℝ}
+    {form : Matrix (Fin 6) (Fin 6) ℝ} (hidem : chart * chart = chart)
+    (hcommute : chart * form = form * chart) :
+    chart * form * (1 - chart) = 0 := by
+  rw [Matrix.mul_sub, Matrix.mul_one, hcommute, Matrix.mul_assoc, hidem, sub_self]
+
+/-- **THE GRAM ANNIHILATES THE MULTIPLIER VECTOR.**  The chart half of the adjoint is the
+cross block of the assembly, which the chart stationarity kills.  The weight half is the
+sum-zero projection of the assembly diagonal, which is one sixth times the all-ones vector.
+So the Gram has rank at most one less than the active count BY CONSTRUCTION, and a plain
+matrix inverse never exists. -/
+theorem sum_multiplier_chartGramMatrix_eq_zero {chart : Matrix (Fin 6) (Fin 6) ℝ}
+    {family : Finset (Finset (Fin 6))} {multiplier : Finset (Fin 6) → ℝ}
+    {tightDir : Finset (Fin 6) → (Fin 6 → ℝ)}
+    (hsymmetric : chartᵀ = chart) (hidem : chart * chart = chart)
+    (hcommute : chart * chartAssemblyMatrix family multiplier tightDir
+      = chartAssemblyMatrix family multiplier tightDir * chart)
+    (hunit : ∀ triple ∈ family, tightDir triple ⬝ᵥ tightDir triple = 1)
+    (hassembly : ∀ atomIndex : Fin 6,
+      ∑ triple ∈ family, multiplier triple * tightDir triple atomIndex ^ 2 = (6 : ℝ)⁻¹)
+    (hmulSum : ∑ triple ∈ family, multiplier triple = 1)
+    {first : Finset (Fin 6)} (hfirst : first ∈ family) :
+    ∑ second ∈ family, chartGramMatrix chart tightDir first second * multiplier second = 0 := by
+  classical
+  have hcross : chart * chartAssemblyMatrix family multiplier tightDir * (1 - chart) = 0 :=
+    chart_mul_assembly_mul_one_sub_chart_eq_zero hidem hcommute
+  have hblock : chart * chartAssemblyMatrix family multiplier tightDir * (1 - chart)
+      = ∑ second ∈ family, multiplier second •
+        Matrix.vecMulVec (chart *ᵥ tightDir second) ((1 - chart) *ᵥ tightDir second) := by
+    rw [chartAssemblyMatrix, Finset.mul_sum, Finset.sum_mul]
+    refine Finset.sum_congr rfl fun second _ => ?_
+    rw [Matrix.mul_smul, Matrix.smul_mul, atomMatrix, mul_vecMulVec_eq, vecMulVec_mul_eq,
+      Matrix.transpose_sub, Matrix.transpose_one, hsymmetric]
+  have hchartPart : ∑ second ∈ family,
+      (4 * ((tightDir first ⬝ᵥ (chart *ᵥ tightDir second))
+          * (tightDir first ⬝ᵥ ((1 - chart) *ᵥ tightDir second)))) * multiplier second = 0 := by
+    have hread : tightDir first
+        ⬝ᵥ ((chart * chartAssemblyMatrix family multiplier tightDir * (1 - chart))
+          *ᵥ tightDir first)
+        = ∑ second ∈ family, multiplier second
+          * ((tightDir first ⬝ᵥ (chart *ᵥ tightDir second))
+            * (tightDir first ⬝ᵥ ((1 - chart) *ᵥ tightDir second))) := by
+      rw [hblock, Matrix.sum_mulVec, dotProduct_sum]
+      refine Finset.sum_congr rfl fun second _ => ?_
+      rw [Matrix.smul_mulVec, dotProduct_smul, smul_eq_mul,
+        dotProduct_vecMulVec_mulVec_self_pair]
+    rw [hcross] at hread
+    simp only [Matrix.zero_mulVec, dotProduct_zero] at hread
+    have hscaled : ∑ second ∈ family,
+        (4 * ((tightDir first ⬝ᵥ (chart *ᵥ tightDir second))
+            * (tightDir first ⬝ᵥ ((1 - chart) *ᵥ tightDir second)))) * multiplier second
+        = 4 * ∑ second ∈ family, multiplier second
+          * ((tightDir first ⬝ᵥ (chart *ᵥ tightDir second))
+            * (tightDir first ⬝ᵥ ((1 - chart) *ᵥ tightDir second))) := by
+      rw [Finset.mul_sum]
+      exact Finset.sum_congr rfl fun second _ => by ring
+    rw [hscaled, ← hread]
+    ring
+  have hsquareSum : ∑ atomIndex : Fin 6, tightDir first atomIndex ^ 2 = 1 := by
+    rw [← hunit first hfirst, dotProduct]
+    exact Finset.sum_congr rfl fun atomIndex _ => pow_two _
+  have hweightPart : ∑ second ∈ family,
+      ((∑ atomIndex : Fin 6, tightDir first atomIndex ^ 2 * tightDir second atomIndex ^ 2)
+        - (6 : ℝ)⁻¹) * multiplier second = 0 := by
+    have hsplit : ∑ second ∈ family,
+        ((∑ atomIndex : Fin 6, tightDir first atomIndex ^ 2 * tightDir second atomIndex ^ 2)
+          - (6 : ℝ)⁻¹) * multiplier second
+        = (∑ second ∈ family, ∑ atomIndex : Fin 6,
+            tightDir first atomIndex ^ 2 * (multiplier second * tightDir second atomIndex ^ 2))
+          - (6 : ℝ)⁻¹ * ∑ second ∈ family, multiplier second := by
+      rw [Finset.mul_sum, ← Finset.sum_sub_distrib]
+      refine Finset.sum_congr rfl fun second _ => ?_
+      rw [sub_mul, Finset.sum_mul]
+      refine congrArg₂ (· - ·) (Finset.sum_congr rfl fun atomIndex _ => by ring) (by ring)
+    rw [hsplit, hmulSum, Finset.sum_comm]
+    have hinner : ∀ atomIndex : Fin 6,
+        ∑ second ∈ family,
+            tightDir first atomIndex ^ 2 * (multiplier second * tightDir second atomIndex ^ 2)
+          = tightDir first atomIndex ^ 2 * (6 : ℝ)⁻¹ := by
+      intro atomIndex
+      rw [← Finset.mul_sum, hassembly atomIndex]
+    rw [Finset.sum_congr rfl fun atomIndex _ => hinner atomIndex, ← Finset.sum_mul, hsquareSum]
+    ring
+  have hexpand : ∀ second ∈ family,
+      chartGramMatrix chart tightDir first second * multiplier second
+        = (4 * ((tightDir first ⬝ᵥ (chart *ᵥ tightDir second))
+            * (tightDir first ⬝ᵥ ((1 - chart) *ᵥ tightDir second)))) * multiplier second
+          + ((∑ atomIndex : Fin 6,
+              tightDir first atomIndex ^ 2 * tightDir second atomIndex ^ 2)
+            - (6 : ℝ)⁻¹) * multiplier second := by
+    intro second _
+    rw [chartGramMatrix]
+    ring
+  rw [Finset.sum_congr rfl hexpand, Finset.sum_add_distrib, hchartPart, hweightPart]
+  ring
+
+/-- **THE FLAT FUNCTIONAL IN THE FRAMES.**  At the skew of a chart direction the functional
+reads `4 b_T^T X a_T - <dt, y_T^2>`.  That is the first-order map with the chart direction
+doubled, and the factor two is the Cayley normalization the module carries throughout. -/
+theorem chartFlatFunctional_of_frames {chart : Matrix (Fin 6) (Fin 6) ℝ}
+    {frameV frameK : Matrix (Fin 6) (Fin 3) ℝ} (hunitV : frameVᵀ * frameV = 1)
+    (hchartV : frameV * frameVᵀ = chart) (hcross : frameVᵀ * frameK = 0)
+    (dir : Matrix (Fin 3) (Fin 3) ℝ) (weightDir tightVec : Fin 6 → ℝ) :
+    chartFlatFunctional chart (frameK * dir * frameVᵀ - frameV * dirᵀ * frameKᵀ) weightDir
+        tightVec
+      = 4 * ((frameKᵀ *ᵥ tightVec) ⬝ᵥ (dir *ᵥ (frameVᵀ *ᵥ tightVec)))
+        - ∑ atomIndex : Fin 6, weightDir atomIndex * tightVec atomIndex ^ 2 := by
+  have hcrossK : frameKᵀ * frameV = 0 := by
+    have := congrArg Matrix.transpose hcross
+    simpa [Matrix.transpose_mul] using this
+  have hskewChart : (frameK * dir * frameVᵀ - frameV * dirᵀ * frameKᵀ) * chart
+      = frameK * dir * frameVᵀ := by
+    rw [← hchartV, Matrix.sub_mul]
+    rw [show frameK * dir * frameVᵀ * (frameV * frameVᵀ)
+        = frameK * dir * (frameVᵀ * frameV) * frameVᵀ from by simp [Matrix.mul_assoc],
+      hunitV, Matrix.mul_one,
+      show frameV * dirᵀ * frameKᵀ * (frameV * frameVᵀ)
+        = frameV * dirᵀ * (frameKᵀ * frameV) * frameVᵀ from by simp [Matrix.mul_assoc],
+      hcrossK]
+    simp
+  have hchartSkew : chart * (frameK * dir * frameVᵀ - frameV * dirᵀ * frameKᵀ)
+      = -(frameV * dirᵀ * frameKᵀ) := by
+    rw [← hchartV, Matrix.mul_sub]
+    rw [show frameV * frameVᵀ * (frameK * dir * frameVᵀ)
+        = frameV * (frameVᵀ * frameK) * dir * frameVᵀ from by simp [Matrix.mul_assoc],
+      hcross,
+      show frameV * frameVᵀ * (frameV * dirᵀ * frameKᵀ)
+        = frameV * (frameVᵀ * frameV) * dirᵀ * frameKᵀ from by simp [Matrix.mul_assoc],
+      hunitV]
+    simp
+  have hleft : tightVec ⬝ᵥ ((frameK * dir * frameVᵀ) *ᵥ tightVec)
+      = (frameKᵀ *ᵥ tightVec) ⬝ᵥ (dir *ᵥ (frameVᵀ *ᵥ tightVec)) := by
+    rw [show frameK * dir * frameVᵀ = frameK * (dir * frameVᵀ) from by simp [Matrix.mul_assoc],
+      ← Matrix.mulVec_mulVec, ← Matrix.mulVec_mulVec,
+      ← dotProduct_mulVec_transpose frameK tightVec (dir *ᵥ (frameVᵀ *ᵥ tightVec))]
+  have hright : tightVec ⬝ᵥ ((frameV * dirᵀ * frameKᵀ) *ᵥ tightVec)
+      = (frameKᵀ *ᵥ tightVec) ⬝ᵥ (dir *ᵥ (frameVᵀ *ᵥ tightVec)) := by
+    rw [show frameV * dirᵀ * frameKᵀ = frameV * (dirᵀ * frameKᵀ) from by simp [Matrix.mul_assoc],
+      ← Matrix.mulVec_mulVec, ← Matrix.mulVec_mulVec,
+      ← dotProduct_mulVec_transpose frameV tightVec (dirᵀ *ᵥ (frameKᵀ *ᵥ tightVec)),
+      dotProduct_comm (frameVᵀ *ᵥ tightVec) (dirᵀ *ᵥ (frameKᵀ *ᵥ tightVec)),
+      dotProduct_mulVec_transpose dir (frameKᵀ *ᵥ tightVec) (frameVᵀ *ᵥ tightVec)]
+  have hdiagonal : tightVec ⬝ᵥ (Matrix.diagonal weightDir *ᵥ tightVec)
+      = ∑ atomIndex : Fin 6, weightDir atomIndex * tightVec atomIndex ^ 2 := by
+    simp only [dotProduct, Matrix.mulVec, Matrix.diagonal_apply, ite_mul, zero_mul,
+      Finset.sum_ite_eq, Finset.mem_univ, ite_true]
+    exact Finset.sum_congr rfl fun atomIndex _ => by ring
+  rw [chartFlatFunctional, chartSlopeMatrix, Matrix.sub_mulVec, dotProduct_sub,
+    Matrix.smul_mulVec, dotProduct_smul, smul_eq_mul, Matrix.sub_mulVec, dotProduct_sub,
+    hskewChart, hchartSkew, hdiagonal, hleft]
+  simp only [Matrix.neg_mulVec, dotProduct_neg, hright]
+  ring
+
+/-- A matrix unit reads one entry of the left vector and one entry of the right vector. -/
+theorem dotProduct_single_mulVec (vecLeft : Fin 3 → ℝ) (rowDir colDir : Fin 3)
+    (vecRight : Fin 3 → ℝ) :
+    vecLeft ⬝ᵥ (Matrix.single rowDir colDir (1 : ℝ) *ᵥ vecRight)
+      = vecLeft rowDir * vecRight colDir := by
+  rw [Matrix.single_mulVec, dotProduct, Finset.sum_eq_single rowDir]
+  · simp
+  · intro other _ hne
+    simp [hne]
+  · intro hnot
+    exact absurd (Finset.mem_univ rowDir) hnot
+
+/-- **THE CHART HALF OF THE GRAM.**  The pairing of two first-order readings over the nine
+matrix units is `4 (a_T . a_T')(b_T . b_T')`. -/
+theorem sum_single_pairing_eq (chartFirst chartSecond complementFirst complementSecond :
+    Fin 3 → ℝ) :
+    ∑ rowDir : Fin 3, ∑ colDir : Fin 3,
+        (2 * (complementFirst ⬝ᵥ (Matrix.single rowDir colDir (1 : ℝ) *ᵥ chartFirst)))
+          * (2 * (complementSecond ⬝ᵥ (Matrix.single rowDir colDir (1 : ℝ) *ᵥ chartSecond)))
+      = 4 * ((chartFirst ⬝ᵥ chartSecond) * (complementFirst ⬝ᵥ complementSecond)) := by
+  simp only [dotProduct_single_mulVec]
+  have hstep : ∀ rowDir : Fin 3, ∑ colDir : Fin 3,
+      (2 * (complementFirst rowDir * chartFirst colDir))
+        * (2 * (complementSecond rowDir * chartSecond colDir))
+      = (4 * (complementFirst rowDir * complementSecond rowDir))
+        * ∑ colDir : Fin 3, chartFirst colDir * chartSecond colDir := by
+    intro rowDir
+    rw [Finset.mul_sum]
+    exact Finset.sum_congr rfl fun colDir _ => by ring
+  rw [Finset.sum_congr rfl fun rowDir _ => hstep rowDir, ← Finset.sum_mul, ← Finset.mul_sum,
+    dotProduct, dotProduct]
+  ring
+
+/-- **THE WEIGHT HALF OF THE GRAM.**  The pairing of two first-order readings over the five
+sum-zero directions is `<y_T^2, y_T'^2> - 1/6`.  The subtraction is there because each squared
+tight vector has total mass one. -/
+theorem sum_weightDirection_pairing_eq (weightBasis : Fin 5 → (Fin 6 → ℝ))
+    (squareFirst squareSecond : Fin 6 → ℝ)
+    (hcomplete : ∀ rowIndex colIndex : Fin 6,
+      (∑ dirIndex : Fin 5, weightBasis dirIndex rowIndex * weightBasis dirIndex colIndex)
+          + (6 : ℝ)⁻¹
+        = if rowIndex = colIndex then 1 else 0)
+    (hfirstMass : ∑ atomIndex : Fin 6, squareFirst atomIndex = 1)
+    (hsecondMass : ∑ atomIndex : Fin 6, squareSecond atomIndex = 1) :
+    ∑ dirIndex : Fin 5,
+        (∑ atomIndex : Fin 6, weightBasis dirIndex atomIndex * squareFirst atomIndex)
+          * ∑ atomIndex : Fin 6, weightBasis dirIndex atomIndex * squareSecond atomIndex
+      = (∑ atomIndex : Fin 6, squareFirst atomIndex * squareSecond atomIndex) - (6 : ℝ)⁻¹ := by
+  have hexpand : ∀ dirIndex : Fin 5,
+      (∑ atomIndex : Fin 6, weightBasis dirIndex atomIndex * squareFirst atomIndex)
+        * (∑ atomIndex : Fin 6, weightBasis dirIndex atomIndex * squareSecond atomIndex)
+      = ∑ rowIndex : Fin 6, ∑ colIndex : Fin 6,
+          (squareFirst rowIndex * squareSecond colIndex)
+            * (weightBasis dirIndex rowIndex * weightBasis dirIndex colIndex) := by
+    intro dirIndex
+    rw [Finset.sum_mul_sum]
+    exact Finset.sum_congr rfl fun rowIndex _ => Finset.sum_congr rfl fun colIndex _ => by ring
+  rw [Finset.sum_congr rfl fun dirIndex _ => hexpand dirIndex, Finset.sum_comm]
+  have hinner : ∀ rowIndex : Fin 6,
+      ∑ dirIndex : Fin 5, ∑ colIndex : Fin 6,
+          (squareFirst rowIndex * squareSecond colIndex)
+            * (weightBasis dirIndex rowIndex * weightBasis dirIndex colIndex)
+        = ∑ colIndex : Fin 6, (squareFirst rowIndex * squareSecond colIndex)
+            * ((if rowIndex = colIndex then (1 : ℝ) else 0) - (6 : ℝ)⁻¹) := by
+    intro rowIndex
+    rw [Finset.sum_comm]
+    refine Finset.sum_congr rfl fun colIndex _ => ?_
+    rw [← Finset.mul_sum]
+    congr 1
+    rw [← hcomplete rowIndex colIndex]
+    ring
+  rw [Finset.sum_congr rfl fun rowIndex _ => hinner rowIndex]
+  have hdiagonal : ∀ rowIndex : Fin 6,
+      ∑ colIndex : Fin 6, (squareFirst rowIndex * squareSecond colIndex)
+          * ((if rowIndex = colIndex then (1 : ℝ) else 0) - (6 : ℝ)⁻¹)
+        = squareFirst rowIndex * squareSecond rowIndex
+          - (6 : ℝ)⁻¹ * (squareFirst rowIndex * ∑ colIndex : Fin 6, squareSecond colIndex) := by
+    intro rowIndex
+    have hsplit : ∀ colIndex : Fin 6,
+        (squareFirst rowIndex * squareSecond colIndex)
+            * ((if rowIndex = colIndex then (1 : ℝ) else 0) - (6 : ℝ)⁻¹)
+          = (if rowIndex = colIndex then squareFirst rowIndex * squareSecond colIndex else 0)
+            - (6 : ℝ)⁻¹ * (squareFirst rowIndex * squareSecond colIndex) := by
+      intro colIndex
+      by_cases hsame : rowIndex = colIndex
+      · simp only [hsame, if_true]; ring
+      · simp only [hsame, if_false]; ring
+    rw [Finset.sum_congr rfl fun colIndex _ => hsplit colIndex, Finset.sum_sub_distrib,
+      Finset.sum_ite_eq]
+    simp only [Finset.mem_univ, ite_true]
+    rw [← Finset.mul_sum, ← Finset.mul_sum]
+  rw [Finset.sum_congr rfl fun rowIndex _ => hdiagonal rowIndex, Finset.sum_sub_distrib,
+    hsecondMass]
+  simp only [mul_one, ← Finset.mul_sum, hfirstMass]
 
 end Gtz
