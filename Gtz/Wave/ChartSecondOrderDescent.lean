@@ -48,6 +48,13 @@ below the value, and the moved point beats the crux.
 * `StraightSecondOrderDescentLawSixThree`,
   `gtzWeighted_six_three_of_straightSecondOrderDescentLaw`: the corollary with no
   second-order correction, which is the form the measured law takes.
+* `rayleighCoefficientTwo_correction_split`, `nonempty_secondOrderDescentCertificate_of_neg_average`,
+  `gtzWeighted_six_three_of_weakSecondOrderDescentLaw`: **THE AVERAGE REDUCTION**, one
+  scalar inequality for the whole active family.
+* `chartAssemblyMap_surjective`, `exists_correction_of_card_eq_six`,
+  `SixThreeCrux.false_of_neg_average_of_card_eq_six`,
+  `isSixThreeActiveCountExcluded_six_of_averageDescentLaw`: **THE COUNT-SIX RUNG**, with
+  the covering hypothesis discharged.
 * `dotProduct_chartShiftedGap_mulVec_le_smul`: **THE LEVEL CAP.**  With every shifted
   weight at least a floor, `P - diag t - v <= (1 - floor) 1` at a symmetric idempotent
   chart.  The projector half is the kernel lemma
@@ -80,6 +87,31 @@ numeric forks the inequality reads `|X^T b_T|^2 - |X a_T|^2 < |u_T|^2` with
 `u_T = (K0 X a_T + V0 X^T b_T - dt * y_T)|_T`, `a_T = V0^T y_T` and `b_T = K0^T y_T`, and
 the flatness field is the criticality `2 b_T^T X a_T = <dt, y_T^2>`.
 
+## The average law: one scalar inequality instead of twenty
+
+The correction enters the coefficient of a block through ONE functional, and it is the
+functional the first order already uses:
+
+    `chartCurvatureMatrix P K K2 dtt = chartStraightCurvatureMatrix P K + chartSlopeMatrix P K2 dtt`.
+
+So the correction shifts the vector of block coefficients by `Phi(K2, dtt)`, with
+`Phi_T(X, d) = 2 <y_T, [X, P] y_T> - <d, y_T^2>`.  Let `mu` be a stationarity multiplier of
+the crux.  Its total mass on the active family is one, and the image of `Phi` lies in the
+orthogonal complement of `mu`.  If `Phi` covers that complement, the shift levels every
+block coefficient at the average `c = sum_T mu_T q_T`, and ONE scalar inequality `c < 0`
+gives a certificate.  `WeakSecondOrderDescentLawSixThree` and
+`gtzWeighted_six_three_of_weakSecondOrderDescentLaw` carry this form.
+
+At EXACTLY six active blocks the covering hypothesis is free, and the weight half of `Phi`
+carries it alone.  The assembly map `d -> (<d, y_T^2>)_T` is injective, because the kernel
+assembly diagonal `sum_T mu_T y_{T,c}^2 = 1/6` turns a kernel vector into one of
+coordinate sum zero and the kernel flat-weight exclusion then makes it zero.  Source and
+target both have dimension six, so the map is onto.
+`Gtz.SixThreeCrux.false_of_neg_average_of_card_eq_six` and
+`isSixThreeActiveCountExcluded_six_of_averageDescentLaw` close the count-six rung of the
+index ladder, which the kernel floor `Gtz.SixThreeCrux.six_le_card_chartArgmaxFamily` makes
+the first case.
+
 ## The measured quantity
 
 The numeric forks measure `q_T = |X^T b_T|^2 - |X a_T|^2 - u_T^T M_T^+ u_T` on the
@@ -99,6 +131,7 @@ with an explicit constant.  No claim that a certificate exists.  The law is a de
 import Mathlib
 import Gtz.Quantitative.ChartSecondOrderStep
 import Gtz.Quantitative.ChartWeightBox
+import Gtz.Wave.FlatWeightExclusionGeneral
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -1856,5 +1889,545 @@ theorem crudeDescentLawSixThree_of_gtzWeighted (hgtz : GtzWeighted 6 3) :
 theorem gtzWeighted_six_three_iff_crudeDescentLaw :
     GtzWeighted 6 3 ↔ CrudeDescentLawSixThree :=
   ⟨crudeDescentLawSixThree_of_gtzWeighted, gtzWeighted_six_three_of_crudeDescentLaw⟩
+
+/-! ## THE AVERAGE LAW: ONE SCALAR INEQUALITY INSTEAD OF TWENTY
+
+The second-order correction enters the coefficient of a block through ONE functional, and
+it is the same functional that the first order uses:
+
+    `chartCurvatureMatrix P K K2 dtt = chartStraightCurvatureMatrix P K + chartSlopeMatrix P K2 dtt`.
+
+So the correction shifts the vector of block coefficients by `Phi(K2, dtt)`, with
+`Phi_T(X, d) = 2 <y_T, [X, P] y_T> - <d, y_T^2>`.  Let `mu` be a stationarity multiplier
+of the crux, which sums to one on the active family.  If the image of `Phi` covers the
+orthogonal complement of `mu`, the shift makes every coefficient equal to the average
+`c = sum_T mu_T q_T`.  Then ONE scalar inequality `c < 0` gives a certificate, and the
+twenty block inequalities of the crude law collapse to it. -/
+
+/-- **THE FLAT FUNCTIONAL** `Phi_T(X, d) = 2 <y, [X, P] y> - <d, y^2>`: the slope form of a
+skew generator and a weight direction at a tight direction.  The first order uses it as
+the criticality, and the second order uses it as the correction shift. -/
+def chartFlatFunctional (projection skew : Matrix (Fin size) (Fin size) ℝ)
+    (weightDir tightVec : Fin size → ℝ) : ℝ :=
+  tightVec ⬝ᵥ (chartSlopeMatrix projection skew weightDir *ᵥ tightVec)
+
+/-- **THE CURVATURE MATRIX SPLITS OFF ITS CORRECTION AS A SLOPE MATRIX.** -/
+theorem chartCurvatureMatrix_eq_add (projection skew correction : Matrix (Fin size) (Fin size) ℝ)
+    (weightCorr : Fin size → ℝ) :
+    chartCurvatureMatrix projection skew correction weightCorr
+      = chartStraightCurvatureMatrix projection skew
+        + chartSlopeMatrix projection correction weightCorr := by
+  rw [chartCurvatureMatrix, chartCurvatureCore, chartStraightCurvatureMatrix, chartSlopeMatrix]
+  abel
+
+/-- **THE CORRECTION SHIFTS THE SECOND COEFFICIENT BY THE FLAT FUNCTIONAL.** -/
+theorem rayleighCoefficientTwo_correction_split
+    (gap slope projection skew correction : Matrix (Fin size) (Fin size) ℝ)
+    (weightCorr tightVec testVec : Fin size → ℝ) :
+    rayleighCoefficientTwo gap slope (chartCurvatureMatrix projection skew correction weightCorr)
+        tightVec testVec
+      = rayleighCoefficientTwo gap slope (chartStraightCurvatureMatrix projection skew)
+          tightVec testVec
+        + chartFlatFunctional projection correction weightCorr tightVec := by
+  rw [rayleighCoefficientTwo, rayleighCoefficientTwo, chartFlatFunctional,
+    chartCurvatureMatrix_eq_add, Matrix.add_mulVec, dotProduct_add]
+  ring
+
+/-- **THE STRAIGHT SECOND COEFFICIENT** of one block at a chart point: the second Rayleigh
+coefficient with no correction. -/
+noncomputable def straightSecondCoefficient (point : ChartPoint 6 3)
+    (skew : Matrix (Fin 6) (Fin 6) ℝ) (weightDir tightVec testVec : Fin 6 → ℝ) : ℝ :=
+  rayleighCoefficientTwo (chartShiftedGap point.chart point.weight (chartObjective point))
+    (chartSlopeMatrix point.chart skew weightDir)
+    (chartStraightCurvatureMatrix point.chart skew) tightVec testVec
+
+/-- The corrected coefficient of a block is its straight coefficient plus the flat
+functional of the correction pair. -/
+theorem rayleighCoefficientTwo_eq_straight_add_flat (point : ChartPoint 6 3)
+    (skew correction : Matrix (Fin 6) (Fin 6) ℝ)
+    (weightDir weightCorr tightVec testVec : Fin 6 → ℝ) :
+    rayleighCoefficientTwo (chartShiftedGap point.chart point.weight (chartObjective point))
+        (chartSlopeMatrix point.chart skew weightDir)
+        (chartCurvatureMatrix point.chart skew correction weightCorr) tightVec testVec
+      = straightSecondCoefficient point skew weightDir tightVec testVec
+        + chartFlatFunctional point.chart correction weightCorr tightVec := by
+  rw [straightSecondCoefficient, rayleighCoefficientTwo_correction_split]
+
+/-- **THE AVERAGE BUILDS THE CERTIFICATE.**  Take a critical direction, a multiplier that
+sums to one on the active family, and a correction functional that reaches every target
+orthogonal to the multiplier.  A strictly negative weighted average of the straight
+coefficients then gives a second-order descent certificate, because the correction levels
+every block coefficient at that average. -/
+theorem nonempty_secondOrderDescentCertificate_of_neg_average (crux : SixThreeCrux)
+    {skew : Matrix (Fin 6) (Fin 6) ℝ} (hskew : skewᵀ = -skew)
+    {weightDir : Fin 6 → ℝ} (hdirSum : ∑ atomIndex : Fin 6, weightDir atomIndex = 0)
+    {tightDir testVec : Finset (Fin 6) → (Fin 6 → ℝ)}
+    (htight : ∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+      IsChartTightDirection (chartPointOfDesign crux.design).chart
+        (chartPointOfDesign crux.design).weight
+        (chartObjective (chartPointOfDesign crux.design)) triple (tightDir triple))
+    (hsupport : ∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+      ∀ atomIndex : Fin 6, atomIndex ∉ triple → testVec triple atomIndex = 0)
+    (hflat : ∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+      chartFlatFunctional (chartPointOfDesign crux.design).chart skew weightDir
+        (tightDir triple) = 0)
+    {multiplier : Finset (Fin 6) → ℝ}
+    (hmulSum : ∑ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+      multiplier triple = 1)
+    (honto : ∀ target : Finset (Fin 6) → ℝ,
+      ∑ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+          multiplier triple * target triple = 0 →
+      ∃ (correction : Matrix (Fin 6) (Fin 6) ℝ) (weightCorr : Fin 6 → ℝ),
+        correctionᵀ = -correction
+          ∧ (∑ atomIndex : Fin 6, weightCorr atomIndex = 0)
+          ∧ ∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+              chartFlatFunctional (chartPointOfDesign crux.design).chart correction weightCorr
+                (tightDir triple) = target triple)
+    (hneg : ∑ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+        multiplier triple * straightSecondCoefficient (chartPointOfDesign crux.design) skew
+          weightDir (tightDir triple) (testVec triple) < 0) :
+    Nonempty (SecondOrderDescentCertificate crux) := by
+  classical
+  have hbalanced : ∑ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+      multiplier triple
+        * ((∑ other ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+              multiplier other * straightSecondCoefficient (chartPointOfDesign crux.design) skew
+                weightDir (tightDir other) (testVec other))
+          - straightSecondCoefficient (chartPointOfDesign crux.design) skew weightDir
+              (tightDir triple) (testVec triple)) = 0 := by
+    have hrewrite : ∀ triple : Finset (Fin 6),
+        multiplier triple
+          * ((∑ other ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+                multiplier other * straightSecondCoefficient (chartPointOfDesign crux.design) skew
+                  weightDir (tightDir other) (testVec other))
+            - straightSecondCoefficient (chartPointOfDesign crux.design) skew weightDir
+                (tightDir triple) (testVec triple))
+        = (∑ other ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+              multiplier other * straightSecondCoefficient (chartPointOfDesign crux.design) skew
+                weightDir (tightDir other) (testVec other)) * multiplier triple
+          - multiplier triple * straightSecondCoefficient (chartPointOfDesign crux.design) skew
+              weightDir (tightDir triple) (testVec triple) := by
+      intro triple
+      ring
+    rw [Finset.sum_congr rfl fun triple _ => hrewrite triple, Finset.sum_sub_distrib,
+      ← Finset.mul_sum, hmulSum, mul_one, sub_self]
+  obtain ⟨correction, weightCorr, hcorrSkew, hcorrSum, hphi⟩ := honto _ hbalanced
+  refine ⟨⟨skew, hskew, correction, hcorrSkew, weightDir, hdirSum, weightCorr, hcorrSum,
+    tightDir, htight, testVec, hsupport, hflat, fun triple hmem => ?_⟩⟩
+  rw [rayleighCoefficientTwo_eq_straight_add_flat, hphi triple hmem]
+  have hcancel : straightSecondCoefficient (chartPointOfDesign crux.design) skew weightDir
+        (tightDir triple) (testVec triple)
+      + ((∑ other ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+            multiplier other * straightSecondCoefficient (chartPointOfDesign crux.design) skew
+              weightDir (tightDir other) (testVec other))
+        - straightSecondCoefficient (chartPointOfDesign crux.design) skew weightDir
+            (tightDir triple) (testVec triple))
+      = ∑ other ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+          multiplier other * straightSecondCoefficient (chartPointOfDesign crux.design) skew
+            weightDir (tightDir other) (testVec other) := by
+    ring
+  rw [hcancel]
+  exact hneg
+
+/-- **THE AVERAGE LAW.**  Every crux carries a critical direction, a multiplier of total
+mass one, a correction functional onto the orthogonal complement of that multiplier, and a
+strictly negative weighted average of the straight second coefficients. -/
+def WeakSecondOrderDescentLawSixThree : Prop :=
+  ∀ crux : SixThreeCrux,
+    ∃ (skew : Matrix (Fin 6) (Fin 6) ℝ) (weightDir : Fin 6 → ℝ)
+      (tightDir testVec : Finset (Fin 6) → (Fin 6 → ℝ)) (multiplier : Finset (Fin 6) → ℝ),
+      skewᵀ = -skew
+      ∧ (∑ atomIndex : Fin 6, weightDir atomIndex = 0)
+      ∧ (∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+          IsChartTightDirection (chartPointOfDesign crux.design).chart
+            (chartPointOfDesign crux.design).weight
+            (chartObjective (chartPointOfDesign crux.design)) triple (tightDir triple))
+      ∧ (∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+          ∀ atomIndex : Fin 6, atomIndex ∉ triple → testVec triple atomIndex = 0)
+      ∧ (∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+          chartFlatFunctional (chartPointOfDesign crux.design).chart skew weightDir
+            (tightDir triple) = 0)
+      ∧ (∑ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design), multiplier triple = 1)
+      ∧ (∀ target : Finset (Fin 6) → ℝ,
+          ∑ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+              multiplier triple * target triple = 0 →
+          ∃ (correction : Matrix (Fin 6) (Fin 6) ℝ) (weightCorr : Fin 6 → ℝ),
+            correctionᵀ = -correction
+              ∧ (∑ atomIndex : Fin 6, weightCorr atomIndex = 0)
+              ∧ ∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+                  chartFlatFunctional (chartPointOfDesign crux.design).chart correction weightCorr
+                    (tightDir triple) = target triple)
+      ∧ (∑ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+          multiplier triple * straightSecondCoefficient (chartPointOfDesign crux.design) skew
+            weightDir (tightDir triple) (testVec triple) < 0)
+
+/-- **THE REDUCTION TO ONE SCALAR INEQUALITY.** -/
+theorem gtzWeighted_six_three_of_weakSecondOrderDescentLaw
+    (hlaw : WeakSecondOrderDescentLawSixThree) : GtzWeighted 6 3 := by
+  refine gtzWeighted_six_three_of_isEmpty_sixThreeCrux ⟨fun crux => ?_⟩
+  obtain ⟨skew, weightDir, tightDir, testVec, multiplier, hskew, hdirSum, htight, hsupport,
+    hflat, hmulSum, honto, hneg⟩ := hlaw crux
+  exact (nonempty_secondOrderDescentCertificate_of_neg_average crux hskew hdirSum htight
+    hsupport hflat hmulSum honto hneg).elim crux.false_of_secondOrderDescentCertificate
+
+/-- The target gives the average law, because the target leaves no crux. -/
+theorem weakSecondOrderDescentLawSixThree_of_gtzWeighted (hgtz : GtzWeighted 6 3) :
+    WeakSecondOrderDescentLawSixThree :=
+  fun crux => (not_gtzWeighted_six_three_of_sixThreeCrux crux hgtz).elim
+
+/-- **THE AVERAGE LAW IS THE TARGET.** -/
+theorem gtzWeighted_six_three_iff_weakSecondOrderDescentLaw :
+    GtzWeighted 6 3 ↔ WeakSecondOrderDescentLawSixThree :=
+  ⟨weakSecondOrderDescentLawSixThree_of_gtzWeighted, gtzWeighted_six_three_of_weakSecondOrderDescentLaw⟩
+
+/-! ## THE CORRECTION IS FREE AT SIX ACTIVE BLOCKS
+
+The weight half of the flat functional alone carries the shift.  Read it as a linear map
+from the weight directions to the block energies:
+
+    `chartAssemblyMap(d)_T = <d, y_T^2>`.
+
+The kernel gives the two facts that make this map injective at a crux.  The assembly
+diagonal `sum_T mu_T y_{T,c}^2 = 1/6` (`Gtz.SixThreeCrux.exists_multiplier_assembly_totalEigenSquareRow`)
+turns a kernel vector into one of coordinate sum zero, and the flat-weight exclusion
+(`Gtz.SixThreeCrux.eigenSquareRow_annihilator_eq_zero`) then makes it zero.  At exactly six
+active blocks the source and the target both have dimension six, so the injective map is
+onto, and the correction of the average law costs nothing.  The count floor
+`Gtz.SixThreeCrux.six_le_card_chartArgmaxFamily` makes six the first case. -/
+
+/-- The diagonal form reads the weighted squares. -/
+theorem dotProduct_diagonal_mulVec_self (direction probe : Fin size → ℝ) :
+    probe ⬝ᵥ (Matrix.diagonal direction *ᵥ probe)
+      = ∑ atomIndex : Fin size, direction atomIndex * probe atomIndex ^ 2 := by
+  have hkey := dotProduct_chartStationaryGap_mulVec_eq
+    (0 : Matrix (Fin size) (Fin size) ℝ) direction probe
+  rw [chartStationaryGap, zero_sub, Matrix.neg_mulVec, dotProduct_neg, Matrix.zero_mulVec,
+    dotProduct_zero, zero_sub, neg_inj] at hkey
+  exact hkey
+
+/-- **THE FLAT FUNCTIONAL WITH NO SKEW PART** is the negated block energy of the weight
+direction. -/
+theorem chartFlatFunctional_zero_skew (projection : Matrix (Fin size) (Fin size) ℝ)
+    (weightDir tightVec : Fin size → ℝ) :
+    chartFlatFunctional projection 0 weightDir tightVec
+      = -∑ atomIndex : Fin size, weightDir atomIndex * tightVec atomIndex ^ 2 := by
+  rw [chartFlatFunctional, chartSlopeMatrix, Matrix.zero_mul, Matrix.mul_zero, sub_zero,
+    smul_zero, zero_sub, Matrix.neg_mulVec, dotProduct_neg, dotProduct_diagonal_mulVec_self]
+
+/-- **THE ASSEMBLY MAP** of a family of tight directions: a weight direction maps to the
+vector of its block energies. -/
+noncomputable def chartAssemblyMap (family : Finset (Finset (Fin 6)))
+    (tightDir : Finset (Fin 6) → (Fin 6 → ℝ)) :
+    (Fin 6 → ℝ) →ₗ[ℝ] ({triple : Finset (Fin 6) // triple ∈ family} → ℝ) where
+  toFun := fun direction triple =>
+    ∑ atomIndex : Fin 6, direction atomIndex * tightDir (triple : Finset (Fin 6)) atomIndex ^ 2
+  map_add' := by
+    intro first second
+    funext triple
+    simp only [Pi.add_apply, add_mul]
+    exact Finset.sum_add_distrib
+  map_smul' := by
+    intro scalar direction
+    funext triple
+    simp only [Pi.smul_apply, smul_eq_mul, RingHom.id_apply, Finset.mul_sum]
+    exact Finset.sum_congr rfl fun atomIndex _ => by ring
+
+/-- The multiplier pairing of the block energies reads the coordinate sum. -/
+theorem sum_multiplier_mul_blockEnergy_eq {family : Finset (Finset (Fin 6))}
+    {tightDir : Finset (Fin 6) → (Fin 6 → ℝ)} {multiplier : Finset (Fin 6) → ℝ}
+    (hassembly : ∀ atomIndex : Fin 6,
+      ∑ triple ∈ family, multiplier triple * tightDir triple atomIndex ^ 2 = (6 : ℝ)⁻¹)
+    (direction : Fin 6 → ℝ) :
+    ∑ triple ∈ family, multiplier triple
+        * ∑ atomIndex : Fin 6, direction atomIndex * tightDir triple atomIndex ^ 2
+      = (6 : ℝ)⁻¹ * ∑ atomIndex : Fin 6, direction atomIndex := by
+  have hswap : ∑ triple ∈ family, multiplier triple
+        * ∑ atomIndex : Fin 6, direction atomIndex * tightDir triple atomIndex ^ 2
+      = ∑ atomIndex : Fin 6, direction atomIndex
+          * ∑ triple ∈ family, multiplier triple * tightDir triple atomIndex ^ 2 := by
+    simp only [Finset.mul_sum]
+    rw [Finset.sum_comm]
+    exact Finset.sum_congr rfl fun atomIndex _ =>
+      Finset.sum_congr rfl fun triple _ => by ring
+  rw [hswap, Finset.mul_sum]
+  exact Finset.sum_congr rfl fun atomIndex _ => by rw [hassembly atomIndex]; ring
+
+/-- **THE ASSEMBLY MAP IS INJECTIVE AT A CRUX.**  A kernel vector has block energies zero,
+so the multiplier pairing gives coordinate sum zero, and the flat-weight exclusion then
+makes the vector zero. -/
+theorem chartAssemblyMap_injective {family : Finset (Finset (Fin 6))}
+    {tightDir : Finset (Fin 6) → (Fin 6 → ℝ)} {multiplier : Finset (Fin 6) → ℝ}
+    (hassembly : ∀ atomIndex : Fin 6,
+      ∑ triple ∈ family, multiplier triple * tightDir triple atomIndex ^ 2 = (6 : ℝ)⁻¹)
+    (hannihilator : ∀ direction : Fin 6 → ℝ, (∑ atomIndex : Fin 6, direction atomIndex = 0) →
+      (∀ triple ∈ family, ∑ atomIndex : Fin 6,
+        direction atomIndex * tightDir triple atomIndex ^ 2 = 0) → direction = 0) :
+    Function.Injective (chartAssemblyMap family tightDir) := by
+  refine LinearMap.ker_eq_bot.mp (LinearMap.ker_eq_bot'.mpr fun direction hzero => ?_)
+  have hrows : ∀ triple ∈ family, ∑ atomIndex : Fin 6,
+      direction atomIndex * tightDir triple atomIndex ^ 2 = 0 := by
+    intro triple hmem
+    have hentry := congrFun hzero ⟨triple, hmem⟩
+    simpa [chartAssemblyMap] using hentry
+  refine hannihilator direction ?_ hrows
+  have hpaired := sum_multiplier_mul_blockEnergy_eq hassembly direction
+  rw [Finset.sum_eq_zero fun triple hmem => by rw [hrows triple hmem, mul_zero]] at hpaired
+  have hinv : (6 : ℝ)⁻¹ ≠ 0 := by norm_num
+  exact (mul_eq_zero.mp hpaired.symm).resolve_left hinv
+
+/-- **THE ASSEMBLY MAP IS ONTO AT SIX ACTIVE BLOCKS.**  Source and target both have
+dimension six, and the map is injective. -/
+theorem chartAssemblyMap_surjective {family : Finset (Finset (Fin 6))}
+    {tightDir : Finset (Fin 6) → (Fin 6 → ℝ)} {multiplier : Finset (Fin 6) → ℝ}
+    (hcard : family.card = 6)
+    (hassembly : ∀ atomIndex : Fin 6,
+      ∑ triple ∈ family, multiplier triple * tightDir triple atomIndex ^ 2 = (6 : ℝ)⁻¹)
+    (hannihilator : ∀ direction : Fin 6 → ℝ, (∑ atomIndex : Fin 6, direction atomIndex = 0) →
+      (∀ triple ∈ family, ∑ atomIndex : Fin 6,
+        direction atomIndex * tightDir triple atomIndex ^ 2 = 0) → direction = 0) :
+    Function.Surjective (chartAssemblyMap family tightDir) := by
+  have hsource : Module.finrank ℝ (Fin 6 → ℝ) = 6 := by
+    rw [Module.finrank_fintype_fun_eq_card, Fintype.card_fin]
+  have htarget :
+      Module.finrank ℝ ({triple : Finset (Fin 6) // triple ∈ family} → ℝ) = 6 := by
+    rw [Module.finrank_fintype_fun_eq_card, Fintype.card_coe, hcard]
+  exact (LinearMap.injective_iff_surjective_of_finrank_eq_finrank
+    (by rw [hsource, htarget])).mp (chartAssemblyMap_injective hassembly hannihilator)
+
+/-- **THE CORRECTION IS FREE AT SIX ACTIVE BLOCKS.**  Every target orthogonal to the
+multiplier is the flat functional of a weight correction of coordinate sum zero, with no
+skew part at all. -/
+theorem exists_correction_of_card_eq_six {family : Finset (Finset (Fin 6))}
+    {tightDir : Finset (Fin 6) → (Fin 6 → ℝ)} {multiplier : Finset (Fin 6) → ℝ}
+    (hcard : family.card = 6)
+    (hassembly : ∀ atomIndex : Fin 6,
+      ∑ triple ∈ family, multiplier triple * tightDir triple atomIndex ^ 2 = (6 : ℝ)⁻¹)
+    (hannihilator : ∀ direction : Fin 6 → ℝ, (∑ atomIndex : Fin 6, direction atomIndex = 0) →
+      (∀ triple ∈ family, ∑ atomIndex : Fin 6,
+        direction atomIndex * tightDir triple atomIndex ^ 2 = 0) → direction = 0)
+    (projection : Matrix (Fin 6) (Fin 6) ℝ) (target : Finset (Fin 6) → ℝ)
+    (hperp : ∑ triple ∈ family, multiplier triple * target triple = 0) :
+    ∃ (correction : Matrix (Fin 6) (Fin 6) ℝ) (weightCorr : Fin 6 → ℝ),
+      correctionᵀ = -correction
+        ∧ (∑ atomIndex : Fin 6, weightCorr atomIndex = 0)
+        ∧ ∀ triple ∈ family,
+            chartFlatFunctional projection correction weightCorr (tightDir triple)
+              = target triple := by
+  obtain ⟨weightCorr, hmap⟩ := chartAssemblyMap_surjective hcard hassembly hannihilator
+    (fun triple => -target (triple : Finset (Fin 6)))
+  have hrows : ∀ triple ∈ family, ∑ atomIndex : Fin 6,
+      weightCorr atomIndex * tightDir triple atomIndex ^ 2 = -target triple := by
+    intro triple hmem
+    have hentry := congrFun hmap ⟨triple, hmem⟩
+    simpa [chartAssemblyMap] using hentry
+  refine ⟨0, weightCorr, by rw [Matrix.transpose_zero, neg_zero], ?_, ?_⟩
+  · have hpaired := sum_multiplier_mul_blockEnergy_eq hassembly weightCorr
+    have hstep : ∑ triple ∈ family, multiplier triple
+          * ∑ atomIndex : Fin 6, weightCorr atomIndex * tightDir triple atomIndex ^ 2
+        = ∑ triple ∈ family, multiplier triple * -target triple :=
+      Finset.sum_congr rfl fun triple hmem => by rw [hrows triple hmem]
+    rw [hstep] at hpaired
+    have hzeroSide : ∑ triple ∈ family, multiplier triple * -target triple = 0 := by
+      have hcancel : (∑ triple ∈ family, multiplier triple * -target triple)
+          + ∑ triple ∈ family, multiplier triple * target triple = 0 := by
+        rw [← Finset.sum_add_distrib]
+        exact Finset.sum_eq_zero fun triple _ => by ring
+      linarith [hperp]
+    rw [hzeroSide] at hpaired
+    have hinv : (6 : ℝ)⁻¹ ≠ 0 := by norm_num
+    exact (mul_eq_zero.mp hpaired.symm).resolve_left hinv
+  · intro triple hmem
+    rw [chartFlatFunctional_zero_skew, hrows triple hmem, neg_neg]
+
+/-- **THE AMBIENT SPREAD SQUARES TO THE EIGEN-SQUARE ROW.**  The kernel states the assembly
+diagonal and the flat-weight exclusion through `Gtz.totalEigenSquareRow`, and the
+certificate states them through the ambient tight directions.  The two agree. -/
+theorem totalEigenSquareRow_eq_sq_ambientTightSelection
+    (tightVec : Finset (Fin 6) → (Fin 3 → ℝ)) {selected : Finset (Fin 6)}
+    (hcard : selected.card = 3) (atomIndex : Fin 6) :
+    totalEigenSquareRow tightVec selected atomIndex
+      = ambientTightSelection tightVec selected atomIndex ^ 2 := by
+  classical
+  have hambient : ambientTightSelection tightVec selected
+      = selectionInjection (selected.orderEmbOfFin hcard) *ᵥ tightVec selected := by
+    rw [ambientTightSelection, dif_pos hcard]
+  rw [totalEigenSquareRow_of_card tightVec hcard, hambient]
+  simp only [eigenSquareRow]
+  by_cases hmem : atomIndex ∈ selected
+  · obtain ⟨blockIndex, hblock⟩ :
+        ∃ blockIndex, selected.orderEmbOfFin hcard blockIndex = atomIndex := by
+      have hrange : atomIndex ∈ Set.range (selected.orderEmbOfFin hcard) := by
+        rw [Finset.range_orderEmbOfFin selected hcard]
+        exact hmem
+      exact hrange
+    subst hblock
+    rw [selectionInjection_mulVec_apply (selected.orderEmbOfFin hcard).injective]
+    rw [Finset.sum_eq_single blockIndex
+      (fun other _ hother => if_neg fun heq =>
+        hother ((selected.orderEmbOfFin hcard).injective heq))
+      (fun hnot => absurd (Finset.mem_univ blockIndex) hnot)]
+    rw [if_pos rfl]
+  · have hmiss : ∀ blockIndex : Fin 3,
+        selected.orderEmbOfFin hcard blockIndex ≠ atomIndex := by
+      intro blockIndex hcollide
+      refine hmem ?_
+      have hrange : selected.orderEmbOfFin hcard blockIndex
+          ∈ Set.range (selected.orderEmbOfFin hcard) := ⟨blockIndex, rfl⟩
+      rw [Finset.range_orderEmbOfFin selected hcard] at hrange
+      exact hcollide ▸ hrange
+    rw [selectionInjection_mulVec_eq_zero_of_notMem _ _ hmiss,
+      Finset.sum_eq_zero fun blockIndex _ => if_neg (hmiss blockIndex)]
+    ring
+
+/-- The multiplier of a constant assembly diagonal has total mass one, because every tight
+direction is a unit vector. -/
+theorem sum_multiplier_eq_one_of_assembly {family : Finset (Finset (Fin 6))}
+    {tightDir : Finset (Fin 6) → (Fin 6 → ℝ)} {multiplier : Finset (Fin 6) → ℝ}
+    (hassembly : ∀ atomIndex : Fin 6,
+      ∑ triple ∈ family, multiplier triple * tightDir triple atomIndex ^ 2 = (6 : ℝ)⁻¹)
+    (hunit : ∀ triple ∈ family, ∑ atomIndex : Fin 6, tightDir triple atomIndex ^ 2 = 1) :
+    ∑ triple ∈ family, multiplier triple = 1 := by
+  have htotal : ∑ atomIndex : Fin 6,
+      ∑ triple ∈ family, multiplier triple * tightDir triple atomIndex ^ 2
+      = ∑ _atomIndex : Fin 6, (6 : ℝ)⁻¹ :=
+    Finset.sum_congr rfl fun atomIndex _ => hassembly atomIndex
+  rw [Finset.sum_comm] at htotal
+  have hleft : ∑ triple ∈ family, ∑ atomIndex : Fin 6,
+      multiplier triple * tightDir triple atomIndex ^ 2
+      = ∑ triple ∈ family, multiplier triple := by
+    refine Finset.sum_congr rfl fun triple hmem => ?_
+    rw [← Finset.mul_sum, hunit triple hmem, mul_one]
+  rw [hleft] at htotal
+  rw [htotal]
+  simp
+
+/-- **THE CRUX CARRIES A TIGHT SELECTION WITH A CONSTANT ASSEMBLY DIAGONAL AND NO
+ANNIHILATOR.**  The block eigenvector family and the strong-stationarity multiplier are
+kernel content, and so is the flat-weight exclusion. -/
+theorem SixThreeCrux.exists_tightSelection_assembly_annihilator (crux : SixThreeCrux) :
+    ∃ (tightDir : Finset (Fin 6) → (Fin 6 → ℝ)) (multiplier : Finset (Fin 6) → ℝ),
+      (∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+        IsChartTightDirection (chartPointOfDesign crux.design).chart
+          (chartPointOfDesign crux.design).weight
+          (chartObjective (chartPointOfDesign crux.design)) triple (tightDir triple))
+      ∧ (∀ atomIndex : Fin 6,
+        ∑ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+          multiplier triple * tightDir triple atomIndex ^ 2 = (6 : ℝ)⁻¹)
+      ∧ (∀ direction : Fin 6 → ℝ, (∑ atomIndex : Fin 6, direction atomIndex = 0) →
+        (∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+          ∑ atomIndex : Fin 6, direction atomIndex * tightDir triple atomIndex ^ 2 = 0) →
+        direction = 0) := by
+  classical
+  obtain ⟨tightVec, hunit, hEigen⟩ :=
+    exists_unit_chartBlockEigenvectorFamily (chartPointOfDesign crux.design)
+  obtain ⟨multiplier, hassembly⟩ :=
+    crux.exists_multiplier_assembly_totalEigenSquareRow tightVec hunit hEigen
+  refine ⟨ambientTightSelection tightVec, multiplier, fun triple hmem =>
+    isChartTightDirection_ambientTightSelection crux tightVec hunit hEigen hmem, ?_, ?_⟩
+  · intro atomIndex
+    have hcast : (((6 : ℕ) : ℝ))⁻¹ = (6 : ℝ)⁻¹ := by norm_num
+    rw [← hcast, ← hassembly atomIndex]
+    refine Finset.sum_congr rfl fun triple hmem => ?_
+    have hcard : triple.card = 3 :=
+      ((mem_chartArgmaxFamily_iff (chartPointOfDesign crux.design) triple).mp hmem).1
+    rw [totalEigenSquareRow_eq_sq_ambientTightSelection tightVec hcard atomIndex]
+  · intro direction hsum hrows
+    refine crux.eigenSquareRow_annihilator_eq_zero tightVec hunit hEigen direction hsum ?_
+    intro triple hmem
+    have hcard : triple.card = 3 :=
+      ((mem_chartArgmaxFamily_iff (chartPointOfDesign crux.design) triple).mp hmem).1
+    have hconvert : totalEigenSquareRow tightVec triple ⬝ᵥ direction
+        = ∑ atomIndex : Fin 6,
+            direction atomIndex * ambientTightSelection tightVec triple atomIndex ^ 2 := by
+      rw [dotProduct]
+      refine Finset.sum_congr rfl fun atomIndex _ => ?_
+      rw [totalEigenSquareRow_eq_sq_ambientTightSelection tightVec hcard atomIndex]
+      ring
+    rw [hconvert]
+    exact hrows triple hmem
+
+/-- **THE COUNT-SIX STRATUM FALLS TO ONE SCALAR INEQUALITY.**  At exactly six active blocks
+the correction is free, so a critical direction with a strictly negative weighted average
+of the straight second coefficients contradicts the crux.  The average is taken against
+the strong-stationarity multiplier of the kernel's own tight selection. -/
+theorem SixThreeCrux.false_of_neg_average_of_card_eq_six (crux : SixThreeCrux)
+    (hcard : (chartArgmaxFamily (chartPointOfDesign crux.design)).card = 6)
+    (hdescent : ∀ (tightDir : Finset (Fin 6) → (Fin 6 → ℝ)) (multiplier : Finset (Fin 6) → ℝ),
+      (∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+        IsChartTightDirection (chartPointOfDesign crux.design).chart
+          (chartPointOfDesign crux.design).weight
+          (chartObjective (chartPointOfDesign crux.design)) triple (tightDir triple)) →
+      (∀ atomIndex : Fin 6,
+        ∑ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+          multiplier triple * tightDir triple atomIndex ^ 2 = (6 : ℝ)⁻¹) →
+      ∃ (skew : Matrix (Fin 6) (Fin 6) ℝ) (weightDir : Fin 6 → ℝ)
+        (testVec : Finset (Fin 6) → (Fin 6 → ℝ)),
+        skewᵀ = -skew
+          ∧ (∑ atomIndex : Fin 6, weightDir atomIndex = 0)
+          ∧ (∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+              ∀ atomIndex : Fin 6, atomIndex ∉ triple → testVec triple atomIndex = 0)
+          ∧ (∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+              chartFlatFunctional (chartPointOfDesign crux.design).chart skew weightDir
+                (tightDir triple) = 0)
+          ∧ ∑ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+              multiplier triple * straightSecondCoefficient (chartPointOfDesign crux.design)
+                skew weightDir (tightDir triple) (testVec triple) < 0) :
+    False := by
+  classical
+  obtain ⟨tightDir, multiplier, htight, hassembly, hannihilator⟩ :=
+    crux.exists_tightSelection_assembly_annihilator
+  obtain ⟨skew, weightDir, testVec, hskew, hdirSum, hsupport, hflat, hneg⟩ :=
+    hdescent tightDir multiplier htight hassembly
+  have hunitSum : ∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+      ∑ atomIndex : Fin 6, tightDir triple atomIndex ^ 2 = 1 := by
+    intro triple hmem
+    have hunit := (htight triple hmem).isUnit
+    rw [dotProduct] at hunit
+    rw [← hunit]
+    exact Finset.sum_congr rfl fun atomIndex _ => pow_two (tightDir triple atomIndex)
+  have hmulSum := sum_multiplier_eq_one_of_assembly hassembly hunitSum
+  exact (nonempty_secondOrderDescentCertificate_of_neg_average crux hskew hdirSum htight
+    hsupport hflat hmulSum
+    (fun target hperp => exists_correction_of_card_eq_six hcard hassembly hannihilator
+      (chartPointOfDesign crux.design).chart target hperp) hneg).elim
+    crux.false_of_secondOrderDescentCertificate
+
+/-- **THE AVERAGE LAW AT SIX ACTIVE BLOCKS.**  At every crux and every tight selection with
+a constant assembly diagonal there is a critical direction whose weighted average of the
+straight second coefficients is strictly negative. -/
+def AverageDescentLawSixThree : Prop :=
+  ∀ crux : SixThreeCrux,
+    ∀ (tightDir : Finset (Fin 6) → (Fin 6 → ℝ)) (multiplier : Finset (Fin 6) → ℝ),
+      (∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+        IsChartTightDirection (chartPointOfDesign crux.design).chart
+          (chartPointOfDesign crux.design).weight
+          (chartObjective (chartPointOfDesign crux.design)) triple (tightDir triple)) →
+      (∀ atomIndex : Fin 6,
+        ∑ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+          multiplier triple * tightDir triple atomIndex ^ 2 = (6 : ℝ)⁻¹) →
+      ∃ (skew : Matrix (Fin 6) (Fin 6) ℝ) (weightDir : Fin 6 → ℝ)
+        (testVec : Finset (Fin 6) → (Fin 6 → ℝ)),
+        skewᵀ = -skew
+          ∧ (∑ atomIndex : Fin 6, weightDir atomIndex = 0)
+          ∧ (∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+              ∀ atomIndex : Fin 6, atomIndex ∉ triple → testVec triple atomIndex = 0)
+          ∧ (∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+              chartFlatFunctional (chartPointOfDesign crux.design).chart skew weightDir
+                (tightDir triple) = 0)
+          ∧ ∑ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+              multiplier triple * straightSecondCoefficient (chartPointOfDesign crux.design)
+                skew weightDir (tightDir triple) (testVec triple) < 0
+
+/-- **THE COUNT-SIX RUNG FROM THE AVERAGE LAW.**  The kernel floor
+`Gtz.SixThreeCrux.six_le_card_chartArgmaxFamily` makes six the first case of the index
+ladder, and the average law closes it. -/
+theorem isSixThreeActiveCountExcluded_six_of_averageDescentLaw
+    (hlaw : AverageDescentLawSixThree) : IsSixThreeActiveCountExcluded 6 :=
+  fun crux hcount => crux.false_of_neg_average_of_card_eq_six hcount (hlaw crux)
+
+/-- The target gives the average law at six, because the target leaves no crux. -/
+theorem averageDescentLawSixThree_of_gtzWeighted (hgtz : GtzWeighted 6 3) :
+    AverageDescentLawSixThree :=
+  fun crux => (not_gtzWeighted_six_three_of_sixThreeCrux crux hgtz).elim
 
 end Gtz

@@ -46523,3 +46523,26 @@ and the primitive tie package. -/
 #print axioms Gtz.forall_isSixThreeActiveCountExcluded_six_to_twenty_iff_gtzWeighted_six_three
 #print axioms Gtz.posSemidef_one_sub_chart_submatrix
 #print axioms Gtz.SixThreeCrux.levelBlock_le_smul_one
+-- The average law at a (6,3) crux: the correction shifts every block coefficient by the
+-- flat functional, a multiplier of mass one levels the family at its weighted average,
+-- and at exactly six active blocks the assembly map is onto, so the count-six rung of the
+-- index ladder falls to one scalar inequality
+#print axioms Gtz.chartCurvatureMatrix_eq_add
+#print axioms Gtz.rayleighCoefficientTwo_correction_split
+#print axioms Gtz.rayleighCoefficientTwo_eq_straight_add_flat
+#print axioms Gtz.nonempty_secondOrderDescentCertificate_of_neg_average
+#print axioms Gtz.gtzWeighted_six_three_of_weakSecondOrderDescentLaw
+#print axioms Gtz.weakSecondOrderDescentLawSixThree_of_gtzWeighted
+#print axioms Gtz.gtzWeighted_six_three_iff_weakSecondOrderDescentLaw
+#print axioms Gtz.dotProduct_diagonal_mulVec_self
+#print axioms Gtz.chartFlatFunctional_zero_skew
+#print axioms Gtz.sum_multiplier_mul_blockEnergy_eq
+#print axioms Gtz.chartAssemblyMap_injective
+#print axioms Gtz.chartAssemblyMap_surjective
+#print axioms Gtz.exists_correction_of_card_eq_six
+#print axioms Gtz.totalEigenSquareRow_eq_sq_ambientTightSelection
+#print axioms Gtz.sum_multiplier_eq_one_of_assembly
+#print axioms Gtz.SixThreeCrux.exists_tightSelection_assembly_annihilator
+#print axioms Gtz.SixThreeCrux.false_of_neg_average_of_card_eq_six
+#print axioms Gtz.isSixThreeActiveCountExcluded_six_of_averageDescentLaw
+#print axioms Gtz.averageDescentLawSixThree_of_gtzWeighted
