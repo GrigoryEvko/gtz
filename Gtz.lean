@@ -8296,6 +8296,7 @@ import Gtz.Wave.FlatWeightExclusion
 -- certificate with a free test vector, and the crude certificate with no pseudo-inverse
 -- and no eigenvalue.
 import Gtz.Wave.ChartSecondOrderDescent
+import Gtz.Wave.ChordLawSixThree
 -- The flat-weight exclusion with no support hypothesis: a chain of perturbed cruxes, a
 -- repeat by pigeonhole, and the two-step kernel lemma. No crux has a nonzero flat weight
 -- direction, the active count is at least six, and the count-five rung closes.

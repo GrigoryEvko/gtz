@@ -1980,6 +1980,7 @@ import Gtz.Wave.SymmetricCollapseGlobal
 import Gtz.Wave.FlatWeightExclusion
 import Gtz.Wave.FlatWeightExclusionGeneral
 import Gtz.Wave.ChartSecondOrderDescent
+import Gtz.Wave.ChordLawSixThree
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -46698,3 +46699,19 @@ and the primitive tie package. -/
 #print axioms Gtz.assemblyUniqueUpToScale_iff_noChartBalancedRelation
 #print axioms Gtz.SixThreeCrux.exists_rangeWitness_of_assemblyUniqueUpToScale
 #print axioms Gtz.rangeDescentLawSixThree_of_noChartBalancedRelation_of_averageDescentLaw
+
+-- Fork LR, the chord law: a second entry point into the target from the convexity of the
+-- dominance caps in the unit picture, chained through the kernel unit normal form
+#print axioms Gtz.unitFrameOperator_add_smul
+#print axioms Gtz.posSemidef_unitTripleGram_sub_unitFrameOperator_of_chord
+#print axioms Gtz.unitNormalFormSixThree_of_chordLaw
+#print axioms Gtz.gtzWeighted_six_three_of_chordLaw
+#print axioms Gtz.unitFrameOperator_smul
+#print axioms Gtz.unitFrameOperator_sub
+#print axioms Gtz.unitFrameOperator_single
+#print axioms Gtz.posSemidef_unitTripleGram_sub_atomMatrix
+#print axioms Gtz.unitNormalFormSixThree_of_vertexChordLaw
+#print axioms Gtz.gtzWeighted_six_three_of_vertexChordLaw
+#print axioms Gtz.weight_lt_one_of_pos_of_sum_one
+#print axioms Gtz.chordLawSixThree_of_vertexChordLaw
+#print axioms Gtz.gtzWeighted_six_three_of_vertexChordLaw_via_chord
