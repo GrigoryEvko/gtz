@@ -76,6 +76,11 @@ below the value, and the moved point beats the crux.
 * `chartGramMatrix`, `sum_single_pairing_eq`, `sum_weightDirection_pairing_eq`,
   `sum_multiplier_chartGramMatrix_eq_zero`: **THE GRAM MATRIX IN CLOSED FORM**, and its
   annihilation of the multiplier vector.
+* `chartGramMatrix_quadratic_eq_sum_squares`, `chartGramMatrix_mulVec_eq_zero_iff`,
+  `assemblyUniqueUpToScale_iff_noChartBalancedRelation`: **THE KERNEL OF THE GRAM** is the
+  commuting constant-diagonal assemblies, and uniqueness is the absence of a chart-balanced
+  relation.  `rangeDescentLawSixThree_of_noChartBalancedRelation_of_averageDescentLaw`
+  consumes the three.
 * `TraceDescentLawSixThree`, `averageDescentLawSixThree_of_traceDescentLaw`,
   `isSixThreeActiveCountExcluded_six_of_traceDescentLaw`: **THE TRACE CERTIFICATE**, in the
   family form, which is the weaker hypothesis and the stronger theorem.
@@ -3124,17 +3129,44 @@ theorem gtzWeighted_six_three_iff_rangeDescentLaw :
     GtzWeighted 6 3 ↔ RangeDescentLawSixThree :=
   ⟨rangeDescentLawSixThree_of_gtzWeighted, gtzWeighted_six_three_of_rangeDescentLaw⟩
 
-/-- **THE COVERING IS A SUFFICIENT CONDITION FOR THE RANGE LAW.**  Under uniqueness the
-correction of the average law reaches the gap, with the level the weighted average.  The
-measurement refutes uniqueness at larger active families, so this implication is a
-sufficient condition and not a route. -/
-theorem rangeDescentLawSixThree_of_assemblyUnique_of_averageDescentLaw
-    (huniq : AssemblyUniqueLawSixThree) (hlaw : AverageDescentLawSixThree) :
-    RangeDescentLawSixThree := by
+/-- **THE RANGE WITNESS AT ONE CRUX** from the average law and the uniqueness of the assembly
+for one tight selection.  The two range theorems below share this body. -/
+theorem SixThreeCrux.exists_rangeWitness_of_assemblyUniqueUpToScale (crux : SixThreeCrux)
+    (hlaw : AverageDescentLawSixThree)
+    {tightDir : Finset (Fin 6) → (Fin 6 → ℝ)} {multiplier : Finset (Fin 6) → ℝ}
+    (htight : ∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+      IsChartTightDirection (chartPointOfDesign crux.design).chart
+        (chartPointOfDesign crux.design).weight
+        (chartObjective (chartPointOfDesign crux.design)) triple (tightDir triple))
+    (hassembly : ∀ atomIndex : Fin 6,
+      ∑ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+        multiplier triple * tightDir triple atomIndex ^ 2 = (6 : ℝ)⁻¹)
+    (hnonneg : ∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+      0 ≤ multiplier triple)
+    (hunique : AssemblyUniqueUpToScale (chartPointOfDesign crux.design).chart
+      (chartArgmaxFamily (chartPointOfDesign crux.design)) tightDir multiplier) :
+    ∃ (skew correction : Matrix (Fin 6) (Fin 6) ℝ) (weightDir weightCorr : Fin 6 → ℝ)
+      (tightDir testVec : Finset (Fin 6) → (Fin 6 → ℝ)) (level : ℝ),
+      skewᵀ = -skew
+      ∧ correctionᵀ = -correction
+      ∧ (∑ atomIndex : Fin 6, weightDir atomIndex = 0)
+      ∧ (∑ atomIndex : Fin 6, weightCorr atomIndex = 0)
+      ∧ (∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+          IsChartTightDirection (chartPointOfDesign crux.design).chart
+            (chartPointOfDesign crux.design).weight
+            (chartObjective (chartPointOfDesign crux.design)) triple (tightDir triple))
+      ∧ (∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+          ∀ atomIndex : Fin 6, atomIndex ∉ triple → testVec triple atomIndex = 0)
+      ∧ (∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+          chartFlatFunctional (chartPointOfDesign crux.design).chart skew weightDir
+            (tightDir triple) = 0)
+      ∧ level < 0
+      ∧ (∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+          chartFlatFunctional (chartPointOfDesign crux.design).chart correction weightCorr
+              (tightDir triple)
+            = level - straightSecondCoefficient (chartPointOfDesign crux.design) skew weightDir
+                (tightDir triple) (testVec triple)) := by
   classical
-  intro crux
-  obtain ⟨tightDir, multiplier, htight, hassembly, -, hnonneg, -, -, -⟩ :=
-    crux.exists_tightSelection_assembly_annihilator
   obtain ⟨skew, weightDir, testVec, hskew, hdirSum, hsupport, hflat, hneg⟩ :=
     hlaw crux tightDir multiplier htight hassembly hnonneg
   have hunitSum : ∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
@@ -3170,9 +3202,22 @@ theorem rangeDescentLawSixThree_of_assemblyUnique_of_averageDescentLaw
       ← Finset.mul_sum, hmulSum, mul_one, sub_self]
   obtain ⟨correction, weightCorr, hcorrSkew, hcorrSum, hphi⟩ :=
     exists_correction_of_assemblyUniqueUpToScale (chartPointOfDesign crux.design).isSymmetric
-      (huniq crux tightDir multiplier htight hassembly) _ hperp
+      hunique _ hperp
   exact ⟨skew, correction, weightDir, weightCorr, tightDir, testVec, _, hskew, hcorrSkew,
     hdirSum, hcorrSum, htight, hsupport, hflat, hneg, hphi⟩
+
+/-- **THE COVERING IS A SUFFICIENT CONDITION FOR THE RANGE LAW.**  Under uniqueness the
+correction of the average law reaches the gap, with the level the weighted average.  The
+measurement refutes uniqueness at larger active families, so this implication is a
+sufficient condition and not a route. -/
+theorem rangeDescentLawSixThree_of_assemblyUnique_of_averageDescentLaw
+    (huniq : AssemblyUniqueLawSixThree) (hlaw : AverageDescentLawSixThree) :
+    RangeDescentLawSixThree := by
+  intro crux
+  obtain ⟨tightDir, multiplier, htight, hassembly, -, hnonneg, -, -, -⟩ :=
+    crux.exists_tightSelection_assembly_annihilator
+  exact crux.exists_rangeWitness_of_assemblyUniqueUpToScale hlaw htight hassembly hnonneg
+    (huniq crux tightDir multiplier htight hassembly)
 
 /-- **EVERY RUNG OF THE INDEX LADDER FALLS UNDER THE RANGE LAW.** -/
 theorem isSixThreeActiveCountExcluded_of_rangeDescentLaw (hlaw : RangeDescentLawSixThree)
@@ -4827,6 +4872,13 @@ state the certificate with a plain matrix inverse, because that inverse does not
 right ambient index set is the orthogonal complement of the multiplier, of dimension one less
 than the active count, where the Gram is invertible at 17 of 18 window data.
 
+THE KERNEL OF THE GRAM.  The quadratic form of the Gram is a sum of two squares, four times
+the Frobenius norm of the cross block `P Xi_w (1 - P)` plus the centered square sum of the
+diagonal of `Xi_w`.  So the kernel is exactly the commuting constant-diagonal assemblies, the
+corank is one plus the dimension of the chart-balanced relations, and the uniqueness of the
+assembly is the absence of such a relation.  The measured record of the corank is in the
+docstring of `assemblyUniqueUpToScale_iff_noChartBalancedRelation`.
+
 THE CONVENTION, because two objects live here and only one carries the numbers.
 `chartGramMatrix` is the Gram of `Phi`, whose chart reading has the coefficient TWO.
 `sum_single_pairing_eq` states that coefficient in the pairing, so the two agree.  The flat
@@ -4869,6 +4921,188 @@ theorem chart_mul_assembly_mul_one_sub_chart_eq_zero {chart : Matrix (Fin 6) (Fi
     chart * form * (1 - chart) = 0 := by
   rw [Matrix.mul_sub, Matrix.mul_one, hcommute, Matrix.mul_assoc, hidem, sub_self]
 
+/-- The trace of an assembly is the sum of its coefficients, because the tight vectors are unit
+vectors. -/
+theorem trace_chartAssemblyMatrix_eq_sum {family : Finset (Finset (Fin 6))}
+    {coeff : Finset (Fin 6) → ℝ} {tightDir : Finset (Fin 6) → (Fin 6 → ℝ)}
+    (hunit : ∀ triple ∈ family, tightDir triple ⬝ᵥ tightDir triple = 1) :
+    Matrix.trace (chartAssemblyMatrix family coeff tightDir) = ∑ triple ∈ family, coeff triple := by
+  have hform := sum_coeff_mul_dotProduct_mulVec_eq_trace family coeff tightDir 1
+  rw [Matrix.one_mul] at hform
+  rw [← hform]
+  refine Finset.sum_congr rfl fun triple hmem => ?_
+  rw [Matrix.one_mulVec, hunit triple hmem, mul_one]
+
+/-- The diagonal of an assembly sums to the sum of its coefficients. -/
+theorem sum_diagonal_chartAssemblyMatrix_eq_sum {family : Finset (Finset (Fin 6))}
+    {coeff : Finset (Fin 6) → ℝ} {tightDir : Finset (Fin 6) → (Fin 6 → ℝ)}
+    (hunit : ∀ triple ∈ family, tightDir triple ⬝ᵥ tightDir triple = 1) :
+    ∑ atomIndex : Fin 6, chartAssemblyMatrix family coeff tightDir atomIndex atomIndex
+      = ∑ triple ∈ family, coeff triple := by
+  rw [← trace_chartAssemblyMatrix_eq_sum hunit, Matrix.trace]
+  rfl
+
+/-- The centered square sum of six numbers is the square sum minus one sixth of the squared
+total. -/
+theorem sum_sq_sub_sixth_eq {diag : Fin 6 → ℝ} {total : ℝ}
+    (hsum : ∑ atomIndex : Fin 6, diag atomIndex = total) :
+    ∑ atomIndex : Fin 6, (diag atomIndex - total / 6) ^ 2
+      = ∑ atomIndex : Fin 6, diag atomIndex ^ 2 - total ^ 2 / 6 := by
+  have hexpand : ∀ atomIndex : Fin 6, (diag atomIndex - total / 6) ^ 2
+      = diag atomIndex ^ 2 - (total / 3) * diag atomIndex + total ^ 2 / 36 :=
+    fun atomIndex => by ring
+  rw [Finset.sum_congr rfl fun atomIndex _ => hexpand atomIndex, Finset.sum_add_distrib,
+    Finset.sum_sub_distrib, ← Finset.mul_sum, hsum]
+  simp
+  ring
+
+/-- The assembly is linear in its coefficient vector. -/
+theorem chartAssemblyMatrix_sub_smul (family : Finset (Finset (Fin 6)))
+    (coeff multiplier : Finset (Fin 6) → ℝ) (tightDir : Finset (Fin 6) → (Fin 6 → ℝ))
+    (scale : ℝ) :
+    chartAssemblyMatrix family (fun triple => coeff triple - scale * multiplier triple) tightDir
+      = chartAssemblyMatrix family coeff tightDir
+        - scale • chartAssemblyMatrix family multiplier tightDir := by
+  simp only [chartAssemblyMatrix, Finset.smul_sum, ← Finset.sum_sub_distrib, sub_smul, smul_smul]
+
+/-- **THE CHART HALF OF A GRAM ROW IS THE CROSS BLOCK**, read at the tight vector of the row.
+This is the reading that every Gram statement of the section rests on. -/
+theorem sum_coeff_chartPairing_eq_dotProduct_crossBlock {chart : Matrix (Fin 6) (Fin 6) ℝ}
+    (hsymmetric : chartᵀ = chart) (family : Finset (Finset (Fin 6)))
+    (coeff : Finset (Fin 6) → ℝ) (tightDir : Finset (Fin 6) → (Fin 6 → ℝ))
+    (probe : Fin 6 → ℝ) :
+    ∑ second ∈ family, coeff second
+        * ((probe ⬝ᵥ (chart *ᵥ tightDir second))
+          * (probe ⬝ᵥ ((1 - chart) *ᵥ tightDir second)))
+      = probe ⬝ᵥ ((chart * chartAssemblyMatrix family coeff tightDir * (1 - chart)) *ᵥ probe) := by
+  have hblock : chart * chartAssemblyMatrix family coeff tightDir * (1 - chart)
+      = ∑ second ∈ family, coeff second •
+        Matrix.vecMulVec (chart *ᵥ tightDir second) ((1 - chart) *ᵥ tightDir second) := by
+    rw [chartAssemblyMatrix, Finset.mul_sum, Finset.sum_mul]
+    refine Finset.sum_congr rfl fun second _ => ?_
+    rw [Matrix.mul_smul, Matrix.smul_mul, atomMatrix, mul_vecMulVec_eq, vecMulVec_mul_eq,
+      Matrix.transpose_sub, Matrix.transpose_one, hsymmetric]
+  rw [hblock, Matrix.sum_mulVec, dotProduct_sum]
+  refine Finset.sum_congr rfl fun second _ => ?_
+  rw [Matrix.smul_mulVec, dotProduct_smul, smul_eq_mul, dotProduct_vecMulVec_mulVec_self_pair]
+
+/-- The complement of an idempotent is idempotent. -/
+theorem one_sub_mul_one_sub_of_idempotent {chart : Matrix (Fin 6) (Fin 6) ℝ}
+    (hidem : chart * chart = chart) :
+    (1 - chart) * (1 - chart) = 1 - chart := by
+  simp only [Matrix.sub_mul, Matrix.mul_sub, Matrix.one_mul, Matrix.mul_one, hidem]
+  abel
+
+/-- **THE CROSS BLOCK TRACE IS A FROBENIUS NORM**: `tr(Z Xi) = ||Z||_F^2`, because
+`tr(P Xi (1-P) Xi) = tr(P Xi (1-P) Xi P) = tr(Z Z^T)`. -/
+theorem trace_crossBlock_mul_assembly_eq_sum_sq {chart : Matrix (Fin 6) (Fin 6) ℝ}
+    (hsymmetric : chartᵀ = chart) (hidem : chart * chart = chart)
+    (family : Finset (Finset (Fin 6))) (coeff : Finset (Fin 6) → ℝ)
+    (tightDir : Finset (Fin 6) → (Fin 6 → ℝ)) :
+    Matrix.trace ((chart * chartAssemblyMatrix family coeff tightDir * (1 - chart))
+        * chartAssemblyMatrix family coeff tightDir)
+      = ∑ rowIndex : Fin 6, ∑ colIndex : Fin 6,
+          (chart * chartAssemblyMatrix family coeff tightDir * (1 - chart)) rowIndex colIndex ^ 2 := by
+  set assembly := chartAssemblyMatrix family coeff tightDir with hassemblyDef
+  have hassemblySym : assemblyᵀ = assembly := transpose_chartAssemblyMatrix family coeff tightDir
+  have htranspose : (chart * assembly * (1 - chart))ᵀ = (1 - chart) * assembly * chart := by
+    rw [Matrix.transpose_mul, Matrix.transpose_mul, Matrix.transpose_sub, Matrix.transpose_one,
+      hsymmetric, hassemblySym, Matrix.mul_assoc]
+  rw [← trace_mul_transpose_self_eq_sum_sq, htranspose]
+  have hproduct : chart * assembly * (1 - chart) * ((1 - chart) * assembly * chart)
+      = (chart * assembly * (1 - chart) * assembly) * chart := by
+    calc chart * assembly * (1 - chart) * ((1 - chart) * assembly * chart)
+        = chart * assembly * ((1 - chart) * (1 - chart)) * assembly * chart := by
+          simp only [Matrix.mul_assoc]
+      _ = (chart * assembly * (1 - chart) * assembly) * chart := by
+          rw [one_sub_mul_one_sub_of_idempotent hidem]
+  rw [hproduct, Matrix.trace_mul_comm (chart * assembly * (1 - chart) * assembly) chart]
+  refine congrArg Matrix.trace ?_
+  calc chart * assembly * (1 - chart) * assembly
+      = (chart * chart) * assembly * (1 - chart) * assembly := by rw [hidem]
+    _ = chart * (chart * assembly * (1 - chart) * assembly) := by simp only [Matrix.mul_assoc]
+
+/-- **A COMMUTING ASSEMBLY WITH A CONSTANT DIAGONAL IS IN THE KERNEL OF THE GRAM.**  The
+constant is forced to `(sum_T w_T) / 6` by the trace, so the weight half of each row vanishes,
+and the chart half is the cross block, which the commutation kills. -/
+theorem sum_chartGramMatrix_mul_eq_zero_of_commute_of_constDiagonal
+    {chart : Matrix (Fin 6) (Fin 6) ℝ} {family : Finset (Finset (Fin 6))}
+    {coeff : Finset (Fin 6) → ℝ} {tightDir : Finset (Fin 6) → (Fin 6 → ℝ)}
+    (hsymmetric : chartᵀ = chart) (hidem : chart * chart = chart)
+    (hcommute : chart * chartAssemblyMatrix family coeff tightDir
+      = chartAssemblyMatrix family coeff tightDir * chart)
+    (hunit : ∀ triple ∈ family, tightDir triple ⬝ᵥ tightDir triple = 1)
+    (hconst : ∀ firstAtom secondAtom : Fin 6,
+      chartAssemblyMatrix family coeff tightDir firstAtom firstAtom
+        = chartAssemblyMatrix family coeff tightDir secondAtom secondAtom)
+    {first : Finset (Fin 6)} (hfirst : first ∈ family) :
+    ∑ second ∈ family, chartGramMatrix chart tightDir first second * coeff second = 0 := by
+  classical
+  have hcross : chart * chartAssemblyMatrix family coeff tightDir * (1 - chart) = 0 :=
+    chart_mul_assembly_mul_one_sub_chart_eq_zero hidem hcommute
+  have hchartPart : ∑ second ∈ family,
+      (4 * ((tightDir first ⬝ᵥ (chart *ᵥ tightDir second))
+          * (tightDir first ⬝ᵥ ((1 - chart) *ᵥ tightDir second)))) * coeff second = 0 := by
+    have hread := sum_coeff_chartPairing_eq_dotProduct_crossBlock hsymmetric family coeff tightDir
+      (tightDir first)
+    rw [hcross, Matrix.zero_mulVec, dotProduct_zero] at hread
+    have hscaled : ∑ second ∈ family,
+        (4 * ((tightDir first ⬝ᵥ (chart *ᵥ tightDir second))
+            * (tightDir first ⬝ᵥ ((1 - chart) *ᵥ tightDir second)))) * coeff second
+        = 4 * ∑ second ∈ family, coeff second
+          * ((tightDir first ⬝ᵥ (chart *ᵥ tightDir second))
+            * (tightDir first ⬝ᵥ ((1 - chart) *ᵥ tightDir second))) := by
+      rw [Finset.mul_sum]
+      exact Finset.sum_congr rfl fun second _ => by ring
+    rw [hscaled, hread, mul_zero]
+  have hsquareSum : ∑ atomIndex : Fin 6, tightDir first atomIndex ^ 2 = 1 := by
+    rw [← hunit first hfirst, dotProduct]
+    exact Finset.sum_congr rfl fun atomIndex _ => pow_two _
+  have hdiagonal : ∀ atomIndex : Fin 6,
+      chartAssemblyMatrix family coeff tightDir atomIndex atomIndex
+        = (∑ triple ∈ family, coeff triple) / 6 := by
+    intro atomIndex
+    have hsix := sum_diagonal_chartAssemblyMatrix_eq_sum (coeff := coeff) hunit
+    rw [Finset.sum_congr rfl fun other _ => hconst other atomIndex] at hsix
+    simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul] at hsix
+    rw [← hsix]
+    push_cast
+    ring
+  have hweightPart : ∑ second ∈ family,
+      ((∑ atomIndex : Fin 6, tightDir first atomIndex ^ 2 * tightDir second atomIndex ^ 2)
+        - (6 : ℝ)⁻¹) * coeff second = 0 := by
+    have hsplit : ∑ second ∈ family,
+        ((∑ atomIndex : Fin 6, tightDir first atomIndex ^ 2 * tightDir second atomIndex ^ 2)
+          - (6 : ℝ)⁻¹) * coeff second
+        = (∑ second ∈ family, ∑ atomIndex : Fin 6,
+            tightDir first atomIndex ^ 2 * (coeff second * tightDir second atomIndex ^ 2))
+          - (6 : ℝ)⁻¹ * ∑ second ∈ family, coeff second := by
+      rw [Finset.mul_sum, ← Finset.sum_sub_distrib]
+      refine Finset.sum_congr rfl fun second _ => ?_
+      rw [sub_mul, Finset.sum_mul]
+      refine congrArg₂ (· - ·) (Finset.sum_congr rfl fun atomIndex _ => by ring) (by ring)
+    rw [hsplit, Finset.sum_comm]
+    have hinner : ∀ atomIndex : Fin 6,
+        ∑ second ∈ family,
+            tightDir first atomIndex ^ 2 * (coeff second * tightDir second atomIndex ^ 2)
+          = tightDir first atomIndex ^ 2 * ((∑ triple ∈ family, coeff triple) / 6) := by
+      intro atomIndex
+      rw [← Finset.mul_sum, ← hdiagonal atomIndex, chartAssemblyMatrix_diagonal_eq]
+    rw [Finset.sum_congr rfl fun atomIndex _ => hinner atomIndex, ← Finset.sum_mul, hsquareSum]
+    ring
+  have hexpand : ∀ second ∈ family,
+      chartGramMatrix chart tightDir first second * coeff second
+        = (4 * ((tightDir first ⬝ᵥ (chart *ᵥ tightDir second))
+            * (tightDir first ⬝ᵥ ((1 - chart) *ᵥ tightDir second)))) * coeff second
+          + ((∑ atomIndex : Fin 6,
+              tightDir first atomIndex ^ 2 * tightDir second atomIndex ^ 2)
+            - (6 : ℝ)⁻¹) * coeff second := by
+    intro second _
+    rw [chartGramMatrix]
+    ring
+  rw [Finset.sum_congr rfl hexpand, Finset.sum_add_distrib, hchartPart, hweightPart]
+  ring
+
 /-- **THE GRAM ANNIHILATES THE MULTIPLIER VECTOR.**  The chart half of the adjoint is the
 cross block of the assembly, which the chart stationarity kills.  The weight half is the
 sum-zero projection of the assembly diagonal, which is one sixth times the all-ones vector.
@@ -4883,81 +5117,301 @@ theorem sum_multiplier_chartGramMatrix_eq_zero {chart : Matrix (Fin 6) (Fin 6) �
     (hunit : ∀ triple ∈ family, tightDir triple ⬝ᵥ tightDir triple = 1)
     (hassembly : ∀ atomIndex : Fin 6,
       ∑ triple ∈ family, multiplier triple * tightDir triple atomIndex ^ 2 = (6 : ℝ)⁻¹)
-    (hmulSum : ∑ triple ∈ family, multiplier triple = 1)
     {first : Finset (Fin 6)} (hfirst : first ∈ family) :
     ∑ second ∈ family, chartGramMatrix chart tightDir first second * multiplier second = 0 := by
+  have hconst : ∀ firstAtom secondAtom : Fin 6,
+      chartAssemblyMatrix family multiplier tightDir firstAtom firstAtom
+        = chartAssemblyMatrix family multiplier tightDir secondAtom secondAtom := by
+    intro firstAtom secondAtom
+    rw [chartAssemblyMatrix_diagonal_eq, chartAssemblyMatrix_diagonal_eq, hassembly, hassembly]
+  exact sum_chartGramMatrix_mul_eq_zero_of_commute_of_constDiagonal hsymmetric hidem hcommute
+    hunit hconst hfirst
+
+/-- **THE QUADRATIC FORM OF THE GRAM IS A SUM OF TWO SQUARES**: four times the Frobenius norm
+of the cross block `Z_w = P Xi_w (1 - P)`, plus the centered square sum of the diagonal of
+`Xi_w`.  The centered form equals `sum_i (Xi_w)_ii^2 - (sum_T w_T)^2 / 6`, by
+`sum_sq_sub_sixth_eq`, because the diagonal sums to `sum_T w_T`.  A numeric fork verified
+the identity at 256 bits at 12 window data and 60 large data,
+`scratchpad/fakecrux/logs/qmain_corank.log`. -/
+theorem chartGramMatrix_quadratic_eq_sum_squares {chart : Matrix (Fin 6) (Fin 6) ℝ}
+    {family : Finset (Finset (Fin 6))} {coeff : Finset (Fin 6) → ℝ}
+    {tightDir : Finset (Fin 6) → (Fin 6 → ℝ)}
+    (hsymmetric : chartᵀ = chart) (hidem : chart * chart = chart)
+    (hunit : ∀ triple ∈ family, tightDir triple ⬝ᵥ tightDir triple = 1) :
+    ∑ first ∈ family, ∑ second ∈ family,
+        coeff first * coeff second * chartGramMatrix chart tightDir first second
+      = 4 * (∑ rowIndex : Fin 6, ∑ colIndex : Fin 6,
+            (chart * chartAssemblyMatrix family coeff tightDir * (1 - chart))
+              rowIndex colIndex ^ 2)
+        + ∑ atomIndex : Fin 6,
+            (chartAssemblyMatrix family coeff tightDir atomIndex atomIndex
+              - (∑ triple ∈ family, coeff triple) / 6) ^ 2 := by
   classical
-  have hcross : chart * chartAssemblyMatrix family multiplier tightDir * (1 - chart) = 0 :=
-    chart_mul_assembly_mul_one_sub_chart_eq_zero hidem hcommute
-  have hblock : chart * chartAssemblyMatrix family multiplier tightDir * (1 - chart)
-      = ∑ second ∈ family, multiplier second •
-        Matrix.vecMulVec (chart *ᵥ tightDir second) ((1 - chart) *ᵥ tightDir second) := by
-    rw [chartAssemblyMatrix, Finset.mul_sum, Finset.sum_mul]
-    refine Finset.sum_congr rfl fun second _ => ?_
-    rw [Matrix.mul_smul, Matrix.smul_mul, atomMatrix, mul_vecMulVec_eq, vecMulVec_mul_eq,
-      Matrix.transpose_sub, Matrix.transpose_one, hsymmetric]
-  have hchartPart : ∑ second ∈ family,
-      (4 * ((tightDir first ⬝ᵥ (chart *ᵥ tightDir second))
-          * (tightDir first ⬝ᵥ ((1 - chart) *ᵥ tightDir second)))) * multiplier second = 0 := by
-    have hread : tightDir first
-        ⬝ᵥ ((chart * chartAssemblyMatrix family multiplier tightDir * (1 - chart))
-          *ᵥ tightDir first)
-        = ∑ second ∈ family, multiplier second
-          * ((tightDir first ⬝ᵥ (chart *ᵥ tightDir second))
-            * (tightDir first ⬝ᵥ ((1 - chart) *ᵥ tightDir second))) := by
-      rw [hblock, Matrix.sum_mulVec, dotProduct_sum]
-      refine Finset.sum_congr rfl fun second _ => ?_
-      rw [Matrix.smul_mulVec, dotProduct_smul, smul_eq_mul,
-        dotProduct_vecMulVec_mulVec_self_pair]
-    rw [hcross] at hread
-    simp only [Matrix.zero_mulVec, dotProduct_zero] at hread
-    have hscaled : ∑ second ∈ family,
-        (4 * ((tightDir first ⬝ᵥ (chart *ᵥ tightDir second))
-            * (tightDir first ⬝ᵥ ((1 - chart) *ᵥ tightDir second)))) * multiplier second
-        = 4 * ∑ second ∈ family, multiplier second
-          * ((tightDir first ⬝ᵥ (chart *ᵥ tightDir second))
-            * (tightDir first ⬝ᵥ ((1 - chart) *ᵥ tightDir second))) := by
+  have hchart : ∑ first ∈ family, coeff first
+      * ∑ second ∈ family, coeff second
+        * ((tightDir first ⬝ᵥ (chart *ᵥ tightDir second))
+          * (tightDir first ⬝ᵥ ((1 - chart) *ᵥ tightDir second)))
+      = ∑ rowIndex : Fin 6, ∑ colIndex : Fin 6,
+          (chart * chartAssemblyMatrix family coeff tightDir * (1 - chart))
+            rowIndex colIndex ^ 2 := by
+    rw [← trace_crossBlock_mul_assembly_eq_sum_sq hsymmetric hidem family coeff tightDir,
+      ← sum_coeff_mul_dotProduct_mulVec_eq_trace]
+    refine Finset.sum_congr rfl fun first _ => ?_
+    rw [sum_coeff_chartPairing_eq_dotProduct_crossBlock hsymmetric family coeff tightDir
+      (tightDir first)]
+  have hweightDouble : ∑ first ∈ family, ∑ second ∈ family,
+      coeff first * coeff second
+        * ∑ atomIndex : Fin 6, tightDir first atomIndex ^ 2 * tightDir second atomIndex ^ 2
+      = ∑ atomIndex : Fin 6, chartAssemblyMatrix family coeff tightDir atomIndex atomIndex ^ 2 := by
+    have hinner : ∀ first second : Finset (Fin 6),
+        coeff first * coeff second
+          * ∑ atomIndex : Fin 6, tightDir first atomIndex ^ 2 * tightDir second atomIndex ^ 2
+        = ∑ atomIndex : Fin 6,
+            (coeff first * tightDir first atomIndex ^ 2)
+              * (coeff second * tightDir second atomIndex ^ 2) := by
+      intro first second
       rw [Finset.mul_sum]
+      exact Finset.sum_congr rfl fun atomIndex _ => by ring
+    simp only [hinner]
+    rw [Finset.sum_congr rfl fun first _ => Finset.sum_comm, Finset.sum_comm]
+    refine Finset.sum_congr rfl fun atomIndex _ => ?_
+    rw [← Finset.sum_mul_sum, chartAssemblyMatrix_diagonal_eq, sq]
+  have hweight : ∑ first ∈ family, coeff first
+      * ∑ second ∈ family, coeff second
+        * ((∑ atomIndex : Fin 6, tightDir first atomIndex ^ 2 * tightDir second atomIndex ^ 2)
+          - (6 : ℝ)⁻¹)
+      = ∑ atomIndex : Fin 6,
+          (chartAssemblyMatrix family coeff tightDir atomIndex atomIndex
+            - (∑ triple ∈ family, coeff triple) / 6) ^ 2 := by
+    rw [sum_sq_sub_sixth_eq (sum_diagonal_chartAssemblyMatrix_eq_sum hunit), ← hweightDouble]
+    have hrow : ∀ first ∈ family, coeff first
+        * ∑ second ∈ family, coeff second
+          * ((∑ atomIndex : Fin 6, tightDir first atomIndex ^ 2 * tightDir second atomIndex ^ 2)
+            - (6 : ℝ)⁻¹)
+        = (∑ second ∈ family, coeff first * coeff second
+            * ∑ atomIndex : Fin 6, tightDir first atomIndex ^ 2 * tightDir second atomIndex ^ 2)
+          - (6 : ℝ)⁻¹ * (coeff first * ∑ second ∈ family, coeff second) := by
+      intro first _
+      rw [Finset.mul_sum, Finset.mul_sum, Finset.mul_sum, ← Finset.sum_sub_distrib]
       exact Finset.sum_congr rfl fun second _ => by ring
-    rw [hscaled, ← hread]
+    rw [Finset.sum_congr rfl hrow, Finset.sum_sub_distrib, ← Finset.mul_sum, ← Finset.sum_mul]
     ring
-  have hsquareSum : ∑ atomIndex : Fin 6, tightDir first atomIndex ^ 2 = 1 := by
-    rw [← hunit first hfirst, dotProduct]
-    exact Finset.sum_congr rfl fun atomIndex _ => pow_two _
-  have hweightPart : ∑ second ∈ family,
-      ((∑ atomIndex : Fin 6, tightDir first atomIndex ^ 2 * tightDir second atomIndex ^ 2)
-        - (6 : ℝ)⁻¹) * multiplier second = 0 := by
-    have hsplit : ∑ second ∈ family,
-        ((∑ atomIndex : Fin 6, tightDir first atomIndex ^ 2 * tightDir second atomIndex ^ 2)
-          - (6 : ℝ)⁻¹) * multiplier second
-        = (∑ second ∈ family, ∑ atomIndex : Fin 6,
-            tightDir first atomIndex ^ 2 * (multiplier second * tightDir second atomIndex ^ 2))
-          - (6 : ℝ)⁻¹ * ∑ second ∈ family, multiplier second := by
-      rw [Finset.mul_sum, ← Finset.sum_sub_distrib]
-      refine Finset.sum_congr rfl fun second _ => ?_
-      rw [sub_mul, Finset.sum_mul]
-      refine congrArg₂ (· - ·) (Finset.sum_congr rfl fun atomIndex _ => by ring) (by ring)
-    rw [hsplit, hmulSum, Finset.sum_comm]
-    have hinner : ∀ atomIndex : Fin 6,
-        ∑ second ∈ family,
-            tightDir first atomIndex ^ 2 * (multiplier second * tightDir second atomIndex ^ 2)
-          = tightDir first atomIndex ^ 2 * (6 : ℝ)⁻¹ := by
-      intro atomIndex
-      rw [← Finset.mul_sum, hassembly atomIndex]
-    rw [Finset.sum_congr rfl fun atomIndex _ => hinner atomIndex, ← Finset.sum_mul, hsquareSum]
-    ring
-  have hexpand : ∀ second ∈ family,
-      chartGramMatrix chart tightDir first second * multiplier second
-        = (4 * ((tightDir first ⬝ᵥ (chart *ᵥ tightDir second))
-            * (tightDir first ⬝ᵥ ((1 - chart) *ᵥ tightDir second)))) * multiplier second
-          + ((∑ atomIndex : Fin 6,
-              tightDir first atomIndex ^ 2 * tightDir second atomIndex ^ 2)
-            - (6 : ℝ)⁻¹) * multiplier second := by
-    intro second _
+  have hsplitGram : ∑ first ∈ family, ∑ second ∈ family,
+      coeff first * coeff second * chartGramMatrix chart tightDir first second
+      = 4 * (∑ first ∈ family, coeff first
+          * ∑ second ∈ family, coeff second
+            * ((tightDir first ⬝ᵥ (chart *ᵥ tightDir second))
+              * (tightDir first ⬝ᵥ ((1 - chart) *ᵥ tightDir second))))
+        + ∑ first ∈ family, coeff first
+          * ∑ second ∈ family, coeff second
+            * ((∑ atomIndex : Fin 6,
+                tightDir first atomIndex ^ 2 * tightDir second atomIndex ^ 2)
+              - (6 : ℝ)⁻¹) := by
+    simp only [Finset.mul_sum]
+    rw [← Finset.sum_add_distrib]
+    refine Finset.sum_congr rfl fun first _ => ?_
+    rw [← Finset.sum_add_distrib]
+    refine Finset.sum_congr rfl fun second _ => ?_
     rw [chartGramMatrix]
     ring
-  rw [Finset.sum_congr rfl hexpand, Finset.sum_add_distrib, hchartPart, hweightPart]
-  ring
+  rw [hsplitGram, hchart, hweight]
+
+/-- A symmetric form with a vanishing cross block commutes with the chart, because
+`P Xi = P Xi P = (P Xi P)^T = Xi P`. -/
+theorem commute_of_crossBlock_eq_zero {chart form : Matrix (Fin 6) (Fin 6) ℝ}
+    (hsymmetric : chartᵀ = chart) (hformSym : formᵀ = form)
+    (hcross : chart * form * (1 - chart) = 0) :
+    chart * form = form * chart := by
+  have hleft : chart * form = chart * form * chart := by
+    have := hcross
+    rw [Matrix.mul_sub, Matrix.mul_one, sub_eq_zero] at this
+    exact this
+  have htranspose : (chart * form * chart)ᵀ = chart * form * chart := by
+    rw [Matrix.transpose_mul, Matrix.transpose_mul, hsymmetric, hformSym, Matrix.mul_assoc]
+  calc chart * form = chart * form * chart := hleft
+    _ = (chart * form * chart)ᵀ := htranspose.symm
+    _ = form * chart := by
+      rw [← hleft, Matrix.transpose_mul, hsymmetric, hformSym]
+
+/-- **THE KERNEL OF THE GRAM IS THE COMMUTING CONSTANT-DIAGONAL ASSEMBLIES.**  Forward, the
+quadratic form vanishes, so both squares vanish: the cross block is zero, which gives the
+commutation, and the centered diagonal is zero, which gives the constant.  Backward is the
+kernel lemma above.  So the corank of the Gram is the dimension of that space of
+coefficient vectors. -/
+theorem chartGramMatrix_mulVec_eq_zero_iff {chart : Matrix (Fin 6) (Fin 6) ℝ}
+    {family : Finset (Finset (Fin 6))} {coeff : Finset (Fin 6) → ℝ}
+    {tightDir : Finset (Fin 6) → (Fin 6 → ℝ)}
+    (hsymmetric : chartᵀ = chart) (hidem : chart * chart = chart)
+    (hunit : ∀ triple ∈ family, tightDir triple ⬝ᵥ tightDir triple = 1) :
+    (∀ first ∈ family,
+        ∑ second ∈ family, chartGramMatrix chart tightDir first second * coeff second = 0)
+      ↔ (chart * chartAssemblyMatrix family coeff tightDir
+          = chartAssemblyMatrix family coeff tightDir * chart)
+        ∧ (∀ firstAtom secondAtom : Fin 6,
+          chartAssemblyMatrix family coeff tightDir firstAtom firstAtom
+            = chartAssemblyMatrix family coeff tightDir secondAtom secondAtom) := by
+  classical
+  constructor
+  · intro hrow
+    have htotal : ∑ first ∈ family, ∑ second ∈ family,
+        coeff first * coeff second * chartGramMatrix chart tightDir first second = 0 := by
+      refine Finset.sum_eq_zero fun first hfirst => ?_
+      have hzero := hrow first hfirst
+      rw [← mul_zero (coeff first), ← hzero, Finset.mul_sum]
+      exact Finset.sum_congr rfl fun second _ => by ring
+    rw [chartGramMatrix_quadratic_eq_sum_squares hsymmetric hidem hunit] at htotal
+    have hcrossNonneg : 0 ≤ ∑ rowIndex : Fin 6, ∑ colIndex : Fin 6,
+        (chart * chartAssemblyMatrix family coeff tightDir * (1 - chart)) rowIndex colIndex ^ 2 :=
+      Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => sq_nonneg _
+    have hdiagNonneg : 0 ≤ ∑ atomIndex : Fin 6,
+        (chartAssemblyMatrix family coeff tightDir atomIndex atomIndex
+          - (∑ triple ∈ family, coeff triple) / 6) ^ 2 :=
+      Finset.sum_nonneg fun _ _ => sq_nonneg _
+    have hcrossZero : ∑ rowIndex : Fin 6, ∑ colIndex : Fin 6,
+        (chart * chartAssemblyMatrix family coeff tightDir * (1 - chart)) rowIndex colIndex ^ 2
+          = 0 := by
+      linarith
+    have hdiagZero : ∑ atomIndex : Fin 6,
+        (chartAssemblyMatrix family coeff tightDir atomIndex atomIndex
+          - (∑ triple ∈ family, coeff triple) / 6) ^ 2 = 0 := by
+      linarith
+    refine ⟨?_, ?_⟩
+    · have hcross : chart * chartAssemblyMatrix family coeff tightDir * (1 - chart) = 0 := by
+        ext rowIndex colIndex
+        have hrowZero := (Finset.sum_eq_zero_iff_of_nonneg
+          fun _ _ => Finset.sum_nonneg fun _ _ => sq_nonneg _).mp hcrossZero rowIndex
+          (Finset.mem_univ _)
+        have hentry := (Finset.sum_eq_zero_iff_of_nonneg fun _ _ => sq_nonneg _).mp hrowZero
+          colIndex (Finset.mem_univ _)
+        rw [Matrix.zero_apply]
+        exact pow_eq_zero_iff (two_ne_zero) |>.mp hentry
+      exact commute_of_crossBlock_eq_zero hsymmetric
+        (transpose_chartAssemblyMatrix family coeff tightDir) hcross
+    · intro firstAtom secondAtom
+      have hentry : ∀ atomIndex : Fin 6,
+          chartAssemblyMatrix family coeff tightDir atomIndex atomIndex
+            = (∑ triple ∈ family, coeff triple) / 6 := by
+        intro atomIndex
+        have hterm := (Finset.sum_eq_zero_iff_of_nonneg fun _ _ => sq_nonneg _).mp hdiagZero
+          atomIndex (Finset.mem_univ _)
+        exact sub_eq_zero.mp (pow_eq_zero_iff (two_ne_zero) |>.mp hterm)
+      rw [hentry firstAtom, hentry secondAtom]
+  · rintro ⟨hcommute, hconst⟩ first hfirst
+    exact sum_chartGramMatrix_mul_eq_zero_of_commute_of_constDiagonal hsymmetric hidem hcommute
+      hunit hconst hfirst
+
+/-- **UNIQUENESS IS THE ABSENCE OF A CHART-BALANCED RELATION.**  A chart-balanced relation
+among the squared tight vectors is a coefficient vector `c` with `sum c_T y_T^2 = 0` and
+`sum c_T (1-P) y_T y_T^T P = 0`, that is a commuting assembly with a zero diagonal.  Given
+a commuting constant-diagonal `coeff`, the vector `coeff - (sum coeff) * multiplier` commutes
+and has zero diagonal, because the multiplier has diagonal one sixth and sums to one.
+
+The measured record.  The corank of the Gram equals one plus the dimension of the
+chart-balanced relations at 12 of 12 window data and 59 of 60 large data.  The one miss is
+`nc_r5_622+20+2+8`, where five tight vectors coincide to `1e-30` and the two tolerances
+split.  At the window the only corank-two datum is `orb8_93048_260`, where the relation is
+`(e_1 - e_3)/sqrt2`: two blocks with the SAME squared tight vector, a tight pair with the
+tight vector zero on the third atom of each triple.  On the large data corank two or more
+occurs at 14 of 60.  At eight active blocks the relations are coincidences of tight vectors.
+At six there is NO coincident pair and the relation is genuine, for example `nc_r2_170+11+9`
+at level minus `0.069`.  So "corank two forces a tight pair" is REFUTED outside the crux
+window, and the two sources stand side by side. -/
+theorem assemblyUniqueUpToScale_iff_noChartBalancedRelation {chart : Matrix (Fin 6) (Fin 6) ℝ}
+    {family : Finset (Finset (Fin 6))} {multiplier : Finset (Fin 6) → ℝ}
+    {tightDir : Finset (Fin 6) → (Fin 6 → ℝ)}
+    (hunit : ∀ triple ∈ family, tightDir triple ⬝ᵥ tightDir triple = 1)
+    (hassembly : ∀ atomIndex : Fin 6,
+      ∑ triple ∈ family, multiplier triple * tightDir triple atomIndex ^ 2 = (6 : ℝ)⁻¹)
+    (hcommute : chart * chartAssemblyMatrix family multiplier tightDir
+      = chartAssemblyMatrix family multiplier tightDir * chart) :
+    AssemblyUniqueUpToScale chart family tightDir multiplier
+      ↔ ∀ coeff : Finset (Fin 6) → ℝ,
+          chart * chartAssemblyMatrix family coeff tightDir
+              = chartAssemblyMatrix family coeff tightDir * chart →
+          (∀ atomIndex : Fin 6, chartAssemblyMatrix family coeff tightDir atomIndex atomIndex = 0) →
+          ∀ triple ∈ family, coeff triple = 0 := by
+  classical
+  have hmulDiag : ∀ atomIndex : Fin 6,
+      chartAssemblyMatrix family multiplier tightDir atomIndex atomIndex = (6 : ℝ)⁻¹ :=
+    fun atomIndex => by rw [chartAssemblyMatrix_diagonal_eq]; exact hassembly atomIndex
+  constructor
+  · intro hunique coeff hcoeffCommute hcoeffDiag
+    obtain ⟨scale, hscale⟩ := hunique coeff hcoeffCommute
+      (fun firstAtom secondAtom => by rw [hcoeffDiag firstAtom, hcoeffDiag secondAtom])
+    have hdiagScale : chartAssemblyMatrix family coeff tightDir 0 0 = scale * (6 : ℝ)⁻¹ := by
+      rw [chartAssemblyMatrix_diagonal_eq, ← hassembly 0, Finset.mul_sum]
+      exact Finset.sum_congr rfl fun triple hmem => by rw [hscale triple hmem]; ring
+    have hscaleZero : scale = 0 := by
+      rw [hcoeffDiag 0] at hdiagScale
+      have : scale * (6 : ℝ)⁻¹ = 0 := hdiagScale.symm
+      rcases mul_eq_zero.mp this with h | h
+      · exact h
+      · exact absurd h (by norm_num)
+    intro triple hmem
+    rw [hscale triple hmem, hscaleZero, zero_mul]
+  · intro hnorelation coeff hcoeffCommute hconst
+    refine ⟨∑ triple ∈ family, coeff triple, ?_⟩
+    have hshifted := hnorelation (fun triple => coeff triple
+        - (∑ other ∈ family, coeff other) * multiplier triple)
+    rw [chartAssemblyMatrix_sub_smul] at hshifted
+    have hdiag : ∀ atomIndex : Fin 6,
+        chartAssemblyMatrix family coeff tightDir atomIndex atomIndex
+          = (∑ triple ∈ family, coeff triple) / 6 := by
+      intro atomIndex
+      have hsix := sum_diagonal_chartAssemblyMatrix_eq_sum (coeff := coeff) hunit
+      rw [Finset.sum_congr rfl fun other _ => hconst other atomIndex] at hsix
+      simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul] at hsix
+      rw [← hsix]
+      push_cast
+      ring
+    have hzero := hshifted
+      (by rw [Matrix.mul_sub, Matrix.sub_mul, hcoeffCommute, Matrix.mul_smul, Matrix.smul_mul,
+        hcommute])
+      (fun atomIndex => by
+        rw [Matrix.sub_apply, Matrix.smul_apply, smul_eq_mul, hdiag atomIndex, hmulDiag atomIndex]
+        ring)
+    intro triple hmem
+    have := hzero triple hmem
+    linarith
+
+/-- **NO CHART-BALANCED RELATION AT ANY CRUX**: for every tight selection, the only
+coefficient vector whose assembly commutes with the chart and has a zero diagonal is zero on
+the active family.  By `assemblyUniqueUpToScale_iff_noChartBalancedRelation` this is exactly
+the uniqueness of the assembly, and the measurement refutes it at the corank-two data. -/
+def NoChartBalancedRelationLawSixThree : Prop :=
+  ∀ (crux : SixThreeCrux) (tightDir : Finset (Fin 6) → (Fin 6 → ℝ)),
+    (∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+      IsChartTightDirection (chartPointOfDesign crux.design).chart
+        (chartPointOfDesign crux.design).weight
+        (chartObjective (chartPointOfDesign crux.design)) triple (tightDir triple)) →
+    ∀ coeff : Finset (Fin 6) → ℝ,
+      (chartPointOfDesign crux.design).chart
+          * chartAssemblyMatrix (chartArgmaxFamily (chartPointOfDesign crux.design)) coeff tightDir
+        = chartAssemblyMatrix (chartArgmaxFamily (chartPointOfDesign crux.design)) coeff tightDir
+          * (chartPointOfDesign crux.design).chart →
+      (∀ atomIndex : Fin 6,
+        chartAssemblyMatrix (chartArgmaxFamily (chartPointOfDesign crux.design)) coeff tightDir
+          atomIndex atomIndex = 0) →
+      ∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design), coeff triple = 0
+
+/-- **THE RANGE LAW FROM THE AVERAGE LAW AND NO CHART-BALANCED RELATION.**  The consumer of
+the three Gram lemmas: the relation law gives the uniqueness through the iff, with the
+commutation of the crux multiplier read off the annihilator theorem. -/
+theorem rangeDescentLawSixThree_of_noChartBalancedRelation_of_averageDescentLaw
+    (hrel : NoChartBalancedRelationLawSixThree) (hlaw : AverageDescentLawSixThree) :
+    RangeDescentLawSixThree := by
+  intro crux
+  obtain ⟨tightDir, multiplier, htight, hassembly, -, hnonneg, -, -, hcommute⟩ :=
+    crux.exists_tightSelection_assembly_annihilator
+  have hcommuteBlock : (chartPointOfDesign crux.design).chart
+      * chartAssemblyMatrix (chartArgmaxFamily (chartPointOfDesign crux.design)) multiplier tightDir
+      = chartAssemblyMatrix (chartArgmaxFamily (chartPointOfDesign crux.design)) multiplier tightDir
+        * (chartPointOfDesign crux.design).chart := hcommute
+  have hunit : ∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+      tightDir triple ⬝ᵥ tightDir triple = 1 := fun triple hmem => (htight triple hmem).isUnit
+  exact crux.exists_rangeWitness_of_assemblyUniqueUpToScale hlaw htight hassembly hnonneg
+    ((assemblyUniqueUpToScale_iff_noChartBalancedRelation hunit hassembly hcommuteBlock).mpr
+      (hrel crux tightDir htight))
 
 /-- **THE FLAT FUNCTIONAL IN THE FRAMES.**  At the skew of a chart direction the functional
 reads `4 b_T^T X a_T - <dt, y_T^2>`, which is `Phi(2X, dt)`.  The chart direction is doubled

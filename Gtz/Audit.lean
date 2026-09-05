@@ -46680,3 +46680,21 @@ and the primitive tie package. -/
 -- with a negative total second-order average gives the average law and the count-six rung
 #print axioms Gtz.averageDescentLawSixThree_of_traceDescentLaw
 #print axioms Gtz.isSixThreeActiveCountExcluded_six_of_traceDescentLaw
+
+-- Fork LR, the kernel of the Gram: the quadratic form as a sum of two squares, the kernel as
+-- the commuting constant-diagonal assemblies, uniqueness as the absence of a chart-balanced
+-- relation, and the range law from the relation law and the average law
+#print axioms Gtz.trace_chartAssemblyMatrix_eq_sum
+#print axioms Gtz.sum_diagonal_chartAssemblyMatrix_eq_sum
+#print axioms Gtz.sum_sq_sub_sixth_eq
+#print axioms Gtz.chartAssemblyMatrix_sub_smul
+#print axioms Gtz.sum_coeff_chartPairing_eq_dotProduct_crossBlock
+#print axioms Gtz.one_sub_mul_one_sub_of_idempotent
+#print axioms Gtz.trace_crossBlock_mul_assembly_eq_sum_sq
+#print axioms Gtz.sum_chartGramMatrix_mul_eq_zero_of_commute_of_constDiagonal
+#print axioms Gtz.chartGramMatrix_quadratic_eq_sum_squares
+#print axioms Gtz.commute_of_crossBlock_eq_zero
+#print axioms Gtz.chartGramMatrix_mulVec_eq_zero_iff
+#print axioms Gtz.assemblyUniqueUpToScale_iff_noChartBalancedRelation
+#print axioms Gtz.SixThreeCrux.exists_rangeWitness_of_assemblyUniqueUpToScale
+#print axioms Gtz.rangeDescentLawSixThree_of_noChartBalancedRelation_of_averageDescentLaw
