@@ -46808,3 +46808,11 @@ and the primitive tie package. -/
 -- flat-critical descent law, with the average law through the high-count law
 #print axioms Gtz.flatCriticalDescentLawSixThree_of_traceLaw
 #print axioms Gtz.averageDescentLawSixThree_of_flatCriticalTrace_of_highCount
+
+-- Fork LR, the diagonal test-vector form of the flat-critical law: the collapse identity at
+-- the test vector `zeta ⊙ y_T`, its two pieces, and the implication to the flat-critical law
+#print axioms Gtz.chartAssemblyMatrix_symm
+#print axioms Gtz.sum_multiplier_diagonalTest_slope_eq
+#print axioms Gtz.sum_multiplier_diagonalTest_gap_eq
+#print axioms Gtz.averageStraightCoefficient_diagonalTest_eq
+#print axioms Gtz.flatCriticalDescentLawSixThree_of_diagonalTest

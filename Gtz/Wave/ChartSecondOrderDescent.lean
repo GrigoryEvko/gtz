@@ -90,6 +90,9 @@ below the value, and the moved point beats the crux.
 * `FlatCriticalTraceLawSixThree`, `flatCriticalDescentLawSixThree_of_traceLaw`: **THE
   FLAT-CRITICAL TRACE LAW**, in the family form, a sufficient condition for the flat-critical
   law.  Its unproved content is the `E_B` rows of the blocks.
+* `DiagonalTestDescentLawSixThree`, `flatCriticalDescentLawSixThree_of_diagonalTest`,
+  `averageStraightCoefficient_diagonalTest_eq`: **THE DIAGONAL TEST-VECTOR FORM**, a
+  sufficient condition for the flat-critical law, with one six-by-six matrix as its content.
 * `exists_chartFrames`, `chartStraightCurvatureMatrix_of_frames`,
   `averageCurvature_eq_trace_form`, `SpectralGapDescentLawSixThree`,
   `averageDescentLawSixThree_of_spectralGapDescentLaw`: **THE FACTORIZED FORM**, where the
@@ -6148,5 +6151,280 @@ theorem averageDescentLawSixThree_of_flatCriticalTrace_of_highCount
     AverageDescentLawSixThree :=
   averageDescentLawSixThree_of_flatCritical_of_highCount
     (flatCriticalDescentLawSixThree_of_traceLaw hlaw) hhigh
+
+
+/-! ## THE DIAGONAL TEST-VECTOR FORM OF THE FLAT-CRITICAL LAW
+
+The flat-critical descent law asks for a skew direction with weight direction zero, flat on
+every active block, and a test vector for each active triple with support on the triple, with
+a negative average of the straight coefficients.  The diagonal form fixes the SHAPE of the
+test vector.  One common vector `zeta` in `R^6` gives every active block the test vector
+`z_T = zeta ⊙ y_T`, entry by entry.  The support on the triple is automatic from the tight
+direction.  `DiagonalTestDescentLawSixThree` is the descent law with this shape, and
+`flatCriticalDescentLawSixThree_of_diagonalTest` is one substitution plus the support fact.
+
+The collapse identity.  Write `H = chartSlopeMatrix P K 0 = 2 [K, P]` for the tangent of the
+skew direction, `Xi = sum_T mu_T y_T y_T^T` for the assembly, `w = weight + level` for the
+level-shifted weights, and `M_T = P[T] - diag(w_T)` for the block, with `M_T y_T = 0`.  At
+the diagonal test vector the three test-vector pieces collapse
+(`averageStraightCoefficient_diagonalTest_eq`):
+
+* the two mixed slope terms are `2 sum_T mu_T z_T^T H y_T = 2 sum_c zeta_c (Xi H)_cc`
+  (`sum_multiplier_diagonalTest_slope_eq`),
+* the gap term is `sum_T mu_T z_T^T M_T z_T = zeta^T (Xi ∘ P) zeta - (1/6) sum_c w_c zeta_c^2`
+  (`sum_multiplier_diagonalTest_gap_eq`), by the assembly diagonal `1/6` of the package.
+
+So the average of the straight coefficients is `Curv(H) + 2 zeta^T r + zeta^T A zeta` with
+`r = diag(Xi H)` and `A = Xi ∘ P - diag(w) / 6`, in the module's sign convention for the slope
+matrix.  The curvature half is the landed `averageCurvature_eq_trace_form`.
+
+The record, at 256 bits (`scratchpad/fakecrux/logs/qmain_diagtest.log`).  `A` is positive
+semidefinite with kernel the all-ones vector, and `A = sum_T mu_T diag(y_T) M_T diag(y_T)`
+with residual `1e-78`.  The vector `r` is in the range of `A`, because `tr(Xi H) = 0` by the
+annihilator.  The optimum over `zeta` is `r^T A^+ r`.  The form `Curv - r^T A^+ r` dominates
+the true average on the flat subspace, with gap zero to 75 digits, and it has a NEGATIVE
+DIRECTION on the flat subspace at 74 of 74 data, the deduplicated window data of counts six to
+eight and the eight count-nine data, with least eigenvalue at most `-0.0406`.  At count nine
+the flat subspace is one direction, and the value is negative at 8 of 8, within `0.02` of the
+true value.  The trace of this form on the flat subspace is negative at only 55 of 74.  The
+trace is the incorrect functional for it.  At the symmetric datum `nc_r4_291`, two orthonormal
+triples at a rational rotation with `P = (1/2) [[I, C], [C^T, I]]` and `C` orthogonal, uniform
+weights, level `(2 - sqrt 5) / 6`, flat direction `Pi_A - Pi_B`, and per-block value
+`-4 sqrt 5 / 45`, the bound is exact.
+
+The Prop is a SUFFICIENT condition for the flat-critical descent law.  Its content is one
+six-by-six matrix `A`, built from `Xi`, `P`, and the weights, with no block pseudo-inverse. -/
+
+/-- The assembly is symmetric, entry by entry. -/
+theorem chartAssemblyMatrix_symm (family : Finset (Finset (Fin 6)))
+    (coeff : Finset (Fin 6) → ℝ) (tightDir : Finset (Fin 6) → (Fin 6 → ℝ))
+    (rowIndex colIndex : Fin 6) :
+    chartAssemblyMatrix family coeff tightDir rowIndex colIndex
+      = chartAssemblyMatrix family coeff tightDir colIndex rowIndex := by
+  rw [chartAssemblyMatrix_apply, chartAssemblyMatrix_apply]
+  exact Finset.sum_congr rfl fun triple _ => by ring
+
+/-- **THE MIXED SLOPE TERM COLLAPSES** to the diagonal of `Xi H`. -/
+theorem sum_multiplier_diagonalTest_slope_eq (family : Finset (Finset (Fin 6)))
+    (multiplier : Finset (Fin 6) → ℝ) (tightDir : Finset (Fin 6) → (Fin 6 → ℝ))
+    {slope : Matrix (Fin 6) (Fin 6) ℝ} (hslope : slopeᵀ = slope) (zeta : Fin 6 → ℝ) :
+    ∑ triple ∈ family, multiplier triple
+        * ((fun atomIndex => zeta atomIndex * tightDir triple atomIndex)
+          ⬝ᵥ (slope *ᵥ tightDir triple))
+      = ∑ atomIndex, zeta atomIndex
+          * (chartAssemblyMatrix family multiplier tightDir * slope) atomIndex atomIndex := by
+  have hsymm : ∀ rowIndex colIndex, slope colIndex rowIndex = slope rowIndex colIndex :=
+    fun rowIndex colIndex => by rw [← hslope, Matrix.transpose_apply, hslope]
+  have hleft : ∑ triple ∈ family, multiplier triple
+        * ((fun atomIndex => zeta atomIndex * tightDir triple atomIndex)
+          ⬝ᵥ (slope *ᵥ tightDir triple))
+      = ∑ triple ∈ family, ∑ rowIndex, ∑ colIndex, multiplier triple * zeta rowIndex
+          * tightDir triple rowIndex * tightDir triple colIndex * slope rowIndex colIndex := by
+    simp only [dotProduct, Matrix.mulVec, Finset.mul_sum]
+    refine Finset.sum_congr rfl fun triple _ => Finset.sum_congr rfl fun rowIndex _ =>
+      Finset.sum_congr rfl fun colIndex _ => by ring
+  have hright : ∑ atomIndex, zeta atomIndex
+        * (chartAssemblyMatrix family multiplier tightDir * slope) atomIndex atomIndex
+      = ∑ triple ∈ family, ∑ rowIndex, ∑ colIndex, multiplier triple * zeta rowIndex
+          * tightDir triple rowIndex * tightDir triple colIndex * slope rowIndex colIndex := by
+    simp only [Matrix.mul_apply, chartAssemblyMatrix_apply, Finset.mul_sum, Finset.sum_mul]
+    rw [Finset.sum_congr rfl fun rowIndex _ => Finset.sum_comm, Finset.sum_comm]
+    refine Finset.sum_congr rfl fun triple _ => Finset.sum_congr rfl fun rowIndex _ =>
+      Finset.sum_congr rfl fun colIndex _ => ?_
+    rw [hsymm]
+    ring
+  rw [hleft, hright]
+
+/-- **THE GAP TERM COLLAPSES** to the Hadamard form `zeta^T (Xi ∘ P) zeta` minus the weight
+term `(1/6) sum_c w_c zeta_c^2`. -/
+theorem sum_multiplier_diagonalTest_gap_eq (point : ChartPoint 6 3)
+    (family : Finset (Finset (Fin 6))) (multiplier : Finset (Fin 6) → ℝ)
+    (tightDir : Finset (Fin 6) → (Fin 6 → ℝ)) (zeta : Fin 6 → ℝ)
+    (hassembly : ∀ atomIndex : Fin 6,
+      ∑ triple ∈ family, multiplier triple * tightDir triple atomIndex ^ 2 = (6 : ℝ)⁻¹) :
+    ∑ triple ∈ family, multiplier triple
+        * ((fun atomIndex => zeta atomIndex * tightDir triple atomIndex)
+          ⬝ᵥ (chartShiftedGap point.chart point.weight (chartObjective point)
+            *ᵥ fun atomIndex => zeta atomIndex * tightDir triple atomIndex))
+      = (∑ rowIndex, ∑ colIndex, zeta rowIndex * zeta colIndex
+          * (chartAssemblyMatrix family multiplier tightDir rowIndex colIndex
+            * point.chart rowIndex colIndex))
+        - (6 : ℝ)⁻¹ * ∑ atomIndex, (point.weight atomIndex + chartObjective point)
+          * zeta atomIndex ^ 2 := by
+  have hterm : ∀ triple, (fun atomIndex => zeta atomIndex * tightDir triple atomIndex)
+        ⬝ᵥ (chartShiftedGap point.chart point.weight (chartObjective point)
+          *ᵥ fun atomIndex => zeta atomIndex * tightDir triple atomIndex)
+      = (∑ rowIndex, ∑ colIndex, zeta rowIndex * tightDir triple rowIndex
+          * point.chart rowIndex colIndex * (zeta colIndex * tightDir triple colIndex))
+        - ∑ atomIndex, (point.weight atomIndex + chartObjective point)
+          * (zeta atomIndex ^ 2 * tightDir triple atomIndex ^ 2) := by
+    intro triple
+    rw [chartShiftedGap, chartStationaryGap, Matrix.sub_mulVec, Matrix.sub_mulVec,
+      Matrix.smul_mulVec, Matrix.one_mulVec, dotProduct_sub, dotProduct_sub, dotProduct_smul,
+      smul_eq_mul]
+    have hchart : (fun atomIndex => zeta atomIndex * tightDir triple atomIndex)
+          ⬝ᵥ (point.chart *ᵥ fun atomIndex => zeta atomIndex * tightDir triple atomIndex)
+        = ∑ rowIndex, ∑ colIndex, zeta rowIndex * tightDir triple rowIndex
+          * point.chart rowIndex colIndex * (zeta colIndex * tightDir triple colIndex) := by
+      simp only [dotProduct, Matrix.mulVec, Finset.mul_sum]
+      exact Finset.sum_congr rfl fun rowIndex _ => Finset.sum_congr rfl fun colIndex _ => by ring
+    have hdiag : (fun atomIndex => zeta atomIndex * tightDir triple atomIndex)
+          ⬝ᵥ (Matrix.diagonal point.weight
+            *ᵥ fun atomIndex => zeta atomIndex * tightDir triple atomIndex)
+        = ∑ atomIndex, point.weight atomIndex
+          * (zeta atomIndex ^ 2 * tightDir triple atomIndex ^ 2) := by
+      simp only [dotProduct, Matrix.mulVec_diagonal]
+      exact Finset.sum_congr rfl fun atomIndex _ => by ring
+    have hself : (fun atomIndex => zeta atomIndex * tightDir triple atomIndex)
+          ⬝ᵥ (fun atomIndex => zeta atomIndex * tightDir triple atomIndex)
+        = ∑ atomIndex, zeta atomIndex ^ 2 * tightDir triple atomIndex ^ 2 := by
+      simp only [dotProduct]
+      exact Finset.sum_congr rfl fun atomIndex _ => by ring
+    rw [hchart, hdiag, hself, Finset.mul_sum, sub_sub, ← Finset.sum_add_distrib]
+    congr 1
+    exact Finset.sum_congr rfl fun atomIndex _ => by ring
+  simp only [hterm, mul_sub, Finset.sum_sub_distrib]
+  have hchartSum : ∑ triple ∈ family, multiplier triple
+        * ∑ rowIndex, ∑ colIndex, zeta rowIndex * tightDir triple rowIndex
+          * point.chart rowIndex colIndex * (zeta colIndex * tightDir triple colIndex)
+      = ∑ rowIndex, ∑ colIndex, zeta rowIndex * zeta colIndex
+          * (chartAssemblyMatrix family multiplier tightDir rowIndex colIndex
+            * point.chart rowIndex colIndex) := by
+    have hleft : ∑ triple ∈ family, multiplier triple
+          * ∑ rowIndex, ∑ colIndex, zeta rowIndex * tightDir triple rowIndex
+            * point.chart rowIndex colIndex * (zeta colIndex * tightDir triple colIndex)
+        = ∑ triple ∈ family, ∑ rowIndex, ∑ colIndex, multiplier triple * zeta rowIndex
+            * zeta colIndex * tightDir triple rowIndex * tightDir triple colIndex
+            * point.chart rowIndex colIndex := by
+      simp only [Finset.mul_sum]
+      refine Finset.sum_congr rfl fun triple _ => Finset.sum_congr rfl fun rowIndex _ =>
+        Finset.sum_congr rfl fun colIndex _ => by ring
+    have hright : ∑ rowIndex, ∑ colIndex, zeta rowIndex * zeta colIndex
+          * (chartAssemblyMatrix family multiplier tightDir rowIndex colIndex
+            * point.chart rowIndex colIndex)
+        = ∑ triple ∈ family, ∑ rowIndex, ∑ colIndex, multiplier triple * zeta rowIndex
+            * zeta colIndex * tightDir triple rowIndex * tightDir triple colIndex
+            * point.chart rowIndex colIndex := by
+      simp only [chartAssemblyMatrix_apply, Finset.mul_sum, Finset.sum_mul]
+      rw [Finset.sum_congr rfl fun rowIndex _ => Finset.sum_comm, Finset.sum_comm]
+      refine Finset.sum_congr rfl fun triple _ => Finset.sum_congr rfl fun rowIndex _ =>
+        Finset.sum_congr rfl fun colIndex _ => by ring
+    rw [hleft, hright]
+  have hweightSum : ∑ triple ∈ family, multiplier triple
+        * ∑ atomIndex, (point.weight atomIndex + chartObjective point)
+          * (zeta atomIndex ^ 2 * tightDir triple atomIndex ^ 2)
+      = (6 : ℝ)⁻¹ * ∑ atomIndex, (point.weight atomIndex + chartObjective point)
+          * zeta atomIndex ^ 2 := by
+    simp only [Finset.mul_sum]
+    rw [Finset.sum_comm]
+    refine Finset.sum_congr rfl fun atomIndex _ => ?_
+    have hfold : ∑ triple ∈ family, multiplier triple
+          * ((point.weight atomIndex + chartObjective point)
+            * (zeta atomIndex ^ 2 * tightDir triple atomIndex ^ 2))
+        = (point.weight atomIndex + chartObjective point) * zeta atomIndex ^ 2
+          * ∑ triple ∈ family, multiplier triple * tightDir triple atomIndex ^ 2 := by
+      rw [Finset.mul_sum]
+      exact Finset.sum_congr rfl fun triple _ => by ring
+    rw [hfold, hassembly]
+    ring
+  rw [hchartSum, hweightSum]
+
+/-- **THE COLLAPSE IDENTITY AT A DIAGONAL TEST VECTOR.**  At the test vector `zeta ⊙ y_T` on
+every active block, the average of the straight coefficients at weight direction zero is the
+average curvature, plus `2 sum_c zeta_c (Xi H)_cc`, plus `zeta^T (Xi ∘ P) zeta`, minus
+`(1/6) sum_c w_c zeta_c^2`.  Here `H = chartSlopeMatrix P K 0 = 2 [K, P]`, `Xi` is the
+assembly, and `w = weight + level`.  The convention is the module's: the slope matrix is
+`2 [K, P]`, and the linear term carries the PLUS sign.  With `H = 2 [P, K]` the same term
+reads `- 2 zeta^T r`.  The identity needs only the assembly diagonal `1/6` and the skew
+symmetry of the direction. -/
+theorem averageStraightCoefficient_diagonalTest_eq (point : ChartPoint 6 3)
+    (family : Finset (Finset (Fin 6))) (multiplier : Finset (Fin 6) → ℝ)
+    (tightDir : Finset (Fin 6) → (Fin 6 → ℝ)) {skew : Matrix (Fin 6) (Fin 6) ℝ}
+    (hskew : skewᵀ = -skew) (zeta : Fin 6 → ℝ)
+    (hassembly : ∀ atomIndex : Fin 6,
+      ∑ triple ∈ family, multiplier triple * tightDir triple atomIndex ^ 2 = (6 : ℝ)⁻¹) :
+    averageStraightCoefficient point family multiplier tightDir
+        (fun triple atomIndex => zeta atomIndex * tightDir triple atomIndex) skew 0
+      = averageCurvature point family multiplier tightDir skew
+        + 2 * ∑ atomIndex, zeta atomIndex
+          * (chartAssemblyMatrix family multiplier tightDir
+            * chartSlopeMatrix point.chart skew 0) atomIndex atomIndex
+        + ((∑ rowIndex, ∑ colIndex, zeta rowIndex * zeta colIndex
+            * (chartAssemblyMatrix family multiplier tightDir rowIndex colIndex
+              * point.chart rowIndex colIndex))
+          - (6 : ℝ)⁻¹ * ∑ atomIndex, (point.weight atomIndex + chartObjective point)
+            * zeta atomIndex ^ 2) := by
+  have hslope := transpose_chartSlopeMatrix hskew point.isSymmetric (0 : Fin 6 → ℝ)
+  rw [averageStraightCoefficient, sum_multiplier_mul_straightSecondCoefficient_eq,
+    averageConcavity, sub_neg_eq_add]
+  simp only [mul_add, Finset.sum_add_distrib]
+  rw [sum_multiplier_diagonalTest_gap_eq point family multiplier tightDir zeta hassembly,
+    sum_multiplier_diagonalTest_slope_eq family multiplier tightDir hslope zeta]
+  have hmixed : ∑ triple ∈ family, multiplier triple * (tightDir triple
+        ⬝ᵥ (chartSlopeMatrix point.chart skew 0
+          *ᵥ fun atomIndex => zeta atomIndex * tightDir triple atomIndex))
+      = ∑ triple ∈ family, multiplier triple
+        * ((fun atomIndex => zeta atomIndex * tightDir triple atomIndex)
+          ⬝ᵥ (chartSlopeMatrix point.chart skew 0 *ᵥ tightDir triple)) :=
+    Finset.sum_congr rfl fun triple _ => by
+      rw [dotProduct_mulVec_comm_of_transpose_eq hslope]
+  rw [hmixed, sum_multiplier_diagonalTest_slope_eq family multiplier tightDir hslope zeta]
+  ring
+
+
+/-- **THE DIAGONAL TEST-VECTOR FORM OF THE FLAT-CRITICAL LAW.**  At every crux with the
+annihilator package and active count at most nine, some skew direction with weight direction
+zero is first-order flat on every active block, and one common vector `zeta` gives every
+active block the test vector `zeta ⊙ y_T` with a negative second-order average.  The support
+of the test vector on the triple is automatic from the tight direction.  The Prop is a
+SUFFICIENT condition for `FlatCriticalDescentLawSixThree`, and its content is one six-by-six
+matrix `A = Xi ∘ P - diag(w) / 6` built from the assembly, the chart, and the level-shifted
+weights, with no block pseudo-inverse.  The measured record is in the section header. -/
+def DiagonalTestDescentLawSixThree : Prop :=
+  ∀ crux : SixThreeCrux,
+    ∀ (tightDir : Finset (Fin 6) → (Fin 6 → ℝ)) (multiplier : Finset (Fin 6) → ℝ),
+      (∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+        IsChartTightDirection (chartPointOfDesign crux.design).chart
+          (chartPointOfDesign crux.design).weight
+          (chartObjective (chartPointOfDesign crux.design)) triple (tightDir triple)) →
+      (∀ atomIndex : Fin 6,
+        ∑ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+          multiplier triple * tightDir triple atomIndex ^ 2 = (6 : ℝ)⁻¹) →
+      (∀ direction : Fin 6 → ℝ, (∑ atomIndex : Fin 6, direction atomIndex = 0) →
+        (∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+          ∑ atomIndex : Fin 6, direction atomIndex * tightDir triple atomIndex ^ 2 = 0) →
+        direction = 0) →
+      (∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design), 0 ≤ multiplier triple) →
+      (∑ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design), multiplier triple = 1) →
+      (∑ atomIndex : Fin 6, (chartPointOfDesign crux.design).weight atomIndex = 1) →
+      ((chartPointOfDesign crux.design).chart
+          * chartMultiplierAssembly (chartArgmaxFamily (chartPointOfDesign crux.design)) multiplier
+            tightDir
+        = chartMultiplierAssembly (chartArgmaxFamily (chartPointOfDesign crux.design)) multiplier
+            tightDir * (chartPointOfDesign crux.design).chart) →
+      (chartArgmaxFamily (chartPointOfDesign crux.design)).card ≤ 9 →
+      ∃ (skew : Matrix (Fin 6) (Fin 6) ℝ) (zeta : Fin 6 → ℝ),
+        skewᵀ = -skew
+          ∧ (∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+              chartFlatFunctional (chartPointOfDesign crux.design).chart skew 0
+                (tightDir triple) = 0)
+          ∧ ∑ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+              multiplier triple * straightSecondCoefficient (chartPointOfDesign crux.design)
+                skew 0 (tightDir triple)
+                (fun atomIndex => zeta atomIndex * tightDir triple atomIndex) < 0
+
+/-- **THE DIAGONAL FORM GIVES THE FLAT-CRITICAL LAW.**  One substitution of the test vector
+`zeta ⊙ y_T`, and the support fact of the tight direction. -/
+theorem flatCriticalDescentLawSixThree_of_diagonalTest (hlaw : DiagonalTestDescentLawSixThree) :
+    FlatCriticalDescentLawSixThree := by
+  intro crux tightDir multiplier htight hassembly hannihilator hnonneg hmulSum hweightSum hcommute
+    hcount
+  obtain ⟨skew, zeta, hskew, hflat, hneg⟩ :=
+    hlaw crux tightDir multiplier htight hassembly hannihilator hnonneg hmulSum hweightSum hcommute
+      hcount
+  refine ⟨skew, fun triple atomIndex => zeta atomIndex * tightDir triple atomIndex, hskew,
+    fun triple hmem atomIndex hout => ?_, hflat, hneg⟩
+  show zeta atomIndex * tightDir triple atomIndex = 0
+  rw [(htight triple hmem).hasSupport atomIndex hout, mul_zero]
 
 end Gtz
