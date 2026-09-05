@@ -1981,6 +1981,7 @@ import Gtz.Wave.FlatWeightExclusion
 import Gtz.Wave.FlatWeightExclusionGeneral
 import Gtz.Wave.ChartSecondOrderDescent
 import Gtz.Wave.ChordLawSixThree
+import Gtz.Wave.SingleBlockFlatTrace
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -46726,3 +46727,53 @@ and the primitive tie package. -/
 #print axioms Gtz.exists_ne_zero_flatCritical
 #print axioms Gtz.averageDescentLawSixThree_of_flatCritical_of_highCount
 #print axioms Gtz.SixThreeCrux.flatCriticalSubspace_nontrivial
+
+-- Fork LR, the single-block flat-trace law: the convexity chord, the probability inequality,
+-- the downdate on the plane, the block identities, the Gram factorization, and the flat trace
+-- of one block negative under the strict floor
+#print axioms Gtz.shiftedWeight_eq
+#print axioms Gtz.shiftedWeight_pos
+#print axioms Gtz.chord_lt
+#print axioms Gtz.chordShift_pos
+#print axioms Gtz.chordShift_lt_one
+#print axioms Gtz.chordScale_pos
+#print axioms Gtz.chord_endpoint_average
+#print axioms Gtz.exists_sq_pos_of_sum_eq_one
+#print axioms Gtz.chartMass_pos
+#print axioms Gtz.chartMass_lt_one
+#print axioms Gtz.sum_sq_div_shiftedWeight_lt
+#print axioms Gtz.weighted_cauchySchwarz_three
+#print axioms Gtz.downdate_pos_on_plane
+#print axioms Gtz.blockMotion_single_apply
+#print axioms Gtz.sum_blockMotion_atomMatrix_eq
+#print axioms Gtz.sum_blockCurvature_single_eq
+#print axioms Gtz.sum_blockMotion_dotProduct_pseudoInverse_eq
+#print axioms Gtz.frobeniusPairing_sub_smul
+#print axioms Gtz.frobeniusPairing_flatProjection
+#print axioms Gtz.frobeniusPairing_single
+#print axioms Gtz.sum_entry_smul_single
+#print axioms Gtz.sum_bilinear_flatProjection_eq
+#print axioms Gtz.exists_transpose_mul_self_of_posSemidef
+#print axioms Gtz.downdateTrace_pos
+#print axioms Gtz.dotProduct_chartPart_self
+#print axioms Gtz.complement_mulVec_eq
+#print axioms Gtz.dotProduct_complementPart_self
+#print axioms Gtz.sum_sq_eq_one_of_dotProduct
+#print axioms Gtz.frobeniusPairing_vecMulVec_self
+#print axioms Gtz.blockCurvature_vecMulVec
+#print axioms Gtz.blockMotion_vecMulVec
+#print axioms Gtz.blockMotion_add
+#print axioms Gtz.blockMotion_smul
+#print axioms Gtz.blockSecondBilinear_self
+#print axioms Gtz.blockSecondBilinear_add
+#print axioms Gtz.blockSecondBilinear_smul
+#print axioms Gtz.blockSecondBilinear_comm
+#print axioms Gtz.sum_blockSecondForm_single_eq
+#print axioms Gtz.trace_pseudoInverse_mul_summed_eq
+#print axioms Gtz.dotProduct_gradientMotion_pseudoInverse
+#print axioms Gtz.dotProduct_downdateVec_pseudoInverse
+#print axioms Gtz.frobeniusPairing_gradient_eq
+#print axioms Gtz.frobeniusPairing_gradient_pos
+#print axioms Gtz.sum_blockSecondForm_flatProjection_eq
+#print axioms Gtz.singleBlock_flatTrace_neg
+#print axioms Gtz.exists_flat_chart_descent_of_tightBlock
