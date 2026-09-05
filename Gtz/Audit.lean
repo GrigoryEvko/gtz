@@ -34117,7 +34117,7 @@ run_cmd do
 #print axioms Gtz.comparisonMatrix
 #print axioms Gtz.comparisonMatrix_apply_diag
 #print axioms Gtz.comparisonMatrix_apply_offDiag
-#print axioms Gtz.dotProduct_mulVec_eq_double_sum
+#print axioms Gtz.dotProduct_mulVec_self_eq_double_sum
 #print axioms Gtz.posDef_of_posDef_comparisonMatrix
 #print axioms Gtz.posDef_comparisonMatrix_of_dominant
 #print axioms Gtz.posDef_projectionBlockGap_of_comparison
@@ -46816,3 +46816,26 @@ and the primitive tie package. -/
 #print axioms Gtz.sum_multiplier_diagonalTest_gap_eq
 #print axioms Gtz.averageStraightCoefficient_diagonalTest_eq
 #print axioms Gtz.flatCriticalDescentLawSixThree_of_diagonalTest
+
+-- Fork LR, the diagonal-induced identity: the skew `K_h`, the diagonal law, the curvature and
+-- the slope diagonal at `K_h`, the identity `- 4 h^T Q h`, the nonnegative form, the weight
+-- shift, the count-six pair law with its rung, and the leak-kernel corollary
+#print axioms Gtz.diagonalInducedSkew_transpose
+#print axioms Gtz.chartSlopeMatrix_diagonalInducedSkew
+#print axioms Gtz.assembly_mul_chart_diag_eq
+#print axioms Gtz.chart_mul_assembly_mul_chart_eq
+#print axioms Gtz.averageCurvature_diagonalInduced_eq
+#print axioms Gtz.assembly_mul_slope_diag_eq
+#print axioms Gtz.sum_mul_sum_entry_eq
+#print axioms Gtz.averageStraightCoefficient_diagonalInduced_eq
+#print axioms Gtz.chartSlopeMatrix_eq_sub_diagonal
+#print axioms Gtz.averageStraightCoefficient_diagonalTest_weightDir_eq
+#print axioms Gtz.averageStraightCoefficient_diagonalInduced_weight_eq
+#print axioms Gtz.chart_mul_assembly_mul_chart_apply
+#print axioms Gtz.dotProduct_mulVec_self_eq_double_sum
+#print axioms Gtz.sum_mul_entry_helper
+#print axioms Gtz.diagonalInducedForm_eq_sum
+#print axioms Gtz.dotProduct_one_sub_chart_mulVec_nonneg
+#print axioms Gtz.diagonalInducedForm_nonneg
+#print axioms Gtz.isSixThreeActiveCountExcluded_six_of_diagonalPairLaw
+#print axioms Gtz.flatCriticalDescent_of_leakKernel

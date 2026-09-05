@@ -93,6 +93,11 @@ below the value, and the moved point beats the crux.
 * `DiagonalTestDescentLawSixThree`, `flatCriticalDescentLawSixThree_of_diagonalTest`,
   `averageStraightCoefficient_diagonalTest_eq`: **THE DIAGONAL TEST-VECTOR FORM**, a
   sufficient condition for the flat-critical law, with one six-by-six matrix as its content.
+* `diagonalInducedSkew`, `averageStraightCoefficient_diagonalInduced_eq`,
+  `diagonalInducedForm_nonneg`, `DiagonalPairLawSix`,
+  `isSixThreeActiveCountExcluded_six_of_diagonalPairLaw`, `flatCriticalDescent_of_leakKernel`:
+  **THE DIAGONAL-INDUCED IDENTITY** `- 4 h^T Q h` at the skew `K_h`, the nonnegative form `Q`,
+  and the count-six pair law with its rung.
 * `exists_chartFrames`, `chartStraightCurvatureMatrix_of_frames`,
   `averageCurvature_eq_trace_form`, `SpectralGapDescentLawSixThree`,
   `averageDescentLawSixThree_of_spectralGapDescentLaw`: **THE FACTORIZED FORM**, where the
@@ -6426,5 +6431,716 @@ theorem flatCriticalDescentLawSixThree_of_diagonalTest (hlaw : DiagonalTestDesce
     fun triple hmem atomIndex hout => ?_, hflat, hneg⟩
   show zeta atomIndex * tightDir triple atomIndex = 0
   rw [(htight triple hmem).hasSupport atomIndex hout, mul_zero]
+
+
+/-! ## THE DIAGONAL-INDUCED IDENTITY AND THE COUNT-SIX PAIR LAW
+
+Fix `h` in `R^6` and write `D_h = diag h`, `P` for the chart, `Xi` for the multiplier assembly,
+`w = weight + level` for the level-shifted weights, `A = Xi ∘ P - diag(w) / 6` as in the
+diagonal test-vector section, and `Q = (P Xi P) ∘ (1 - P)`.  The DIAGONAL-INDUCED SKEW is
+`K_h = (1/2) (D_h P - P D_h)`.  Its slope matrix at weight direction zero is
+`S_h = 2 (K_h P - P K_h) = D_h P + P D_h - 2 P D_h P`, in the sign convention of the module
+(`chartSlopeMatrix_diagonalInducedSkew`).
+
+Two facts come from the commutation `Xi P = P Xi` and the DIAGONAL LAW `(Xi P)_cc = w_c / 6`
+(`assembly_mul_chart_diag_eq`), with no flatness.  The diagonal law reads
+`(Xi P)_cc = sum_T mu_T y_{T,c} (P y_T)_c = w_c sum_T mu_T y_{T,c}^2 = w_c / 6`, through the
+tightness `(P y_T)_c = w_c y_{T,c}` on `T` and the support of `y_T`.
+
+1. The average curvature at `K_h` is `h^T A h = h^T (Xi ∘ P) h - (1/6) sum_c w_c h_c^2`
+   (`averageCurvature_diagonalInduced_eq`).  The trace of the straight curvature matrix
+   against `Xi` reduces to `tr(D P D Xi) - tr(D D P Xi)` by the commutation and the
+   idempotence.
+2. The diagonal of `Xi S_h` is `A h + 2 Q h` entry by entry
+   (`assembly_mul_slope_diag_eq`), because `Q = diag(w) / 6 - (P Xi P) ∘ P`.
+
+The collapse identity of the diagonal test-vector section, at the test vector `zeta = - h`,
+then gives `h^T A h - 2 h^T (A h + 2 Q h) + h^T A h = - 4 h^T Q h`.  This is
+`averageStraightCoefficient_diagonalInduced_eq`, with `h^T Q h` written out as the
+DIAGONAL-INDUCED FORM `diagonalInducedForm`, that is
+`(1/6) sum_c w_c h_c^2 - sum_{c,d} h_c h_d (P Xi P)_cd P_cd`.  The form is nonnegative
+(`diagonalInducedForm_nonneg`), because it is the sum `sum_T mu_T u_T^T (1 - P) u_T` with
+`u_T = h ⊙ (P y_T)` (`diagonalInducedForm_eq_sum`), and `1 - P` is a projector.  No Schur
+product theorem enters.
+
+With a weight direction `dt` of sum zero, the same test vector gives an extra term
+`+ (1/3) sum_c h_c dt_c` (`averageStraightCoefficient_diagonalInduced_weight_eq`).  The sign is
+PLUS in the conventions of the module.  The general shift is
+`averageStraightCoefficient_diagonalTest_weightDir_eq`: a weight direction shifts the average
+at a diagonal test vector `zeta ⊙ y_T` by `- (1/3) sum_c zeta_c dt_c`, through the two mixed
+slope terms `- 2 sum_T mu_T (zeta ⊙ y_T)^T (dt ⊙ y_T)` and the assembly diagonal.
+
+`DiagonalPairLawSix` asks, at active count six, for a pair `(h, dt)` with `sum dt = 0`, the
+pair `(K_h, dt)` flat on every active block, and `(1/3) h^T dt < 4 h^T Q h`.
+`isSixThreeActiveCountExcluded_six_of_diagonalPairLaw` closes the count-six rung from it.
+`flatCriticalDescent_of_leakKernel` is the case `dt = 0`: a nonzero value of the form at a
+flat `K_h` gives the flat-critical descent direction at that crux, at every active count.
+
+The record, verified at 256 bits at 74 data with residuals `1e-74` to `1e-78`
+(`scratchpad/fakecrux/logs/qmain_diagpair.log`).  At count six the compensating weight
+direction of a chart direction `H` is `dt = (Y^T)^{-1} g` with `g_T = y_T^T H y_T` and
+`Y_{Tc} = y_{T,c}^2`, invertible at a crux by the weight-kernel hypothesis.  The dual dyads are
+`Z_c = sum_T (Y^{-1})_{Tc} y_T y_T^T`, with `diag Z_c = e_c`, `sum_c Z_c = 6 Xi`, and
+`h^T dt = <Z_h, H>` for `Z_h = sum_T (Y^{-1} h)_T y_T y_T^T`.  So every `h` admits a critical
+pair `(K_h, dt(h))`, and the certificate is the five-by-five form
+`(1/3) h^T dt(h) - 4 h^T Q h = (2/3) h^T (Y^T)^{-1} L h - 4 h^T Q h` on the mean-zero `h`, with
+the leak matrix `L_{Tc} = (y_T - P y_T)_c (P y_T)_c`.  The form is negative somewhere at 16 of
+16 count-six data, with least value `-0.04` to `-0.39`.  It does NOT hold at counts seven to
+nine, and the Prop is count six only.  With `dt = 0` it is the exact-diagonal case, which holds
+at the 21 data where the leak matrix has a kernel, all of them symmetric
+(`logs/qmain_diagid.log`). -/
+
+/-- **THE DIAGONAL-INDUCED SKEW** `K_h = (1/2) (D_h P - P D_h)`. -/
+noncomputable def diagonalInducedSkew (projection : Matrix (Fin 6) (Fin 6) ℝ)
+    (diagDir : Fin 6 → ℝ) : Matrix (Fin 6) (Fin 6) ℝ :=
+  (1 / 2 : ℝ) • (Matrix.diagonal diagDir * projection - projection * Matrix.diagonal diagDir)
+
+/-- The diagonal-induced skew is skew. -/
+theorem diagonalInducedSkew_transpose {projection : Matrix (Fin 6) (Fin 6) ℝ}
+    (hsymm : projectionᵀ = projection) (diagDir : Fin 6 → ℝ) :
+    (diagonalInducedSkew projection diagDir)ᵀ = -diagonalInducedSkew projection diagDir := by
+  rw [diagonalInducedSkew, Matrix.transpose_smul, Matrix.transpose_sub, Matrix.transpose_mul,
+    Matrix.transpose_mul, Matrix.diagonal_transpose, hsymm, ← smul_neg, neg_sub]
+
+/-- The slope matrix of the diagonal-induced skew at weight direction zero is
+`D P + P D - 2 P D P`. -/
+theorem chartSlopeMatrix_diagonalInducedSkew {projection : Matrix (Fin 6) (Fin 6) ℝ}
+    (hidem : projection * projection = projection) (diagDir : Fin 6 → ℝ) :
+    chartSlopeMatrix projection (diagonalInducedSkew projection diagDir) 0
+      = Matrix.diagonal diagDir * projection + projection * Matrix.diagonal diagDir
+        - (2 : ℝ) • (projection * Matrix.diagonal diagDir * projection) := by
+  have hPP : ∀ form : Matrix (Fin 6) (Fin 6) ℝ, projection * (projection * form)
+      = projection * form := fun form => by rw [← Matrix.mul_assoc, hidem]
+  have hdiagonalZero : Matrix.diagonal (0 : Fin 6 → ℝ) = 0 := Matrix.diagonal_zero
+  rw [chartSlopeMatrix, hdiagonalZero, sub_zero, diagonalInducedSkew]
+  simp only [Matrix.smul_mul, Matrix.mul_smul, Matrix.sub_mul, Matrix.mul_sub, Matrix.mul_assoc,
+    hidem, hPP]
+  module
+
+
+/-- **THE DIAGONAL LAW** `(Xi P)_cc = w_c / 6`, from the tightness on each block, the support
+of the tight directions, and the assembly diagonal. -/
+theorem assembly_mul_chart_diag_eq (point : ChartPoint 6 3) {family : Finset (Finset (Fin 6))}
+    {multiplier : Finset (Fin 6) → ℝ} {tightDir : Finset (Fin 6) → (Fin 6 → ℝ)}
+    (htight : ∀ triple ∈ family,
+      IsChartTightDirection point.chart point.weight (chartObjective point) triple
+        (tightDir triple))
+    (hassembly : ∀ atomIndex : Fin 6,
+      ∑ triple ∈ family, multiplier triple * tightDir triple atomIndex ^ 2 = (6 : ℝ)⁻¹)
+    (atomIndex : Fin 6) :
+    (chartAssemblyMatrix family multiplier tightDir * point.chart) atomIndex atomIndex
+      = (point.weight atomIndex + chartObjective point) * (6 : ℝ)⁻¹ := by
+  have hrow : ∀ triple ∈ family,
+      tightDir triple atomIndex * (point.chart *ᵥ tightDir triple) atomIndex
+        = (point.weight atomIndex + chartObjective point) * tightDir triple atomIndex ^ 2 := by
+    intro triple hmem
+    by_cases hin : atomIndex ∈ triple
+    · have htightRow := (htight triple hmem).isTight atomIndex hin
+      rw [chartStationaryGap, Matrix.sub_mulVec, Pi.sub_apply, Matrix.mulVec_diagonal] at htightRow
+      have hchartRow : (point.chart *ᵥ tightDir triple) atomIndex
+          = (point.weight atomIndex + chartObjective point) * tightDir triple atomIndex := by
+        linarith
+      rw [hchartRow]
+      ring
+    · rw [(htight triple hmem).hasSupport atomIndex hin]
+      ring
+  have hentry : (chartAssemblyMatrix family multiplier tightDir * point.chart) atomIndex atomIndex
+      = ∑ triple ∈ family, multiplier triple
+        * (tightDir triple atomIndex * (point.chart *ᵥ tightDir triple) atomIndex) := by
+    simp only [Matrix.mul_apply, chartAssemblyMatrix_apply, Finset.sum_mul, Matrix.mulVec,
+      dotProduct, Finset.mul_sum]
+    rw [Finset.sum_comm]
+    refine Finset.sum_congr rfl fun triple _ => Finset.sum_congr rfl fun colIndex _ => ?_
+    rw [show point.chart colIndex atomIndex = point.chart atomIndex colIndex from by
+      rw [← point.isSymmetric, Matrix.transpose_apply, point.isSymmetric]]
+    ring
+  rw [hentry, Finset.sum_congr rfl fun triple hmem => by rw [hrow triple hmem]]
+  rw [show ∑ triple ∈ family, multiplier triple
+        * ((point.weight atomIndex + chartObjective point) * tightDir triple atomIndex ^ 2)
+      = (point.weight atomIndex + chartObjective point)
+        * ∑ triple ∈ family, multiplier triple * tightDir triple atomIndex ^ 2 from by
+    rw [Finset.mul_sum]
+    exact Finset.sum_congr rfl fun triple _ => by ring, hassembly]
+
+/-- The chart absorbs into the assembly on the two sides: `P Xi P = Xi P`. -/
+theorem chart_mul_assembly_mul_chart_eq {projection assembly : Matrix (Fin 6) (Fin 6) ℝ}
+    (hidem : projection * projection = projection)
+    (hcommute : projection * assembly = assembly * projection) :
+    projection * assembly * projection = assembly * projection := by
+  rw [hcommute, Matrix.mul_assoc, hidem]
+
+/-- **THE AVERAGE CURVATURE OF THE DIAGONAL-INDUCED SKEW** is
+`h^T (Xi ∘ P) h - (1/6) sum_c w_c h_c^2`. -/
+theorem averageCurvature_diagonalInduced_eq (point : ChartPoint 6 3)
+    {family : Finset (Finset (Fin 6))} {multiplier : Finset (Fin 6) → ℝ}
+    {tightDir : Finset (Fin 6) → (Fin 6 → ℝ)}
+    (htight : ∀ triple ∈ family,
+      IsChartTightDirection point.chart point.weight (chartObjective point) triple
+        (tightDir triple))
+    (hassembly : ∀ atomIndex : Fin 6,
+      ∑ triple ∈ family, multiplier triple * tightDir triple atomIndex ^ 2 = (6 : ℝ)⁻¹)
+    (hcommute : point.chart * chartAssemblyMatrix family multiplier tightDir
+      = chartAssemblyMatrix family multiplier tightDir * point.chart)
+    (diagDir : Fin 6 → ℝ) :
+    averageCurvature point family multiplier tightDir (diagonalInducedSkew point.chart diagDir)
+      = (∑ rowIndex, ∑ colIndex, diagDir rowIndex * diagDir colIndex
+          * (chartAssemblyMatrix family multiplier tightDir rowIndex colIndex
+            * point.chart rowIndex colIndex))
+        - (6 : ℝ)⁻¹ * ∑ atomIndex, (point.weight atomIndex + chartObjective point)
+          * diagDir atomIndex ^ 2 := by
+  set assembly := chartAssemblyMatrix family multiplier tightDir with hassemblyDef
+  set projection := point.chart with hprojection
+  set diag := Matrix.diagonal diagDir with hdiag
+  have hidem : projection * projection = projection := point.isIdempotent
+  have hPP : ∀ form : Matrix (Fin 6) (Fin 6) ℝ, projection * (projection * form)
+      = projection * form := fun form => by rw [← Matrix.mul_assoc, hidem]
+  have hcurv : chartStraightCurvatureMatrix projection (diagonalInducedSkew projection diagDir)
+      = (2 : ℝ) • (projection * (diag * (projection * (diag * projection))))
+        - projection * (diag * (diag * projection))
+        - diag * (projection * (diag * projection))
+        + diag * (projection * diag)
+        - projection * (diag * (projection * diag)) := by
+    rw [chartStraightCurvatureMatrix, diagonalInducedSkew]
+    simp only [Matrix.smul_mul, Matrix.mul_smul, Matrix.sub_mul, Matrix.mul_sub, Matrix.mul_assoc,
+      hidem, hPP]
+    module
+  rw [averageCurvature, sum_coeff_mul_dotProduct_mulVec_eq_trace, ← hassemblyDef, hcurv]
+  simp only [Matrix.sub_mul, Matrix.add_mul, Matrix.smul_mul, Matrix.trace_sub, Matrix.trace_add,
+    Matrix.trace_smul, smul_eq_mul, Matrix.mul_assoc]
+  have hword1 : Matrix.trace (projection * (diag * (projection * (diag * (projection * assembly)))))
+      = Matrix.trace (diag * (projection * (diag * (projection * assembly)))) := by
+    rw [Matrix.trace_mul_comm]
+    simp only [Matrix.mul_assoc, ← hcommute, hPP]
+  have hword2 : Matrix.trace (projection * (diag * (projection * (diag * assembly))))
+      = Matrix.trace (diag * (projection * (diag * (projection * assembly)))) := by
+    rw [Matrix.trace_mul_comm]
+    simp only [Matrix.mul_assoc, ← hcommute]
+  have hword3 : Matrix.trace (projection * (diag * (diag * (projection * assembly))))
+      = Matrix.trace (diag * (diag * (projection * assembly))) := by
+    rw [Matrix.trace_mul_comm]
+    simp only [Matrix.mul_assoc, ← hcommute, hPP]
+  rw [hword1, hword2, hword3]
+  have hsymmA : ∀ rowIndex colIndex, assembly rowIndex colIndex = assembly colIndex rowIndex :=
+    fun rowIndex colIndex => by rw [hassemblyDef]; exact chartAssemblyMatrix_symm _ _ _ _ _
+  have hsymmMat : projectionᵀ = projection := by rw [hprojection]; exact point.isSymmetric
+  have hsymmP : ∀ rowIndex colIndex,
+      projection rowIndex colIndex = projection colIndex rowIndex := by
+    intro rowIndex colIndex
+    have hentry := congrFun (congrFun hsymmMat colIndex) rowIndex
+    rwa [Matrix.transpose_apply] at hentry
+  have htraceA : Matrix.trace (diag * (projection * (diag * assembly)))
+      = ∑ rowIndex, ∑ colIndex, diagDir rowIndex * diagDir colIndex
+          * (assembly rowIndex colIndex * projection rowIndex colIndex) := by
+    simp only [Matrix.trace, Matrix.diag_apply, hdiag, Matrix.diagonal_mul]
+    refine Finset.sum_congr rfl fun rowIndex _ => ?_
+    rw [Matrix.mul_apply, Finset.mul_sum]
+    refine Finset.sum_congr rfl fun colIndex _ => ?_
+    rw [Matrix.diagonal_mul, hsymmA colIndex rowIndex]
+    ring
+  have htraceB : Matrix.trace (diag * (diag * (projection * assembly)))
+      = (6 : ℝ)⁻¹ * ∑ atomIndex, (point.weight atomIndex + chartObjective point)
+        * diagDir atomIndex ^ 2 := by
+    simp only [Matrix.trace, Matrix.diag_apply, hdiag]
+    simp only [Matrix.diagonal_mul]
+    rw [Finset.mul_sum]
+    refine Finset.sum_congr rfl fun atomIndex _ => ?_
+    rw [hcommute, hassemblyDef, hprojection, assembly_mul_chart_diag_eq point htight hassembly]
+    ring
+  rw [htraceA, htraceB]
+  ring
+
+
+/-- **THE DIAGONAL OF `Xi S_h`**, entry by entry. -/
+theorem assembly_mul_slope_diag_eq (point : ChartPoint 6 3) {family : Finset (Finset (Fin 6))}
+    {multiplier : Finset (Fin 6) → ℝ} {tightDir : Finset (Fin 6) → (Fin 6 → ℝ)}
+    (htight : ∀ triple ∈ family,
+      IsChartTightDirection point.chart point.weight (chartObjective point) triple
+        (tightDir triple))
+    (hassembly : ∀ atomIndex : Fin 6,
+      ∑ triple ∈ family, multiplier triple * tightDir triple atomIndex ^ 2 = (6 : ℝ)⁻¹)
+    (diagDir : Fin 6 → ℝ) (atomIndex : Fin 6) :
+    (chartAssemblyMatrix family multiplier tightDir
+        * chartSlopeMatrix point.chart (diagonalInducedSkew point.chart diagDir) 0)
+        atomIndex atomIndex
+      = (∑ colIndex, chartAssemblyMatrix family multiplier tightDir atomIndex colIndex
+          * point.chart atomIndex colIndex * diagDir colIndex)
+        + (point.weight atomIndex + chartObjective point) * (6 : ℝ)⁻¹ * diagDir atomIndex
+        - 2 * ∑ colIndex, (chartAssemblyMatrix family multiplier tightDir * point.chart)
+          atomIndex colIndex * point.chart atomIndex colIndex * diagDir colIndex := by
+  have hsymmP : ∀ rowIndex colIndex,
+      point.chart rowIndex colIndex = point.chart colIndex rowIndex := by
+    intro rowIndex colIndex
+    have hentry := congrFun (congrFun point.isSymmetric colIndex) rowIndex
+    rwa [Matrix.transpose_apply] at hentry
+  have hfirst : (chartAssemblyMatrix family multiplier tightDir
+        * (Matrix.diagonal diagDir * point.chart)) atomIndex atomIndex
+      = ∑ colIndex, chartAssemblyMatrix family multiplier tightDir atomIndex colIndex
+          * point.chart atomIndex colIndex * diagDir colIndex := by
+    rw [← Matrix.mul_assoc, Matrix.mul_apply]
+    exact Finset.sum_congr rfl fun colIndex _ => by
+      rw [Matrix.mul_diagonal, hsymmP colIndex atomIndex]; ring
+  have hsecond : (chartAssemblyMatrix family multiplier tightDir
+        * (point.chart * Matrix.diagonal diagDir)) atomIndex atomIndex
+      = (point.weight atomIndex + chartObjective point) * (6 : ℝ)⁻¹ * diagDir atomIndex := by
+    rw [← Matrix.mul_assoc, Matrix.mul_diagonal, assembly_mul_chart_diag_eq point htight hassembly]
+  have hthird : (chartAssemblyMatrix family multiplier tightDir
+        * (point.chart * Matrix.diagonal diagDir * point.chart)) atomIndex atomIndex
+      = ∑ colIndex, (chartAssemblyMatrix family multiplier tightDir * point.chart)
+          atomIndex colIndex * point.chart atomIndex colIndex * diagDir colIndex := by
+    rw [← Matrix.mul_assoc, ← Matrix.mul_assoc, Matrix.mul_apply]
+    exact Finset.sum_congr rfl fun colIndex _ => by
+      rw [Matrix.mul_diagonal, hsymmP colIndex atomIndex]; ring
+  rw [chartSlopeMatrix_diagonalInducedSkew point.isIdempotent, Matrix.mul_sub, Matrix.mul_add,
+    Matrix.mul_smul, Matrix.sub_apply, Matrix.add_apply, Matrix.smul_apply, smul_eq_mul, hfirst,
+    hsecond, hthird]
+
+/-- **THE DIAGONAL-INDUCED FORM** `h^T Q h`, with `Q = (P Xi P) ∘ (1 - P)`, written as
+`(1/6) sum_c w_c h_c^2 - sum_{c,d} h_c h_d (P Xi P)_cd P_cd`. -/
+noncomputable def diagonalInducedForm (point : ChartPoint 6 3) (family : Finset (Finset (Fin 6)))
+    (multiplier : Finset (Fin 6) → ℝ) (tightDir : Finset (Fin 6) → (Fin 6 → ℝ))
+    (diagDir : Fin 6 → ℝ) : ℝ :=
+  (6 : ℝ)⁻¹ * ∑ atomIndex, (point.weight atomIndex + chartObjective point) * diagDir atomIndex ^ 2
+    - ∑ rowIndex, ∑ colIndex, diagDir rowIndex * diagDir colIndex
+      * ((point.chart * chartAssemblyMatrix family multiplier tightDir * point.chart)
+          rowIndex colIndex * point.chart rowIndex colIndex)
+
+/-- A product of two entry sums against the same vector, in the double-sum form. -/
+theorem sum_mul_sum_entry_eq (diagDir : Fin 6 → ℝ) (entry : Fin 6 → Fin 6 → ℝ) :
+    ∑ rowIndex, diagDir rowIndex * ∑ colIndex, entry rowIndex colIndex * diagDir colIndex
+      = ∑ rowIndex, ∑ colIndex, diagDir rowIndex * diagDir colIndex * entry rowIndex colIndex := by
+  simp only [Finset.mul_sum]
+  exact Finset.sum_congr rfl fun rowIndex _ => Finset.sum_congr rfl fun colIndex _ => by ring
+
+/-- **THE DIAGONAL-INDUCED IDENTITY.**  At the skew `K_h`, weight direction zero, and the test
+vector `- h ⊙ y_T`, the average of the straight coefficients is `- 4 h^T Q h`. -/
+theorem averageStraightCoefficient_diagonalInduced_eq (point : ChartPoint 6 3)
+    {family : Finset (Finset (Fin 6))} {multiplier : Finset (Fin 6) → ℝ}
+    {tightDir : Finset (Fin 6) → (Fin 6 → ℝ)}
+    (htight : ∀ triple ∈ family,
+      IsChartTightDirection point.chart point.weight (chartObjective point) triple
+        (tightDir triple))
+    (hassembly : ∀ atomIndex : Fin 6,
+      ∑ triple ∈ family, multiplier triple * tightDir triple atomIndex ^ 2 = (6 : ℝ)⁻¹)
+    (hcommute : point.chart * chartAssemblyMatrix family multiplier tightDir
+      = chartAssemblyMatrix family multiplier tightDir * point.chart)
+    (diagDir : Fin 6 → ℝ) :
+    averageStraightCoefficient point family multiplier tightDir
+        (fun triple atomIndex => -diagDir atomIndex * tightDir triple atomIndex)
+        (diagonalInducedSkew point.chart diagDir) 0
+      = -4 * diagonalInducedForm point family multiplier tightDir diagDir := by
+  have hskew := diagonalInducedSkew_transpose point.isSymmetric diagDir
+  have hcollapse := averageStraightCoefficient_diagonalTest_eq point family multiplier tightDir
+    hskew (fun atomIndex => -diagDir atomIndex) hassembly
+  rw [hcollapse, averageCurvature_diagonalInduced_eq point htight hassembly hcommute diagDir,
+    diagonalInducedForm, chart_mul_assembly_mul_chart_eq point.isIdempotent hcommute]
+  have hslope : ∑ atomIndex, -diagDir atomIndex
+        * (chartAssemblyMatrix family multiplier tightDir
+          * chartSlopeMatrix point.chart (diagonalInducedSkew point.chart diagDir) 0)
+          atomIndex atomIndex
+      = -(∑ rowIndex, ∑ colIndex, diagDir rowIndex * diagDir colIndex
+            * (chartAssemblyMatrix family multiplier tightDir rowIndex colIndex
+              * point.chart rowIndex colIndex))
+        - (6 : ℝ)⁻¹ * ∑ atomIndex, (point.weight atomIndex + chartObjective point)
+            * diagDir atomIndex ^ 2
+        + 2 * ∑ rowIndex, ∑ colIndex, diagDir rowIndex * diagDir colIndex
+            * ((chartAssemblyMatrix family multiplier tightDir * point.chart) rowIndex colIndex
+              * point.chart rowIndex colIndex) := by
+    rw [← sum_mul_sum_entry_eq diagDir (fun rowIndex colIndex =>
+        chartAssemblyMatrix family multiplier tightDir rowIndex colIndex
+          * point.chart rowIndex colIndex),
+      ← sum_mul_sum_entry_eq diagDir (fun rowIndex colIndex =>
+        (chartAssemblyMatrix family multiplier tightDir * point.chart) rowIndex colIndex
+          * point.chart rowIndex colIndex),
+      Finset.mul_sum, Finset.mul_sum, ← Finset.sum_neg_distrib, ← Finset.sum_sub_distrib,
+      ← Finset.sum_add_distrib]
+    refine Finset.sum_congr rfl fun atomIndex _ => ?_
+    rw [assembly_mul_slope_diag_eq point htight hassembly diagDir atomIndex]
+    ring
+  rw [hslope]
+  have hsquare : ∑ rowIndex, ∑ colIndex, -diagDir rowIndex * -diagDir colIndex
+        * (chartAssemblyMatrix family multiplier tightDir rowIndex colIndex
+          * point.chart rowIndex colIndex)
+      = ∑ rowIndex, ∑ colIndex, diagDir rowIndex * diagDir colIndex
+        * (chartAssemblyMatrix family multiplier tightDir rowIndex colIndex
+          * point.chart rowIndex colIndex) :=
+    Finset.sum_congr rfl fun rowIndex _ => Finset.sum_congr rfl fun colIndex _ => by ring
+  have hweight : ∑ atomIndex, (point.weight atomIndex + chartObjective point)
+        * (-diagDir atomIndex) ^ 2
+      = ∑ atomIndex, (point.weight atomIndex + chartObjective point) * diagDir atomIndex ^ 2 :=
+    Finset.sum_congr rfl fun atomIndex _ => by ring
+  rw [hsquare, hweight]
+  ring
+
+/-- The slope matrix at a weight direction is the slope matrix at zero minus the diagonal. -/
+theorem chartSlopeMatrix_eq_sub_diagonal (projection skew : Matrix (Fin 6) (Fin 6) ℝ)
+    (weightDir : Fin 6 → ℝ) :
+    chartSlopeMatrix projection skew weightDir
+      = chartSlopeMatrix projection skew 0 - Matrix.diagonal weightDir := by
+  have hdiagonalZero : Matrix.diagonal (0 : Fin 6 → ℝ) = 0 := Matrix.diagonal_zero
+  rw [chartSlopeMatrix, chartSlopeMatrix, hdiagonalZero, sub_zero]
+
+/-- **THE WEIGHT DIRECTION SHIFTS A DIAGONAL TEST VECTOR BY `- (1/3) zeta^T dt`.** -/
+theorem averageStraightCoefficient_diagonalTest_weightDir_eq (point : ChartPoint 6 3)
+    (family : Finset (Finset (Fin 6))) (multiplier : Finset (Fin 6) → ℝ)
+    (tightDir : Finset (Fin 6) → (Fin 6 → ℝ)) (skew : Matrix (Fin 6) (Fin 6) ℝ)
+    (zeta weightDir : Fin 6 → ℝ)
+    (hassembly : ∀ atomIndex : Fin 6,
+      ∑ triple ∈ family, multiplier triple * tightDir triple atomIndex ^ 2 = (6 : ℝ)⁻¹) :
+    averageStraightCoefficient point family multiplier tightDir
+        (fun triple atomIndex => zeta atomIndex * tightDir triple atomIndex) skew weightDir
+      = averageStraightCoefficient point family multiplier tightDir
+          (fun triple atomIndex => zeta atomIndex * tightDir triple atomIndex) skew 0
+        - 2 * (6 : ℝ)⁻¹ * ∑ atomIndex, zeta atomIndex * weightDir atomIndex := by
+  have hterm : ∀ triple, straightSecondCoefficient point skew weightDir (tightDir triple)
+        (fun atomIndex => zeta atomIndex * tightDir triple atomIndex)
+      = straightSecondCoefficient point skew 0 (tightDir triple)
+          (fun atomIndex => zeta atomIndex * tightDir triple atomIndex)
+        - 2 * ∑ atomIndex,
+          zeta atomIndex * weightDir atomIndex * tightDir triple atomIndex ^ 2 := by
+    intro triple
+    have hleft : (fun atomIndex => zeta atomIndex * tightDir triple atomIndex)
+          ⬝ᵥ (Matrix.diagonal weightDir *ᵥ tightDir triple)
+        = ∑ atomIndex, zeta atomIndex * weightDir atomIndex * tightDir triple atomIndex ^ 2 := by
+      simp only [dotProduct, Matrix.mulVec_diagonal]
+      exact Finset.sum_congr rfl fun atomIndex _ => by ring
+    have hright : tightDir triple ⬝ᵥ (Matrix.diagonal weightDir
+          *ᵥ fun atomIndex => zeta atomIndex * tightDir triple atomIndex)
+        = ∑ atomIndex, zeta atomIndex * weightDir atomIndex * tightDir triple atomIndex ^ 2 := by
+      simp only [dotProduct, Matrix.mulVec_diagonal]
+      exact Finset.sum_congr rfl fun atomIndex _ => by ring
+    rw [straightSecondCoefficient, straightSecondCoefficient, rayleighCoefficientTwo,
+      rayleighCoefficientTwo, chartSlopeMatrix_eq_sub_diagonal, Matrix.sub_mulVec,
+      Matrix.sub_mulVec, dotProduct_sub, dotProduct_sub, hleft, hright]
+    ring
+  rw [averageStraightCoefficient, averageStraightCoefficient]
+  simp only [hterm, mul_sub, Finset.sum_sub_distrib]
+  congr 1
+  simp only [Finset.mul_sum]
+  rw [Finset.sum_comm]
+  refine Finset.sum_congr rfl fun atomIndex _ => ?_
+  rw [show ∑ triple ∈ family, multiplier triple
+        * (2 * (zeta atomIndex * weightDir atomIndex * tightDir triple atomIndex ^ 2))
+      = 2 * (zeta atomIndex * weightDir atomIndex)
+        * ∑ triple ∈ family, multiplier triple * tightDir triple atomIndex ^ 2 from by
+    rw [Finset.mul_sum]
+    exact Finset.sum_congr rfl fun triple _ => by ring, hassembly]
+  ring
+
+/-- **THE DIAGONAL-INDUCED IDENTITY WITH A WEIGHT DIRECTION.**  At `(K_h, dt, - h ⊙ y_T)` the
+average is `- 4 h^T Q h + (1/3) sum_c h_c dt_c`.  The sign of the last term is PLUS in the
+conventions of the module. -/
+theorem averageStraightCoefficient_diagonalInduced_weight_eq (point : ChartPoint 6 3)
+    {family : Finset (Finset (Fin 6))} {multiplier : Finset (Fin 6) → ℝ}
+    {tightDir : Finset (Fin 6) → (Fin 6 → ℝ)}
+    (htight : ∀ triple ∈ family,
+      IsChartTightDirection point.chart point.weight (chartObjective point) triple
+        (tightDir triple))
+    (hassembly : ∀ atomIndex : Fin 6,
+      ∑ triple ∈ family, multiplier triple * tightDir triple atomIndex ^ 2 = (6 : ℝ)⁻¹)
+    (hcommute : point.chart * chartAssemblyMatrix family multiplier tightDir
+      = chartAssemblyMatrix family multiplier tightDir * point.chart)
+    (diagDir weightDir : Fin 6 → ℝ) :
+    averageStraightCoefficient point family multiplier tightDir
+        (fun triple atomIndex => -diagDir atomIndex * tightDir triple atomIndex)
+        (diagonalInducedSkew point.chart diagDir) weightDir
+      = -4 * diagonalInducedForm point family multiplier tightDir diagDir
+        + (3 : ℝ)⁻¹ * ∑ atomIndex, diagDir atomIndex * weightDir atomIndex := by
+  have hshift := averageStraightCoefficient_diagonalTest_weightDir_eq point family multiplier
+    tightDir (diagonalInducedSkew point.chart diagDir) (fun atomIndex => -diagDir atomIndex)
+    weightDir hassembly
+  rw [hshift, averageStraightCoefficient_diagonalInduced_eq point htight hassembly hcommute diagDir]
+  have hneg : ∑ atomIndex, -diagDir atomIndex * weightDir atomIndex
+      = -∑ atomIndex, diagDir atomIndex * weightDir atomIndex := by
+    rw [← Finset.sum_neg_distrib]
+    exact Finset.sum_congr rfl fun atomIndex _ => by ring
+  rw [hneg]
+  ring
+
+/-- The two-sided chart compression of the assembly, entry by entry. -/
+theorem chart_mul_assembly_mul_chart_apply (point : ChartPoint 6 3)
+    (family : Finset (Finset (Fin 6))) (multiplier : Finset (Fin 6) → ℝ)
+    (tightDir : Finset (Fin 6) → (Fin 6 → ℝ)) (rowIndex colIndex : Fin 6) :
+    (point.chart * chartAssemblyMatrix family multiplier tightDir * point.chart) rowIndex colIndex
+      = ∑ triple ∈ family, multiplier triple
+        * ((point.chart *ᵥ tightDir triple) rowIndex
+          * (point.chart *ᵥ tightDir triple) colIndex) := by
+  have hsymmP : ∀ rowIndex colIndex,
+      point.chart rowIndex colIndex = point.chart colIndex rowIndex := by
+    intro rowIndex colIndex
+    have hentry := congrFun (congrFun point.isSymmetric colIndex) rowIndex
+    rwa [Matrix.transpose_apply] at hentry
+  have hleft : (point.chart * chartAssemblyMatrix family multiplier tightDir * point.chart)
+        rowIndex colIndex
+      = ∑ triple ∈ family, ∑ first, ∑ second, multiplier triple * tightDir triple first
+          * tightDir triple second * point.chart rowIndex first * point.chart colIndex second := by
+    simp only [Matrix.mul_apply, chartAssemblyMatrix_apply, Finset.sum_mul, Finset.mul_sum]
+    rw [Finset.sum_congr rfl fun _ _ => Finset.sum_comm, Finset.sum_comm,
+      Finset.sum_congr rfl fun _ _ => Finset.sum_comm]
+    refine Finset.sum_congr rfl fun triple _ => Finset.sum_congr rfl fun first _ =>
+      Finset.sum_congr rfl fun second _ => ?_
+    simp only [hsymmP colIndex]
+    ring
+  have hright : ∑ triple ∈ family, multiplier triple
+        * ((point.chart *ᵥ tightDir triple) rowIndex * (point.chart *ᵥ tightDir triple) colIndex)
+      = ∑ triple ∈ family, ∑ first, ∑ second, multiplier triple * tightDir triple first
+          * tightDir triple second * point.chart rowIndex first * point.chart colIndex second := by
+    simp only [Matrix.mulVec, dotProduct, Finset.mul_sum, Finset.sum_mul]
+    refine Finset.sum_congr rfl fun triple _ => ?_
+    rw [Finset.sum_comm]
+    exact Finset.sum_congr rfl fun first _ => Finset.sum_congr rfl fun second _ => by ring
+  rw [hleft, hright]
+
+/-- A quadratic form as a double sum over the entries. -/
+theorem dotProduct_mulVec_self_eq_double_sum (form : Matrix (Fin 6) (Fin 6) ℝ) (probe : Fin 6 → ℝ) :
+    probe ⬝ᵥ (form *ᵥ probe)
+      = ∑ rowIndex, ∑ colIndex, probe rowIndex * probe colIndex * form rowIndex colIndex := by
+  simp only [dotProduct, Matrix.mulVec, Finset.mul_sum]
+  exact Finset.sum_congr rfl fun rowIndex _ => Finset.sum_congr rfl fun colIndex _ => by ring
+
+/-- A scalar product against a summed entry product, with the sum pulled out. -/
+theorem sum_mul_entry_helper {family : Finset (Finset (Fin 6))} (left right chartEntry : ℝ)
+    (multiplier : Finset (Fin 6) → ℝ) (image : Finset (Fin 6) → (Fin 6 → ℝ))
+    (rowIndex colIndex : Fin 6) :
+    left * right * ((∑ triple ∈ family, multiplier triple
+        * (image triple rowIndex * image triple colIndex)) * chartEntry)
+      = ∑ triple ∈ family, multiplier triple
+        * (left * right * (image triple rowIndex * image triple colIndex * chartEntry)) := by
+  rw [Finset.sum_mul, Finset.mul_sum]
+  exact Finset.sum_congr rfl fun triple _ => by ring
+
+/-- **THE DIAGONAL-INDUCED FORM AS A SUM OF SQUARES**: `sum_T mu_T u_T^T (1 - P) u_T` with
+`u_T = h ⊙ (P y_T)`. -/
+theorem diagonalInducedForm_eq_sum (point : ChartPoint 6 3) {family : Finset (Finset (Fin 6))}
+    {multiplier : Finset (Fin 6) → ℝ} {tightDir : Finset (Fin 6) → (Fin 6 → ℝ)}
+    (htight : ∀ triple ∈ family,
+      IsChartTightDirection point.chart point.weight (chartObjective point) triple
+        (tightDir triple))
+    (hassembly : ∀ atomIndex : Fin 6,
+      ∑ triple ∈ family, multiplier triple * tightDir triple atomIndex ^ 2 = (6 : ℝ)⁻¹)
+    (hcommute : point.chart * chartAssemblyMatrix family multiplier tightDir
+      = chartAssemblyMatrix family multiplier tightDir * point.chart)
+    (diagDir : Fin 6 → ℝ) :
+    diagonalInducedForm point family multiplier tightDir diagDir
+      = ∑ triple ∈ family, multiplier triple
+        * ((fun atomIndex => diagDir atomIndex * (point.chart *ᵥ tightDir triple) atomIndex)
+          ⬝ᵥ (((1 : Matrix (Fin 6) (Fin 6) ℝ) - point.chart)
+            *ᵥ fun atomIndex =>
+              diagDir atomIndex * (point.chart *ᵥ tightDir triple) atomIndex)) := by
+  have hdiagLaw : (6 : ℝ)⁻¹ * ∑ atomIndex, (point.weight atomIndex + chartObjective point)
+        * diagDir atomIndex ^ 2
+      = ∑ atomIndex, diagDir atomIndex ^ 2
+        * (point.chart * chartAssemblyMatrix family multiplier tightDir * point.chart)
+          atomIndex atomIndex := by
+    rw [Finset.mul_sum]
+    refine Finset.sum_congr rfl fun atomIndex _ => ?_
+    rw [chart_mul_assembly_mul_chart_eq point.isIdempotent hcommute,
+      assembly_mul_chart_diag_eq point htight hassembly]
+    ring
+  have hterm : ∀ triple,
+      (fun atomIndex => diagDir atomIndex * (point.chart *ᵥ tightDir triple) atomIndex)
+        ⬝ᵥ (((1 : Matrix (Fin 6) (Fin 6) ℝ) - point.chart)
+          *ᵥ fun atomIndex => diagDir atomIndex * (point.chart *ᵥ tightDir triple) atomIndex)
+      = ∑ atomIndex, diagDir atomIndex ^ 2 * (point.chart *ᵥ tightDir triple) atomIndex ^ 2
+        - ∑ rowIndex, ∑ colIndex, diagDir rowIndex * diagDir colIndex
+          * ((point.chart *ᵥ tightDir triple) rowIndex * (point.chart *ᵥ tightDir triple) colIndex
+            * point.chart rowIndex colIndex) := by
+    intro triple
+    rw [Matrix.sub_mulVec, Matrix.one_mulVec, dotProduct_sub]
+    congr 1
+    · simp only [dotProduct]
+      exact Finset.sum_congr rfl fun atomIndex _ => by ring
+    · rw [dotProduct_mulVec_self_eq_double_sum]
+      exact Finset.sum_congr rfl fun rowIndex _ => Finset.sum_congr rfl fun colIndex _ => by ring
+  have hL1 : ∑ atomIndex, diagDir atomIndex ^ 2
+        * (point.chart * chartAssemblyMatrix family multiplier tightDir * point.chart)
+          atomIndex atomIndex
+      = ∑ triple ∈ family, ∑ atomIndex, multiplier triple
+          * (diagDir atomIndex ^ 2 * (point.chart *ᵥ tightDir triple) atomIndex ^ 2) := by
+    simp only [chart_mul_assembly_mul_chart_apply, Finset.mul_sum]
+    rw [Finset.sum_comm]
+    exact Finset.sum_congr rfl fun triple _ => Finset.sum_congr rfl fun atomIndex _ => by ring
+  have hL2 : ∑ rowIndex, ∑ colIndex, diagDir rowIndex * diagDir colIndex
+        * ((point.chart * chartAssemblyMatrix family multiplier tightDir * point.chart)
+            rowIndex colIndex * point.chart rowIndex colIndex)
+      = ∑ triple ∈ family, ∑ rowIndex, ∑ colIndex, multiplier triple
+          * (diagDir rowIndex * diagDir colIndex
+            * ((point.chart *ᵥ tightDir triple) rowIndex * (point.chart *ᵥ tightDir triple) colIndex
+              * point.chart rowIndex colIndex)) := by
+    have hinner : ∀ rowIndex colIndex, diagDir rowIndex * diagDir colIndex
+          * ((point.chart * chartAssemblyMatrix family multiplier tightDir * point.chart)
+              rowIndex colIndex * point.chart rowIndex colIndex)
+        = ∑ triple ∈ family, multiplier triple
+          * (diagDir rowIndex * diagDir colIndex
+            * ((point.chart *ᵥ tightDir triple) rowIndex * (point.chart *ᵥ tightDir triple) colIndex
+              * point.chart rowIndex colIndex)) := by
+      intro rowIndex colIndex
+      rw [chart_mul_assembly_mul_chart_apply]
+      exact sum_mul_entry_helper (diagDir rowIndex) (diagDir colIndex)
+        (point.chart rowIndex colIndex) multiplier (fun triple => point.chart *ᵥ tightDir triple)
+        rowIndex colIndex
+    simp only [hinner]
+    rw [Finset.sum_congr rfl fun _ _ => Finset.sum_comm, Finset.sum_comm]
+  have hR : ∑ triple ∈ family, multiplier triple
+        * ((fun atomIndex => diagDir atomIndex * (point.chart *ᵥ tightDir triple) atomIndex)
+          ⬝ᵥ (((1 : Matrix (Fin 6) (Fin 6) ℝ) - point.chart)
+            *ᵥ fun atomIndex => diagDir atomIndex * (point.chart *ᵥ tightDir triple) atomIndex))
+      = (∑ triple ∈ family, ∑ atomIndex, multiplier triple
+          * (diagDir atomIndex ^ 2 * (point.chart *ᵥ tightDir triple) atomIndex ^ 2))
+        - ∑ triple ∈ family, ∑ rowIndex, ∑ colIndex, multiplier triple
+          * (diagDir rowIndex * diagDir colIndex
+            * ((point.chart *ᵥ tightDir triple) rowIndex * (point.chart *ᵥ tightDir triple) colIndex
+              * point.chart rowIndex colIndex)) := by
+    simp only [hterm, mul_sub, Finset.sum_sub_distrib, Finset.mul_sum]
+  rw [diagonalInducedForm, hdiagLaw, hL1, hL2, hR]
+
+/-- The complement of the chart is nonnegative as a form. -/
+theorem dotProduct_one_sub_chart_mulVec_nonneg (point : ChartPoint 6 3) (probe : Fin 6 → ℝ) :
+    0 ≤ probe ⬝ᵥ (((1 : Matrix (Fin 6) (Fin 6) ℝ) - point.chart) *ᵥ probe) := by
+  have hidem : ((1 : Matrix (Fin 6) (Fin 6) ℝ) - point.chart)
+      * ((1 : Matrix (Fin 6) (Fin 6) ℝ) - point.chart)
+      = (1 : Matrix (Fin 6) (Fin 6) ℝ) - point.chart := by
+    rw [Matrix.sub_mul, Matrix.mul_sub, Matrix.mul_sub]
+    simp only [Matrix.one_mul, Matrix.mul_one, point.isIdempotent]
+    abel
+  have hsymm : ((1 : Matrix (Fin 6) (Fin 6) ℝ) - point.chart)ᵀ
+      = (1 : Matrix (Fin 6) (Fin 6) ℝ) - point.chart := by
+    rw [Matrix.transpose_sub, Matrix.transpose_one, point.isSymmetric]
+  rw [← hidem, ← Matrix.mulVec_mulVec, ← dotProduct_mulVec_transpose, hsymm]
+  exact dotProduct_self_nonneg _
+
+/-- **THE DIAGONAL-INDUCED FORM IS NONNEGATIVE.** -/
+theorem diagonalInducedForm_nonneg (point : ChartPoint 6 3) {family : Finset (Finset (Fin 6))}
+    {multiplier : Finset (Fin 6) → ℝ} {tightDir : Finset (Fin 6) → (Fin 6 → ℝ)}
+    (htight : ∀ triple ∈ family,
+      IsChartTightDirection point.chart point.weight (chartObjective point) triple
+        (tightDir triple))
+    (hassembly : ∀ atomIndex : Fin 6,
+      ∑ triple ∈ family, multiplier triple * tightDir triple atomIndex ^ 2 = (6 : ℝ)⁻¹)
+    (hnonneg : ∀ triple ∈ family, 0 ≤ multiplier triple)
+    (hcommute : point.chart * chartAssemblyMatrix family multiplier tightDir
+      = chartAssemblyMatrix family multiplier tightDir * point.chart)
+    (diagDir : Fin 6 → ℝ) :
+    0 ≤ diagonalInducedForm point family multiplier tightDir diagDir := by
+  rw [diagonalInducedForm_eq_sum point htight hassembly hcommute diagDir]
+  exact Finset.sum_nonneg fun triple hmem =>
+    mul_nonneg (hnonneg triple hmem) (dotProduct_one_sub_chart_mulVec_nonneg point _)
+
+
+/-- **THE DIAGONAL PAIR LAW AT ACTIVE COUNT SIX.**  At every crux with the annihilator package
+and active count six, some `h` and some weight direction `dt` of sum zero make the pair
+`(K_h, dt)` first-order flat on every active block, with `(1/3) h^T dt < 4 h^T Q h`.  The
+witness `(K_h, dt, - h ⊙ y_T)` then has a negative second-order average, by
+`averageStraightCoefficient_diagonalInduced_weight_eq`, and the count-six rung follows.  The
+Prop is stated at count six ONLY, because the measured certificate does not hold at counts
+seven to nine.  The measured record is in the section header. -/
+def DiagonalPairLawSix : Prop :=
+  ∀ crux : SixThreeCrux,
+    ∀ (tightDir : Finset (Fin 6) → (Fin 6 → ℝ)) (multiplier : Finset (Fin 6) → ℝ),
+      (∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+        IsChartTightDirection (chartPointOfDesign crux.design).chart
+          (chartPointOfDesign crux.design).weight
+          (chartObjective (chartPointOfDesign crux.design)) triple (tightDir triple)) →
+      (∀ atomIndex : Fin 6,
+        ∑ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+          multiplier triple * tightDir triple atomIndex ^ 2 = (6 : ℝ)⁻¹) →
+      (∀ direction : Fin 6 → ℝ, (∑ atomIndex : Fin 6, direction atomIndex = 0) →
+        (∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+          ∑ atomIndex : Fin 6, direction atomIndex * tightDir triple atomIndex ^ 2 = 0) →
+        direction = 0) →
+      (∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design), 0 ≤ multiplier triple) →
+      (∑ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design), multiplier triple = 1) →
+      (∑ atomIndex : Fin 6, (chartPointOfDesign crux.design).weight atomIndex = 1) →
+      ((chartPointOfDesign crux.design).chart
+          * chartMultiplierAssembly (chartArgmaxFamily (chartPointOfDesign crux.design)) multiplier
+            tightDir
+        = chartMultiplierAssembly (chartArgmaxFamily (chartPointOfDesign crux.design)) multiplier
+            tightDir * (chartPointOfDesign crux.design).chart) →
+      (chartArgmaxFamily (chartPointOfDesign crux.design)).card = 6 →
+      ∃ diagDir weightDir : Fin 6 → ℝ,
+        (∑ atomIndex : Fin 6, weightDir atomIndex = 0)
+          ∧ (∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+              chartFlatFunctional (chartPointOfDesign crux.design).chart
+                (diagonalInducedSkew (chartPointOfDesign crux.design).chart diagDir) weightDir
+                (tightDir triple) = 0)
+          ∧ (3 : ℝ)⁻¹ * ∑ atomIndex, diagDir atomIndex * weightDir atomIndex
+            < 4 * diagonalInducedForm (chartPointOfDesign crux.design)
+              (chartArgmaxFamily (chartPointOfDesign crux.design)) multiplier tightDir diagDir
+
+/-- **THE COUNT-SIX RUNG FROM THE DIAGONAL PAIR LAW**, through
+`SixThreeCrux.false_of_neg_average_of_card_eq_six` with the witness `(K_h, dt, - h ⊙ y_T)` and
+the diagonal-induced identity with a weight direction. -/
+theorem isSixThreeActiveCountExcluded_six_of_diagonalPairLaw (hlaw : DiagonalPairLawSix) :
+    IsSixThreeActiveCountExcluded 6 := by
+  intro crux hcount
+  refine crux.false_of_neg_average_of_card_eq_six hcount fun tightDir multiplier htight hassembly
+    hannihilator hnonneg hmulSum hweightSum hcommute => ?_
+  obtain ⟨diagDir, weightDir, hdirSum, hflat, hlt⟩ := hlaw crux tightDir multiplier htight hassembly
+    hannihilator hnonneg hmulSum hweightSum hcommute hcount
+  have hcommuteBlock : (chartPointOfDesign crux.design).chart
+      * chartAssemblyMatrix (chartArgmaxFamily (chartPointOfDesign crux.design)) multiplier tightDir
+      = chartAssemblyMatrix (chartArgmaxFamily (chartPointOfDesign crux.design)) multiplier tightDir
+        * (chartPointOfDesign crux.design).chart := hcommute
+  refine ⟨diagonalInducedSkew (chartPointOfDesign crux.design).chart diagDir, weightDir,
+    fun triple atomIndex => -diagDir atomIndex * tightDir triple atomIndex,
+    diagonalInducedSkew_transpose (chartPointOfDesign crux.design).isSymmetric diagDir, hdirSum,
+    fun triple hmem atomIndex hout => ?_, hflat, ?_⟩
+  · show -diagDir atomIndex * tightDir triple atomIndex = 0
+    rw [(htight triple hmem).hasSupport atomIndex hout, mul_zero]
+  · have hvalue := averageStraightCoefficient_diagonalInduced_weight_eq
+      (chartPointOfDesign crux.design) htight hassembly hcommuteBlock diagDir weightDir
+    rw [averageStraightCoefficient] at hvalue
+    rw [hvalue]
+    linarith
+
+/-- **THE FLAT-CRITICAL DIRECTION FROM A LEAK KERNEL.**  If some `h` makes `K_h` flat on every
+active block at weight direction zero, and the diagonal-induced form is positive at `h`, then
+the flat-critical descent direction exists at that crux.  This is the pair law with `dt = 0`,
+at every active count. -/
+theorem flatCriticalDescent_of_leakKernel (crux : SixThreeCrux)
+    {tightDir : Finset (Fin 6) → (Fin 6 → ℝ)} {multiplier : Finset (Fin 6) → ℝ}
+    (htight : ∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+      IsChartTightDirection (chartPointOfDesign crux.design).chart
+        (chartPointOfDesign crux.design).weight
+        (chartObjective (chartPointOfDesign crux.design)) triple (tightDir triple))
+    (hassembly : ∀ atomIndex : Fin 6,
+      ∑ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+        multiplier triple * tightDir triple atomIndex ^ 2 = (6 : ℝ)⁻¹)
+    (hcommute : (chartPointOfDesign crux.design).chart
+        * chartMultiplierAssembly (chartArgmaxFamily (chartPointOfDesign crux.design)) multiplier
+          tightDir
+      = chartMultiplierAssembly (chartArgmaxFamily (chartPointOfDesign crux.design)) multiplier
+          tightDir * (chartPointOfDesign crux.design).chart)
+    {diagDir : Fin 6 → ℝ}
+    (hflat : ∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+      chartFlatFunctional (chartPointOfDesign crux.design).chart
+        (diagonalInducedSkew (chartPointOfDesign crux.design).chart diagDir) 0
+        (tightDir triple) = 0)
+    (hpos : 0 < diagonalInducedForm (chartPointOfDesign crux.design)
+      (chartArgmaxFamily (chartPointOfDesign crux.design)) multiplier tightDir diagDir) :
+    ∃ (skew : Matrix (Fin 6) (Fin 6) ℝ) (testVec : Finset (Fin 6) → (Fin 6 → ℝ)),
+      skewᵀ = -skew
+        ∧ (∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+            ∀ atomIndex : Fin 6, atomIndex ∉ triple → testVec triple atomIndex = 0)
+        ∧ (∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+            chartFlatFunctional (chartPointOfDesign crux.design).chart skew 0
+              (tightDir triple) = 0)
+        ∧ ∑ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+            multiplier triple * straightSecondCoefficient (chartPointOfDesign crux.design)
+              skew 0 (tightDir triple) (testVec triple) < 0 := by
+  have hcommuteBlock : (chartPointOfDesign crux.design).chart
+      * chartAssemblyMatrix (chartArgmaxFamily (chartPointOfDesign crux.design)) multiplier tightDir
+      = chartAssemblyMatrix (chartArgmaxFamily (chartPointOfDesign crux.design)) multiplier tightDir
+        * (chartPointOfDesign crux.design).chart := hcommute
+  refine ⟨diagonalInducedSkew (chartPointOfDesign crux.design).chart diagDir,
+    fun triple atomIndex => -diagDir atomIndex * tightDir triple atomIndex,
+    diagonalInducedSkew_transpose (chartPointOfDesign crux.design).isSymmetric diagDir,
+    fun triple hmem atomIndex hout => ?_, hflat, ?_⟩
+  · show -diagDir atomIndex * tightDir triple atomIndex = 0
+    rw [(htight triple hmem).hasSupport atomIndex hout, mul_zero]
+  · have hvalue := averageStraightCoefficient_diagonalInduced_eq (chartPointOfDesign crux.design)
+      htight hassembly hcommuteBlock diagDir
+    rw [averageStraightCoefficient] at hvalue
+    rw [hvalue]
+    linarith
 
 end Gtz
