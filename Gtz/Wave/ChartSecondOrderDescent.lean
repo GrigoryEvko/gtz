@@ -98,6 +98,9 @@ below the value, and the moved point beats the crux.
   `isSixThreeActiveCountExcluded_six_of_diagonalPairLaw`, `flatCriticalDescent_of_leakKernel`:
   **THE DIAGONAL-INDUCED IDENTITY** `- 4 h^T Q h` at the skew `K_h`, the nonnegative form `Q`,
   and the count-six pair law with its rung.
+* `DiagonalTestAverageLawSixThree`, `averageDescentLawSixThree_of_diagonalTestAverage`,
+  `averageStraightCoefficient_diagonalTestWeight_eq`: **THE UNIFIED DIAGONAL-TEST FORM** of
+  the average law at every active count, with the collapse identity at a weight direction.
 * `exists_chartFrames`, `chartStraightCurvatureMatrix_of_frames`,
   `averageCurvature_eq_trace_form`, `SpectralGapDescentLawSixThree`,
   `averageDescentLawSixThree_of_spectralGapDescentLaw`: **THE FACTORIZED FORM**, where the
@@ -7142,5 +7145,114 @@ theorem flatCriticalDescent_of_leakKernel (crux : SixThreeCrux)
     rw [averageStraightCoefficient] at hvalue
     rw [hvalue]
     linarith
+
+
+/-! ## THE UNIFIED DIAGONAL-TEST FORM OF THE AVERAGE LAW
+
+`DiagonalTestAverageLawSixThree` is the average law with the shape of the test vector fixed.
+The skew direction and the weight direction `dt` of sum zero stay free, the pair is flat on
+every active block, and one common vector `zeta` gives every active block the test vector
+`zeta ⊙ y_T`.  There is NO restriction on the active count.
+`averageDescentLawSixThree_of_diagonalTestAverage` is one substitution plus the support fact of
+the tight direction, in the shape of `flatCriticalDescentLawSixThree_of_diagonalTest`.
+
+The collapse identity extends to a weight direction
+(`averageStraightCoefficient_diagonalTestWeight_eq`).  At `(K, dt, zeta ⊙ y_T)` the average
+of the straight coefficients is the expression of the diagonal test-vector section at `(K, 0)`
+minus `(1/3) sum_c zeta_c dt_c`.  The sign is MINUS in the conventions of the module.  The
+term comes from the two mixed slope terms `- 2 sum_T mu_T (zeta ⊙ y_T)^T (dt ⊙ y_T)` and the
+assembly diagonal `sum_T mu_T y_{T,c}^2 = 1/6`.
+
+The record (`scratchpad/fakecrux/logs/qmain_fullS.log`).  On the full critical space
+`S = {(X, dt) : G^T X = Y^T dt, sum dt = 0}` of dimension `15 - |A|`, the form
+`Curv(X) - rt^T A^+ rt` with `rt = diag(Xi H) - dt / 6`, the optimum over `zeta`, has a
+negative direction at 74 of 74 data of counts four to nine.  The least eigenvalue is `-0.16`
+to `-0.54` at the window data, three times the chart-only margin.  The trace is negative at
+47 of 74.  The form is defined at counts ten to thirteen, where the chart-only flat space is
+empty.  This ONE Prop replaces the pair `FlatCriticalDescentLawSixThree` and
+`HighCountAverageDescentLawSixThree` on the descent route.  The count-six `DiagonalPairLawSix`
+is its special case `zeta = - h` and `skew = K_h`, in the sign of the module. -/
+
+/-- **THE COLLAPSE IDENTITY WITH A WEIGHT DIRECTION.**  At the test vector `zeta ⊙ y_T`, the
+skew `K`, and the weight direction `dt`, the average of the straight coefficients is the
+average curvature, plus `2 sum_c zeta_c (Xi H)_cc` with `H = chartSlopeMatrix P K 0`, plus
+`zeta^T (Xi ∘ P) zeta`, minus `(1/6) sum_c w_c zeta_c^2`, minus `(1/3) sum_c zeta_c dt_c`.
+The last sign is MINUS in the conventions of the module.  The identity needs only the
+assembly diagonal `1/6` and the skew symmetry of the direction. -/
+theorem averageStraightCoefficient_diagonalTestWeight_eq (point : ChartPoint 6 3)
+    (family : Finset (Finset (Fin 6))) (multiplier : Finset (Fin 6) → ℝ)
+    (tightDir : Finset (Fin 6) → (Fin 6 → ℝ)) {skew : Matrix (Fin 6) (Fin 6) ℝ}
+    (hskew : skewᵀ = -skew) (zeta weightDir : Fin 6 → ℝ)
+    (hassembly : ∀ atomIndex : Fin 6,
+      ∑ triple ∈ family, multiplier triple * tightDir triple atomIndex ^ 2 = (6 : ℝ)⁻¹) :
+    averageStraightCoefficient point family multiplier tightDir
+        (fun triple atomIndex => zeta atomIndex * tightDir triple atomIndex) skew weightDir
+      = averageCurvature point family multiplier tightDir skew
+        + 2 * ∑ atomIndex, zeta atomIndex
+          * (chartAssemblyMatrix family multiplier tightDir
+            * chartSlopeMatrix point.chart skew 0) atomIndex atomIndex
+        + ((∑ rowIndex, ∑ colIndex, zeta rowIndex * zeta colIndex
+            * (chartAssemblyMatrix family multiplier tightDir rowIndex colIndex
+              * point.chart rowIndex colIndex))
+          - (6 : ℝ)⁻¹ * ∑ atomIndex, (point.weight atomIndex + chartObjective point)
+            * zeta atomIndex ^ 2)
+        - (3 : ℝ)⁻¹ * ∑ atomIndex, zeta atomIndex * weightDir atomIndex := by
+  rw [averageStraightCoefficient_diagonalTest_weightDir_eq point family multiplier tightDir skew
+    zeta weightDir hassembly,
+    averageStraightCoefficient_diagonalTest_eq point family multiplier tightDir hskew zeta
+      hassembly]
+  ring
+
+/-- **THE UNIFIED DIAGONAL-TEST FORM OF THE AVERAGE LAW.**  At every crux with the annihilator
+package, some skew direction and some weight direction of sum zero are first-order flat on
+every active block, and one common vector `zeta` gives every active block the test vector
+`zeta ⊙ y_T` with a negative second-order average.  There is no restriction on the active
+count.  The Prop is a SUFFICIENT condition for `AverageDescentLawSixThree`, and its content
+is the form of the section header on the full critical space.  The measured record is in the
+section header. -/
+def DiagonalTestAverageLawSixThree : Prop :=
+  ∀ crux : SixThreeCrux,
+    ∀ (tightDir : Finset (Fin 6) → (Fin 6 → ℝ)) (multiplier : Finset (Fin 6) → ℝ),
+      (∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+        IsChartTightDirection (chartPointOfDesign crux.design).chart
+          (chartPointOfDesign crux.design).weight
+          (chartObjective (chartPointOfDesign crux.design)) triple (tightDir triple)) →
+      (∀ atomIndex : Fin 6,
+        ∑ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+          multiplier triple * tightDir triple atomIndex ^ 2 = (6 : ℝ)⁻¹) →
+      (∀ direction : Fin 6 → ℝ, (∑ atomIndex : Fin 6, direction atomIndex = 0) →
+        (∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+          ∑ atomIndex : Fin 6, direction atomIndex * tightDir triple atomIndex ^ 2 = 0) →
+        direction = 0) →
+      (∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design), 0 ≤ multiplier triple) →
+      (∑ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design), multiplier triple = 1) →
+      (∑ atomIndex : Fin 6, (chartPointOfDesign crux.design).weight atomIndex = 1) →
+      ((chartPointOfDesign crux.design).chart
+          * chartMultiplierAssembly (chartArgmaxFamily (chartPointOfDesign crux.design)) multiplier
+            tightDir
+        = chartMultiplierAssembly (chartArgmaxFamily (chartPointOfDesign crux.design)) multiplier
+            tightDir * (chartPointOfDesign crux.design).chart) →
+      ∃ (skew : Matrix (Fin 6) (Fin 6) ℝ) (weightDir zeta : Fin 6 → ℝ),
+        skewᵀ = -skew
+          ∧ (∑ atomIndex : Fin 6, weightDir atomIndex = 0)
+          ∧ (∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+              chartFlatFunctional (chartPointOfDesign crux.design).chart skew weightDir
+                (tightDir triple) = 0)
+          ∧ ∑ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+              multiplier triple * straightSecondCoefficient (chartPointOfDesign crux.design)
+                skew weightDir (tightDir triple)
+                (fun atomIndex => zeta atomIndex * tightDir triple atomIndex) < 0
+
+/-- **THE DIAGONAL-TEST FORM GIVES THE AVERAGE LAW.**  One substitution of the test vector
+`zeta ⊙ y_T`, and the support fact of the tight direction. -/
+theorem averageDescentLawSixThree_of_diagonalTestAverage
+    (hlaw : DiagonalTestAverageLawSixThree) : AverageDescentLawSixThree := by
+  intro crux tightDir multiplier htight hassembly hannihilator hnonneg hmulSum hweightSum hcommute
+  obtain ⟨skew, weightDir, zeta, hskew, hdirSum, hflat, hneg⟩ :=
+    hlaw crux tightDir multiplier htight hassembly hannihilator hnonneg hmulSum hweightSum hcommute
+  refine ⟨skew, weightDir, fun triple atomIndex => zeta atomIndex * tightDir triple atomIndex,
+    hskew, hdirSum, fun triple hmem atomIndex hout => ?_, hflat, hneg⟩
+  show zeta atomIndex * tightDir triple atomIndex = 0
+  rw [(htight triple hmem).hasSupport atomIndex hout, mul_zero]
 
 end Gtz

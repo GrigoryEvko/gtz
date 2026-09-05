@@ -46839,3 +46839,8 @@ and the primitive tie package. -/
 #print axioms Gtz.diagonalInducedForm_nonneg
 #print axioms Gtz.isSixThreeActiveCountExcluded_six_of_diagonalPairLaw
 #print axioms Gtz.flatCriticalDescent_of_leakKernel
+
+-- Fork LR, the unified diagonal-test form of the average law at every active count, and the
+-- collapse identity at a weight direction
+#print axioms Gtz.averageStraightCoefficient_diagonalTestWeight_eq
+#print axioms Gtz.averageDescentLawSixThree_of_diagonalTestAverage
