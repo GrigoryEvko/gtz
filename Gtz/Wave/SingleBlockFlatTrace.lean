@@ -8,8 +8,9 @@ unit tight vector `y` of the triple.  The concavity part is `- u(X)^T N u(X)`, w
 motion `u(X) = K (X a) + V (X^T b)` and the pseudo-inverse `N` of the level block on the
 plane orthogonal to `y`.  This module reads one block alone.  The frames `V` and `K` are
 the rows of the ambient frames at the three atoms of the triple.  Then `V V^T + K K^T = 1`,
-and the tight vector satisfies `V V^T y = w y` atom by atom, with `w` the level weights of
-the triple.
+and the tight vector satisfies `V V^T y = w y` atom by atom, with `w_c = t_c + v` the level
+weights of the triple.  The level block of the triple is
+`P[T] - diag(t_T) - v * 1 = P[T] - diag(w)`.
 
 **The law.**  Under the strict floor `0 < w_c < 1` at the three atoms, the trace of `q_T`
 over the plane `b^T X a = 0` is negative.  `singleBlock_flatTrace_neg` states it, and
@@ -45,6 +46,43 @@ it is positive semidefinite, it kills `y`, and `N (V V^T - diag w) = 1 - y y^T`.
    the endpoint average `(1 - s) beta^2 / s + s (1 - beta)^2 / (1 - s) = 1 / kappa`
    (`chord_endpoint_average`).  Here `Wt(w) = s + (1 - 2 s) w`.
 
+## The split of the flat subspace
+
+The flat subspace `b^T X a = 0` has three orthogonal parts.  `E_A` is the set of directions
+`c a^T` with `c` orthogonal to `b`, and `E_B` is the set of directions `b d^T` with `d`
+orthogonal to `a`.  The remaining part is the set of directions with `X^T b = 0` and
+`X a = 0`.  The block form is zero there, because the form depends on `X` only through
+`X^T b` and `X a`.  The metric is `|c a^T + b d^T|^2 = s |c|^2 + (1 - s) |d|^2`.
+`blockTraceEA` and `blockTraceEB` are the traces of the block form over an orthonormal basis
+of each part, written with the plane projector `perpProjector`.
+
+On `E_A` the form is `q(c a^T) = - s^2 |c|^2 - s^2 (K c)^T N (K c)`, negative at every
+nonzero direction (`blockSecondForm_vecMulVec_left`).  Its trace is
+`- s tr(N (1 - w)) + s Q / (1 - s)` (`blockTraceEA_eq`).  On `E_B` the form is
+`q(b d^T) = (1 - s)^2 (|d|^2 - (V d)^T N (V d))`, which has no fixed sign
+(`blockSecondForm_vecMulVec_right`).  Its trace is `- (1 - s) tr(N w) + (1 - s) Q / s`
+(`blockTraceEB_eq`).  The sum of the two traces is the flat trace of the theorem
+(`sum_blockSecondForm_flatProjection_eq_add`).
+
+**The sharper law.**  The two partial traces are negative under the same hypotheses.
+`singleBlock_flatTrace_EA_neg` comes from the pointwise negativity.
+`singleBlock_flatTrace_EB_neg` is the inequality `Q < s tr(N w)`.  By the argument of the
+total, it reduces to `s w - z z^T > 0` on the plane orthogonal to `y`
+(`sq_sum_downdateVec_mul_lt`).  In the probability vector `p = y^2` with
+`E = sum_c p_c / w_c`, the shift of `z` to `(w - 1/E) y` is free on the plane, and the
+weighted Cauchy-Schwarz bound then reads `s - 1/E < s`.  No chord bound is necessary for
+this half, and it is strict because `E` is finite.  `singleBlock_flatTrace_neg_of_split`
+gives the total again from the two halves, without the chord.
+
+The two halves hold at 422 of 422 random floor blocks and at 114 of 114 data blocks.  The
+sum of the two traces is the flat trace at 256 bits, with residuals `4e-72` and `3e-70`
+(`scratchpad/fakecrux/logs/qmain_eab.log`).
+
+The gradients of the other blocks have a component in `E_A` with weight approximately
+`pi^2 (1 - s') / s` and a component in `E_B` with weight approximately `beta^2 s' / (1 - s)`,
+where `pi = a_T . a_T'`, `beta = b_T . b_T'`, and `s'` is the chart mass of the other block.
+The common-direction combination stays open.
+
 ## The measured record
 
 The law holds at 114 of 114 active blocks of the sixteen data and at 562 of 562 random
@@ -64,6 +102,7 @@ block, and the directions can be different from block to block.
 import Mathlib
 import Gtz.Wave.ChartSecondOrderDescent
 import Gtz.Quantitative.TwoMomentCertificate
+import Gtz.Wave.SupportTwoRayleighKill
 
 namespace Gtz
 open scoped Matrix
@@ -591,14 +630,18 @@ noncomputable def downdateTrace (weight tightVec : Fin 3 → ℝ)
     - chordScale (chartMassOf weight tightVec)
       * (downdateVec weight tightVec ⬝ᵥ (pseudoInverse *ᵥ downdateVec weight tightVec))
 
-/-- **THE DOWNDATE TRACE IS POSITIVE** for a nonzero positive semidefinite `N` that kills `y`.
-The rows of a Gram factor are the probes of the plane. -/
-theorem downdateTrace_pos {weight tightVec : Fin 3 → ℝ} {pseudoInverse : Matrix (Fin 3) (Fin 3) ℝ}
-    (hweight0 : ∀ atomIndex, 0 < weight atomIndex) (hweight1 : ∀ atomIndex, weight atomIndex < 1)
-    (hunit : ∑ atomIndex, tightVec atomIndex ^ 2 = 1)
+/-- **THE GENERAL DOWNDATE TRACE.**  For a nonzero positive semidefinite `N` that kills `y`, a
+positive definite downdate on the plane orthogonal to `y` gives a positive trace. -/
+theorem sum_diag_mul_sub_dotProduct_pos {diagWeight shifted tightVec : Fin 3 → ℝ} {scale : ℝ}
+    {pseudoInverse : Matrix (Fin 3) (Fin 3) ℝ}
     (hpsd : pseudoInverse.PosSemidef) (hkernel : pseudoInverse *ᵥ tightVec = 0)
-    (hne : pseudoInverse ≠ 0) :
-    0 < downdateTrace weight tightVec pseudoInverse := by
+    (hne : pseudoInverse ≠ 0)
+    (hplane : ∀ probe : Fin 3 → ℝ, (∑ atomIndex, probe atomIndex * tightVec atomIndex = 0) →
+      probe ≠ 0 →
+      scale * (∑ atomIndex, shifted atomIndex * probe atomIndex) ^ 2
+        < ∑ atomIndex, diagWeight atomIndex * probe atomIndex ^ 2) :
+    0 < ∑ atomIndex, diagWeight atomIndex * pseudoInverse atomIndex atomIndex
+      - scale * (shifted ⬝ᵥ (pseudoInverse *ᵥ shifted)) := by
   obtain ⟨factor, hfactor⟩ := exists_transpose_mul_self_of_posSemidef hpsd
   have hrows : factor *ᵥ tightVec = 0 := by
     have hzero : (factor *ᵥ tightVec) ⬝ᵥ (factor *ᵥ tightVec) = 0 := by
@@ -612,9 +655,8 @@ theorem downdateTrace_pos {weight tightVec : Fin 3 → ℝ} {pseudoInverse : Mat
     intro atomIndex
     rw [hfactor, Matrix.mul_apply]
     exact Finset.sum_congr rfl fun rowIndex _ => by rw [Matrix.transpose_apply, sq]
-  have hquad : downdateVec weight tightVec ⬝ᵥ (pseudoInverse *ᵥ downdateVec weight tightVec)
-      = ∑ rowIndex, (∑ atomIndex, factor rowIndex atomIndex
-          * downdateVec weight tightVec atomIndex) ^ 2 := by
+  have hquad : shifted ⬝ᵥ (pseudoInverse *ᵥ shifted)
+      = ∑ rowIndex, (∑ atomIndex, factor rowIndex atomIndex * shifted atomIndex) ^ 2 := by
     rw [hfactor, ← Matrix.mulVec_mulVec, dotProduct_comm, dotProduct_mulVec_transpose,
       dotProduct_self_eq_sum_sq]
     rfl
@@ -622,15 +664,12 @@ theorem downdateTrace_pos {weight tightVec : Fin 3 → ℝ} {pseudoInverse : Mat
     intro hzero
     exact hne (by rw [hfactor, hzero, Matrix.transpose_zero, Matrix.zero_mul])
   obtain ⟨witness, hwitness⟩ := Function.ne_iff.mp hfactorNe
-  have hsplit : downdateTrace weight tightVec pseudoInverse
-      = ∑ rowIndex, (∑ atomIndex, (chartMassOf weight tightVec
-            + (1 - 2 * chartMassOf weight tightVec) * weight atomIndex)
-            * factor rowIndex atomIndex ^ 2
-          - chordScale (chartMassOf weight tightVec)
-            * (∑ atomIndex, (weight atomIndex - chartMassOf weight tightVec) * tightVec atomIndex
-              * factor rowIndex atomIndex) ^ 2) := by
-    rw [downdateTrace, hquad]
-    simp only [hdiag, Finset.mul_sum, downdateVec]
+  have hsplit : ∑ atomIndex, diagWeight atomIndex * pseudoInverse atomIndex atomIndex
+        - scale * (shifted ⬝ᵥ (pseudoInverse *ᵥ shifted))
+      = ∑ rowIndex, (∑ atomIndex, diagWeight atomIndex * factor rowIndex atomIndex ^ 2
+          - scale * (∑ atomIndex, shifted atomIndex * factor rowIndex atomIndex) ^ 2) := by
+    rw [hquad]
+    simp only [hdiag, Finset.mul_sum]
     rw [Finset.sum_comm, ← Finset.sum_sub_distrib]
     refine Finset.sum_congr rfl fun rowIndex _ => ?_
     congr 1
@@ -642,12 +681,25 @@ theorem downdateTrace_pos {weight tightVec : Fin 3 → ℝ} {pseudoInverse : Mat
     · have hentry : ∀ atomIndex, factor rowIndex atomIndex = 0 := fun atomIndex =>
         congrFun hzeroRow atomIndex
       simp [hentry]
-    · have hpos := downdate_pos_on_plane hweight0 hweight1 hunit (hrow rowIndex) hzeroRow
-      simp only at hpos
-      exact le_of_lt (sub_pos.mpr hpos)
-  · have hpos := downdate_pos_on_plane hweight0 hweight1 hunit (hrow witness) hwitness
-    simp only at hpos
-    exact sub_pos.mpr hpos
+    · exact le_of_lt (sub_pos.mpr (hplane (factor rowIndex) (hrow rowIndex) hzeroRow))
+  · exact sub_pos.mpr (hplane (factor witness) (hrow witness) hwitness)
+
+/-- **THE DOWNDATE TRACE IS POSITIVE** for a nonzero positive semidefinite `N` that kills `y`,
+from the general downdate trace and the downdate on the plane. -/
+theorem downdateTrace_pos {weight tightVec : Fin 3 → ℝ} {pseudoInverse : Matrix (Fin 3) (Fin 3) ℝ}
+    (hweight0 : ∀ atomIndex, 0 < weight atomIndex) (hweight1 : ∀ atomIndex, weight atomIndex < 1)
+    (hunit : ∑ atomIndex, tightVec atomIndex ^ 2 = 1)
+    (hpsd : pseudoInverse.PosSemidef) (hkernel : pseudoInverse *ᵥ tightVec = 0)
+    (hne : pseudoInverse ≠ 0) :
+    0 < downdateTrace weight tightVec pseudoInverse := by
+  rw [downdateTrace]
+  refine sum_diag_mul_sub_dotProduct_pos (diagWeight := fun atomIndex =>
+    chartMassOf weight tightVec + (1 - 2 * chartMassOf weight tightVec) * weight atomIndex)
+    (shifted := downdateVec weight tightVec) (scale := chordScale (chartMassOf weight tightVec))
+    hpsd hkernel hne fun probe horthogonal hprobe => ?_
+  have hlt := downdate_pos_on_plane hweight0 hweight1 hunit horthogonal hprobe
+  simp only at hlt
+  exact hlt
 
 /-! ## Part IV: the block data at a tight block -/
 
@@ -796,6 +848,25 @@ theorem sum_blockSecondForm_single_eq (frameV frameK : Matrix (Fin 3) (Fin 3) �
   rw [sum_blockCurvature_single_eq, sum_blockMotion_dotProduct_pseudoInverse_eq,
     sum_blockMotion_atomMatrix_eq]
 
+/-- The trace of `N` against the chart block is `2 + sum_c w_c N_cc`. -/
+theorem trace_pseudoInverse_mul_chart_eq {frameV : Matrix (Fin 3) (Fin 3) ℝ}
+    {weight tightVec : Fin 3 → ℝ} {pseudoInverse : Matrix (Fin 3) (Fin 3) ℝ}
+    (hunit : tightVec ⬝ᵥ tightVec = 1)
+    (hinverse : pseudoInverse * (frameV * frameVᵀ - Matrix.diagonal weight)
+      = 1 - atomMatrix tightVec) :
+    Matrix.trace (pseudoInverse * (frameV * frameVᵀ))
+      = 2 + ∑ atomIndex, weight atomIndex * pseudoInverse atomIndex atomIndex := by
+  have htraceDiag : Matrix.trace (pseudoInverse * Matrix.diagonal weight)
+      = ∑ atomIndex, weight atomIndex * pseudoInverse atomIndex atomIndex := by
+    simp only [Matrix.trace, Matrix.diag_apply, Matrix.mul_diagonal]
+    exact Finset.sum_congr rfl fun atomIndex _ => mul_comm _ _
+  have hsplit : pseudoInverse * (frameV * frameVᵀ)
+      = (1 - atomMatrix tightVec) + pseudoInverse * Matrix.diagonal weight := by
+    rw [← hinverse, ← Matrix.mul_add, sub_add_cancel]
+  rw [hsplit, Matrix.trace_add, Matrix.trace_sub, Matrix.trace_one, Fintype.card_fin, atomMatrix,
+    Matrix.trace_vecMulVec, hunit, htraceDiag]
+  norm_num
+
 /-- **THE TRACE OF `N` AGAINST THE SUMMED OUTER SQUARE** at a tight block. -/
 theorem trace_pseudoInverse_mul_summed_eq {frameV frameK : Matrix (Fin 3) (Fin 3) ℝ}
     {weight tightVec : Fin 3 → ℝ} {pseudoInverse : Matrix (Fin 3) (Fin 3) ℝ}
@@ -826,18 +897,7 @@ theorem trace_pseudoInverse_mul_summed_eq {frameV frameK : Matrix (Fin 3) (Fin 3
     rw [← Matrix.mulVec_transpose, hsymm, hkernel]
   have hyNdot : ∀ probe, tightVec ⬝ᵥ (pseudoInverse *ᵥ probe) = 0 := fun probe => by
     rw [Matrix.dotProduct_mulVec, hyN, zero_dotProduct]
-  have htraceDiag : Matrix.trace (pseudoInverse * Matrix.diagonal weight)
-      = ∑ atomIndex, weight atomIndex * pseudoInverse atomIndex atomIndex := by
-    simp only [Matrix.trace, Matrix.diag_apply, Matrix.mul_diagonal]
-    exact Finset.sum_congr rfl fun atomIndex _ => mul_comm _ _
-  have htraceP : Matrix.trace (pseudoInverse * (frameV * frameVᵀ))
-      = 2 + ∑ atomIndex, weight atomIndex * pseudoInverse atomIndex atomIndex := by
-    have hsplit : pseudoInverse * (frameV * frameVᵀ)
-        = (1 - atomMatrix tightVec) + pseudoInverse * Matrix.diagonal weight := by
-      rw [← hinverse, ← Matrix.mul_add, sub_add_cancel]
-    rw [hsplit, Matrix.trace_add, Matrix.trace_sub, Matrix.trace_one, Fintype.card_fin, atomMatrix,
-      Matrix.trace_vecMulVec, hunit, htraceDiag]
-    norm_num
+  have htraceP := trace_pseudoInverse_mul_chart_eq hunit hinverse
   have hT3 : Matrix.trace (pseudoInverse * Matrix.vecMulVec (frameK *ᵥ (frameKᵀ *ᵥ tightVec))
         (frameV *ᵥ (frameVᵀ *ᵥ tightVec)))
       = -((fun atomIndex => weight atomIndex * tightVec atomIndex)
@@ -1050,5 +1110,520 @@ theorem exists_flat_chart_descent_of_tightBlock {frameV frameK : Matrix (Fin 3) 
   obtain ⟨colDir, -, hcolDir⟩ := Finset.exists_lt_of_sum_lt hcol
   exact ⟨flatProjection (Matrix.vecMulVec (frameKᵀ *ᵥ tightVec) (frameVᵀ *ᵥ tightVec))
     (Matrix.single rowDir colDir (1 : ℝ)), frobeniusPairing_flatProjection _ _ hne, hcolDir⟩
+
+
+/-! ## Part VI: the plane projector -/
+
+/-- **THE PLANE PROJECTOR** onto the plane orthogonal to an axis. -/
+noncomputable def perpProjector (axis : Fin 3 → ℝ) : Matrix (Fin 3) (Fin 3) ℝ :=
+  1 - (axis ⬝ᵥ axis)⁻¹ • atomMatrix axis
+
+/-- The plane projector is symmetric. -/
+theorem perpProjector_transpose (axis : Fin 3 → ℝ) :
+    (perpProjector axis)ᵀ = perpProjector axis := by
+  rw [perpProjector, Matrix.transpose_sub, Matrix.transpose_one, Matrix.transpose_smul,
+    atomMatrix, Matrix.transpose_vecMulVec]
+
+/-- The plane projector is idempotent. -/
+theorem perpProjector_mul_self {axis : Fin 3 → ℝ} (hne : axis ⬝ᵥ axis ≠ 0) :
+    perpProjector axis * perpProjector axis = perpProjector axis := by
+  have hkey : (axis ⬝ᵥ axis)⁻¹ * (axis ⬝ᵥ axis) = 1 := inv_mul_cancel₀ hne
+  have hsq : (axis ⬝ᵥ axis)⁻¹ * (axis ⬝ᵥ axis)⁻¹ * (axis ⬝ᵥ axis) = (axis ⬝ᵥ axis)⁻¹ := by
+    rw [mul_assoc, hkey, mul_one]
+  rw [perpProjector, Matrix.sub_mul, Matrix.one_mul, Matrix.mul_sub, Matrix.mul_one,
+    Matrix.smul_mul, Matrix.mul_smul, atomMatrix_mul_atomMatrix, smul_smul, smul_smul, hsq,
+    atomMatrix, sub_self, sub_zero]
+
+/-- The image of the plane projector is orthogonal to the axis. -/
+theorem perpProjector_mulVec_dotProduct {axis : Fin 3 → ℝ} (hne : axis ⬝ᵥ axis ≠ 0)
+    (probe : Fin 3 → ℝ) : (perpProjector axis *ᵥ probe) ⬝ᵥ axis = 0 := by
+  have hkey : (axis ⬝ᵥ axis)⁻¹ * (axis ⬝ᵥ axis) = 1 := inv_mul_cancel₀ hne
+  rw [perpProjector, Matrix.sub_mulVec, Matrix.one_mulVec, Matrix.smul_mulVec,
+    atomMatrix_mulVec_eq_dotProduct_smul, sub_dotProduct, smul_dotProduct, smul_dotProduct,
+    smul_eq_mul, smul_eq_mul, dotProduct_comm probe axis]
+  linear_combination (-(axis ⬝ᵥ probe)) * hkey
+
+/-- The columns of a matrix sum their outer squares to `A A^T`. -/
+theorem sum_atomMatrix_mulVec_single (form : Matrix (Fin 3) (Fin 3) ℝ) :
+    ∑ colIndex : Fin 3, atomMatrix (form *ᵥ Pi.single colIndex (1 : ℝ)) = form * formᵀ := by
+  ext rowIndex colIndex
+  simp [Matrix.sum_apply, atomMatrix, Matrix.vecMulVec_apply, Matrix.mul_apply,
+    Matrix.transpose_apply]
+
+/-- The outer square of an image is the congruence of the outer square. -/
+theorem atomMatrix_mulVec_eq (form : Matrix (Fin 3) (Fin 3) ℝ) (probe : Fin 3 → ℝ) :
+    atomMatrix (form *ᵥ probe) = form * atomMatrix probe * formᵀ := by
+  rw [atomMatrix, atomMatrix, Matrix.mul_vecMulVec, Matrix.vecMulVec_mul, Matrix.vecMul_transpose]
+
+/-- The plane projector has trace two. -/
+theorem sum_dotProduct_perpProjector_single {axis : Fin 3 → ℝ} (hne : axis ⬝ᵥ axis ≠ 0) :
+    ∑ colIndex : Fin 3, (perpProjector axis *ᵥ Pi.single colIndex (1 : ℝ))
+        ⬝ᵥ (perpProjector axis *ᵥ Pi.single colIndex (1 : ℝ)) = 2 := by
+  have hterm : ∀ colIndex : Fin 3, (perpProjector axis *ᵥ Pi.single colIndex (1 : ℝ))
+        ⬝ᵥ (perpProjector axis *ᵥ Pi.single colIndex (1 : ℝ))
+      = Matrix.trace (atomMatrix (perpProjector axis *ᵥ Pi.single colIndex (1 : ℝ))) := by
+    intro colIndex
+    rw [atomMatrix, Matrix.trace_vecMulVec]
+  simp only [hterm]
+  rw [← Matrix.trace_sum, sum_atomMatrix_mulVec_single, perpProjector_transpose,
+    perpProjector_mul_self hne, perpProjector, Matrix.trace_sub, Matrix.trace_smul,
+    Matrix.trace_one, Fintype.card_fin, atomMatrix, Matrix.trace_vecMulVec, smul_eq_mul,
+    inv_mul_cancel₀ hne]
+  norm_num
+
+/-- **THE COMPRESSED CONCAVITY OVER THE PLANE.**  The sum of the concavity of `M` over the
+columns of the plane projector is the trace against `M M^T` minus the axis term. -/
+theorem sum_dotProduct_mulVec_perpProjector_eq {axis : Fin 3 → ℝ} (hne : axis ⬝ᵥ axis ≠ 0)
+    (motion form : Matrix (Fin 3) (Fin 3) ℝ) :
+    ∑ colIndex : Fin 3, (motion *ᵥ (perpProjector axis *ᵥ Pi.single colIndex (1 : ℝ)))
+        ⬝ᵥ (form *ᵥ (motion *ᵥ (perpProjector axis *ᵥ Pi.single colIndex (1 : ℝ))))
+      = Matrix.trace (form * (motion * motionᵀ))
+        - (axis ⬝ᵥ axis)⁻¹ * ((motion *ᵥ axis) ⬝ᵥ (form *ᵥ (motion *ᵥ axis))) := by
+  have hleft : ∑ colIndex : Fin 3,
+        (motion *ᵥ (perpProjector axis *ᵥ Pi.single colIndex (1 : ℝ)))
+        ⬝ᵥ (form *ᵥ (motion *ᵥ (perpProjector axis *ᵥ Pi.single colIndex (1 : ℝ))))
+      = Matrix.trace (form * ∑ colIndex : Fin 3,
+          atomMatrix (motion *ᵥ (perpProjector axis *ᵥ Pi.single colIndex (1 : ℝ)))) := by
+    rw [Matrix.mul_sum, Matrix.trace_sum]
+    exact Finset.sum_congr rfl fun colIndex _ => (trace_mul_atomMatrix form _).symm
+  have hsum : ∑ colIndex : Fin 3,
+        atomMatrix (motion *ᵥ (perpProjector axis *ᵥ Pi.single colIndex (1 : ℝ)))
+      = motion * perpProjector axis * motionᵀ := by
+    simp only [Matrix.mulVec_mulVec]
+    rw [sum_atomMatrix_mulVec_single, Matrix.transpose_mul, perpProjector_transpose,
+      Matrix.mul_assoc, ← Matrix.mul_assoc (perpProjector axis),
+      perpProjector_mul_self hne, ← Matrix.mul_assoc]
+  rw [hleft, hsum, perpProjector, Matrix.mul_sub, Matrix.sub_mul, Matrix.mul_one,
+    Matrix.mul_smul, Matrix.smul_mul, Matrix.mul_sub, Matrix.trace_sub, Matrix.mul_smul,
+    Matrix.trace_smul, smul_eq_mul, ← atomMatrix_mulVec_eq, trace_mul_atomMatrix]
+
+/-! ## Part VII: the two halves of the flat subspace -/
+
+/-- The block form on a direction `c a^T` with `c` orthogonal to `b`. -/
+theorem blockSecondForm_vecMulVec_left (frameV frameK : Matrix (Fin 3) (Fin 3) ℝ)
+    (chartPart complementPart : Fin 3 → ℝ) (pseudoInverse : Matrix (Fin 3) (Fin 3) ℝ)
+    {probe : Fin 3 → ℝ} (hprobe : probe ⬝ᵥ complementPart = 0) :
+    blockSecondForm frameV frameK chartPart complementPart pseudoInverse
+        (Matrix.vecMulVec probe chartPart)
+      = -((chartPart ⬝ᵥ chartPart) ^ 2 * (probe ⬝ᵥ probe))
+        - (chartPart ⬝ᵥ chartPart) ^ 2
+          * ((frameK *ᵥ probe) ⬝ᵥ (pseudoInverse *ᵥ (frameK *ᵥ probe))) := by
+  simp only [blockSecondForm, blockCurvature, blockMotion, Matrix.transpose_vecMulVec,
+    vecMulVec_mulVec_eq, hprobe, zero_smul, dotProduct_zero, Matrix.mulVec_zero, add_zero,
+    Matrix.mulVec_smul, dotProduct_smul, smul_dotProduct, smul_eq_mul]
+  ring
+
+/-- The block form on a direction `b d^T` with `d` orthogonal to `a`. -/
+theorem blockSecondForm_vecMulVec_right (frameV frameK : Matrix (Fin 3) (Fin 3) ℝ)
+    (chartPart complementPart : Fin 3 → ℝ) (pseudoInverse : Matrix (Fin 3) (Fin 3) ℝ)
+    {probe : Fin 3 → ℝ} (hprobe : probe ⬝ᵥ chartPart = 0) :
+    blockSecondForm frameV frameK chartPart complementPart pseudoInverse
+        (Matrix.vecMulVec complementPart probe)
+      = (complementPart ⬝ᵥ complementPart) ^ 2 * (probe ⬝ᵥ probe)
+        - (complementPart ⬝ᵥ complementPart) ^ 2
+          * ((frameV *ᵥ probe) ⬝ᵥ (pseudoInverse *ᵥ (frameV *ᵥ probe))) := by
+  simp only [blockSecondForm, blockCurvature, blockMotion, Matrix.transpose_vecMulVec,
+    vecMulVec_mulVec_eq, hprobe, zero_smul, dotProduct_zero, Matrix.mulVec_zero, zero_add,
+    Matrix.mulVec_smul, dotProduct_smul, smul_dotProduct, smul_eq_mul]
+  ring
+
+/-- **THE TRACE OF THE BLOCK FORM OVER `E_A`**, the directions `c a^T` with `c` orthogonal to
+`b`, over an orthonormal basis. -/
+noncomputable def blockTraceEA (frameV frameK : Matrix (Fin 3) (Fin 3) ℝ)
+    (chartPart complementPart : Fin 3 → ℝ) (pseudoInverse : Matrix (Fin 3) (Fin 3) ℝ) : ℝ :=
+  (∑ colIndex : Fin 3, blockSecondForm frameV frameK chartPart complementPart pseudoInverse
+      (Matrix.vecMulVec (perpProjector complementPart *ᵥ Pi.single colIndex (1 : ℝ))
+        chartPart))
+    / (chartPart ⬝ᵥ chartPart)
+
+/-- **THE TRACE OF THE BLOCK FORM OVER `E_B`**, the directions `b d^T` with `d` orthogonal to
+`a`, over an orthonormal basis. -/
+noncomputable def blockTraceEB (frameV frameK : Matrix (Fin 3) (Fin 3) ℝ)
+    (chartPart complementPart : Fin 3 → ℝ) (pseudoInverse : Matrix (Fin 3) (Fin 3) ℝ) : ℝ :=
+  (∑ colIndex : Fin 3, blockSecondForm frameV frameK chartPart complementPart pseudoInverse
+      (Matrix.vecMulVec complementPart
+        (perpProjector chartPart *ᵥ Pi.single colIndex (1 : ℝ))))
+    / (complementPart ⬝ᵥ complementPart)
+
+/-- The concavity of the complement image `K b = (1 - w) y` equals the concavity of `w y`. -/
+theorem dotProduct_complementImage_pseudoInverse {frameV frameK : Matrix (Fin 3) (Fin 3) ℝ}
+    {weight tightVec : Fin 3 → ℝ} {pseudoInverse : Matrix (Fin 3) (Fin 3) ℝ}
+    (hframe : frameV * frameVᵀ + frameK * frameKᵀ = 1)
+    (htight : (frameV * frameVᵀ) *ᵥ tightVec
+      = fun atomIndex => weight atomIndex * tightVec atomIndex)
+    (hsymm : pseudoInverseᵀ = pseudoInverse) (hkernel : pseudoInverse *ᵥ tightVec = 0) :
+    (frameK *ᵥ (frameKᵀ *ᵥ tightVec)) ⬝ᵥ (pseudoInverse *ᵥ (frameK *ᵥ (frameKᵀ *ᵥ tightVec)))
+      = (fun atomIndex => weight atomIndex * tightVec atomIndex)
+          ⬝ᵥ (pseudoInverse *ᵥ fun atomIndex => weight atomIndex * tightVec atomIndex) := by
+  have hyN : tightVec ᵥ* pseudoInverse = 0 := by
+    rw [← Matrix.mulVec_transpose, hsymm, hkernel]
+  have hyNdot : ∀ probe, tightVec ⬝ᵥ (pseudoInverse *ᵥ probe) = 0 := fun probe => by
+    rw [Matrix.dotProduct_mulVec, hyN, zero_dotProduct]
+  rw [complement_mulVec_eq hframe htight, Matrix.mulVec_sub, hkernel, zero_sub, dotProduct_neg,
+    sub_dotProduct, hyNdot, zero_sub, neg_neg]
+
+/-- **THE `E_A` TRACE IN CLOSED FORM**: `- s tr(N (1 - w)) + s Q / (1 - s)`. -/
+theorem blockTraceEA_eq {frameV frameK : Matrix (Fin 3) (Fin 3) ℝ}
+    {weight tightVec : Fin 3 → ℝ} {pseudoInverse : Matrix (Fin 3) (Fin 3) ℝ}
+    (hframe : frameV * frameVᵀ + frameK * frameKᵀ = 1)
+    (htight : (frameV * frameVᵀ) *ᵥ tightVec
+      = fun atomIndex => weight atomIndex * tightVec atomIndex)
+    (hunit : tightVec ⬝ᵥ tightVec = 1)
+    (hweight0 : ∀ atomIndex, 0 < weight atomIndex) (hweight1 : ∀ atomIndex, weight atomIndex < 1)
+    (hsymm : pseudoInverseᵀ = pseudoInverse) (hkernel : pseudoInverse *ᵥ tightVec = 0)
+    (hinverse : pseudoInverse * (frameV * frameVᵀ - Matrix.diagonal weight)
+      = 1 - atomMatrix tightVec) :
+    blockTraceEA frameV frameK (frameVᵀ *ᵥ tightVec) (frameKᵀ *ᵥ tightVec) pseudoInverse
+      = -(chartMassOf weight tightVec * (Matrix.trace pseudoInverse
+          - ∑ atomIndex, weight atomIndex * pseudoInverse atomIndex atomIndex))
+        + chartMassOf weight tightVec
+          * ((fun atomIndex => weight atomIndex * tightVec atomIndex)
+            ⬝ᵥ (pseudoInverse *ᵥ fun atomIndex => weight atomIndex * tightVec atomIndex))
+          / (1 - chartMassOf weight tightVec) := by
+  have hmass0 : 0 < chartMassOf weight tightVec :=
+    chartMass_pos hweight0 (sum_sq_eq_one_of_dotProduct hunit)
+  have hmass1 : chartMassOf weight tightVec < 1 :=
+    chartMass_lt_one hweight1 (sum_sq_eq_one_of_dotProduct hunit)
+  have hgap : 0 < 1 - chartMassOf weight tightVec := by linarith
+  have hbb := dotProduct_complementPart_self hframe htight hunit
+  have hbne : (frameKᵀ *ᵥ tightVec) ⬝ᵥ (frameKᵀ *ᵥ tightVec) ≠ 0 := by
+    rw [hbb]; exact ne_of_gt hgap
+  have hterm : ∀ colIndex : Fin 3,
+      blockSecondForm frameV frameK (frameVᵀ *ᵥ tightVec) (frameKᵀ *ᵥ tightVec) pseudoInverse
+        (Matrix.vecMulVec (perpProjector (frameKᵀ *ᵥ tightVec) *ᵥ Pi.single colIndex (1 : ℝ))
+          (frameVᵀ *ᵥ tightVec))
+      = -(((frameVᵀ *ᵥ tightVec) ⬝ᵥ (frameVᵀ *ᵥ tightVec)) ^ 2
+          * ((perpProjector (frameKᵀ *ᵥ tightVec) *ᵥ Pi.single colIndex (1 : ℝ))
+            ⬝ᵥ (perpProjector (frameKᵀ *ᵥ tightVec) *ᵥ Pi.single colIndex (1 : ℝ))))
+        - ((frameVᵀ *ᵥ tightVec) ⬝ᵥ (frameVᵀ *ᵥ tightVec)) ^ 2
+          * ((frameK *ᵥ (perpProjector (frameKᵀ *ᵥ tightVec) *ᵥ Pi.single colIndex (1 : ℝ)))
+            ⬝ᵥ (pseudoInverse *ᵥ (frameK
+              *ᵥ (perpProjector (frameKᵀ *ᵥ tightVec) *ᵥ Pi.single colIndex (1 : ℝ))))) :=
+    fun colIndex => blockSecondForm_vecMulVec_left frameV frameK _ _ pseudoInverse
+      (perpProjector_mulVec_dotProduct hbne _)
+  rw [blockTraceEA]
+  simp only [hterm, Finset.sum_sub_distrib, Finset.sum_neg_distrib, ← Finset.mul_sum]
+  rw [sum_dotProduct_perpProjector_single hbne,
+    sum_dotProduct_mulVec_perpProjector_eq hbne frameK pseudoInverse, eq_sub_of_add_eq' hframe,
+    Matrix.mul_sub, Matrix.mul_one, Matrix.trace_sub,
+    trace_pseudoInverse_mul_chart_eq hunit hinverse,
+    dotProduct_complementImage_pseudoInverse hframe htight hsymm hkernel, hbb,
+    dotProduct_chartPart_self htight]
+  field_simp
+  ring
+
+/-- **THE `E_B` TRACE IN CLOSED FORM**: `- (1 - s) tr(N w) + (1 - s) Q / s`. -/
+theorem blockTraceEB_eq {frameV frameK : Matrix (Fin 3) (Fin 3) ℝ}
+    {weight tightVec : Fin 3 → ℝ} {pseudoInverse : Matrix (Fin 3) (Fin 3) ℝ}
+    (hframe : frameV * frameVᵀ + frameK * frameKᵀ = 1)
+    (htight : (frameV * frameVᵀ) *ᵥ tightVec
+      = fun atomIndex => weight atomIndex * tightVec atomIndex)
+    (hunit : tightVec ⬝ᵥ tightVec = 1)
+    (hweight0 : ∀ atomIndex, 0 < weight atomIndex) (hweight1 : ∀ atomIndex, weight atomIndex < 1)
+    (hinverse : pseudoInverse * (frameV * frameVᵀ - Matrix.diagonal weight)
+      = 1 - atomMatrix tightVec) :
+    blockTraceEB frameV frameK (frameVᵀ *ᵥ tightVec) (frameKᵀ *ᵥ tightVec) pseudoInverse
+      = -((1 - chartMassOf weight tightVec)
+          * ∑ atomIndex, weight atomIndex * pseudoInverse atomIndex atomIndex)
+        + (1 - chartMassOf weight tightVec)
+          * ((fun atomIndex => weight atomIndex * tightVec atomIndex)
+            ⬝ᵥ (pseudoInverse *ᵥ fun atomIndex => weight atomIndex * tightVec atomIndex))
+          / chartMassOf weight tightVec := by
+  have hmass0 : 0 < chartMassOf weight tightVec :=
+    chartMass_pos hweight0 (sum_sq_eq_one_of_dotProduct hunit)
+  have hmass1 : chartMassOf weight tightVec < 1 :=
+    chartMass_lt_one hweight1 (sum_sq_eq_one_of_dotProduct hunit)
+  have hgap : 0 < 1 - chartMassOf weight tightVec := by linarith
+  have haa := dotProduct_chartPart_self htight
+  have hane : (frameVᵀ *ᵥ tightVec) ⬝ᵥ (frameVᵀ *ᵥ tightVec) ≠ 0 := by
+    rw [haa]; exact ne_of_gt hmass0
+  have hVa : frameV *ᵥ (frameVᵀ *ᵥ tightVec)
+      = fun atomIndex => weight atomIndex * tightVec atomIndex := by
+    rw [Matrix.mulVec_mulVec, htight]
+  have hterm : ∀ colIndex : Fin 3,
+      blockSecondForm frameV frameK (frameVᵀ *ᵥ tightVec) (frameKᵀ *ᵥ tightVec) pseudoInverse
+        (Matrix.vecMulVec (frameKᵀ *ᵥ tightVec)
+          (perpProjector (frameVᵀ *ᵥ tightVec) *ᵥ Pi.single colIndex (1 : ℝ)))
+      = ((frameKᵀ *ᵥ tightVec) ⬝ᵥ (frameKᵀ *ᵥ tightVec)) ^ 2
+          * ((perpProjector (frameVᵀ *ᵥ tightVec) *ᵥ Pi.single colIndex (1 : ℝ))
+            ⬝ᵥ (perpProjector (frameVᵀ *ᵥ tightVec) *ᵥ Pi.single colIndex (1 : ℝ)))
+        - ((frameKᵀ *ᵥ tightVec) ⬝ᵥ (frameKᵀ *ᵥ tightVec)) ^ 2
+          * ((frameV *ᵥ (perpProjector (frameVᵀ *ᵥ tightVec) *ᵥ Pi.single colIndex (1 : ℝ)))
+            ⬝ᵥ (pseudoInverse *ᵥ (frameV
+              *ᵥ (perpProjector (frameVᵀ *ᵥ tightVec) *ᵥ Pi.single colIndex (1 : ℝ))))) :=
+    fun colIndex => blockSecondForm_vecMulVec_right frameV frameK _ _ pseudoInverse
+      (perpProjector_mulVec_dotProduct hane _)
+  rw [blockTraceEB]
+  simp only [hterm, Finset.sum_sub_distrib, ← Finset.mul_sum]
+  rw [sum_dotProduct_perpProjector_single hane,
+    sum_dotProduct_mulVec_perpProjector_eq hane frameV pseudoInverse,
+    trace_pseudoInverse_mul_chart_eq hunit hinverse, hVa, haa,
+    dotProduct_complementPart_self hframe htight hunit]
+  field_simp
+  ring
+
+/-- **THE FLAT TRACE IS THE SUM OF THE TWO HALVES.**  The remaining part of the flat subspace
+carries the zero form. -/
+theorem sum_blockSecondForm_flatProjection_eq_add {frameV frameK : Matrix (Fin 3) (Fin 3) ℝ}
+    {weight tightVec : Fin 3 → ℝ} {pseudoInverse : Matrix (Fin 3) (Fin 3) ℝ}
+    (hframe : frameV * frameVᵀ + frameK * frameKᵀ = 1)
+    (htight : (frameV * frameVᵀ) *ᵥ tightVec
+      = fun atomIndex => weight atomIndex * tightVec atomIndex)
+    (hunit : tightVec ⬝ᵥ tightVec = 1)
+    (hweight0 : ∀ atomIndex, 0 < weight atomIndex) (hweight1 : ∀ atomIndex, weight atomIndex < 1)
+    (hsymm : pseudoInverseᵀ = pseudoInverse) (hkernel : pseudoInverse *ᵥ tightVec = 0)
+    (hinverse : pseudoInverse * (frameV * frameVᵀ - Matrix.diagonal weight)
+      = 1 - atomMatrix tightVec) :
+    ∑ rowDir : Fin 3, ∑ colDir : Fin 3,
+        blockSecondForm frameV frameK (frameVᵀ *ᵥ tightVec) (frameKᵀ *ᵥ tightVec) pseudoInverse
+          (flatProjection (Matrix.vecMulVec (frameKᵀ *ᵥ tightVec) (frameVᵀ *ᵥ tightVec))
+            (Matrix.single rowDir colDir (1 : ℝ)))
+      = blockTraceEA frameV frameK (frameVᵀ *ᵥ tightVec) (frameKᵀ *ᵥ tightVec) pseudoInverse
+        + blockTraceEB frameV frameK (frameVᵀ *ᵥ tightVec) (frameKᵀ *ᵥ tightVec)
+          pseudoInverse := by
+  have hmass0 : 0 < chartMassOf weight tightVec :=
+    chartMass_pos hweight0 (sum_sq_eq_one_of_dotProduct hunit)
+  have hmass1 : chartMassOf weight tightVec < 1 :=
+    chartMass_lt_one hweight1 (sum_sq_eq_one_of_dotProduct hunit)
+  have hgap : 0 < 1 - chartMassOf weight tightVec := by linarith
+  rw [sum_blockSecondForm_flatProjection_eq hframe htight hunit hweight0 hweight1 hsymm hkernel
+    hinverse, blockTraceEA_eq hframe htight hunit hweight0 hweight1 hsymm hkernel hinverse,
+    blockTraceEB_eq hframe htight hunit hweight0 hweight1 hinverse, downdateTrace,
+    dotProduct_downdateVec_pseudoInverse hsymm hkernel, chordScale]
+  have htraceN : Matrix.trace pseudoInverse = ∑ atomIndex, pseudoInverse atomIndex atomIndex := rfl
+  have hshifted : ∑ atomIndex, (chartMassOf weight tightVec
+        + (1 - 2 * chartMassOf weight tightVec) * weight atomIndex)
+        * pseudoInverse atomIndex atomIndex
+      = chartMassOf weight tightVec * ∑ atomIndex, pseudoInverse atomIndex atomIndex
+        + (1 - 2 * chartMassOf weight tightVec)
+          * ∑ atomIndex, weight atomIndex * pseudoInverse atomIndex atomIndex := by
+    simp only [Finset.mul_sum, ← Finset.sum_add_distrib]
+    exact Finset.sum_congr rfl fun atomIndex _ => by ring
+  rw [htraceN, hshifted]
+  field_simp
+  ring
+
+/-! ## Part VIII: the two halves are negative -/
+
+/-- **THE `E_A` HALF IS NEGATIVE**, from the pointwise negativity `q(c a^T) <= - s^2 |c|^2`. -/
+theorem singleBlock_flatTrace_EA_neg {frameV frameK : Matrix (Fin 3) (Fin 3) ℝ}
+    {weight tightVec : Fin 3 → ℝ} {pseudoInverse : Matrix (Fin 3) (Fin 3) ℝ}
+    (hframe : frameV * frameVᵀ + frameK * frameKᵀ = 1)
+    (htight : (frameV * frameVᵀ) *ᵥ tightVec
+      = fun atomIndex => weight atomIndex * tightVec atomIndex)
+    (hunit : tightVec ⬝ᵥ tightVec = 1)
+    (hweight0 : ∀ atomIndex, 0 < weight atomIndex) (hweight1 : ∀ atomIndex, weight atomIndex < 1)
+    (hpsd : pseudoInverse.PosSemidef) :
+    blockTraceEA frameV frameK (frameVᵀ *ᵥ tightVec) (frameKᵀ *ᵥ tightVec) pseudoInverse < 0 := by
+  have hmass0 : 0 < chartMassOf weight tightVec :=
+    chartMass_pos hweight0 (sum_sq_eq_one_of_dotProduct hunit)
+  have hmass1 : chartMassOf weight tightVec < 1 :=
+    chartMass_lt_one hweight1 (sum_sq_eq_one_of_dotProduct hunit)
+  have hgap : 0 < 1 - chartMassOf weight tightVec := by linarith
+  have hbb := dotProduct_complementPart_self hframe htight hunit
+  have haa := dotProduct_chartPart_self htight
+  have hbne : (frameKᵀ *ᵥ tightVec) ⬝ᵥ (frameKᵀ *ᵥ tightVec) ≠ 0 := by
+    rw [hbb]; exact ne_of_gt hgap
+  have hterm : ∀ colIndex : Fin 3,
+      blockSecondForm frameV frameK (frameVᵀ *ᵥ tightVec) (frameKᵀ *ᵥ tightVec) pseudoInverse
+        (Matrix.vecMulVec (perpProjector (frameKᵀ *ᵥ tightVec) *ᵥ Pi.single colIndex (1 : ℝ))
+          (frameVᵀ *ᵥ tightVec))
+      ≤ -(chartMassOf weight tightVec ^ 2
+          * ((perpProjector (frameKᵀ *ᵥ tightVec) *ᵥ Pi.single colIndex (1 : ℝ))
+            ⬝ᵥ (perpProjector (frameKᵀ *ᵥ tightVec) *ᵥ Pi.single colIndex (1 : ℝ)))) := by
+    intro colIndex
+    rw [blockSecondForm_vecMulVec_left frameV frameK _ _ pseudoInverse
+      (perpProjector_mulVec_dotProduct hbne _), haa]
+    have hconcave := dotProduct_mulVec_nonneg_of_posSemidef hpsd
+      (frameK *ᵥ (perpProjector (frameKᵀ *ᵥ tightVec) *ᵥ Pi.single colIndex (1 : ℝ)))
+    nlinarith [sq_nonneg (chartMassOf weight tightVec)]
+  have hsum : ∑ colIndex : Fin 3,
+      blockSecondForm frameV frameK (frameVᵀ *ᵥ tightVec) (frameKᵀ *ᵥ tightVec) pseudoInverse
+        (Matrix.vecMulVec (perpProjector (frameKᵀ *ᵥ tightVec) *ᵥ Pi.single colIndex (1 : ℝ))
+          (frameVᵀ *ᵥ tightVec))
+      ≤ -(2 * chartMassOf weight tightVec ^ 2) := by
+    calc ∑ colIndex : Fin 3,
+          blockSecondForm frameV frameK (frameVᵀ *ᵥ tightVec) (frameKᵀ *ᵥ tightVec) pseudoInverse
+            (Matrix.vecMulVec
+              (perpProjector (frameKᵀ *ᵥ tightVec) *ᵥ Pi.single colIndex (1 : ℝ))
+              (frameVᵀ *ᵥ tightVec))
+        ≤ ∑ colIndex : Fin 3, -(chartMassOf weight tightVec ^ 2
+            * ((perpProjector (frameKᵀ *ᵥ tightVec) *ᵥ Pi.single colIndex (1 : ℝ))
+              ⬝ᵥ (perpProjector (frameKᵀ *ᵥ tightVec) *ᵥ Pi.single colIndex (1 : ℝ)))) :=
+          Finset.sum_le_sum fun colIndex _ => hterm colIndex
+      _ = -(2 * chartMassOf weight tightVec ^ 2) := by
+          rw [Finset.sum_neg_distrib, ← Finset.mul_sum,
+            sum_dotProduct_perpProjector_single hbne]
+          ring
+  rw [blockTraceEA, haa]
+  refine div_neg_of_neg_of_pos ?_ hmass0
+  nlinarith [sq_nonneg (chartMassOf weight tightVec)]
+
+/-- The harmonic mass `E = sum_c y_c^2 / w_c` is positive. -/
+theorem harmonicMass_pos {weight tightVec : Fin 3 → ℝ}
+    (hweight0 : ∀ atomIndex, 0 < weight atomIndex)
+    (hunit : ∑ atomIndex, tightVec atomIndex ^ 2 = 1) :
+    0 < ∑ atomIndex, tightVec atomIndex ^ 2 / weight atomIndex := by
+  obtain ⟨atomIndex, -, hpos⟩ := exists_sq_pos_of_sum_eq_one hunit
+  exact Finset.sum_pos' (fun other _ => div_nonneg (sq_nonneg _) (le_of_lt (hweight0 other)))
+    ⟨atomIndex, Finset.mem_univ _, div_pos hpos (hweight0 atomIndex)⟩
+
+/-- The mean of `(w - beta)^2 / w` against the masses `y_c^2` is `s - 2 beta + beta^2 E`. -/
+theorem sum_sq_div_weight_eq {weight tightVec : Fin 3 → ℝ}
+    (hweight0 : ∀ atomIndex, 0 < weight atomIndex)
+    (hunit : ∑ atomIndex, tightVec atomIndex ^ 2 = 1) (beta : ℝ) :
+    ∑ atomIndex, ((weight atomIndex - beta) * tightVec atomIndex) ^ 2 / weight atomIndex
+      = chartMassOf weight tightVec - 2 * beta
+        + beta ^ 2 * ∑ atomIndex, tightVec atomIndex ^ 2 / weight atomIndex := by
+  have hterm : ∀ atomIndex,
+      ((weight atomIndex - beta) * tightVec atomIndex) ^ 2 / weight atomIndex
+        = weight atomIndex * tightVec atomIndex ^ 2 - 2 * beta * tightVec atomIndex ^ 2
+          + beta ^ 2 * (tightVec atomIndex ^ 2 / weight atomIndex) := by
+    intro atomIndex
+    have hne := ne_of_gt (hweight0 atomIndex)
+    field_simp
+    ring
+  simp only [hterm, Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum, hunit,
+    chartMassOf]
+  ring
+
+/-- **THE `E_B` DOWNDATE IS POSITIVE DEFINITE ON THE PLANE.**  For `x` orthogonal to `y` and
+nonzero, `(z . x)^2 < s x^T w x`, with `z = (w - s) y`.  No chord bound is necessary. -/
+theorem sq_sum_downdateVec_mul_lt {weight tightVec probe : Fin 3 → ℝ}
+    (hweight0 : ∀ atomIndex, 0 < weight atomIndex)
+    (hunit : ∑ atomIndex, tightVec atomIndex ^ 2 = 1)
+    (horthogonal : ∑ atomIndex, probe atomIndex * tightVec atomIndex = 0) (hne : probe ≠ 0) :
+    (∑ atomIndex, downdateVec weight tightVec atomIndex * probe atomIndex) ^ 2
+      < chartMassOf weight tightVec * ∑ atomIndex, weight atomIndex * probe atomIndex ^ 2 := by
+  have hharmonic := harmonicMass_pos hweight0 hunit
+  set harmonic := ∑ atomIndex, tightVec atomIndex ^ 2 / weight atomIndex with hharmonicDef
+  have hshift : ∑ atomIndex, downdateVec weight tightVec atomIndex * probe atomIndex
+      = ∑ atomIndex, ((weight atomIndex - harmonic⁻¹) * tightVec atomIndex) * probe atomIndex := by
+    have hdiff : ∑ atomIndex, downdateVec weight tightVec atomIndex * probe atomIndex
+        - ∑ atomIndex, ((weight atomIndex - harmonic⁻¹) * tightVec atomIndex) * probe atomIndex
+        = (harmonic⁻¹ - chartMassOf weight tightVec)
+          * ∑ atomIndex, probe atomIndex * tightVec atomIndex := by
+      rw [← Finset.sum_sub_distrib, Finset.mul_sum]
+      exact Finset.sum_congr rfl fun atomIndex _ => by rw [downdateVec]; ring
+    rw [horthogonal, mul_zero] at hdiff
+    linarith
+  have hcs := weighted_cauchySchwarz_three hweight0
+    (fun atomIndex => (weight atomIndex - harmonic⁻¹) * tightVec atomIndex) probe
+  have hvalue := sum_sq_div_weight_eq hweight0 hunit harmonic⁻¹
+  rw [← hharmonicDef] at hvalue
+  have hvalue' : ∑ atomIndex, ((weight atomIndex - harmonic⁻¹) * tightVec atomIndex) ^ 2
+        / weight atomIndex
+      = chartMassOf weight tightVec - harmonic⁻¹ := by
+    rw [hvalue]
+    field_simp
+    ring
+  rw [hvalue'] at hcs
+  have hquad : 0 < ∑ atomIndex, weight atomIndex * probe atomIndex ^ 2 := by
+    obtain ⟨atomIndex, hne'⟩ := Function.ne_iff.mp hne
+    refine Finset.sum_pos' (fun other _ => mul_nonneg (le_of_lt (hweight0 other)) (sq_nonneg _))
+      ⟨atomIndex, Finset.mem_univ _, mul_pos (hweight0 atomIndex)
+        (lt_of_le_of_ne (sq_nonneg _) (Ne.symm (pow_ne_zero 2 hne')))⟩
+  have hinv : 0 < harmonic⁻¹ := inv_pos.mpr hharmonic
+  rw [hshift]
+  calc (∑ atomIndex, ((weight atomIndex - harmonic⁻¹) * tightVec atomIndex) * probe atomIndex) ^ 2
+      ≤ (chartMassOf weight tightVec - harmonic⁻¹)
+          * ∑ atomIndex, weight atomIndex * probe atomIndex ^ 2 := hcs
+    _ < chartMassOf weight tightVec * ∑ atomIndex, weight atomIndex * probe atomIndex ^ 2 := by
+        nlinarith
+
+/-- **THE `E_B` DOWNDATE TRACE IS POSITIVE**: `s tr(N w) - z^T N z > 0`. -/
+theorem downdateTraceEB_pos {weight tightVec : Fin 3 → ℝ} {pseudoInverse : Matrix (Fin 3) (Fin 3) ℝ}
+    (hweight0 : ∀ atomIndex, 0 < weight atomIndex)
+    (hunit : ∑ atomIndex, tightVec atomIndex ^ 2 = 1)
+    (hpsd : pseudoInverse.PosSemidef) (hkernel : pseudoInverse *ᵥ tightVec = 0)
+    (hne : pseudoInverse ≠ 0) :
+    0 < chartMassOf weight tightVec
+        * ∑ atomIndex, weight atomIndex * pseudoInverse atomIndex atomIndex
+      - downdateVec weight tightVec ⬝ᵥ (pseudoInverse *ᵥ downdateVec weight tightVec) := by
+  have hmain := sum_diag_mul_sub_dotProduct_pos (diagWeight := fun atomIndex =>
+    chartMassOf weight tightVec * weight atomIndex) (shifted := downdateVec weight tightVec)
+    (scale := 1) hpsd hkernel hne (fun probe horthogonal hprobe => by
+      rw [one_mul]
+      have hlt := sq_sum_downdateVec_mul_lt hweight0 hunit horthogonal hprobe
+      rw [Finset.mul_sum] at hlt
+      calc (∑ atomIndex, downdateVec weight tightVec atomIndex * probe atomIndex) ^ 2
+          < ∑ atomIndex, chartMassOf weight tightVec * (weight atomIndex * probe atomIndex ^ 2) :=
+            hlt
+        _ = ∑ atomIndex, chartMassOf weight tightVec * weight atomIndex * probe atomIndex ^ 2 :=
+            Finset.sum_congr rfl fun atomIndex _ => by ring)
+  rw [one_mul] at hmain
+  have hfold : ∑ atomIndex, chartMassOf weight tightVec * weight atomIndex
+        * pseudoInverse atomIndex atomIndex
+      = chartMassOf weight tightVec
+        * ∑ atomIndex, weight atomIndex * pseudoInverse atomIndex atomIndex := by
+    rw [Finset.mul_sum]
+    exact Finset.sum_congr rfl fun atomIndex _ => by ring
+  rw [hfold] at hmain
+  exact hmain
+
+/-- **THE `E_B` HALF IS NEGATIVE**, from the `E_B` downdate trace. -/
+theorem singleBlock_flatTrace_EB_neg {frameV frameK : Matrix (Fin 3) (Fin 3) ℝ}
+    {weight tightVec : Fin 3 → ℝ} {pseudoInverse : Matrix (Fin 3) (Fin 3) ℝ}
+    (hframe : frameV * frameVᵀ + frameK * frameKᵀ = 1)
+    (htight : (frameV * frameVᵀ) *ᵥ tightVec
+      = fun atomIndex => weight atomIndex * tightVec atomIndex)
+    (hunit : tightVec ⬝ᵥ tightVec = 1)
+    (hweight0 : ∀ atomIndex, 0 < weight atomIndex) (hweight1 : ∀ atomIndex, weight atomIndex < 1)
+    (hsymm : pseudoInverseᵀ = pseudoInverse) (hpsd : pseudoInverse.PosSemidef)
+    (hkernel : pseudoInverse *ᵥ tightVec = 0)
+    (hinverse : pseudoInverse * (frameV * frameVᵀ - Matrix.diagonal weight)
+      = 1 - atomMatrix tightVec) :
+    blockTraceEB frameV frameK (frameVᵀ *ᵥ tightVec) (frameKᵀ *ᵥ tightVec) pseudoInverse < 0 := by
+  have hmass0 : 0 < chartMassOf weight tightVec :=
+    chartMass_pos hweight0 (sum_sq_eq_one_of_dotProduct hunit)
+  have hmass1 : chartMassOf weight tightVec < 1 :=
+    chartMass_lt_one hweight1 (sum_sq_eq_one_of_dotProduct hunit)
+  have hgap : 0 < 1 - chartMassOf weight tightVec := by linarith
+  have hne : pseudoInverse ≠ 0 := by
+    intro hzero
+    have htrace := congrArg Matrix.trace hinverse
+    rw [hzero, Matrix.zero_mul, Matrix.trace_zero, Matrix.trace_sub, Matrix.trace_one,
+      Fintype.card_fin, atomMatrix, Matrix.trace_vecMulVec, hunit] at htrace
+    norm_num at htrace
+  have hpos := downdateTraceEB_pos hweight0 (sum_sq_eq_one_of_dotProduct hunit) hpsd hkernel hne
+  rw [dotProduct_downdateVec_pseudoInverse hsymm hkernel] at hpos
+  rw [blockTraceEB_eq hframe htight hunit hweight0 hweight1 hinverse]
+  have hkey : -((1 - chartMassOf weight tightVec)
+        * ∑ atomIndex, weight atomIndex * pseudoInverse atomIndex atomIndex)
+      + (1 - chartMassOf weight tightVec)
+        * ((fun atomIndex => weight atomIndex * tightVec atomIndex)
+          ⬝ᵥ (pseudoInverse *ᵥ fun atomIndex => weight atomIndex * tightVec atomIndex))
+        / chartMassOf weight tightVec
+      = -((1 - chartMassOf weight tightVec) / chartMassOf weight tightVec
+        * (chartMassOf weight tightVec
+            * ∑ atomIndex, weight atomIndex * pseudoInverse atomIndex atomIndex
+          - (fun atomIndex => weight atomIndex * tightVec atomIndex)
+            ⬝ᵥ (pseudoInverse *ᵥ fun atomIndex => weight atomIndex * tightVec atomIndex))) := by
+    field_simp
+    ring
+  rw [hkey, neg_lt_zero]
+  exact mul_pos (div_pos hgap hmass0) hpos
+
+/-- **THE TOTAL FROM THE TWO HALVES.**  The landed flat-trace law again, without the chord. -/
+theorem singleBlock_flatTrace_neg_of_split {frameV frameK : Matrix (Fin 3) (Fin 3) ℝ}
+    {weight tightVec : Fin 3 → ℝ} {pseudoInverse : Matrix (Fin 3) (Fin 3) ℝ}
+    (hframe : frameV * frameVᵀ + frameK * frameKᵀ = 1)
+    (htight : (frameV * frameVᵀ) *ᵥ tightVec
+      = fun atomIndex => weight atomIndex * tightVec atomIndex)
+    (hunit : tightVec ⬝ᵥ tightVec = 1)
+    (hweight0 : ∀ atomIndex, 0 < weight atomIndex) (hweight1 : ∀ atomIndex, weight atomIndex < 1)
+    (hsymm : pseudoInverseᵀ = pseudoInverse) (hpsd : pseudoInverse.PosSemidef)
+    (hkernel : pseudoInverse *ᵥ tightVec = 0)
+    (hinverse : pseudoInverse * (frameV * frameVᵀ - Matrix.diagonal weight)
+      = 1 - atomMatrix tightVec) :
+    ∑ rowDir : Fin 3, ∑ colDir : Fin 3,
+        blockSecondForm frameV frameK (frameVᵀ *ᵥ tightVec) (frameKᵀ *ᵥ tightVec) pseudoInverse
+          (flatProjection (Matrix.vecMulVec (frameKᵀ *ᵥ tightVec) (frameVᵀ *ᵥ tightVec))
+            (Matrix.single rowDir colDir (1 : ℝ)))
+      < 0 := by
+  rw [sum_blockSecondForm_flatProjection_eq_add hframe htight hunit hweight0 hweight1 hsymm hkernel
+    hinverse]
+  exact add_neg (singleBlock_flatTrace_EA_neg hframe htight hunit hweight0 hweight1 hpsd)
+    (singleBlock_flatTrace_EB_neg hframe htight hunit hweight0 hweight1 hsymm hpsd hkernel hinverse)
 
 end Gtz

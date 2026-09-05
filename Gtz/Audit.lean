@@ -46777,3 +46777,29 @@ and the primitive tie package. -/
 #print axioms Gtz.sum_blockSecondForm_flatProjection_eq
 #print axioms Gtz.singleBlock_flatTrace_neg
 #print axioms Gtz.exists_flat_chart_descent_of_tightBlock
+
+-- Fork LR, the split of the flat subspace: the plane projector, the two halves `E_A` and `E_B`
+-- in closed form, the `E_B` downdate on the plane without the chord, the general downdate
+-- trace, both halves negative under the strict floor, and the total again from the halves
+#print axioms Gtz.perpProjector_transpose
+#print axioms Gtz.perpProjector_mul_self
+#print axioms Gtz.perpProjector_mulVec_dotProduct
+#print axioms Gtz.sum_atomMatrix_mulVec_single
+#print axioms Gtz.atomMatrix_mulVec_eq
+#print axioms Gtz.sum_dotProduct_perpProjector_single
+#print axioms Gtz.sum_dotProduct_mulVec_perpProjector_eq
+#print axioms Gtz.blockSecondForm_vecMulVec_left
+#print axioms Gtz.blockSecondForm_vecMulVec_right
+#print axioms Gtz.trace_pseudoInverse_mul_chart_eq
+#print axioms Gtz.dotProduct_complementImage_pseudoInverse
+#print axioms Gtz.blockTraceEA_eq
+#print axioms Gtz.blockTraceEB_eq
+#print axioms Gtz.sum_blockSecondForm_flatProjection_eq_add
+#print axioms Gtz.singleBlock_flatTrace_EA_neg
+#print axioms Gtz.harmonicMass_pos
+#print axioms Gtz.sum_sq_div_weight_eq
+#print axioms Gtz.sq_sum_downdateVec_mul_lt
+#print axioms Gtz.sum_diag_mul_sub_dotProduct_pos
+#print axioms Gtz.downdateTraceEB_pos
+#print axioms Gtz.singleBlock_flatTrace_EB_neg
+#print axioms Gtz.singleBlock_flatTrace_neg_of_split
