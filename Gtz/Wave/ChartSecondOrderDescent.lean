@@ -87,6 +87,9 @@ below the value, and the moved point beats the crux.
 * `FlatCriticalDescentLawSixThree`, `averageDescentLawSixThree_of_flatCritical_of_highCount`,
   `exists_ne_zero_flatCritical`: **THE FLAT-CRITICAL LAW**, chart-only, the smallest open
   statement of the chain at counts six to nine, with the subspace nonzero by rank-nullity.
+* `FlatCriticalTraceLawSixThree`, `flatCriticalDescentLawSixThree_of_traceLaw`: **THE
+  FLAT-CRITICAL TRACE LAW**, in the family form, a sufficient condition for the flat-critical
+  law.  Its unproved content is the `E_B` rows of the blocks.
 * `exists_chartFrames`, `chartStraightCurvatureMatrix_of_frames`,
   `averageCurvature_eq_trace_form`, `SpectralGapDescentLawSixThree`,
   `averageDescentLawSixThree_of_spectralGapDescentLaw`: **THE FACTORIZED FORM**, where the
@@ -6051,5 +6054,99 @@ theorem SixThreeCrux.flatCriticalSubspace_nontrivial (crux : SixThreeCrux)
   refine ⟨dir, hne, fun triple hmem => ?_⟩
   rw [chartFlatFunctional_of_frames hunitV hchartV hcross, hflat triple hmem]
   simp
+
+
+/-! ## THE FLAT-CRITICAL TRACE LAW, IN THE FAMILY FORM
+
+`FlatCriticalTraceLawSixThree` is the trace form of the flat-critical law, stated as a finite
+family, in the shape of `TraceDescentLawSixThree`.  At every crux with the annihilator
+package and active count at most nine, some finite family of chart directions has a negative
+total second-order average.  Each member has weight direction ZERO and is first-order flat on
+every active block, which puts it in the flat-critical subspace
+`S0 = {X : b_T^T X a_T = 0 for every active T}` of `chartGradientMap`.  An orthonormal basis of
+`S0` for the Frobenius inner product is such a family, and its total IS the trace of the
+chart-only average form restricted to `S0`.  A negative trace gives this Prop at once.  The
+family form is the weaker hypothesis, and `flatCriticalDescentLawSixThree_of_traceLaw` is the
+stronger theorem.  The Prop is a SUFFICIENT condition for the flat-critical descent law.
+
+The record.  The trace is negative at 16 of 16 window and six-block data, from `-0.21` to
+`-0.94`, and at 175 of 175 non-crux stationary data of counts four to nine
+(`scratchpad/fakecrux/logs/qmain_flatpop.log`).
+
+The split.  Write `C_T` for the compression of the flat projector onto the four relevant flat
+directions `E_A(T) + E_B(T)` of the block `T`.  The trace equals
+`sum_T mu_T [tr(C_AA q_AA) + 2 tr(C_AB q_BA) + tr(C_BB q_BB)]`.  The `E_A` part is nonpositive.
+The pointwise fact behind `singleBlock_flatTrace_EA_neg` in `Gtz.Wave.SingleBlockFlatTrace`
+gives `q_AA <= 0`, and its trace against a positive semidefinite compression is nonpositive.
+The multiplier-weighted sum of the `E_B` rows is negative at 102 of 102 data of counts four to
+nine, with largest value `-0.085` (`logs/qmain_ebrow_sum.log`).  The unproved content of the
+trace law is the `E_B` rows. -/
+
+/-- **THE FLAT-CRITICAL TRACE LAW, IN THE FAMILY FORM.**  At every crux with the annihilator
+package and active count at most nine, some finite family of chart directions with weight
+direction zero, each first-order flat on every active block, has a negative total second-order
+average.  An orthonormal basis of the flat-critical subspace is such a family, and its total
+is the restricted trace.  The Prop is a SUFFICIENT condition for
+`FlatCriticalDescentLawSixThree`.  The measured record and the split into the `E_A` and `E_B`
+parts are in the section header. -/
+def FlatCriticalTraceLawSixThree : Prop :=
+  ∀ crux : SixThreeCrux,
+    ∀ (tightDir : Finset (Fin 6) → (Fin 6 → ℝ)) (multiplier : Finset (Fin 6) → ℝ),
+      (∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+        IsChartTightDirection (chartPointOfDesign crux.design).chart
+          (chartPointOfDesign crux.design).weight
+          (chartObjective (chartPointOfDesign crux.design)) triple (tightDir triple)) →
+      (∀ atomIndex : Fin 6,
+        ∑ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+          multiplier triple * tightDir triple atomIndex ^ 2 = (6 : ℝ)⁻¹) →
+      (∀ direction : Fin 6 → ℝ, (∑ atomIndex : Fin 6, direction atomIndex = 0) →
+        (∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+          ∑ atomIndex : Fin 6, direction atomIndex * tightDir triple atomIndex ^ 2 = 0) →
+        direction = 0) →
+      (∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design), 0 ≤ multiplier triple) →
+      (∑ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design), multiplier triple = 1) →
+      (∑ atomIndex : Fin 6, (chartPointOfDesign crux.design).weight atomIndex = 1) →
+      ((chartPointOfDesign crux.design).chart
+          * chartMultiplierAssembly (chartArgmaxFamily (chartPointOfDesign crux.design)) multiplier
+            tightDir
+        = chartMultiplierAssembly (chartArgmaxFamily (chartPointOfDesign crux.design)) multiplier
+            tightDir * (chartPointOfDesign crux.design).chart) →
+      (chartArgmaxFamily (chartPointOfDesign crux.design)).card ≤ 9 →
+      ∃ (count : ℕ) (skew : Fin count → Matrix (Fin 6) (Fin 6) ℝ)
+        (testVec : Fin count → Finset (Fin 6) → (Fin 6 → ℝ)),
+        (∀ dirIndex : Fin count, (skew dirIndex)ᵀ = -skew dirIndex)
+          ∧ (∀ dirIndex : Fin count,
+              ∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+                ∀ atomIndex : Fin 6, atomIndex ∉ triple → testVec dirIndex triple atomIndex = 0)
+          ∧ (∀ dirIndex : Fin count,
+              ∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+                chartFlatFunctional (chartPointOfDesign crux.design).chart (skew dirIndex) 0
+                  (tightDir triple) = 0)
+          ∧ ∑ dirIndex : Fin count,
+              averageStraightCoefficient (chartPointOfDesign crux.design)
+                (chartArgmaxFamily (chartPointOfDesign crux.design)) multiplier tightDir
+                (testVec dirIndex) (skew dirIndex) 0 < 0
+
+/-- **THE FAMILY FORM GIVES THE FLAT-CRITICAL LAW.**  A finite family with a negative total
+has a member with a negative value, and that member is the flat-critical direction the descent
+law asks for. -/
+theorem flatCriticalDescentLawSixThree_of_traceLaw (hlaw : FlatCriticalTraceLawSixThree) :
+    FlatCriticalDescentLawSixThree := by
+  intro crux tightDir multiplier htight hassembly hannihilator hnonneg hmulSum hweightSum hcommute
+    hcount
+  obtain ⟨count, skew, testVec, hskew, hsupport, hflat, htotal⟩ :=
+    hlaw crux tightDir multiplier htight hassembly hannihilator hnonneg hmulSum hweightSum hcommute
+      hcount
+  have hsumZero : ∑ _dirIndex : Fin count, (0 : ℝ) = 0 := by simp
+  rw [← hsumZero] at htotal
+  obtain ⟨dirIndex, -, hneg⟩ := Finset.exists_lt_of_sum_lt htotal
+  exact ⟨skew dirIndex, testVec dirIndex, hskew dirIndex, hsupport dirIndex, hflat dirIndex, hneg⟩
+
+/-- **THE AVERAGE LAW FROM THE FLAT-CRITICAL TRACE LAW AND THE HIGH-COUNT LAW.** -/
+theorem averageDescentLawSixThree_of_flatCriticalTrace_of_highCount
+    (hlaw : FlatCriticalTraceLawSixThree) (hhigh : HighCountAverageDescentLawSixThree) :
+    AverageDescentLawSixThree :=
+  averageDescentLawSixThree_of_flatCritical_of_highCount
+    (flatCriticalDescentLawSixThree_of_traceLaw hlaw) hhigh
 
 end Gtz

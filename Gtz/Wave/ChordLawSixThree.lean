@@ -39,9 +39,14 @@ seven and eight atoms in rank three (`logs/qmain_badcount.log`), and at 120 of 1
 near split (5,3) ties (`logs/qmain_splittie.log`).  The number of atoms that serve at a
 random interior point is never below three at six atoms.  It FAILS in rank two, at 3 of
 2000 designs with four atoms and at 78 of 2000 with three atoms, and that is where interior
-ties exist.  The vertex form needs slack that a tie never has, so its plausibility at (6,3)
-rests on the absence of interior ties there, and no interior tie is known at six atoms in
-rank three.
+ties exist.  The vertex form also FAILS at (4,3) in rank three.  At 5 of 3000 random designs
+every atom is bad (`logs/qmain_vc_small.log`), and every one of those designs still has a
+dominating triple.  The witness is seed 232, with the unit vectors `[0.467, 0.883, 0.047]`,
+`[0.176, 0.900, 0.398]`, `[-0.616, -0.772, -0.157]`, `[0.172, -0.960, -0.219]` and the
+weights `[0.200, 0.091, 0.633, 0.075]`.  At (5,3) the vertex form passes 3000 of 3000 random
+designs, but it must fail near the theta-family primitive ties, because it needs slack and a
+tie has none.  At (6,3) the vertex form is equivalent to the target plus slack.  Only the
+general chord law survives ties, and it is the entry point.
 
 The chord form holds at 40 of 40 data (36 window store data and 4 six-block data), at 300 of
 300 random points, and at 25 of 25 interior exposed points of caps, with every semidefinite

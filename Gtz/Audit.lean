@@ -46803,3 +46803,8 @@ and the primitive tie package. -/
 #print axioms Gtz.downdateTraceEB_pos
 #print axioms Gtz.singleBlock_flatTrace_EB_neg
 #print axioms Gtz.singleBlock_flatTrace_neg_of_split
+
+-- Fork LR, the flat-critical trace law in the family form and its implication to the
+-- flat-critical descent law, with the average law through the high-count law
+#print axioms Gtz.flatCriticalDescentLawSixThree_of_traceLaw
+#print axioms Gtz.averageDescentLawSixThree_of_flatCriticalTrace_of_highCount
