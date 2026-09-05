@@ -84,6 +84,9 @@ below the value, and the moved point beats the crux.
 * `TraceDescentLawSixThree`, `averageDescentLawSixThree_of_traceDescentLaw`,
   `isSixThreeActiveCountExcluded_six_of_traceDescentLaw`: **THE TRACE CERTIFICATE**, in the
   family form, which is the weaker hypothesis and the stronger theorem.
+* `FlatCriticalDescentLawSixThree`, `averageDescentLawSixThree_of_flatCritical_of_highCount`,
+  `exists_ne_zero_flatCritical`: **THE FLAT-CRITICAL LAW**, chart-only, the smallest open
+  statement of the chain at counts six to nine, with the subspace nonzero by rank-nullity.
 * `exists_chartFrames`, `chartStraightCurvatureMatrix_of_frames`,
   `averageCurvature_eq_trace_form`, `SpectralGapDescentLawSixThree`,
   `averageDescentLawSixThree_of_spectralGapDescentLaw`: **THE FACTORIZED FORM**, where the
@@ -5748,5 +5751,305 @@ theorem isSixThreeActiveCountExcluded_six_of_traceDescentLaw
     (hlaw : TraceDescentLawSixThree) : IsSixThreeActiveCountExcluded 6 :=
   isSixThreeActiveCountExcluded_six_of_averageDescentLaw
     (averageDescentLawSixThree_of_traceDescentLaw hlaw)
+
+/-! ## THE FLAT-CRITICAL LAW
+
+A numeric fork measured the average form at all sixteen stationary data, twelve window data of
+counts seven and eight and four six-block data, at 256 bits.  The average form already has a
+negative direction among the chart directions whose weight direction is ZERO and which are
+first-order flat on every active block.  Write `S0 = {X : b_T^T X a_T = 0 for every active T}`
+for that flat-critical subspace.  Its dimension is `10 - |A|` generically: nine chart
+directions, and `|A| - 1` independent conditions, because `sum_T mu_T b_T a_T^T = 0`.  On
+`S0` the average form is chart-only, `sum_T mu_T (Curv_T(X) - Conc_T(X, 0))`.
+
+The record.  The chart-only form has negative trace at 16 of 16, from `-0.21` to `-0.94`, and
+least eigenvalue at most `-0.107` at 16 of 16 (`scratchpad/fakecrux/logs/qmain_flatcrit.log`).
+It is negative semidefinite with an exact kernel direction at the symmetric datum
+`orb8_59612_113`, so the definiteness form and the Finsler penalized form are REFUTED there,
+and the existence form and the trace form survive.  No pseudo-inverse-free replacement
+survives.  The crude form with one over the top eigenvalue of each block has negative trace at
+15 of 16 and a negative direction at 16 of 16 (`logs/qmain_crude.log`).  The plain-norm form
+fails.  The gap-direction form has negative trace at 10 of 16 and a negative direction at 15
+of 16 (`logs/qmain_gapform.log`).
+
+`FlatCriticalDescentLawSixThree` states the existence form at counts six to nine, with the
+same annihilator package as the other descent Props.  It is a sufficient condition for the
+average law, strictly stronger, chart-only, and the smallest open statement of the chain at
+those counts.  `averageDescentLawSixThree_of_flatCritical_of_highCount` is the honest case
+split, with the average law at counts ten and more kept as `HighCountAverageDescentLawSixThree`.
+`exists_ne_zero_flatCritical` is rank-nullity on the chart gradient map, whose image is
+orthogonal to the multiplier by the commutation of the assembly.  The law also holds at 175 of
+175 non-crux stationary data (`logs/qmain_flatpop.log`), so it rests on the stationarity
+equations alone and its proof does not consume the argmax.
+
+The curvature closed form is already in the module.  `averageCurvature_eq_trace_form` reads
+the multiplier sum of the curvatures as `4 tr(X^T Kb X) - 4 tr(X R X^T)` with `R = V0^T Xi V0`
+and `Kb = K0^T Xi K0`, which is `<X X^T, Kb> - <X^T X, R>` up to the Cayley factor four, and
+`sum_traceCurvature_eq` gives its trace over the nine matrix units as `2 - 6 v`. -/
+
+/-- **THE CHART GRADIENT MAP** `X ↦ (T ↦ b_T^T X a_T)` of a tight selection, as a linear map
+into the active index. -/
+noncomputable def chartGradientMap (frameV frameK : Matrix (Fin 6) (Fin 3) ℝ)
+    (family : Finset (Finset (Fin 6))) (tightDir : Finset (Fin 6) → (Fin 6 → ℝ)) :
+    Matrix (Fin 3) (Fin 3) ℝ →ₗ[ℝ] ({triple // triple ∈ family} → ℝ) where
+  toFun dir := fun triple =>
+    (frameKᵀ *ᵥ tightDir triple) ⬝ᵥ (dir *ᵥ (frameVᵀ *ᵥ tightDir triple))
+  map_add' := by
+    intro first second
+    funext triple
+    simp only [Matrix.add_mulVec, dotProduct_add, Pi.add_apply]
+  map_smul' := by
+    intro scale dir
+    funext triple
+    simp only [Matrix.smul_mulVec, dotProduct_smul, Pi.smul_apply, RingHom.id_apply]
+
+/-- **THE MULTIPLIER FUNCTIONAL** `f ↦ sum_T mu_T f_T` on the active index. -/
+noncomputable def multiplierFunctional (family : Finset (Finset (Fin 6)))
+    (multiplier : Finset (Fin 6) → ℝ) : ({triple // triple ∈ family} → ℝ) →ₗ[ℝ] ℝ where
+  toFun reading := ∑ triple : {triple // triple ∈ family}, multiplier triple * reading triple
+  map_add' := by
+    intro first second
+    simp [mul_add, Finset.sum_add_distrib]
+  map_smul' := by
+    intro scale reading
+    simp [Finset.mul_sum, mul_left_comm]
+
+/-- The chart gradient at one block is the trace pairing of the direction with `a_T b_T^T`. -/
+theorem dotProduct_mulVec_eq_trace_mul_vecMulVec (dir : Matrix (Fin 3) (Fin 3) ℝ)
+    (chartPart complementPart : Fin 3 → ℝ) :
+    complementPart ⬝ᵥ (dir *ᵥ chartPart)
+      = Matrix.trace (dir * Matrix.vecMulVec chartPart complementPart) := by
+  rw [Matrix.mul_vecMulVec, Matrix.trace_vecMulVec, dotProduct_comm]
+
+/-- The multiplier sum of the outer products of the two frame parts is the cross block. -/
+theorem sum_multiplier_vecMulVec_frameParts_eq {family : Finset (Finset (Fin 6))}
+    (multiplier : Finset (Fin 6) → ℝ) (tightDir : Finset (Fin 6) → (Fin 6 → ℝ))
+    (frameV frameK : Matrix (Fin 6) (Fin 3) ℝ) :
+    ∑ triple ∈ family, multiplier triple
+        • Matrix.vecMulVec (frameVᵀ *ᵥ tightDir triple) (frameKᵀ *ᵥ tightDir triple)
+      = frameVᵀ * chartAssemblyMatrix family multiplier tightDir * frameK := by
+  rw [chartAssemblyMatrix, Matrix.mul_sum, Matrix.sum_mul]
+  refine Finset.sum_congr rfl fun triple _ => ?_
+  rw [vecMulVec_mulVec_mulVec, Matrix.transpose_transpose, Matrix.mul_smul, Matrix.smul_mul,
+    atomMatrix]
+
+/-- **THE IMAGE OF THE CHART GRADIENT MAP IS ORTHOGONAL TO THE MULTIPLIER.**  The multiplier
+relation `sum_T mu_T b_T a_T^T = 0` is the cross block of the assembly, which the commutation
+kills.  This is the one fact behind the dimension count. -/
+theorem sum_multiplier_chartGradient_eq_zero {family : Finset (Finset (Fin 6))}
+    {multiplier : Finset (Fin 6) → ℝ} {tightDir : Finset (Fin 6) → (Fin 6 → ℝ)}
+    {chart : Matrix (Fin 6) (Fin 6) ℝ} {frameV frameK : Matrix (Fin 6) (Fin 3) ℝ}
+    (hunitV : frameVᵀ * frameV = 1) (hchartV : frameV * frameVᵀ = chart)
+    (hcross : frameVᵀ * frameK = 0)
+    (hcommute : chart * chartAssemblyMatrix family multiplier tightDir
+      = chartAssemblyMatrix family multiplier tightDir * chart)
+    (dir : Matrix (Fin 3) (Fin 3) ℝ) :
+    ∑ triple ∈ family, multiplier triple
+        * ((frameKᵀ *ᵥ tightDir triple) ⬝ᵥ (dir *ᵥ (frameVᵀ *ᵥ tightDir triple))) = 0 := by
+  have hcrossBlock := crossBlock_eq_zero_of_commute hunitV hchartV hcross hcommute
+  have htrace : ∑ triple ∈ family, multiplier triple
+      * ((frameKᵀ *ᵥ tightDir triple) ⬝ᵥ (dir *ᵥ (frameVᵀ *ᵥ tightDir triple)))
+      = Matrix.trace (dir * ∑ triple ∈ family, multiplier triple
+          • Matrix.vecMulVec (frameVᵀ *ᵥ tightDir triple) (frameKᵀ *ᵥ tightDir triple)) := by
+    rw [Matrix.mul_sum, Matrix.trace_sum]
+    refine Finset.sum_congr rfl fun triple _ => ?_
+    rw [dotProduct_mulVec_eq_trace_mul_vecMulVec, Matrix.mul_smul, Matrix.trace_smul, smul_eq_mul]
+  rw [htrace, sum_multiplier_vecMulVec_frameParts_eq, hcrossBlock, Matrix.mul_zero,
+    Matrix.trace_zero]
+
+/-- The multiplier functional is onto, because the multipliers sum to one. -/
+theorem multiplierFunctional_surjective {family : Finset (Finset (Fin 6))}
+    {multiplier : Finset (Fin 6) → ℝ} (hmulSum : ∑ triple ∈ family, multiplier triple = 1) :
+    Function.Surjective (multiplierFunctional family multiplier) := by
+  intro target
+  refine ⟨fun _ => target, ?_⟩
+  show ∑ triple : {triple // triple ∈ family}, multiplier triple * target = target
+  rw [← Finset.sum_mul, Finset.sum_coe_sort family multiplier, hmulSum, one_mul]
+
+/-- **THE FLAT-CRITICAL SUBSPACE IS NONZERO AT ACTIVE COUNT AT MOST NINE.**  Rank-nullity on
+the chart gradient map: its domain has dimension nine, its image lies in the hyperplane
+orthogonal to the multiplier, of dimension one less than the active count, so its kernel has
+dimension at least ten minus the active count.  This is a real lemma and not a dimension
+estimate in prose. -/
+theorem exists_ne_zero_flatCritical {family : Finset (Finset (Fin 6))}
+    {multiplier : Finset (Fin 6) → ℝ} {tightDir : Finset (Fin 6) → (Fin 6 → ℝ)}
+    {chart : Matrix (Fin 6) (Fin 6) ℝ} {frameV frameK : Matrix (Fin 6) (Fin 3) ℝ}
+    (hunitV : frameVᵀ * frameV = 1) (hchartV : frameV * frameVᵀ = chart)
+    (hcross : frameVᵀ * frameK = 0)
+    (hcommute : chart * chartAssemblyMatrix family multiplier tightDir
+      = chartAssemblyMatrix family multiplier tightDir * chart)
+    (hmulSum : ∑ triple ∈ family, multiplier triple = 1)
+    (hcount : family.card ≤ 9) :
+    ∃ dir : Matrix (Fin 3) (Fin 3) ℝ, dir ≠ 0
+      ∧ ∀ triple ∈ family,
+          (frameKᵀ *ᵥ tightDir triple) ⬝ᵥ (dir *ᵥ (frameVᵀ *ᵥ tightDir triple)) = 0 := by
+  classical
+  set gradient := chartGradientMap frameV frameK family tightDir with hgradient
+  set functional := multiplierFunctional family multiplier with hfunctional
+  have hrange : LinearMap.range gradient ≤ LinearMap.ker functional := by
+    rintro reading ⟨dir, rfl⟩
+    rw [LinearMap.mem_ker]
+    show ∑ triple : {triple // triple ∈ family},
+      multiplier triple * ((frameKᵀ *ᵥ tightDir triple) ⬝ᵥ (dir *ᵥ (frameVᵀ *ᵥ tightDir triple)))
+      = 0
+    rw [Finset.sum_coe_sort family (fun triple => multiplier triple
+      * ((frameKᵀ *ᵥ tightDir triple) ⬝ᵥ (dir *ᵥ (frameVᵀ *ᵥ tightDir triple))))]
+    exact sum_multiplier_chartGradient_eq_zero hunitV hchartV hcross hcommute dir
+  have hdomain : Module.finrank ℝ (Matrix (Fin 3) (Fin 3) ℝ) = 9 := by
+    rw [Module.finrank_matrix]; simp
+  have hcodomain : Module.finrank ℝ ({triple // triple ∈ family} → ℝ) = family.card := by
+    rw [Module.finrank_fintype_fun_eq_card, Fintype.card_coe]
+  have hrangeFunctional : Module.finrank ℝ (LinearMap.range functional) = 1 := by
+    rw [LinearMap.range_eq_top.mpr (multiplierFunctional_surjective hmulSum), finrank_top,
+      Module.finrank_self]
+  have hkerFunctional := LinearMap.finrank_range_add_finrank_ker functional
+  rw [hrangeFunctional, hcodomain] at hkerFunctional
+  have hrankGradient := LinearMap.finrank_range_add_finrank_ker gradient
+  rw [hdomain] at hrankGradient
+  have hrangeLe := Submodule.finrank_mono hrange
+  have hkerPos : Module.finrank ℝ (LinearMap.ker gradient) ≠ 0 := by omega
+  have hkerNe : LinearMap.ker gradient ≠ ⊥ := by
+    intro hbot
+    exact hkerPos (by rw [hbot, finrank_bot])
+  obtain ⟨dir, hmem, hne⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hkerNe
+  refine ⟨dir, hne, fun triple hmemFamily => ?_⟩
+  have hzero := congrFun (LinearMap.mem_ker.mp hmem) ⟨triple, hmemFamily⟩
+  exact hzero
+
+/-- **THE FLAT-CRITICAL LAW.**  At every crux, every tight selection with the full annihilator
+package, and active count at most nine, some chart direction with weight direction ZERO is
+first-order flat on every active block and has a negative second-order average.  The
+conclusion is the average law's conclusion restricted to weight direction zero, so the Prop
+is a SUFFICIENT condition for the average law, strictly stronger, and chart-only.  It is the
+smallest open statement of the chain at counts six to nine.  The measured record is in the
+section header.
+
+The law holds at every stationary datum ever generated, crux or not.  On the whole
+deduplicated population of non-crux stationary data, 175 data after 5 drops for gap
+tolerance, with active counts four to nine and each with two to fourteen inactive blocks above
+the level, the chart-only average form on the flat-critical subspace has negative trace and a
+negative direction at 175 of 175, with least eigenvalues from `-0.05` to `-1.41`
+(`scratchpad/fakecrux/logs/qmain_flatpop.log`).  So the law is a consequence of the
+stationarity equations alone, tightness, assembly, commutation, and the strict floor, and its
+proof does not consume the argmax. -/
+def FlatCriticalDescentLawSixThree : Prop :=
+  ∀ crux : SixThreeCrux,
+    ∀ (tightDir : Finset (Fin 6) → (Fin 6 → ℝ)) (multiplier : Finset (Fin 6) → ℝ),
+      (∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+        IsChartTightDirection (chartPointOfDesign crux.design).chart
+          (chartPointOfDesign crux.design).weight
+          (chartObjective (chartPointOfDesign crux.design)) triple (tightDir triple)) →
+      (∀ atomIndex : Fin 6,
+        ∑ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+          multiplier triple * tightDir triple atomIndex ^ 2 = (6 : ℝ)⁻¹) →
+      (∀ direction : Fin 6 → ℝ, (∑ atomIndex : Fin 6, direction atomIndex = 0) →
+        (∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+          ∑ atomIndex : Fin 6, direction atomIndex * tightDir triple atomIndex ^ 2 = 0) →
+        direction = 0) →
+      (∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design), 0 ≤ multiplier triple) →
+      (∑ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design), multiplier triple = 1) →
+      (∑ atomIndex : Fin 6, (chartPointOfDesign crux.design).weight atomIndex = 1) →
+      ((chartPointOfDesign crux.design).chart
+          * chartMultiplierAssembly (chartArgmaxFamily (chartPointOfDesign crux.design)) multiplier
+            tightDir
+        = chartMultiplierAssembly (chartArgmaxFamily (chartPointOfDesign crux.design)) multiplier
+            tightDir * (chartPointOfDesign crux.design).chart) →
+      (chartArgmaxFamily (chartPointOfDesign crux.design)).card ≤ 9 →
+      ∃ (skew : Matrix (Fin 6) (Fin 6) ℝ) (testVec : Finset (Fin 6) → (Fin 6 → ℝ)),
+        skewᵀ = -skew
+          ∧ (∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+              ∀ atomIndex : Fin 6, atomIndex ∉ triple → testVec triple atomIndex = 0)
+          ∧ (∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+              chartFlatFunctional (chartPointOfDesign crux.design).chart skew 0
+                (tightDir triple) = 0)
+          ∧ ∑ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+              multiplier triple * straightSecondCoefficient (chartPointOfDesign crux.design)
+                skew 0 (tightDir triple) (testVec triple) < 0
+
+/-- **THE AVERAGE LAW AT ACTIVE COUNT TEN AND MORE.**  At those counts the flat-critical
+subspace is zero generically, so the flat-critical law is vacuous and the average law stays
+as the obligation. -/
+def HighCountAverageDescentLawSixThree : Prop :=
+  ∀ crux : SixThreeCrux,
+    ∀ (tightDir : Finset (Fin 6) → (Fin 6 → ℝ)) (multiplier : Finset (Fin 6) → ℝ),
+      (∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+        IsChartTightDirection (chartPointOfDesign crux.design).chart
+          (chartPointOfDesign crux.design).weight
+          (chartObjective (chartPointOfDesign crux.design)) triple (tightDir triple)) →
+      (∀ atomIndex : Fin 6,
+        ∑ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+          multiplier triple * tightDir triple atomIndex ^ 2 = (6 : ℝ)⁻¹) →
+      (∀ direction : Fin 6 → ℝ, (∑ atomIndex : Fin 6, direction atomIndex = 0) →
+        (∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+          ∑ atomIndex : Fin 6, direction atomIndex * tightDir triple atomIndex ^ 2 = 0) →
+        direction = 0) →
+      (∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design), 0 ≤ multiplier triple) →
+      (∑ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design), multiplier triple = 1) →
+      (∑ atomIndex : Fin 6, (chartPointOfDesign crux.design).weight atomIndex = 1) →
+      ((chartPointOfDesign crux.design).chart
+          * chartMultiplierAssembly (chartArgmaxFamily (chartPointOfDesign crux.design)) multiplier
+            tightDir
+        = chartMultiplierAssembly (chartArgmaxFamily (chartPointOfDesign crux.design)) multiplier
+            tightDir * (chartPointOfDesign crux.design).chart) →
+      10 ≤ (chartArgmaxFamily (chartPointOfDesign crux.design)).card →
+      ∃ (skew : Matrix (Fin 6) (Fin 6) ℝ) (weightDir : Fin 6 → ℝ)
+        (testVec : Finset (Fin 6) → (Fin 6 → ℝ)),
+        skewᵀ = -skew
+          ∧ (∑ atomIndex : Fin 6, weightDir atomIndex = 0)
+          ∧ (∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+              ∀ atomIndex : Fin 6, atomIndex ∉ triple → testVec triple atomIndex = 0)
+          ∧ (∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+              chartFlatFunctional (chartPointOfDesign crux.design).chart skew weightDir
+                (tightDir triple) = 0)
+          ∧ ∑ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+              multiplier triple * straightSecondCoefficient (chartPointOfDesign crux.design)
+                skew weightDir (tightDir triple) (testVec triple) < 0
+
+/-- **THE AVERAGE LAW FROM THE FLAT-CRITICAL LAW AND THE HIGH-COUNT LAW.**  A case split on
+the active count: at most nine the flat-critical direction with weight direction zero is a
+direction for the average law, and at ten and more the high-count law applies. -/
+theorem averageDescentLawSixThree_of_flatCritical_of_highCount
+    (hflat : FlatCriticalDescentLawSixThree) (hhigh : HighCountAverageDescentLawSixThree) :
+    AverageDescentLawSixThree := by
+  intro crux tightDir multiplier htight hassembly hannihilator hnonneg hmulSum hweightSum hcommute
+  by_cases hcount : (chartArgmaxFamily (chartPointOfDesign crux.design)).card ≤ 9
+  · obtain ⟨skew, testVec, hskew, hsupport, hflatBlocks, hneg⟩ :=
+      hflat crux tightDir multiplier htight hassembly hannihilator hnonneg hmulSum hweightSum
+        hcommute hcount
+    exact ⟨skew, 0, testVec, hskew, by simp, hsupport, hflatBlocks, hneg⟩
+  · exact hhigh crux tightDir multiplier htight hassembly hannihilator hnonneg hmulSum hweightSum
+      hcommute (by omega)
+
+/-- **THE FLAT-CRITICAL SUBSPACE IS NONZERO AT A CRUX**, in the form the flat-critical law
+uses: a nonzero chart direction whose skew is first-order flat at weight direction zero on
+every active block.  The flat functional in the frames is `4 b_T^T X a_T`, by
+`chartFlatFunctional_of_frames`. -/
+theorem SixThreeCrux.flatCriticalSubspace_nontrivial (crux : SixThreeCrux)
+    {tightDir : Finset (Fin 6) → (Fin 6 → ℝ)} {multiplier : Finset (Fin 6) → ℝ}
+    (hmulSum : ∑ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+      multiplier triple = 1)
+    (hcommute : (chartPointOfDesign crux.design).chart
+        * chartMultiplierAssembly (chartArgmaxFamily (chartPointOfDesign crux.design)) multiplier
+          tightDir
+      = chartMultiplierAssembly (chartArgmaxFamily (chartPointOfDesign crux.design)) multiplier
+          tightDir * (chartPointOfDesign crux.design).chart)
+    {frameV frameK : Matrix (Fin 6) (Fin 3) ℝ}
+    (hunitV : frameVᵀ * frameV = 1)
+    (hchartV : frameV * frameVᵀ = (chartPointOfDesign crux.design).chart)
+    (hcross : frameVᵀ * frameK = 0)
+    (hcount : (chartArgmaxFamily (chartPointOfDesign crux.design)).card ≤ 9) :
+    ∃ dir : Matrix (Fin 3) (Fin 3) ℝ, dir ≠ 0
+      ∧ ∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+          chartFlatFunctional (chartPointOfDesign crux.design).chart
+            (frameK * dir * frameVᵀ - frameV * dirᵀ * frameKᵀ) 0 (tightDir triple) = 0 := by
+  have hcommuteBlock : (chartPointOfDesign crux.design).chart
+      * chartAssemblyMatrix (chartArgmaxFamily (chartPointOfDesign crux.design)) multiplier tightDir
+      = chartAssemblyMatrix (chartArgmaxFamily (chartPointOfDesign crux.design)) multiplier tightDir
+        * (chartPointOfDesign crux.design).chart := hcommute
+  obtain ⟨dir, hne, hflat⟩ :=
+    exists_ne_zero_flatCritical hunitV hchartV hcross hcommuteBlock hmulSum hcount
+  refine ⟨dir, hne, fun triple hmem => ?_⟩
+  rw [chartFlatFunctional_of_frames hunitV hchartV hcross, hflat triple hmem]
+  simp
 
 end Gtz

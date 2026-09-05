@@ -46715,3 +46715,14 @@ and the primitive tie package. -/
 #print axioms Gtz.weight_lt_one_of_pos_of_sum_one
 #print axioms Gtz.chordLawSixThree_of_vertexChordLaw
 #print axioms Gtz.gtzWeighted_six_three_of_vertexChordLaw_via_chord
+
+-- Fork LR, the flat-critical law: the chart gradient map, its image orthogonal to the
+-- multiplier, rank-nullity at active count at most nine, and the average law from the
+-- flat-critical law with the high-count law
+#print axioms Gtz.dotProduct_mulVec_eq_trace_mul_vecMulVec
+#print axioms Gtz.sum_multiplier_vecMulVec_frameParts_eq
+#print axioms Gtz.sum_multiplier_chartGradient_eq_zero
+#print axioms Gtz.multiplierFunctional_surjective
+#print axioms Gtz.exists_ne_zero_flatCritical
+#print axioms Gtz.averageDescentLawSixThree_of_flatCritical_of_highCount
+#print axioms Gtz.SixThreeCrux.flatCriticalSubspace_nontrivial
