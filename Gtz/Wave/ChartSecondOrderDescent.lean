@@ -248,10 +248,13 @@ At active count six the ONLY open statement in the whole chain is
 `SpectralGapDescentLawSixThree`, the JOINT form.  It asks for a critical direction with a
 concavity above `lambda_max(Kb) - lambda_min(R)`, in the frames of the chart factorization.
 `ConcavityTopEigenvalueHalf` is a sufficient condition for it and no more, through
-`spectralGapDescentLaw_of_concavityHalf` and the proved assembly bound.  The joint form
-leans on the floor `lambda_min(R) >= 0`, and `nonneg_frameBlock_assembly` supplies it.  Every
-other step from a crux to `GtzWeighted 6 3` is a theorem of this module or a citation of the
-kernel.
+`spectralGapDescentLaw_of_concavityHalf` and the proved assembly bound.  The open statements
+of the chain are the weakened Props, and a proof of any of them can assume the full
+annihilator package: the tight directions, the assembly diagonal, the weight annihilator,
+the nonnegativity, the two unit sums, and the commutation of the assembly with the chart.
+The joint form leans on the floor `lambda_min(R) >= 0`, and `nonneg_frameBlock_assembly`
+supplies it.  Every other step from a crux to `GtzWeighted 6 3` is a theorem of this module
+or a citation of the kernel.
 
 ## Two measured facts about the crude law
 
@@ -2531,7 +2534,18 @@ theorem SixThreeCrux.false_of_neg_average_of_card_eq_six (crux : SixThreeCrux)
       (∀ atomIndex : Fin 6,
         ∑ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
           multiplier triple * tightDir triple atomIndex ^ 2 = (6 : ℝ)⁻¹) →
+      (∀ direction : Fin 6 → ℝ, (∑ atomIndex : Fin 6, direction atomIndex = 0) →
+        (∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+          ∑ atomIndex : Fin 6, direction atomIndex * tightDir triple atomIndex ^ 2 = 0) →
+        direction = 0) →
       (∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design), 0 ≤ multiplier triple) →
+      (∑ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design), multiplier triple = 1) →
+      (∑ atomIndex : Fin 6, (chartPointOfDesign crux.design).weight atomIndex = 1) →
+      ((chartPointOfDesign crux.design).chart
+          * chartMultiplierAssembly (chartArgmaxFamily (chartPointOfDesign crux.design)) multiplier
+            tightDir
+        = chartMultiplierAssembly (chartArgmaxFamily (chartPointOfDesign crux.design)) multiplier
+            tightDir * (chartPointOfDesign crux.design).chart) →
       ∃ (skew : Matrix (Fin 6) (Fin 6) ℝ) (weightDir : Fin 6 → ℝ)
         (testVec : Finset (Fin 6) → (Fin 6 → ℝ)),
         skewᵀ = -skew
@@ -2546,18 +2560,10 @@ theorem SixThreeCrux.false_of_neg_average_of_card_eq_six (crux : SixThreeCrux)
                 skew weightDir (tightDir triple) (testVec triple) < 0) :
     False := by
   classical
-  obtain ⟨tightDir, multiplier, htight, hassembly, hannihilator, hnonneg, -, -, -⟩ :=
-    crux.exists_tightSelection_assembly_annihilator
+  obtain ⟨tightDir, multiplier, htight, hassembly, hannihilator, hnonneg, hmulSum, hweightSum,
+    hcommute⟩ := crux.exists_tightSelection_assembly_annihilator
   obtain ⟨skew, weightDir, testVec, hskew, hdirSum, hsupport, hflat, hneg⟩ :=
-    hdescent tightDir multiplier htight hassembly hnonneg
-  have hunitSum : ∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
-      ∑ atomIndex : Fin 6, tightDir triple atomIndex ^ 2 = 1 := by
-    intro triple hmem
-    have hunit := (htight triple hmem).isUnit
-    rw [dotProduct] at hunit
-    rw [← hunit]
-    exact Finset.sum_congr rfl fun atomIndex _ => pow_two (tightDir triple atomIndex)
-  have hmulSum := sum_multiplier_eq_one_of_assembly hassembly hunitSum
+    hdescent tightDir multiplier htight hassembly hannihilator hnonneg hmulSum hweightSum hcommute
   exact (nonempty_secondOrderDescentCertificate_of_neg_average crux hskew hdirSum htight
     hsupport hflat hmulSum
     (fun target hperp => exists_correction_of_card_eq_six hcard hassembly hannihilator
@@ -2566,7 +2572,15 @@ theorem SixThreeCrux.false_of_neg_average_of_card_eq_six (crux : SixThreeCrux)
 
 /-- **THE AVERAGE LAW AT SIX ACTIVE BLOCKS.**  At every crux and every tight selection with
 a constant assembly diagonal there is a critical direction whose weighted average of the
-straight second coefficients is strictly negative. -/
+straight second coefficients is strictly negative.
+
+This commit made the Prop strictly WEAKER.  The hypotheses after the assembly diagonal are
+exactly what a crux supplies through `SixThreeCrux.exists_tightSelection_assembly_annihilator`,
+in the same order: the weight annihilator, the nonnegativity, the multiplier sum one, the
+weight sum one, and the commutation of the assembly with the chart.  The commutation IS the
+chart stationarity.  Without it the Gram annihilation, the assembly bound, and the chart-block
+trace are unavailable to a prover.  The numeric certification used the stationary multiplier
+only, so the measured margins describe this weakened Prop and not the old one. -/
 def AverageDescentLawSixThree : Prop :=
   ∀ crux : SixThreeCrux,
     ∀ (tightDir : Finset (Fin 6) → (Fin 6 → ℝ)) (multiplier : Finset (Fin 6) → ℝ),
@@ -2577,7 +2591,18 @@ def AverageDescentLawSixThree : Prop :=
       (∀ atomIndex : Fin 6,
         ∑ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
           multiplier triple * tightDir triple atomIndex ^ 2 = (6 : ℝ)⁻¹) →
+      (∀ direction : Fin 6 → ℝ, (∑ atomIndex : Fin 6, direction atomIndex = 0) →
+        (∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+          ∑ atomIndex : Fin 6, direction atomIndex * tightDir triple atomIndex ^ 2 = 0) →
+        direction = 0) →
       (∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design), 0 ≤ multiplier triple) →
+      (∑ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design), multiplier triple = 1) →
+      (∑ atomIndex : Fin 6, (chartPointOfDesign crux.design).weight atomIndex = 1) →
+      ((chartPointOfDesign crux.design).chart
+          * chartMultiplierAssembly (chartArgmaxFamily (chartPointOfDesign crux.design)) multiplier
+            tightDir
+        = chartMultiplierAssembly (chartArgmaxFamily (chartPointOfDesign crux.design)) multiplier
+            tightDir * (chartPointOfDesign crux.design).chart) →
       ∃ (skew : Matrix (Fin 6) (Fin 6) ℝ) (weightDir : Fin 6 → ℝ)
         (testVec : Finset (Fin 6) → (Fin 6 → ℝ)),
         skewᵀ = -skew
@@ -3007,18 +3032,10 @@ def AssemblyUniqueLawSixThree : Prop :=
 theorem SixThreeCrux.false_of_averageDescentLaw_of_assemblyUnique (crux : SixThreeCrux)
     (huniq : AssemblyUniqueLawSixThree) (hlaw : AverageDescentLawSixThree) : False := by
   classical
-  obtain ⟨tightDir, multiplier, htight, hassembly, -, hnonneg, -, -, -⟩ :=
-    crux.exists_tightSelection_assembly_annihilator
+  obtain ⟨tightDir, multiplier, htight, hassembly, hannihilator, hnonneg, hmulSum, hweightSum,
+    hcommute⟩ := crux.exists_tightSelection_assembly_annihilator
   obtain ⟨skew, weightDir, testVec, hskew, hdirSum, hsupport, hflat, hneg⟩ :=
-    hlaw crux tightDir multiplier htight hassembly hnonneg
-  have hunitSum : ∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
-      ∑ atomIndex : Fin 6, tightDir triple atomIndex ^ 2 = 1 := by
-    intro triple hmem
-    have hunit := (htight triple hmem).isUnit
-    rw [dotProduct] at hunit
-    rw [← hunit]
-    exact Finset.sum_congr rfl fun atomIndex _ => pow_two (tightDir triple atomIndex)
-  have hmulSum := sum_multiplier_eq_one_of_assembly hassembly hunitSum
+    hlaw crux tightDir multiplier htight hassembly hannihilator hnonneg hmulSum hweightSum hcommute
   exact (nonempty_secondOrderDescentCertificate_of_neg_average crux hskew hdirSum htight
     hsupport hflat hmulSum
     (fun target hperp => exists_correction_of_assemblyUniqueUpToScale
@@ -3141,8 +3158,20 @@ theorem SixThreeCrux.exists_rangeWitness_of_assemblyUniqueUpToScale (crux : SixT
     (hassembly : ∀ atomIndex : Fin 6,
       ∑ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
         multiplier triple * tightDir triple atomIndex ^ 2 = (6 : ℝ)⁻¹)
+    (hannihilator : ∀ direction : Fin 6 → ℝ, (∑ atomIndex : Fin 6, direction atomIndex = 0) →
+      (∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+        ∑ atomIndex : Fin 6, direction atomIndex * tightDir triple atomIndex ^ 2 = 0) →
+      direction = 0)
     (hnonneg : ∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
       0 ≤ multiplier triple)
+    (hmulSum : ∑ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+      multiplier triple = 1)
+    (hweightSum : ∑ atomIndex : Fin 6, (chartPointOfDesign crux.design).weight atomIndex = 1)
+    (hcommute : (chartPointOfDesign crux.design).chart
+        * chartMultiplierAssembly (chartArgmaxFamily (chartPointOfDesign crux.design)) multiplier
+          tightDir
+      = chartMultiplierAssembly (chartArgmaxFamily (chartPointOfDesign crux.design)) multiplier
+          tightDir * (chartPointOfDesign crux.design).chart)
     (hunique : AssemblyUniqueUpToScale (chartPointOfDesign crux.design).chart
       (chartArgmaxFamily (chartPointOfDesign crux.design)) tightDir multiplier) :
     ∃ (skew correction : Matrix (Fin 6) (Fin 6) ℝ) (weightDir weightCorr : Fin 6 → ℝ)
@@ -3168,15 +3197,7 @@ theorem SixThreeCrux.exists_rangeWitness_of_assemblyUniqueUpToScale (crux : SixT
                 (tightDir triple) (testVec triple)) := by
   classical
   obtain ⟨skew, weightDir, testVec, hskew, hdirSum, hsupport, hflat, hneg⟩ :=
-    hlaw crux tightDir multiplier htight hassembly hnonneg
-  have hunitSum : ∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
-      ∑ atomIndex : Fin 6, tightDir triple atomIndex ^ 2 = 1 := by
-    intro triple hmem
-    have hunit := (htight triple hmem).isUnit
-    rw [dotProduct] at hunit
-    rw [← hunit]
-    exact Finset.sum_congr rfl fun atomIndex _ => pow_two (tightDir triple atomIndex)
-  have hmulSum := sum_multiplier_eq_one_of_assembly hassembly hunitSum
+    hlaw crux tightDir multiplier htight hassembly hannihilator hnonneg hmulSum hweightSum hcommute
   have hperp : ∑ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
       multiplier triple
         * ((∑ other ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
@@ -3214,9 +3235,10 @@ theorem rangeDescentLawSixThree_of_assemblyUnique_of_averageDescentLaw
     (huniq : AssemblyUniqueLawSixThree) (hlaw : AverageDescentLawSixThree) :
     RangeDescentLawSixThree := by
   intro crux
-  obtain ⟨tightDir, multiplier, htight, hassembly, -, hnonneg, -, -, -⟩ :=
-    crux.exists_tightSelection_assembly_annihilator
-  exact crux.exists_rangeWitness_of_assemblyUniqueUpToScale hlaw htight hassembly hnonneg
+  obtain ⟨tightDir, multiplier, htight, hassembly, hannihilator, hnonneg, hmulSum, hweightSum,
+    hcommute⟩ := crux.exists_tightSelection_assembly_annihilator
+  exact crux.exists_rangeWitness_of_assemblyUniqueUpToScale hlaw htight hassembly hannihilator
+    hnonneg hmulSum hweightSum hcommute
     (huniq crux tightDir multiplier htight hassembly)
 
 /-- **EVERY RUNG OF THE INDEX LADDER FALLS UNDER THE RANGE LAW.** -/
@@ -3374,7 +3396,15 @@ theorem sum_multiplier_mul_straightSecondCoefficient_eq (point : ChartPoint 6 3)
 
 /-- **THE GAP VALUE LAW.**  At every crux and every tight selection with a constant
 assembly diagonal there is a critical direction, and a gap value that caps the averaged
-curvature and stays below the averaged concavity. -/
+curvature and stays below the averaged concavity.
+
+This commit made the Prop strictly WEAKER.  The hypotheses after the assembly diagonal are
+exactly what a crux supplies through `SixThreeCrux.exists_tightSelection_assembly_annihilator`,
+in the same order: the weight annihilator, the nonnegativity, the multiplier sum one, the
+weight sum one, and the commutation of the assembly with the chart.  The commutation IS the
+chart stationarity.  Without it the Gram annihilation, the assembly bound, and the chart-block
+trace are unavailable to a prover.  The numeric certification used the stationary multiplier
+only, so the measured margins describe this weakened Prop and not the old one. -/
 def GapValueDescentLawSixThree : Prop :=
   ∀ (crux : SixThreeCrux) (tightDir : Finset (Fin 6) → (Fin 6 → ℝ))
     (multiplier : Finset (Fin 6) → ℝ),
@@ -3385,7 +3415,18 @@ def GapValueDescentLawSixThree : Prop :=
     (∀ atomIndex : Fin 6,
       ∑ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
         multiplier triple * tightDir triple atomIndex ^ 2 = (6 : ℝ)⁻¹) →
+    (∀ direction : Fin 6 → ℝ, (∑ atomIndex : Fin 6, direction atomIndex = 0) →
+      (∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+        ∑ atomIndex : Fin 6, direction atomIndex * tightDir triple atomIndex ^ 2 = 0) →
+      direction = 0) →
     (∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design), 0 ≤ multiplier triple) →
+    (∑ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design), multiplier triple = 1) →
+    (∑ atomIndex : Fin 6, (chartPointOfDesign crux.design).weight atomIndex = 1) →
+    ((chartPointOfDesign crux.design).chart
+        * chartMultiplierAssembly (chartArgmaxFamily (chartPointOfDesign crux.design)) multiplier
+          tightDir
+      = chartMultiplierAssembly (chartArgmaxFamily (chartPointOfDesign crux.design)) multiplier
+          tightDir * (chartPointOfDesign crux.design).chart) →
     ∃ (skew : Matrix (Fin 6) (Fin 6) ℝ) (weightDir : Fin 6 → ℝ)
       (testVec : Finset (Fin 6) → (Fin 6 → ℝ)) (gapValue : ℝ),
       skewᵀ = -skew
@@ -3406,9 +3447,9 @@ def GapValueDescentLawSixThree : Prop :=
 parts, so the average is strictly negative. -/
 theorem averageDescentLawSixThree_of_gapValueDescentLaw
     (hlaw : GapValueDescentLawSixThree) : AverageDescentLawSixThree := by
-  intro crux tightDir multiplier htight hassembly hnonneg
+  intro crux tightDir multiplier htight hassembly hannihilator hnonneg hmulSum hweightSum hcommute
   obtain ⟨skew, weightDir, testVec, gapValue, hskew, hdirSum, hsupport, hflat, hcap, hgap⟩ :=
-    hlaw crux tightDir multiplier htight hassembly hnonneg
+    hlaw crux tightDir multiplier htight hassembly hannihilator hnonneg hmulSum hweightSum hcommute
   refine ⟨skew, weightDir, testVec, hskew, hdirSum, hsupport, hflat, ?_⟩
   rw [sum_multiplier_mul_straightSecondCoefficient_eq]
   linarith
@@ -3589,7 +3630,15 @@ theorem averageCurvature_eq_trace_form (point : ChartPoint 6 3)
 diagonal, and every pair of chart frames, there is a chart direction `X`, a weight
 direction, test vectors, and two spectral bounds on the blocks of the assembly, with the
 gap times the squared length of `X` strictly below the averaged concavity.  No cap on the
-curvature is assumed: the two Rayleigh bounds give it. -/
+curvature is assumed: the two Rayleigh bounds give it.
+
+This commit made the Prop strictly WEAKER.  The hypotheses after the assembly diagonal are
+exactly what a crux supplies through `SixThreeCrux.exists_tightSelection_assembly_annihilator`,
+in the same order: the weight annihilator, the nonnegativity, the multiplier sum one, the
+weight sum one, and the commutation of the assembly with the chart.  The commutation IS the
+chart stationarity.  Without it the Gram annihilation, the assembly bound, and the chart-block
+trace are unavailable to a prover.  The numeric certification used the stationary multiplier
+only, so the measured margins describe this weakened Prop and not the old one. -/
 def SpectralGapDescentLawSixThree : Prop :=
   ∀ (crux : SixThreeCrux) (tightDir : Finset (Fin 6) → (Fin 6 → ℝ))
     (multiplier : Finset (Fin 6) → ℝ),
@@ -3600,7 +3649,18 @@ def SpectralGapDescentLawSixThree : Prop :=
     (∀ atomIndex : Fin 6,
       ∑ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
         multiplier triple * tightDir triple atomIndex ^ 2 = (6 : ℝ)⁻¹) →
+    (∀ direction : Fin 6 → ℝ, (∑ atomIndex : Fin 6, direction atomIndex = 0) →
+      (∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+        ∑ atomIndex : Fin 6, direction atomIndex * tightDir triple atomIndex ^ 2 = 0) →
+      direction = 0) →
     (∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design), 0 ≤ multiplier triple) →
+    (∑ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design), multiplier triple = 1) →
+    (∑ atomIndex : Fin 6, (chartPointOfDesign crux.design).weight atomIndex = 1) →
+    ((chartPointOfDesign crux.design).chart
+        * chartMultiplierAssembly (chartArgmaxFamily (chartPointOfDesign crux.design)) multiplier
+          tightDir
+      = chartMultiplierAssembly (chartArgmaxFamily (chartPointOfDesign crux.design)) multiplier
+          tightDir * (chartPointOfDesign crux.design).chart) →
     ∀ frameV frameK : Matrix (Fin 6) (Fin 3) ℝ,
       frameVᵀ * frameV = 1 → frameV * frameVᵀ = (chartPointOfDesign crux.design).chart →
       frameKᵀ * frameK = 1 → frameVᵀ * frameK = 0 →
@@ -3632,12 +3692,12 @@ def SpectralGapDescentLawSixThree : Prop :=
 spectral bounds on the blocks of the assembly into the cap on the averaged curvature. -/
 theorem gapValueDescentLawSixThree_of_spectralGapDescentLaw
     (hlaw : SpectralGapDescentLawSixThree) : GapValueDescentLawSixThree := by
-  intro crux tightDir multiplier htight hassembly hnonneg
+  intro crux tightDir multiplier htight hassembly hannihilator hnonneg hmulSum hweightSum hcommute
   obtain ⟨frameV, frameK, hunitV, hchartV, hunitK, -, hcross⟩ :=
     exists_chartFrames (chartPointOfDesign crux.design)
   obtain ⟨X, weightDir, testVec, blockCap, blockFloor, hdirSum, hsupport, hflat, hcap, hfloor,
-    hgap⟩ := hlaw crux tightDir multiplier htight hassembly hnonneg frameV frameK hunitV hchartV
-      hunitK hcross
+    hgap⟩ := hlaw crux tightDir multiplier htight hassembly hannihilator hnonneg hmulSum
+      hweightSum hcommute frameV frameK hunitV hchartV hunitK hcross
   refine ⟨frameK * X * frameVᵀ - frameV * Xᵀ * frameKᵀ, weightDir, testVec,
     4 * ((blockCap - blockFloor)
       * ∑ rowIndex : Fin 3, ∑ colIndex : Fin 3, X rowIndex colIndex ^ 2),
@@ -4038,7 +4098,15 @@ theorem frameBlock_assembly_le_half {family : Finset (Finset (Fin 6))}
 
 /-- **THE CONCAVITY HALF.**  At every crux some critical direction of length at most one in
 the exponential normalization has concavity above one half.  This is a SUFFICIENT condition
-for the joint form, and it is stronger than the joint form needs. -/
+for the joint form, and it is stronger than the joint form needs.
+
+This commit made the Prop strictly WEAKER.  The hypotheses after the assembly diagonal are
+exactly what a crux supplies through `SixThreeCrux.exists_tightSelection_assembly_annihilator`,
+in the same order: the weight annihilator, the nonnegativity, the multiplier sum one, the
+weight sum one, and the commutation of the assembly with the chart.  The commutation IS the
+chart stationarity.  Without it the Gram annihilation, the assembly bound, and the chart-block
+trace are unavailable to a prover.  The numeric certification used the stationary multiplier
+only, so the measured margins describe this weakened Prop and not the old one. -/
 def ConcavityTopEigenvalueHalf : Prop :=
   ∀ (crux : SixThreeCrux) (tightDir : Finset (Fin 6) → (Fin 6 → ℝ))
     (multiplier : Finset (Fin 6) → ℝ),
@@ -4049,7 +4117,18 @@ def ConcavityTopEigenvalueHalf : Prop :=
     (∀ atomIndex : Fin 6,
       ∑ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
         multiplier triple * tightDir triple atomIndex ^ 2 = (6 : ℝ)⁻¹) →
+    (∀ direction : Fin 6 → ℝ, (∑ atomIndex : Fin 6, direction atomIndex = 0) →
+      (∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+        ∑ atomIndex : Fin 6, direction atomIndex * tightDir triple atomIndex ^ 2 = 0) →
+      direction = 0) →
     (∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design), 0 ≤ multiplier triple) →
+    (∑ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design), multiplier triple = 1) →
+    (∑ atomIndex : Fin 6, (chartPointOfDesign crux.design).weight atomIndex = 1) →
+    ((chartPointOfDesign crux.design).chart
+        * chartMultiplierAssembly (chartArgmaxFamily (chartPointOfDesign crux.design)) multiplier
+          tightDir
+      = chartMultiplierAssembly (chartArgmaxFamily (chartPointOfDesign crux.design)) multiplier
+          tightDir * (chartPointOfDesign crux.design).chart) →
     ∀ frameV frameK : Matrix (Fin 6) (Fin 3) ℝ,
       frameVᵀ * frameV = 1 → frameV * frameVᵀ = (chartPointOfDesign crux.design).chart →
       frameKᵀ * frameK = 1 → frameVᵀ * frameK = 0 →
@@ -4074,11 +4153,11 @@ honest window.  The open statement of the chain is the joint form
 `SpectralGapDescentLawSixThree`, not this one. -/
 theorem spectralGapDescentLaw_of_concavityHalf (hconcavityHalf : ConcavityTopEigenvalueHalf) :
     SpectralGapDescentLawSixThree := by
-  intro crux tightDir multiplier htight hassembly hnonneg frameV frameK hunitV hchartV hunitK
-    hcross
+  intro crux tightDir multiplier htight hassembly hannihilator hnonneg hmulSum hweightSum hcommute
+    frameV frameK hunitV hchartV hunitK hcross
   obtain ⟨X, weightDir, testVec, hdirSum, hsupport, hflat, hlength, hconcavity⟩ :=
-    hconcavityHalf crux tightDir multiplier htight hassembly hnonneg frameV frameK hunitV
-      hchartV hunitK hcross
+    hconcavityHalf crux tightDir multiplier htight hassembly hannihilator hnonneg hmulSum
+      hweightSum hcommute frameV frameK hunitV hchartV hunitK hcross
   have hcard : ∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
       triple.card ≤ 3 := fun triple hmem =>
     le_of_eq ((mem_chartArgmaxFamily_iff (chartPointOfDesign crux.design) triple).mp hmem).1
@@ -5401,15 +5480,16 @@ theorem rangeDescentLawSixThree_of_noChartBalancedRelation_of_averageDescentLaw
     (hrel : NoChartBalancedRelationLawSixThree) (hlaw : AverageDescentLawSixThree) :
     RangeDescentLawSixThree := by
   intro crux
-  obtain ⟨tightDir, multiplier, htight, hassembly, -, hnonneg, -, -, hcommute⟩ :=
-    crux.exists_tightSelection_assembly_annihilator
+  obtain ⟨tightDir, multiplier, htight, hassembly, hannihilator, hnonneg, hmulSum, hweightSum,
+    hcommute⟩ := crux.exists_tightSelection_assembly_annihilator
   have hcommuteBlock : (chartPointOfDesign crux.design).chart
       * chartAssemblyMatrix (chartArgmaxFamily (chartPointOfDesign crux.design)) multiplier tightDir
       = chartAssemblyMatrix (chartArgmaxFamily (chartPointOfDesign crux.design)) multiplier tightDir
         * (chartPointOfDesign crux.design).chart := hcommute
   have hunit : ∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
       tightDir triple ⬝ᵥ tightDir triple = 1 := fun triple hmem => (htight triple hmem).isUnit
-  exact crux.exists_rangeWitness_of_assemblyUniqueUpToScale hlaw htight hassembly hnonneg
+  exact crux.exists_rangeWitness_of_assemblyUniqueUpToScale hlaw htight hassembly hannihilator
+    hnonneg hmulSum hweightSum hcommute
     ((assemblyUniqueUpToScale_iff_noChartBalancedRelation hunit hassembly hcommuteBlock).mpr
       (hrel crux tightDir htight))
 
@@ -5600,7 +5680,15 @@ noncomputable def averageStraightCoefficient (point : ChartPoint 6 3)
 /-- **THE TRACE CERTIFICATE, IN THE FAMILY FORM.**  At every crux some finite family of
 critical directions has a negative total second-order average.  An orthonormal basis of the
 critical subspace is such a family, and its total IS the restricted trace, so a negative trace
-gives this Prop at once.  The family form is the weaker hypothesis. -/
+gives this Prop at once.  The family form is the weaker hypothesis.
+
+This commit made the Prop strictly WEAKER.  The hypotheses after the assembly diagonal are
+exactly what a crux supplies through `SixThreeCrux.exists_tightSelection_assembly_annihilator`,
+in the same order: the weight annihilator, the nonnegativity, the multiplier sum one, the
+weight sum one, and the commutation of the assembly with the chart.  The commutation IS the
+chart stationarity.  Without it the Gram annihilation, the assembly bound, and the chart-block
+trace are unavailable to a prover.  The numeric certification used the stationary multiplier
+only, so the measured margins describe this weakened Prop and not the old one. -/
 def TraceDescentLawSixThree : Prop :=
   ∀ (crux : SixThreeCrux) (tightDir : Finset (Fin 6) → (Fin 6 → ℝ))
     (multiplier : Finset (Fin 6) → ℝ),
@@ -5611,7 +5699,18 @@ def TraceDescentLawSixThree : Prop :=
     (∀ atomIndex : Fin 6,
       ∑ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
         multiplier triple * tightDir triple atomIndex ^ 2 = (6 : ℝ)⁻¹) →
+    (∀ direction : Fin 6 → ℝ, (∑ atomIndex : Fin 6, direction atomIndex = 0) →
+      (∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+        ∑ atomIndex : Fin 6, direction atomIndex * tightDir triple atomIndex ^ 2 = 0) →
+      direction = 0) →
     (∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design), 0 ≤ multiplier triple) →
+    (∑ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design), multiplier triple = 1) →
+    (∑ atomIndex : Fin 6, (chartPointOfDesign crux.design).weight atomIndex = 1) →
+    ((chartPointOfDesign crux.design).chart
+        * chartMultiplierAssembly (chartArgmaxFamily (chartPointOfDesign crux.design)) multiplier
+          tightDir
+      = chartMultiplierAssembly (chartArgmaxFamily (chartPointOfDesign crux.design)) multiplier
+          tightDir * (chartPointOfDesign crux.design).chart) →
     ∃ (count : ℕ) (skew : Fin count → Matrix (Fin 6) (Fin 6) ℝ)
       (weightDir : Fin count → (Fin 6 → ℝ))
       (testVec : Fin count → Finset (Fin 6) → (Fin 6 → ℝ)),
@@ -5634,9 +5733,9 @@ member with a negative value, and that member is the critical direction the aver
 for.  No basis, no projector, and no endomorphism trace enter. -/
 theorem averageDescentLawSixThree_of_traceDescentLaw (hlaw : TraceDescentLawSixThree) :
     AverageDescentLawSixThree := by
-  intro crux tightDir multiplier htight hassembly hnonneg
+  intro crux tightDir multiplier htight hassembly hannihilator hnonneg hmulSum hweightSum hcommute
   obtain ⟨count, skew, weightDir, testVec, hskew, hdirSum, hsupport, hflat, htotal⟩ :=
-    hlaw crux tightDir multiplier htight hassembly hnonneg
+    hlaw crux tightDir multiplier htight hassembly hannihilator hnonneg hmulSum hweightSum hcommute
   have hsumZero : ∑ _dirIndex : Fin count, (0 : ℝ) = 0 := by simp
   rw [← hsumZero] at htotal
   obtain ⟨dirIndex, -, hneg⟩ := Finset.exists_lt_of_sum_lt htotal
