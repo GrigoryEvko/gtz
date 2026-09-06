@@ -1983,6 +1983,7 @@ import Gtz.Wave.ChartSecondOrderDescent
 import Gtz.Wave.ChordLawSixThree
 import Gtz.Wave.SingleBlockFlatTrace
 import Gtz.Wave.SingleBlockPointwiseEB
+import Gtz.Wave.CrossBlockBound
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -46823,6 +46824,18 @@ and the primitive tie package. -/
 #print axioms Gtz.isUnit_det_frameV_of_floor
 #print axioms Gtz.blockSecondForm_vecMulVec_right_nonpos_of_floor
 #print axioms Gtz.blockSecondForm_vecMulVec_right_neg_of_floor
+
+-- Fork LR lane B, the cross block of the block form: the split of the form into its `E_A`
+-- value, its `E_B` value and the cross term, the cross block on `E_A x E_B`, the kernel `E_C`,
+-- the three-component form on the flat plane, and the bound of the flat form by its cross term
+#print axioms Gtz.blockSecondForm_eq_split
+#print axioms Gtz.transpose_mulVec_dotProduct_of_flat
+#print axioms Gtz.mulVec_dotProduct_of_flat
+#print axioms Gtz.blockSecondBilinear_vecMulVec_cross
+#print axioms Gtz.blockSecondBilinear_eq_zero_of_kernel
+#print axioms Gtz.blockSecondForm_eq_components
+#print axioms Gtz.blockSecondForm_le_cross_of_flat
+#print axioms Gtz.blockSecondForm_le_two_mul_cross_of_flat
 
 -- Fork LR, the flat-critical trace law in the family form and its implication to the
 -- flat-critical descent law, with the average law through the high-count law
