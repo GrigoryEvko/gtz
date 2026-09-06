@@ -1988,6 +1988,7 @@ import Gtz.Wave.CrossBlockBound
 import Gtz.Wave.EBRowSumTraceLaw
 import Gtz.Wave.CrossSumRowLaw
 import Gtz.Wave.CrossFormNineTrace
+import Gtz.Wave.GradientSpanCrossLaw
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -46941,6 +46942,45 @@ and the primitive tie package. -/
 #print axioms Gtz.sum_blockCrossForm_single_tight_eq
 #print axioms Gtz.sum_crossPart_single_eq
 #print axioms Gtz.sum_crossPart_single_nonneg
+
+-- Lane I, the gradient-span inequality: the cross bilinear form as a bilinear map, the trace
+-- over an orthonormal nine-family equals the trace over the units, the nine-sum at a tight
+-- block is `- Q`, the frames are complete, flatness off the spanning set, and the rung from
+-- `GradientSpanCrossLawSixThree` to the cross-sum law, the trace law and the descent law
+#print axioms Gtz.ebRowCrossTerm_eq_crossBilin
+#print axioms Gtz.crossBilin_add_left
+#print axioms Gtz.crossBilin_smul_left
+#print axioms Gtz.crossBilin_add_right
+#print axioms Gtz.crossBilin_smul_right
+#print axioms Gtz.crossBilinMap_apply
+#print axioms Gtz.crossBilin_sum_left
+#print axioms Gtz.crossBilin_sum_right
+#print axioms Gtz.matrix_eq_sum_entry_smul_single
+#print axioms Gtz.crossBilin_eq_sum_single
+#print axioms Gtz.sum_mul_eq_ite_of_orthonormal
+#print axioms Gtz.sum_crossBilin_orthonormal_eq
+#print axioms Gtz.crossBilin_single
+#print axioms Gtz.sum_crossBilin_single_eq
+#print axioms Gtz.frame_mul_transpose_add_eq_one
+#print axioms Gtz.frameK_mulVec_complementPart
+#print axioms Gtz.dotProduct_congr_of_support
+#print axioms Gtz.IsEBRowPseudoInverse.mulVec_congr_on_triple
+#print axioms Gtz.ownGradientQuantity_nonneg
+#print axioms Gtz.chart_mulVec_tight_apply
+#print axioms Gtz.sum_crossBilin_single_tight_eq
+#print axioms Gtz.sum_ebRowCrossTerm_single_eq
+#print axioms Gtz.sum_ebRowCrossTerm_orthonormal_eq
+#print axioms Gtz.frobeniusPairing_sum_right
+#print axioms Gtz.frobeniusPairing_smul_right
+#print axioms Gtz.chartFlatFunctional_frames_eq_frobenius
+#print axioms Gtz.chartFlatFunctional_eq_zero_of_orthogonal_span
+#print axioms Gtz.chartFlatFunctional_frames_zero
+#print axioms Gtz.ebRowCrossTerm_frames_zero
+#print axioms Gtz.crossSumNegSixThree_of_gradientSpan
+#print axioms Gtz.ebRowSumLawSixThree_of_gradientSpan
+#print axioms Gtz.flatCriticalTraceLawSixThree_of_gradientSpan
+#print axioms Gtz.flatCriticalDescentLawSixThree_of_gradientSpan
+#print axioms Gtz.averageDescentLawSixThree_of_gradientSpan_of_highCount
 
 -- Fork LR, the flat-critical trace law in the family form and its implication to the
 -- flat-critical descent law, with the average law through the high-count law

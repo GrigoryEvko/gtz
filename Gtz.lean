@@ -8304,6 +8304,7 @@ import Gtz.Wave.CrossBlockBound
 import Gtz.Wave.EBRowSumTraceLaw
 import Gtz.Wave.CrossSumRowLaw
 import Gtz.Wave.CrossFormNineTrace
+import Gtz.Wave.GradientSpanCrossLaw
 -- The flat-weight exclusion with no support hypothesis: a chain of perturbed cruxes, a
 -- repeat by pigeonhole, and the two-step kernel lemma. No crux has a nonzero flat weight
 -- direction, the active count is at least six, and the count-five rung closes.
