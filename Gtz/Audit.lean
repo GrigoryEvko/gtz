@@ -1986,6 +1986,7 @@ import Gtz.Wave.SingleBlockPointwiseEB
 import Gtz.Wave.SelfDualStratumDescent
 import Gtz.Wave.CrossBlockBound
 import Gtz.Wave.EBRowSumTraceLaw
+import Gtz.Wave.CrossSumRowLaw
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -46896,6 +46897,40 @@ and the primitive tie package. -/
 #print axioms Gtz.ebRowAverage_optimal_le
 #print axioms Gtz.ebRowRangeTerm_of_frames
 #print axioms Gtz.ebRowCrossTerm_of_frames
+
+-- Fork LR, the cross-sum law: the restriction of the ambient block data to a triple through the
+-- order embedding, the ambient Löwner bound `|r|^2 <= r^T N r` at a flat direction under the
+-- strict floor, the per-block and average bounds by the cross term, the Prop
+-- `CrossSumNegSixThree`, and its chain to the row-sum, trace and descent laws
+#print axioms Gtz.tripleEmbed_mem
+#print axioms Gtz.tripleEmbed_injective
+#print axioms Gtz.map_tripleEmbed_univ
+#print axioms Gtz.sum_eq_sum_tripleEmbed
+#print axioms Gtz.dotProduct_eq_restrict_of_support
+#print axioms Gtz.restrictVec_mulVec_of_support
+#print axioms Gtz.restrictVec_mulVec_of_colSupport
+#print axioms Gtz.restrictVec_frame_mulVec
+#print axioms Gtz.transpose_frame_mulVec_of_support
+#print axioms Gtz.restrictMat_mul_of_colSupport
+#print axioms Gtz.restrictMat_transpose
+#print axioms Gtz.restrictMat_frame_mul_transpose
+#print axioms Gtz.restrictMat_posSemidef
+#print axioms Gtz.restrictMat_shiftedGap
+#print axioms Gtz.restrictMat_chart_mulVec_of_tight
+#print axioms Gtz.restrictVec_tight_dotProduct_self
+#print axioms Gtz.IsEBRowPseudoInverse.mulVec_eq_zero_of_zero_on
+#print axioms Gtz.shiftedGap_mulVec_tight_apply
+#print axioms Gtz.IsEBRowPseudoInverse.mulVec_shiftedGap_mulVec_tight
+#print axioms Gtz.IsEBRowPseudoInverse.mul_shiftedGap_apply
+#print axioms Gtz.restrictMat_inv_mul_shiftedGap
+#print axioms Gtz.ebRowRangeTerm_nonpos_of_flat
+#print axioms Gtz.ebRowBlockRow_optimal_le_crossTerm
+#print axioms Gtz.straightSecondCoefficient_optimal_le_crossTerm
+#print axioms Gtz.ebRowAverage_optimal_le_crossSum
+#print axioms Gtz.ebRowSumLawSixThree_of_crossSum
+#print axioms Gtz.flatCriticalTraceLawSixThree_of_crossSum
+#print axioms Gtz.flatCriticalDescentLawSixThree_of_crossSum
+#print axioms Gtz.averageDescentLawSixThree_of_crossSum_of_highCount
 
 -- Fork LR, the flat-critical trace law in the family form and its implication to the
 -- flat-critical descent law, with the average law through the high-count law
