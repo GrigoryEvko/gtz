@@ -1983,6 +1983,7 @@ import Gtz.Wave.ChartSecondOrderDescent
 import Gtz.Wave.ChordLawSixThree
 import Gtz.Wave.SingleBlockFlatTrace
 import Gtz.Wave.SingleBlockPointwiseEB
+import Gtz.Wave.SelfDualStratumDescent
 import Gtz.Wave.CrossBlockBound
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
@@ -46824,6 +46825,34 @@ and the primitive tie package. -/
 #print axioms Gtz.isUnit_det_frameV_of_floor
 #print axioms Gtz.blockSecondForm_vecMulVec_right_nonpos_of_floor
 #print axioms Gtz.blockSecondForm_vecMulVec_right_neg_of_floor
+
+-- Fork LR lane D, the self-dual stratum: the reflection algebra `D P D = 1 - P`, the slope
+-- `D`, the straight curvature `1 - 2 P`, the block coefficient `-4 s` at the test vector
+-- `-h ⊙ y`, the strict floor from the tight directions, the strong-form certificate, and
+-- the closure `SixThreeCrux.false_of_selfDual`
+#print axioms Gtz.chart_mul_diagonal_eq_of_selfDual
+#print axioms Gtz.diagonal_mul_chart_add_chart_mul_diagonal
+#print axioms Gtz.chart_mul_diagonal_mul_chart_eq_zero
+#print axioms Gtz.diagonal_mul_chart_mul_self_eq_zero
+#print axioms Gtz.diagonal_mul_diagonal_mul_chart
+#print axioms Gtz.chartSlopeMatrix_selfDual
+#print axioms Gtz.chartFlatFunctional_selfDual_eq
+#print axioms Gtz.diagonalInducedSkew_eq_of_selfDual
+#print axioms Gtz.chart_mul_diagonalInducedSkew_of_selfDual
+#print axioms Gtz.diagonalInducedSkew_mul_chart_of_selfDual
+#print axioms Gtz.chartStraightCurvatureMatrix_selfDual
+#print axioms Gtz.neg_signs_mul_eq_neg_diagonal_mulVec
+#print axioms Gtz.dotProduct_diagonal_mulVec_self_of_signVector
+#print axioms Gtz.dotProduct_diagonal_mulVec_diagonal_mulVec_of_signVector
+#print axioms Gtz.dotProduct_chart_mulVec_diagonal_mulVec_of_selfDual
+#print axioms Gtz.dotProduct_chartStationaryGap_mulVec_eq_value
+#print axioms Gtz.dotProduct_chart_mulVec_eq_sum_of_tight
+#print axioms Gtz.dotProduct_chart_mulVec_pos_of_tight
+#print axioms Gtz.rayleighCoefficientTwo_selfDual_eq
+#print axioms Gtz.selfDualDescentCertificate
+#print axioms Gtz.SixThreeCrux.weight_add_value_pos_of_tightDir
+#print axioms Gtz.SixThreeCrux.false_of_selfDual
+#print axioms Gtz.nonempty_secondOrderDescentCertificate_of_selfDual
 
 -- Fork LR lane B, the cross block of the block form: the split of the form into its `E_A`
 -- value, its `E_B` value and the cross term, the cross block on `E_A x E_B`, the kernel `E_C`,
