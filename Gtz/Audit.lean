@@ -1991,6 +1991,7 @@ import Gtz.Wave.CrossFormNineTrace
 import Gtz.Wave.GradientSpanCrossLaw
 import Gtz.Wave.GradientDyadOwnEntry
 import Gtz.Wave.StrongDescentAtCount
+import Gtz.Wave.GradientSpanCountSplit
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -47000,6 +47001,11 @@ and the primitive tie package. -/
 #print axioms Gtz.forall_card_le_succ_of_le_of_excluded
 #print axioms Gtz.gradientSpanCrossLawSixThree_of_atMostEight_of_excludedNine
 #print axioms Gtz.flatCriticalDescentLawSixThree_of_atMostEight_of_nineStrong
+
+-- The gradient-span law split by count: up to six with the weight equations, and relaxed at
+-- seven to nine without them, give the law up to nine and the descent law
+#print axioms Gtz.gradientSpanCrossLawSixThree_of_atMostSix_of_relaxed
+#print axioms Gtz.flatCriticalDescentLawSixThree_of_atMostSix_of_relaxed
 
 -- Fork LR, the flat-critical trace law in the family form and its implication to the
 -- flat-critical descent law, with the average law through the high-count law
