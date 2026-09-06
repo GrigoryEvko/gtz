@@ -46820,6 +46820,9 @@ and the primitive tie package. -/
 #print axioms Gtz.dotProduct_diagonal_mulVec_pos
 #print axioms Gtz.blockSecondForm_vecMulVec_right_nonpos
 #print axioms Gtz.blockSecondForm_vecMulVec_right_neg
+#print axioms Gtz.isUnit_det_frameV_of_floor
+#print axioms Gtz.blockSecondForm_vecMulVec_right_nonpos_of_floor
+#print axioms Gtz.blockSecondForm_vecMulVec_right_neg_of_floor
 
 -- Fork LR, the flat-critical trace law in the family form and its implication to the
 -- flat-critical descent law, with the average law through the high-count law

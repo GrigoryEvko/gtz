@@ -22,7 +22,10 @@ gives `0 <= (eta - f)^T diag(w) f`. So
 
 The inequality is strict for `d` nonzero when the level weights are positive. The
 hypothesis on `V` is necessary: a `d0` with `V d0 = 0` is orthogonal to `a` and gives
-`q(b d0^T) = |b|^4 > 0`.
+`q(b d0^T) = |b|^4 > 0`. Under the strict floor the hypothesis is automatic:
+`V V^T = B + diag w` is positive definite when `B` is positive semidefinite and `w > 0`
+(`isUnit_det_frameV_of_floor`), so `blockSecondForm_vecMulVec_right_nonpos_of_floor` and
+`blockSecondForm_vecMulVec_right_neg_of_floor` need only the floor.
 
 **Consequence.** On the flat plane every positive direction of the block form goes through
 the cross block `q(c a^T, b d^T) = - 2 s (1 - s) (K c)^T N (V d)`, because the two diagonal
@@ -296,5 +299,68 @@ theorem blockSecondForm_vecMulVec_right_neg {frameV frameK : Matrix (Fin 3) (Fin
   have hprod := mul_pos (pow_pos hbpos 2) (sub_pos.mpr hkey)
   rw [mul_sub] at hprod
   linarith
+
+/-- **THE CHART BLOCK IS INVERTIBLE UNDER THE STRICT FLOOR.**  `V V^T = B + diag w` with `B`
+positive semidefinite and `w > 0`, so `V^T x = 0` forces `x^T diag(w) x <= 0`, hence `x = 0`.
+The invertibility hypothesis of the pointwise law is therefore automatic at a tight block
+with positive level weights. -/
+theorem isUnit_det_frameV_of_floor {frameV : Matrix (Fin 3) (Fin 3) ℝ}
+    {weight tightVec : Fin 3 → ℝ} {pseudoInverse : Matrix (Fin 3) (Fin 3) ℝ}
+    (htight : (frameV * frameVᵀ) *ᵥ tightVec
+      = fun atomIndex => weight atomIndex * tightVec atomIndex)
+    (hunit : tightVec ⬝ᵥ tightVec = 1)
+    (hweight0 : ∀ atomIndex, 0 < weight atomIndex)
+    (hpsd : pseudoInverse.PosSemidef)
+    (hinverse : pseudoInverse * (frameV * frameVᵀ - Matrix.diagonal weight)
+      = 1 - atomMatrix tightVec) :
+    IsUnit frameV.det := by
+  rw [isUnit_iff_ne_zero]
+  intro hdet
+  have hdetT : (frameVᵀ).det = 0 := by rw [Matrix.det_transpose]; exact hdet
+  obtain ⟨probe, hne, hVx⟩ := Matrix.exists_mulVec_eq_zero_iff.mpr hdetT
+  have hinv : pseudoInverse * levelBlockOf frameV weight = 1 - atomMatrix tightVec := hinverse
+  have hB := levelBlockOf_dotProduct_mulVec_nonneg htight hunit hpsd hinv probe
+  have hw := dotProduct_diagonal_mulVec_pos hweight0 hne
+  have hA : probe ⬝ᵥ ((frameV * frameVᵀ) *ᵥ probe) = 0 := by
+    rw [← Matrix.mulVec_mulVec, hVx, Matrix.mulVec_zero, dotProduct_zero]
+  have hsplit : probe ⬝ᵥ (levelBlockOf frameV weight *ᵥ probe)
+      = probe ⬝ᵥ ((frameV * frameVᵀ) *ᵥ probe)
+        - probe ⬝ᵥ (Matrix.diagonal weight *ᵥ probe) := by
+    rw [levelBlockOf, Matrix.sub_mulVec, dotProduct_sub]
+  linarith
+
+/-- **THE `E_B` FORM IS NONPOSITIVE AT EVERY DIRECTION, UNDER THE STRICT FLOOR ALONE.**  The
+invertibility of `V` comes from the floor. -/
+theorem blockSecondForm_vecMulVec_right_nonpos_of_floor {frameV frameK : Matrix (Fin 3) (Fin 3) ℝ}
+    {weight tightVec : Fin 3 → ℝ} {pseudoInverse : Matrix (Fin 3) (Fin 3) ℝ}
+    (htight : (frameV * frameVᵀ) *ᵥ tightVec
+      = fun atomIndex => weight atomIndex * tightVec atomIndex)
+    (hunit : tightVec ⬝ᵥ tightVec = 1)
+    (hweight0 : ∀ atomIndex, 0 < weight atomIndex)
+    (hsymm : pseudoInverseᵀ = pseudoInverse) (hpsd : pseudoInverse.PosSemidef)
+    (hinverse : pseudoInverse * (frameV * frameVᵀ - Matrix.diagonal weight)
+      = 1 - atomMatrix tightVec)
+    {probe : Fin 3 → ℝ} (hprobe : probe ⬝ᵥ (frameVᵀ *ᵥ tightVec) = 0) :
+    blockSecondForm frameV frameK (frameVᵀ *ᵥ tightVec) (frameKᵀ *ᵥ tightVec) pseudoInverse
+        (Matrix.vecMulVec (frameKᵀ *ᵥ tightVec) probe) ≤ 0 :=
+  blockSecondForm_vecMulVec_right_nonpos htight hunit (fun atomIndex => le_of_lt (hweight0 atomIndex))
+    hsymm hpsd hinverse (isUnit_det_frameV_of_floor htight hunit hweight0 hpsd hinverse) hprobe
+
+/-- **THE `E_B` FORM IS NEGATIVE AT EVERY NONZERO DIRECTION, UNDER THE STRICT FLOOR ALONE.** -/
+theorem blockSecondForm_vecMulVec_right_neg_of_floor {frameV frameK : Matrix (Fin 3) (Fin 3) ℝ}
+    {weight tightVec : Fin 3 → ℝ} {pseudoInverse : Matrix (Fin 3) (Fin 3) ℝ}
+    (hframe : frameV * frameVᵀ + frameK * frameKᵀ = 1)
+    (htight : (frameV * frameVᵀ) *ᵥ tightVec
+      = fun atomIndex => weight atomIndex * tightVec atomIndex)
+    (hunit : tightVec ⬝ᵥ tightVec = 1)
+    (hweight0 : ∀ atomIndex, 0 < weight atomIndex) (hweight1 : ∀ atomIndex, weight atomIndex < 1)
+    (hsymm : pseudoInverseᵀ = pseudoInverse) (hpsd : pseudoInverse.PosSemidef)
+    (hinverse : pseudoInverse * (frameV * frameVᵀ - Matrix.diagonal weight)
+      = 1 - atomMatrix tightVec)
+    {probe : Fin 3 → ℝ} (hprobe : probe ⬝ᵥ (frameVᵀ *ᵥ tightVec) = 0) (hne : probe ≠ 0) :
+    blockSecondForm frameV frameK (frameVᵀ *ᵥ tightVec) (frameKᵀ *ᵥ tightVec) pseudoInverse
+        (Matrix.vecMulVec (frameKᵀ *ᵥ tightVec) probe) < 0 :=
+  blockSecondForm_vecMulVec_right_neg hframe htight hunit hweight0 hweight1 hsymm hpsd hinverse
+    (isUnit_det_frameV_of_floor htight hunit hweight0 hpsd hinverse) hprobe hne
 
 end Gtz
