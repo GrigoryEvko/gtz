@@ -1990,6 +1990,7 @@ import Gtz.Wave.CrossSumRowLaw
 import Gtz.Wave.CrossFormNineTrace
 import Gtz.Wave.GradientSpanCrossLaw
 import Gtz.Wave.GradientDyadOwnEntry
+import Gtz.Wave.StrongDescentAtCount
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -46989,6 +46990,16 @@ and the primitive tie package. -/
 #print axioms Gtz.crossBilin_gradientDyad_eq
 #print axioms Gtz.ebRowCrossTerm_gradientDyad_eq
 #print axioms Gtz.ebRowCrossTerm_gradientDyad_nonneg
+
+-- The strong descent law at one active count: strictly weaker than the all-count strong law,
+-- it excludes its count through the certificate contradiction; the count-nine instance; the
+-- count bound of the gradient-span law drops to eight when count nine is excluded
+#print axioms Gtz.strongDescentLawAtCount_of_secondOrderDescentLaw
+#print axioms Gtz.isSixThreeActiveCountExcluded_of_strongDescentLawAtCount
+#print axioms Gtz.isSixThreeActiveCountExcluded_nine_of_strongDescent
+#print axioms Gtz.forall_card_le_succ_of_le_of_excluded
+#print axioms Gtz.gradientSpanCrossLawSixThree_of_atMostEight_of_excludedNine
+#print axioms Gtz.flatCriticalDescentLawSixThree_of_atMostEight_of_nineStrong
 
 -- Fork LR, the flat-critical trace law in the family form and its implication to the
 -- flat-critical descent law, with the average law through the high-count law
