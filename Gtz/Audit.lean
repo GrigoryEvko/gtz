@@ -1982,6 +1982,7 @@ import Gtz.Wave.FlatWeightExclusionGeneral
 import Gtz.Wave.ChartSecondOrderDescent
 import Gtz.Wave.ChordLawSixThree
 import Gtz.Wave.SingleBlockFlatTrace
+import Gtz.Wave.SingleBlockPointwiseEB
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -46803,6 +46804,22 @@ and the primitive tie package. -/
 #print axioms Gtz.downdateTraceEB_pos
 #print axioms Gtz.singleBlock_flatTrace_EB_neg
 #print axioms Gtz.singleBlock_flatTrace_neg_of_split
+
+-- Fork LR, the pointwise `E_B` law of one tight block: the level block, its reconstruction on
+-- the plane, positive semidefiniteness from the pseudo-inverse, the Löwner lower bound, and the
+-- nonpositive and negative `E_B` forms
+#print axioms Gtz.levelBlockOf_transpose
+#print axioms Gtz.levelBlockOf_mulVec_tightVec
+#print axioms Gtz.levelBlockOf_mulVec
+#print axioms Gtz.levelBlockOf_mul_pseudoInverse
+#print axioms Gtz.levelBlockOf_mulVec_pseudoInverse_mulVec
+#print axioms Gtz.pseudoInverse_mulVec_levelBlockOf_mulVec
+#print axioms Gtz.levelBlockOf_dotProduct_mulVec_nonneg
+#print axioms Gtz.loewner_lower_bound
+#print axioms Gtz.dotProduct_diagonal_mulVec_nonneg
+#print axioms Gtz.dotProduct_diagonal_mulVec_pos
+#print axioms Gtz.blockSecondForm_vecMulVec_right_nonpos
+#print axioms Gtz.blockSecondForm_vecMulVec_right_neg
 
 -- Fork LR, the flat-critical trace law in the family form and its implication to the
 -- flat-critical descent law, with the average law through the high-count law
