@@ -1989,6 +1989,7 @@ import Gtz.Wave.EBRowSumTraceLaw
 import Gtz.Wave.CrossSumRowLaw
 import Gtz.Wave.CrossFormNineTrace
 import Gtz.Wave.GradientSpanCrossLaw
+import Gtz.Wave.GradientDyadOwnEntry
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -46981,6 +46982,13 @@ and the primitive tie package. -/
 #print axioms Gtz.flatCriticalTraceLawSixThree_of_gradientSpan
 #print axioms Gtz.flatCriticalDescentLawSixThree_of_gradientSpan
 #print axioms Gtz.averageDescentLawSixThree_of_gradientSpan_of_highCount
+
+-- The own entry of the cross form at the gradient dyad: `crossBilin(g_T, g_T) = - |a|^2 |b|^2 Q_T`,
+-- the cross term at the dyad is `8 |a|^2 |b|^2 Q_T >= 0`
+#print axioms Gtz.crossBilin_vecMulVec_self
+#print axioms Gtz.crossBilin_gradientDyad_eq
+#print axioms Gtz.ebRowCrossTerm_gradientDyad_eq
+#print axioms Gtz.ebRowCrossTerm_gradientDyad_nonneg
 
 -- Fork LR, the flat-critical trace law in the family form and its implication to the
 -- flat-critical descent law, with the average law through the high-count law
