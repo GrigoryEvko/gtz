@@ -1987,6 +1987,7 @@ import Gtz.Wave.SelfDualStratumDescent
 import Gtz.Wave.CrossBlockBound
 import Gtz.Wave.EBRowSumTraceLaw
 import Gtz.Wave.CrossSumRowLaw
+import Gtz.Wave.CrossFormNineTrace
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -46931,6 +46932,15 @@ and the primitive tie package. -/
 #print axioms Gtz.flatCriticalTraceLawSixThree_of_crossSum
 #print axioms Gtz.flatCriticalDescentLawSixThree_of_crossSum
 #print axioms Gtz.averageDescentLawSixThree_of_crossSum_of_highCount
+
+-- The nine-trace of the cross form of one tight block: `(K b)^T N (V a) = - Q` and the cross part
+-- of the block form has nine-trace `2 Q >= 0`
+#print axioms Gtz.blockSecondForm_eq_split_crossForm
+#print axioms Gtz.blockCrossForm_single
+#print axioms Gtz.sum_blockCrossForm_single_eq
+#print axioms Gtz.sum_blockCrossForm_single_tight_eq
+#print axioms Gtz.sum_crossPart_single_eq
+#print axioms Gtz.sum_crossPart_single_nonneg
 
 -- Fork LR, the flat-critical trace law in the family form and its implication to the
 -- flat-critical descent law, with the average law through the high-count law
