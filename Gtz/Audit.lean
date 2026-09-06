@@ -1985,6 +1985,7 @@ import Gtz.Wave.SingleBlockFlatTrace
 import Gtz.Wave.SingleBlockPointwiseEB
 import Gtz.Wave.SelfDualStratumDescent
 import Gtz.Wave.CrossBlockBound
+import Gtz.Wave.EBRowSumTraceLaw
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -46865,6 +46866,36 @@ and the primitive tie package. -/
 #print axioms Gtz.blockSecondForm_eq_components
 #print axioms Gtz.blockSecondForm_le_cross_of_flat
 #print axioms Gtz.blockSecondForm_le_two_mul_cross_of_flat
+
+-- Fork LR lane A, the `E_B` row-sum law: the kernel and range parts of the slope image, the
+-- `E_B` row of a block, the row-sum Prop in the family form, its implication to the
+-- flat-critical trace law, the frame readings, the curvature split, the pseudo-inverse of a
+-- block, the optimal test vector, and the cross-sum reduction
+#print axioms Gtz.ebRowKernelSlope_add_ebRowRangeSlope
+#print axioms Gtz.straightSecondCoefficient_le_ebRowBlockRow
+#print axioms Gtz.averageStraightCoefficient_le_ebRowAverage
+#print axioms Gtz.flatCriticalTraceLawSixThree_of_EBRowSum
+#print axioms Gtz.flatCriticalDescentLawSixThree_of_EBRowSum
+#print axioms Gtz.averageDescentLawSixThree_of_EBRowSum_of_highCount
+#print axioms Gtz.chartSlopeMatrix_zero_of_frames
+#print axioms Gtz.chartSlopeMatrix_zero_mulVec_of_frames
+#print axioms Gtz.ebRowKernelSlope_of_frames
+#print axioms Gtz.ebRowRangeSlope_of_frames
+#print axioms Gtz.ebRowKernelSlope_dotProduct_self_of_frames
+#print axioms Gtz.ebRowRangeSlope_dotProduct_self_of_frames
+#print axioms Gtz.tightVec_curvature_split_of_frames
+#print axioms Gtz.ebRow_chartSlopeMatrix_zero_transpose
+#print axioms Gtz.ebRowBlockRow_of_frames
+#print axioms Gtz.IsEBRowPseudoInverse.mulVec_gap_mulVec
+#print axioms Gtz.IsEBRowPseudoInverse.dotProduct_gap_mulVec
+#print axioms Gtz.ebRowOptimalTestVec_support
+#print axioms Gtz.straightSecondCoefficient_optimal_eq
+#print axioms Gtz.ebRowBlockRow_optimal_eq
+#print axioms Gtz.slope_dotProduct_inv_mulVec_split
+#print axioms Gtz.ebRowBlockRow_optimal_le
+#print axioms Gtz.ebRowAverage_optimal_le
+#print axioms Gtz.ebRowRangeTerm_of_frames
+#print axioms Gtz.ebRowCrossTerm_of_frames
 
 -- Fork LR, the flat-critical trace law in the family form and its implication to the
 -- flat-critical descent law, with the average law through the high-count law
