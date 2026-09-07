@@ -8326,6 +8326,11 @@ import Gtz.Wave.ShareFlatCoplanar
 -- a flat skew with a negative multiplier average at explicit Löwner test vectors, so the tight
 -- vectors span and the share matrix of a count-six crux is nonsingular
 import Gtz.Wave.CommonNormalDescent
+-- The positivity of the diagonal form at a nonconstant leak kernel: a vanishing form with a
+-- spanning multiplier support makes every atom an eigenvector of one symmetric matrix, the two
+-- cross forms vanish at every atom, stress-freeness makes them zero, so the direction is constant;
+-- a nonconstant leak kernel with a spanning support kills a count-six crux
+import Gtz.Wave.LeakKernelPositivity
 -- The flat-weight exclusion with no support hypothesis: a chain of perturbed cruxes, a
 -- repeat by pigeonhole, and the two-step kernel lemma. No crux has a nonzero flat weight
 -- direction, the active count is at least six, and the count-five rung closes.

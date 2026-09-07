@@ -1998,6 +1998,7 @@ import Gtz.Wave.AffineDescent
 import Gtz.Wave.ShareFlatExclusion
 import Gtz.Wave.ShareFlatCoplanar
 import Gtz.Wave.CommonNormalDescent
+import Gtz.Wave.LeakKernelPositivity
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -47091,6 +47092,24 @@ and the primitive tie package. -/
 #print axioms Gtz.SixThreeCrux.exists_tightSelection_shareFlat_eq_zero_of_card_eq_six
 #print axioms Gtz.SixThreeCrux.false_of_leakKernel_of_card_eq_six
 #print axioms Gtz.SixThreeCrux.exists_tightSelection_leakKernel_form_nonpos_of_card_eq_six
+
+-- Fork LR, the positivity of the diagonal form at a nonconstant leak kernel: the two cross
+-- forms of a matrix, eigen-atoms off a common conic have one eigenvalue, a vanishing form
+-- with a spanning multiplier support forces a constant direction, the kills from a nonconstant
+-- leak kernel, and the two count-six Props with the rung they give
+#print axioms Gtz.crossFormZero_transpose
+#print axioms Gtz.crossFormOne_transpose
+#print axioms Gtz.dotProduct_crossFormZero_mulVec
+#print axioms Gtz.dotProduct_crossFormOne_mulVec
+#print axioms Gtz.atom_ne_zero_of_stressFree
+#print axioms Gtz.eigenvalue_const_of_hasNoCommonQuadric
+#print axioms Gtz.one_sub_chart_mulVec_eq_zero_of_dotProduct
+#print axioms Gtz.SixThreeCrux.diagDir_const_of_diagonalInducedForm_eq_zero
+#print axioms Gtz.SixThreeCrux.false_of_leakKernel_of_span_of_card_eq_six
+#print axioms Gtz.SixThreeCrux.false_of_leakKernel_of_multiplier_pos_of_card_eq_six
+#print axioms Gtz.LeakKernelSixThree
+#print axioms Gtz.PositiveSpanSixThree
+#print axioms Gtz.isSixThreeActiveCountExcluded_six_of_leakKernel_of_positiveSpan
 
 -- Fork LR, the flat-critical trace law in the family form and its implication to the
 -- flat-critical descent law, with the average law through the high-count law
