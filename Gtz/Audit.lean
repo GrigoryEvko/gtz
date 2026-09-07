@@ -2002,6 +2002,7 @@ import Gtz.Wave.LeakKernelPositivity
 import Gtz.Wave.MultiplierSupportFloor
 import Gtz.Wave.PositiveTightSpan
 import Gtz.Wave.ShareOrLeakSixThree
+import Gtz.Wave.FivePositiveMultipliers
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -47148,6 +47149,23 @@ and the primitive tie package. -/
 #print axioms Gtz.isSixThreeActiveCountExcluded_six_of_shareOrLeak
 #print axioms Gtz.leakKernelSixThree_of_shareOrLeak
 #print axioms Gtz.shareOrLeakSixThree_iff_leakKernelSixThree
+
+-- Fork LR, at least five positive multipliers at a count-six crux: cross products in three
+-- dimensions, the line of a two-part pattern, the pattern count, the row law in the range
+-- frame, the parallel-pair stress, and the floor of five
+#print axioms Gtz.exists_eq_smul_of_cross_eq_zero
+#print axioms Gtz.exists_eq_smul_cross_of_perp
+#print axioms Gtz.add_smul_dotProduct_cross
+#print axioms Gtz.InSpan
+#print axioms Gtz.exists_line_of_pattern
+#print axioms Gtz.false_of_pattern_classes
+#print axioms Gtz.chart_mulVec_eq_row_dotProduct
+#print axioms Gtz.SixThreeCrux.tightVec_frame_ne_zero
+#print axioms Gtz.sum_ite_mem_mul_frame_eq_weight_mul_sum
+#print axioms Gtz.sum_smul_ite_eq_sum_filter_pos
+#print axioms Gtz.SixThreeCrux.false_of_atom_eq_smul
+#print axioms Gtz.SixThreeCrux.card_filter_pos_ne_four
+#print axioms Gtz.SixThreeCrux.five_le_card_filter_pos_multiplier
 
 -- Fork LR, the flat-critical trace law in the family form and its implication to the
 -- flat-critical descent law, with the average law through the high-count law

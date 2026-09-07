@@ -8345,6 +8345,10 @@ import Gtz.Wave.PositiveTightSpan
 -- or a nonconstant flat diagonal direction, the two landed kills, the exclusion, and the
 -- parent leak-kernel law from the child through the exclusion
 import Gtz.Wave.ShareOrLeakSixThree
+-- At least five positive multipliers at a count-six crux: the atom vector `Ra v_c` lies on the
+-- line of the block pattern of `c`, equal patterns force parallel atoms against stress-freeness,
+-- and the seven pattern classes cannot host six atoms with blocks of size three
+import Gtz.Wave.FivePositiveMultipliers
 -- The flat-weight exclusion with no support hypothesis: a chain of perturbed cruxes, a
 -- repeat by pigeonhole, and the two-step kernel lemma. No crux has a nonzero flat weight
 -- direction, the active count is at least six, and the count-five rung closes.
