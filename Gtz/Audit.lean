@@ -1995,6 +1995,7 @@ import Gtz.Wave.GradientSpanCountSplit
 import Gtz.Wave.DiagonalRemainderNine
 import Gtz.Wave.DiagonalTestFrameForm
 import Gtz.Wave.AffineDescent
+import Gtz.Wave.ShareFlatExclusion
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -47051,6 +47052,19 @@ and the primitive tie package. -/
 #print axioms Gtz.SixThreeCrux.false_of_affineFlatPair
 #print axioms Gtz.isEmpty_sixThreeCrux_of_affineDescentLaw
 #print axioms Gtz.gtzWeighted_six_three_of_affineDescentLaw
+
+-- Share-flat directions at a crux: the strict block bound, the `alpha = 0` ray, the kill of a
+-- nonzero weight sum at any count, and the kill of a nonzero motion at six active triples
+#print axioms Gtz.dotProduct_blockForm_lt
+#print axioms Gtz.transpose_mulVec_div_levelWeight
+#print axioms Gtz.lambdaMinMat_affineBlock_lt
+#print axioms Gtz.affineDeficit_shareDirection
+#print axioms Gtz.shareFlat_witness
+#print axioms Gtz.shareFlat_motion
+#print axioms Gtz.SixThreeCrux.exists_radius_affineCurve
+#print axioms Gtz.SixThreeCrux.false_of_shareFlat_of_sum_ne_zero
+#print axioms Gtz.SixThreeCrux.false_of_shareFlat_of_motion_of_card_eq_six
+#print axioms Gtz.SixThreeCrux.shareFlat_sum_eq_zero_and_motion_eq_zero_of_card_eq_six
 
 -- Fork LR, the flat-critical trace law in the family form and its implication to the
 -- flat-critical descent law, with the average law through the high-count law

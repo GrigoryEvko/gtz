@@ -8314,6 +8314,10 @@ import Gtz.Wave.DiagonalTestFrameForm
 -- rescaled design in closed form, the weight deficit `step^2 q`, and the multiplier-free
 -- kill of a crux from a flat pair with `q > 0` at any active count
 import Gtz.Wave.AffineDescent
+-- Share-flat directions at a crux: the strict block bound, the `alpha = 0` ray with linear
+-- weights, the kill of a nonzero weight sum at any count, and the kill of a nonzero motion at a
+-- crux with six active triples through a crux with fewer active triples
+import Gtz.Wave.ShareFlatExclusion
 -- The flat-weight exclusion with no support hypothesis: a chain of perturbed cruxes, a
 -- repeat by pigeonhole, and the two-step kernel lemma. No crux has a nonzero flat weight
 -- direction, the active count is at least six, and the count-five rung closes.
