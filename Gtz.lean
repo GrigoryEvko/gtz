@@ -8331,6 +8331,16 @@ import Gtz.Wave.CommonNormalDescent
 -- cross forms vanish at every atom, stress-freeness makes them zero, so the direction is constant;
 -- a nonconstant leak kernel with a spanning support kills a count-six crux
 import Gtz.Wave.LeakKernelPositivity
+-- The support floor of the multiplier: the diagonal law and the block row law of a commuting
+-- assembly, an atom in every positive block or in no positive block is impossible, a complementary
+-- pair of atoms forces two level weights to sum to one, so at least four blocks carry a positive
+-- multiplier at every stationary datum with negative level
+import Gtz.Wave.MultiplierSupportFloor
+-- The positive tight vectors span at a count-six crux: a normal to them puts the positive dyads
+-- in a three-dimensional space, the nonsingular share matrix keeps the six dyads independent, so
+-- at most three multipliers are positive against the floor of four; the count-six rung rests on
+-- the leak-kernel law alone
+import Gtz.Wave.PositiveTightSpan
 -- The flat-weight exclusion with no support hypothesis: a chain of perturbed cruxes, a
 -- repeat by pigeonhole, and the two-step kernel lemma. No crux has a nonzero flat weight
 -- direction, the active count is at least six, and the count-five rung closes.

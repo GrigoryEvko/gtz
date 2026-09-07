@@ -1999,6 +1999,8 @@ import Gtz.Wave.ShareFlatExclusion
 import Gtz.Wave.ShareFlatCoplanar
 import Gtz.Wave.CommonNormalDescent
 import Gtz.Wave.LeakKernelPositivity
+import Gtz.Wave.MultiplierSupportFloor
+import Gtz.Wave.PositiveTightSpan
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -47110,6 +47112,31 @@ and the primitive tie package. -/
 #print axioms Gtz.LeakKernelSixThree
 #print axioms Gtz.PositiveSpanSixThree
 #print axioms Gtz.isSixThreeActiveCountExcluded_six_of_leakKernel_of_positiveSpan
+
+-- Fork LR, the support floor of the multiplier and the positive tight span: the diagonal law
+-- and the block row law of a commuting assembly, the complementary-pair kill, the combinatorial
+-- core, at least four positive multipliers at every stationary datum with negative level; a
+-- symmetric form that kills a vector is its off-coordinate block, a normal to the positive
+-- tight vectors leaves at most three positive multipliers, `PositiveSpanSixThree` is a theorem,
+-- and the count-six rung rests on `LeakKernelSixThree` alone
+#print axioms Gtz.chart_mulVec_tightDir_apply_of_mem
+#print axioms Gtz.assembly_mul_chart_apply_eq_sum
+#print axioms Gtz.chart_mul_assembly_mul_chart_apply_eq_sum
+#print axioms Gtz.sum_mul_chart_mulVec_sq_eq
+#print axioms Gtz.sum_mul_tightDir_mul_chart_mulVec_eq
+#print axioms Gtz.sum_ite_mem_mul_eq_weight_mul_sum
+#print axioms Gtz.exists_pos_multiplier_mem
+#print axioms Gtz.exists_pos_multiplier_not_mem
+#print axioms Gtz.false_of_complementary_pair
+#print axioms Gtz.exists_complementary_pair_of_card_le_three
+#print axioms Gtz.four_le_card_filter_pos_multiplier
+#print axioms Gtz.SixThreeCrux.four_le_card_filter_pos_multiplier
+#print axioms Gtz.eq_zero_of_symm_of_mulVec_eq_zero_of_block
+#print axioms Gtz.vecMulVec_self_mulVec
+#print axioms Gtz.SixThreeCrux.card_filter_pos_le_three_of_perp
+#print axioms Gtz.positiveSpanSixThree
+#print axioms Gtz.isSixThreeActiveCountExcluded_six_of_leakKernel
+#print axioms Gtz.SixThreeCrux.diagDir_const_of_flat_of_card_eq_six
 
 -- Fork LR, the flat-critical trace law in the family form and its implication to the
 -- flat-critical descent law, with the average law through the high-count law
