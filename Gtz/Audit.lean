@@ -2001,6 +2001,7 @@ import Gtz.Wave.CommonNormalDescent
 import Gtz.Wave.LeakKernelPositivity
 import Gtz.Wave.MultiplierSupportFloor
 import Gtz.Wave.PositiveTightSpan
+import Gtz.Wave.ShareOrLeakSixThree
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -47137,6 +47138,16 @@ and the primitive tie package. -/
 #print axioms Gtz.positiveSpanSixThree
 #print axioms Gtz.isSixThreeActiveCountExcluded_six_of_leakKernel
 #print axioms Gtz.SixThreeCrux.diagDir_const_of_flat_of_card_eq_six
+
+-- Fork LR, the count-six rung in its census form: a singular share matrix or a leak kernel at
+-- every count-six crux, the two landed kills, the exclusion, and the equivalence with the
+-- leak-kernel law
+#print axioms Gtz.ShareOrLeakSixThree
+#print axioms Gtz.shareOrLeakSixThree_of_leakKernel
+#print axioms Gtz.SixThreeCrux.not_shareOrLeak_of_card_eq_six
+#print axioms Gtz.isSixThreeActiveCountExcluded_six_of_shareOrLeak
+#print axioms Gtz.leakKernelSixThree_of_shareOrLeak
+#print axioms Gtz.shareOrLeakSixThree_iff_leakKernelSixThree
 
 -- Fork LR, the flat-critical trace law in the family form and its implication to the
 -- flat-critical descent law, with the average law through the high-count law

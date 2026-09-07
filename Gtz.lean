@@ -8341,6 +8341,10 @@ import Gtz.Wave.MultiplierSupportFloor
 -- at most three multipliers are positive against the floor of four; the count-six rung rests on
 -- the leak-kernel law alone
 import Gtz.Wave.PositiveTightSpan
+-- The count-six rung in its census form: at every count-six crux a share-flat weight direction
+-- or a nonconstant flat diagonal direction, the two landed kills, the exclusion, and the
+-- parent leak-kernel law from the child through the exclusion
+import Gtz.Wave.ShareOrLeakSixThree
 -- The flat-weight exclusion with no support hypothesis: a chain of perturbed cruxes, a
 -- repeat by pigeonhole, and the two-step kernel lemma. No crux has a nonzero flat weight
 -- direction, the active count is at least six, and the count-five rung closes.
