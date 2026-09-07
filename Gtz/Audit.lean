@@ -1992,6 +1992,7 @@ import Gtz.Wave.GradientSpanCrossLaw
 import Gtz.Wave.GradientDyadOwnEntry
 import Gtz.Wave.StrongDescentAtCount
 import Gtz.Wave.GradientSpanCountSplit
+import Gtz.Wave.DiagonalRemainderNine
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -47006,6 +47007,16 @@ and the primitive tie package. -/
 -- seven to nine without them, give the law up to nine and the descent law
 #print axioms Gtz.gradientSpanCrossLawSixThree_of_atMostSix_of_relaxed
 #print axioms Gtz.flatCriticalDescentLawSixThree_of_atMostSix_of_relaxed
+
+-- The count-nine flat direction as a diagonal part and a remainder: the diagonal-remainder
+-- identity, the flat-critical law at one count and up to eight, and the count-nine rung
+#print axioms Gtz.chartSlopeMatrix_add_zero
+#print axioms Gtz.averageStraightCoefficient_diagonalRemainder_eq
+#print axioms Gtz.flatCriticalDescentLawAtCount_of_flatCriticalDescentLaw
+#print axioms Gtz.flatCriticalDescentLawAtMostEight_of_flatCriticalDescentLaw
+#print axioms Gtz.flatCriticalDescentLawSixThree_of_atMostEight_of_nine
+#print axioms Gtz.flatCriticalDescentLawAtCount_nine_of_diagonalRemainder
+#print axioms Gtz.flatCriticalDescentLawSixThree_of_atMostEight_of_diagonalRemainder
 
 -- Fork LR, the flat-critical trace law in the family form and its implication to the
 -- flat-critical descent law, with the average law through the high-count law
