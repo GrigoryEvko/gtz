@@ -1993,6 +1993,7 @@ import Gtz.Wave.GradientDyadOwnEntry
 import Gtz.Wave.StrongDescentAtCount
 import Gtz.Wave.GradientSpanCountSplit
 import Gtz.Wave.DiagonalRemainderNine
+import Gtz.Wave.DiagonalTestFrameForm
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -47017,6 +47018,20 @@ and the primitive tie package. -/
 #print axioms Gtz.flatCriticalDescentLawSixThree_of_atMostEight_of_nine
 #print axioms Gtz.flatCriticalDescentLawAtCount_nine_of_diagonalRemainder
 #print axioms Gtz.flatCriticalDescentLawSixThree_of_atMostEight_of_diagonalRemainder
+
+-- The diagonal-test average in the two frames: the curvature, the slope pairing and the
+-- diagonal skew in the frames, the frame identity, and the frame law with its chain
+#print axioms Gtz.dotProduct_mulVec_self_eq_trace
+#print axioms Gtz.sum_multiplier_trace_atom_eq
+#print axioms Gtz.averageCurvature_frames_eq
+#print axioms Gtz.assembly_mul_frameK_eq
+#print axioms Gtz.assembly_mul_frameV_eq
+#print axioms Gtz.sum_diag_assembly_slope_frames_eq
+#print axioms Gtz.diagonalInducedSkew_eq_frames
+#print axioms Gtz.averageStraightCoefficient_frames_eq
+#print axioms Gtz.flatCriticalDescentLawSixThree_of_diagonalTestFrame
+#print axioms Gtz.diagonalTestFrameLawNine_of_diagonalTestFrameLaw
+#print axioms Gtz.flatCriticalDescentLawAtCount_nine_of_diagonalTestFrame
 
 -- Fork LR, the flat-critical trace law in the family form and its implication to the
 -- flat-critical descent law, with the average law through the high-count law
