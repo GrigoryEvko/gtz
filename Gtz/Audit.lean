@@ -47089,6 +47089,8 @@ and the primitive tie package. -/
 #print axioms Gtz.SixThreeCrux.normal_eq_zero_of_card_eq_six
 #print axioms Gtz.SixThreeCrux.shareFlat_eq_zero_of_card_eq_six
 #print axioms Gtz.SixThreeCrux.exists_tightSelection_shareFlat_eq_zero_of_card_eq_six
+#print axioms Gtz.SixThreeCrux.false_of_leakKernel_of_card_eq_six
+#print axioms Gtz.SixThreeCrux.exists_tightSelection_leakKernel_form_nonpos_of_card_eq_six
 
 -- Fork LR, the flat-critical trace law in the family form and its implication to the
 -- flat-critical descent law, with the average law through the high-count law

@@ -440,4 +440,77 @@ theorem SixThreeCrux.exists_tightSelection_shareFlat_eq_zero_of_card_eq_six (cru
     fun dt hshare => crux.shareFlat_eq_zero_of_card_eq_six hsix htight hassembly hannihilator
       hnonneg hmulSum dt hshare⟩
 
+/-! ## The leak-kernel kill at six active triples, with an explicit bundle -/
+
+/-- **AN EXACT LEAK KERNEL OF POSITIVE DIAGONAL FORM KILLS A CRUX WITH SIX ACTIVE TRIPLES.**
+The diagonal-induced skew of `h` is flat at every active block of the given selection and its
+multiplier average is `-4 hᵀ Q h < 0` (`flatCriticalDescent_of_leakKernel`); the correction is
+free at six blocks, so the certificate exists. -/
+theorem SixThreeCrux.false_of_leakKernel_of_card_eq_six (crux : SixThreeCrux)
+    (hsix : (chartArgmaxFamily (chartPointOfDesign crux.design)).card = 6)
+    {tightDir : Finset (Fin 6) → (Fin 6 → ℝ)} {multiplier : Finset (Fin 6) → ℝ}
+    (htight : ∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+      IsChartTightDirection (chartPointOfDesign crux.design).chart
+        (chartPointOfDesign crux.design).weight
+        (chartObjective (chartPointOfDesign crux.design)) triple (tightDir triple))
+    (hassembly : ∀ atomIndex : Fin 6,
+      ∑ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+        multiplier triple * tightDir triple atomIndex ^ 2 = (6 : ℝ)⁻¹)
+    (hannihilator : ∀ direction : Fin 6 → ℝ, (∑ atomIndex : Fin 6, direction atomIndex = 0) →
+      (∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+        ∑ atomIndex : Fin 6, direction atomIndex * tightDir triple atomIndex ^ 2 = 0) →
+      direction = 0)
+    (hmulSum : ∑ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+      multiplier triple = 1)
+    (hcommute : (chartPointOfDesign crux.design).chart
+        * chartMultiplierAssembly (chartArgmaxFamily (chartPointOfDesign crux.design)) multiplier
+          tightDir
+      = chartMultiplierAssembly (chartArgmaxFamily (chartPointOfDesign crux.design)) multiplier
+          tightDir * (chartPointOfDesign crux.design).chart)
+    {diagDir : Fin 6 → ℝ}
+    (hflat : ∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+      chartFlatFunctional (chartPointOfDesign crux.design).chart
+        (diagonalInducedSkew (chartPointOfDesign crux.design).chart diagDir) 0
+        (tightDir triple) = 0)
+    (hpos : 0 < diagonalInducedForm (chartPointOfDesign crux.design)
+      (chartArgmaxFamily (chartPointOfDesign crux.design)) multiplier tightDir diagDir) : False := by
+  obtain ⟨skew, testVec, hskew, hsupport, hflat', hneg⟩ :=
+    flatCriticalDescent_of_leakKernel crux htight hassembly hcommute hflat hpos
+  have hdirSum : ∑ atomIndex : Fin 6, (0 : Fin 6 → ℝ) atomIndex = 0 := by simp
+  exact (nonempty_secondOrderDescentCertificate_of_neg_average crux hskew hdirSum htight hsupport
+    hflat' hmulSum
+    (fun target hperpTarget => exists_correction_of_card_eq_six hsix hassembly hannihilator
+      (chartPointOfDesign crux.design).chart target hperpTarget) hneg).elim
+    crux.false_of_secondOrderDescentCertificate
+
+/-- **THE KERNEL'S OWN BUNDLE CARRIES THE LEAK-KERNEL KILL.**  At a crux with six active
+triples there is a tight selection with a multiplier such that every exact leak kernel of that
+selection has a nonpositive diagonal form. -/
+theorem SixThreeCrux.exists_tightSelection_leakKernel_form_nonpos_of_card_eq_six
+    (crux : SixThreeCrux)
+    (hsix : (chartArgmaxFamily (chartPointOfDesign crux.design)).card = 6) :
+    ∃ (tightDir : Finset (Fin 6) → (Fin 6 → ℝ)) (multiplier : Finset (Fin 6) → ℝ),
+      (∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+        IsChartTightDirection (chartPointOfDesign crux.design).chart
+          (chartPointOfDesign crux.design).weight
+          (chartObjective (chartPointOfDesign crux.design)) triple (tightDir triple))
+      ∧ (∀ atomIndex : Fin 6,
+          ∑ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+            multiplier triple * tightDir triple atomIndex ^ 2 = (6 : ℝ)⁻¹)
+      ∧ (∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design), 0 ≤ multiplier triple)
+      ∧ (∑ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design), multiplier triple = 1)
+      ∧ ∀ diagDir : Fin 6 → ℝ,
+          (∀ triple ∈ chartArgmaxFamily (chartPointOfDesign crux.design),
+            chartFlatFunctional (chartPointOfDesign crux.design).chart
+              (diagonalInducedSkew (chartPointOfDesign crux.design).chart diagDir) 0
+              (tightDir triple) = 0) →
+          diagonalInducedForm (chartPointOfDesign crux.design)
+            (chartArgmaxFamily (chartPointOfDesign crux.design)) multiplier tightDir diagDir ≤ 0 := by
+  obtain ⟨tightDir, multiplier, htight, hassembly, hannihilator, hnonneg, hmulSum, -, hcommute⟩ :=
+    crux.exists_tightSelection_assembly_annihilator
+  refine ⟨tightDir, multiplier, htight, hassembly, hnonneg, hmulSum, fun diagDir hflat => ?_⟩
+  by_contra hpos
+  exact crux.false_of_leakKernel_of_card_eq_six hsix htight hassembly hannihilator hmulSum hcommute
+    hflat (lt_of_not_ge hpos)
+
 end Gtz
