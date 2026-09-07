@@ -8310,6 +8310,10 @@ import Gtz.Wave.StrongDescentAtCount
 import Gtz.Wave.GradientSpanCountSplit
 import Gtz.Wave.DiagonalRemainderNine
 import Gtz.Wave.DiagonalTestFrameForm
+-- The affine descent: the level-shifted design rescaled along a flat pair, the chart of the
+-- rescaled design in closed form, the weight deficit `step^2 q`, and the multiplier-free
+-- kill of a crux from a flat pair with `q > 0` at any active count
+import Gtz.Wave.AffineDescent
 -- The flat-weight exclusion with no support hypothesis: a chain of perturbed cruxes, a
 -- repeat by pigeonhole, and the two-step kernel lemma. No crux has a nonzero flat weight
 -- direction, the active count is at least six, and the count-five rung closes.

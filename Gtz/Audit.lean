@@ -1994,6 +1994,7 @@ import Gtz.Wave.StrongDescentAtCount
 import Gtz.Wave.GradientSpanCountSplit
 import Gtz.Wave.DiagonalRemainderNine
 import Gtz.Wave.DiagonalTestFrameForm
+import Gtz.Wave.AffineDescent
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -47032,6 +47033,24 @@ and the primitive tie package. -/
 #print axioms Gtz.flatCriticalDescentLawSixThree_of_diagonalTestFrame
 #print axioms Gtz.diagonalTestFrameLawNine_of_diagonalTestFrameLaw
 #print axioms Gtz.flatCriticalDescentLawAtCount_nine_of_diagonalTestFrame
+
+-- The affine descent: the block form at the transported probe, the chart of the rescaled
+-- design, the deficit `step^2 g(step)`, the active-block bound, and the multiplier-free kill
+-- of a crux from a flat pair with `q > 0`
+#print axioms Gtz.dotProduct_blockForm_le
+#print axioms Gtz.affineChart_mul_self
+#print axioms Gtz.trace_affineChart
+#print axioms Gtz.affineChart_submatrix
+#print axioms Gtz.affineRawWeight_eq
+#print axioms Gtz.affineDeficit_eq
+#print axioms Gtz.chartPointGap_submatrix_eq
+#print axioms Gtz.det_scaledAtomRows_submatrix_ne_zero
+#print axioms Gtz.lambdaMinMat_affineBlock_le
+#print axioms Gtz.continuousAt_affineChart
+#print axioms Gtz.affineConfig_zero
+#print axioms Gtz.SixThreeCrux.false_of_affineFlatPair
+#print axioms Gtz.isEmpty_sixThreeCrux_of_affineDescentLaw
+#print axioms Gtz.gtzWeighted_six_three_of_affineDescentLaw
 
 -- Fork LR, the flat-critical trace law in the family form and its implication to the
 -- flat-critical descent law, with the average law through the high-count law
