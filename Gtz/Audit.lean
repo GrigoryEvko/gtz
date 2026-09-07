@@ -1996,6 +1996,8 @@ import Gtz.Wave.DiagonalRemainderNine
 import Gtz.Wave.DiagonalTestFrameForm
 import Gtz.Wave.AffineDescent
 import Gtz.Wave.ShareFlatExclusion
+import Gtz.Wave.ShareFlatCoplanar
+import Gtz.Wave.CommonNormalDescent
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -47065,6 +47067,28 @@ and the primitive tie package. -/
 #print axioms Gtz.SixThreeCrux.false_of_shareFlat_of_sum_ne_zero
 #print axioms Gtz.SixThreeCrux.false_of_shareFlat_of_motion_of_card_eq_six
 #print axioms Gtz.SixThreeCrux.shareFlat_sum_eq_zero_and_motion_eq_zero_of_card_eq_six
+
+-- The stress matrix of a share-flat direction, the coplanar tight vectors at a count-six crux,
+-- and the share matrix under a spanning selection
+#print axioms Gtz.shareStressMatrix_eq
+#print axioms Gtz.shareStressMatrix_transpose
+#print axioms Gtz.scaledAtomRows_mulVec_shareStressMatrix
+#print axioms Gtz.SixThreeCrux.shareStressMatrix_ne_zero
+#print axioms Gtz.SixThreeCrux.exists_normal_of_shareFlat_of_card_eq_six
+#print axioms Gtz.SixThreeCrux.shareFlat_eq_zero_of_card_eq_six_of_span
+
+-- The common-normal descent: the tight vectors of a count-six crux span, and its share matrix
+-- is nonsingular
+#print axioms Gtz.normalSkew_transpose
+#print axioms Gtz.normalSkew_mulVec
+#print axioms Gtz.extendVec_apply_embed
+#print axioms Gtz.extendVec_apply_of_notMem
+#print axioms Gtz.restrictVec_extendVec
+#print axioms Gtz.extendVec_ne_zero
+#print axioms Gtz.SixThreeCrux.false_of_common_normal_of_card_eq_six
+#print axioms Gtz.SixThreeCrux.normal_eq_zero_of_card_eq_six
+#print axioms Gtz.SixThreeCrux.shareFlat_eq_zero_of_card_eq_six
+#print axioms Gtz.SixThreeCrux.exists_tightSelection_shareFlat_eq_zero_of_card_eq_six
 
 -- Fork LR, the flat-critical trace law in the family form and its implication to the
 -- flat-critical descent law, with the average law through the high-count law

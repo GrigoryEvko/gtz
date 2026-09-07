@@ -8318,6 +8318,14 @@ import Gtz.Wave.AffineDescent
 -- weights, the kill of a nonzero weight sum at any count, and the kill of a nonzero motion at a
 -- crux with six active triples through a crux with fewer active triples
 import Gtz.Wave.ShareFlatExclusion
+-- A share-flat direction with zero motion at every active triple of a count-six crux is a
+-- stress on the atom dyads that annihilates every tight vector; a crux is stress-free, so the
+-- six tight vectors lie in a plane, and with a spanning selection the share matrix is nonsingular
+import Gtz.Wave.ShareFlatCoplanar
+-- The common-normal descent: a normal orthogonal to every tight vector of a count-six crux gives
+-- a flat skew with a negative multiplier average at explicit Löwner test vectors, so the tight
+-- vectors span and the share matrix of a count-six crux is nonsingular
+import Gtz.Wave.CommonNormalDescent
 -- The flat-weight exclusion with no support hypothesis: a chain of perturbed cruxes, a
 -- repeat by pigeonhole, and the two-step kernel lemma. No crux has a nonzero flat weight
 -- direction, the active count is at least six, and the count-five rung closes.
