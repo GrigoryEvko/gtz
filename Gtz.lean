@@ -8357,6 +8357,10 @@ import Gtz.Wave.LevelFlip
 -- `N⁻¹ σ_T / ρ_T`, the dual multipliers `μ_T ρ_T²`, the dual assembly `N⁻¹ M Ξ M N⁻¹` with diagonal
 -- one sixth, the dual commutation, and the dual annihilator through the affine kill
 import Gtz.Wave.LevelFlipSelection
+-- The two-sided affine sandwich at a crux: every chart flat pair has its frame pairing between
+-- the two weighted squares of the weight direction, the upper half by the affine kill and the
+-- lower half through the flip, so the leak form is positive off the constants
+import Gtz.Wave.AffineSandwich
 -- The flat-weight exclusion with no support hypothesis: a chain of perturbed cruxes, a
 -- repeat by pigeonhole, and the two-step kernel lemma. No crux has a nonzero flat weight
 -- direction, the active count is at least six, and the count-five rung closes.

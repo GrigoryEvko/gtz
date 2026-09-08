@@ -2005,6 +2005,7 @@ import Gtz.Wave.ShareOrLeakSixThree
 import Gtz.Wave.FivePositiveMultipliers
 import Gtz.Wave.LevelFlip
 import Gtz.Wave.LevelFlipSelection
+import Gtz.Wave.AffineSandwich
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -47252,6 +47253,26 @@ and the primitive tie package. -/
 #print axioms Gtz.scaledSpill_apply_sq
 #print axioms Gtz.scaledSpill_ne_zero
 #print axioms Gtz.SixThreeCrux.dualShareFlat_eq_zero_of_card_eq_six
+
+-- Fork LR, the two-sided affine sandwich at a crux and the positivity of the leak form
+#print axioms Gtz.affineDrift_flipFrameDir
+#print axioms Gtz.flatDefect_flipTightDir
+#print axioms Gtz.flipFrameDir
+#print axioms Gtz.flipTightDir_isChartTightDirection_levelFlipCrux
+#print axioms Gtz.IsChartFlatPair
+#print axioms Gtz.isChartFlatPair_flip
+#print axioms Gtz.leakRow
+#print axioms Gtz.SixThreeCrux.affineDrift_nonpos_of_chartFlatPair
+#print axioms Gtz.SixThreeCrux.affineSandwich
+#print axioms Gtz.SixThreeCrux.dualDrift_nonpos_of_chartFlatPair
+#print axioms Gtz.SixThreeCrux.pos_dotProduct_of_chartFlatPair
+#print axioms Gtz.SixThreeCrux.primalDrift_nonneg_of_chartFlatPair
+#print axioms Gtz.spillSquare
+#print axioms Gtz.spillSquare_eq_levelSpill_sq
+#print axioms Gtz.spillSquare_flipTightDir
+#print axioms Gtz.tightRow
+#print axioms Gtz.tightSquare
+#print axioms Gtz.tightSquare_flipTightDir
 #print axioms Gtz.spillNorm
 #print axioms Gtz.spillNorm_ne_zero
 #print axioms Gtz.spillNorm_pos
