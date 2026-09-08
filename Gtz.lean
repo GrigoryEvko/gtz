@@ -8353,6 +8353,10 @@ import Gtz.Wave.FivePositiveMultipliers
 -- with the same weights, its objective is the crux's, its argmax family is the family of
 -- complements, so it is the chart point of a crux, and the flip is an involution
 import Gtz.Wave.LevelFlip
+-- The stationary selection transports through the level flip: the dual tight vectors
+-- `N⁻¹ σ_T / ρ_T`, the dual multipliers `μ_T ρ_T²`, the dual assembly `N⁻¹ M Ξ M N⁻¹` with diagonal
+-- one sixth, the dual commutation, and the dual annihilator through the affine kill
+import Gtz.Wave.LevelFlipSelection
 -- The flat-weight exclusion with no support hypothesis: a chain of perturbed cruxes, a
 -- repeat by pigeonhole, and the two-step kernel lemma. No crux has a nonzero flat weight
 -- direction, the active count is at least six, and the count-five rung closes.

@@ -2004,6 +2004,7 @@ import Gtz.Wave.PositiveTightSpan
 import Gtz.Wave.ShareOrLeakSixThree
 import Gtz.Wave.FivePositiveMultipliers
 import Gtz.Wave.LevelFlip
+import Gtz.Wave.LevelFlipSelection
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -47210,6 +47211,55 @@ and the primitive tie package. -/
 #print axioms Gtz.le_chartBlockValue_of_chartBlockDominatesAtValue
 #print axioms Gtz.levelFlipChart
 #print axioms Gtz.levelFlipChart_levelFlipCrux
+
+-- Fork LR, the stationary selection through the level flip: the flipped selection is a full
+-- selection of the flipped crux, and the dual share-flat exclusion
+#print axioms Gtz.assembly_apply_self
+#print axioms Gtz.assembly_conj
+#print axioms Gtz.assembly_mul_chart_apply
+#print axioms Gtz.atomMatrix_matrix_mulVec
+#print axioms Gtz.chart_mul_assembly_apply
+#print axioms Gtz.chart_mul_assembly_mul_chart
+#print axioms Gtz.chart_mulVec_apply_eq_sqrt_mul
+#print axioms Gtz.chart_mulVec_dotProduct_self_eq
+#print axioms Gtz.chart_mulVec_tightDir_eq_levelWeight_mul
+#print axioms Gtz.compl_mem_of_mem_image_compl
+#print axioms Gtz.diagonal_mul_levelScaling_comm
+#print axioms Gtz.diagonal_mul_levelScalingInv_comm
+#print axioms Gtz.flip_annihilator
+#print axioms Gtz.flipAssembly_diagonal
+#print axioms Gtz.flipAssembly_eq
+#print axioms Gtz.flip_bracket_identity
+#print axioms Gtz.flipChart_mul_flipAssembly
+#print axioms Gtz.flipMultiplier
+#print axioms Gtz.flipMultiplier_nonneg
+#print axioms Gtz.flipTightDir
+#print axioms Gtz.flipTightDir_isChartTightDirection
+#print axioms Gtz.levelFlipChart_mulVec_flipTightDir_apply
+#print axioms Gtz.levelFlipChart_mulVec_scaledSpill
+#print axioms Gtz.levelFlipCrux_selection
+#print axioms Gtz.levelFlipGap_mulVec_scaledSpill
+#print axioms Gtz.levelGap_mul_assembly_mul_levelGap_apply
+#print axioms Gtz.levelGap_mul_assembly_mul_levelGap_apply_eq_sum
+#print axioms Gtz.levelScalingInv_transpose
+#print axioms Gtz.levelSpill
+#print axioms Gtz.levelSpill_apply_of_mem
+#print axioms Gtz.levelSpill_apply_of_notMem
+#print axioms Gtz.levelSpill_ne_zero
+#print axioms Gtz.scaledSpill
+#print axioms Gtz.scaledSpill_apply
+#print axioms Gtz.scaledSpill_apply_of_mem
+#print axioms Gtz.scaledSpill_apply_sq
+#print axioms Gtz.scaledSpill_ne_zero
+#print axioms Gtz.SixThreeCrux.dualShareFlat_eq_zero_of_card_eq_six
+#print axioms Gtz.spillNorm
+#print axioms Gtz.spillNorm_ne_zero
+#print axioms Gtz.spillNorm_pos
+#print axioms Gtz.spillNorm_sq
+#print axioms Gtz.sum_flipMultiplier
+#print axioms Gtz.tightDir_mul_chart_mulVec
+#print axioms Gtz.tightDir_mul_levelSpill
+#print axioms Gtz.weight_mul_atom_dotProduct_sq
 #print axioms Gtz.levelFlipChart_mul_self
 #print axioms Gtz.levelFlipChart_transpose
 #print axioms Gtz.levelFlipCrux
