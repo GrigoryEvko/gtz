@@ -8386,3 +8386,17 @@ import Gtz.Wave.FamilyPatternPrune
 -- repeat by pigeonhole, and the two-step kernel lemma. No crux has a nonzero flat weight
 -- direction, the active count is at least six, and the count-five rung closes.
 import Gtz.Wave.FlatWeightExclusionGeneral
+-- The dual leverage count through the flip: the cross assembly vanishes at every count, the two
+-- leverage hat matrices are orthogonal rank-three projectors, and their diagonals add to one at a
+-- count-six crux. A block of multiplier zero breaks the identity, so every count-six crux carries
+-- SIX positive multipliers.
+import Gtz.Wave.DualLeverageCount
+-- The rank split of the assembly along the chart, and the kernel-side spanning law by a
+-- second-order kill with no Loewner lift. The assembly of a count-six crux is invertible.
+import Gtz.Wave.LeverageRankCount
+-- The determinant layer of the leverage: the atom identity from the characteristic cubic, the
+-- determinant window from the second compound, and the level of a count-six crux in closed form.
+import Gtz.Wave.LeverageDeterminant
+-- The whitened configuration: the level Parseval, the sphere, the row law and the trace law, the
+-- maximality of the weight total among dominating probe weights, and the ceiling Prop.
+import Gtz.Wave.WhitenedConfiguration

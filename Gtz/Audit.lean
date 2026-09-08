@@ -2013,6 +2013,10 @@ import Gtz.Wave.SixPositiveMultipliers
 import Gtz.Wave.TightSpillKernels
 import Gtz.Wave.PairKernelStochastic
 import Gtz.Wave.FamilyPatternPrune
+import Gtz.Wave.DualLeverageCount
+import Gtz.Wave.LeverageRankCount
+import Gtz.Wave.LeverageDeterminant
+import Gtz.Wave.WhitenedConfiguration
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -47514,3 +47518,155 @@ and the primitive tie package. -/
 -- collapse identity at a weight direction
 #print axioms Gtz.averageStraightCoefficient_diagonalTestWeight_eq
 #print axioms Gtz.averageDescentLawSixThree_of_diagonalTestAverage
+
+-- Fork LR, the dual leverage count through the flip: the cross assembly vanishes at every count,
+-- the two leverage hat matrices are orthogonal rank-three projectors on the family, their
+-- diagonals add to one at a count-six crux, and a zero multiplier breaks the identity, so every
+-- count-six crux carries SIX positive multipliers
+#print axioms Gtz.chart_chartPointOfDesign_levelFlipCrux
+#print axioms Gtz.chart_mul_scaledAtomRows
+#print axioms Gtz.complementary_leverage
+#print axioms Gtz.crossDyadAssembly
+#print axioms Gtz.crossDyadAssembly_eq_frames
+#print axioms Gtz.crossDyadAssembly_eq_zero
+#print axioms Gtz.crossDyadAssembly_self
+#print axioms Gtz.dotProduct_crossDyadAssembly_mulVec
+#print axioms Gtz.dotProduct_dyadAssembly_inv_comm
+#print axioms Gtz.dotProduct_dyadAssembly_inv_left
+#print axioms Gtz.dualLeverage_eq_leverage_levelFlipCrux
+#print axioms Gtz.dualTightVec
+#print axioms Gtz.dyadAssembly_det_isUnit_of_span
+#print axioms Gtz.dyadAssembly_dualTightVec_det_isUnit
+#print axioms Gtz.dyadAssembly_inv_transpose
+#print axioms Gtz.dyadAssembly_levelFlipCrux_eq
+#print axioms Gtz.dyadAssembly_rangeTightVec_det_isUnit
+#print axioms Gtz.dyadAssembly_transpose
+#print axioms Gtz.flipMultiplier_compl
+#print axioms Gtz.levelFlipChart_mul_scaledAtomRows_levelFlipCrux
+#print axioms Gtz.levelGap_mul_levelScalingInv_mul_levelFlipChart
+#print axioms Gtz.levelScaling_add_diag_mul_levelScalingInv_mul_diag
+#print axioms Gtz.leverageHat
+#print axioms Gtz.leverageHat_apply
+#print axioms Gtz.leverageHat_diag
+#print axioms Gtz.leverageHat_mul_apply
+#print axioms Gtz.leverageHat_mul_eq_zero
+#print axioms Gtz.leverageHat_mul_self
+#print axioms Gtz.leverageHat_transpose
+#print axioms Gtz.pos_mult_of_complementary_leverage
+#print axioms Gtz.rangeTightVec
+#print axioms Gtz.rangeTightVec_levelFlipCrux_compl
+#print axioms Gtz.scaledSpill_eq_mulVec
+#print axioms Gtz.SixThreeCrux.card_filter_pos_multiplier_eq_six
+#print axioms Gtz.SixThreeCrux.exists_tightSelection_card_filter_pos_eq_six
+#print axioms Gtz.SixThreeCrux.leverage_add_dualLeverage_eq_one
+#print axioms Gtz.SixThreeCrux.leverage_add_leverage_levelFlipCrux_eq_one
+#print axioms Gtz.SixThreeCrux.pos_multiplier_of_card_eq_six
+#print axioms Gtz.SixThreeCrux.six_le_card_filter_pos_multiplier
+#print axioms Gtz.sum_subtype_family
+#print axioms Gtz.trace_leverageHat
+#print axioms Gtz.transpose_scaledAtomRows_mul_chart
+#print axioms Gtz.vecMulVec_self_mulVec_right
+#print axioms Gtz.vecMulVec_smul_smul
+#print axioms Gtz.vecMulVec_transpose_mulVec
+
+-- Fork LR, the rank split of the assembly along the chart and the kernel-side spanning law: the
+-- commutation gives a zero cross block, the kernel half is a second-order kill with no Loewner
+-- lift and no pseudo-inverse, and the assembly of a count-six crux is invertible
+#print axioms Gtz.chartFlatFunctional_kernel_range
+#print axioms Gtz.chart_mulVec_normalSkew_mulVec
+#print axioms Gtz.chartSlopeMatrix_kernel_range_mulVec
+#print axioms Gtz.chartStraightCurvature_kernel_range
+#print axioms Gtz.dotProduct_eq_zero_of_kernel_of_range
+#print axioms Gtz.exists_dotProduct_eq_zero_and_ne_zero
+#print axioms Gtz.normalSkew_kernel_range_mulVec
+#print axioms Gtz.normalSkew_mulVec_chart
+#print axioms Gtz.SixThreeCrux.assembly_mulVec_eq_zero_of_card_eq_six
+#print axioms Gtz.SixThreeCrux.false_of_kernel_normal_of_card_eq_six
+#print axioms Gtz.SixThreeCrux.isUnit_det_assembly_of_card_eq_six
+#print axioms Gtz.SixThreeCrux.kernelNormal_eq_zero_of_card_eq_six
+
+-- Fork LR, the determinant layer of the leverage: the second compound of the assembly, the
+-- determinant window at every atom, the atom identity from the characteristic cubic, the
+-- determinant floor, and the level of a count-six crux in closed form from six determinants
+#print axioms Gtz.adjugate_add_eq
+#print axioms Gtz.adjugatePolar
+#print axioms Gtz.adjugatePolar_add_right
+#print axioms Gtz.adjugatePolar_smul_right
+#print axioms Gtz.adjugatePolar_sum_right
+#print axioms Gtz.adjugatePolar_zero_right
+#print axioms Gtz.adjugate_vecMulVec_self
+#print axioms Gtz.atomDyadAssembly
+#print axioms Gtz.atomDyadAssembly_add_coAtomDyadAssembly
+#print axioms Gtz.atomDyadAssembly_posSemidef
+#print axioms Gtz.atomLeverageDet
+#print axioms Gtz.atomLeverageDet_eq_zero_of_card_le_two
+#print axioms Gtz.atomLeverageDet_nonneg
+#print axioms Gtz.atomLeverageDet_of_card_eq_three
+#print axioms Gtz.atomLeverageTrace
+#print axioms Gtz.coAtomDyadAssembly
+#print axioms Gtz.coAtomDyadAssembly_posSemidef
+#print axioms Gtz.coAtomLeverageDet
+#print axioms Gtz.coAtomLeverageDet_nonneg
+#print axioms Gtz.cubic_elimination
+#print axioms Gtz.det_atomDyadAssembly_of_card_eq_three
+#print axioms Gtz.det_dyadAssembly_eq_zero_of_card_le_two
+#print axioms Gtz.det_inv_mul_atomDyadAssembly
+#print axioms Gtz.det_one_sub_inv_mul_atomDyadAssembly
+#print axioms Gtz.det_smul_one_sub_eq_characteristicCubic
+#print axioms Gtz.det_three_dyads
+#print axioms Gtz.dotProduct_adjugate_dyadAssembly_mono
+#print axioms Gtz.dotProduct_adjugatePolar_vecMulVec
+#print axioms Gtz.dyadAssembly_eq_of_subset
+#print axioms Gtz.dyadAssembly_sub_atomDyadAssembly
+#print axioms Gtz.SixThreeCrux.atomDyadAssembly_mulVec_frame
+#print axioms Gtz.SixThreeCrux.atomLeverageDet_le_levelWeight
+#print axioms Gtz.SixThreeCrux.atomLeverageTrace_eq
+#print axioms Gtz.SixThreeCrux.atomLeverageTrace_le_of_card_le_two
+#print axioms Gtz.SixThreeCrux.atomLeverageTrace_le_two_add
+#print axioms Gtz.SixThreeCrux.coAtomLeverageDet_le
+#print axioms Gtz.SixThreeCrux.det_atomDyadAssembly_le
+#print axioms Gtz.SixThreeCrux.det_coAtomDyadAssembly_le
+#print axioms Gtz.SixThreeCrux.det_dyadAssembly_pos
+#print axioms Gtz.SixThreeCrux.det_levelWeight_smul_assembly_sub_atom_eq_zero
+#print axioms Gtz.SixThreeCrux.frame_dotProduct_dyadAssembly_mulVec
+#print axioms Gtz.SixThreeCrux.isUnit_det_dyadAssembly
+#print axioms Gtz.SixThreeCrux.scaledAtomRows_ne_zero
+#print axioms Gtz.SixThreeCrux.sum_atomLeverageDet_ratio_le_six
+#print axioms Gtz.SixThreeCrux.sum_levelWeight_eq_of_card_eq_six
+#print axioms Gtz.SixThreeCrux.two_lt_sum_atomLeverageDet_of_card_eq_six
+#print axioms Gtz.SixThreeCrux.two_lt_sum_atomLeverageDet_ratio
+#print axioms Gtz.SixThreeCrux.two_lt_sum_atomLeverageDet_ratio_high_degree
+#print axioms Gtz.smul_one_eq_scalarThree
+#print axioms Gtz.sum_atomLeverageTrace_eq_nine
+#print axioms Gtz.sum_insert_sum_insert_of_symm
+#print axioms Gtz.sum_trace_inv_mul_atomDyadAssembly
+#print axioms Gtz.trace_inv_mul_atomDyadAssembly
+#print axioms Gtz.two_mul_dotProduct_adjugate_dyadAssembly
+
+-- Fork LR, the whitened configuration of a crux: the level Parseval, the sphere at every atom, the
+-- row law as a named theorem, the trace law, the maximality of the weight total among the probe
+-- weights that keep every active triple dominant, and the level ceiling Prop
+#print axioms Gtz.dotProduct_scaledAtomRows_dyadAssembly
+#print axioms Gtz.dotProduct_scaledAtomRows_rangeTight
+#print axioms Gtz.dotProduct_shiftedAtom
+#print axioms Gtz.dotProduct_shiftedAtom_dyadAssembly
+#print axioms Gtz.inv_sqrt_mul_inv_sqrt
+#print axioms Gtz.isSixThreeActiveCountExcluded_six_of_whitenedLevelCeiling
+#print axioms Gtz.shiftedAtom
+#print axioms Gtz.shiftedBlockSum
+#print axioms Gtz.shiftedBlockSum_mulVec_rangeTight
+#print axioms Gtz.six_mul_trace_dyadAssembly_eq_sum_levelWeight
+#print axioms Gtz.SixThreeCrux.exists_whitenedConfiguration
+#print axioms Gtz.SixThreeCrux.posDef_dyadAssembly
+#print axioms Gtz.SixThreeCrux.sum_le_sum_levelWeight_of_shiftedDomination
+#print axioms Gtz.smul_atomMatrix_shiftedAtom
+#print axioms Gtz.sum_ite_smul_rangeTight_eq_smul_dyadAssembly_mulVec
+#print axioms Gtz.sum_ite_smul_rangeTight_eq_smul_dyadAssembly_mulVec_shiftedAtom
+#print axioms Gtz.sum_le_sum_levelWeight_of_shiftedDomination
+#print axioms Gtz.sum_levelWeight_eq_one_add_six_mul
+#print axioms Gtz.sum_levelWeight_eq_six_mul_sum_multiplier_normSq
+#print axioms Gtz.sum_levelWeight_le_sum_trace_of_dualFamily
+#print axioms Gtz.sum_smul_atomMatrix_shiftedAtom
+#print axioms Gtz.trace_dyadAssembly
+#print axioms Gtz.transpose_scaledAtomRows_mulVec
+#print axioms Gtz.WhitenedLevelCeilingSixThree
