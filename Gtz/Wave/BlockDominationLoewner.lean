@@ -658,7 +658,7 @@ the shifted Loewner half to the whitened one.  With the root of six times the as
 count-six crux carries by `Gtz.SixThreeCrux.posDef_dyadAssembly`, the congruent atoms are the
 UNIT vectors `z_c` of `Gtz.SixThreeCrux.exists_whitenedConfiguration`, the frame operator
 `root rootᵀ` is `U = Σ_c w_c z_c z_cᵀ` by
-`Gtz.sum_smul_atomMatrix_mulVec_shiftedAtom`, and the block is `G_T = Σ_{c ∈ T} z_c z_cᵀ`.  So
+the level Parseval of the shifted atoms, and the block is `G_T = Σ_{c ∈ T} z_c z_cᵀ`.  So
 this theorem is the missing semidefinite half of the block dictionary, in the frame in which the
 whitened configuration states it.
 
