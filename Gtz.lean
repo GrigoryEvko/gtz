@@ -8373,6 +8373,15 @@ import Gtz.Wave.LeakResolvent
 -- The degree law of the positive multiplier support at a count-six crux, by a leverage count
 -- against the weight sum
 import Gtz.Wave.SixPositiveMultipliers
+-- The tight and spill distributions of an active triple, the flatness of a chart flat pair as a
+-- scaled difference of two probability laws on complementary supports, and the two Hall bounds
+import Gtz.Wave.TightSpillKernels
+-- The pair kernel of the tight squares against the multipliers: a symmetric doubly stochastic
+-- positive semidefinite matrix, with the Dirichlet identity, the diagonal floor and the trace floor
+import Gtz.Wave.PairKernelStochastic
+-- The dual degree law of the positive multiplier support, from the degree law at the flipped crux,
+-- and the crossing law of the positive blocks against a proper set of atoms
+import Gtz.Wave.FamilyPatternPrune
 -- The flat-weight exclusion with no support hypothesis: a chain of perturbed cruxes, a
 -- repeat by pigeonhole, and the two-step kernel lemma. No crux has a nonzero flat weight
 -- direction, the active count is at least six, and the count-five rung closes.

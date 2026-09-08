@@ -2010,6 +2010,9 @@ import Gtz.Wave.TransferPairLaw
 import Gtz.Wave.LeakDiagonalSign
 import Gtz.Wave.LeakResolvent
 import Gtz.Wave.SixPositiveMultipliers
+import Gtz.Wave.TightSpillKernels
+import Gtz.Wave.PairKernelStochastic
+import Gtz.Wave.FamilyPatternPrune
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -47329,6 +47332,79 @@ and the primitive tie package. -/
 #print axioms Gtz.SixThreeCrux.positiveDegree_le_three_of_card_filter_pos_eq_five
 #print axioms Gtz.SixThreeCrux.positiveDegree_lt_card_filter_pos
 #print axioms Gtz.SixThreeCrux.two_mul_card_degree_one_add_card_degree_two_le_three
+
+-- Fork LR, the tight and spill distributions, the flatness as a difference of probability laws,
+-- and the Hall bounds of the two couplings
+#print axioms Gtz.SixThreeCrux.spillCombo_lt_tightCombo_of_card_eq_six
+#print axioms Gtz.SixThreeCrux.spillCombo_lt_tightCombo_of_chartFlatPair
+#print axioms Gtz.exists_chartFlatPair_of_card_eq_six
+#print axioms Gtz.exists_tightRow_eq_of_card_eq_six
+#print axioms Gtz.isChartFlatPair_iff_prob
+#print axioms Gtz.leakRow_eq_spillMass_mul_sub
+#print axioms Gtz.multiplier_le_half
+#print axioms Gtz.six_mul_sum_multiplier_le_card_biUnion
+#print axioms Gtz.six_mul_sum_multiplier_mul_spillMass_le
+#print axioms Gtz.spillCombo
+#print axioms Gtz.spillMass
+#print axioms Gtz.spillMass_eq_tightRow_pairMass
+#print axioms Gtz.spillMass_pos
+#print axioms Gtz.spillProb
+#print axioms Gtz.spillProb_eq_zero_of_mem
+#print axioms Gtz.spillSquare_eq_zero_of_mem
+#print axioms Gtz.spillSquare_nonneg
+#print axioms Gtz.sum_family_mul_leakRow_eq
+#print axioms Gtz.sum_multiplier_leakEntry_eq_zero
+#print axioms Gtz.sum_multiplier_mul_leakRow_eq_zero
+#print axioms Gtz.sum_multiplier_mul_sum_le_of_support
+#print axioms Gtz.sum_multiplier_spillMass_eq
+#print axioms Gtz.sum_multiplier_spillMass_mul_tiltTight_eq
+#print axioms Gtz.sum_multiplier_spillSquare_eq
+#print axioms Gtz.sum_multiplier_tightSquare_eq
+#print axioms Gtz.sum_spillProb_eq_one
+#print axioms Gtz.sum_spillSquare_mul_tightSquare_eq_zero
+#print axioms Gtz.sum_tightSquare_eq_one
+#print axioms Gtz.sum_tiltTight_eq_one
+#print axioms Gtz.tightCombo
+#print axioms Gtz.tightSquare_eq_zero_of_notMem
+#print axioms Gtz.tightSquare_nonneg
+#print axioms Gtz.tiltTight
+#print axioms Gtz.tiltTight_eq_zero_of_notMem
+
+-- Fork LR, the doubly stochastic pair kernel, its Dirichlet identity and its two floors
+#print axioms Gtz.SixThreeCrux.exists_pairKernel
+#print axioms Gtz.SixThreeCrux.exists_spillPairKernel
+#print axioms Gtz.atomMultiplier
+#print axioms Gtz.dotProduct_one_sub_pairKernel_mulVec
+#print axioms Gtz.dotProduct_pairKernel_mulVec
+#print axioms Gtz.inv_six_le_atomMultiplier
+#print axioms Gtz.one_le_six_mul_atomMultiplier_mul_pairKernel_diag
+#print axioms Gtz.one_le_three_mul_sum_tightSquare_sq
+#print axioms Gtz.pairKernel
+#print axioms Gtz.pairKernel_apply
+#print axioms Gtz.pairKernel_apply_le_one
+#print axioms Gtz.pairKernel_apply_nonneg
+#print axioms Gtz.pairKernel_transpose
+#print axioms Gtz.posSemidef_one_sub_pairKernel
+#print axioms Gtz.posSemidef_pairKernel
+#print axioms Gtz.six_mul_multiplier_mul_sum_tightSquare_sq_le_one
+#print axioms Gtz.six_mul_multiplier_mul_tightSquare_le_one
+#print axioms Gtz.spillPairKernel
+#print axioms Gtz.sq_le_one_of_sum_sq_eq_one
+#print axioms Gtz.sq_sum_tightSquare_mul_le
+#print axioms Gtz.sum_atomMultiplier_eq_three
+#print axioms Gtz.sum_pairKernel_row
+#print axioms Gtz.sum_sq_eq_one_of_dotProduct_self
+#print axioms Gtz.two_le_sum_pairKernel_diag
+#print axioms Gtz.two_le_trace_pairKernel
+
+-- Fork LR, the dual degree law and the crossing law of the positive blocks
+#print axioms Gtz.SixThreeCrux.card_degree_of_card_filter_pos_eq_five
+#print axioms Gtz.SixThreeCrux.eq_empty_or_eq_univ_of_positive_blocks_split
+#print axioms Gtz.SixThreeCrux.exists_positive_block_crossing
+#print axioms Gtz.SixThreeCrux.positiveDegree_eq_two_or_eq_three_of_card_filter_pos_eq_five
+#print axioms Gtz.SixThreeCrux.positiveDegree_flipMultiplier_add_positiveDegree
+#print axioms Gtz.SixThreeCrux.two_mul_card_degree_top_add_card_degree_next_le_three
+#print axioms Gtz.filter_pos_flipMultiplier_eq_image
 #print axioms Gtz.card_degree_split
 #print axioms Gtz.dotProduct_dyadAssembly_comm
 #print axioms Gtz.dotProduct_dyadAssembly_mulVec
