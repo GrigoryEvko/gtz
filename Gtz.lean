@@ -8361,6 +8361,18 @@ import Gtz.Wave.LevelFlipSelection
 -- the two weighted squares of the weight direction, the upper half by the affine kill and the
 -- lower half through the flip, so the leak form is positive off the constants
 import Gtz.Wave.AffineSandwich
+-- Every zero-sum weight direction at a count-six crux carries a chart flat pair, so the
+-- sandwich applies at the transfer between two atoms and gives fifteen exact windows
+import Gtz.Wave.TransferPairLaw
+-- The single-atom frame direction: the weight direction it carries is nonnegative and bounded,
+-- and a variance bound removes the weight direction from the right side of the lower half
+import Gtz.Wave.LeakDiagonalSign
+-- The resolvent law of the leak operator in its inverse-free form, the flip dictionary of the
+-- tight and spill squares, and the dual spanning law at a count-six crux
+import Gtz.Wave.LeakResolvent
+-- The degree law of the positive multiplier support at a count-six crux, by a leverage count
+-- against the weight sum
+import Gtz.Wave.SixPositiveMultipliers
 -- The flat-weight exclusion with no support hypothesis: a chain of perturbed cruxes, a
 -- repeat by pigeonhole, and the two-step kernel lemma. No crux has a nonzero flat weight
 -- direction, the active count is at least six, and the count-five rung closes.

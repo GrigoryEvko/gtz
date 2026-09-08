@@ -2006,6 +2006,10 @@ import Gtz.Wave.FivePositiveMultipliers
 import Gtz.Wave.LevelFlip
 import Gtz.Wave.LevelFlipSelection
 import Gtz.Wave.AffineSandwich
+import Gtz.Wave.TransferPairLaw
+import Gtz.Wave.LeakDiagonalSign
+import Gtz.Wave.LeakResolvent
+import Gtz.Wave.SixPositiveMultipliers
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -47266,6 +47270,78 @@ and the primitive tie package. -/
 #print axioms Gtz.SixThreeCrux.affineSandwich
 #print axioms Gtz.SixThreeCrux.dualDrift_nonpos_of_chartFlatPair
 #print axioms Gtz.SixThreeCrux.pos_dotProduct_of_chartFlatPair
+
+-- Fork LR, the existence of a chart flat pair at every zero-sum weight direction, and the
+-- fifteen transfer windows at a count-six crux
+#print axioms Gtz.SixThreeCrux.exists_chartFlatPair_of_sum_eq_zero_of_card_eq_six
+#print axioms Gtz.SixThreeCrux.exists_sandwich_of_sum_eq_zero_of_card_eq_six
+#print axioms Gtz.SixThreeCrux.exists_tightSelection_transferWindow_of_card_eq_six
+#print axioms Gtz.SixThreeCrux.exists_transferWindow_of_card_eq_six
+#print axioms Gtz.SixThreeCrux.pos_transfer_of_card_eq_six
+#print axioms Gtz.chartFlatFunctional_diagonalInducedSkew_eq_leakRow
+#print axioms Gtz.dotProduct_transferDir
+#print axioms Gtz.exists_mulVec_eq_of_ker_const_of_vecMul_eq_zero
+#print axioms Gtz.sq_transferDir
+#print axioms Gtz.sum_div_transferDir
+#print axioms Gtz.sum_mul_pi_single
+#print axioms Gtz.sum_transferDir
+#print axioms Gtz.transferDir
+
+-- Fork LR, the single-atom frame direction and the variance bound
+#print axioms Gtz.SixThreeCrux.singleFrame_weight_le
+#print axioms Gtz.SixThreeCrux.singleFrame_weight_nonneg
+#print axioms Gtz.SixThreeCrux.sum_sq_div_le_frameVariance_of_chartFlatPair
+#print axioms Gtz.SixThreeCrux.sum_sq_div_le_two_mul_of_singleFrame
+#print axioms Gtz.sum_singleFrame_mul
+
+-- Fork LR, the resolvent law of the leak operator, the flip dictionary, and the dual spanning law
+#print axioms Gtz.SixThreeCrux.dualSpan_eq_zero_of_card_eq_six
+#print axioms Gtz.card_filter_pos_flipMultiplier
+#print axioms Gtz.dualLeakOp_spillRow_eq
+#print axioms Gtz.dualRangeVec
+#print axioms Gtz.dualRangeVec_apply
+#print axioms Gtz.flipMultiplier_pos_iff
+#print axioms Gtz.leakEntry
+#print axioms Gtz.leakEntry_eq_weight_mul_sub
+#print axioms Gtz.leakEntry_flip_eq
+#print axioms Gtz.leakOp_mulVec_one_eq_zero
+#print axioms Gtz.leakRow_eq_sum_leakEntry
+#print axioms Gtz.leakRow_flip_eq
+#print axioms Gtz.leakRow_flip_eq_zero_iff
+#print axioms Gtz.levelFlipChart_mulVec_dualRangeVec
+#print axioms Gtz.levelPairMass
+#print axioms Gtz.levelPairMass_levelFlipCrux
+#print axioms Gtz.levelPairMass_ne_zero
+#print axioms Gtz.levelPairMass_pos
+#print axioms Gtz.not_isUnit_leakOp
+#print axioms Gtz.resolvent_core
+#print axioms Gtz.resolvent_inverseFree
+#print axioms Gtz.resolvent_law_of_isUnit
+#print axioms Gtz.spillRow
+#print axioms Gtz.spillSquare_flip_eq
+#print axioms Gtz.sum_leakEntry_eq_zero
+#print axioms Gtz.tightRow_eq_zero_imp
+#print axioms Gtz.tightSquare_flip_eq
+
+-- Fork LR, the degree law of the positive multiplier support
+#print axioms Gtz.SixThreeCrux.card_filter_pos_ne_four_of_degree_law
+#print axioms Gtz.SixThreeCrux.one_le_positiveDegree
+#print axioms Gtz.SixThreeCrux.positiveDegree_le_three_of_card_filter_pos_eq_five
+#print axioms Gtz.SixThreeCrux.positiveDegree_lt_card_filter_pos
+#print axioms Gtz.SixThreeCrux.two_mul_card_degree_one_add_card_degree_two_le_three
+#print axioms Gtz.card_degree_split
+#print axioms Gtz.dotProduct_dyadAssembly_comm
+#print axioms Gtz.dotProduct_dyadAssembly_mulVec
+#print axioms Gtz.dotProduct_inv_mulVec_le_sum_mul_sq
+#print axioms Gtz.dyadAssembly
+#print axioms Gtz.dyadAssembly_mulVec
+#print axioms Gtz.dyadAssembly_posSemidef
+#print axioms Gtz.leverage_le_one
+#print axioms Gtz.leverage_nonneg
+#print axioms Gtz.mul_sq_le_leverage_mul
+#print axioms Gtz.positiveDegree
+#print axioms Gtz.sum_leverage_eq_three
+#print axioms Gtz.sum_positiveDegree_eq
 #print axioms Gtz.SixThreeCrux.primalDrift_nonneg_of_chartFlatPair
 #print axioms Gtz.spillSquare
 #print axioms Gtz.spillSquare_eq_levelSpill_sq
