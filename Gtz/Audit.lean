@@ -2003,6 +2003,7 @@ import Gtz.Wave.MultiplierSupportFloor
 import Gtz.Wave.PositiveTightSpan
 import Gtz.Wave.ShareOrLeakSixThree
 import Gtz.Wave.FivePositiveMultipliers
+import Gtz.Wave.LevelFlip
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -47166,6 +47167,89 @@ and the primitive tie package. -/
 #print axioms Gtz.SixThreeCrux.false_of_atom_eq_smul
 #print axioms Gtz.SixThreeCrux.card_filter_pos_ne_four
 #print axioms Gtz.SixThreeCrux.five_le_card_filter_pos_multiplier
+
+-- Fork LR, the sharp flip at the level of a crux: the flipped chart point, its objective and
+-- argmax family, the flipped crux, and the involution
+#print axioms Gtz.card_chartArgmaxFamily_levelFlipCrux
+#print axioms Gtz.card_chartArgmaxFamily_levelFlipPoint
+#print axioms Gtz.card_compl_eq_three
+#print axioms Gtz.chartArgmaxFamily_levelFlipCrux
+#print axioms Gtz.chartArgmaxFamily_levelFlipPoint
+#print axioms Gtz.chartBlockDominatesAtValue_compl_of_levelFlipPoint
+#print axioms Gtz.chartBlockDominatesAtValue_iff_levelGap_nonneg
+#print axioms Gtz.chartBlockDominatesAtValue_levelFlipPoint_compl
+#print axioms Gtz.chartBlockDominatesAtValue_levelFlipPoint_iff
+#print axioms Gtz.chartBlockValue_levelFlipPoint_le
+#print axioms Gtz.chartKernel
+#print axioms Gtz.chartObjective_levelFlipCrux
+#print axioms Gtz.chartObjective_levelFlipPoint
+#print axioms Gtz.chartPointGap_chartPointOfDesign_eq
+#print axioms Gtz.chartPointGap_levelFlipPoint
+#print axioms Gtz.chartPointOfDesign_levelFlipCrux
+#print axioms Gtz.chartRange
+#print axioms Gtz.dotProduct_chart_mulVec_eq
+#print axioms Gtz.dotProduct_eq_zero_of_mem_supportSubmodule_of_support
+#print axioms Gtz.dotProduct_inv_mulVec_neg_of_perp
+#print axioms Gtz.dotProduct_inv_mulVec_nonneg_of_perp
+#print axioms Gtz.dotProduct_inv_mulVec_nonpos_of_perp
+#print axioms Gtz.dotProduct_inv_mulVec_pos_of_perp
+#print axioms Gtz.dotProduct_levelFlipGap_mulVec
+#print axioms Gtz.dotProduct_levelGap_inv_mulVec_pos_of_mem_imageRange
+#print axioms Gtz.dotProduct_levelGap_mulVec_neg_of_mem_kernel
+#print axioms Gtz.dotProduct_levelGap_mulVec_pos_of_mem_range
+#print axioms Gtz.dotProduct_mulVec_symm_six
+#print axioms Gtz.exists_levelFlipCrux
+#print axioms Gtz.exists_ne_zero_mem_inf_of_finrank_four_three
+#print axioms Gtz.finrank_chartKernel
+#print axioms Gtz.finrank_chartRange
+#print axioms Gtz.finrank_imageRange
+#print axioms Gtz.finrank_supportSubmodule
+#print axioms Gtz.finrank_sup_span_singleton_eq_four
+#print axioms Gtz.imageRange
+#print axioms Gtz.inv_neg_eq_neg_inv
+#print axioms Gtz.le_chartBlockValue_of_chartBlockDominatesAtValue
+#print axioms Gtz.levelFlipChart
+#print axioms Gtz.levelFlipChart_levelFlipCrux
+#print axioms Gtz.levelFlipChart_mul_self
+#print axioms Gtz.levelFlipChart_transpose
+#print axioms Gtz.levelFlipCrux
+#print axioms Gtz.levelFlipGap
+#print axioms Gtz.levelFlipGap_transpose
+#print axioms Gtz.levelFlipPoint
+#print axioms Gtz.levelGap
+#print axioms Gtz.levelGap_det_isUnit
+#print axioms Gtz.levelGap_inv_identity
+#print axioms Gtz.levelGap_inv_isUnit
+#print axioms Gtz.levelGap_inv_transpose
+#print axioms Gtz.levelGap_isUnit
+#print axioms Gtz.levelGap_levelFlipCrux
+#print axioms Gtz.levelGap_mulVec_eq_zero_imp
+#print axioms Gtz.levelGap_toLin'_injective
+#print axioms Gtz.levelGap_transpose
+#print axioms Gtz.levelScaling
+#print axioms Gtz.levelScaling_apply_pos
+#print axioms Gtz.levelScalingInv
+#print axioms Gtz.levelScaling_inv_eq
+#print axioms Gtz.levelScalingInv_mul_levelScaling
+#print axioms Gtz.levelScalingInv_mulVec_ne_zero
+#print axioms Gtz.levelScalingInv_mulVec_support
+#print axioms Gtz.levelScaling_levelFlipCrux
+#print axioms Gtz.levelScaling_mul_levelScalingInv
+#print axioms Gtz.levelScaling_mul_levelScalingInv_mulVec
+#print axioms Gtz.levelScaling_mul_self
+#print axioms Gtz.levelScaling_mulVec_support
+#print axioms Gtz.levelScaling_transpose
+#print axioms Gtz.levelWeight
+#print axioms Gtz.levelWeight_levelFlipCrux
+#print axioms Gtz.levelWeight_lt_one
+#print axioms Gtz.levelWeight_pos
+#print axioms Gtz.mem_chartKernel_iff
+#print axioms Gtz.mem_chartRange_iff
+#print axioms Gtz.mem_supportSubmodule_iff
+#print axioms Gtz.sum_levelWeight_lt_one
+#print axioms Gtz.supportSubmodule
+#print axioms Gtz.trace_levelFlipChart
+#print axioms Gtz.weight_levelFlipCrux
 
 -- Fork LR, the flat-critical trace law in the family form and its implication to the
 -- flat-critical descent law, with the average law through the high-count law

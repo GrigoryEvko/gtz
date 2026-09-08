@@ -8349,6 +8349,10 @@ import Gtz.Wave.ShareOrLeakSixThree
 -- line of the block pattern of `c`, equal patterns force parallel atoms against stress-freeness,
 -- and the seven pattern classes cannot host six atoms with blocks of size three
 import Gtz.Wave.FivePositiveMultipliers
+-- The sharp flip at the level of a crux: the flipped chart point is a projector of trace three
+-- with the same weights, its objective is the crux's, its argmax family is the family of
+-- complements, so it is the chart point of a crux, and the flip is an involution
+import Gtz.Wave.LevelFlip
 -- The flat-weight exclusion with no support hypothesis: a chain of perturbed cruxes, a
 -- repeat by pigeonhole, and the two-step kernel lemma. No crux has a nonzero flat weight
 -- direction, the active count is at least six, and the count-five rung closes.
