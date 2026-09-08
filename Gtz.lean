@@ -8400,3 +8400,16 @@ import Gtz.Wave.LeverageDeterminant
 -- The whitened configuration: the level Parseval, the sphere, the row law and the trace law, the
 -- maximality of the weight total among dominating probe weights, and the ceiling Prop.
 import Gtz.Wave.WhitenedConfiguration
+-- The inverse form of the block tightness: the dual basis of a block, the trace bound, the bridge
+-- between the inverse-sharp form and the scalar form, and the contracted atom row bound.
+import Gtz.Wave.BlockTightnessDual
+-- The scalar invariant form of the block tightness: the cubic relation at a tight block, the
+-- equivalence of argmax membership with block tightness, and the Lean witness that block tightness
+-- alone does NOT bound the level weight total.
+import Gtz.Wave.BlockTightnessScalar
+-- The Loewner half at every congruence, the multiplier mass gap, and the nondegeneracy of every
+-- active block of a crux.
+import Gtz.Wave.BlockDominationLoewner
+-- The inactive side: the level block of an inactive triple carries exactly one negative eigenvalue,
+-- and a triple that shares a pair with an active triple cannot carry two.
+import Gtz.Wave.InactiveBlockGap

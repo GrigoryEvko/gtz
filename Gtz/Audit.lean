@@ -2017,6 +2017,10 @@ import Gtz.Wave.DualLeverageCount
 import Gtz.Wave.LeverageRankCount
 import Gtz.Wave.LeverageDeterminant
 import Gtz.Wave.WhitenedConfiguration
+import Gtz.Wave.BlockTightnessDual
+import Gtz.Wave.BlockTightnessScalar
+import Gtz.Wave.BlockDominationLoewner
+import Gtz.Wave.InactiveBlockGap
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -47670,3 +47674,133 @@ and the primitive tie package. -/
 #print axioms Gtz.trace_dyadAssembly
 #print axioms Gtz.transpose_scaledAtomRows_mulVec
 #print axioms Gtz.WhitenedLevelCeilingSixThree
+
+-- Fork BT, the inverse form of the block tightness: the dual basis of a block, its dyad sum as the
+-- inverse Gram, the trace bound, the bridge identity that makes the inverse-sharp form and the
+-- scalar form the same real number at a tight block, and the CONTRACTED atom row bound, which is
+-- the one reading of the block dictionary that the population attains with equality
+#print axioms Gtz.adjugate_eq_det_smul_nonsing_inv
+#print axioms Gtz.blockDualTrace
+#print axioms Gtz.blockDualTrace_eq_sum_normSq
+#print axioms Gtz.blockDualTrace_le_three
+#print axioms Gtz.chart_apply_eq_dotProduct_scaledAtomRows
+#print axioms Gtz.chart_diag_le_sum_chart_sq_div
+#print axioms Gtz.chart_submatrix_eq_tripleFrameRows_mul_transpose
+#print axioms Gtz.det_add_two_sub_trace_sub_secondInvariant
+#print axioms Gtz.det_shiftedFrameGram_pos
+#print axioms Gtz.dotProduct_dualFrameVec_shiftedFrameRow
+#print axioms Gtz.dotProduct_shiftedFrameGram_mulVec
+#print axioms Gtz.dotProduct_transpose_inv_frameRow
+#print axioms Gtz.dualBlockVec
+#print axioms Gtz.dualFrameDyadSum
+#print axioms Gtz.dualFrameDyadSum_eq
+#print axioms Gtz.dualFrameDyadSum_eq_inv
+#print axioms Gtz.dualFrameVec
+#print axioms Gtz.isUnit_det_tripleFrameRows
+#print axioms Gtz.levelBlockOf_tripleFrameRows_eq
+#print axioms Gtz.normSq_dualBlockVec_eq
+#print axioms Gtz.normSq_eq_sum_levelWeight_mul_sq
+#print axioms Gtz.one_sub_dualFrameDyadSum_eq
+#print axioms Gtz.posSemidef_one_sub_dualFrameDyadSum
+#print axioms Gtz.posSemidef_shiftedBlockSum_sub_one
+#print axioms Gtz.posSemidef_shiftedFrameGram_sub_one
+#print axioms Gtz.secondInvariantOfThree_eq_det_mul_trace_inv
+#print axioms Gtz.secondInvariantOfThree_shiftedBlockSum_le
+#print axioms Gtz.secondInvariantOfThree_shiftedFrameGram_le
+#print axioms Gtz.shiftedBlockSum_eq_shiftedFrameGram
+#print axioms Gtz.shiftedFrameGram
+#print axioms Gtz.shiftedFrameGram_eq
+#print axioms Gtz.shiftedFrameGram_mul_dualFrameDyadSum
+#print axioms Gtz.shiftedFrameGram_transpose
+#print axioms Gtz.shiftedFrameRow
+#print axioms Gtz.shiftedFrameRow_tripleFrameRows
+#print axioms Gtz.SixThreeCrux.blockTightness
+#print axioms Gtz.SixThreeCrux.chart_diag_le_sum_chart_sq_div
+#print axioms Gtz.SixThreeCrux.sum_levelWeight_mul_adjugate_diag_le
+#print axioms Gtz.SixThreeCrux.sum_normSq_dualBlockVec_le_three
+#print axioms Gtz.sum_chart_sq_mul_le
+#print axioms Gtz.sum_levelWeight_mul_adjugate_diag_le
+#print axioms Gtz.sum_multiplier_mul_blockDualTrace_le_three
+#print axioms Gtz.sum_normSq_dualBlockVec_eq
+#print axioms Gtz.sum_normSq_dualBlockVec_le_three
+#print axioms Gtz.sum_normSq_dualFrameVec_le_three
+#print axioms Gtz.trace_diagonal_mul_eq_sum
+#print axioms Gtz.tripleFrameRows
+#print axioms Gtz.tripleLevelWeight
+
+-- Fork BT, the scalar invariant form: the cubic relation at a tight block, the closed forms of the
+-- trace and the determinant in which the level enters ALONE, the EQUIVALENCE of argmax membership
+-- with block tightness, and the Lean witness that block tightness alone does NOT bound the level
+-- weight total, six doubled atoms at weight total three with both scalar laws at equality
+#print axioms Gtz.blockTightness_not_bound_weightTotal
+#print axioms Gtz.det_add_two_sub_trace_eq
+#print axioms Gtz.det_shiftedBlockSum_mul_prod_levelWeight
+#print axioms Gtz.doubledAtom
+#print axioms Gtz.doubledBlock_eq_one
+#print axioms Gtz.doubledWeight
+#print axioms Gtz.le_chartBlockValue_of_posSemidef_shiftedBlockSum_sub_one
+#print axioms Gtz.posSemidef_shiftedBlockSum_sub_one_iff
+#print axioms Gtz.posSemidef_shiftedBlockSum_sub_one_of_reachesObjective
+#print axioms Gtz.posSemidef_smul_subsetSum_sub_one_of_reachesObjective
+#print axioms Gtz.secondInvariantOfThree_eq_of_mulVec_eq
+#print axioms Gtz.secondInvariant_shiftedBlockSum_eq
+#print axioms Gtz.shiftedBlockFrame
+#print axioms Gtz.shiftedBlockSum_eq_sum_inflation_smul
+#print axioms Gtz.SixThreeCrux.chartDiagonal_le_sum_sq_div_levelWeight
+#print axioms Gtz.SixThreeCrux.det_add_two_sub_trace_shiftedBlockSum_eq
+#print axioms Gtz.SixThreeCrux.levelWeightFloor_mul_chartDiagonal_le
+#print axioms Gtz.SixThreeCrux.levelWeight_lt_chart_diagonal
+#print axioms Gtz.SixThreeCrux.mem_chartArgmaxFamily_iff_posSemidef_shiftedBlockSum_sub_one
+#print axioms Gtz.SixThreeCrux.posSemidef_multiplierDegree_sub_one
+#print axioms Gtz.SixThreeCrux.posSemidef_shiftedBlockSum_sub_one_of_mem
+#print axioms Gtz.SixThreeCrux.posSemidef_smul_subsetSum_sub_one
+#print axioms Gtz.SixThreeCrux.prod_levelWeight_le_det_chart_submatrix
+#print axioms Gtz.SixThreeCrux.secondInvariant_shiftedBlockSum_le
+#print axioms Gtz.SixThreeCrux.sum_offBlock_sq_chart_le
+#print axioms Gtz.SixThreeCrux.three_le_trace_shiftedBlockSum_of_mem
+#print axioms Gtz.SixThreeCrux.three_lt_trace_shiftedBlockSum
+#print axioms Gtz.SixThreeCrux.three_mul_levelWeightFloor_le_sum_chartDiagonal
+#print axioms Gtz.SixThreeCrux.trace_shiftedBlockSum_le_det_add_two
+#print axioms Gtz.sum_doubledWeight
+#print axioms Gtz.sum_doubledWeight_smul_atomMatrix
+#print axioms Gtz.sum_sq_chart_eq_chart_diagonal
+#print axioms Gtz.trace_shiftedBlockSum_eq_sum_chartDiag_div
+#print axioms Gtz.transpose_mul_shiftedBlockFrame
+
+-- Fork BT, the Loewner half at every congruence, the multiplier mass gap, and the NONDEGENERACY of
+-- every active block of a crux, which is the exact negation of the doubled-atom witness: the
+-- multiplier average of the block gap at the tight vectors is `1/2 - sum w / 6` at every active
+-- triple, and a crux has `sum w < 1`
+#print axioms Gtz.familyMultiplierMass
+#print axioms Gtz.shiftedBlockSum_sub_one_mulVec_rangeTight
+#print axioms Gtz.SixThreeCrux.posSemidef_multiplierMassGap
+#print axioms Gtz.SixThreeCrux.posSemidef_whitenedBlockGap
+#print axioms Gtz.SixThreeCrux.shiftedBlockSum_ne_one
+#print axioms Gtz.SixThreeCrux.shiftedDominates_levelWeight
+#print axioms Gtz.SixThreeCrux.shiftedDominates_smul_levelWeight
+#print axioms Gtz.SixThreeCrux.sum_levelWeight_le_three
+#print axioms Gtz.SixThreeCrux.sum_multiplier_blockDeficit_eq
+#print axioms Gtz.SixThreeCrux.three_le_sum_chart_div_levelWeight
+#print axioms Gtz.SixThreeCrux.zero_le_sum_multiplierMassGap_share
+#print axioms Gtz.sum_dotProduct_shiftedAtom_dyadAssembly
+
+-- Fork BT, the inactive side: the converse of the shifted dictionary in matrix form, the inactive
+-- law, the pair criterion with its degenerate branch, and the shared-pair theorem that a triple
+-- meeting an active triple in two atoms cannot carry two negative eigenvalues
+#print axioms Gtz.det_chartLevelBlock_nonpos_of_sharedPairCover
+#print axioms Gtz.det_three_nonpos_of_indexPair
+#print axioms Gtz.levelShareEntry
+#print axioms Gtz.posSemidef_chartLevelBlock_of_shiftedBlockSum
+#print axioms Gtz.posSemidef_three_of_det_nonneg_of_indexPair
+#print axioms Gtz.SharedPairCoverSixThree
+#print axioms Gtz.SixThreeCrux.det_chartLevelBlock_neg_of_sharedPair
+#print axioms Gtz.SixThreeCrux.det_chartLevelBlock_nonpos_of_sharedPair
+#print axioms Gtz.SixThreeCrux.dotProduct_shiftedBlockGap_rangeTight_eq
+#print axioms Gtz.SixThreeCrux.levelGap_diag_pos
+#print axioms Gtz.SixThreeCrux.levelGap_form_nonneg_of_mem_argmax
+#print axioms Gtz.SixThreeCrux.levelGap_pairMinor_nonneg_of_mem_argmax
+#print axioms Gtz.SixThreeCrux.mem_chartArgmaxFamily_of_shiftedBlockSum
+#print axioms Gtz.SixThreeCrux.not_posSemidef_shiftedBlockSum_of_sum_levelShareEntry_lt
+#print axioms Gtz.SixThreeCrux.not_posSemidef_shiftedBlockSum_sub_one_of_notMem
+#print axioms Gtz.SixThreeCrux.sum_levelShareEntry_eq_normSq_rangeTight
+#print axioms Gtz.sum_card_filter_mem_le_card_of_card_inter_le_one
