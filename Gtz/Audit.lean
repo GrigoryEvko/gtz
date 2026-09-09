@@ -2021,6 +2021,9 @@ import Gtz.Wave.BlockTightnessDual
 import Gtz.Wave.BlockTightnessScalar
 import Gtz.Wave.BlockDominationLoewner
 import Gtz.Wave.InactiveBlockGap
+import Gtz.Wave.ContractedRowFlip
+import Gtz.Wave.OffBlockGapGram
+import Gtz.Wave.ContractedRowEquality
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -47804,3 +47807,119 @@ and the primitive tie package. -/
 #print axioms Gtz.SixThreeCrux.not_posSemidef_shiftedBlockSum_sub_one_of_notMem
 #print axioms Gtz.SixThreeCrux.sum_levelShareEntry_eq_normSq_rangeTight
 #print axioms Gtz.sum_card_filter_mem_le_card_of_card_inter_le_one
+
+-- Fork CR, the flip-paired contracted bound: the inverse level gap in closed form through one
+-- three-by-three inverse, the dual contracted atom row bound at every count, and the two-sided
+-- window that pins the gap and its inverse on complementary atom sets
+#print axioms Gtz.compl_mem_chartArgmaxFamily_levelFlipCrux
+#print axioms Gtz.dotProduct_dualFrameGram_mulVec
+#print axioms Gtz.dualFrameGram
+#print axioms Gtz.dualFrameGram_transpose
+#print axioms Gtz.dualFrameResolvent
+#print axioms Gtz.dualFrameResolvent_transpose
+#print axioms Gtz.isUnit_det_dualFrameGram
+#print axioms Gtz.levelFlipChart_diag_eq
+#print axioms Gtz.levelFlipChart_diagonal_nonneg
+#print axioms Gtz.levelFlipChart_eq_one_sub_chart_of_uniform
+#print axioms Gtz.levelFlipChart_of_ne
+#print axioms Gtz.levelFlipChart_sq_of_ne
+#print axioms Gtz.levelGap_eq_scaledAtomRows
+#print axioms Gtz.levelGapInv_apply_of_ne
+#print axioms Gtz.levelGapInv_diag_eq
+#print axioms Gtz.levelGap_inv_eq
+#print axioms Gtz.levelScaling_apply_sq
+#print axioms Gtz.levelWeight_levelFlipCrux_apply
+#print axioms Gtz.SixThreeCrux.contractedRowPair
+#print axioms Gtz.SixThreeCrux.dualContractedRow_frame_form
+#print axioms Gtz.SixThreeCrux.flipChart_diagonal_le_sum_sq_div_levelWeight
+#print axioms Gtz.SixThreeCrux.levelGap_diagonal_window
+#print axioms Gtz.SixThreeCrux.levelGapInv_diagonal_le
+#print axioms Gtz.SixThreeCrux.levelGapInv_diagonal_window
+#print axioms Gtz.SixThreeCrux.levelWeightFloor_mul_flipChart_diagonal_le
+#print axioms Gtz.SixThreeCrux.one_le_one_sub_levelWeight_mul_levelGapInv_row
+#print axioms Gtz.SixThreeCrux.sum_inBlock_flipChart_diagonal_le
+#print axioms Gtz.SixThreeCrux.sum_inBlock_sq_flipChart_le
+#print axioms Gtz.sum_levelFlipChart_diagonal
+#print axioms Gtz.sum_levelScalingSq_mul_levelGapInv_diagonal
+#print axioms Gtz.sum_ratio_mul_dualFrameResolvent_diagonal
+#print axioms Gtz.sum_sq_levelFlipChart_eq_diagonal
+#print axioms Gtz.trace_dualFrameResolvent
+#print axioms Gtz.transpose_mul_diagonal_inv_mul_scaledAtomRows
+
+-- Fork CR, the gap Gram of an active block: its rank is at most two, so every three-by-three
+-- minor VANISHES and the determinant reading carries no inequality, the Jacobi identity turns
+-- that into an equality between pair minors, and the pair minor binds where the diagonal does not
+#print axioms Gtz.blockGapGram
+#print axioms Gtz.blockGapGram_apply
+#print axioms Gtz.blockGapGram_diag_eq_zero_iff
+#print axioms Gtz.blockGapGram_diagonal
+#print axioms Gtz.blockGapGram_diagonal_nonneg
+#print axioms Gtz.blockGapGram_eq
+#print axioms Gtz.blockGapGram_mul_chart
+#print axioms Gtz.blockGapGram_mulVec
+#print axioms Gtz.blockGapGram_mulVec_chart_mulVec_tightDir
+#print axioms Gtz.blockGapGram_mulVec_eq_zero_of_transpose_mulVec_eq_zero
+#print axioms Gtz.blockGapGram_offDiag_sq_le
+#print axioms Gtz.blockGapGram_pairMinor_mul_pairMinor_eq_sq
+#print axioms Gtz.blockGapGram_row_eq_zero_of_diag_eq_zero
+#print axioms Gtz.blockGapGram_submatrix_eq
+#print axioms Gtz.blockGapGram_transpose
+#print axioms Gtz.chart_eq_sum_chart_mul_div_of_diag_eq
+#print axioms Gtz.det_blockGapGram_submatrix_eq_zero
+#print axioms Gtz.det_shiftedBlockSum_sub_one_eq_zero
+#print axioms Gtz.dotProduct_chart_blockGapGram_frame
+#print axioms Gtz.posSemidef_blockGapGram
+#print axioms Gtz.posSemidef_blockGapGram_iff
+#print axioms Gtz.posSemidef_blockGapGram_iff_reachesObjective
+#print axioms Gtz.scaledAtomRows_mulVec_eq_zero_iff
+#print axioms Gtz.shiftedBlockSum_sub_one_mulVec_pairCombination_eq_zero
+#print axioms Gtz.SixThreeCrux.blockGapGram_diag_eq_zero_iff
+#print axioms Gtz.SixThreeCrux.blockGapGram_offDiag_sq_le
+#print axioms Gtz.SixThreeCrux.blockGapGram_pairMinor_mul_pairMinor_eq_sq
+#print axioms Gtz.SixThreeCrux.blockGapGram_row_eq_zero_of_diag_eq_zero
+#print axioms Gtz.SixThreeCrux.det_blockGapGram_submatrix_eq_zero
+#print axioms Gtz.SixThreeCrux.mem_chartArgmaxFamily_iff_posSemidef_blockGapGram
+#print axioms Gtz.SixThreeCrux.not_posSemidef_blockGapGram_of_notMem
+#print axioms Gtz.SixThreeCrux.posSemidef_blockGapGram
+#print axioms Gtz.SixThreeCrux.shiftedBlockSum_sub_one_mulVec_pairCombination_eq_zero
+#print axioms Gtz.SixThreeCrux.sum_levelShareEntry_eq_iff
+#print axioms Gtz.SixThreeCrux.sum_levelShareEntry_le_sum_levelShareEntry
+#print axioms Gtz.SixThreeCrux.sum_levelShareEntry_lt_sum_levelShareEntry
+#print axioms Gtz.sum_blockGapGram_mul_chart_eq
+#print axioms Gtz.sum_multiplier_smul_blockGapGram
+#print axioms Gtz.trace_blockGapGram
+#print axioms Gtz.transpose_mul_blockGapGram_mul
+
+-- Fork CR, the equality case of the contracted bound: the inverse-free three-way criterion, the
+-- reading of equality as a tightness of the share vector, the matching law of at most one
+-- equality per block and per atom, and the Cauchy-Schwarz margin off the locus
+#print axioms Gtz.blockShareVec
+#print axioms Gtz.blockShareVec_ne_zero_of_contractedRowSlack_eq_zero
+#print axioms Gtz.blockShareVec_of_notMem
+#print axioms Gtz.chartDiagonal_mul_sub_div_le_contractedRowSlack
+#print axioms Gtz.chart_mulVec_blockShareVec_sub_eq
+#print axioms Gtz.contractedCrossSlack
+#print axioms Gtz.contractedCrossSlack_eq_zero_of_shiftedBlockSum_mulVec
+#print axioms Gtz.contractedCrossSlack_sq_le_mul
+#print axioms Gtz.contractedCrossSlack_symm
+#print axioms Gtz.contractedRowSlack
+#print axioms Gtz.contractedRowSlack_eq_contractedCrossSlack_self
+#print axioms Gtz.contractedRowSlack_eq_zero_iff_blockShareVec_isTight
+#print axioms Gtz.contractedRowSlack_eq_zero_iff_forall_cross
+#print axioms Gtz.contractedRowSlack_eq_zero_iff_shiftedBlockSum_mulVec
+#print axioms Gtz.dotProduct_shiftedAtom_blockGap_self
+#print axioms Gtz.dotProduct_shiftedAtom_blockGap_shiftedAtom
+#print axioms Gtz.exists_smul_rangeTight_of_contractedRowSlack_eq_zero
+#print axioms Gtz.shiftedBlockSum_mulVec_shiftedAtom_of_contractedRowSlack_eq_zero
+#print axioms Gtz.shiftedBlockSum_mulVec_shiftedAtom_of_forall_cross_eq_zero
+#print axioms Gtz.SixThreeCrux.chartDiagonal_add_rangeTight_normSq_le_one
+#print axioms Gtz.SixThreeCrux.contractedCrossSlack_sq_div_le_contractedRowSlack
+#print axioms Gtz.SixThreeCrux.contractedRow_dichotomy
+#print axioms Gtz.SixThreeCrux.contractedRowSlack_nonneg
+#print axioms Gtz.SixThreeCrux.contractedRowSlack_pos_of_mem
+#print axioms Gtz.SixThreeCrux.false_of_two_atoms_contractedRowSlack_eq_zero
+#print axioms Gtz.SixThreeCrux.false_of_two_blocks_contractedRowSlack_eq_zero
+#print axioms Gtz.SixThreeCrux.false_of_two_scaledAtomRows_smul
+#print axioms Gtz.SixThreeCrux.rangeTight_not_parallel_of_card_eq_six
+#print axioms Gtz.SixThreeCrux.six_mul_multiplier_mul_rangeTight_normSq_mul_chartDiagonal_le
+#print axioms Gtz.transpose_scaledAtomRows_mulVec_blockShareVec_eq

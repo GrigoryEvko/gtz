@@ -8413,3 +8413,12 @@ import Gtz.Wave.BlockDominationLoewner
 -- The inactive side: the level block of an inactive triple carries exactly one negative eigenvalue,
 -- and a triple that shares a pair with an active triple cannot carry two.
 import Gtz.Wave.InactiveBlockGap
+-- The flip-paired contracted bound: the inverse level gap in closed form with one three-by-three
+-- inverse, the dual contracted bound at every count, and the two-sided window at all six atoms.
+import Gtz.Wave.ContractedRowFlip
+-- The gap Gram of an active block: its rank is at most two, so every determinant reading is an
+-- equality, and the pair minor replaces it through the Jacobi identity.
+import Gtz.Wave.OffBlockGapGram
+-- The equality case of the contracted bound: the three-way criterion, the matching law, and the
+-- margin off the equality locus.
+import Gtz.Wave.ContractedRowEquality
