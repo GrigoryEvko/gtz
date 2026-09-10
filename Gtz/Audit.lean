@@ -1981,6 +1981,7 @@ import Gtz.Wave.FlatWeightExclusion
 import Gtz.Wave.FlatWeightExclusionGeneral
 import Gtz.Wave.ChartSecondOrderDescent
 import Gtz.Wave.ChordLawSixThree
+import Gtz.Wave.SingleAtomMassFloor
 import Gtz.Wave.SingleAtomTraceForm
 import Gtz.Wave.SingleBlockFlatTrace
 import Gtz.Wave.SingleBlockPointwiseEB
@@ -47996,3 +47997,47 @@ and the primitive tie package. -/
 #print axioms Gtz.SingleAtomTraceLawSixThree
 #print axioms Gtz.singleAtomTotal_neg_iff
 #print axioms Gtz.isSixThreeActiveCountExcluded_six_of_singleAtomTrace
+
+-- The pseudo-inverse mass block by block: the slope images and curvature shares of the single-atom
+-- skews, the closed-form mass, the variational floors, and the inverse-free form of the trace law
+-- (Gtz/Wave/SingleAtomMassFloor.lean)
+#print axioms Gtz.diagonal_single_mulVec_eq_single
+#print axioms Gtz.mulVec_single_eq_smul_mulVec_single
+#print axioms Gtz.mulVec_mulVec_single_of_idempotent
+#print axioms Gtz.dotProduct_mulVec_single_eq
+#print axioms Gtz.dotProduct_mulVec_single_self
+#print axioms Gtz.chartSlopeMatrix_eq_zero_sub_diagonal
+#print axioms Gtz.chartSlopeMatrix_single_mulVec_apply
+#print axioms Gtz.chartShiftedGap_apply_col
+#print axioms Gtz.chart_mulVec_tight_apply_of_mem
+#print axioms Gtz.singleAtomSlopeImage_apply_of_mem
+#print axioms Gtz.singleAtomSlopeImage_apply_of_notMem
+#print axioms Gtz.diagonalInducedSkew_single_mulVec
+#print axioms Gtz.dotProduct_chartStraightCurvatureMatrix_single
+#print axioms Gtz.chart_mul_assembly_mul_chart_eq_sum
+#print axioms Gtz.sum_multiplier_mul_spill_sq_eq
+#print axioms Gtz.sum_multiplier_mul_curvature_single_eq
+#print axioms Gtz.tripleRestrict
+#print axioms Gtz.tripleRestrict_apply_of_mem
+#print axioms Gtz.tripleRestrict_apply_of_not
+#print axioms Gtz.tripleRestrict_support
+#print axioms Gtz.dotProduct_tripleRestrict_of_support
+#print axioms Gtz.tripleRestrict_dotProduct_self
+#print axioms Gtz.dotProduct_inv_mulVec_eq_tripleRestrict
+#print axioms Gtz.dotProduct_closedFormPseudoInverse_mulVec
+#print axioms Gtz.pseudoInverseMass_closedForm_eq
+#print axioms Gtz.le_dotProduct_inv_mulVec_of_support
+#print axioms Gtz.rayleigh_le_dotProduct_inv_mulVec
+#print axioms Gtz.ownEntry_le_dotProduct_inv_mulVec
+#print axioms Gtz.sum_testVec_le_pseudoInverseMass
+#print axioms Gtz.singleAtomSlopeImage_own_apply
+#print axioms Gtz.sum_ownEntryFloor_eq
+#print axioms Gtz.sum_ownEntryFloor_le_pseudoInverseMass
+#print axioms Gtz.ownEntryFloor_sub_threshold_eq
+#print axioms Gtz.SingleAtomTestVectorLawSixThree
+#print axioms Gtz.singleAtomTraceLaw_of_testVectorLaw
+#print axioms Gtz.testVectorLaw_of_singleAtomTrace
+#print axioms Gtz.singleAtomTestVectorLaw_iff_singleAtomTrace
+#print axioms Gtz.isSixThreeActiveCountExcluded_six_of_testVectorLaw
+#print axioms Gtz.SixThreeCrux.sum_ownEntryFloor_le_pseudoInverseMass
+#print axioms Gtz.SixThreeCrux.sum_ownEntryFloor_sub_threshold_eq
