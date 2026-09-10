@@ -8422,3 +8422,6 @@ import Gtz.Wave.OffBlockGapGram
 -- The equality case of the contracted bound: the three-way criterion, the matching law, and the
 -- margin off the equality locus.
 import Gtz.Wave.ContractedRowEquality
+-- The true second coefficient of an active block, law nine as a Prop, and the closed-form
+-- pseudo-inverse of a level block as a pseudo-inverse in the sense of the chain modules.
+import Gtz.Wave.TrueSecondCoefficient

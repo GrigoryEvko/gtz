@@ -2024,6 +2024,7 @@ import Gtz.Wave.InactiveBlockGap
 import Gtz.Wave.ContractedRowFlip
 import Gtz.Wave.OffBlockGapGram
 import Gtz.Wave.ContractedRowEquality
+import Gtz.Wave.TrueSecondCoefficient
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -47923,3 +47924,56 @@ and the primitive tie package. -/
 #print axioms Gtz.SixThreeCrux.rangeTight_not_parallel_of_card_eq_six
 #print axioms Gtz.SixThreeCrux.six_mul_multiplier_mul_rangeTight_normSq_mul_chartDiagonal_le
 #print axioms Gtz.transpose_scaledAtomRows_mulVec_blockShareVec_eq
+-- The true second coefficient, law nine as a Prop, and the closed-form pseudo-inverse of a
+-- level block (Gtz/Wave/TrueSecondCoefficient.lean)
+#print axioms Gtz.IsEBRowPseudoInverse.shiftedGap_mul_apply
+#print axioms Gtz.IsEBRowPseudoInverse.shiftedGap_mulVec_mulVec_apply
+#print axioms Gtz.optimalTestVec
+#print axioms Gtz.optimalTestVec_support
+#print axioms Gtz.optimalTestVec_normal
+#print axioms Gtz.straightSecondCoefficient_optimalTestVec_eq
+#print axioms Gtz.SixThreeCrux.straightSecondCoefficient_optimalTestVec_le
+#print axioms Gtz.trueSecondCoefficient
+#print axioms Gtz.trueSecondCoefficient_eq_straight_optimalTestVec
+#print axioms Gtz.trueAverage
+#print axioms Gtz.trueAverage_eq_averageStraightCoefficient_optimalTestVec
+#print axioms Gtz.averageStraightCoefficient_eq_trueAverage_add
+#print axioms Gtz.SixThreeCrux.trueAverage_le_averageStraightCoefficient
+#print axioms Gtz.SixThreeCrux.chartFlatFunctional_diagonalInducedSkew_eq_zero_of_chartFlatPair
+#print axioms Gtz.TrueAverageDescentLawSixThree
+#print axioms Gtz.averageDescentLawSixThree_of_trueAverage
+#print axioms Gtz.isSixThreeActiveCountExcluded_six_of_trueAverageDescentLaw
+#print axioms Gtz.PseudoInverseDataSixThree
+#print axioms Gtz.trueAverageDescentLaw_of_averageDescentLaw
+#print axioms Gtz.trueAverageDescentLaw_of_diagonalTestAverage
+#print axioms Gtz.trueAverageDescentLaw_iff_averageDescentLaw
+#print axioms Gtz.TrueTraceDescentLawSixThree
+#print axioms Gtz.trueAverageDescentLaw_of_trueTrace
+#print axioms Gtz.isSixThreeActiveCountExcluded_six_of_trueTraceDescentLaw
+#print axioms Gtz.tripleMask
+#print axioms Gtz.tripleProjector
+#print axioms Gtz.closedFormPseudoInverse
+#print axioms Gtz.tripleMask_apply_of_not
+#print axioms Gtz.tripleMask_apply_of_mem
+#print axioms Gtz.tripleMask_transpose
+#print axioms Gtz.tripleProjector_transpose
+#print axioms Gtz.tripleProjector_apply_of_not
+#print axioms Gtz.tripleMask_mulVec_apply_of_mem
+#print axioms Gtz.tripleMask_mulVec_apply_of_not
+#print axioms Gtz.tripleMask_mulVec_tight
+#print axioms Gtz.dotProduct_tripleMask_mulVec
+#print axioms Gtz.diagonal_indicator_mulVec_of_support
+#print axioms Gtz.tripleProjector_mulVec_tight
+#print axioms Gtz.tripleProjector_mulVec_of_orthogonal
+#print axioms Gtz.tripleProjector_mul_tripleMask
+#print axioms Gtz.tripleMask_mul_tripleProjector
+#print axioms Gtz.tripleProjector_mul_self
+#print axioms Gtz.mulVec_congr_of_support
+#print axioms Gtz.isEBRowPseudoInverse_closedForm
+#print axioms Gtz.CayleyHamiltonRelationSixThree
+#print axioms Gtz.pseudoInverseData_of_cayleyHamilton
+#print axioms Gtz.trueAverageDescentLaw_iff_averageDescentLaw_of_cayleyHamilton
+#print axioms Gtz.sum_orderEmbOfFin_eq_sum_triple
+#print axioms Gtz.sum_triple_eq_sum_of_support
+#print axioms Gtz.sum_orderEmbOfFin_eq_sum_of_support
+#print axioms Gtz.tripleMask_cayleyHamilton_of_simpleKernel
