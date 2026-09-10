@@ -8297,6 +8297,7 @@ import Gtz.Wave.FlatWeightExclusion
 -- and no eigenvalue.
 import Gtz.Wave.ChartSecondOrderDescent
 import Gtz.Wave.ChordLawSixThree
+import Gtz.Wave.SingleAtomTraceForm
 import Gtz.Wave.SingleBlockFlatTrace
 import Gtz.Wave.SingleBlockPointwiseEB
 import Gtz.Wave.SelfDualStratumDescent

@@ -1981,6 +1981,7 @@ import Gtz.Wave.FlatWeightExclusion
 import Gtz.Wave.FlatWeightExclusionGeneral
 import Gtz.Wave.ChartSecondOrderDescent
 import Gtz.Wave.ChordLawSixThree
+import Gtz.Wave.SingleAtomTraceForm
 import Gtz.Wave.SingleBlockFlatTrace
 import Gtz.Wave.SingleBlockPointwiseEB
 import Gtz.Wave.SelfDualStratumDescent
@@ -47977,3 +47978,21 @@ and the primitive tie package. -/
 #print axioms Gtz.sum_triple_eq_sum_of_support
 #print axioms Gtz.sum_orderEmbOfFin_eq_sum_of_support
 #print axioms Gtz.tripleMask_cayleyHamilton_of_simpleKernel
+
+-- The single-atom trace form of law nine at count six: the curvature trace is one third minus
+-- the value, and the rung follows from the pseudo-inverse mass law (Gtz/Wave/SingleAtomTraceForm.lean)
+#print axioms Gtz.sum_sum_single_mul_single_mul
+#print axioms Gtz.sum_mul_single_sq
+#print axioms Gtz.diagonalInducedSkew_const_eq_zero
+#print axioms Gtz.averageCurvature_single_eq
+#print axioms Gtz.sum_averageCurvature_single_eq
+#print axioms Gtz.sum_averageCurvature_single_eq_third_sub
+#print axioms Gtz.singleAtomTotal
+#print axioms Gtz.pseudoInverseMass
+#print axioms Gtz.singleAtomTotal_eq_sub
+#print axioms Gtz.singleAtomTotal_eq_third_sub_sub
+#print axioms Gtz.pseudoInverseMass_nonneg
+#print axioms Gtz.singleAtomTotal_le_third_sub
+#print axioms Gtz.SingleAtomTraceLawSixThree
+#print axioms Gtz.singleAtomTotal_neg_iff
+#print axioms Gtz.isSixThreeActiveCountExcluded_six_of_singleAtomTrace
