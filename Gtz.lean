@@ -8427,3 +8427,10 @@ import Gtz.Wave.ContractedRowEquality
 -- The true second coefficient of an active block, law nine as a Prop, and the closed-form
 -- pseudo-inverse of a level block as a pseudo-inverse in the sense of the chain modules.
 import Gtz.Wave.TrueSecondCoefficient
+-- The block form of the pseudo-inverse mass, the slope Gram of an argmax block, and the spread
+-- floor, which is the sharpest bound on the block mass that the two spectra alone give.
+import Gtz.Wave.SlopeGramSpreadFloor
+-- The chart entry of the pair minor, which reads the open pair family as one sentence about
+-- a projection and a probability vector, and the complex fence that forbids a field-blind
+-- proof of that sentence.
+import Gtz.Wave.ChartPairMinorFieldFence

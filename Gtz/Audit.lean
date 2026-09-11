@@ -1983,12 +1983,14 @@ import Gtz.Wave.ChartSecondOrderDescent
 import Gtz.Wave.ChordLawSixThree
 import Gtz.Wave.SingleAtomMassFloor
 import Gtz.Wave.SingleAtomTraceForm
+import Gtz.Wave.SlopeGramSpreadFloor
 import Gtz.Wave.SingleBlockFlatTrace
 import Gtz.Wave.SingleBlockPointwiseEB
 import Gtz.Wave.SelfDualStratumDescent
 import Gtz.Wave.CrossBlockBound
 import Gtz.Wave.EBRowSumTraceLaw
 import Gtz.Wave.CrossSumRowLaw
+import Gtz.Wave.ChartPairMinorFieldFence
 import Gtz.Wave.CrossFormNineTrace
 import Gtz.Wave.GradientSpanCrossLaw
 import Gtz.Wave.GradientDyadOwnEntry
@@ -48041,3 +48043,49 @@ and the primitive tie package. -/
 #print axioms Gtz.isSixThreeActiveCountExcluded_six_of_testVectorLaw
 #print axioms Gtz.SixThreeCrux.sum_ownEntryFloor_le_pseudoInverseMass
 #print axioms Gtz.SixThreeCrux.sum_ownEntryFloor_sub_threshold_eq
+
+-- (Gtz/Wave/SlopeGramSpreadFloor.lean)
+#print axioms Gtz.entry_symm_of_transpose_eq
+#print axioms Gtz.trace_mul_eq_sum_entry_mul
+#print axioms Gtz.trace_mul_self_nonneg
+#print axioms Gtz.sum_prod_entry
+#print axioms Gtz.trace_mul_le_sqrt_of_symmetric
+#print axioms Gtz.slopeGramOf
+#print axioms Gtz.slopeGramOf_transpose
+#print axioms Gtz.trace_slopeGramOf
+#print axioms Gtz.trace_mul_slopeGramOf
+#print axioms Gtz.slopeGramOf_mulVec
+#print axioms Gtz.trace_slopeGramOf_mul_self
+#print axioms Gtz.mul_atomMatrix_of_mulVec_eq
+#print axioms Gtz.atomMatrix_mul_of_mulVec_eq
+#print axioms Gtz.mul_slopeGramOf_of_mulVec_eq
+#print axioms Gtz.slopeGramOf_mul_of_mulVec_eq
+#print axioms Gtz.traceSpreadTwo
+#print axioms Gtz.trace_tracelessPair
+#print axioms Gtz.trace_mul_le_half_mul_trace_add_sqrt
+#print axioms Gtz.traceSpreadTwo_nonneg
+#print axioms Gtz.traceSpreadFloor
+#print axioms Gtz.traceSpreadTwo_tripleMask_eq
+#print axioms Gtz.trace_tripleProjector
+#print axioms Gtz.sum_dotProduct_closedFormPseudoInverse_eq_traceForm
+#print axioms Gtz.traceSpreadFloor_le_sum_dotProduct_closedFormPseudoInverse
+#print axioms Gtz.blockSlopeImage
+#print axioms Gtz.blockSlopeGram
+#print axioms Gtz.spreadFloorTotal
+#print axioms Gtz.spreadFloorTotal_le_pseudoInverseMass
+#print axioms Gtz.pseudoInverseMass_blockForm_eq
+#print axioms Gtz.ClosedFormPseudoInverseDataSixThree
+#print axioms Gtz.pseudoInverseDataSixThree_of_closedForm
+#print axioms Gtz.SlopeGramSpreadLawSixThree
+#print axioms Gtz.isSixThreeActiveCountExcluded_six_of_spreadLaw
+
+-- (Gtz/Wave/ChartPairMinorFieldFence.lean)
+#print axioms Gtz.chartGap_apply_diag
+#print axioms Gtz.chartGap_apply_offDiag
+#print axioms Gtz.chartGap_pairMinor_eq
+#print axioms Gtz.chartGap_pairMinor_nonneg_iff
+#print axioms Gtz.chartGapPairMinorNonnegSixThree_iff
+#print axioms Gtz.not_complexPairMinorNonnegSixThree
+#print axioms Gtz.not_complexPairMinorPositiveSixThree
+#print axioms Gtz.not_complexPairMinorNonneg_and_not_complexCoMinorNonneg
+#print axioms Gtz.not_complexSupportLawSixThree
