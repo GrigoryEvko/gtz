@@ -3604,6 +3604,10 @@ import Gtz.Wave.AtomPivotDeflation
 -- the spiked obstruction, the AM-GM core, the refutation of the every-pivot form of the
 -- pivot pair residue, and the selected residue at the pivot of largest shifted diagonal.
 import Gtz.Wave.SpikedRankTwoPair
+-- The argmax pivot mechanism: the pivot minor total and its floor, two good slots at the
+-- pivot of largest shifted diagonal, the spike below that pivot, and the selected residue in
+-- energy form.
+import Gtz.Wave.ArgmaxPivotMechanism
 -- The plane witness ledger: the trace law of a plane frame, the master
 -- identity of a witness, the kill at general rank, the four unconditional
 -- strata of the plane residue, and the plane residue in dual form with

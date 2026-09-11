@@ -803,6 +803,7 @@ import Gtz.Wave.AtomEnergyCeiling
 import Gtz.Wave.AtomGramSelection
 import Gtz.Wave.AtomPivotDeflation
 import Gtz.Wave.SpikedRankTwoPair
+import Gtz.Wave.ArgmaxPivotMechanism
 import Gtz.Wave.OuterComplementNullKill
 import Gtz.Wave.OuterBoundaryResidueLine
 import Gtz.Wave.OuterCaptureKernelLine
@@ -48154,3 +48155,25 @@ and the primitive tie package. -/
 #print axioms Gtz.atomPivotPairClosed_of_largestPivot
 #print axioms Gtz.gtzWeighted_six_three_of_largestPivot
 #print axioms Gtz.spikeTrace_le_of_argmax
+-- ArgmaxPivotMechanism: the pivot minor total, two good slots at the argmax pivot, the spike below it, the energy residue
+#print axioms Gtz.sum_erase_atomPairMinor_eq
+#print axioms Gtz.sum_erase_atomPairMinor_ge_of_argmax
+#print axioms Gtz.atomPairMinor_ge_of_argmax
+#print axioms Gtz.atomPairMinor_pos_of_argmax_of_abs_lt
+#print axioms Gtz.two_le_card_filter_atomPairMinor_pos_of_argmax
+#print axioms Gtz.three_le_card_filter_atomPairMinor_pos_of_argmax_of_diag_lt
+#print axioms Gtz.scale_mul_one_sub_diag_le_quarter_sq
+#print axioms Gtz.scale_mul_one_sub_diag_lt_sq_of_third
+#print axioms Gtz.spikeTrace_lt_shiftedDiag_of_third
+#print axioms Gtz.spikeTrace_lt_shiftedDiag_of_argmax
+#print axioms Gtz.atomPivotEnergy
+#print axioms Gtz.atomTripleDet_eq_shiftedDiag_mul_pairMinor_sub_energy
+#print axioms Gtz.atomTripleDet_pos_of_energy_lt
+#print axioms Gtz.atomTripleDet_cycle
+#print axioms Gtz.atomPairMinor_swap
+#print axioms Gtz.largestPivot_conclusion_of_energy
+#print axioms Gtz.AtomLargestPivotEnergyClosed
+#print axioms Gtz.atomLargestPivotPairClosed_of_energy
+#print axioms Gtz.energy_of_atomLargestPivotPairClosed
+#print axioms Gtz.atomLargestPivotPairClosed_iff_energy
+#print axioms Gtz.gtzWeighted_six_three_of_largestPivotEnergy
