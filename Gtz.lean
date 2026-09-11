@@ -8434,3 +8434,6 @@ import Gtz.Wave.SlopeGramSpreadFloor
 -- a projection and a probability vector, and the complex fence that forbids a field-blind
 -- proof of that sentence.
 import Gtz.Wave.ChartPairMinorFieldFence
+-- The on-block and off-block halves of the pseudo-inverse mass, the moment rule of the chart
+-- image, and the measured off-block half of the count-six rung.
+import Gtz.Wave.OffBlockSpillMass

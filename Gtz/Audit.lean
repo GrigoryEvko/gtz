@@ -1984,6 +1984,7 @@ import Gtz.Wave.ChordLawSixThree
 import Gtz.Wave.SingleAtomMassFloor
 import Gtz.Wave.SingleAtomTraceForm
 import Gtz.Wave.SlopeGramSpreadFloor
+import Gtz.Wave.OffBlockSpillMass
 import Gtz.Wave.SingleBlockFlatTrace
 import Gtz.Wave.SingleBlockPointwiseEB
 import Gtz.Wave.SelfDualStratumDescent
@@ -48089,3 +48090,23 @@ and the primitive tie package. -/
 #print axioms Gtz.not_complexPairMinorPositiveSixThree
 #print axioms Gtz.not_complexPairMinorNonneg_and_not_complexCoMinorNonneg
 #print axioms Gtz.not_complexSupportLawSixThree
+
+-- (Gtz/Wave/OffBlockSpillMass.lean)
+#print axioms Gtz.sum_mul_tightDir_mul_chart_mulVec_diag_eq
+#print axioms Gtz.sum_mul_chart_mulVec_quadratic_eq
+#print axioms Gtz.sum_mul_reflected_sq_eq
+#print axioms Gtz.reflection_mul_assembly_mul_reflection_eq
+#print axioms Gtz.atomSlopeImage
+#print axioms Gtz.onBlockMass
+#print axioms Gtz.offBlockMass
+#print axioms Gtz.pseudoInverseMass_eq_onBlockMass_add
+#print axioms Gtz.nonneg_multiplier_mul_dotProduct_atomSlopeImage
+#print axioms Gtz.onBlockMass_nonneg
+#print axioms Gtz.offBlockMass_nonneg
+#print axioms Gtz.offBlockMass_le_pseudoInverseMass
+#print axioms Gtz.onBlockMass_le_pseudoInverseMass
+#print axioms Gtz.MassSplitLawSixThree
+#print axioms Gtz.singleAtomTraceLaw_of_massSplitLaw
+#print axioms Gtz.isSixThreeActiveCountExcluded_six_of_massSplitLaw
+#print axioms Gtz.OffBlockHalfLawSixThree
+#print axioms Gtz.massSplitLaw_of_offBlockHalf_of_onBlockRemainder
