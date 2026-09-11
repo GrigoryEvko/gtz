@@ -802,6 +802,7 @@ import Gtz.Wave.OuterCircuitPinResidue
 import Gtz.Wave.AtomEnergyCeiling
 import Gtz.Wave.AtomGramSelection
 import Gtz.Wave.AtomPivotDeflation
+import Gtz.Wave.SpikedRankTwoPair
 import Gtz.Wave.OuterComplementNullKill
 import Gtz.Wave.OuterBoundaryResidueLine
 import Gtz.Wave.OuterCaptureKernelLine
@@ -48110,3 +48111,46 @@ and the primitive tie package. -/
 #print axioms Gtz.isSixThreeActiveCountExcluded_six_of_massSplitLaw
 #print axioms Gtz.OffBlockHalfLawSixThree
 #print axioms Gtz.massSplitLaw_of_offBlockHalf_of_onBlockRemainder
+-- SpikedRankTwoPair: the deflated chart of a pivot as a plane frame minus a kernel spike
+#print axioms Gtz.deflatedGram
+#print axioms Gtz.deflatedGram_comm
+#print axioms Gtz.atomPivotCross_eq_shiftedDiag_mul_deflatedGram
+#print axioms Gtz.atomPairMinor_eq_shiftedDiag_mul_deflatedDiag
+#print axioms Gtz.atomTripleDet_eq_shiftedDiag_mul_deflatedPairDet
+#print axioms Gtz.projectedAtom
+#print axioms Gtz.projectedGram
+#print axioms Gtz.kernelSpike
+#print axioms Gtz.pivotSpikeWeight
+#print axioms Gtz.projectedGram_comm
+#print axioms Gtz.projectedAtom_dotProduct
+#print axioms Gtz.sum_erase_gram_mul
+#print axioms Gtz.sum_erase_gram_mul_right
+#print axioms Gtz.sum_erase_kernelSpike_sq
+#print axioms Gtz.sum_erase_projectedGram_mul
+#print axioms Gtz.sum_erase_projectedGram_mul_kernelSpike
+#print axioms Gtz.sum_erase_projectedGram_diag
+#print axioms Gtz.deflatedGram_eq_projectedGram_sub_spike
+#print axioms Gtz.deflatedPairDet_eq_free_sub_spike
+#print axioms Gtz.pivotSpikeWeight_mul_sum_kernelSpike_sq
+#print axioms Gtz.deflatedObstruction
+#print axioms Gtz.deflatedObstruction_comm
+#print axioms Gtz.sum_erase_deflatedGram_sq
+#print axioms Gtz.sum_erase_deflatedObstruction
+#print axioms Gtz.sum_mul_sum_le_of_nonneg_offDiag
+#print axioms Gtz.AtomEveryPivotPairClosed
+#print axioms Gtz.atomPivotPairClosed_of_everyPivot
+#print axioms Gtz.halfFrame
+#print axioms Gtz.refuterScale
+#print axioms Gtz.halfFrame_frame
+#print axioms Gtz.refuterScale_pos
+#print axioms Gtz.refuterScale_sum
+#print axioms Gtz.halfFrame_shiftedDiag_zero
+#print axioms Gtz.halfFrame_pairMinor_neg
+#print axioms Gtz.not_atomEveryPivotPairClosed
+#print axioms Gtz.AtomLargestPivotPairClosed
+#print axioms Gtz.exists_argmax_shiftedDiag
+#print axioms Gtz.average_le_shiftedDiag_of_argmax
+#print axioms Gtz.shiftedDiag_pos_of_argmax
+#print axioms Gtz.atomPivotPairClosed_of_largestPivot
+#print axioms Gtz.gtzWeighted_six_three_of_largestPivot
+#print axioms Gtz.spikeTrace_le_of_argmax

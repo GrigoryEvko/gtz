@@ -3599,6 +3599,11 @@ import Gtz.Wave.DenseCeilingCollapse
 -- one pair, the trace certificate, the maximal volume triple at every scale
 -- mass below one quarter, and the refutation of the frame-constrained drop.
 import Gtz.Wave.AtomPivotDeflation
+-- The spiked rank-two pair: the deflated chart of a pivot as a plane frame minus a
+-- kernel spike, the matrix determinant lemma of the deflated pair block, the row sums of
+-- the spiked obstruction, the AM-GM core, the refutation of the every-pivot form of the
+-- pivot pair residue, and the selected residue at the pivot of largest shifted diagonal.
+import Gtz.Wave.SpikedRankTwoPair
 -- The plane witness ledger: the trace law of a plane frame, the master
 -- identity of a witness, the kill at general rank, the four unconditional
 -- strata of the plane residue, and the plane residue in dual form with
