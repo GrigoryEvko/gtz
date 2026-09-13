@@ -3642,6 +3642,9 @@ import Gtz.Wave.IcosahedronPivotPlane
 -- The integer refuter witnesses: the class-21 and class-185 designs as square-root frames with
 -- rational pivot data, and the blocked datum with coherent dominators only.
 import Gtz.Wave.IntegerRefuterWitnesses
+-- The split tie designs A, B and D: exact designs, tight sets, parallel pairs equal to the
+-- coherent edges, link words and classes, and tie B as the tree's uniform tie.
+import Gtz.Wave.SplitTieDesignsABD
 -- The uniform split tie designs: tie type C as an exact design, the two halves
 -- of the sharpness of one sixth, and the exact spike budget boundary at its heavy pivot.
 import Gtz.Wave.UniformSplitTieDesigns
