@@ -63,7 +63,10 @@ definite deflated pairs: the spike eats each of them exactly.  Over the reals a 
 positive shifted diagonal lies in no positive definite triple at 3.6 percent of the pivots of
 random charts, at shifted diagonals up to `0.5553` against a chart maximum `0.5557`, so no
 threshold budget on `K_pp` makes a per-pivot rank-two statement true.  The pivot of LARGEST
-shifted diagonal failed zero times in 16.9 million charts.  The adjugate certificate of Case B,
+shifted diagonal failed zero times in 16.9 million random charts, but on 2026-09-12 an
+adversarial descent found a failure set of small measure and an exact integer frame refutes the
+selected residue; the docstring of `Gtz.AtomLargestPivotPairClosed` records it.  The adjugate
+certificate of Case B,
 `tr(adj Omega . Psi) >= 0`, is negative at the icosahedron with the spike, where five pairs exist,
 so the witness family of Case B does not transfer.  This module lands the algebra that does
 transfer and names the residue that the data support.
@@ -575,10 +578,15 @@ theorem not_atomEveryPivotPairClosed : ¬ AtomEveryPivotPairClosed := by
 
 /-! ## Layer 6 — the selected residue: the pivot of largest shifted diagonal -/
 
-/-- **THE LARGEST PIVOT PAIR RESIDUE.**  The pivot of largest shifted diagonal extends to a
-deflated pair.  The numerics of route A (2026-09-11) found no failure in 16.9 million real
-charts, while at the trine every slot is such a pivot and none extends, so the statement is
-real-only.  It implies `Gtz.AtomPivotPairClosed` and hence the cell. -/
+/-- **THE LARGEST PIVOT PAIR RESIDUE, REFUTED.**  The statement says that the pivot of largest
+shifted diagonal extends to a deflated pair.  It is FALSE.  The exact frame with atoms
+`(3,-1,-1), (2,-1,3), (1,3,3), (1,2,-1), (-3,1,1), (-1,-3,2)` over `5` and scales
+`(4, 18, 44, 20, 4, 34) / 125` has the unique maximal slot `2` at shifted diagonal `52/125`, and
+no ordered pair of the other slots passes; the largest triple determinant through that slot is
+`-31/390625` (2026-09-12, exact rational arithmetic).  The random screen of 16.9 million charts
+missed a failure set of small measure.  The Prop stays as the record of the selected shape, and
+its bridge to the cell stays a valid implication from a false hypothesis.  The selection-free
+`Gtz.AtomPivotPairClosed` is not refuted. -/
 def AtomLargestPivotPairClosed : Prop :=
   ∀ (atom : Fin 6 → (Fin 3 → ℝ)) (scale : Fin 6 → ℝ),
     (∀ slot, 0 < scale slot) →

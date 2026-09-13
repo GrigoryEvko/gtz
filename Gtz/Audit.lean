@@ -804,6 +804,7 @@ import Gtz.Wave.AtomGramSelection
 import Gtz.Wave.AtomPivotDeflation
 import Gtz.Wave.SpikedRankTwoPair
 import Gtz.Wave.ArgmaxPivotMechanism
+import Gtz.Wave.SpikedPlaneCertificate
 import Gtz.Wave.SignFreeTripleGate
 import Gtz.Wave.OuterComplementNullKill
 import Gtz.Wave.OuterBoundaryResidueLine
@@ -48235,3 +48236,41 @@ and the primitive tie package. -/
 #print axioms Gtz.exists_uniformDesign_monochromaticTriples_fail_sixThree
 #print axioms Gtz.secondInvariantOfThree_projectionBlock_sub_half
 #print axioms Gtz.secondInvariantOfThree_projectionBlock_sub_half_finset
+-- SpikedPlaneCertificate: the refutation of the selected pivot in its three forms, the shadow
+-- bridge of the projected atom, the planar Parseval and the vector dependency of the erased
+-- slots, the acute gauge, the four pair totals of the deflated plane, and the sign-blind
+-- deflated cell
+#print axioms Gtz.argmaxRefuterFrame
+#print axioms Gtz.argmaxRefuterScale
+#print axioms Gtz.argmaxRefuterFrame_frame
+#print axioms Gtz.argmaxRefuterScale_pos
+#print axioms Gtz.argmaxRefuterScale_sum
+#print axioms Gtz.argmaxRefuterFrame_shiftedDiag
+#print axioms Gtz.argmaxRefuterFrame_shiftedDiag_one
+#print axioms Gtz.argmaxRefuterFrame_argmax
+#print axioms Gtz.argmaxRefuterFrame_argmax_unique
+#print axioms Gtz.argmaxRefuterFrame_tripleDet_neg
+#print axioms Gtz.not_atomLargestPivotPairClosed
+#print axioms Gtz.not_atomLargestPivotEnergyClosed
+#print axioms Gtz.AtomSomeLargestPivotPairClosed
+#print axioms Gtz.atomPivotPairClosed_of_someLargestPivot
+#print axioms Gtz.not_atomSomeLargestPivotPairClosed
+#print axioms Gtz.projectedAtom_eq_planeShadow
+#print axioms Gtz.projectedAtom_self_eq_zero
+#print axioms Gtz.planeShadow_pivot_self_eq_zero
+#print axioms Gtz.sum_erase_projectedAtom_frame
+#print axioms Gtz.sum_erase_kernelSpike_smul_projectedAtom
+#print axioms Gtz.sum_erase_deflatedDiag
+#print axioms Gtz.acuteSign
+#print axioms Gtz.acuteSign_sq
+#print axioms Gtz.acuteSign_self
+#print axioms Gtz.atomGram_atomSwitch_acuteSign
+#print axioms Gtz.frame_atomSwitch_acuteSign
+#print axioms Gtz.exists_pivotPair_of_acuteSign
+#print axioms Gtz.sum_erase_sum_erase_projectedPairDet
+#print axioms Gtz.sum_erase_sum_erase_spikePairForm
+#print axioms Gtz.sum_erase_sum_erase_spikedPairDet
+#print axioms Gtz.sum_erase_sum_erase_deflatedGram_sq
+#print axioms Gtz.pivotSpikeWeight_nonneg
+#print axioms Gtz.atomTripleDet_pos_of_deflatedModulus
+#print axioms Gtz.exists_deflated_pair_of_deflatedModulus

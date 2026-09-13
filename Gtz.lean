@@ -3608,6 +3608,11 @@ import Gtz.Wave.SpikedRankTwoPair
 -- pivot of largest shifted diagonal, the spike below that pivot, and the selected residue in
 -- energy form.
 import Gtz.Wave.ArgmaxPivotMechanism
+-- The spiked plane certificate: the exact refutation of the selected residue at the pivot of
+-- largest shifted diagonal in each of its three forms, the shadow bridge of the projected
+-- atom, the planar Parseval and the vector dependency of the erased slots, the acute gauge,
+-- the four pair totals of the deflated plane, and the sign-blind deflated cell.
+import Gtz.Wave.SpikedPlaneCertificate
 -- The sign-free triple gate: the six sign-free minors of a triple gap, the criterion as an
 -- iff at every weight and rank three, the uniform chart dictionary, the selector as a
 -- restatement of the 1997 problem, two rational kernel witnesses, and the cross-mass

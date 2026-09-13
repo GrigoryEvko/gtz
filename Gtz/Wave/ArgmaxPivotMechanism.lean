@@ -420,9 +420,10 @@ theorem largestPivot_conclusion_of_energy (atom : Fin slotCount → (Fin rank �
 
 /-! ## Layer 4 — the selected residue in energy form -/
 
-/-- **THE LARGEST PIVOT ENERGY RESIDUE.**  At the argmax pivot some pair of the other slots is
-positive definite, and the energy of the pivot against it is below the shifted diagonal of the
-pivot against its minor.  Equivalent to `Gtz.AtomLargestPivotPairClosed`. -/
+/-- **THE LARGEST PIVOT ENERGY RESIDUE, REFUTED.**  At the argmax pivot some pair of the other
+slots is positive definite, and the energy of the pivot against it is below the shifted diagonal
+of the pivot against its minor.  Equivalent to `Gtz.AtomLargestPivotPairClosed`, which is FALSE
+by the exact integer frame recorded in its docstring (2026-09-12), so this Prop is false too. -/
 def AtomLargestPivotEnergyClosed : Prop :=
   ∀ (atom : Fin 6 → (Fin 3 → ℝ)) (scale : Fin 6 → ℝ),
     (∀ slot, 0 < scale slot) →
