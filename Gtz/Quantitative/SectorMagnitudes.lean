@@ -1,5 +1,6 @@
 import Gtz.Quantitative.SectorClassWitnesses
 import Gtz.Quantitative.CocycleRigidity
+import Gtz.Quantitative.TwoGraphRepresentability
 import Gtz.Wave.FourBlockOrientation
 import Gtz.Wave.CorankStratumCollapse
 import Gtz.Wave.FourSetPsdLayer
@@ -155,18 +156,6 @@ theorem linkIndexOfPair_comm (atomFirst atomSecond : Fin 6) :
     linkIndexOfPair atomFirst atomSecond = linkIndexOfPair atomSecond atomFirst := by
   fin_cases atomFirst <;> fin_cases atomSecond <;> rfl
 
-/-- A link bit does not read the order of its pair. -/
-theorem linkBitOf_comm (link : Nat) (atomFirst atomSecond : Fin 6) :
-    linkBitOf link atomFirst atomSecond = linkBitOf link atomSecond atomFirst := by
-  rw [linkBitOf, linkBitOf, linkIndexOfPair_comm]
-
-/-- A repeated pair reads the junk index, whose bit is zero below `1024`. -/
-theorem linkBitOf_self {link : Nat} (hlt : link < 1024) (atomIndex : Fin 6) :
-    linkBitOf link atomIndex atomIndex = false := by
-  have hindex : linkIndexOfPair atomIndex atomIndex = 10 := by fin_cases atomIndex <;> rfl
-  rw [linkBitOf, hindex]
-  exact Nat.testBit_lt_two_pow (by norm_num; omega)
-
 /-- A pair that meets the base atom reads the junk index. -/
 theorem linkBitOf_base_zero {link : Nat} (hlt : link < 1024) (atomIndex : Fin 6) :
     linkBitOf link 0 atomIndex = false := by
@@ -197,18 +186,18 @@ theorem sectorIncoherent_degenerate {link : Nat} (hlt : link < 1024)
     (hdegenerate : first = second ∨ first = third ∨ second = third) :
     sectorIncoherent link first second third = false := by
   rcases hdegenerate with rfl | rfl | rfl
-  · rw [sectorIncoherent, linkBitOf_self hlt]
+  · rw [sectorIncoherent, linkBitOf_self_eq_false hlt]
     cases linkBitOf link first third <;> rfl
-  · rw [sectorIncoherent, linkBitOf_self hlt, linkBitOf_comm link second first]
+  · rw [sectorIncoherent, linkBitOf_self_eq_false hlt, linkBitOf_symm link second first]
     cases linkBitOf link first second <;> rfl
-  · rw [sectorIncoherent, linkBitOf_self hlt]
+  · rw [sectorIncoherent, linkBitOf_self_eq_false hlt]
     cases linkBitOf link first second <;> rfl
 
 /-- The decode does not read the order of its first two atoms. -/
 theorem sectorIncoherent_comm_left (link : Nat) (first second third : Fin 6) :
     sectorIncoherent link first second third
       = sectorIncoherent link second first third := by
-  simp only [sectorIncoherent, linkBitOf_comm link second first]
+  simp only [sectorIncoherent, linkBitOf_symm link second first]
   cases linkBitOf link first second <;> cases linkBitOf link first third <;>
     cases linkBitOf link second third <;> rfl
 
@@ -216,7 +205,7 @@ theorem sectorIncoherent_comm_left (link : Nat) (first second third : Fin 6) :
 theorem sectorIncoherent_comm_right (link : Nat) (first second third : Fin 6) :
     sectorIncoherent link first second third
       = sectorIncoherent link first third second := by
-  simp only [sectorIncoherent, linkBitOf_comm link third second]
+  simp only [sectorIncoherent, linkBitOf_symm link third second]
   cases linkBitOf link first second <;> cases linkBitOf link first third <;>
     cases linkBitOf link second third <;> rfl
 
@@ -275,7 +264,10 @@ theorem sectorIncoherent_relabelLinkWord {link : Nat} (hlt : link < 1024)
 
 /-- The identity permutation fixes every word below `1024`. -/
 theorem relabelLinkWord_one : ∀ link < 1024, relabelLinkWord 1 link = link := by
-  decide +kernel
+  have hperm : pairPerm 0 1 = 1 := by decide
+  intro link hlt
+  rw [← hperm]
+  exact relabelLinkWord_pairPerm_zero_one link hlt
 
 /-- **THE COMPOSITION LAW.  THE ACTION IS A RIGHT ACTION.**  The order is
 load-bearing, because `Gtz.relabelDesign` sets `atom i = D.atom (relabel i)` and

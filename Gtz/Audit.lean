@@ -48291,8 +48291,6 @@ and the primitive tie package. -/
 -- collapse of the first two levers, the axis design that makes the nonvanishing hypothesis
 -- load-bearing, and the incoherent domination criterion
 #print axioms Gtz.linkIndexOfPair_comm
-#print axioms Gtz.linkBitOf_comm
-#print axioms Gtz.linkBitOf_self
 #print axioms Gtz.linkBitOf_base_zero
 #print axioms Gtz.sectorIncoherent_eq_xor_through_base
 #print axioms Gtz.sectorIncoherent_degenerate
