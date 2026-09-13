@@ -3630,6 +3630,9 @@ import Gtz.Wave.DeflatedPairGainIdentity
 -- The planar pigeonholes: two points of a balanced set on the circle at 120 degrees or more,
 -- the doubled and the single readings at a pivot, and the Mercedes witness.
 import Gtz.Wave.PlanarPigeonhole
+-- The vanishing-branch edge law: the zero patterns at a zero edge, the matching law, exact
+-- designs with zero pairings for six killed words, and word 1023 empty everywhere.
+import Gtz.Wave.VanishingBranchEdgeLaw
 -- The uniform split tie designs: tie type C as an exact design, the two halves
 -- of the sharpness of one sixth, and the exact spike budget boundary at its heavy pivot.
 import Gtz.Wave.UniformSplitTieDesigns

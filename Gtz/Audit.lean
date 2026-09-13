@@ -809,6 +809,7 @@ import Gtz.Quantitative.SectorMagnitudes
 import Gtz.Wave.SignFreeTripleGate
 import Gtz.Wave.DeflatedPairGainIdentity
 import Gtz.Wave.PlanarPigeonhole
+import Gtz.Wave.VanishingBranchEdgeLaw
 import Gtz.Wave.UniformSplitTieDesigns
 import Gtz.Wave.SelectionRuleFoils
 import Gtz.Wave.GateFloorWitness
@@ -48724,3 +48725,80 @@ and the primitive tie package. -/
 #print axioms Gtz.exists_pivotPlaneParseval
 #print axioms Gtz.exists_obtuse_projected_pair
 #print axioms Gtz.exists_projected_pair_gram_sq_le_quarter
+-- VanishingBranchEdgeLaw: the vanishing-branch edge law: the zero patterns at a zero edge, the matching law, exact
+-- designs with zero pairings for six killed words, and word 1023 empty everywhere
+#print axioms Gtz.mem_erasePair_iff
+#print axioms Gtz.edgeStarMass_eq_zero_iff
+#print axioms Gtz.one_le_atomShare_add_of_incoherentEdge
+#print axioms Gtz.atomShare_add_eq_one_iff_of_incoherentEdge
+#print axioms Gtz.atomShare_add_le_one_of_coherentEdge
+#print axioms Gtz.atomShare_add_eq_one_iff_of_coherentEdge
+#print axioms Gtz.star_split_of_incoherent_of_atomPairing_eq_zero
+#print axioms Gtz.star_same_sign_of_coherent_of_atomPairing_eq_zero
+#print axioms Gtz.zeroPattern_of_incoherentEdge
+#print axioms Gtz.zeroPattern_of_coherentEdge
+#print axioms Gtz.sum_atomShare_perm_eq_three
+#print axioms Gtz.atomShare_add_eq_one_of_incoherentMatching
+#print axioms Gtz.atomPairing_mul_eq_zero_of_incoherentMatching
+#print axioms Gtz.atomShare_add_eq_one_of_coherentMatching
+#print axioms Gtz.tripleParity_eq_neg_one_of_linkWordOf_eq
+#print axioms Gtz.axisAntiparallelAtom
+#print axioms Gtz.axisAntiparallelDesign
+#print axioms Gtz.axisAntiparallelNeg
+#print axioms Gtz.axisAntiparallelDesign_edgeSign
+#print axioms Gtz.axisAntiparallelDesign_linkWordOf
+#print axioms Gtz.not_sectorWordUnrealisable_207
+#print axioms Gtz.axisAntiparallelDesign_atomPairing_axis
+#print axioms Gtz.axisAntiparallelDesign_atomShare_add
+#print axioms Gtz.axisAntiparallelDesign_incoherentEdges
+#print axioms Gtz.vanishingWitness1Atom
+#print axioms Gtz.vanishingWitness1
+#print axioms Gtz.vanishingWitness1Neg
+#print axioms Gtz.vanishingWitness1_edgeSign
+#print axioms Gtz.vanishingWitness1_linkWordOf
+#print axioms Gtz.not_sectorWordUnrealisable_1
+#print axioms Gtz.vanishingWitness3Atom
+#print axioms Gtz.vanishingWitness3
+#print axioms Gtz.vanishingWitness3Neg
+#print axioms Gtz.vanishingWitness3_edgeSign
+#print axioms Gtz.vanishingWitness3_linkWordOf
+#print axioms Gtz.not_sectorWordUnrealisable_3
+#print axioms Gtz.vanishingWitness54Atom
+#print axioms Gtz.vanishingWitness54
+#print axioms Gtz.vanishingWitness54Neg
+#print axioms Gtz.vanishingWitness54_edgeSign
+#print axioms Gtz.vanishingWitness54_linkWordOf
+#print axioms Gtz.not_sectorWordUnrealisable_54
+#print axioms Gtz.vanishingWitness184Atom
+#print axioms Gtz.vanishingWitness184
+#print axioms Gtz.vanishingWitness184Neg
+#print axioms Gtz.vanishingWitness184_edgeSign
+#print axioms Gtz.vanishingWitness184_linkWordOf
+#print axioms Gtz.not_sectorWordUnrealisable_184
+#print axioms Gtz.vanishingWitness184_atomPairing_zero_one
+#print axioms Gtz.vanishingWitness184_allHeavy
+#print axioms Gtz.vanishingWitness184_fiveSet_incoherent
+#print axioms Gtz.vanishingWitness183Atom
+#print axioms Gtz.vanishingWitness183
+#print axioms Gtz.vanishingWitness183Neg
+#print axioms Gtz.vanishingWitness183_edgeSign
+#print axioms Gtz.vanishingWitness183_linkWordOf
+#print axioms Gtz.not_sectorWordUnrealisable_183
+#print axioms Gtz.vanishingWitness183_atomPairing_zero_one
+#print axioms Gtz.vanishingWitness183_allHeavy
+#print axioms Gtz.crossProduct_dotProduct_identity
+#print axioms Gtz.three_obtuse_orth_false
+#print axioms Gtz.two_two_cross_false
+#print axioms Gtz.five_obtuse_false
+#print axioms Gtz.atomPairing_neg_of_incoherent_of_nonneg_of_nonneg
+#print axioms Gtz.atomPairing_nonneg_of_incoherent_of_nonneg_of_neg
+#print axioms Gtz.atomPairing_neg_of_incoherent_of_neg_of_neg
+#print axioms Gtz.AllIncoherent
+#print axioms Gtz.sectorIncoherent_1023_of_distinct
+#print axioms Gtz.allIncoherent_of_linkWordOf_eq_1023
+#print axioms Gtz.allIncoherent_relabelDesign
+#print axioms Gtz.not_allIncoherent_of_atomPairing_zero_one_eq_zero
+#print axioms Gtz.not_allIncoherent
+#print axioms Gtz.sectorWordUnrealisable_1023
+#print axioms Gtz.not_sectorWordUnrealisable_relabelLinkWord
+#print axioms Gtz.sectorWordUnrealisable_iff_of_representative
