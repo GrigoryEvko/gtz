@@ -808,6 +808,7 @@ import Gtz.Wave.SpikedPlaneCertificate
 import Gtz.Quantitative.SectorMagnitudes
 import Gtz.Wave.SignFreeTripleGate
 import Gtz.Wave.DeflatedPairGainIdentity
+import Gtz.Wave.PlanarPigeonhole
 import Gtz.Wave.UniformSplitTieDesigns
 import Gtz.Wave.SelectionRuleFoils
 import Gtz.Wave.GateFloorWitness
@@ -48681,3 +48682,45 @@ and the primitive tie package. -/
 #print axioms Gtz.blind_eq_zero_of_opposite
 #print axioms Gtz.budgetBoundaryFrame_blindPairDet_zero
 #print axioms Gtz.budgetBoundaryFrame_planar_eq_loss_sub_gain
+-- PlanarPigeonhole: the planar pigeonholes: two points of a balanced set on the circle at 120 degrees or more,
+-- the doubled and the single readings at a pivot, and the Mercedes witness
+#print axioms Gtz.half_le_cos_of_abs_le_pi_div_three
+#print axioms Gtz.cos_le_neg_half_of_mem_Icc
+#print axioms Gtz.planarReading
+#print axioms Gtz.planarReading_comm
+#print axioms Gtz.planarReading_self
+#print axioms Gtz.planarReading_sq_sq
+#print axioms Gtz.relativeAngle
+#print axioms Gtz.neg_pi_lt_relativeAngle
+#print axioms Gtz.relativeAngle_le_pi
+#print axioms Gtz.norm_mul_conj
+#print axioms Gtz.cos_relativeAngle
+#print axioms Gtz.sin_relativeAngle
+#print axioms Gtz.relativeAngle_self
+#print axioms Gtz.planarReading_eq_cos_sub
+#print axioms Gtz.exists_pair_planarReading_le_neg_half
+#print axioms Gtz.exists_pair_planarReading_le_neg_half_mul_norm
+#print axioms Gtz.exists_pair_sq_planarReading_le_quarter
+#print axioms Gtz.mercedesDirection
+#print axioms Gtz.norm_mercedesDirection
+#print axioms Gtz.sum_mercedesDirection
+#print axioms Gtz.planarReading_mercedesDirection
+#print axioms Gtz.planeRowToC
+#print axioms Gtz.planeRowToC_re
+#print axioms Gtz.planeRowToC_im
+#print axioms Gtz.planarReading_planeRowToC
+#print axioms Gtz.norm_planeRowToC_sq
+#print axioms Gtz.norm_planeRowToC
+#print axioms Gtz.planeRowToC_eq_zero_iff
+#print axioms Gtz.exists_obtuse_pair_of_dependency
+#print axioms Gtz.exists_pair_dot_sq_le_quarter_of_doubled
+#print axioms Gtz.PlaneParseval.exists_pair_dot_sq_le_quarter
+#print axioms Gtz.exists_nonzero_dotProduct_eq_zero
+#print axioms Gtz.unitAxis
+#print axioms Gtz.unitAxis_dotProduct_self
+#print axioms Gtz.smul_unitAxis
+#print axioms Gtz.unitAxis_dotProduct_eq_zero
+#print axioms Gtz.planeCoord_sum_smul
+#print axioms Gtz.exists_pivotPlaneParseval
+#print axioms Gtz.exists_obtuse_projected_pair
+#print axioms Gtz.exists_projected_pair_gram_sq_le_quarter

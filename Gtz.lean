@@ -3627,6 +3627,9 @@ import Gtz.Wave.SignFreeTripleGate
 -- The deflated pair gain identity: the sign-blind cell as the planar law at inflated scales
 -- plus a gain minus a loss, and the boundary family as its equality case.
 import Gtz.Wave.DeflatedPairGainIdentity
+-- The planar pigeonholes: two points of a balanced set on the circle at 120 degrees or more,
+-- the doubled and the single readings at a pivot, and the Mercedes witness.
+import Gtz.Wave.PlanarPigeonhole
 -- The uniform split tie designs: tie type C as an exact design, the two halves
 -- of the sharpness of one sixth, and the exact spike budget boundary at its heavy pivot.
 import Gtz.Wave.UniformSplitTieDesigns
