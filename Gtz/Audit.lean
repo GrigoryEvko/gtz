@@ -811,6 +811,7 @@ import Gtz.Wave.DeflatedPairGainIdentity
 import Gtz.Wave.PlanarPigeonhole
 import Gtz.Wave.VanishingBranchEdgeLaw
 import Gtz.Wave.SectorDeflationBridges
+import Gtz.Wave.IcosahedronPivotPlane
 import Gtz.Wave.UniformSplitTieDesigns
 import Gtz.Wave.SelectionRuleFoils
 import Gtz.Wave.GateFloorWitness
@@ -48827,3 +48828,58 @@ and the primitive tie package. -/
 #print axioms Gtz.hasGenericDominator_of_dominates_of_product_neg
 #print axioms Gtz.hasGenericDominator_of_dominates_of_sectorIncoherent
 #print axioms Gtz.tripleParity_eq_one_of_dominates_of_pairGapMinor_nonpos
+-- IcosahedronPivotPlane: the icosahedron pivot plane: closed forms at every mass, the five acute extensions on the
+-- whole blocked range, and the obtuse hypothesis refuted
+#print axioms Gtz.icosaOverlap
+#print axioms Gtz.icosaOverlap_pos
+#print axioms Gtz.icosaOverlap_sq
+#print axioms Gtz.icosaOverlap_cube
+#print axioms Gtz.icosaRadius_div_six
+#print axioms Gtz.icosaOverlap_fences
+#print axioms Gtz.icosaGramSign
+#print axioms Gtz.icosaGramSign_comm
+#print axioms Gtz.icosaGramSign_sq
+#print axioms Gtz.icosaFrameAtom_gram_eq_sign
+#print axioms Gtz.icosaTriangleSign
+#print axioms Gtz.icosaTriangleSign_eq_one_or_neg_one
+#print axioms Gtz.icosaTriangleSign_pivot_count_acute
+#print axioms Gtz.icosaTriangleSign_pivot_count_obtuse
+#print axioms Gtz.icosaFrameAtom_cycle_eq
+#print axioms Gtz.icosaFrameAtom_cycle_of_pos
+#print axioms Gtz.icosaFrameAtom_cycle_of_nonpos
+#print axioms Gtz.icosaFrameAtom_pairMinor
+#print axioms Gtz.icosaFrameAtom_pivotCross_sq
+#print axioms Gtz.icosaFrameAtom_chargeSign_eq
+#print axioms Gtz.icosaFrameAtom_chargeSign_nonpos_iff
+#print axioms Gtz.icosaFrameAtom_tripleDet_uniform
+#print axioms Gtz.acute_cross_sq_lt_minor_sq
+#print axioms Gtz.obtuse_minor_sq_lt_cross_sq
+#print axioms Gtz.blind_sq_lt_minor_sq
+#print axioms Gtz.icosaFrameAtom_acute_pair_extends
+#print axioms Gtz.icosaFrameAtom_obtuse_pair_fails
+#print axioms Gtz.icosa_obtuse_threshold_lt_of_blocked
+#print axioms Gtz.lt_acute_threshold_of_lt_one
+#print axioms Gtz.icosaFrameAtom_extends_iff_cycle_pos
+#print axioms Gtz.icosaFrameAtom_tripleDet_pos_iff_cycle_pos
+#print axioms Gtz.icosaCoherentPair
+#print axioms Gtz.icosaCoherentPair_spec
+#print axioms Gtz.icosaCoherentPair_cycle_pos
+#print axioms Gtz.icosaFrameAtom_pivot_extends
+#print axioms Gtz.AtomObtusePairClosed
+#print axioms Gtz.icosaFrameAtom_no_obtuse_extension
+#print axioms Gtz.not_atomObtusePairClosed
+#print axioms Gtz.icosaFrameAtom_spikeWeight_mul_headroom
+#print axioms Gtz.icosaFrameAtom_abs_kernelSpike
+#print axioms Gtz.icosaFrameAtom_deflatedDiag_mul_headroom
+#print axioms Gtz.icosaFrameAtom_projectedGram_sq
+#print axioms Gtz.icosaFrameAtom_abs_projectedGram_acute
+#print axioms Gtz.icosaFrameAtom_deflatedModulus_bound_acute
+#print axioms Gtz.icosaFrameAtom_deflatedModulus_acute
+#print axioms Gtz.AtomBlindPairClosed
+#print axioms Gtz.atomBlockedPairClosed_of_blindPair
+#print axioms Gtz.icosaFrameAtom_blindPair_of_blocked
+#print axioms Gtz.icosaFrameAtom_deflatedDiag_at_one
+#print axioms Gtz.icosaFrameAtom_deflatedGram_sq_at_one
+#print axioms Gtz.icosaFrameAtom_acute_margin_at_one
+#print axioms Gtz.icosaFrameAtom_blind_slack_at_one
+#print axioms Gtz.icosa_obtuse_threshold_lt_split

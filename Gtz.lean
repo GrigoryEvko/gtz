@@ -3636,6 +3636,9 @@ import Gtz.Wave.VanishingBranchEdgeLaw
 -- The sector deflation bridges: an incoherent triangle through a pivot gives an obtuse
 -- deflated pair, and a strictly incoherent dominator is generic.
 import Gtz.Wave.SectorDeflationBridges
+-- The icosahedron pivot plane: closed forms at every mass, the five acute extensions on the
+-- whole blocked range, and the obtuse hypothesis refuted.
+import Gtz.Wave.IcosahedronPivotPlane
 -- The uniform split tie designs: tie type C as an exact design, the two halves
 -- of the sharpness of one sixth, and the exact spike budget boundary at its heavy pivot.
 import Gtz.Wave.UniformSplitTieDesigns
