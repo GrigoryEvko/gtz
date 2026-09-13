@@ -810,6 +810,7 @@ import Gtz.Wave.SignFreeTripleGate
 import Gtz.Wave.DeflatedPairGainIdentity
 import Gtz.Wave.PlanarPigeonhole
 import Gtz.Wave.VanishingBranchEdgeLaw
+import Gtz.Wave.SectorDeflationBridges
 import Gtz.Wave.UniformSplitTieDesigns
 import Gtz.Wave.SelectionRuleFoils
 import Gtz.Wave.GateFloorWitness
@@ -48802,3 +48803,27 @@ and the primitive tie package. -/
 #print axioms Gtz.sectorWordUnrealisable_1023
 #print axioms Gtz.not_sectorWordUnrealisable_relabelLinkWord
 #print axioms Gtz.sectorWordUnrealisable_iff_of_representative
+-- SectorDeflationBridges: the sector deflation bridges: an incoherent triangle through a pivot gives an obtuse
+-- deflated pair, and a strictly incoherent dominator is generic
+#print axioms Gtz.atomGram_diag_pos_of_cross_ne_zero
+#print axioms Gtz.atomGram_ne_zero_of_cycle_ne_zero
+#print axioms Gtz.atomChargeSign_neg_of_cycle_neg
+#print axioms Gtz.projectedGram_neg_of_atomChargeSign_neg
+#print axioms Gtz.atomGram_mul_projectedGram_neg_of_cycle_neg
+#print axioms Gtz.projectedGram_acuteSign_neg_of_cycle_neg
+#print axioms Gtz.atomTriangleCycle_eq_atomPairingProduct
+#print axioms Gtz.atomTriangleCycle_neg_of_tripleParity_neg_one
+#print axioms Gtz.atomTriangleCycle_neg_of_sectorIncoherent
+#print axioms Gtz.projectedGram_acuteSign_neg_of_sectorIncoherent
+#print axioms Gtz.atomChargeSign_neg_of_sectorIncoherent
+#print axioms Gtz.abs_sub_eq_abs_add_abs_of_mul_nonpos
+#print axioms Gtz.abs_deflatedGram_of_obtuse
+#print axioms Gtz.atomTripleDet_pos_iff_deflatedModulus_of_obtuse
+#print axioms Gtz.atomTripleDet_pos_iff_deflatedModulus_of_cycle_neg
+#print axioms Gtz.tripleDetForm_neg_of_product_neg_of_pairMinorForm_nonpos
+#print axioms Gtz.forall_pairMinorForm_pos_of_tripleDetForm_nonneg_of_product_neg
+#print axioms Gtz.forall_atomPairMinor_pos_of_tripleDet_nonneg_of_cycle_neg
+#print axioms Gtz.forall_pairGapMinor_pos_of_dominates_of_product_neg
+#print axioms Gtz.hasGenericDominator_of_dominates_of_product_neg
+#print axioms Gtz.hasGenericDominator_of_dominates_of_sectorIncoherent
+#print axioms Gtz.tripleParity_eq_one_of_dominates_of_pairGapMinor_nonpos
