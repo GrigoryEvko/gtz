@@ -804,6 +804,7 @@ import Gtz.Wave.AtomGramSelection
 import Gtz.Wave.AtomPivotDeflation
 import Gtz.Wave.SpikedRankTwoPair
 import Gtz.Wave.ArgmaxPivotMechanism
+import Gtz.Wave.SignFreeTripleGate
 import Gtz.Wave.OuterComplementNullKill
 import Gtz.Wave.OuterBoundaryResidueLine
 import Gtz.Wave.OuterCaptureKernelLine
@@ -48177,3 +48178,60 @@ and the primitive tie package. -/
 #print axioms Gtz.energy_of_atomLargestPivotPairClosed
 #print axioms Gtz.atomLargestPivotPairClosed_iff_energy
 #print axioms Gtz.gtzWeighted_six_three_of_largestPivotEnergy
+
+-- SignFreeTripleGate: the six sign-free minors of a triple gap, the criterion as an iff,
+-- the uniform chart dictionary, the selector as a restatement of the 1997 problem, two
+-- rational kernel witnesses, and the cross-mass reading of the second invariant
+#print axioms Gtz.SignFreeTripleGate
+#print axioms Gtz.tripleSet_swap_head
+#print axioms Gtz.tripleSet_rotate_left
+#print axioms Gtz.signFreeTripleGate_of_dominates
+#print axioms Gtz.dominates_of_signFreeTripleGate_of_tripleGapDet_nonneg
+#print axioms Gtz.dominates_triple_iff_signFreeTripleGate_and_tripleGapDet
+#print axioms Gtz.not_dominates_of_pairGapMinor_neg
+#print axioms Gtz.pairGapMinor_eq_chartPairMinor_of_uniformWeight
+#print axioms Gtz.det_projectionBlock_sub_sixth_of_uniformWeight
+#print axioms Gtz.tripleGapDet_eq_chartDet_of_uniformWeight
+#print axioms Gtz.sum_leverage_eq_eighteen_of_uniformWeight
+#print axioms Gtz.sum_sq_atomPairing_eq_oneHundredEight_of_uniformWeight
+#print axioms Gtz.sum_offDiag_pairGapMinor_eq_sixtySix_of_uniformWeight
+#print axioms Gtz.GateNonemptySixThree
+#print axioms Gtz.GatedSelectorSixThree
+#print axioms Gtz.gtzOriginal_six_three_iff_gatedSelector
+#print axioms Gtz.gateNonemptySixThree_of_gatedSelector
+#print axioms Gtz.not_dominates_of_tripleGapDet_neg
+#print axioms Gtz.dotProduct_rowDesign_atom
+#print axioms Gtz.leverageOf_rowDesign_atom
+#print axioms Gtz.ungatedRefuterFrame
+#print axioms Gtz.transpose_mul_ungatedRefuterFrame
+#print axioms Gtz.ungatedRefuterDesign
+#print axioms Gtz.ungatedRefuterDesign_weight
+#print axioms Gtz.ungatedRefuterPair
+#print axioms Gtz.ungatedRefuterDesign_pairing
+#print axioms Gtz.ungatedRefuterDesign_leverage
+#print axioms Gtz.ungatedRefuterDesign_pairGapMinor
+#print axioms Gtz.ungatedRefuterDesign_atomShare_mem_Ioo
+#print axioms Gtz.ungatedRefuterDesign_no_parallel_pair
+#print axioms Gtz.ungatedRefuterDesign_tripleGapDet_le
+#print axioms Gtz.ungatedRefuterDesign_tripleGapDet_max
+#print axioms Gtz.not_ungatedLargestTripleGapDetSelects
+#print axioms Gtz.edgeWeight_eq_sq_atomPairing_div
+#print axioms Gtz.maxMinRefuterFrame
+#print axioms Gtz.transpose_mul_maxMinRefuterFrame
+#print axioms Gtz.maxMinRefuterDesign
+#print axioms Gtz.maxMinRefuterDesign_weight
+#print axioms Gtz.maxMinRefuterPair
+#print axioms Gtz.maxMinRefuterEdge
+#print axioms Gtz.maxMinRefuterDesign_pairing
+#print axioms Gtz.maxMinRefuterDesign_leverage
+#print axioms Gtz.maxMinRefuterDesign_leverage_pos
+#print axioms Gtz.maxMinRefuterDesign_pairGapMinor
+#print axioms Gtz.maxMinRefuterDesign_atomShare_mem_Ioo
+#print axioms Gtz.maxMinRefuterDesign_no_parallel_pair
+#print axioms Gtz.maxMinRefuterDesign_edgeWeight
+#print axioms Gtz.maxMinRefuterDesign_not_dominates_triple
+#print axioms Gtz.maxMinRefuterDesign_not_dominates
+#print axioms Gtz.dominates_maxMinRefuterDesign_zero_one_two
+#print axioms Gtz.exists_uniformDesign_monochromaticTriples_fail_sixThree
+#print axioms Gtz.secondInvariantOfThree_projectionBlock_sub_half
+#print axioms Gtz.secondInvariantOfThree_projectionBlock_sub_half_finset

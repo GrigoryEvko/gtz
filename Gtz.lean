@@ -3608,6 +3608,11 @@ import Gtz.Wave.SpikedRankTwoPair
 -- pivot of largest shifted diagonal, the spike below that pivot, and the selected residue in
 -- energy form.
 import Gtz.Wave.ArgmaxPivotMechanism
+-- The sign-free triple gate: the six sign-free minors of a triple gap, the criterion as an
+-- iff at every weight and rank three, the uniform chart dictionary, the selector as a
+-- restatement of the 1997 problem, two rational kernel witnesses, and the cross-mass
+-- reading of the second invariant of a half-shifted chart block.
+import Gtz.Wave.SignFreeTripleGate
 -- The plane witness ledger: the trace law of a plane frame, the master
 -- identity of a witness, the kill at general rank, the four unconditional
 -- strata of the plane residue, and the plane residue in dual form with
