@@ -3639,6 +3639,9 @@ import Gtz.Wave.SectorDeflationBridges
 -- The icosahedron pivot plane: closed forms at every mass, the five acute extensions on the
 -- whole blocked range, and the obtuse hypothesis refuted.
 import Gtz.Wave.IcosahedronPivotPlane
+-- The integer refuter witnesses: the class-21 and class-185 designs as square-root frames with
+-- rational pivot data, and the blocked datum with coherent dominators only.
+import Gtz.Wave.IntegerRefuterWitnesses
 -- The uniform split tie designs: tie type C as an exact design, the two halves
 -- of the sharpness of one sixth, and the exact spike budget boundary at its heavy pivot.
 import Gtz.Wave.UniformSplitTieDesigns
