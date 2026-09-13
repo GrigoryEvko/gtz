@@ -808,6 +808,15 @@ import Gtz.Wave.SpikedPlaneCertificate
 import Gtz.Quantitative.SectorMagnitudes
 import Gtz.Wave.SignFreeTripleGate
 import Gtz.Wave.UniformSplitTieDesigns
+import Gtz.Wave.SelectionRuleFoils
+import Gtz.Wave.GateFloorWitness
+import Gtz.Wave.BlockSpectralBudgets
+import Gtz.Wave.SpikeBudgetBoundary
+import Gtz.Wave.SpikeCornerLaw
+import Gtz.Wave.ChargeDeflationBridge
+import Gtz.Wave.DeflatedObstructionLaplacian
+import Gtz.Wave.HeavyPivotCount
+import Gtz.Wave.UniformShellSqueeze
 import Gtz.Wave.OuterComplementNullKill
 import Gtz.Wave.OuterBoundaryResidueLine
 import Gtz.Wave.OuterCaptureKernelLine
@@ -48374,3 +48383,255 @@ and the primitive tie package. -/
 #print axioms Gtz.splitTieCDesign_not_posDef
 #print axioms Gtz.splitTieCDesign_isTie
 #print axioms Gtz.splitTieCDesign_spikeBudget_boundary
+-- SelectionRuleFoils: selection rule foils: a rational chart at denominator 130 with no sign-blind
+-- squeeze, and the U6 pair-weight rule refuted in its own orientation by an integer frame
+#print axioms Gtz.not_posSemidef_of_probe
+#print axioms Gtz.chartTripleBlock
+#print axioms Gtz.tripleBlockFlip
+#print axioms Gtz.BlockCarriesSplit
+#print axioms Gtz.signBlindFoilChart
+#print axioms Gtz.signBlindFoilChart_transpose
+#print axioms Gtz.signBlindFoilChart_idempotent
+#print axioms Gtz.signBlindFoilChart_trace
+#print axioms Gtz.SignBlindSplitSixThree
+#print axioms Gtz.signBlindFoil_triple_012
+#print axioms Gtz.signBlindFoil_triple_013
+#print axioms Gtz.signBlindFoil_triple_014
+#print axioms Gtz.signBlindFoil_triple_015
+#print axioms Gtz.signBlindFoil_triple_023
+#print axioms Gtz.signBlindFoil_triple_024
+#print axioms Gtz.signBlindFoil_triple_025
+#print axioms Gtz.signBlindFoil_triple_034
+#print axioms Gtz.signBlindFoil_triple_035
+#print axioms Gtz.signBlindFoil_triple_045
+#print axioms Gtz.signBlindFoil_triple_123
+#print axioms Gtz.signBlindFoil_triple_124
+#print axioms Gtz.signBlindFoil_triple_125
+#print axioms Gtz.signBlindFoil_triple_134
+#print axioms Gtz.signBlindFoil_triple_135
+#print axioms Gtz.signBlindFoil_triple_145
+#print axioms Gtz.signBlindFoil_triple_234
+#print axioms Gtz.signBlindFoil_triple_235
+#print axioms Gtz.signBlindFoil_triple_245
+#print axioms Gtz.signBlindFoil_triple_345
+#print axioms Gtz.not_signBlindSplitSixThree
+#print axioms Gtz.u6FoilChart
+#print axioms Gtz.u6FoilChart_transpose
+#print axioms Gtz.u6FoilChart_idempotent
+#print axioms Gtz.u6FoilChart_trace
+#print axioms Gtz.u6EdgeWeight
+#print axioms Gtz.IsHeavyTriple
+#print axioms Gtz.IsLightTriple
+#print axioms Gtz.IsMaxMinThreshold
+#print axioms Gtz.MaxMinWeakSelectionSixThree
+#print axioms Gtz.u6FoilChart_isMaxMinThreshold
+#print axioms Gtz.u6Foil_triple_124
+#print axioms Gtz.u6Foil_triple_245
+#print axioms Gtz.u6Foil_triple_024
+#print axioms Gtz.u6Foil_triple_135
+#print axioms Gtz.not_maxMinWeakSelection_u6EdgeWeight
+-- GateFloorWitness: gate floor witness: the gate margin through the landed dictionary, the floor of
+-- one sixty-third as a ceiling with attainment at a chart over Q(sqrt 3), and the
+-- isolated-atom engine
+#print axioms Gtz.MarginSignFreeTripleGate
+#print axioms Gtz.marginSignFreeTripleGate_zero_iff
+#print axioms Gtz.marginSignFreeTripleGate_mono
+#print axioms Gtz.GateNonemptyWithMarginSixThree
+#print axioms Gtz.gateNonemptyWithMarginSixThree_zero_iff
+#print axioms Gtz.gateFloorFrame
+#print axioms Gtz.transpose_mul_gateFloorFrame
+#print axioms Gtz.gateFloorDesign
+#print axioms Gtz.gateFloorDesign_weight
+#print axioms Gtz.sqrt_seven_mul_sqrt_twentyOne
+#print axioms Gtz.gateFloorPair
+#print axioms Gtz.gateFloorDesign_pairing
+#print axioms Gtz.gateFloorDesign_leverage
+#print axioms Gtz.gateFloorDesign_atom_five_orthogonal
+#print axioms Gtz.gateFloorMinor
+#print axioms Gtz.gateFloorDesign_pairGapMinor
+#print axioms Gtz.gateFloorDesign_pairGapMinor_le_of_ne_five
+#print axioms Gtz.gateFloorDesign_exists_pairGapMinor_le
+#print axioms Gtz.gateFloorDesign_marginSignFreeTripleGate
+#print axioms Gtz.gateFloorDesign_not_marginSignFreeTripleGate_of_lt
+#print axioms Gtz.not_gateNonemptyWithMarginSixThree_of_lt
+#print axioms Gtz.gateNonemptyWithMarginSixThree_oneSixtyThird_attained
+#print axioms Gtz.gateFloorDesign_signFreeTripleGate
+-- BlockSpectralBudgets: block spectral budgets: the middle-eigenvalue total of ten over the twenty
+-- triples, the half-level totals, and the eigenvalue pair law of a triple and its complement
+#print axioms Gtz.selectedProjectionBlock
+#print axioms Gtz.isSymm_selectedProjectionBlock
+#print axioms Gtz.isHermitian_selectedProjectionBlock
+#print axioms Gtz.trace_selectedProjectionBlock
+#print axioms Gtz.trace_selectedProjectionBlock_add_compl
+#print axioms Gtz.hermitianLeast
+#print axioms Gtz.hermitianLargest
+#print axioms Gtz.hermitianMiddle
+#print axioms Gtz.hermitianLeast_add_hermitianMiddle_add_hermitianLargest
+#print axioms Gtz.exists_eigenvalue_eq_hermitianLeast
+#print axioms Gtz.exists_eigenvalue_eq_hermitianLargest
+#print axioms Gtz.hermitianLeast_le
+#print axioms Gtz.le_hermitianLargest
+#print axioms Gtz.exists_eigenvalue_eq_hermitianMiddle
+#print axioms Gtz.exists_eigenvalue_iff_det_eq_zero
+#print axioms Gtz.exists_eigenvalue_compl_iff
+#print axioms Gtz.hermitianLeast_compl
+#print axioms Gtz.hermitianLargest_compl
+#print axioms Gtz.hermitianMiddle_add_hermitianMiddle_compl
+#print axioms Gtz.middleLayer
+#print axioms Gtz.middleLayer_of_card
+#print axioms Gtz.middleLayer_add_middleLayer_compl
+#print axioms Gtz.sum_middleLayer_eq_ten
+#print axioms Gtz.sum_trace_projectionBlock_eq_thirty
+#print axioms Gtz.sum_trace_halfShift_eq_zero
+#print axioms Gtz.sum_det_shiftedChartMinors_half
+-- SpikeBudgetBoundary: spike budget boundary: the planar boundary family with eight zero pair
+-- determinants, and the constant two of the budget pinned from both sides
+#print axioms Gtz.budgetBoundaryFrame
+#print axioms Gtz.budgetBoundaryScale
+#print axioms Gtz.budgetBoundaryFrame_frame
+#print axioms Gtz.budgetBoundaryScale_pos
+#print axioms Gtz.budgetBoundaryScale_sum
+#print axioms Gtz.budgetBoundaryFrame_gram_pivot
+#print axioms Gtz.budgetBoundaryFrame_shiftedDiag_pivot
+#print axioms Gtz.budgetBoundaryFrame_pairMinor_pos
+#print axioms Gtz.budgetBoundaryFrame_tripleDet_nonpos
+#print axioms Gtz.AtomPivotBudgetClosed
+#print axioms Gtz.atomPivotBudgetClosed_two
+#print axioms Gtz.budgetBoundaryFrame_budget_boundary
+#print axioms Gtz.not_atomPivotBudgetClosed_of_lt_two
+-- SpikeCornerLaw: spike corner law: a positive pair from diagonal dominance with no spectrum and
+-- no field, sharp in the spike direction
+#print axioms Gtz.exists_pair_of_diagonal_total_sq_gt
+#print axioms Gtz.exists_deflated_pair_of_cornerTotal
+#print axioms Gtz.exists_deflated_pair_of_cornerBudget
+#print axioms Gtz.exists_pivotPair_of_cornerBudget
+#print axioms Gtz.corner_zero_offPivot_iff
+-- ChargeDeflationBridge: charge deflation bridge: the charge sign as the product of the two spikes,
+-- the atom Gram and the projected Gram, the supply of two pairs in the plane, and
+-- the second invariant of the deflated block
+#print axioms Gtz.atomChargeSign_eq_chargeProduct_mul_pivotGap
+#print axioms Gtz.atomChargeSign_eq_kernelSpike_mul_projectedGram
+#print axioms Gtz.projectedGram_nonneg_of_atomChargeSign
+#print axioms Gtz.atomChargeSign_nonneg_of_projectedGram_nonneg
+#print axioms Gtz.atomChargeSign_nonneg_iff_projectedGram_nonneg
+#print axioms Gtz.atomPivotEnergy_le_of_atomChargeSign
+#print axioms Gtz.atomChargeSign_atomSwitch
+#print axioms Gtz.atomGram_diag_pos_of_ne_zero
+#print axioms Gtz.exists_two_nonneg_projectedGram_acuteSign
+#print axioms Gtz.sum_erase_deflatedDiag_mul_scale
+#print axioms Gtz.sum_erase_sum_erase_deflatedPairDet
+#print axioms Gtz.sum_erase_sum_erase_atomTripleDet
+#print axioms Gtz.sum_erase_deflatedPairDet_diag
+-- DeflatedObstructionLaplacian: deflated obstruction Laplacian: the averaging core as a sum of squares
+-- over pairs, and the blind interval of the pentagon as a kernel witness over
+-- the golden field
+#print axioms Gtz.obstructionLaplacianForm
+#print axioms Gtz.sum_mul_sum_le_iff_obstructionLaplacianForm_nonneg
+#print axioms Gtz.obstructionLaplacianForm_eq_half_sum_sq
+#print axioms Gtz.obstructionLaplacianForm_congr_offDiag
+#print axioms Gtz.obstructionLaplacianForm_const
+#print axioms Gtz.obstructionLaplacianForm_nonneg_of_nonneg_offDiag
+#print axioms Gtz.pentagonCycleSum
+#print axioms Gtz.pentagramCycleSum
+#print axioms Gtz.pentagonLowerForm_eq_sq
+#print axioms Gtz.pentagonLowerForm_nonneg
+#print axioms Gtz.pentagonUpperForm_eq_sq
+#print axioms Gtz.pentagonUpperForm_nonneg
+#print axioms Gtz.combination_nonneg_of_pentagon_forms
+#print axioms Gtz.pentagon_combination_nonneg
+#print axioms Gtz.pentagonObstruction
+#print axioms Gtz.pentagonObstruction_comm
+#print axioms Gtz.obstructionLaplacianForm_pentagon
+#print axioms Gtz.icosaBlindCubic
+#print axioms Gtz.icosaCoherentWeight
+#print axioms Gtz.icosaIncoherentWeight
+#print axioms Gtz.icosaWeight_lower
+#print axioms Gtz.icosaWeight_upper
+#print axioms Gtz.icosaPentagonLaplacian_nonneg_of_cubic_nonpos
+#print axioms Gtz.icosaBlindCubic_witness
+#print axioms Gtz.icosaCoherentWeight_witness_neg
+#print axioms Gtz.icosaIncoherentWeight_witness_pos
+#print axioms Gtz.icosaPentagonLaplacian_nonneg
+-- HeavyPivotCount: heavy pivot count: the floor of three heavy slots and never four, and the two
+-- counting bridges that close the cell
+#print axioms Gtz.AtomPivotExtends
+#print axioms Gtz.heavyMass_ge
+#print axioms Gtz.card_heavySlots_gt_of_frame
+#print axioms Gtz.three_le_card_heavySlots
+#print axioms Gtz.exists_three_heavy_slots
+#print axioms Gtz.exists_pivotPair_of_failure_lt_heavy
+#print axioms Gtz.AtomHeavyFailureCap
+#print axioms Gtz.atomPivotPairClosed_of_heavyFailureCap_two
+#print axioms Gtz.gtzWeighted_six_three_of_heavyFailureCap_two
+#print axioms Gtz.AtomHeavyExtendFloor
+#print axioms Gtz.card_heavy_split
+#print axioms Gtz.atomPivotPairClosed_of_heavyExtendFloor_one
+#print axioms Gtz.atomHeavyExtendFloor_one_of_heavyFailureCap_two
+#print axioms Gtz.gtzWeighted_six_three_of_heavyExtendFloor_one
+-- UniformShellSqueeze: uniform shell squeeze: the trace regime, the box bound, the bracket, the cap,
+-- the hinge, and the shell of radius one four-hundredth around the equal-share point
+-- at uniform weight
+#print axioms Gtz.det_scalar_sub_eq_prod_eigenvalues
+#print axioms Gtz.characteristicCubic_eq_prod_eigenvalues
+#print axioms Gtz.trace_eq_sum_eigenvalues_three
+#print axioms Gtz.secondInvariantOfThree_eq_eigenvalues
+#print axioms Gtz.det_eq_prod_eigenvalues_three
+#print axioms Gtz.eigenvalues_le_one_of_posSemidef_one_sub
+#print axioms Gtz.posSemidef_sub_smul_one_of_le_eigenvalues
+#print axioms Gtz.posSemidef_smul_one_sub_of_eigenvalues_le
+#print axioms Gtz.shifted_secondInvariant_lt_of_extremes
+#print axioms Gtz.abs_shifted_trace_le_of_extremes
+#print axioms Gtz.shifted_secondInvariant_le_curve_of_extremes
+#print axioms Gtz.secondInvariantOfThree_sub_smul_one
+#print axioms Gtz.secondInvariantOfThree_smul_one_sub
+#print axioms Gtz.secondInvariantOfThree_half_shift_add_quarter
+#print axioms Gtz.neg_quarter_le_secondInvariant_half_shift
+#print axioms Gtz.posSemidef_sixth_or_fiveSixths_of_secondInvariant
+#print axioms Gtz.abs_trace_le_and_secondInvariant_le_of_split_fails
+#print axioms Gtz.slackDeterminantThree_eq_tripleDetForm
+#print axioms Gtz.windowSignedPart
+#print axioms Gtz.windowHalfWidth
+#print axioms Gtz.scalar_neg_third_sub_eq_neg_add_third
+#print axioms Gtz.det_add_third_smul_one
+#print axioms Gtz.det_third_smul_one_sub
+#print axioms Gtz.scalar_neg_half_sub_eq_neg_add_half
+#print axioms Gtz.det_add_half_smul_one
+#print axioms Gtz.det_half_smul_one_sub
+#print axioms Gtz.half_shift_add_half_smul_one
+#print axioms Gtz.half_smul_one_sub_half_shift
+#print axioms Gtz.abs_det_add_quarter_trace_le_of_box
+#print axioms Gtz.neg_four_secondInvariant_add_eight_abs_windowSignedPart_le_of_box
+#print axioms Gtz.sub_sixth_smul_one_eq_half_shift_add_third
+#print axioms Gtz.fiveSixths_smul_one_sub_eq_third_sub_half_shift
+#print axioms Gtz.trace_sub_sixth_smul_one
+#print axioms Gtz.trace_fiveSixths_smul_one_sub
+#print axioms Gtz.trace_nonneg_and_secondInvariant_nonneg_sub_sixth_of_hinge
+#print axioms Gtz.trace_nonneg_and_secondInvariant_nonneg_fiveSixths_sub_of_hinge
+#print axioms Gtz.transpose_sub_sixth_smul_one
+#print axioms Gtz.transpose_fiveSixths_smul_one_sub
+#print axioms Gtz.posSemidef_sub_sixth_iff_det_nonneg_of_hinge
+#print axioms Gtz.posSemidef_fiveSixths_sub_iff_det_nonneg_of_hinge
+#print axioms Gtz.split_iff_windowHalfWidth_le_abs_windowSignedPart
+#print axioms Gtz.root_le_half_add_quarter_of_capBound
+#print axioms Gtz.sub_le_max_of_heavyBounds_cap
+#print axioms Gtz.signFreeTripleResidual_le_max_of_heavyTriangle_cap
+#print axioms Gtz.heavyBranch_le_two_fifths_add
+#print axioms Gtz.sqrt_edgeProduct_four_sq
+#print axioms Gtz.signFreeTripleResidual_four_sq
+#print axioms Gtz.shell_radius_bounds
+#print axioms Gtz.abs_shift_le_of_shell
+#print axioms Gtz.abs_pairProducts_le_of_shell
+#print axioms Gtz.windowHalfWidth_le_abs_windowSignedPart_of_shell_scalar
+#print axioms Gtz.lower_entries_of_transpose_eq
+#print axioms Gtz.secondInvariantOfThree_half_shift_entries
+#print axioms Gtz.det_half_shift_entries
+#print axioms Gtz.trace_half_shift_entries
+#print axioms Gtz.split_of_residual_block
+#print axioms Gtz.split_of_lightBlock
+#print axioms Gtz.split_of_heavyBlock
+#print axioms Gtz.chartEdgeWeight
+#print axioms Gtz.injective_vecCons_three
+#print axioms Gtz.transpose_submatrix_projectionOfDesign
+#print axioms Gtz.posSemidef_smul_one_sub_submatrix_of_image_eq
+#print axioms Gtz.exists_dominating_of_split_at_pick
+#print axioms Gtz.exists_dominating_triple_of_uniform_shell

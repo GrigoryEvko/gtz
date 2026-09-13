@@ -3627,6 +3627,37 @@ import Gtz.Wave.SignFreeTripleGate
 -- The uniform split tie designs: tie type C as an exact design, the two halves
 -- of the sharpness of one sixth, and the exact spike budget boundary at its heavy pivot.
 import Gtz.Wave.UniformSplitTieDesigns
+-- The selection rule foils: a rational chart at denominator 130 with no sign-blind
+-- squeeze, and the U6 pair-weight rule refuted in its own orientation by an integer frame.
+import Gtz.Wave.SelectionRuleFoils
+-- The gate floor witness: the gate margin through the landed dictionary, the floor of
+-- one sixty-third as a ceiling with attainment at a chart over Q(sqrt 3), and the
+-- isolated-atom engine.
+import Gtz.Wave.GateFloorWitness
+-- The block spectral budgets: the middle-eigenvalue total of ten over the twenty
+-- triples, the half-level totals, and the eigenvalue pair law of a triple and its complement.
+import Gtz.Wave.BlockSpectralBudgets
+-- The spike budget boundary: the planar boundary family with eight zero pair
+-- determinants, and the constant two of the budget pinned from both sides.
+import Gtz.Wave.SpikeBudgetBoundary
+-- The spike corner law: a positive pair from diagonal dominance with no spectrum and
+-- no field, sharp in the spike direction.
+import Gtz.Wave.SpikeCornerLaw
+-- The charge deflation bridge: the charge sign as the product of the two spikes,
+-- the atom Gram and the projected Gram, the supply of two pairs in the plane, and
+-- the second invariant of the deflated block.
+import Gtz.Wave.ChargeDeflationBridge
+-- The deflated obstruction Laplacian: the averaging core as a sum of squares
+-- over pairs, and the blind interval of the pentagon as a kernel witness over
+-- the golden field.
+import Gtz.Wave.DeflatedObstructionLaplacian
+-- The heavy pivot count: the floor of three heavy slots and never four, and the two
+-- counting bridges that close the cell.
+import Gtz.Wave.HeavyPivotCount
+-- The uniform shell squeeze: the trace regime, the box bound, the bracket, the cap,
+-- the hinge, and the shell of radius one four-hundredth around the equal-share point
+-- at uniform weight.
+import Gtz.Wave.UniformShellSqueeze
 -- The plane witness ledger: the trace law of a plane frame, the master
 -- identity of a witness, the kill at general rank, the four unconditional
 -- strata of the plane residue, and the plane residue in dual form with
