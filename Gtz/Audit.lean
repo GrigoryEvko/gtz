@@ -807,6 +807,7 @@ import Gtz.Wave.ArgmaxPivotMechanism
 import Gtz.Wave.SpikedPlaneCertificate
 import Gtz.Quantitative.SectorMagnitudes
 import Gtz.Wave.SignFreeTripleGate
+import Gtz.Wave.DeflatedPairGainIdentity
 import Gtz.Wave.UniformSplitTieDesigns
 import Gtz.Wave.SelectionRuleFoils
 import Gtz.Wave.GateFloorWitness
@@ -48633,3 +48634,50 @@ and the primitive tie package. -/
 #print axioms Gtz.posSemidef_smul_one_sub_submatrix_of_image_eq
 #print axioms Gtz.exists_dominating_of_split_at_pick
 #print axioms Gtz.exists_dominating_triple_of_uniform_shell
+-- DeflatedPairGainIdentity: the deflated pair gain identity: the sign-blind cell as the planar law at inflated scales
+-- plus a gain minus a loss, and the boundary family as its equality case
+#print axioms Gtz.deflatedSlotGap
+#print axioms Gtz.blindPairDet
+#print axioms Gtz.exactPairDet
+#print axioms Gtz.inflatedScale
+#print axioms Gtz.planarPairDet
+#print axioms Gtz.spikeGain
+#print axioms Gtz.exactGain
+#print axioms Gtz.spikeLoss
+#print axioms Gtz.blindPairDet_eq_planar_add_gain_sub_loss
+#print axioms Gtz.exactPairDet_eq_planar_add_gain_sub_loss
+#print axioms Gtz.planarPairDet_eq_expanded
+#print axioms Gtz.exactGain_eq_spikeGain_neg
+#print axioms Gtz.exactPairDet_eq_blindPairDet_add
+#print axioms Gtz.sq_sub_eq_sq_abs_add_of_nonpos
+#print axioms Gtz.blindPairDet_eq_exactPairDet_of_nonpos
+#print axioms Gtz.blindPairDet_le_exactPairDet
+#print axioms Gtz.spikeGain_eq_sq_form
+#print axioms Gtz.spikeGain_nonneg_of_radius
+#print axioms Gtz.spikeGain_eq_zero_iff_of_radius
+#print axioms Gtz.spikeGain_nonneg
+#print axioms Gtz.spikeLoss_nonneg
+#print axioms Gtz.blindPairDet_pos_of_loss_lt
+#print axioms Gtz.planar_sub_loss_le_blindPairDet
+#print axioms Gtz.projectedGram_diag_nonneg
+#print axioms Gtz.projectedGram_sq_le_diag_mul
+#print axioms Gtz.pivotInflatedScale
+#print axioms Gtz.pivotInflatedScale_eq
+#print axioms Gtz.scale_le_pivotInflatedScale
+#print axioms Gtz.deflatedGram_sub_scale_eq_deflatedGap
+#print axioms Gtz.blindPairDet_chart
+#print axioms Gtz.blindPairDet_chart_eq_planar_add_gain_sub_loss
+#print axioms Gtz.spikeGain_chart_nonneg
+#print axioms Gtz.planar_sub_loss_le_blindPairDet_chart
+#print axioms Gtz.sum_erase_pivotInflatedScale
+#print axioms Gtz.sum_erase_pivotInflatedScale_lt_one_iff
+#print axioms Gtz.exists_planar_pair_of_inflated_lt_one
+#print axioms Gtz.exists_planar_pair_of_pivot_budget
+#print axioms Gtz.atomTripleDet_pos_of_loss_lt_planar_add_gain
+#print axioms Gtz.exists_deflated_pair_of_loss_lt_planar_add_gain
+#print axioms Gtz.budgetBoundaryFrame_pivotSpikeWeight
+#print axioms Gtz.budgetBoundaryFrame_sum_erase_pivotInflatedScale
+#print axioms Gtz.sq_abs_add_abs
+#print axioms Gtz.blind_eq_zero_of_opposite
+#print axioms Gtz.budgetBoundaryFrame_blindPairDet_zero
+#print axioms Gtz.budgetBoundaryFrame_planar_eq_loss_sub_gain
