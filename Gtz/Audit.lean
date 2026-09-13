@@ -805,6 +805,7 @@ import Gtz.Wave.AtomPivotDeflation
 import Gtz.Wave.SpikedRankTwoPair
 import Gtz.Wave.ArgmaxPivotMechanism
 import Gtz.Wave.SpikedPlaneCertificate
+import Gtz.Quantitative.SectorMagnitudes
 import Gtz.Wave.SignFreeTripleGate
 import Gtz.Wave.OuterComplementNullKill
 import Gtz.Wave.OuterBoundaryResidueLine
@@ -48274,3 +48275,55 @@ and the primitive tie package. -/
 #print axioms Gtz.pivotSpikeWeight_nonneg
 #print axioms Gtz.atomTripleDet_pos_of_deflatedModulus
 #print axioms Gtz.exists_deflated_pair_of_deflatedModulus
+-- SectorMagnitudes: the link cocycle as a function of the bare word, the relabelling action
+-- read through the decode and survival as a property of the isomorphism class, the obtuse
+-- gauge and the positive circuit from the sign data, the four-cycle sign law, the five-set
+-- collapse of the first two levers, the axis design that makes the nonvanishing hypothesis
+-- load-bearing, and the incoherent domination criterion
+#print axioms Gtz.linkIndexOfPair_comm
+#print axioms Gtz.linkBitOf_comm
+#print axioms Gtz.linkBitOf_self
+#print axioms Gtz.linkBitOf_base_zero
+#print axioms Gtz.sectorIncoherent_eq_xor_through_base
+#print axioms Gtz.sectorIncoherent_degenerate
+#print axioms Gtz.sectorIncoherent_comm_left
+#print axioms Gtz.sectorIncoherent_comm_right
+#print axioms Gtz.relabelLinkWord_lt
+#print axioms Gtz.linkBitOf_relabelLinkWord
+#print axioms Gtz.sectorIncoherent_relabelLinkWord
+#print axioms Gtz.relabelLinkWord_one
+#print axioms Gtz.relabelLinkWord_mul
+#print axioms Gtz.relabelLinkWord_inv_relabelLinkWord
+#print axioms Gtz.sectorSurvivalStabilizer
+#print axioms Gtz.sectorSurvives_relabelLinkWord_swap
+#print axioms Gtz.swap_zero_one_mem_sectorSurvivalStabilizer
+#print axioms Gtz.sectorSurvives_relabelLinkWord_finRotate
+#print axioms Gtz.finRotate_mem_sectorSurvivalStabilizer
+#print axioms Gtz.sectorSurvivalStabilizer_eq_top
+#print axioms Gtz.sectorSurvives_relabelLinkWord
+#print axioms Gtz.relabelLinkWord_mem_residualSectors_iff
+#print axioms Gtz.isPairwiseObtuse_baseSwitchedDesign_of_incoherent
+#print axioms Gtz.exists_pos_dependency_of_incoherent_fourSet
+#print axioms Gtz.exists_pos_dependency_of_sectorIncoherent_fourSet
+#print axioms Gtz.atomFourCycle
+#print axioms Gtz.atomPairingProduct_mul_atomPairingProduct_eq_sq_mul_atomFourCycle
+#print axioms Gtz.sq_atomPairing_mul_atomFourCycle_eq_parity_mul_abs
+#print axioms Gtz.sectorMonochromaticFive
+#print axioms Gtz.hasNoMonochromaticFive
+#print axioms Gtz.hasNoIncoherentQuadruple_iff_no_monochromaticFive
+#print axioms Gtz.hasNoCoherentQuadruple_iff_no_monochromaticFive
+#print axioms Gtz.exists_survivingLink_with_mixedSaturatedMatching
+#print axioms Gtz.axisPairAtom
+#print axioms Gtz.axisPairDesign
+#print axioms Gtz.axisPairDesign_atomPairing_eq_zero
+#print axioms Gtz.axisPairNeg
+#print axioms Gtz.axisPairDesign_edgeSign
+#print axioms Gtz.axisPairDesign_linkWordOf
+#print axioms Gtz.not_forall_linkWordOf_mem_residualSectors
+#print axioms Gtz.SectorWordUnrealisable
+#print axioms Gtz.not_sectorWordUnrealisable_zero
+#print axioms Gtz.pairMinorForm_nonneg_of_tripleDetForm_nonneg_of_product_nonpos
+#print axioms Gtz.exists_pairMinorForm_pos_of_tripleDetForm_nonneg_of_product_nonpos
+#print axioms Gtz.dominates_iff_tripleGapDet_nonneg_of_product_nonpos
+#print axioms Gtz.dominates_iff_tripleGapDet_nonneg_of_sectorIncoherent
+#print axioms Gtz.SectorIncoherentDominatorOnClass

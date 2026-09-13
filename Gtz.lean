@@ -3613,6 +3613,12 @@ import Gtz.Wave.ArgmaxPivotMechanism
 -- atom, the planar Parseval and the vector dependency of the erased slots, the acute gauge,
 -- the four pair totals of the deflated plane, and the sign-blind deflated cell.
 import Gtz.Wave.SpikedPlaneCertificate
+-- The sector and the magnitudes: the link cocycle as a function of the bare word, the
+-- relabelling action read through the decode and survival as a property of the isomorphism
+-- class, the obtuse gauge and the positive circuit from the sign data, the four-cycle sign
+-- law, the five-set collapse of the first two levers, the axis design that makes the
+-- nonvanishing hypothesis load-bearing, and the incoherent domination criterion.
+import Gtz.Quantitative.SectorMagnitudes
 -- The sign-free triple gate: the six sign-free minors of a triple gap, the criterion as an
 -- iff at every weight and rank three, the uniform chart dictionary, the selector as a
 -- restatement of the 1997 problem, two rational kernel witnesses, and the cross-mass
