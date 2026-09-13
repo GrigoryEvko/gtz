@@ -3624,6 +3624,9 @@ import Gtz.Quantitative.SectorMagnitudes
 -- restatement of the 1997 problem, two rational kernel witnesses, and the cross-mass
 -- reading of the second invariant of a half-shifted chart block.
 import Gtz.Wave.SignFreeTripleGate
+-- The uniform split tie designs: tie type C as an exact design, the two halves
+-- of the sharpness of one sixth, and the exact spike budget boundary at its heavy pivot.
+import Gtz.Wave.UniformSplitTieDesigns
 -- The plane witness ledger: the trace law of a plane frame, the master
 -- identity of a witness, the kill at general rank, the four unconditional
 -- strata of the plane residue, and the plane residue in dual form with

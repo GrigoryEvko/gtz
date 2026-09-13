@@ -807,6 +807,7 @@ import Gtz.Wave.ArgmaxPivotMechanism
 import Gtz.Wave.SpikedPlaneCertificate
 import Gtz.Quantitative.SectorMagnitudes
 import Gtz.Wave.SignFreeTripleGate
+import Gtz.Wave.UniformSplitTieDesigns
 import Gtz.Wave.OuterComplementNullKill
 import Gtz.Wave.OuterBoundaryResidueLine
 import Gtz.Wave.OuterCaptureKernelLine
@@ -48327,3 +48328,49 @@ and the primitive tie package. -/
 #print axioms Gtz.dominates_iff_tripleGapDet_nonneg_of_product_nonpos
 #print axioms Gtz.dominates_iff_tripleGapDet_nonneg_of_sectorIncoherent
 #print axioms Gtz.SectorIncoherentDominatorOnClass
+-- UniformSplitTieDesigns: uniform split tie designs: tie type C as an exact design, the two halves
+-- of the sharpness of one sixth, and the exact spike budget boundary at its heavy pivot
+#print axioms Gtz.splitTieC_root_three_sq
+#print axioms Gtz.splitTieC_root_fifteen_sq
+#print axioms Gtz.splitTieCAtom
+#print axioms Gtz.splitTieCAtom_leverage
+#print axioms Gtz.splitTieCAtom_three_eq_five
+#print axioms Gtz.splitTieCDesign
+#print axioms Gtz.splitTieCDesign_atom
+#print axioms Gtz.splitTieCDesign_weight
+#print axioms Gtz.splitTieCDesign_share
+#print axioms Gtz.splitTieC_gap_triple
+#print axioms Gtz.splitTieCDesign_excess_form
+#print axioms Gtz.splitTieCDesign_dominates
+#print axioms Gtz.not_posDef_of_gap_nonpos
+#print axioms Gtz.splitTieC_triple_cases
+#print axioms Gtz.splitTieC_probeA_ne
+#print axioms Gtz.splitTieC_probeB_ne
+#print axioms Gtz.splitTieC_probeC_ne
+#print axioms Gtz.splitTieC_probeD_ne
+#print axioms Gtz.splitTieC_probeE_ne
+#print axioms Gtz.splitTieC_probeF_ne
+#print axioms Gtz.splitTieC_probeG_ne
+#print axioms Gtz.splitTieCDesign_not_posDef_012
+#print axioms Gtz.splitTieCDesign_not_posDef_013
+#print axioms Gtz.splitTieCDesign_not_posDef_014
+#print axioms Gtz.splitTieCDesign_not_posDef_015
+#print axioms Gtz.splitTieCDesign_not_posDef_023
+#print axioms Gtz.splitTieCDesign_not_posDef_024
+#print axioms Gtz.splitTieCDesign_not_posDef_025
+#print axioms Gtz.splitTieCDesign_not_posDef_034
+#print axioms Gtz.splitTieCDesign_not_posDef_035
+#print axioms Gtz.splitTieCDesign_not_posDef_045
+#print axioms Gtz.splitTieCDesign_not_posDef_123
+#print axioms Gtz.splitTieCDesign_not_posDef_124
+#print axioms Gtz.splitTieCDesign_not_posDef_125
+#print axioms Gtz.splitTieCDesign_not_posDef_134
+#print axioms Gtz.splitTieCDesign_not_posDef_135
+#print axioms Gtz.splitTieCDesign_not_posDef_145
+#print axioms Gtz.splitTieCDesign_not_posDef_234
+#print axioms Gtz.splitTieCDesign_not_posDef_235
+#print axioms Gtz.splitTieCDesign_not_posDef_245
+#print axioms Gtz.splitTieCDesign_not_posDef_345
+#print axioms Gtz.splitTieCDesign_not_posDef
+#print axioms Gtz.splitTieCDesign_isTie
+#print axioms Gtz.splitTieCDesign_spikeBudget_boundary
