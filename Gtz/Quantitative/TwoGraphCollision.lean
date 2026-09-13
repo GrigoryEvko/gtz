@@ -1083,9 +1083,10 @@ theorem sectorSurvives_survivingClassRepresentatives :
 
 /-- **THE EIGHT KILLED CLASSES**, one representative link each: `Delta(empty)`,
 `Delta(K2)`, `Delta(P3)`, `Delta(C4)`, `Delta(K4)`, `Delta(K3 + K2)`,
-`Delta(bowtie)` and `Delta(K5)`.  L1 alone kills the last three, the coherent cap
-adds the first three, and the saturated matching adds `Delta(C4)` and
-`Delta(bowtie)`. -/
+`Delta(bowtie)` and `Delta(K5)`.  L1 alone kills `Delta(K4)`, `Delta(K3 + K2)` and
+`Delta(K5)`, the coherent cap adds `Delta(empty)`, `Delta(K2)` and `Delta(P3)`, and the
+saturated matching adds `Delta(C4)` and `Delta(bowtie)`.  The saturated matching also fires
+at `Delta(empty)` and at `Delta(K5)`, so each of those two classes fails two levers. -/
 theorem not_sectorSurvives_killedClassRepresentatives :
     sectorSurvives 0 = false ∧ sectorSurvives 1 = false ∧ sectorSurvives 3 = false
       ∧ sectorSurvives 54 = false ∧ sectorSurvives 183 = false ∧ sectorSurvives 184 = false
