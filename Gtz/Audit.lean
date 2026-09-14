@@ -808,6 +808,7 @@ import Gtz.Wave.SpikedPlaneCertificate
 import Gtz.Quantitative.SectorMagnitudes
 import Gtz.Wave.SignFreeTripleGate
 import Gtz.Wave.KFourStarThreshold
+import Gtz.Ties.FiveThreeKernelLaw
 import Gtz.Reduction.K4RegularSliceCover
 import Gtz.Wave.TetrahedralEdgeFrame
 import Gtz.Wave.LightPivotPlanarForm
@@ -49586,3 +49587,33 @@ and the primitive tie package. -/
 #print axioms Gtz.posSemidef_directionChartGap_starC_iff
 #print axioms Gtz.posDef_directionChartGap_starC_iff
 #print axioms Gtz.posSemidef_directionChartGap_gaugeStar_of_thresholds
+-- FiveThreeKernelLaw: the unequal split of an atom into two parallel copies, and the (5,3) kernel law: at a (5,3) tie every atom lies in a tight triple
+-- with a one-dimensional kernel that is not orthogonal to the atom, from the (6,3) leverage theorem
+#print axioms Gtz.unequalSplitAtoms
+#print axioms Gtz.unequalSplitAtoms_last
+#print axioms Gtz.unequalSplitAtoms_castSucc_self
+#print axioms Gtz.unequalSplitAtoms_castSucc_of_ne
+#print axioms Gtz.sum_unequalSplitFrame
+#print axioms Gtz.unequalSplitDesign
+#print axioms Gtz.unequalSplitDesign_atom_last
+#print axioms Gtz.unequalSplitDesign_atom_castSucc_self
+#print axioms Gtz.unequalSplitDesign_atom_castSucc_of_ne
+#print axioms Gtz.copyBoost
+#print axioms Gtz.copyBoost_castSucc_self
+#print axioms Gtz.copyBoost_last
+#print axioms Gtz.copyBoost_castSucc_of_ne
+#print axioms Gtz.atomMatrix_unequalSplit_eq
+#print axioms Gtz.subsetSum_unequalSplit
+#print axioms Gtz.sum_copyBoost
+#print axioms Gtz.subsetSum_unequalSplit_of_not_both
+#print axioms Gtz.dominates_unequalSplit_image_castSucc
+#print axioms Gtz.exists_boost_of_posDef_unequalSplit
+#print axioms Gtz.exists_boost_of_isTie_fiveThree
+#print axioms Gtz.dotProduct_boost_mulVec
+#print axioms Gtz.exists_bound_of_not_dominates
+#print axioms Gtz.posDef_boost_one_of_posDef_boost
+#print axioms Gtz.fiveThree_isTie_kernel_law
+#print axioms Gtz.fiveThree_isTie_kernel_not_orthogonal
+#print axioms Gtz.fiveThree_isTie_kernel_proportional
+#print axioms Gtz.exists_kernel_vector_of_isTie_of_dominates
+#print axioms Gtz.fiveThree_isTie_exists_kernel_vector

@@ -3627,6 +3627,9 @@ import Gtz.Wave.SignFreeTripleGate
 -- The exact PSD and PD criteria of the four K4 stars at every chart point, as a loaded triangle with three threshold defects and a Y-Delta rank-one form.
 -- One heavy edge with a nonnegative determinant still dominates, and the gauge wall is the locus of three vanishing defects.
 import Gtz.Wave.KFourStarThreshold
+-- The unequal split of an atom into two parallel copies, and the (5,3) kernel law: at a (5,3) tie every atom lies in a tight triple
+-- with a one-dimensional kernel that is not orthogonal to the atom, from the (6,3) leverage theorem.
+import Gtz.Ties.FiveThreeKernelLaw
 -- The regular slice of the K4 graphic family: at equal conductances and free weights some spanning tree of K4 dominates.
 -- The heavy-edge case analysis in four cases, and every design with its atoms on the six K4 edge lines.
 import Gtz.Reduction.K4RegularSliceCover
