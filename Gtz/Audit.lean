@@ -809,6 +809,7 @@ import Gtz.Quantitative.SectorMagnitudes
 import Gtz.Wave.SignFreeTripleGate
 import Gtz.Wave.KFourStarThreshold
 import Gtz.Ties.FiveThreeKernelLaw
+import Gtz.Reduction.K4SliceChartBridge
 import Gtz.Reduction.K4RegularSliceCover
 import Gtz.Wave.TetrahedralEdgeFrame
 import Gtz.Wave.LightPivotPlanarForm
@@ -49617,3 +49618,24 @@ and the primitive tie package. -/
 #print axioms Gtz.fiveThree_isTie_kernel_proportional
 #print axioms Gtz.exists_kernel_vector_of_isTie_of_dominates
 #print axioms Gtz.fiveThree_isTie_exists_kernel_vector
+-- K4SliceChartBridge: the chart form of the K4 regular slice theorem: every chart point with six equal masses has a spanning tree with a positive
+-- semidefinite chart gap, and the slice is strict at every level below one
+#print axioms Gtz.kFourToEdgeLabel
+#print axioms Gtz.kFourFromEdgeLabel
+#print axioms Gtz.kFourFromEdgeLabel_toEdgeLabel
+#print axioms Gtz.kFourToEdgeLabel_fromEdgeLabel
+#print axioms Gtz.kFourLabelEquiv
+#print axioms Gtz.kFourToEdgeLabel_injective
+#print axioms Gtz.kFourFromEdgeLabel_injective
+#print axioms Gtz.kFourToTetraBasis
+#print axioms Gtz.det_kFourToTetraBasis
+#print axioms Gtz.atomMatrix_kFourToTetraBasis_mulVec
+#print axioms Gtz.basis_mul_atomMatrix_mul_transpose
+#print axioms Gtz.atomMatrix_k4SliceAtom
+#print axioms Gtz.relabelWeight_pos
+#print axioms Gtz.relabelWeight_sum
+#print axioms Gtz.conj_directionChartGap_equalMass
+#print axioms Gtz.kFourTriangle_gap_not_posSemidef_of_normal
+#print axioms Gtz.kFourTriangle_gap_not_posSemidef
+#print axioms Gtz.kFourEqualMass_exists_posSemidef_tree
+#print axioms Gtz.k4Slice_exists_posDef_of_level_lt_one

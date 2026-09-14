@@ -3630,6 +3630,9 @@ import Gtz.Wave.KFourStarThreshold
 -- The unequal split of an atom into two parallel copies, and the (5,3) kernel law: at a (5,3) tie every atom lies in a tight triple
 -- with a one-dimensional kernel that is not orthogonal to the atom, from the (6,3) leverage theorem.
 import Gtz.Ties.FiveThreeKernelLaw
+-- The chart form of the K4 regular slice theorem: every chart point with six equal masses has a spanning tree with a positive
+-- semidefinite chart gap, and the slice is strict at every level below one.
+import Gtz.Reduction.K4SliceChartBridge
 -- The regular slice of the K4 graphic family: at equal conductances and free weights some spanning tree of K4 dominates.
 -- The heavy-edge case analysis in four cases, and every design with its atoms on the six K4 edge lines.
 import Gtz.Reduction.K4RegularSliceCover
