@@ -808,6 +808,7 @@ import Gtz.Wave.SpikedPlaneCertificate
 import Gtz.Quantitative.SectorMagnitudes
 import Gtz.Wave.SignFreeTripleGate
 import Gtz.Reduction.NonvanishingBranchClosure
+import Gtz.Wave.BlindPairRefuter
 import Gtz.Wave.DeflatedPairGainIdentity
 import Gtz.Wave.PlanarPigeonhole
 import Gtz.Wave.VanishingBranchEdgeLaw
@@ -49323,3 +49324,31 @@ and the primitive tie package. -/
 #print axioms Gtz.gtzWeighted_of_nonvanishing_branch
 #print axioms Gtz.gtzWeighted_iff_nonvanishing_branch
 #print axioms Gtz.gtzWeighted_six_three_of_nonvanishing_branch
+-- BlindPairRefuter: the sign-blind pair closure refuted in the kernel: the deflated plane of a square-root frame is rational.
+-- An exact class-58 witness at scale total 9999/10000 carries no sign-blind pair at its six pivots
+#print axioms Gtz.abs_realSqrt
+#print axioms Gtz.kernelSpike_sqrtFrame
+#print axioms Gtz.pivotSpikeWeight_sqrtFrame
+#print axioms Gtz.deflatedGram_sqrtFrame_self
+#print axioms Gtz.projectedGram_sqrtFrame
+#print axioms Gtz.blindBound_algebra
+#print axioms Gtz.blindBound_sqrtFrame
+#print axioms Gtz.blindRefuterRay
+#print axioms Gtz.blindRefuterWeight
+#print axioms Gtz.blindRefuterScale
+#print axioms Gtz.blindRefuterWeight_pos
+#print axioms Gtz.blindRefuterWeight_nonneg
+#print axioms Gtz.blindRefuterScale_pos
+#print axioms Gtz.blindRefuterScale_sum
+#print axioms Gtz.blindRefuterScale_sum_lt_one
+#print axioms Gtz.blindRefuter_bilinear
+#print axioms Gtz.blindRefuterFrame
+#print axioms Gtz.blindRefuterFrame_frame
+#print axioms Gtz.blindRefuterFrame_gram_self
+#print axioms Gtz.blindRefuterFrame_shiftedDiag
+#print axioms Gtz.blindRefuterFrame_heavy
+#print axioms Gtz.blindRefuterFrame_blocked
+#print axioms Gtz.blindRefuterFrame_deflatedDiag
+#print axioms Gtz.blindRefuterFrame_blindBound
+#print axioms Gtz.blindRefuterFrame_no_blind_pair
+#print axioms Gtz.not_atomBlindPairClosed

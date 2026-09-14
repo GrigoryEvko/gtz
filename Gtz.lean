@@ -3627,6 +3627,9 @@ import Gtz.Wave.SignFreeTripleGate
 -- The closure reduction: the dominated set is closed and a weighted rotation opens a zero pairing.
 -- The nonvanishing branch decides the weighted conjecture at every size below the atom count.
 import Gtz.Reduction.NonvanishingBranchClosure
+-- The sign-blind pair closure refuted in the kernel: the deflated plane of a square-root frame is rational.
+-- An exact class-58 witness at scale total 9999/10000 carries no sign-blind pair at its six pivots.
+import Gtz.Wave.BlindPairRefuter
 -- The deflated pair gain identity: the sign-blind cell as the planar law at inflated scales
 -- plus a gain minus a loss, and the boundary family as its equality case.
 import Gtz.Wave.DeflatedPairGainIdentity
