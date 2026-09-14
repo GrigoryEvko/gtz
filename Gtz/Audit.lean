@@ -809,6 +809,7 @@ import Gtz.Quantitative.SectorMagnitudes
 import Gtz.Wave.SignFreeTripleGate
 import Gtz.Reduction.NonvanishingBranchClosure
 import Gtz.Wave.BlindPairRefuter
+import Gtz.Wave.ClassTwentyOneBlockedKill
 import Gtz.Wave.DeflatedPairGainIdentity
 import Gtz.Wave.PlanarPigeonhole
 import Gtz.Wave.VanishingBranchEdgeLaw
@@ -49352,3 +49353,49 @@ and the primitive tie package. -/
 #print axioms Gtz.blindRefuterFrame_blindBound
 #print axioms Gtz.blindRefuterFrame_no_blind_pair
 #print axioms Gtz.not_atomBlindPairClosed
+-- ClassTwentyOneBlockedKill: the class-21 blocked kill: an exact blocked design of class 21 at mass one with three coherent dominators.
+-- Every dominator contains the fully coherent edge, and the design refutes the edge-free family rule at class 21
+#print axioms Gtz.class21KillRay
+#print axioms Gtz.class21KillWeight
+#print axioms Gtz.class21KillScale
+#print axioms Gtz.class21KillRho
+#print axioms Gtz.class21KillNeg
+#print axioms Gtz.class21KillRelabel
+#print axioms Gtz.class21KillWeight_pos
+#print axioms Gtz.class21KillScale_pos
+#print axioms Gtz.class21KillScale_sum
+#print axioms Gtz.class21KillRho_pos
+#print axioms Gtz.class21KillRho_nonneg
+#print axioms Gtz.class21Kill_parseval
+#print axioms Gtz.class21KillDesign
+#print axioms Gtz.class21KillDesign_atom
+#print axioms Gtz.class21KillDesign_weight
+#print axioms Gtz.class21KillDesign_leverage
+#print axioms Gtz.class21KillDesign_dot
+#print axioms Gtz.class21KillDesign_atomPairing
+#print axioms Gtz.class21KillDesign_atomShare
+#print axioms Gtz.class21KillDesign_pairGapMinor
+#print axioms Gtz.class21KillDesign_tripleGapDet
+#print axioms Gtz.class21KillDesign_blocked
+#print axioms Gtz.class21KillDesign_allHeavy
+#print axioms Gtz.class21KillDesign_edgeSign_eq
+#print axioms Gtz.class21KillDesign_edgeSign
+#print axioms Gtz.class21KillDesign_linkWordOf
+#print axioms Gtz.class21KillRelabel_linkWord
+#print axioms Gtz.class21KillDesign_relabel_linkWordOf
+#print axioms Gtz.class21KillDesign_atomPairing_ne_zero
+#print axioms Gtz.class21KillDesign_linkWordOf_mem_residualSectors
+#print axioms Gtz.class21KillDesign_posDef_013
+#print axioms Gtz.class21KillDesign_posDef_023
+#print axioms Gtz.class21KillDesign_posDef_035
+#print axioms Gtz.class21KillDesign_dominates_013
+#print axioms Gtz.class21KillDesign_dominates_023
+#print axioms Gtz.class21KillDesign_dominates_035
+#print axioms Gtz.class21KillDesign_dominates_iff
+#print axioms Gtz.class21KillDesign_edge_zero_three_coherent
+#print axioms Gtz.class21KillDesign_tripleParity_of_dominates
+#print axioms Gtz.class21KillDesign_dominator_contains_edge
+#print axioms Gtz.class21KillDesign_blocked_and_coherent
+#print axioms Gtz.BlockedCoherentEdgeFreeDominatorOnClass
+#print axioms Gtz.class21KillDesign_edge_zero_three_coherent_forall
+#print axioms Gtz.not_blockedCoherentEdgeFreeDominatorOnClass_21
