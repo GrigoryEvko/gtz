@@ -807,6 +807,7 @@ import Gtz.Wave.ArgmaxPivotMechanism
 import Gtz.Wave.SpikedPlaneCertificate
 import Gtz.Quantitative.SectorMagnitudes
 import Gtz.Wave.SignFreeTripleGate
+import Gtz.Wave.KFourStarThreshold
 import Gtz.Reduction.K4RegularSliceCover
 import Gtz.Wave.TetrahedralEdgeFrame
 import Gtz.Wave.LightPivotPlanarForm
@@ -49520,3 +49521,68 @@ and the primitive tie package. -/
 #print axioms Gtz.k4Slice_exists_dominating_tree
 #print axioms Gtz.k4Slice_coefficients_eq_quarter
 #print axioms Gtz.exists_dominates_of_atoms_on_kFourEdgeLines
+-- KFourStarThreshold: the exact PSD and PD criteria of the four K4 stars at every chart point, as a loaded triangle with three threshold defects and a Y-Delta rank-one form.
+-- One heavy edge with a nonnegative determinant still dominates, and the gauge wall is the locus of three vanishing defects
+#print axioms Gtz.diagAtomForm
+#print axioms Gtz.diagAtomForm_apply
+#print axioms Gtz.diagAtomForm_transpose
+#print axioms Gtz.quadForm_diagAtomForm
+#print axioms Gtz.det_diagAtomForm
+#print axioms Gtz.diagAtomProbe
+#print axioms Gtz.quadForm_diagAtomProbe
+#print axioms Gtz.not_posSemidef_diagAtomForm_of_neg_of_nonpos
+#print axioms Gtz.not_posDef_diagAtomForm_of_zero_of_zero
+#print axioms Gtz.posSemidef_submatrix_equiv_iff
+#print axioms Gtz.posSemidef_finThree_of_reindexed_leadingTwo_pos_of_det_nonneg
+#print axioms Gtz.slotLast
+#print axioms Gtz.slotLast_ne_of_ne_two
+#print axioms Gtz.diagAtomForm_front_entries
+#print axioms Gtz.diagAtomForm_front_minor_pos
+#print axioms Gtz.posSemidef_diagAtomForm_of_slot
+#print axioms Gtz.posDef_diagAtomForm_of_slot
+#print axioms Gtz.posSemidef_diagAtomForm_iff
+#print axioms Gtz.posDef_diagAtomForm_iff
+#print axioms Gtz.loadedTriangle
+#print axioms Gtz.loadedTriangle_transpose
+#print axioms Gtz.thresholdDefect
+#print axioms Gtz.triangleAxis
+#print axioms Gtz.triangleDiag
+#print axioms Gtz.smul_loadedTriangle_eq_diagAtomForm
+#print axioms Gtz.triangleAxis_ne_zero
+#print axioms Gtz.triangleDiag_nonneg_iff
+#print axioms Gtz.triangleDiag_pos_iff
+#print axioms Gtz.det_diagAtomForm_triangle
+#print axioms Gtz.posSemidef_loadedTriangle_iff
+#print axioms Gtz.posDef_loadedTriangle_iff
+#print axioms Gtz.posSemidef_loadedTriangle_of_defects_nonneg
+#print axioms Gtz.edgeThreshold
+#print axioms Gtz.threshold_defect_nonneg_iff
+#print axioms Gtz.threshold_defect_pos_iff
+#print axioms Gtz.starThreshold
+#print axioms Gtz.thresholdDefect_iff_starThreshold
+#print axioms Gtz.posSemidef_basis_congr_iff
+#print axioms Gtz.posDef_basis_congr_iff
+#print axioms Gtz.posSemidef_of_congr_loadedTriangle_iff
+#print axioms Gtz.posDef_of_congr_loadedTriangle_iff
+#print axioms Gtz.kFourStarHeavy
+#print axioms Gtz.kFourStarHeavy_eq
+#print axioms Gtz.kFourStar_defect_iff_threshold
+#print axioms Gtz.kFourGaugeStarGap_eq_loadedTriangle
+#print axioms Gtz.kFourStarGap_eq_loadedTriangle
+#print axioms Gtz.kFourStarBBasis
+#print axioms Gtz.det_kFourStarBBasis
+#print axioms Gtz.kFourStarCBasis
+#print axioms Gtz.det_kFourStarCBasis
+#print axioms Gtz.directionChartGap_starB_eq
+#print axioms Gtz.directionChartGap_starC_eq
+#print axioms Gtz.directionChartGap_gaugeStar_eq_congr
+#print axioms Gtz.directionChartGap_starA_eq_congr
+#print axioms Gtz.posSemidef_directionChartGap_gaugeStar_iff
+#print axioms Gtz.posDef_directionChartGap_gaugeStar_iff
+#print axioms Gtz.posSemidef_directionChartGap_starA_iff
+#print axioms Gtz.posDef_directionChartGap_starA_iff
+#print axioms Gtz.posSemidef_directionChartGap_starB_iff
+#print axioms Gtz.posDef_directionChartGap_starB_iff
+#print axioms Gtz.posSemidef_directionChartGap_starC_iff
+#print axioms Gtz.posDef_directionChartGap_starC_iff
+#print axioms Gtz.posSemidef_directionChartGap_gaugeStar_of_thresholds

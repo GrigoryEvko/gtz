@@ -3624,6 +3624,9 @@ import Gtz.Quantitative.SectorMagnitudes
 -- restatement of the 1997 problem, two rational kernel witnesses, and the cross-mass
 -- reading of the second invariant of a half-shifted chart block.
 import Gtz.Wave.SignFreeTripleGate
+-- The exact PSD and PD criteria of the four K4 stars at every chart point, as a loaded triangle with three threshold defects and a Y-Delta rank-one form.
+-- One heavy edge with a nonnegative determinant still dominates, and the gauge wall is the locus of three vanishing defects.
+import Gtz.Wave.KFourStarThreshold
 -- The regular slice of the K4 graphic family: at equal conductances and free weights some spanning tree of K4 dominates.
 -- The heavy-edge case analysis in four cases, and every design with its atoms on the six K4 edge lines.
 import Gtz.Reduction.K4RegularSliceCover
