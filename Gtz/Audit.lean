@@ -810,6 +810,7 @@ import Gtz.Wave.SignFreeTripleGate
 import Gtz.Wave.KFourStarThreshold
 import Gtz.Ties.FiveThreeKernelLaw
 import Gtz.Reduction.K4SliceChartBridge
+import Gtz.Reduction.UniformTopTwoChain
 import Gtz.Reduction.K4RegularSliceCover
 import Gtz.Wave.TetrahedralEdgeFrame
 import Gtz.Wave.LightPivotPlanarForm
@@ -49639,3 +49640,105 @@ and the primitive tie package. -/
 #print axioms Gtz.kFourTriangle_gap_not_posSemidef
 #print axioms Gtz.kFourEqualMass_exists_posSemidef_tree
 #print axioms Gtz.k4Slice_exists_posDef_of_level_lt_one
+-- UniformTopTwoChain: the uniform-weight TOP2 chain: the mirror in gap form, the counterexample shape, the interlacing kill of the shared-pair triples,
+-- the 21/26 floor, the sum identities, the candidate cubic, and the exact pin of GtzOriginal 6 3 on the three named Props U, V, W
+#print axioms Gtz.uniformGap
+#print axioms Gtz.uniformGap_transpose
+#print axioms Gtz.gapBlock
+#print axioms Gtz.gapBlock_transpose
+#print axioms Gtz.gapBlock_isHermitian
+#print axioms Gtz.gapBlock_eq_projectionBlock_sub
+#print axioms Gtz.weightDiagonal_eq_sixth
+#print axioms Gtz.dominates_image_iff_posSemidef_gapBlock
+#print axioms Gtz.dominates_iff_posSemidef_gapBlock
+#print axioms Gtz.uniformTripleDet
+#print axioms Gtz.uniformTriples
+#print axioms Gtz.mem_uniformTriples
+#print axioms Gtz.uniformTriples_nonempty
+#print axioms Gtz.compl_mem_uniformTriples
+#print axioms Gtz.bijective_toSubtype_of_injective
+#print axioms Gtz.exists_perm_of_image_eq
+#print axioms Gtz.uniformTripleDet_image_eq_det_gapBlock
+#print axioms Gtz.uniformTripleDet_eq_det_gapBlock
+#print axioms Gtz.uniformTripleDet_nonneg_of_dominates
+#print axioms Gtz.orderEmbOfFin_compl_compl
+#print axioms Gtz.dominates_iff_posSemidef_twoThirds_sub_gapBlock_compl
+#print axioms Gtz.dominates_compl_iff_posSemidef_twoThirds_sub_gapBlock
+#print axioms Gtz.uniformTripleDet_compl_eq_det_twoThirds_sub_gapBlock
+#print axioms Gtz.dominates_compl_and_uniformTripleDet_pos_of_posDef
+#print axioms Gtz.eigenvectorBasis_dotProduct
+#print axioms Gtz.eigenvectorBasis_dotProduct_self
+#print axioms Gtz.eigenvectorBasis_dotProduct_ne
+#print axioms Gtz.dotProduct_mulVec_eigen_combination
+#print axioms Gtz.eigen_combination_ne_zero
+#print axioms Gtz.exists_eigen_combination_orthogonal
+#print axioms Gtz.exists_eigenvalue_neg_of_not_posSemidef
+#print axioms Gtz.exists_negative_pair_of_not_posSemidef
+#print axioms Gtz.det_eq_zero_of_eigenvalue_eq_zero
+#print axioms Gtz.posSemidef_of_det_pos_of_nonneg_on_plane
+#print axioms Gtz.posSemidef_of_det_nonneg_of_pos_on_plane
+#print axioms Gtz.det_pos_and_not_posSemidef_iff
+#print axioms Gtz.eigenvalue_lt_of_posDef_smul_one_sub
+#print axioms Gtz.eigenvalue_le_of_posSemidef_smul_one_sub
+#print axioms Gtz.exists_eigenvalue_gt_of_not_posSemidef_smul_one_sub
+#print axioms Gtz.dotProduct_mulVec_gapBlock_shared
+#print axioms Gtz.not_posSemidef_gapBlock_of_shared_pair
+#print axioms Gtz.posSemidef_gapBlock_iff_det_nonneg_of_posDef_shared
+#print axioms Gtz.twentyFive_div_thirtyNine_le_of_two_negative_core
+#print axioms Gtz.neg_sixth_le_eigenvalues_gapBlock
+#print axioms Gtz.eigenvalues_gapBlock_le_fiveSixths
+#print axioms Gtz.det_gapBlock_eq_prod
+#print axioms Gtz.det_twoThirds_sub_gapBlock_eq_prod
+#print axioms Gtz.exists_eigenvalue_ge_of_det_pos_of_det_compl_le
+#print axioms Gtz.exists_eigenvalue_neg_of_not_dominates
+#print axioms Gtz.exists_eigenvalue_gt_twoThirds_of_not_dominates_compl
+#print axioms Gtz.uniformTripleDet_pos_iff_of_not_dominates
+#print axioms Gtz.exists_dominating_triple_of_split
+#print axioms Gtz.UniformTopOneUniqueTwoNegative
+#print axioms Gtz.UniformSecondDeterminantPositive
+#print axioms Gtz.UniformDominatorOfNonpositiveDeterminants
+#print axioms Gtz.exists_dominating_triple_of_uniformTopTwoChain
+#print axioms Gtz.gtzOriginal_six_three_of_uniformTopTwoChain
+#print axioms Gtz.uniformDominatorOfNonpositiveDeterminants_of_gtzOriginal
+#print axioms Gtz.det_sub_sixth_add_det_fiveSixths_sub
+#print axioms Gtz.uniformTripleDet_add_compl
+#print axioms Gtz.det_one_add_X_smul_uniformGap
+#print axioms Gtz.coeff_three_cubic_product
+#print axioms Gtz.sum_uniformTripleDet
+#print axioms Gtz.mul_mul_neg_of_two_pos_of_neg
+#print axioms Gtz.uniformTripleDet_compl_neg_of_det_pos_of_not_dominates
+#print axioms Gtz.eigenvalue_shape_of_det_nonpos_of_not_dominates
+#print axioms Gtz.cubic_product_expansion
+#print axioms Gtz.coeff_two_cubic_product
+#print axioms Gtz.sum_pairDet_uniformGap
+#print axioms Gtz.trace_uniformGap
+#print axioms Gtz.exists_labels_of_inter_card_two
+#print axioms Gtz.image_vecCons_three_eq
+#print axioms Gtz.dominates_triple_iff_posSemidef_gapBlock_vecCons
+#print axioms Gtz.uniformTripleDet_triple_eq_det_gapBlock_vecCons
+#print axioms Gtz.not_dominates_of_inter_card_two
+#print axioms Gtz.dominates_iff_uniformTripleDet_nonneg_of_inter_compl_card_two
+#print axioms Gtz.uniformGap_apply_symm
+#print axioms Gtz.uniformGap_mul_self
+#print axioms Gtz.uniformCrossBlock
+#print axioms Gtz.twoOneSum
+#print axioms Gtz.twoOneSum_eq_trace_form
+#print axioms Gtz.trace_mul_self_fin_three
+#print axioms Gtz.trace_mul_self_mul_self_fin_three
+#print axioms Gtz.gapBlock_mul_self_add_cross
+#print axioms Gtz.sum_split_of_card_three
+#print axioms Gtz.trace_gapBlock_add_trace_gapBlock_compl
+#print axioms Gtz.det_gapBlock_sub_smul_one_eq_compl
+#print axioms Gtz.smul_one_eq_scalar
+#print axioms Gtz.det_gapBlock_compl_eq
+#print axioms Gtz.secondInvariantOfThree_gapBlock_compl_eq
+#print axioms Gtz.twoOneSum_compl_eq_cubic
+#print axioms Gtz.twoOneSum_compl_eq_cubic_projection
+#print axioms Gtz.candidate_image_ne
+#print axioms Gtz.candidate_injective
+#print axioms Gtz.exists_ne_of_candidate_cubic_pos
+#print axioms Gtz.not_posDef_twentyFive_div_thirtyNine_sub_gapBlock
+#print axioms Gtz.shape_of_no_dominator
+#print axioms Gtz.exists_dominates_ne_of_candidate_cubic_pos
+#print axioms Gtz.twoOneSum_eq_cubic
+#print axioms Gtz.four_families_sum

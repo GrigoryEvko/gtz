@@ -3633,6 +3633,9 @@ import Gtz.Ties.FiveThreeKernelLaw
 -- The chart form of the K4 regular slice theorem: every chart point with six equal masses has a spanning tree with a positive
 -- semidefinite chart gap, and the slice is strict at every level below one.
 import Gtz.Reduction.K4SliceChartBridge
+-- The uniform-weight TOP2 chain: the mirror in gap form, the counterexample shape, the interlacing kill of the shared-pair triples,
+-- the 21/26 floor, the sum identities, the candidate cubic, and the exact pin of GtzOriginal 6 3 on the three named Props U, V, W.
+import Gtz.Reduction.UniformTopTwoChain
 -- The regular slice of the K4 graphic family: at equal conductances and free weights some spanning tree of K4 dominates.
 -- The heavy-edge case analysis in four cases, and every design with its atoms on the six K4 edge lines.
 import Gtz.Reduction.K4RegularSliceCover
