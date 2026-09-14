@@ -807,6 +807,7 @@ import Gtz.Wave.ArgmaxPivotMechanism
 import Gtz.Wave.SpikedPlaneCertificate
 import Gtz.Quantitative.SectorMagnitudes
 import Gtz.Wave.SignFreeTripleGate
+import Gtz.Wave.LightPivotPlanarForm
 import Gtz.Reduction.NonvanishingBranchClosure
 import Gtz.Wave.BlindPairRefuter
 import Gtz.Wave.ClassTwentyOneBlockedKill
@@ -49399,3 +49400,16 @@ and the primitive tie package. -/
 #print axioms Gtz.BlockedCoherentEdgeFreeDominatorOnClass
 #print axioms Gtz.class21KillDesign_edge_zero_three_coherent_forall
 #print axioms Gtz.not_blockedCoherentEdgeFreeDominatorOnClass_21
+-- LightPivotPlanarForm: the light-pivot form of the exact pair cell: the planar gap determinant at the original scales minus the spike weight times the twisted-spike form.
+-- The bridge to the pivot pair, and the planar floor in gap-block form with a margin of the second order in the pivot scale
+#print axioms Gtz.planarGapForm
+#print axioms Gtz.exactPairDet_eq_planar_sub_spikeForm
+#print axioms Gtz.gapOne_mul_planarGapForm
+#print axioms Gtz.planarGapForm_nonneg_of_posSemidef
+#print axioms Gtz.deflatedPairDet_eq_planar_sub_spikeForm
+#print axioms Gtz.deflatedPairDet_le_planarPairDet_of_posSemidef
+#print axioms Gtz.atomTripleDet_pos_of_planar_gt_spikeForm
+#print axioms Gtz.exists_pivot_pair_of_planar_gt_spikeForm
+#print axioms Gtz.exists_planar_pair_of_scaled_lt_one
+#print axioms Gtz.exists_planar_pair_gap_margin
+#print axioms Gtz.exists_planar_pair_gap_margin_of_sum_le_one

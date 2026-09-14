@@ -3624,6 +3624,9 @@ import Gtz.Quantitative.SectorMagnitudes
 -- restatement of the 1997 problem, two rational kernel witnesses, and the cross-mass
 -- reading of the second invariant of a half-shifted chart block.
 import Gtz.Wave.SignFreeTripleGate
+-- The light-pivot form of the exact pair cell: the planar gap determinant at the original scales minus the spike weight times the twisted-spike form.
+-- The bridge to the pivot pair, and the planar floor in gap-block form with a margin of the second order in the pivot scale.
+import Gtz.Wave.LightPivotPlanarForm
 -- The closure reduction: the dominated set is closed and a weighted rotation opens a zero pairing.
 -- The nonvanishing branch decides the weighted conjecture at every size below the atom count.
 import Gtz.Reduction.NonvanishingBranchClosure
