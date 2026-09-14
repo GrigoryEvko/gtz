@@ -3624,6 +3624,9 @@ import Gtz.Quantitative.SectorMagnitudes
 -- restatement of the 1997 problem, two rational kernel witnesses, and the cross-mass
 -- reading of the second invariant of a half-shifted chart block.
 import Gtz.Wave.SignFreeTripleGate
+-- The closure reduction: the dominated set is closed and a weighted rotation opens a zero pairing.
+-- The nonvanishing branch decides the weighted conjecture at every size below the atom count.
+import Gtz.Reduction.NonvanishingBranchClosure
 -- The deflated pair gain identity: the sign-blind cell as the planar law at inflated scales
 -- plus a gain minus a loss, and the boundary family as its equality case.
 import Gtz.Wave.DeflatedPairGainIdentity

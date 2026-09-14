@@ -807,6 +807,7 @@ import Gtz.Wave.ArgmaxPivotMechanism
 import Gtz.Wave.SpikedPlaneCertificate
 import Gtz.Quantitative.SectorMagnitudes
 import Gtz.Wave.SignFreeTripleGate
+import Gtz.Reduction.NonvanishingBranchClosure
 import Gtz.Wave.DeflatedPairGainIdentity
 import Gtz.Wave.PlanarPigeonhole
 import Gtz.Wave.VanishingBranchEdgeLaw
@@ -49286,3 +49287,39 @@ and the primitive tie package. -/
 #print axioms Gtz.splitTieDDesign_spikeBudget
 #print axioms Gtz.splitTieABD_isTie
 #print axioms Gtz.splitTie_classes_distinct
+-- NonvanishingBranchClosure: the closure reduction: the dominated set is closed and a weighted rotation opens a zero pairing.
+-- The nonvanishing branch decides the weighted conjecture at every size below the atom count
+#print axioms Gtz.pairingZeroSet
+#print axioms Gtz.mem_pairingZeroSet
+#print axioms Gtz.pairingZeroSet_eq_empty_iff
+#print axioms Gtz.share_eq_zero_or_one_of_isolated
+#print axioms Gtz.sum_weight_mul_dot_self
+#print axioms Gtz.exists_share_ne_zero
+#print axioms Gtz.exists_share_ne_one
+#print axioms Gtz.rotationScale
+#print axioms Gtz.rotationScale_pos
+#print axioms Gtz.weight_mul_rotationScale_sq
+#print axioms Gtz.rotationScale_mul_rotationScale
+#print axioms Gtz.weight_mul_rotationScale
+#print axioms Gtz.rotatedAtom
+#print axioms Gtz.rotatedAtom_left
+#print axioms Gtz.rotatedAtom_right
+#print axioms Gtz.rotatedAtom_of_ne
+#print axioms Gtz.rotatedAtom_zero
+#print axioms Gtz.continuous_rotatedAtom
+#print axioms Gtz.rotatedAtom_parseval
+#print axioms Gtz.rotatedDesign
+#print axioms Gtz.rotatedDesign_atom
+#print axioms Gtz.rotatedAtom_left_dot_of_ne
+#print axioms Gtz.rotatedAtom_pair_dot
+#print axioms Gtz.weight_mul_rotationScale_mul_bracket
+#print axioms Gtz.sin_pos_of_mem_Ioo_half_pi
+#print axioms Gtz.rotatedAtom_left_dot_ne_zero
+#print axioms Gtz.rotatedAtom_pair_dot_ne_zero
+#print axioms Gtz.exists_rotation_data
+#print axioms Gtz.exists_angle_pairingZeroSet_ssubset
+#print axioms Gtz.hasDominatingSubset_of_rank_zero
+#print axioms Gtz.hasDominatingSubset_of_nonvanishing_branch
+#print axioms Gtz.gtzWeighted_of_nonvanishing_branch
+#print axioms Gtz.gtzWeighted_iff_nonvanishing_branch
+#print axioms Gtz.gtzWeighted_six_three_of_nonvanishing_branch
