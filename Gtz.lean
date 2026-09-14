@@ -3624,6 +3624,9 @@ import Gtz.Quantitative.SectorMagnitudes
 -- restatement of the 1997 problem, two rational kernel witnesses, and the cross-mass
 -- reading of the second invariant of a half-shifted chart block.
 import Gtz.Wave.SignFreeTripleGate
+-- The regular tetrahedral edge frame: a coplanar triple never dominates, the six edge directions of the regular tetrahedron as an equal-share design of class 58 on a matching wall.
+-- Its four claws are its only dominators with Loewner margin one half, and at pivot zero the claw pair passes the exact cell by 5/288 and fails the sign-blind bound by 1/72.
+import Gtz.Wave.TetrahedralEdgeFrame
 -- The light-pivot form of the exact pair cell: the planar gap determinant at the original scales minus the spike weight times the twisted-spike form.
 -- The bridge to the pivot pair, and the planar floor in gap-block form with a margin of the second order in the pivot scale.
 import Gtz.Wave.LightPivotPlanarForm

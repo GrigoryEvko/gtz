@@ -807,6 +807,7 @@ import Gtz.Wave.ArgmaxPivotMechanism
 import Gtz.Wave.SpikedPlaneCertificate
 import Gtz.Quantitative.SectorMagnitudes
 import Gtz.Wave.SignFreeTripleGate
+import Gtz.Wave.TetrahedralEdgeFrame
 import Gtz.Wave.LightPivotPlanarForm
 import Gtz.Reduction.NonvanishingBranchClosure
 import Gtz.Wave.BlindPairRefuter
@@ -49413,3 +49414,52 @@ and the primitive tie package. -/
 #print axioms Gtz.exists_planar_pair_of_scaled_lt_one
 #print axioms Gtz.exists_planar_pair_gap_margin
 #print axioms Gtz.exists_planar_pair_gap_margin_of_sum_le_one
+-- TetrahedralEdgeFrame: the regular tetrahedral edge frame: a coplanar triple never dominates, the six edge directions of the regular tetrahedron as an equal-share design of class 58 on a matching wall.
+-- Its four claws are its only dominators with Loewner margin one half, and at pivot zero the claw pair passes the exact cell by 5/288 and fails the sign-blind bound by 1/72
+#print axioms Gtz.atomMatrix_mulVec_eq_zero_of_dot_eq_zero
+#print axioms Gtz.not_dominates_of_coplanar
+#print axioms Gtz.not_dominates_of_det_eq_zero
+#print axioms Gtz.edgeTetraRay
+#print axioms Gtz.edgeTetraWeight
+#print axioms Gtz.edgeTetraWeight_nonneg
+#print axioms Gtz.edgeTetraRay_leverage
+#print axioms Gtz.edgeTetra_parseval
+#print axioms Gtz.edgeTetra_bilinear
+#print axioms Gtz.edgeTetraFrame
+#print axioms Gtz.edgeTetraFrame_frame
+#print axioms Gtz.edgeTetraDesign
+#print axioms Gtz.edgeTetraDesign_atom
+#print axioms Gtz.edgeTetraDesign_weight
+#print axioms Gtz.edgeTetraDesign_leverage
+#print axioms Gtz.edgeTetraDesign_dot
+#print axioms Gtz.edgeTetraDesign_atomPairing
+#print axioms Gtz.edgeTetraDesign_atomShare
+#print axioms Gtz.edgeTetraDesign_isEqualShare
+#print axioms Gtz.edgeTetraDesign_blocked
+#print axioms Gtz.edgeTetraDesign_atomPairing_zero
+#print axioms Gtz.edgeTetraNeg
+#print axioms Gtz.edgeTetraDesign_edgeSign
+#print axioms Gtz.edgeTetraDesign_linkWordOf
+#print axioms Gtz.edgeTetraRelabel
+#print axioms Gtz.edgeTetraRelabel_linkWord
+#print axioms Gtz.edgeTetraDesign_relabel_linkWordOf
+#print axioms Gtz.edgeTetraRay_face_det_zero
+#print axioms Gtz.edgeTetraDesign_dot_normal
+#print axioms Gtz.edgeTetraDesign_not_dominates_face
+#print axioms Gtz.edgeTetraDesign_posDef_012
+#print axioms Gtz.edgeTetraDesign_posDef_034
+#print axioms Gtz.edgeTetraDesign_posDef_135
+#print axioms Gtz.edgeTetraDesign_posDef_245
+#print axioms Gtz.edgeTetraDesign_dominates_012
+#print axioms Gtz.edgeTetraDesign_dominates_034
+#print axioms Gtz.edgeTetraDesign_dominates_135
+#print axioms Gtz.edgeTetraDesign_dominates_245
+#print axioms Gtz.edgeTetraDesign_dominates_iff
+#print axioms Gtz.edgeTetraDesign_tripleParity
+#print axioms Gtz.edgeTetraDesign_claw_shift
+#print axioms Gtz.edgeTetraDesign_claw_margin
+#print axioms Gtz.edgeTetraFrame_gram
+#print axioms Gtz.edgeTetraScale
+#print axioms Gtz.edgeTetraFrame_pivot_zero
+#print axioms Gtz.edgeTetraFrame_pair_one_two_cell
+#print axioms Gtz.edgeTetraFrame_pair_one_two_blind_fails
