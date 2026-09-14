@@ -716,8 +716,9 @@ blocked datum carries a heavy pivot and a pair whose first deflated diagonal is 
 whose two deflated diagonals beat the square of the modulus bound.  It implies
 `Gtz.AtomBlockedPairClosed` through `Gtz.exists_deflated_pair_of_deflatedModulus`.  The Prop is
 FALSE.  An exact rational chart of class 58 at mass `999999/1000000` has no pair that passes
-the modulus bound at any heavy pivot, and its acute pairs pass the exact test (ledger 7z-bx,
-2026-09-13).  The refutation is not in Lean at this time. -/
+the modulus bound at its six heavy pivots, and its acute pairs pass the exact test (ledger IV.3).
+`Gtz.not_atomBlindPairClosed` in `Gtz.BlindPairRefuter` refutes the Prop in the kernel at an
+integer witness of the same shape. -/
 def AtomBlindPairClosed : Prop :=
   ∀ (atom : Fin 6 → (Fin 3 → ℝ)) (scale : Fin 6 → ℝ),
     (∀ slot, 0 < scale slot) →
