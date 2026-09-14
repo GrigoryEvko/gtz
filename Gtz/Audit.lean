@@ -807,6 +807,7 @@ import Gtz.Wave.ArgmaxPivotMechanism
 import Gtz.Wave.SpikedPlaneCertificate
 import Gtz.Quantitative.SectorMagnitudes
 import Gtz.Wave.SignFreeTripleGate
+import Gtz.Reduction.K4RegularSliceCover
 import Gtz.Wave.TetrahedralEdgeFrame
 import Gtz.Wave.LightPivotPlanarForm
 import Gtz.Reduction.NonvanishingBranchClosure
@@ -49463,3 +49464,59 @@ and the primitive tie package. -/
 #print axioms Gtz.edgeTetraFrame_pivot_zero
 #print axioms Gtz.edgeTetraFrame_pair_one_two_cell
 #print axioms Gtz.edgeTetraFrame_pair_one_two_blind_fails
+-- K4RegularSliceCover: the regular slice of the K4 graphic family: at equal conductances and free weights some spanning tree of K4 dominates.
+-- The heavy-edge case analysis in four cases, and every design with its atoms on the six K4 edge lines
+#print axioms Gtz.k4SliceScale
+#print axioms Gtz.k4SliceScale_sq
+#print axioms Gtz.k4SliceAtom
+#print axioms Gtz.k4SliceGram
+#print axioms Gtz.k4Slice_edgeVector_zero
+#print axioms Gtz.k4Slice_edgeVector_one
+#print axioms Gtz.k4Slice_edgeVector_two
+#print axioms Gtz.k4Slice_edgeVector_three
+#print axioms Gtz.k4Slice_edgeVector_four
+#print axioms Gtz.k4Slice_edgeVector_five
+#print axioms Gtz.k4Slice_leverage_edgeVector
+#print axioms Gtz.k4Slice_sum_atomMatrix_edgeVector
+#print axioms Gtz.k4SliceAtom_parseval
+#print axioms Gtz.k4SliceDesign
+#print axioms Gtz.k4Slice_leverage
+#print axioms Gtz.k4Slice_dot
+#print axioms Gtz.k4Slice_pairGapMinor
+#print axioms Gtz.k4Slice_tripleGapDet
+#print axioms Gtz.k4Slice_dominates_of_starClauses
+#print axioms Gtz.k4Slice_dominates_of_pathClauses
+#print axioms Gtz.k4Slice_exists_of_lightStar
+#print axioms Gtz.k4Slice_exists_of_heavyStar
+#print axioms Gtz.k4Slice_exists_of_path
+#print axioms Gtz.k4Slice_exists_lightStar_zeroTwoFour
+#print axioms Gtz.k4Slice_exists_heavyStar_zeroTwoFour_zero
+#print axioms Gtz.k4Slice_exists_heavyStar_zeroTwoFour_two
+#print axioms Gtz.k4Slice_exists_heavyStar_zeroTwoFour_four
+#print axioms Gtz.k4Slice_exists_lightStar_zeroThreeFive
+#print axioms Gtz.k4Slice_exists_heavyStar_zeroThreeFive_zero
+#print axioms Gtz.k4Slice_exists_heavyStar_zeroThreeFive_three
+#print axioms Gtz.k4Slice_exists_heavyStar_zeroThreeFive_five
+#print axioms Gtz.k4Slice_exists_lightStar_oneTwoFive
+#print axioms Gtz.k4Slice_exists_heavyStar_oneTwoFive_one
+#print axioms Gtz.k4Slice_exists_heavyStar_oneTwoFive_two
+#print axioms Gtz.k4Slice_exists_heavyStar_oneTwoFive_five
+#print axioms Gtz.k4Slice_exists_lightStar_oneThreeFour
+#print axioms Gtz.k4Slice_exists_heavyStar_oneThreeFour_one
+#print axioms Gtz.k4Slice_exists_heavyStar_oneThreeFour_three
+#print axioms Gtz.k4Slice_exists_heavyStar_oneThreeFour_four
+#print axioms Gtz.k4Slice_exists_path_zeroOne_two
+#print axioms Gtz.k4Slice_exists_path_zeroOne_three
+#print axioms Gtz.k4Slice_exists_path_zeroOne_four
+#print axioms Gtz.k4Slice_exists_path_zeroOne_five
+#print axioms Gtz.k4Slice_exists_path_twoThree_zero
+#print axioms Gtz.k4Slice_exists_path_twoThree_one
+#print axioms Gtz.k4Slice_exists_path_twoThree_four
+#print axioms Gtz.k4Slice_exists_path_twoThree_five
+#print axioms Gtz.k4Slice_exists_path_fourFive_zero
+#print axioms Gtz.k4Slice_exists_path_fourFive_one
+#print axioms Gtz.k4Slice_exists_path_fourFive_two
+#print axioms Gtz.k4Slice_exists_path_fourFive_three
+#print axioms Gtz.k4Slice_exists_dominating_tree
+#print axioms Gtz.k4Slice_coefficients_eq_quarter
+#print axioms Gtz.exists_dominates_of_atoms_on_kFourEdgeLines
