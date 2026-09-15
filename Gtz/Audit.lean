@@ -807,6 +807,7 @@ import Gtz.Wave.ArgmaxPivotMechanism
 import Gtz.Wave.SpikedPlaneCertificate
 import Gtz.Quantitative.SectorMagnitudes
 import Gtz.Wave.SignFreeTripleGate
+import Gtz.Wave.CruxMultiplierClosedForm
 import Gtz.Wave.KFourStarThreshold
 import Gtz.Ties.FiveThreeKernelLaw
 import Gtz.Reduction.K4SliceChartBridge
@@ -49742,3 +49743,23 @@ and the primitive tie package. -/
 #print axioms Gtz.exists_dominates_ne_of_candidate_cubic_pos
 #print axioms Gtz.twoOneSum_eq_cubic
 #print axioms Gtz.four_families_sum
+-- CruxMultiplierClosedForm: the frame multiplier of a tie or a crux in closed form: the level times the multiplier average of the tight kernel dyads,
+-- with its trace, its positive semidefiniteness, the energy law at every atom, and the identification with the summed conic
+#print axioms Gtz.IsTieMultiplierData
+#print axioms Gtz.kernelAverage
+#print axioms Gtz.kernelAverage_transpose
+#print axioms Gtz.posSemidef_kernelAverage
+#print axioms Gtz.trace_kernelAverage
+#print axioms Gtz.quadForm_kernelAverage
+#print axioms Gtz.sum_smul_atomMatrix_finset_apply
+#print axioms Gtz.parseval_entry
+#print axioms Gtz.multiplier_eq_kernel_average
+#print axioms Gtz.trace_multiplier_eq
+#print axioms Gtz.posSemidef_multiplier
+#print axioms Gtz.atom_reading_multiplier
+#print axioms Gtz.constant_eq_one_add_value
+#print axioms Gtz.isSummedConic_multiplier
+#print axioms Gtz.kernelAverage_eq_summedConic
+#print axioms Gtz.total_energy_eq_one
+#print axioms Gtz.energy_law_mem
+#print axioms Gtz.energy_law_not_mem
