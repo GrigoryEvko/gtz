@@ -3627,6 +3627,9 @@ import Gtz.Wave.SignFreeTripleGate
 -- The frame multiplier of a tie or a crux in closed form: the level times the multiplier average of the tight kernel dyads,
 -- with its trace, its positive semidefiniteness, the energy law at every atom, and the identification with the summed conic.
 import Gtz.Wave.CruxMultiplierClosedForm
+-- The unit quadric as a dyad combination: its trace of the square is the coefficient sum, so a positive semidefinite unit
+-- quadric of trace one has a coefficient sum between one third and one, with equality at one third exactly at leverage three.
+import Gtz.Wave.UnitQuadricCut
 -- The exact PSD and PD criteria of the four K4 stars at every chart point, as a loaded triangle with three threshold defects and a Y-Delta rank-one form.
 -- One heavy edge with a nonnegative determinant still dominates, and the gauge wall is the locus of three vanishing defects.
 import Gtz.Wave.KFourStarThreshold

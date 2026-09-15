@@ -808,6 +808,7 @@ import Gtz.Wave.SpikedPlaneCertificate
 import Gtz.Quantitative.SectorMagnitudes
 import Gtz.Wave.SignFreeTripleGate
 import Gtz.Wave.CruxMultiplierClosedForm
+import Gtz.Wave.UnitQuadricCut
 import Gtz.Wave.KFourStarThreshold
 import Gtz.Ties.FiveThreeKernelLaw
 import Gtz.Reduction.K4SliceChartBridge
@@ -49763,3 +49764,17 @@ and the primitive tie package. -/
 #print axioms Gtz.total_energy_eq_one
 #print axioms Gtz.energy_law_mem
 #print axioms Gtz.energy_law_not_mem
+-- UnitQuadricCut: the unit quadric as a dyad combination: its trace of the square is the coefficient sum, so a positive semidefinite unit
+-- quadric of trace one has a coefficient sum between one third and one, with equality at one third exactly at leverage three
+#print axioms Gtz.IsDyadCombination
+#print axioms Gtz.trace_of_isDyadCombination
+#print axioms Gtz.sum_dyadCoeff_mul_leverage
+#print axioms Gtz.trace_mul_atomMatrix_form
+#print axioms Gtz.traceSq_eq_sum_dyadCoeff
+#print axioms Gtz.traceSq_le_one_of_posSemidef_trace_one
+#print axioms Gtz.third_le_traceSq_of_trace_one
+#print axioms Gtz.sum_dyadCoeff_le_one
+#print axioms Gtz.third_le_sum_dyadCoeff
+#print axioms Gtz.sum_dyadCoeff_mem_of_crux
+#print axioms Gtz.isSummedConic_third_one_iff
+#print axioms Gtz.sum_dyadCoeff_eq_third_of_isotropic
