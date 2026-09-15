@@ -3624,6 +3624,10 @@ import Gtz.Quantitative.SectorMagnitudes
 -- restatement of the 1997 problem, two rational kernel witnesses, and the cross-mass
 -- reading of the second invariant of a half-shifted chart block.
 import Gtz.Wave.SignFreeTripleGate
+-- The conjecture-free bricks of the two-low layer at uniform weight: the cap five over two hundred and sixteen with its
+-- equality case at three mutually parallel atoms, the four-completion sum of a pair in linear form, the wall block form
+-- of a parallel pair, and the two disjoint triples that cannot both be two-low.
+import Gtz.Reduction.UniformTwoLowBricks
 -- The frame multiplier of a tie or a crux in closed form: the level times the multiplier average of the tight kernel dyads,
 -- with its trace, its positive semidefiniteness, the energy law at every atom, and the identification with the summed conic.
 import Gtz.Wave.CruxMultiplierClosedForm

@@ -807,6 +807,7 @@ import Gtz.Wave.ArgmaxPivotMechanism
 import Gtz.Wave.SpikedPlaneCertificate
 import Gtz.Quantitative.SectorMagnitudes
 import Gtz.Wave.SignFreeTripleGate
+import Gtz.Reduction.UniformTwoLowBricks
 import Gtz.Wave.CruxMultiplierClosedForm
 import Gtz.Wave.UnitQuadricCut
 import Gtz.Wave.KFourTotalLeafRefuters
@@ -49876,3 +49877,45 @@ and the primitive tie package. -/
 #print axioms Gtz.symmetric_of_three
 #print axioms Gtz.candidate_cubic_pos_of_spectrum
 #print axioms Gtz.uniformSecondDeterminant_of_large_eigenvalue
+-- UniformTwoLowBricks: the conjecture-free bricks of the two-low layer at uniform weight: the cap five over two hundred and sixteen with its
+-- equality case at three mutually parallel atoms, the four-completion sum of a pair in linear form, the wall block form
+-- of a parallel pair, and the two disjoint triples that cannot both be two-low
+#print axioms Gtz.IsTwoLow
+#print axioms Gtz.IsTwoLow.det_pos
+#print axioms Gtz.IsTwoLow.not_dominates
+#print axioms Gtz.IsTwoLow.eigenvalue_shape
+#print axioms Gtz.prod_le_five_div_216
+#print axioms Gtz.eq_corner_of_prod_eq_five_div_216
+#print axioms Gtz.uniformTripleDet_le_five_div_216
+#print axioms Gtz.eigenvalues_corner_of_uniformTripleDet_eq_five_div_216
+#print axioms Gtz.uniformGap_diag
+#print axioms Gtz.uniformGap_offDiag
+#print axioms Gtz.sum_uniformGap_mul_uniformGap
+#print axioms Gtz.sum_uniformGap_diag
+#print axioms Gtz.uniformSumSplitPair
+#print axioms Gtz.sum_compl_uniformGap_diag
+#print axioms Gtz.sum_compl_uniformGap_mul_self
+#print axioms Gtz.sum_compl_uniformGap_mul_ne
+#print axioms Gtz.det_gapBlock_vecCons_expand
+#print axioms Gtz.sum_compl_det_gapBlock
+#print axioms Gtz.projectionOfDesign_eq_dotProduct
+#print axioms Gtz.chart_relation_of_row_relation
+#print axioms Gtz.gapBlock_mulVec_wall
+#print axioms Gtz.wall_cross_bracket_eq_zero
+#print axioms Gtz.det_gapBlock_wall
+#print axioms Gtz.sum_compl_det_gapBlock_wall
+#print axioms Gtz.merged_share_lt_seven_div_27_of_forall_twoLow
+#print axioms Gtz.not_isTwoLow_compl_of_isTwoLow
+#print axioms Gtz.not_isTwoLow_of_disjoint_of_isTwoLow
+#print axioms Gtz.inter_card_mem_of_isTwoLow_of_isTwoLow
+#print axioms Gtz.UniformTopOneUniqueTwoNegativeAboveBand
+#print axioms Gtz.UniformTopOneUniqueTwoNegativeOnStrip
+#print axioms Gtz.uniformTopOneUniqueTwoNegative_of_band_of_strip
+#print axioms Gtz.strip_width
+#print axioms Gtz.wall_hypotheses_of_row_relation
+#print axioms Gtz.not_posSemidef_gapBlock_wall
+#print axioms Gtz.isTwoLow_wall_iff
+#print axioms Gtz.wall_two_by_two_det_ge
+#print axioms Gtz.pair_gap_inequality_of_forall_twoLow
+#print axioms Gtz.isTwoLow_or_uniformTripleDet_nonpos_wall
+#print axioms Gtz.not_isTwoLow_and_det_lt_of_mem_wall
