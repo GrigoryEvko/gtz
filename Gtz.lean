@@ -3637,6 +3637,9 @@ import Gtz.Quantitative.SignFreeResidualFieldFence
 -- The unit quadric at a stress-free design: the existence criterion and its converse, the uniqueness on the stress-free
 -- stratum, the positive semidefinite filter as a Prop that a search calls, and the rank ladder with its two low rungs.
 import Gtz.Wave.UnitQuadricRankLadder
+-- The master identity of the single-atom average curvature with no commutation, the weak commutation at the six atoms
+-- with its one-scalar trace form, the trace law of law nine under each, and the field-blind cut of the chart value.
+import Gtz.Wave.WeakCommutationTraceForm
 -- The frame multiplier of a tie or a crux in closed form: the level times the multiplier average of the tight kernel dyads,
 -- with its trace, its positive semidefiniteness, the energy law at every atom, and the identification with the summed conic.
 import Gtz.Wave.CruxMultiplierClosedForm

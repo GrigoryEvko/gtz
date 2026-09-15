@@ -811,6 +811,7 @@ import Gtz.Reduction.UniformTwoLowBricks
 import Gtz.Reduction.CandidateGridIdentities
 import Gtz.Quantitative.SignFreeResidualFieldFence
 import Gtz.Wave.UnitQuadricRankLadder
+import Gtz.Wave.WeakCommutationTraceForm
 import Gtz.Wave.CruxMultiplierClosedForm
 import Gtz.Wave.UnitQuadricCut
 import Gtz.Wave.KFourTotalLeafRefuters
@@ -49979,3 +49980,45 @@ and the primitive tie package. -/
 #print axioms Gtz.three_le_card_of_isTieMultiplierData_of_posDef_of_level
 #print axioms Gtz.stressFreeTie_rankOne_data
 #print axioms Gtz.stressFreeTie_unitQuadric_data
+-- WeakCommutationTraceForm: the master identity of the single-atom average curvature with no commutation, the weak commutation at the six atoms
+-- with its one-scalar trace form, the trace law of law nine under each, and the field-blind cut of the chart value
+#print axioms Gtz.trace_mul_eq_zero_of_symm_of_skew
+#print axioms Gtz.sq_transpose_of_skew
+#print axioms Gtz.atomDiagonal
+#print axioms Gtz.atomDiagonal_mul_self
+#print axioms Gtz.atomDiagonal_sandwich
+#print axioms Gtz.trace_atomDiagonal_mul
+#print axioms Gtz.chartCommutator
+#print axioms Gtz.chartCommutator_transpose
+#print axioms Gtz.diag_chartCommutator_eq_zero
+#print axioms Gtz.chart_mul_assembly_diag_eq_assembly_mul_chart
+#print axioms Gtz.chart_mul_chartCommutator_add_eq
+#print axioms Gtz.chart_mul_chartCommutator_mul_chart_eq_zero
+#print axioms Gtz.trace_sq_skew_mul_chartCommutator_eq_zero
+#print axioms Gtz.chartCommutatorBlock
+#print axioms Gtz.chartCommutatorBlock_apply
+#print axioms Gtz.trace_chartCommutatorBlock_eq_zero
+#print axioms Gtz.WeakChartCommutation
+#print axioms Gtz.weakChartCommutation_of_commute
+#print axioms Gtz.sum_diag_chartCommutatorBlock_eq_zero
+#print axioms Gtz.chart_mul_assembly_mul_chart_diag_eq_of_weak
+#print axioms Gtz.trace_mul_atomDiagonal_mul
+#print axioms Gtz.mul_atomDiagonal_mul_apply
+#print axioms Gtz.chartStraightCurvatureMatrix_single
+#print axioms Gtz.averageCurvature_single_master
+#print axioms Gtz.averageCurvature_single_eq_add_defect
+#print axioms Gtz.chartCommutatorTraceDefect
+#print axioms Gtz.chartCommutatorTraceDefect_eq_zero_of_weak
+#print axioms Gtz.sum_averageCurvature_single_eq_sub_defect
+#print axioms Gtz.sum_averageCurvature_single_eq_third_sub_of_traceDefect
+#print axioms Gtz.sum_averageCurvature_single_eq_third_sub_of_weak
+#print axioms Gtz.averageCurvature_single_eq_of_weak
+#print axioms Gtz.singleAtomTotal_eq_third_sub_sub_of_weak
+#print axioms Gtz.singleAtomTotal_eq_third_sub_sub_of_traceDefect
+#print axioms Gtz.singleAtomTotal_le_third_sub_of_weak
+#print axioms Gtz.sum_multiplier_mul_spill_sq_eq_of_weak
+#print axioms Gtz.offDiagonalHadamardMass
+#print axioms Gtz.offDiagonalHadamardMass_nonneg
+#print axioms Gtz.trace_mul_ge_of_diag_of_symm
+#print axioms Gtz.chartValue_ge_third_sub_hadamardMass
+#print axioms Gtz.chartValue_nonneg_of_hadamardMass_le
