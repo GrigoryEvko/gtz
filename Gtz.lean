@@ -3633,6 +3633,9 @@ import Gtz.Wave.UnitQuadricCut
 -- The three false total leaves of the K4 program, refuted at named rational chart points, with the uniqueness of the
 -- maximal trace boost label at the boost refuter point.
 import Gtz.Wave.KFourTotalLeafRefuters
+-- The one-parameter collinear family from tie C to the Mercedes line design, its twenty determinants rational in the
+-- parameter, the margin law of the second determinant with its equality case, and the second determinant above the floor.
+import Gtz.Reduction.CollinearTieFamily
 -- The exact PSD and PD criteria of the four K4 stars at every chart point, as a loaded triangle with three threshold defects and a Y-Delta rank-one form.
 -- One heavy edge with a nonnegative determinant still dominates, and the gauge wall is the locus of three vanishing defects.
 import Gtz.Wave.KFourStarThreshold

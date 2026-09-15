@@ -810,6 +810,7 @@ import Gtz.Wave.SignFreeTripleGate
 import Gtz.Wave.CruxMultiplierClosedForm
 import Gtz.Wave.UnitQuadricCut
 import Gtz.Wave.KFourTotalLeafRefuters
+import Gtz.Reduction.CollinearTieFamily
 import Gtz.Wave.KFourStarThreshold
 import Gtz.Ties.FiveThreeKernelLaw
 import Gtz.Reduction.K4SliceChartBridge
@@ -49802,3 +49803,76 @@ and the primitive tie package. -/
 #print axioms Gtz.chartDeflatedGapBound_uniform_ZeroOneFour2
 #print axioms Gtz.not_kFourDeflatedMassTreeSumTotal
 #print axioms Gtz.not_kFourRawSecondAndDetTotal
+-- CollinearTieFamily: the one-parameter collinear family from tie C to the Mercedes line design, its twenty determinants rational in the
+-- parameter, the margin law of the second determinant with its equality case, and the second determinant above the floor
+#print axioms Gtz.collinearHeight
+#print axioms Gtz.collinearDepth
+#print axioms Gtz.collinearHeight_sq
+#print axioms Gtz.collinearDepth_sq
+#print axioms Gtz.collinearHeight_nonneg
+#print axioms Gtz.collinearDepth_nonneg
+#print axioms Gtz.collinearAtom
+#print axioms Gtz.collinear_sqrt_three_sq
+#print axioms Gtz.collinear_isParseval
+#print axioms Gtz.collinearFamily
+#print axioms Gtz.collinearFamily_atom
+#print axioms Gtz.collinearFamily_weight
+#print axioms Gtz.collinearFamily_uniform
+#print axioms Gtz.collinearPairing
+#print axioms Gtz.collinearPairing_sq
+#print axioms Gtz.collinearGapMatrix
+#print axioms Gtz.collinear_uniformGap
+#print axioms Gtz.collinear_det_012
+#print axioms Gtz.collinear_det_013
+#print axioms Gtz.collinear_det_014
+#print axioms Gtz.collinear_det_015
+#print axioms Gtz.collinear_det_023
+#print axioms Gtz.collinear_det_024
+#print axioms Gtz.collinear_det_025
+#print axioms Gtz.collinear_det_034
+#print axioms Gtz.collinear_det_035
+#print axioms Gtz.collinear_det_045
+#print axioms Gtz.collinear_det_123
+#print axioms Gtz.collinear_det_124
+#print axioms Gtz.collinear_det_125
+#print axioms Gtz.collinear_det_134
+#print axioms Gtz.collinear_det_135
+#print axioms Gtz.collinear_det_145
+#print axioms Gtz.collinear_det_234
+#print axioms Gtz.collinear_det_235
+#print axioms Gtz.collinear_det_245
+#print axioms Gtz.collinear_det_345
+#print axioms Gtz.uniformTriples_eq_explicit
+#print axioms Gtz.collinear_tripleDet_values
+#print axioms Gtz.collinear_heavyBlock
+#print axioms Gtz.collinear_lightBlock
+#print axioms Gtz.collinear_candidateBlock
+#print axioms Gtz.collinear_light_eigenvector
+#print axioms Gtz.collinear_light_not_dominates
+#print axioms Gtz.collinear_heavy_dominates
+#print axioms Gtz.collinear_candidate_dominates
+#print axioms Gtz.collinear_heavy_not_dominates
+#print axioms Gtz.collinear_light_compl
+#print axioms Gtz.collinear_argmax
+#print axioms Gtz.collinear_tripleDet_values_ne_light
+#print axioms Gtz.collinear_five_sixths_exists_dominating
+#print axioms Gtz.collinear_five_sixths_no_posDef
+#print axioms Gtz.UniformSecondDeterminantMargin
+#print axioms Gtz.uniformSecondDeterminantPositive_of_margin
+#print axioms Gtz.collinear_margin_attained
+#print axioms Gtz.collinear_margin_is_max
+#print axioms Gtz.collinear_margin_not_improvable
+#print axioms Gtz.collinear_margin_holds
+#print axioms Gtz.mul_nonneg_of_nonpos_of_nonpos
+#print axioms Gtz.candidate_cubic_nonneg_of_eigenvalues
+#print axioms Gtz.candidate_cubic_pos_of_eigenvalues
+#print axioms Gtz.candidate_cubic_nonpos_at_boundary
+#print axioms Gtz.candidate_cubic_eq_zero_at_boundary
+#print axioms Gtz.cubicThreshold
+#print axioms Gtz.cubicThreshold_denom_pos
+#print axioms Gtz.candidate_cubic_nonneg_iff
+#print axioms Gtz.cubicThreshold_endpoints
+#print axioms Gtz.cubicThreshold_mem
+#print axioms Gtz.symmetric_of_three
+#print axioms Gtz.candidate_cubic_pos_of_spectrum
+#print axioms Gtz.uniformSecondDeterminant_of_large_eigenvalue
