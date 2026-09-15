@@ -808,6 +808,7 @@ import Gtz.Wave.SpikedPlaneCertificate
 import Gtz.Quantitative.SectorMagnitudes
 import Gtz.Wave.SignFreeTripleGate
 import Gtz.Reduction.UniformTwoLowBricks
+import Gtz.Reduction.CandidateGridIdentities
 import Gtz.Wave.CruxMultiplierClosedForm
 import Gtz.Wave.UnitQuadricCut
 import Gtz.Wave.KFourTotalLeafRefuters
@@ -49919,3 +49920,23 @@ and the primitive tie package. -/
 #print axioms Gtz.pair_gap_inequality_of_forall_twoLow
 #print axioms Gtz.isTwoLow_or_uniformTripleDet_nonpos_wall
 #print axioms Gtz.not_isTwoLow_and_det_lt_of_mem_wall
+-- CandidateGridIdentities: the three-by-three grid of the nine candidate triples at a top-one failure: the row identity in its co-trace quadratic
+-- form, the row ceiling, the row total against the landed cubic, and the argmax ceiling on a row
+#print axioms Gtz.det_gapBlock_swap_zero_one
+#print axioms Gtz.det_gapBlock_swap_one_two
+#print axioms Gtz.det_gapBlock_cycle
+#print axioms Gtz.det_gapBlock_repeat_zero_two
+#print axioms Gtz.det_gapBlock_repeat_one_two
+#print axioms Gtz.crossRow
+#print axioms Gtz.crossRowNormSq
+#print axioms Gtz.crossRowForm
+#print axioms Gtz.coTraceRowForm
+#print axioms Gtz.coTraceRowForm_eq_quadForm
+#print axioms Gtz.det_triple_sum_over_pairs
+#print axioms Gtz.row_le_of_coTrace_quadForm_nonneg
+#print axioms Gtz.sum_perm_six
+#print axioms Gtz.twoOneSum_eq_rowTotal
+#print axioms Gtz.rowTotal_eq_cubic
+#print axioms Gtz.exists_pos_candidate_of_row_pos
+#print axioms Gtz.row_bound_of_argmax
+#print axioms Gtz.exists_row_pos_of_total_pos

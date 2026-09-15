@@ -3628,6 +3628,9 @@ import Gtz.Wave.SignFreeTripleGate
 -- equality case at three mutually parallel atoms, the four-completion sum of a pair in linear form, the wall block form
 -- of a parallel pair, and the two disjoint triples that cannot both be two-low.
 import Gtz.Reduction.UniformTwoLowBricks
+-- The three-by-three grid of the nine candidate triples at a top-one failure: the row identity in its co-trace quadratic
+-- form, the row ceiling, the row total against the landed cubic, and the argmax ceiling on a row.
+import Gtz.Reduction.CandidateGridIdentities
 -- The frame multiplier of a tie or a crux in closed form: the level times the multiplier average of the tight kernel dyads,
 -- with its trace, its positive semidefiniteness, the energy law at every atom, and the identification with the summed conic.
 import Gtz.Wave.CruxMultiplierClosedForm
