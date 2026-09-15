@@ -809,6 +809,7 @@ import Gtz.Quantitative.SectorMagnitudes
 import Gtz.Wave.SignFreeTripleGate
 import Gtz.Wave.CruxMultiplierClosedForm
 import Gtz.Wave.UnitQuadricCut
+import Gtz.Wave.KFourTotalLeafRefuters
 import Gtz.Wave.KFourStarThreshold
 import Gtz.Ties.FiveThreeKernelLaw
 import Gtz.Reduction.K4SliceChartBridge
@@ -49778,3 +49779,26 @@ and the primitive tie package. -/
 #print axioms Gtz.sum_dyadCoeff_mem_of_crux
 #print axioms Gtz.isSummedConic_third_one_iff
 #print axioms Gtz.sum_dyadCoeff_eq_third_of_isotropic
+-- KFourTotalLeafRefuters: the three false total leaves of the K4 program, refuted at named rational chart points, with the uniqueness of the
+-- maximal trace boost label at the boost refuter point
+#print axioms Gtz.signedGapWeight_kFourUniformPoint
+#print axioms Gtz.kFourUniformPoint_massTreeSum_pathZeroOneFour
+#print axioms Gtz.kFourUniformPoint_massTreeSum_pathOneTwoThree
+#print axioms Gtz.kFourUniformPoint_massTreeSum_pathZeroTwoThree
+#print axioms Gtz.kFourUniformPoint_massTreeSum_pathZeroOneFive
+#print axioms Gtz.kFourUniformPoint_massTreeSum_pathOneFourFive
+#print axioms Gtz.kFourUniformPoint_massTreeSum_pathZeroFourFive
+#print axioms Gtz.kFourUniformPoint_massTreeSum_pathZeroThreeFive
+#print axioms Gtz.kFourUniformPoint_massTreeSum_pathZeroTwoFive
+#print axioms Gtz.not_posDef_directionChartGap_of_massTreeSum_neg
+#print axioms Gtz.kFourUniformPoint_weight_ne_zero
+#print axioms Gtz.not_kFourWedgeDropSignTotal
+#print axioms Gtz.chartDeflatedForm_kFourUniformPoint
+#print axioms Gtz.chartDeflatedGapBound_uniform_OneFourFive
+#print axioms Gtz.chartDeflatedGapBound_uniform_ZeroFourFive
+#print axioms Gtz.chartDeflatedGapBound_uniform_ZeroThreeFive
+#print axioms Gtz.chartDeflatedGapBound_uniform_ZeroTwoFive
+#print axioms Gtz.chartDeflatedGapBound_uniform_ZeroOneFive2
+#print axioms Gtz.chartDeflatedGapBound_uniform_ZeroOneFour2
+#print axioms Gtz.not_kFourDeflatedMassTreeSumTotal
+#print axioms Gtz.not_kFourRawSecondAndDetTotal

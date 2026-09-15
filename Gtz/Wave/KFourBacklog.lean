@@ -228,7 +228,11 @@ theorem kFourWedgeTreeSignTotal_closes_all (htotal : KFourWedgeTreeSignTotal) :
 /-- **THE DROP-LABEL RESIDUAL.**  At every chart point some label makes every
 tree that the wedge bridge can return from it carry a positive signed tree sum.
 The guard is the returned equivalence itself, so no block and no deflation bound
-occurs in the statement. -/
+occurs in the statement.
+
+**THIS PROPOSITION IS FALSE.**  `Gtz.not_kFourWedgeDropSignTotal` refutes it at
+`Gtz.kFourUniformPoint`, where every label is avoided by six paths of Kirchhoff
+determinant `-16`.  Do not reopen it. -/
 def KFourWedgeDropSignTotal : Prop :=
   ∀ point : DirectionChartPoint 6, ∃ dropLabel : Fin 6,
     ∀ tree ∈ kFourSpanningTreeList, dropLabel ∉ tree →

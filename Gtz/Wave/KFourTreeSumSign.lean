@@ -1262,7 +1262,11 @@ def KFourRawSecondAndDetTotal : Prop :=
 /-- **THE TRACE FLOOR PAYS THE FIRST SIGN.**  The residual of section 5 gives the
 raw residual, because the designated edge carries the first sign for free.  The
 implication runs one way only: the residual demands a tree through the
-designated edge and the raw residual accepts any listed tree. -/
+designated edge and the raw residual accepts any listed tree.
+
+The hypothesis of this bridge is FALSE: `Gtz.not_kFourRawSecondAndDetTotal`
+refutes `Gtz.KFourRawSecondAndDetTotal` at `Gtz.kFourBoostRefuterPoint`.  The
+bridge stands as an implication from a refuted proposition. -/
 theorem kFourRawTripleTotal_of_rawSecondAndDetTotal
     (htotal : KFourRawSecondAndDetTotal) : KFourRawTripleTotal := by
   intro point

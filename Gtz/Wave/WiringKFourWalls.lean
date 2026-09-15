@@ -547,7 +547,12 @@ theorem kFourUniversalStrictTree_iff_adjugateAndDetTotal :
 
 /-- **THE ONE-SCALAR TOTAL.**  At every chart point some label makes every tree
 that the deflation can produce from it carry a positive signed tree sum.  This
-is the whole `K4` chart demand as ONE polynomial sign for each point. -/
+is the whole `K4` chart demand as ONE polynomial sign for each point.
+
+**THIS PROPOSITION IS FALSE.**  `Gtz.not_kFourDeflatedMassTreeSumTotal` refutes it
+at `Gtz.kFourUniformPoint`, where every label is avoided by a path whose deflated
+form is positive semidefinite and whose Kirchhoff determinant is `-16`.  Do not
+reopen it. -/
 def KFourDeflatedMassTreeSumTotal : Prop :=
   ∀ point : DirectionChartPoint 6, ∃ dropLabel : Fin 6,
     ∀ tree ∈ kFourSpanningTreeList, dropLabel ∉ tree →
