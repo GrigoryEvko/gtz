@@ -810,6 +810,7 @@ import Gtz.Wave.SignFreeTripleGate
 import Gtz.Reduction.UniformTwoLowBricks
 import Gtz.Reduction.CandidateGridIdentities
 import Gtz.Quantitative.SignFreeResidualFieldFence
+import Gtz.Wave.UnitQuadricRankLadder
 import Gtz.Wave.CruxMultiplierClosedForm
 import Gtz.Wave.UnitQuadricCut
 import Gtz.Wave.KFourTotalLeafRefuters
@@ -49954,3 +49955,27 @@ and the primitive tie package. -/
 #print axioms Gtz.fieldFenceWeight_sigma_le_one
 #print axioms Gtz.SignFreeResidualFieldBlindSixThree
 #print axioms Gtz.not_signFreeResidualFieldBlindSixThree
+-- UnitQuadricRankLadder: the unit quadric at a stress-free design: the existence criterion and its converse, the uniqueness on the stress-free
+-- stratum, the positive semidefinite filter as a Prop that a search calls, and the rank ladder with its two low rungs
+#print axioms Gtz.sum_eq_zero_of_stress_of_isSummedConic
+#print axioms Gtz.summedConic_unique_of_stressFree
+#print axioms Gtz.HasPosSemidefUnitQuadric
+#print axioms Gtz.hasPosSemidefUnitQuadric_of_stressFree_of_isTie
+#print axioms Gtz.not_isTie_of_not_hasPosSemidefUnitQuadric
+#print axioms Gtz.hasPosSemidefUnitQuadric_iff_of_stressFree
+#print axioms Gtz.kernelAverage_mulVec_eq_zero_of_forall_dotProduct_eq_zero
+#print axioms Gtz.span_kernel_eq_top_of_posDef_kernelAverage
+#print axioms Gtz.card_le_card_of_posDef_kernelAverage
+#print axioms Gtz.dotProbe
+#print axioms Gtz.posDef_kernelAverage_of_span_of_pos
+#print axioms Gtz.sum_activeWeight_sq_dotProduct_eq_one_of_isSummedConic
+#print axioms Gtz.sq_dotProduct_eq_one_of_isSummedConic_atomMatrix
+#print axioms Gtz.dotProduct_eq_one_or_eq_neg_one_of_isSummedConic_atomMatrix
+#print axioms Gtz.dotProduct_self_eq_one_of_isSummedConic_atomMatrix
+#print axioms Gtz.sum_weight_smul_atom_eq_of_isSummedConic_atomMatrix
+#print axioms Gtz.sq_combination_eq_one_of_isSummedConic_two
+#print axioms Gtz.combination_trace_eq_one_of_isSummedConic_two
+#print axioms Gtz.three_le_card_of_isTieMultiplierData_of_posDef
+#print axioms Gtz.three_le_card_of_isTieMultiplierData_of_posDef_of_level
+#print axioms Gtz.stressFreeTie_rankOne_data
+#print axioms Gtz.stressFreeTie_unitQuadric_data
