@@ -809,6 +809,7 @@ import Gtz.Quantitative.SectorMagnitudes
 import Gtz.Wave.SignFreeTripleGate
 import Gtz.Reduction.UniformTwoLowBricks
 import Gtz.Reduction.CandidateGridIdentities
+import Gtz.Quantitative.SignFreeResidualFieldFence
 import Gtz.Wave.CruxMultiplierClosedForm
 import Gtz.Wave.UnitQuadricCut
 import Gtz.Wave.KFourTotalLeafRefuters
@@ -49940,3 +49941,16 @@ and the primitive tie package. -/
 #print axioms Gtz.exists_pos_candidate_of_row_pos
 #print axioms Gtz.row_bound_of_argmax
 #print axioms Gtz.exists_row_pos_of_total_pos
+-- SignFreeResidualFieldFence: the field-blind half of the sign-free residual at equal shares: the cap on the triple sigma, the edge polygon that
+-- idempotence forces at every pair, and the kernel refutation of the field-blind weakening of the four-ninths criterion
+#print axioms Gtz.directionTripleSigma_le_one_six
+#print axioms Gtz.abs_le_sum_abs_of_add_add_add_eq_zero
+#print axioms Gtz.directionGram_edgePolygon_six
+#print axioms Gtz.fieldFenceWeight
+#print axioms Gtz.fieldFenceWeight_comm
+#print axioms Gtz.fieldFenceWeight_nonneg
+#print axioms Gtz.fieldFenceWeight_vertexSum
+#print axioms Gtz.fieldFenceWeight_four_ninths_lt_residual
+#print axioms Gtz.fieldFenceWeight_sigma_le_one
+#print axioms Gtz.SignFreeResidualFieldBlindSixThree
+#print axioms Gtz.not_signFreeResidualFieldBlindSixThree
