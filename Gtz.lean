@@ -8640,3 +8640,6 @@ import Gtz.Reduction.PinnedAvoidingDuality
 -- The rank-three tower: a tie with a parallel pair is never pinned at every size, and the absence
 -- of primitive pinned (6,3) ties gives every size of rank three and the 1997 statement.
 import Gtz.Reduction.RankThreeTower
+-- At every size and rank the cell is the absence of pinned ties, given the cell one rank down,
+-- with the (7,3) forms through the landed dual equivalence.
+import Gtz.Reduction.PinnedCellEquivalence

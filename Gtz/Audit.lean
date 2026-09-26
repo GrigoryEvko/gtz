@@ -2090,6 +2090,7 @@ import Gtz.Reduction.CanonicalStress
 import Gtz.Reduction.UniformShareOneCross
 import Gtz.Reduction.PinnedAvoidingDuality
 import Gtz.Reduction.RankThreeTower
+import Gtz.Reduction.PinnedCellEquivalence
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -51053,3 +51054,12 @@ and the primitive tie package. -/
 #print axioms Gtz.PrimitiveTieNormalFormAt
 #print axioms Gtz.primitiveTieNormalFormAt_six_three_iff
 #print axioms Gtz.gtzWeighted_succ_iff_primitiveTieNormalFormAt
+-- Gtz/Reduction/PinnedCellEquivalence.lean
+#print axioms Gtz.noPinnedTieAt_of_gtzWeighted
+#print axioms Gtz.gtzWeighted_iff_noPinnedTieAt
+#print axioms Gtz.gtzWeighted_iff_noAvoidingTieAt_dual
+#print axioms Gtz.gtzWeighted_three_iff_noPinnedTieAt
+#print axioms Gtz.gtzWeighted_seven_three_iff_noPinnedTieAt
+#print axioms Gtz.gtzWeighted_seven_three_iff_noAvoidingTieAt_seven_four
+#print axioms Gtz.gtzWeighted_succ_iff_noPrimitivePinnedTieAt
+#print axioms Gtz.gtzWeighted_succ_iff_primitiveTieNormalFormAt_of_smaller
