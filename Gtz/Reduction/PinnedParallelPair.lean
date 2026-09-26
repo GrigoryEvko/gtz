@@ -6,9 +6,11 @@ A tie is PINNED at an atom `x` when every dominating `k`-subset contains `x`, an
 
 ## The pinned first hit
 
-`Gtz.exists_isTie_dominatorsPinnedAt_of_not_hasDominatingSubset`: at rank `k ≥ 2`, with the
+`Gtz.exists_reweight_isTie_isPinnedAt_of_not_hasDominatingSubset`: at rank `k ≥ 2`, with the
 conjecture one rank down, a design with no dominating `k`-subset has a reweighting at the same
-chart that is a tie pinned at a long atom. The weight of the long atom moves onto one other
+chart that is a tie pinned at a long atom. The theorem names the new weights, and
+`Gtz.exists_isTie_dominatorsPinnedAt_of_not_hasDominatingSubset` is its short form. The weight of
+the long atom moves onto one other
 atom. A subset that misses the long atom only loses reading along this move. The polar cover of
 the long atom (`Gtz.exists_polarCover_margin`) and the polar Schur producer
 (`Gtz.posDef_insert_of_polarCover`) give a strict dominator near the end of the move. The first
@@ -471,13 +473,16 @@ theorem sum_poleDrainDirection (D : WeightedDesign m k) (pole sink : Fin m) :
   classical
   simp [poleDrainDirection, Finset.sum_sub_distrib]
 
-/-- **A FAILURE GIVES A PINNED TIE.** If a design of rank `k ≥ 2` has no dominating `k`-subset
-and the conjecture holds one rank down, then a reweighting of it at the same chart is a tie
-whose dominating `k`-subsets all contain one long atom. -/
-theorem exists_isTie_dominatorsPinnedAt_of_not_hasDominatingSubset (hk : 2 ≤ k)
+/-- **A FAILURE GIVES A PINNED TIE, AS A REWEIGHTING.** If a design of rank `k ≥ 2` has no
+dominating `k`-subset and the conjecture holds one rank down, then a reweighting of it at the same
+chart is a tie whose dominating `k`-subsets all contain one long atom. The conclusion names the
+new weights, so every property of the chart passes from the failure to the tie. -/
+theorem exists_reweight_isTie_isPinnedAt_of_not_hasDominatingSubset (hk : 2 ≤ k)
     (hlower : GtzWeightedAll (k - 1)) (E : WeightedDesign m k)
     (hno : ¬ HasDominatingSubset E) :
-    ∃ D : WeightedDesign m k, IsTie D ∧ ∃ x : Fin m, IsPinnedAt D x := by
+    ∃ (newWeight : Fin m → ℝ) (hpos : ∀ c, 0 < newWeight c) (hsum : ∑ c, newWeight c = 1),
+      IsTie (reweight E newWeight hpos hsum)
+        ∧ ∃ x : Fin m, IsPinnedAt (reweight E newWeight hpos hsum) x := by
   classical
   obtain ⟨pole, hlong⟩ := exists_overshooting_atom E hk
   obtain ⟨covering, margin, hmargin, hcard, hpoleNot, hcover⟩ :=
@@ -644,7 +649,8 @@ theorem exists_isTie_dominatorsPinnedAt_of_not_hasDominatingSubset (hk : 2 ≤ k
     · exact absurd (heq ▸ hstopMem) hzeroNot
   set Dstar := reweight E (path stopTime) (hpathPos stopTime hstop0 hstop1) (hpathSum stopTime)
     with hDstar
-  refine ⟨Dstar, ?_, pole, fun C hCcard hdom => ?_⟩
+  refine ⟨path stopTime, hpathPos stopTime hstop0 hstop1, hpathSum stopTime, ?_, pole,
+    fun C hCcard hdom => ?_⟩
   · rw [isTie_iff_dominating_and_not_strict]
     refine ⟨hstopMem.2, fun hstrict => ?_⟩
     have hstrictAtoms : AtomsStrict k (reweightAtoms E (path stopTime)) := hstrict
@@ -668,6 +674,17 @@ theorem exists_isTie_dominatorsPinnedAt_of_not_hasDominatingSubset (hk : 2 ≤ k
     linarith
   · by_contra hpoleC
     exact hmiss stopTime hstop0 hstop1 C hCcard hpoleC hdom
+
+/-- **A FAILURE GIVES A PINNED TIE.** If a design of rank `k ≥ 2` has no dominating `k`-subset
+and the conjecture holds one rank down, then a reweighting of it at the same chart is a tie
+whose dominating `k`-subsets all contain one long atom. -/
+theorem exists_isTie_dominatorsPinnedAt_of_not_hasDominatingSubset (hk : 2 ≤ k)
+    (hlower : GtzWeightedAll (k - 1)) (E : WeightedDesign m k)
+    (hno : ¬ HasDominatingSubset E) :
+    ∃ D : WeightedDesign m k, IsTie D ∧ ∃ x : Fin m, IsPinnedAt D x := by
+  obtain ⟨_, _, _, htie, x, hpin⟩ :=
+    exists_reweight_isTie_isPinnedAt_of_not_hasDominatingSubset hk hlower E hno
+  exact ⟨_, htie, x, hpin⟩
 
 /-- **THE CONJECTURE FROM THE ABSENCE OF PINNED TIES.** At rank `k ≥ 2`, with the conjecture
 one rank down, the weighted conjecture at size `m` holds when no tie of size `m` is pinned. The

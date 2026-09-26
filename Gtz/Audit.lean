@@ -51090,3 +51090,5 @@ and the primitive tie package. -/
 #print axioms Gtz.det_diag_sub_two_rankOne
 #print axioms Gtz.crossSq_ge_of_det_eq_zero
 #print axioms Gtz.det_mul_det_diag_sub_two_rankOne
+-- Gtz/Reduction/PinnedParallelPair.lean (the drain names its reweighting)
+#print axioms Gtz.exists_reweight_isTie_isPinnedAt_of_not_hasDominatingSubset
