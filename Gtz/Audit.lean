@@ -2076,6 +2076,7 @@ import Gtz.Reduction.DoublePlaneFamily
 import Gtz.Reduction.UniformEvenFloor
 import Gtz.Reduction.CandidateColumnIdentities
 import Gtz.Reduction.UniformWallSigns
+import Gtz.Wave.WeakFlatPairExistence
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -50350,3 +50351,40 @@ and the primitive tie package. -/
 #print axioms Gtz.dominates_argmax_of_collinearCorner
 #print axioms Gtz.uniformTripleDet_add_compl_entries
 #print axioms Gtz.uniformTripleDet_compl_sub_wall
+#print axioms Gtz.transpose_chartMultiplierAssembly_self
+#print axioms Gtz.cruxOffBlock
+#print axioms Gtz.trace_cruxOffBlock_eq_zero
+#print axioms Gtz.weakChartCommutation_iff_cruxOffBlock_diag_eq_zero
+#print axioms Gtz.cruxOffBlock_diag_eq_zero_of_weak
+#print axioms Gtz.levelGap_mul_assembly_mul_levelGap_apply_sub_defect
+#print axioms Gtz.levelGap_mul_assembly_mul_levelGap_apply_of_weak
+#print axioms Gtz.sum_multiplier_spillSquare_eq_sub_defect
+#print axioms Gtz.sum_multiplier_spillSquare_eq_of_weak
+#print axioms Gtz.sum_multiplier_leakEntry_eq_defect
+#print axioms Gtz.sum_multiplier_mul_leakRow_eq_defect
+#print axioms Gtz.sum_multiplier_mul_leakRow_eq_zero_of_weak
+#print axioms Gtz.sum_of_tightRow_eq_of_leakRow
+#print axioms Gtz.exists_chartFlatPair_of_card_eq_six_of_pairing_eq_zero
+#print axioms Gtz.pairing_eq_zero_of_exists_chartFlatPair
+#print axioms Gtz.exists_chartFlatPair_iff_of_card_eq_six
+#print axioms Gtz.pairing_single_eq_diag
+#print axioms Gtz.exists_chartFlatPair_of_card_eq_six_of_weak
+#print axioms Gtz.SixThreeCrux.spillCombo_lt_tightCombo_of_card_eq_six_of_weak
+#print axioms Gtz.exists_chartFlatPair_of_card_eq_six_of_commute
+#print axioms Gtz.weakChartCommutation_of_forall_exists_chartFlatPair_single
+#print axioms Gtz.flipAssembly_diagonal_sub_defect
+#print axioms Gtz.flipAssembly_diagonal_of_weak
+#print axioms Gtz.sum_flipMultiplier_eq_sub_defect
+#print axioms Gtz.sum_flipMultiplier_of_weak
+#print axioms Gtz.chartAssemblyMatrix_eq_chartMultiplierAssembly_self
+#print axioms Gtz.SingleAtomTraceLawSixThreeWeak
+#print axioms Gtz.singleAtomTraceLawSixThree_of_weak
+#print axioms Gtz.isSixThreeActiveCountExcluded_six_of_singleAtomTrace_weak
+#print axioms Gtz.singleAtomTotal_neg_iff_of_weak
+#print axioms Gtz.singleAtomTotal_neg_iff_of_traceDefect
+#print axioms Gtz.cruxPairing_add
+#print axioms Gtz.cruxPairing_smul
+#print axioms Gtz.cruxPairing_const_eq_zero
+#print axioms Gtz.exists_chartFlatPair_const_of_card_eq_six
+#print axioms Gtz.pairing_sub_single_eq_sub
+#print axioms Gtz.exists_chartFlatPair_sub_single_iff_of_card_eq_six

@@ -8594,3 +8594,6 @@ import Gtz.Reduction.CandidateColumnIdentities
 -- split identity of the twelve mixed triples, the mirror of a wall completion with its sharp
 -- beating criterion, a proved case of U on the wall, and the collinear corner.
 import Gtz.Reduction.UniformWallSigns
+-- The chart flat pair exists in a direction if and only if one scalar vanishes, so the weak
+-- commutation is necessary and sufficient for the trace form of law nine at count six.
+import Gtz.Wave.WeakFlatPairExistence
