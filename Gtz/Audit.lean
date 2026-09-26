@@ -2098,6 +2098,7 @@ import Gtz.ClassLayer.ClassNineteen
 import Gtz.ClassLayer.ClassTwenty
 import Gtz.ClassLayer.ClassTwentyOne
 import Gtz.ClassLayer.ClassTwentyThree
+import Gtz.ClassLayer.ClassTwentyThreeRefuters
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -51312,3 +51313,65 @@ and the primitive tie package. -/
 #print axioms Gtz.tieA_uniform_local_domination_tight
 #print axioms Gtz.tieATight_not_mem_coherentEdge
 #print axioms Gtz.tieA_uniform_local_familyRule
+-- Gtz/ClassLayer/ClassTwentyThreeRefuters.lean
+#print axioms Gtz.class23PairMinorRay
+#print axioms Gtz.class23PairMinorWeight
+#print axioms Gtz.class23PairMinorScale
+#print axioms Gtz.class23PairMinorRho
+#print axioms Gtz.class23PairMinorNeg
+#print axioms Gtz.class23PairMinorRelabel
+#print axioms Gtz.class23PairMinorWeight_pos
+#print axioms Gtz.class23PairMinorScale_pos
+#print axioms Gtz.class23PairMinorScale_sum
+#print axioms Gtz.class23PairMinorRho_pos
+#print axioms Gtz.class23PairMinorRho_nonneg
+#print axioms Gtz.class23PairMinor_parseval
+#print axioms Gtz.class23PairMinorDesign
+#print axioms Gtz.class23PairMinorDesign_weight
+#print axioms Gtz.class23PairMinorDesign_leverage
+#print axioms Gtz.class23PairMinorDesign_dot
+#print axioms Gtz.class23PairMinorDesign_atomShare
+#print axioms Gtz.class23PairMinorDesign_pairGapMinor
+#print axioms Gtz.class23PairMinorDesign_tripleGapDet
+#print axioms Gtz.class23PairMinorDesign_blocked
+#print axioms Gtz.class23PairMinorDesign_edgeSign_eq
+#print axioms Gtz.class23PairMinorDesign_edgeSign
+#print axioms Gtz.class23PairMinorDesign_linkWordOf
+#print axioms Gtz.class23PairMinorRelabel_linkWord
+#print axioms Gtz.class23PairMinorDesign_relabel_linkWordOf
+#print axioms Gtz.class23PairMinorDesign_atomPairing_ne_zero
+#print axioms Gtz.class23PairMinorDesign_edge_coherent
+#print axioms Gtz.class23PairMinorDesign_pairGapMinor_pos
+#print axioms Gtz.class23PairMinorDesign_not_dominates_edge
+#print axioms Gtz.CoherentEdgePositiveMinorStarRuleOnClass
+#print axioms Gtz.not_coherentEdgePositiveMinorStarRuleOnClass_23
+#print axioms Gtz.class23FamilyFourteenRay
+#print axioms Gtz.class23FamilyFourteenWeight
+#print axioms Gtz.class23FamilyFourteenScale
+#print axioms Gtz.class23FamilyFourteenRho
+#print axioms Gtz.class23FamilyFourteenNeg
+#print axioms Gtz.class23FamilyFourteenRelabel
+#print axioms Gtz.class23FamilyFourteenWeight_pos
+#print axioms Gtz.class23FamilyFourteenScale_pos
+#print axioms Gtz.class23FamilyFourteenScale_sum
+#print axioms Gtz.class23FamilyFourteenRho_pos
+#print axioms Gtz.class23FamilyFourteenRho_nonneg
+#print axioms Gtz.class23FamilyFourteen_parseval
+#print axioms Gtz.class23FamilyFourteenDesign
+#print axioms Gtz.class23FamilyFourteenDesign_weight
+#print axioms Gtz.class23FamilyFourteenDesign_leverage
+#print axioms Gtz.class23FamilyFourteenDesign_dot
+#print axioms Gtz.class23FamilyFourteenDesign_atomShare
+#print axioms Gtz.class23FamilyFourteenDesign_tripleGapDet
+#print axioms Gtz.class23FamilyFourteenDesign_blocked
+#print axioms Gtz.class23FamilyFourteenDesign_edgeSign_eq
+#print axioms Gtz.class23FamilyFourteenDesign_edgeSign
+#print axioms Gtz.class23FamilyFourteenDesign_linkWordOf
+#print axioms Gtz.class23FamilyFourteenRelabel_linkWord
+#print axioms Gtz.class23FamilyFourteenDesign_relabel_linkWordOf
+#print axioms Gtz.class23FamilyFourteenDesign_atomPairing_ne_zero
+#print axioms Gtz.class23FamilyFourteenDesign_edge_coherent
+#print axioms Gtz.class23FamilyFourteenDesign_edge_incoherent
+#print axioms Gtz.class23FamilyFourteenDesign_not_dominates_refined
+#print axioms Gtz.IncoherentEdgeMeetingFamilyRuleOnClass
+#print axioms Gtz.not_incoherentEdgeMeetingFamilyRuleOnClass_23

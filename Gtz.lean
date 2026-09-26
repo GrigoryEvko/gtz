@@ -8662,3 +8662,5 @@ import Gtz.ClassLayer.ClassTwenty
 import Gtz.ClassLayer.ClassTwentyOne
 -- Class 23: the family rule on the parallel wall, and tie A at every split of its pair weight.
 import Gtz.ClassLayer.ClassTwentyThree
+-- Class 23: exact refuters of the pair-minor rule and of the fourteen-triple family.
+import Gtz.ClassLayer.ClassTwentyThreeRefuters
