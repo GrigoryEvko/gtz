@@ -8603,3 +8603,6 @@ import Gtz.Quantitative.EqualSharePolygonRelaxation
 -- The four by four determinant expansion that Mathlib lacks, and the four-set reading of the
 -- oriented triangle products at equal shares.
 import Gtz.Quantitative.FourSetTripleProducts
+-- The rank-one rung of the unit quadric in closed form: the six atoms on one affine plane, the
+-- weighted centroid as the normal, and domination as a two by two Schur criterion.
+import Gtz.Wave.PlanarRungOne

@@ -2079,6 +2079,7 @@ import Gtz.Reduction.UniformWallSigns
 import Gtz.Wave.WeakFlatPairExistence
 import Gtz.Quantitative.EqualSharePolygonRelaxation
 import Gtz.Quantitative.FourSetTripleProducts
+import Gtz.Wave.PlanarRungOne
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -50408,3 +50409,10 @@ and the primitive tie package. -/
 #print axioms Gtz.det_gramFour_eq_zero
 #print axioms Gtz.FourSetChartSupply
 #print axioms Gtz.fourSetMinorTwo_sub_fourSetMinorThree_of_supply
+#print axioms Gtz.schurScalar_nonneg_iff
+#print axioms Gtz.planarSchurForm
+#print axioms Gtz.planarTripleAverage
+#print axioms Gtz.exists_planarTriple_ge_of_uniform
+#print axioms Gtz.PlanarZeroCentroidTarget
+#print axioms Gtz.PlanarZeroCentroidSwapped
+#print axioms Gtz.planarZeroCentroidSwapped_of_target
