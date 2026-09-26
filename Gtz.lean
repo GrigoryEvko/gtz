@@ -8600,3 +8600,6 @@ import Gtz.Wave.WeakFlatPairExistence
 -- The field-blind relaxation of the equal-share sign law, with the edge polygon as an explicit
 -- hypothesis, as the named target of a later certificate.
 import Gtz.Quantitative.EqualSharePolygonRelaxation
+-- The four by four determinant expansion that Mathlib lacks, and the four-set reading of the
+-- oriented triangle products at equal shares.
+import Gtz.Quantitative.FourSetTripleProducts
