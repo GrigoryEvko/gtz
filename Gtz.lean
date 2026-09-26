@@ -8575,3 +8575,7 @@ import Gtz.Wave.ChartPairMinorFieldFence
 -- The on-block and off-block halves of the pseudo-inverse mass, the moment rule of the chart
 -- image, and the measured off-block half of the count-six rung.
 import Gtz.Wave.OffBlockSpillMass
+-- The three inclusion marginals of the determinantal process of a rank-three projector, the
+-- Johnson expansion of the twenty uniform gap determinants in the squared Pluecker coordinates,
+-- the row total, the mean bound, and the integral chart with its sign law.
+import Gtz.Quantitative.JohnsonMinorForm

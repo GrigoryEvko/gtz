@@ -2071,6 +2071,7 @@ import Gtz.Wave.ContractedRowFlip
 import Gtz.Wave.OffBlockGapGram
 import Gtz.Wave.ContractedRowEquality
 import Gtz.Wave.TrueSecondCoefficient
+import Gtz.Quantitative.JohnsonMinorForm
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -50022,3 +50023,58 @@ and the primitive tie package. -/
 #print axioms Gtz.trace_mul_ge_of_diag_of_symm
 #print axioms Gtz.chartValue_ge_third_sub_hadamardMass
 #print axioms Gtz.chartValue_nonneg_of_hadamardMass_le
+#print axioms Gtz.shadowDeterminant_triple_eq_det_tripleBlock
+#print axioms Gtz.sum_shadowDeterminant_pair_mem_eq_pairMinorAt
+#print axioms Gtz.johnsonCoeff
+#print axioms Gtz.johnsonCoeff_zero
+#print axioms Gtz.johnsonCoeff_one
+#print axioms Gtz.johnsonCoeff_two
+#print axioms Gtz.johnsonCoeff_three
+#print axioms Gtz.triple_mem_uniformTriples
+#print axioms Gtz.inter_card_eq_indicator_sum
+#print axioms Gtz.eq_iff_inter_card_eq_three
+#print axioms Gtz.johnsonCoeff_inter_bracket
+#print axioms Gtz.det_gapBlock_expand
+#print axioms Gtz.uniformTriples_eq_powersetCard
+#print axioms Gtz.uniformTripleDet_eq_sum_johnsonCoeff
+#print axioms Gtz.uniformTripleDet_johnson_split
+#print axioms Gtz.shadowDeterminant_eq_det_submatrix_of_level
+#print axioms Gtz.shadowDeterminant_pair
+#print axioms Gtz.sum_shadowDeterminant_superset_eq
+#print axioms Gtz.johnsonCoeffInt
+#print axioms Gtz.johnsonCoeff_eq_cast
+#print axioms Gtz.card_uniformTriples
+#print axioms Gtz.sum_johnsonCoeffInt_inter_eq
+#print axioms Gtz.sum_johnsonCoeff_inter_eq
+#print axioms Gtz.exists_uniformTripleDet_mean_bound
+#print axioms Gtz.mean_bound_le_sup'_uniformTripleDet
+#print axioms Gtz.integralChart
+#print axioms Gtz.integralChart_eq_smul_sub_one
+#print axioms Gtz.integralChart_transpose
+#print axioms Gtz.integralChart_mul_self
+#print axioms Gtz.trace_integralChart
+#print axioms Gtz.det_submatrix_integralChart
+#print axioms Gtz.det_submatrix_integralChart_triple
+#print axioms Gtz.sum_johnsonCoeffInt_inter_mem_eq
+#print axioms Gtz.sum_johnsonCoeffInt_inter_pair_mem_eq
+#print axioms Gtz.trace_johnsonCoeffInt
+#print axioms Gtz.uniformTripleDet_eq_sum_johnsonCoeff_of_card
+#print axioms Gtz.card_inter_compl_compl
+#print axioms Gtz.image_compl_uniformTriples
+#print axioms Gtz.sum_uniformTriples_compl
+#print axioms Gtz.uniformTripleDet_compl_eq_sum_johnsonCoeff
+#print axioms Gtz.uniformTripleDet_add_compl_eq_sum_johnsonCoeff
+#print axioms Gtz.uniformTripleDet_sub_compl_eq_sum_johnsonCoeff
+#print axioms Gtz.sum_uniformTripleDet_of_johnson
+#print axioms Gtz.IntegralSignLawSixThree
+#print axioms Gtz.image_mem_uniformTriples
+#print axioms Gtz.exists_nonneg_uniformTripleDet_of_integralSignLaw
+#print axioms Gtz.exists_nonneg_of_integralSignLaw_of_forall_nonpos
+#print axioms Gtz.matchingSign
+#print axioms Gtz.sum_johnsonCoeffInt_matchingSign
+#print axioms Gtz.sum_johnsonCoeffInt_matchingSign_zeroOne
+#print axioms Gtz.sum_johnsonCoeffInt_matchingSign_zeroOneTwoFour
+#print axioms Gtz.sum_johnsonCoeffInt_matchingSign_zeroTwo
+#print axioms Gtz.sum_johnsonCoeffInt_matchingSign_zeroTwoOneFour
+#print axioms Gtz.sum_johnsonCoeffInt_matchingSign_zeroThree
+#print axioms Gtz.matchingSign_compl
