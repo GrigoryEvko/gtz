@@ -8674,3 +8674,6 @@ import Gtz.ClassLayer.ClassFiftyEight
 import Gtz.ClassLayer.ClassOneEightyFive
 -- Class 185: the kernel refuter of the incoherent rule.
 import Gtz.ClassLayer.ClassOneEightyFiveIncoherentRefuter
+-- Class 220: every equal-share design with nonzero pairings is in the class, and the class is
+-- the two-graph with no monochromatic four-set.
+import Gtz.ClassLayer.ClassTwoTwenty

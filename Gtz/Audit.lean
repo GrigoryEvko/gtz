@@ -2104,6 +2104,7 @@ import Gtz.ClassLayer.TypeDTieLocalTheorem
 import Gtz.ClassLayer.ClassFiftyEight
 import Gtz.ClassLayer.ClassOneEightyFive
 import Gtz.ClassLayer.ClassOneEightyFiveIncoherentRefuter
+import Gtz.ClassLayer.ClassTwoTwenty
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -51519,3 +51520,20 @@ and the primitive tie package. -/
 #print axioms Gtz.incoherentRefuter185Design_posDef_013
 #print axioms Gtz.incoherentRefuter185Design_not_dominates_of_incoherent
 #print axioms Gtz.not_sectorIncoherentDominatorOnClass_oneEightyFive
+-- Gtz/ClassLayer/ClassTwoTwenty.lean
+#print axioms Gtz.classTwoTwentyWords
+#print axioms Gtz.exists_relabel_eq_220_of_mem_classTwoTwentyWords
+#print axioms Gtz.classTwoTwenty_of_linkWordOf_mem
+#print axioms Gtz.exists_incoherent_completion_220
+#print axioms Gtz.exists_incoherent_completion_of_classTwoTwenty
+#print axioms Gtz.fourSetMixed
+#print axioms Gtz.fourSetsMixed
+#print axioms Gtz.mem_classTwoTwentyWords_of_fourSetsMixed
+#print axioms Gtz.fourSetsMixed_of_mem_classTwoTwentyWords
+#print axioms Gtz.sum_pairingProduct_fourSet_eq_zero_of_isEqualShare
+#print axioms Gtz.linkWordOf_mem_classTwoTwentyWords_of_isEqualShare
+#print axioms Gtz.classTwoTwenty_of_isEqualShare
+#print axioms Gtz.edgeTetraDesign_isEqualShare_and_linkWordOf_not_mem_classTwoTwentyWords
+#print axioms Gtz.classTwoTwenty_of_atomShare_eq_half
+#print axioms Gtz.blockedClassDominatorStatement_220_of_noPrimitivePinnedTieOnClass
+#print axioms Gtz.not_isTie_classTwoTwenty_of_hinge
