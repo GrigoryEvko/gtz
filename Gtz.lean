@@ -8616,3 +8616,6 @@ import Gtz.Reduction.TieLocalTheorem
 -- The block laws of a rank-three projector, the heavy pairs of a two-low triple, and U as a
 -- consequence of two measured family laws.
 import Gtz.Reduction.UniformShareTwo
+-- V on the rank-one envelope, the real-only first-order rise, the rotation rate of a weak
+-- dominator, and the exact twisted collinear family with a complex refuter of V.
+import Gtz.Reduction.UniformVEnvelope
