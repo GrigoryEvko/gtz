@@ -8650,3 +8650,7 @@ import Gtz.Reduction.PoleDrain
 -- The share-two pair law of U on its extremal stratum (a share-zero atom and a unit atom),
 -- with the margin 1/2160, and the rank-two identities of the normal frame.
 import Gtz.Reduction.UniformShareTwoStratum
+-- The class layer: a reweighting keeps the link word and the class, each class statement
+-- follows from the absence of primitive pinned ties in the class, and the weighted conjecture
+-- at (6,3) is the eight class statements.
+import Gtz.ClassLayer.LinkClassReduction

@@ -2093,6 +2093,7 @@ import Gtz.Reduction.RankThreeTower
 import Gtz.Reduction.PinnedCellEquivalence
 import Gtz.Reduction.PoleDrain
 import Gtz.Reduction.UniformShareTwoStratum
+import Gtz.ClassLayer.LinkClassReduction
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -51092,3 +51093,49 @@ and the primitive tie package. -/
 #print axioms Gtz.det_mul_det_diag_sub_two_rankOne
 -- Gtz/Reduction/PinnedParallelPair.lean (the drain names its reweighting)
 #print axioms Gtz.exists_reweight_isTie_isPinnedAt_of_not_hasDominatingSubset
+-- Gtz/ClassLayer/LinkClassReduction.lean
+#print axioms Gtz.atomPairing_reweight
+#print axioms Gtz.edgeSign_reweight
+#print axioms Gtz.tripleParity_reweight
+#print axioms Gtz.linkWordOf_reweight
+#print axioms Gtz.atomPairing_reweight_ne_zero
+#print axioms Gtz.InLinkClass
+#print axioms Gtz.inLinkClass_reweight
+#print axioms Gtz.ClassDominatorStatement
+#print axioms Gtz.NoPrimitivePinnedTieOnClass
+#print axioms Gtz.classDominatorStatement_of_noPrimitivePinnedTieOnClass
+#print axioms Gtz.BlockedClassDominatorStatement
+#print axioms Gtz.NoAvoidingTieOnClass
+#print axioms Gtz.noAvoidingTieOnClass_of_classDominatorStatement
+#print axioms Gtz.classDominatorStatement_iff_blocked
+#print axioms Gtz.HingeOnClass
+#print axioms Gtz.noPrimitivePinnedTieOnClass_of_hingeOnClass
+#print axioms Gtz.classDominatorStatement_of_hingeOnClass
+#print axioms Gtz.permOfSixCode
+#print axioms Gtz.classOrbitForwardCodes
+#print axioms Gtz.classOrbitInverseCodes
+#print axioms Gtz.relabelLinkWordOfFun
+#print axioms Gtz.relabelLinkWord_eq_relabelLinkWordOfFun
+#print axioms Gtz.classOrbitTable_check
+#print axioms Gtz.exists_relabelLinkWord_eq_sectorClassRepresentative
+#print axioms Gtz.exists_inLinkClass_sectorClassRepresentative
+#print axioms Gtz.gtzWeighted_six_three_of_classDominatorStatements
+#print axioms Gtz.classDominatorStatement_of_gtzWeighted
+#print axioms Gtz.gtzWeighted_six_three_iff_classDominatorStatements
+#print axioms Gtz.gtzWeighted_six_three_of_noPrimitivePinnedTieOnClasses
+#print axioms Gtz.IsFullyCoherentEdge
+#print axioms Gtz.IsFullyIncoherentEdge
+#print axioms Gtz.isFullyCoherentEdge_relabelLinkWord
+#print axioms Gtz.isFullyIncoherentEdge_relabelLinkWord
+#print axioms Gtz.tripleParity_eq_one_of_parallel
+#print axioms Gtz.isFullyCoherentEdge_linkWordOf_of_parallel
+#print axioms Gtz.isFullyCoherentEdge_representative_of_parallel
+#print axioms Gtz.isFullyCoherentEdge_representatives_iff
+#print axioms Gtz.isFullyIncoherentEdge_representatives_iff
+#print axioms Gtz.isPrimitiveDesign_of_inLinkClass_noCoherentEdge
+#print axioms Gtz.isPrimitiveDesign_of_inLinkClass_58
+#print axioms Gtz.isPrimitiveDesign_of_inLinkClass_185
+#print axioms Gtz.isPrimitiveDesign_of_inLinkClass_220
+#print axioms Gtz.parallel_pair_eq_coherentEdge_of_class_twentyThree
+#print axioms Gtz.exists_dominating_not_both_of_parallel
+#print axioms Gtz.isFullyCoherentEdge_linkWordOf_of_tripleParity
