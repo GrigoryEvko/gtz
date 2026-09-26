@@ -8597,3 +8597,6 @@ import Gtz.Reduction.UniformWallSigns
 -- The chart flat pair exists in a direction if and only if one scalar vanishes, so the weak
 -- commutation is necessary and sufficient for the trace form of law nine at count six.
 import Gtz.Wave.WeakFlatPairExistence
+-- The field-blind relaxation of the equal-share sign law, with the edge polygon as an explicit
+-- hypothesis, as the named target of a later certificate.
+import Gtz.Quantitative.EqualSharePolygonRelaxation

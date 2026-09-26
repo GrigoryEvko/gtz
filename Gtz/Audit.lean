@@ -2077,6 +2077,7 @@ import Gtz.Reduction.UniformEvenFloor
 import Gtz.Reduction.CandidateColumnIdentities
 import Gtz.Reduction.UniformWallSigns
 import Gtz.Wave.WeakFlatPairExistence
+import Gtz.Quantitative.EqualSharePolygonRelaxation
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -50388,3 +50389,9 @@ and the primitive tie package. -/
 #print axioms Gtz.exists_chartFlatPair_const_of_card_eq_six
 #print axioms Gtz.pairing_sub_single_eq_sub
 #print axioms Gtz.exists_chartFlatPair_sub_single_iff_of_card_eq_six
+#print axioms Gtz.sqrt_edgeWeight_mul_le_sum_of_isEqualShare
+#print axioms Gtz.SignFreeResidualPolygonSixThree
+#print axioms Gtz.SignFreeResidualPolygonMarginSixThree
+#print axioms Gtz.signFreeResidualPolygonSixThree_of_margin
+#print axioms Gtz.exists_signFreeTripleResidual_le_four_ninths_of_polygon
+#print axioms Gtz.not_edgePolygon_fieldFenceWeight
