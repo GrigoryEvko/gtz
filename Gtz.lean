@@ -8656,3 +8656,5 @@ import Gtz.Reduction.UniformShareTwoStratum
 import Gtz.ClassLayer.LinkClassReduction
 -- Class 19: tie C is in the class, and at tie C a triple dominates exactly when it is incoherent.
 import Gtz.ClassLayer.ClassNineteen
+-- Class 20: the poles and rim pairs, and the family rule on the parallel wall.
+import Gtz.ClassLayer.ClassTwenty
