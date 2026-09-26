@@ -8658,3 +8658,5 @@ import Gtz.ClassLayer.LinkClassReduction
 import Gtz.ClassLayer.ClassNineteen
 -- Class 20: the poles and rim pairs, and the family rule on the parallel wall.
 import Gtz.ClassLayer.ClassTwenty
+-- Class 21: the fences of four selection rules and the per-class hinge in twin form.
+import Gtz.ClassLayer.ClassTwentyOne
