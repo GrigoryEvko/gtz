@@ -8631,3 +8631,6 @@ import Gtz.Reduction.PinnedParallelPair
 -- at a tie whose non-dominating triples are coplanar the Pluecker probabilities are a positive
 -- first-order stress, which feeds the local theorem with no stress data.
 import Gtz.Reduction.CanonicalStress
+-- The share-one law of U as a theorem: two two-low triples through one atom lose to the four
+-- cross triples through the outside atom. The share-two law reduces to one pair law.
+import Gtz.Reduction.UniformShareOneCross

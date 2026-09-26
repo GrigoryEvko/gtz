@@ -2087,6 +2087,7 @@ import Gtz.Reduction.UniformVEnvelope
 import Gtz.Reduction.CoplanarTieReduction
 import Gtz.Reduction.PinnedParallelPair
 import Gtz.Reduction.CanonicalStress
+import Gtz.Reduction.UniformShareOneCross
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -50986,3 +50987,30 @@ and the primitive tie package. -/
 #print axioms Gtz.sum_mul_tripleWeightForm_eq
 #print axioms Gtz.weightGordan_iff_row_const
 #print axioms Gtz.hasDerivAt_sum_weightedTripleDet_weight
+-- Gtz/Reduction/UniformShareOneCross.lean
+#print axioms Gtz.shareOne_block_bound
+#print axioms Gtz.isTwoLow_naimarkDual_compl
+#print axioms Gtz.share_lt_one_third_of_shareOne
+#print axioms Gtz.chart_spectrum_of_isTwoLow
+#print axioms Gtz.four_le_top_add_max_of_plane_bound
+#print axioms Gtz.shareOne_chart_plane_bound
+#print axioms Gtz.sum_six_triples_through_miss
+#print axioms Gtz.sum_shareOneCross_gt_four_mul
+#print axioms Gtz.uniformShareOneCrossFamily_holds
+#print axioms Gtz.uniformTopOneUniqueTwoNegative_of_sixFamily
+#print axioms Gtz.pairRotatedAtom
+#print axioms Gtz.pairRotatedDesign
+#print axioms Gtz.subsetSum_pairRotatedDesign_of_mem
+#print axioms Gtz.subsetSum_pairRotatedDesign_of_not_mem
+#print axioms Gtz.exists_pairRotation_equalizing
+#print axioms Gtz.UniformShareTwoPairSumLaw
+#print axioms Gtz.uniformShareTwoSixFamily_of_pairSumLaw
+#print axioms Gtz.pairSumLaw_of_uniformShareTwoSixFamily
+#print axioms Gtz.uniformShareTwoSixFamily_iff_pairSumLaw
+#print axioms Gtz.uniformTopOneUniqueTwoNegative_of_pairSumLaw
+#print axioms Gtz.uniformTripleDet_naimarkDual
+#print axioms Gtz.sum_four_triples_through_pair
+#print axioms Gtz.sum_four_triples_off_pair
+#print axioms Gtz.UniformShareTwoPairLaw
+#print axioms Gtz.uniformShareTwoPairSumLaw_iff_pairLaw
+#print axioms Gtz.uniformTopOneUniqueTwoNegative_of_pairLaw
