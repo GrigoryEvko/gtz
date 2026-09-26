@@ -8654,3 +8654,5 @@ import Gtz.Reduction.UniformShareTwoStratum
 -- follows from the absence of primitive pinned ties in the class, and the weighted conjecture
 -- at (6,3) is the eight class statements.
 import Gtz.ClassLayer.LinkClassReduction
+-- Class 19: tie C is in the class, and at tie C a triple dominates exactly when it is incoherent.
+import Gtz.ClassLayer.ClassNineteen

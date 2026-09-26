@@ -2094,6 +2094,7 @@ import Gtz.Reduction.PinnedCellEquivalence
 import Gtz.Reduction.PoleDrain
 import Gtz.Reduction.UniformShareTwoStratum
 import Gtz.ClassLayer.LinkClassReduction
+import Gtz.ClassLayer.ClassNineteen
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -51139,3 +51140,23 @@ and the primitive tie package. -/
 #print axioms Gtz.parallel_pair_eq_coherentEdge_of_class_twentyThree
 #print axioms Gtz.exists_dominating_not_both_of_parallel
 #print axioms Gtz.isFullyCoherentEdge_linkWordOf_of_tripleParity
+-- Gtz/ClassLayer/ClassNineteen.lean
+#print axioms Gtz.splitTieCNeg
+#print axioms Gtz.splitTieCDesign_edgeSign
+#print axioms Gtz.splitTieCDesign_linkWordOf
+#print axioms Gtz.splitTieCToRepresentative
+#print axioms Gtz.splitTieC_relabelLinkWord_representative
+#print axioms Gtz.splitTieCDesign_linkWord_class
+#print axioms Gtz.splitTieCDesign_inClassNineteen
+#print axioms Gtz.splitTieC_sectorIncoherent_iff
+#print axioms Gtz.sectorIncoherent_nineteen_iff
+#print axioms Gtz.splitTieCAtom_five_eq_one_smul_three
+#print axioms Gtz.splitTieCAtom_one_eq_neg_smul_three
+#print axioms Gtz.splitTieCAtom_one_eq_neg_smul_five
+#print axioms Gtz.splitTieCDesign_not_dominates_of_two_lights
+#print axioms Gtz.splitTieCDesign_dominates_iff_sectorIncoherent
+#print axioms Gtz.splitTieCDesign_dominates_iff_two_heavy
+#print axioms Gtz.splitTieCDesign_allHeavy
+#print axioms Gtz.splitTieCDesign_family_exact
+#print axioms Gtz.exists_dominating_two_of_triangle_nineteen_of_parallel_lights
+#print axioms Gtz.exists_incoherent_dominator_of_word_nineteen_of_parallel_lights
