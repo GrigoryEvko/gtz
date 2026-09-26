@@ -2097,6 +2097,7 @@ import Gtz.ClassLayer.LinkClassReduction
 import Gtz.ClassLayer.ClassNineteen
 import Gtz.ClassLayer.ClassTwenty
 import Gtz.ClassLayer.ClassTwentyOne
+import Gtz.ClassLayer.ClassTwentyThree
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -51296,3 +51297,18 @@ and the primitive tie package. -/
 #print axioms Gtz.parallel_pair_eq_twin_of_relabel_21
 #print axioms Gtz.TwinParallelTieOnClassTwentyOne
 #print axioms Gtz.hingeOnClass_21_iff_twinParallelTie
+-- Gtz/ClassLayer/ClassTwentyThree.lean
+#print axioms Gtz.coherentEdgeFreeDominator_of_parallel_of_class_twentyThree
+#print axioms Gtz.tieAShareWeight
+#print axioms Gtz.tieAShareDesign
+#print axioms Gtz.tieAShareDesign_atom
+#print axioms Gtz.tieAShareDesign_weight
+#print axioms Gtz.tieAShareDesign_weight_ne
+#print axioms Gtz.tieAShareDesign_isTie
+#print axioms Gtz.linkWordOf_tieAShareDesign
+#print axioms Gtz.tieAShareDesign_inLinkClass_twentyThree
+#print axioms Gtz.tieAShareDesign_atomPairing_ne_zero
+#print axioms Gtz.tieAShareDesign_coherentEdgeFreeDominator
+#print axioms Gtz.tieA_uniform_local_domination_tight
+#print axioms Gtz.tieATight_not_mem_coherentEdge
+#print axioms Gtz.tieA_uniform_local_familyRule

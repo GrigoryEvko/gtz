@@ -8660,3 +8660,5 @@ import Gtz.ClassLayer.ClassNineteen
 import Gtz.ClassLayer.ClassTwenty
 -- Class 21: the fences of four selection rules and the per-class hinge in twin form.
 import Gtz.ClassLayer.ClassTwentyOne
+-- Class 23: the family rule on the parallel wall, and tie A at every split of its pair weight.
+import Gtz.ClassLayer.ClassTwentyThree
