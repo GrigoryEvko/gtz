@@ -8627,3 +8627,7 @@ import Gtz.Reduction.CoplanarTieReduction
 -- fixed chart. A tie with a parallel pair is never pinned, so the cell needs only the absence of
 -- primitive pinned ties.
 import Gtz.Reduction.PinnedParallelPair
+-- The exchange identity of the symmetric Johnson kernel at every weight, and the canonical stress:
+-- at a tie whose non-dominating triples are coplanar the Pluecker probabilities are a positive
+-- first-order stress, which feeds the local theorem with no stress data.
+import Gtz.Reduction.CanonicalStress
