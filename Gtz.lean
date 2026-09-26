@@ -8670,3 +8670,5 @@ import Gtz.ClassLayer.ClassFiftyFive
 import Gtz.ClassLayer.TypeDTieLocalTheorem
 -- Class 58: every K4 chart design is in the class.
 import Gtz.ClassLayer.ClassFiftyEight
+-- Class 185: the share laws of the fully incoherent edge and the uniform duality with class 21.
+import Gtz.ClassLayer.ClassOneEightyFive

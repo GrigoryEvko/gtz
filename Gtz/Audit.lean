@@ -2102,6 +2102,7 @@ import Gtz.ClassLayer.ClassTwentyThreeRefuters
 import Gtz.ClassLayer.ClassFiftyFive
 import Gtz.ClassLayer.TypeDTieLocalTheorem
 import Gtz.ClassLayer.ClassFiftyEight
+import Gtz.ClassLayer.ClassOneEightyFive
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -51492,3 +51493,13 @@ and the primitive tie package. -/
 #print axioms Gtz.kFourChartDesign_nonvanishing_iff
 #print axioms Gtz.dominates_kFourChartDesign_of_classDominatorStatement
 #print axioms Gtz.dominates_kFourChartDesign_of_noPrimitivePinnedTieOnClass
+-- Gtz/ClassLayer/ClassOneEightyFive.lean
+#print axioms Gtz.NoTieOnClassOneEightyFive
+#print axioms Gtz.hingeOnClass_oneEightyFive_iff_noTieOnClassOneEightyFive
+#print axioms Gtz.noPinnedTieOnClassOneEightyFive_of_noTie
+#print axioms Gtz.noTieOnClassOneEightyFive_of_hinge
+#print axioms Gtz.one_lt_atomShare_add_atomShare_of_classOneEightyFive
+#print axioms Gtz.one_lt_leverage_of_classOneEightyFive
+#print axioms Gtz.UniformLinkClassDominator
+#print axioms Gtz.uniformLinkClassDominator_oneEightyFive_iff_twentyOne
+#print axioms Gtz.uniformLinkClassDominator_oneEightyFive_of_classOneEightyFiveDominator
