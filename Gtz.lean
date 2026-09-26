@@ -8668,3 +8668,5 @@ import Gtz.ClassLayer.ClassTwentyThreeRefuters
 import Gtz.ClassLayer.ClassFiftyFive
 -- The local theorem at every type-D tie at its own weights: a positive stress and rank nine.
 import Gtz.ClassLayer.TypeDTieLocalTheorem
+-- Class 58: every K4 chart design is in the class.
+import Gtz.ClassLayer.ClassFiftyEight

@@ -2101,6 +2101,7 @@ import Gtz.ClassLayer.ClassTwentyThree
 import Gtz.ClassLayer.ClassTwentyThreeRefuters
 import Gtz.ClassLayer.ClassFiftyFive
 import Gtz.ClassLayer.TypeDTieLocalTheorem
+import Gtz.ClassLayer.ClassFiftyEight
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -51467,3 +51468,27 @@ and the primitive tie package. -/
 #print axioms Gtz.typeDChartOfDesign_self
 #print axioms Gtz.typeDFrame_det_ne_zero
 #print axioms Gtz.typeD_local_domination
+-- Gtz/ClassLayer/ClassFiftyEight.lean
+#print axioms Gtz.exists_sectorIncoherent_fiftyEight
+#print axioms Gtz.kFourAdjReading
+#print axioms Gtz.kFourAdjTable
+#print axioms Gtz.kFourAdjReading_eq_table
+#print axioms Gtz.kFourWhitener_mul_transpose
+#print axioms Gtz.atomPairing_kFourChartDesign
+#print axioms Gtz.kFourPairingFactor_pos
+#print axioms Gtz.edgeSign_kFourChartDesign
+#print axioms Gtz.kFourNegTable
+#print axioms Gtz.edgeSign_kFourChartDesign_table
+#print axioms Gtz.kFourAdjReading_zero_five
+#print axioms Gtz.kFourAdjReading_one_four
+#print axioms Gtz.kFourAdjReading_two_three
+#print axioms Gtz.kFourRelabelFFF
+#print axioms Gtz.kFourRelabelFFT
+#print axioms Gtz.kFourRelabelFTT
+#print axioms Gtz.kFourRelabelTFF
+#print axioms Gtz.kFourRelabelTTF
+#print axioms Gtz.kFourRelabelTTT
+#print axioms Gtz.kFourChartDesign_classFiftyEight
+#print axioms Gtz.kFourChartDesign_nonvanishing_iff
+#print axioms Gtz.dominates_kFourChartDesign_of_classDominatorStatement
+#print axioms Gtz.dominates_kFourChartDesign_of_noPrimitivePinnedTieOnClass
