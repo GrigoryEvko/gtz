@@ -8579,3 +8579,7 @@ import Gtz.Wave.OffBlockSpillMass
 -- Johnson expansion of the twenty uniform gap determinants in the squared Pluecker coordinates,
 -- the row total, the mean bound, and the integral chart with its sign law.
 import Gtz.Quantitative.JohnsonMinorForm
+-- Two complementary coplanar triples force orthogonal planes with a shared axis at any weight.
+-- The self-mirror corollary through the share isolation law, the Ramsey classification of the
+-- vanishing two-graph at equal shares, and the exact real counterpart of the trine.
+import Gtz.Reduction.DoublePlaneFamily
