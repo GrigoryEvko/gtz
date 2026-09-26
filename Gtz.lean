@@ -8590,3 +8590,7 @@ import Gtz.Reduction.UniformEvenFloor
 -- The column corollaries of the candidate grid of V: the candidate and two-in column sums, the
 -- pair refinement of the candidate cubic, and the rank-one envelope of the margin law.
 import Gtz.Reduction.CandidateColumnIdentities
+-- The four signs of the parallel wall: the count laws at three and four two-low completions, the
+-- split identity of the twelve mixed triples, the mirror of a wall completion with its sharp
+-- beating criterion, a proved case of U on the wall, and the collinear corner.
+import Gtz.Reduction.UniformWallSigns

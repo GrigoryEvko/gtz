@@ -2075,6 +2075,7 @@ import Gtz.Quantitative.JohnsonMinorForm
 import Gtz.Reduction.DoublePlaneFamily
 import Gtz.Reduction.UniformEvenFloor
 import Gtz.Reduction.CandidateColumnIdentities
+import Gtz.Reduction.UniformWallSigns
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -50296,3 +50297,56 @@ and the primitive tie package. -/
 #print axioms Gtz.exists_ne_zero_of_sum_sq_pos
 #print axioms Gtz.rankOne_cross_gram
 #print axioms Gtz.rankOne_cross_dyad
+#print axioms Gtz.wall_completion_det_ge
+#print axioms Gtz.wall_completion_det_ge_of_row_relation
+#print axioms Gtz.card_compl_pair
+#print axioms Gtz.merged_share_lt_three_div_eight_of_erase_pos
+#print axioms Gtz.wall_completion_det_eq_zero_of_seven_div_27
+#print axioms Gtz.share_le_sixth_of_wall_det_nonpos
+#print axioms Gtz.sum_projection_diag
+#print axioms Gtz.sum_four_shares_le
+#print axioms Gtz.wall_completion_det_pos_of_ne_of_merged_share_lt_sixth
+#print axioms Gtz.wall_two_nonpos_false_of_row_relation
+#print axioms Gtz.isTwoLow_or_isTwoLow_of_merged_share_lt_sixth
+#print axioms Gtz.wall_mixed_products
+#print axioms Gtz.wall_split_identity
+#print axioms Gtz.det_gapBlock_eq_of_equal_shares
+#print axioms Gtz.IsCollinearCorner
+#print axioms Gtz.IsCollinearCorner.gap_line_diag
+#print axioms Gtz.IsCollinearCorner.gap_line_offDiag
+#print axioms Gtz.IsCollinearCorner.gap_line_z
+#print axioms Gtz.IsCollinearCorner.gap_line_w
+#print axioms Gtz.IsCollinearCorner.gap_zz
+#print axioms Gtz.IsCollinearCorner.gap_ww
+#print axioms Gtz.IsCollinearCorner.gap_zw
+#print axioms Gtz.IsCollinearCorner.det_three_line
+#print axioms Gtz.IsCollinearCorner.det_two_line_z
+#print axioms Gtz.IsCollinearCorner.det_two_line_w
+#print axioms Gtz.IsCollinearCorner.det_one_line_zw
+#print axioms Gtz.IsCollinearCorner.univ_eq
+#print axioms Gtz.IsCollinearCorner.sum_sq_eq_one
+#print axioms Gtz.IsCollinearCorner.not_posSemidef_two_line
+#print axioms Gtz.IsCollinearCorner.posSemidef_one_line_zw
+#print axioms Gtz.thirteen_halves_le_of_sum_one
+#print axioms Gtz.sum_three_sq_eq
+#print axioms Gtz.corner_three_line_beaten
+#print axioms Gtz.corner_two_line_beaten
+#print axioms Gtz.trace_projectionBlock_triple
+#print axioms Gtz.secondInvariant_projectionBlock_triple
+#print axioms Gtz.uniformTripleDet_compl_wall
+#print axioms Gtz.uniformTripleDet_lt_compl_wall_iff
+#print axioms Gtz.sq_projectionOfDesign_le
+#print axioms Gtz.uniformTripleDet_lt_compl_wall_of_share_sum_lt
+#print axioms Gtz.dominates_argmax_of_wall_completion_leader
+#print axioms Gtz.dominates_argmax_of_wall_completion_leader_share
+#print axioms Gtz.sum_sq_projection_row
+#print axioms Gtz.merged_share_le_one
+#print axioms Gtz.wall_residual_of_not_dominates_argmax
+#print axioms Gtz.not_isTwoLow_one_line_zw
+#print axioms Gtz.corner_two_line_w_beaten
+#print axioms Gtz.corner_uGap_of_max_ge
+#print axioms Gtz.IsCollinearCorner.quarter_le_max
+#print axioms Gtz.corner_uGap
+#print axioms Gtz.dominates_argmax_of_collinearCorner
+#print axioms Gtz.uniformTripleDet_add_compl_entries
+#print axioms Gtz.uniformTripleDet_compl_sub_wall
