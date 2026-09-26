@@ -2082,6 +2082,7 @@ import Gtz.Quantitative.FourSetTripleProducts
 import Gtz.Wave.PlanarRungOne
 import Gtz.Reduction.TieNormalForm
 import Gtz.Reduction.TieLocalTheorem
+import Gtz.Reduction.UniformShareTwo
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -50670,3 +50671,36 @@ and the primitive tie package. -/
 #print axioms Gtz.isUnit_splitTieDDesign_frameMatrix
 #print axioms Gtz.splitTieDDesign_atom_eq_chartRow
 #print axioms Gtz.splitTieDDesign_dominates_tieDTight
+-- Gtz/Reduction/UniformShareTwo.lean
+#print axioms Gtz.exists_null_supported_of_rank_lt_card
+#print axioms Gtz.exists_null_supported_orth_of_rank_succ_lt_card
+#print axioms Gtz.scaledAtomRows_mulVec_ne_zero
+#print axioms Gtz.exists_fixed_supported_of_card_compl_lt_rank
+#print axioms Gtz.exists_fixed_supported_orth_of_card_compl_succ_lt_rank
+#print axioms Gtz.projectionOfDesign_mulVec_eq_zero_of_transpose
+#print axioms Gtz.projectionOfDesign_mulVec_apply_of_supported
+#print axioms Gtz.fourBlock_null_and_fixed
+#print axioms Gtz.fiveBlock_null_and_fixed_twice
+#print axioms Gtz.uniformTripleDet_mul_216_eq_det_subsetSum_sub_one
+#print axioms Gtz.subsetSum_sub_one_isHermitian
+#print axioms Gtz.exists_neg_probe_orth_of_isTwoLow
+#print axioms Gtz.quad_subsetSum_add_compl_of_uniform
+#print axioms Gtz.heavy_pair_of_isTwoLow
+#print axioms Gtz.leverage_add_gt_five_of_isTwoLow
+#print axioms Gtz.share_add_gt_five_sixths_of_isTwoLow
+#print axioms Gtz.not_posSemidef_five_sub_pair_of_isTwoLow
+#print axioms Gtz.exists_negative_plane_of_det_pos_of_not_posSemidef
+#print axioms Gtz.exists_common_negative_probe
+#print axioms Gtz.exists_common_probe_of_isTwoLow
+#print axioms Gtz.sum_sq_reading_eq_six_of_uniform
+#print axioms Gtz.outside_law_of_isTwoLow
+#print axioms Gtz.shareOne_outside_law
+#print axioms Gtz.share_gt_two_thirds_of_shareOne
+#print axioms Gtz.shareTwoSixFamily
+#print axioms Gtz.shareOneCrossFamily
+#print axioms Gtz.UniformShareTwoSixFamily
+#print axioms Gtz.UniformShareOneCrossFamily
+#print axioms Gtz.card_of_mem_shareTwoSixFamily
+#print axioms Gtz.card_of_mem_shareOneCrossFamily
+#print axioms Gtz.exists_labels_of_inter_card_one
+#print axioms Gtz.uniformTopOneUniqueTwoNegative_of_familyLaws

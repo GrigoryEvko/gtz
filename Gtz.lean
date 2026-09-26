@@ -8613,3 +8613,6 @@ import Gtz.Reduction.TieNormalForm
 -- The first-order local theorem at a tie: a positive stress and full rank give linear growth.
 -- The four uniform ties A, B, C, D carry exact stresses, so each one is a strict local minimum.
 import Gtz.Reduction.TieLocalTheorem
+-- The block laws of a rank-three projector, the heavy pairs of a two-low triple, and U as a
+-- consequence of two measured family laws.
+import Gtz.Reduction.UniformShareTwo
