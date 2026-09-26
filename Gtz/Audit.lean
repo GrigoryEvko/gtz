@@ -2074,6 +2074,7 @@ import Gtz.Wave.TrueSecondCoefficient
 import Gtz.Quantitative.JohnsonMinorForm
 import Gtz.Reduction.DoublePlaneFamily
 import Gtz.Reduction.UniformEvenFloor
+import Gtz.Reduction.CandidateColumnIdentities
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -50255,3 +50256,43 @@ and the primitive tie package. -/
 #print axioms Gtz.coAtomTriples_subset
 #print axioms Gtz.coAtomDetSum_eq
 #print axioms Gtz.exists_uniformTripleDet_ge_coshare_bound
+#print axioms Gtz.pairCompletionTerm
+#print axioms Gtz.sum_compl_det_gapBlock_eq_pairCompletionTerm
+#print axioms Gtz.pairCompletionTerm_comm
+#print axioms Gtz.gapPairBlock
+#print axioms Gtz.pairCompletionTerm_eq_det_sub_trace
+#print axioms Gtz.triple_finset_swap_last
+#print axioms Gtz.triple_finset_cycle
+#print axioms Gtz.insert_pair_eq_triple
+#print axioms Gtz.compl_triple_eq_erase_compl_pair
+#print axioms Gtz.mem_compl_pair
+#print axioms Gtz.candidateColumn_eq
+#print axioms Gtz.sum_triple_finset
+#print axioms Gtz.candidateColumn_eq_three
+#print axioms Gtz.twoOneSum_eq_columnTotal
+#print axioms Gtz.exists_pos_candidate_of_column_pos
+#print axioms Gtz.column_le_of_argmax
+#print axioms Gtz.pairCompletionTerm_le_of_argmax
+#print axioms Gtz.sum_over_triple_eq_sum_fin
+#print axioms Gtz.compl_enum_image_eq
+#print axioms Gtz.det_gapBlock_compl_enum
+#print axioms Gtz.exists_ne_of_column_pos
+#print axioms Gtz.column_sum_eq_pairCompletionTerm_sub
+#print axioms Gtz.exists_ne_of_pairCompletionTerm_gt
+#print axioms Gtz.exists_third_of_sum_three
+#print axioms Gtz.simplex_pair_nonneg
+#print axioms Gtz.simplex_pair_eq_iff
+#print axioms Gtz.sum_three_perm
+#print axioms Gtz.envelope_candidate_det
+#print axioms Gtz.envelope_candidate_sub_level
+#print axioms Gtz.exists_candidate_ge_envelope_level
+#print axioms Gtz.envelope_candidate_eq_level_of_uniform
+#print axioms Gtz.envelope_candidate_total
+#print axioms Gtz.envelope_det_compl
+#print axioms Gtz.envelope_det_top
+#print axioms Gtz.pairCompletionTerm_total
+#print axioms Gtz.envelope_exists_ne_of_level_gt
+#print axioms Gtz.sq_add_sq_add_sq_eq_zero
+#print axioms Gtz.exists_ne_zero_of_sum_sq_pos
+#print axioms Gtz.rankOne_cross_gram
+#print axioms Gtz.rankOne_cross_dyad

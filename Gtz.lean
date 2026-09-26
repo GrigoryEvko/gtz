@@ -8587,3 +8587,6 @@ import Gtz.Reduction.DoublePlaneFamily
 -- pairing-guard ceiling, Newton for the third symmetric function, and the atom law with its two
 -- sharpened mean bounds.
 import Gtz.Reduction.UniformEvenFloor
+-- The column corollaries of the candidate grid of V: the candidate and two-in column sums, the
+-- pair refinement of the candidate cubic, and the rank-one envelope of the margin law.
+import Gtz.Reduction.CandidateColumnIdentities
