@@ -8637,3 +8637,6 @@ import Gtz.Reduction.UniformShareOneCross
 -- The sharp Naimark dual exchanges pinned and avoiding ties at every size and rank. So the cell
 -- (6,3) is exactly the absence of pinned ties, and exactly the absence of primitive pinned ties.
 import Gtz.Reduction.PinnedAvoidingDuality
+-- The rank-three tower: a tie with a parallel pair is never pinned at every size, and the absence
+-- of primitive pinned (6,3) ties gives every size of rank three and the 1997 statement.
+import Gtz.Reduction.RankThreeTower

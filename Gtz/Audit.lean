@@ -2089,6 +2089,7 @@ import Gtz.Reduction.PinnedParallelPair
 import Gtz.Reduction.CanonicalStress
 import Gtz.Reduction.UniformShareOneCross
 import Gtz.Reduction.PinnedAvoidingDuality
+import Gtz.Reduction.RankThreeTower
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -51030,3 +51031,25 @@ and the primitive tie package. -/
 #print axioms Gtz.noPrimitivePinnedTie_iff_noPrimitiveAvoidingTie
 #print axioms Gtz.gtzWeighted_six_three_iff_noPrimitivePinnedTie
 #print axioms Gtz.gtzWeighted_six_three_iff_noPrimitiveAvoidingTie
+-- Gtz/Reduction/RankThreeTower.lean
+#print axioms Gtz.exists_posDef_of_stress_sum_ne_zero_of_smaller
+#print axioms Gtz.sum_eq_zero_of_stress_of_isTie_of_smaller
+#print axioms Gtz.sq_eq_one_of_parallel_of_isTie_of_smaller
+#print axioms Gtz.not_isPinnedAt_of_isTie_of_parallel_of_smaller
+#print axioms Gtz.not_isAvoidingAt_of_isTie_of_parallel_of_smaller
+#print axioms Gtz.NoPrimitivePinnedTieAt
+#print axioms Gtz.noPrimitivePinnedTieAt_six_three_iff
+#print axioms Gtz.noPrimitivePinnedTieAt_of_noPinnedTieAt
+#print axioms Gtz.noPinnedTieAt_succ_of_noPrimitivePinnedTieAt
+#print axioms Gtz.noPinnedTieAt_succ_iff_noPrimitivePinnedTieAt
+#print axioms Gtz.gtzWeighted_succ_of_noPrimitivePinnedTieAt
+#print axioms Gtz.noPinnedTieAt_five_three
+#print axioms Gtz.gtzWeighted_six_three_and_noPinnedTieAt_of_noPrimitivePinnedTieAt
+#print axioms Gtz.gtzWeightedAll_three_of_noPrimitivePinnedTieSixThree
+#print axioms Gtz.gtzOriginal_rank_three_of_noPrimitivePinnedTieSixThree
+#print axioms Gtz.gtzWeightedAll_three_of_forall_noPrimitivePinnedTieAt
+#print axioms Gtz.noPinnedTieAt_three_of_forall_noPrimitivePinnedTieAt
+#print axioms Gtz.noPrimitivePinnedTieAt_of_hingeHoldsAtSize
+#print axioms Gtz.PrimitiveTieNormalFormAt
+#print axioms Gtz.primitiveTieNormalFormAt_six_three_iff
+#print axioms Gtz.gtzWeighted_succ_iff_primitiveTieNormalFormAt
