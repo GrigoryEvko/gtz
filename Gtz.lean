@@ -8666,3 +8666,5 @@ import Gtz.ClassLayer.ClassTwentyThree
 import Gtz.ClassLayer.ClassTwentyThreeRefuters
 -- Class 55: the class statement and the share structure of its edges.
 import Gtz.ClassLayer.ClassFiftyFive
+-- The local theorem at every type-D tie at its own weights: a positive stress and rank nine.
+import Gtz.ClassLayer.TypeDTieLocalTheorem

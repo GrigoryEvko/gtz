@@ -2100,6 +2100,7 @@ import Gtz.ClassLayer.ClassTwentyOne
 import Gtz.ClassLayer.ClassTwentyThree
 import Gtz.ClassLayer.ClassTwentyThreeRefuters
 import Gtz.ClassLayer.ClassFiftyFive
+import Gtz.ClassLayer.TypeDTieLocalTheorem
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -51380,3 +51381,89 @@ and the primitive tie package. -/
 #print axioms Gtz.classFiftyFiveBlockedDominator_of_noPinnedTie
 #print axioms Gtz.noPinnedTieOnClassFiftyFive_of_noPinnedTieAt
 #print axioms Gtz.classFiftyFive_share_structure
+-- Gtz/ClassLayer/TypeDTieLocalTheorem.lean
+#print axioms Gtz.typeDAtomGram3
+#print axioms Gtz.typeDAtomPairGap
+#print axioms Gtz.shadowDeterminant_triple_eq_weight_mul_typeDAtomGram3
+#print axioms Gtz.weightedPairDet_eq_weight_mul_typeDAtomPairGap
+#print axioms Gtz.typeD_tripleWeightForm_triple
+#print axioms Gtz.typeDMergedDesign
+#print axioms Gtz.typeDMergedDesign_atom
+#print axioms Gtz.typeDMergedDesign_weight
+#print axioms Gtz.typeDLabel
+#print axioms Gtz.typeDLabel_injective
+#print axioms Gtz.subsetSum_typeDMergedDesign
+#print axioms Gtz.isTie_typeDMergedDesign
+#print axioms Gtz.typeD_budget_of_isTie
+#print axioms Gtz.canonicalStress_triple_eq_typeDAtomGram3
+#print axioms Gtz.typeD_avoid_relations
+#print axioms Gtz.typeD_pairing_relations
+#print axioms Gtz.typeD_weightStressRow_mul
+#print axioms Gtz.typeD_weightStressRow_eq
+#print axioms Gtz.typeD_weightGordan
+#print axioms Gtz.typeD_nonDominatingCoplanar
+#print axioms Gtz.splitTieDDesign_weightStressRow
+#print axioms Gtz.typeD_merged_products_neg
+#print axioms Gtz.typeD_pairing_ne_zero
+#print axioms Gtz.typeD_linkWordOf
+#print axioms Gtz.typeD_classFiftyFive
+#print axioms Gtz.typeD_not_isPrimitiveDesign
+#print axioms Gtz.typeD_blocked
+#print axioms Gtz.typeDFamily
+#print axioms Gtz.mem_typeDFamily_iff_sectorIncoherent
+#print axioms Gtz.typeD_dominates_iff
+#print axioms Gtz.typeD_tight_point_of_classFiftyFive
+#print axioms Gtz.typeD_det_sum_smul_atomMatrix_eq_sum_rowPluecker
+#print axioms Gtz.typeD_dotProduct_self_mul_detLinearThree_of_mulVec_eq_zero
+#print axioms Gtz.typeD_secondInvariantThree_subsetSum_sub_one
+#print axioms Gtz.typeD_trace_subsetSum_sub_one_triple
+#print axioms Gtz.typeD_triple_relations
+#print axioms Gtz.typeD_apex_relations
+#print axioms Gtz.typeDNull
+#print axioms Gtz.dotProduct_typeDNull
+#print axioms Gtz.subsetSum_sub_one_mulVec_typeDNull
+#print axioms Gtz.typeD_null_pairings
+#print axioms Gtz.typeDTight
+#print axioms Gtz.typeDTight_card
+#print axioms Gtz.typeDTight_injective
+#print axioms Gtz.typeDTight_mem_typeDFamily
+#print axioms Gtz.exists_typeDTight_of_mem_typeDFamily
+#print axioms Gtz.typeDTightNull
+#print axioms Gtz.typeD_tightNull_mulVec
+#print axioms Gtz.typeDLightInc
+#print axioms Gtz.typeDChartRow
+#print axioms Gtz.typeDGapCoeff
+#print axioms Gtz.typeDChartGap
+#print axioms Gtz.typeDGapLinear
+#print axioms Gtz.typeDGapQuadratic
+#print axioms Gtz.typeDLightInc_add
+#print axioms Gtz.typeDLightInc_smul
+#print axioms Gtz.typeDLightInc_zero
+#print axioms Gtz.typeDChartGap_zero
+#print axioms Gtz.typeDChartGap_expand
+#print axioms Gtz.typeDChartGap_transpose
+#print axioms Gtz.typeDGapLinear_add
+#print axioms Gtz.typeDGapLinear_smul
+#print axioms Gtz.typeDGapQuadratic_smul
+#print axioms Gtz.typeDGapForm
+#print axioms Gtz.typeDGapForm_apply
+#print axioms Gtz.dotProduct_self_mul_typeDGapForm
+#print axioms Gtz.typeD_hasDerivAt_rowPluecker_line_of_card
+#print axioms Gtz.typeDChartRow_smul
+#print axioms Gtz.det_typeDChartGap_eq_sum
+#print axioms Gtz.typeD_prod_weight_mul_rowPluecker_atom
+#print axioms Gtz.typeD_chart_stress
+#print axioms Gtz.typeD_gap_positivity
+#print axioms Gtz.typeD_tight_invariants
+#print axioms Gtz.typeD_null_bases
+#print axioms Gtz.typeD_gapForm_eq_zero_imp
+#print axioms Gtz.typeD_chart_local_domination
+#print axioms Gtz.typeDFrame
+#print axioms Gtz.typeDChartMap
+#print axioms Gtz.typeDChartOfDesign
+#print axioms Gtz.typeDChartMap_mulVec_frame
+#print axioms Gtz.typeDChartRow_chartOfDesign
+#print axioms Gtz.typeDChartGap_chartOfDesign
+#print axioms Gtz.typeDChartOfDesign_self
+#print axioms Gtz.typeDFrame_det_ne_zero
+#print axioms Gtz.typeD_local_domination
