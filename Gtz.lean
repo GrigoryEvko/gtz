@@ -8583,3 +8583,7 @@ import Gtz.Quantitative.JohnsonMinorForm
 -- The self-mirror corollary through the share isolation law, the Ramsey classification of the
 -- vanishing two-graph at equal shares, and the exact real counterpart of the trine.
 import Gtz.Reduction.DoublePlaneFamily
+-- The even floor of the sign law and the reason averaging cannot close it: the even total, the
+-- pairing-guard ceiling, Newton for the third symmetric function, and the atom law with its two
+-- sharpened mean bounds.
+import Gtz.Reduction.UniformEvenFloor
