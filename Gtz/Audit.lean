@@ -2085,6 +2085,7 @@ import Gtz.Reduction.TieLocalTheorem
 import Gtz.Reduction.UniformShareTwo
 import Gtz.Reduction.UniformVEnvelope
 import Gtz.Reduction.CoplanarTieReduction
+import Gtz.Reduction.PinnedParallelPair
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -50865,3 +50866,25 @@ and the primitive tie package. -/
 #print axioms Gtz.coplanarAtDesign_splitTieDDesign
 #print axioms Gtz.coplanarAtDesign_splitTieADesign
 #print axioms Gtz.coplanarAtDesign_uniformTieDesign
+-- Gtz/Reduction/PinnedParallelPair.lean
+#print axioms Gtz.dominates_image_of_mergedParallel_of_not_mem
+#print axioms Gtz.not_mem_restImage_of_pair
+#print axioms Gtz.card_insert_restImage
+#print axioms Gtz.exists_longer_dominates_insert_of_mergedParallel
+#print axioms Gtz.dominates_insert_of_mergedParallel_of_sq_eq_one
+#print axioms Gtz.tripleBracket_eq_dotProduct_cross
+#print axioms Gtz.not_dominatorsPinnedAt_of_isTie_fiveThree_of_isPrimitive
+#print axioms Gtz.exists_parallel_of_not_isPrimitiveDesign
+#print axioms Gtz.not_dominatorsPinnedAt_of_isTie_fiveThree
+#print axioms Gtz.not_dominatorsAvoidAt_of_isTie_fiveThree
+#print axioms Gtz.not_dominatorsPinnedAt_of_isTie_sixThree_of_parallel
+#print axioms Gtz.not_dominatorsAvoidAt_of_isTie_sixThree_of_parallel
+#print axioms Gtz.poleDrainDirection
+#print axioms Gtz.sum_poleDrainDirection
+#print axioms Gtz.exists_isTie_dominatorsPinnedAt_of_not_hasDominatingSubset
+#print axioms Gtz.gtzWeighted_of_forall_isTie_not_dominatorsPinnedAt
+#print axioms Gtz.NoPrimitivePinnedTieSixThree
+#print axioms Gtz.gtzWeighted_six_three_of_noPrimitivePinnedTie
+#print axioms Gtz.noPrimitivePinnedTie_of_hinge
+#print axioms Gtz.PrimitiveTieNormalFormSixThree
+#print axioms Gtz.gtzWeighted_six_three_iff_primitiveTieNormalForm

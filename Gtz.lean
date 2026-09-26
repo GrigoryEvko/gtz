@@ -8623,3 +8623,7 @@ import Gtz.Reduction.UniformVEnvelope
 -- NTC at size six gives the cell, NTC at sizes six and seven gives all of rank three, and the
 -- whole content beyond the conjecture is the absence of pinned ties.
 import Gtz.Reduction.CoplanarTieReduction
+-- A failure of the conjecture gives a pinned tie, by a first covered point on a pole drain at a
+-- fixed chart. A tie with a parallel pair is never pinned, so the cell needs only the absence of
+-- primitive pinned ties.
+import Gtz.Reduction.PinnedParallelPair
