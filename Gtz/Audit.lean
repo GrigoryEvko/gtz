@@ -2084,6 +2084,7 @@ import Gtz.Reduction.TieNormalForm
 import Gtz.Reduction.TieLocalTheorem
 import Gtz.Reduction.UniformShareTwo
 import Gtz.Reduction.UniformVEnvelope
+import Gtz.Reduction.CoplanarTieReduction
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -50812,3 +50813,55 @@ and the primitive tie package. -/
 #print axioms Gtz.twistedGaussian_not_posSemidef_345
 #print axioms Gtz.twistedGaussian_not_posSemidef_012
 #print axioms Gtz.twistedGaussian_no_dominator
+-- Gtz/Reduction/CoplanarTieReduction.lean
+#print axioms Gtz.exists_bracketNormal_ne_zero
+#print axioms Gtz.exists_common_normal_of_tripleBracket_eq_zero
+#print axioms Gtz.eq_zero_of_tripleBracket_through_eq_zero
+#print axioms Gtz.exists_basis_triple_avoiding_of_isTie
+#print axioms Gtz.not_exists_common_normal_off_of_isTie
+#print axioms Gtz.atom_ne_zero_of_isTie_of_smaller
+#print axioms Gtz.exists_basis_triple_through_of_isTie
+#print axioms Gtz.exists_basis_triple_avoiding_of_isTie_six_three
+#print axioms Gtz.exists_basis_triple_through_of_isTie_six_three
+#print axioms Gtz.atom_ne_zero_of_isTie_six_three
+#print axioms Gtz.CoplanarTieAt
+#print axioms Gtz.CoplanarTieSixThree
+#print axioms Gtz.dominates_iff_tripleBracket_ne_zero_of_coplanarTieAt
+#print axioms Gtz.IsPinnedAt
+#print axioms Gtz.IsAvoidingAt
+#print axioms Gtz.NoPinnedTieAt
+#print axioms Gtz.NoAvoidingTieAt
+#print axioms Gtz.gtzWeighted_of_noPinnedTieAt_of_noAvoidingTieAt
+#print axioms Gtz.noAvoidingTieAt_of_gtzWeighted
+#print axioms Gtz.gtzWeighted_iff_noAvoidingTieAt_of_noPinnedTieAt
+#print axioms Gtz.not_isPinnedAt_of_coplanarTieAt
+#print axioms Gtz.not_isAvoidingAt_of_coplanarTieAt
+#print axioms Gtz.noPinnedTieAt_of_coplanarTieAt
+#print axioms Gtz.noAvoidingTieAt_of_coplanarTieAt
+#print axioms Gtz.gtzWeighted_succ_three_of_coplanarTieAt
+#print axioms Gtz.gtzWeighted_six_three_of_coplanarTieAt
+#print axioms Gtz.gtzWeightedAll_three_of_coplanarTieAt
+#print axioms Gtz.gtzOriginal_rank_three_of_coplanarTieAt
+#print axioms Gtz.PinnedCoplanarAt
+#print axioms Gtz.AvoidingCoplanarAt
+#print axioms Gtz.pinnedCoplanarAt_of_coplanarTieAt
+#print axioms Gtz.avoidingCoplanarAt_of_coplanarTieAt
+#print axioms Gtz.pinnedCoplanarAt_iff_noPinnedTieAt
+#print axioms Gtz.avoidingCoplanarAt_iff_noAvoidingTieAt
+#print axioms Gtz.gtzWeighted_six_three_of_pinnedCoplanar_of_avoidingCoplanar
+#print axioms Gtz.avoidingCoplanarAt_six_of_gtzWeighted
+#print axioms Gtz.gtzWeighted_six_three_iff_avoidingCoplanar_of_pinnedCoplanar
+#print axioms Gtz.PrimitiveCoplanarTieSixThree
+#print axioms Gtz.supportLawSixThree_iff_primitiveCoplanarTie
+#print axioms Gtz.supportLawSixThree_of_coplanarTieAt
+#print axioms Gtz.supportLawSixThree_iff_hingeHoldsAtSize
+#print axioms Gtz.hingeHoldsAtSize_six_three_of_coplanarTieAt
+#print axioms Gtz.coMinorNonnegSixThree_of_coplanarTieAt
+#print axioms Gtz.CoplanarAtDesign
+#print axioms Gtz.tripleBracket_eq_zero_of_common_orthogonal
+#print axioms Gtz.coplanarTieAt_iff_forall_coplanarAtDesign
+#print axioms Gtz.coplanarAtDesign_of_lists
+#print axioms Gtz.coplanarAtDesign_splitTieCDesign
+#print axioms Gtz.coplanarAtDesign_splitTieDDesign
+#print axioms Gtz.coplanarAtDesign_splitTieADesign
+#print axioms Gtz.coplanarAtDesign_uniformTieDesign

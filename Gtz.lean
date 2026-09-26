@@ -8619,3 +8619,7 @@ import Gtz.Reduction.UniformShareTwo
 -- V on the rank-one envelope, the real-only first-order rise, the rotation rate of a weak
 -- dominator, and the exact twisted collinear family with a complex refuter of V.
 import Gtz.Reduction.UniformVEnvelope
+-- NTC, the coplanar-tie form of the tie road: at a tie every non-dominating triple is coplanar.
+-- NTC at size six gives the cell, NTC at sizes six and seven gives all of rank three, and the
+-- whole content beyond the conjecture is the absence of pinned ties.
+import Gtz.Reduction.CoplanarTieReduction
