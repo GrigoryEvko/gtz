@@ -8643,3 +8643,7 @@ import Gtz.Reduction.RankThreeTower
 -- At every size and rank the cell is the absence of pinned ties, given the cell one rank down,
 -- with the (7,3) forms through the landed dual equivalence.
 import Gtz.Reduction.PinnedCellEquivalence
+-- The algebra along the pole drain at a fixed chart: a failure certificate transfers along the
+-- drain, through-pole domination is monotone, and at the first covered time a through-pole
+-- dominator has a null vector that reads the pole.
+import Gtz.Reduction.PoleDrain

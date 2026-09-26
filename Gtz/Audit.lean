@@ -2091,6 +2091,7 @@ import Gtz.Reduction.UniformShareOneCross
 import Gtz.Reduction.PinnedAvoidingDuality
 import Gtz.Reduction.RankThreeTower
 import Gtz.Reduction.PinnedCellEquivalence
+import Gtz.Reduction.PoleDrain
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -51063,3 +51064,19 @@ and the primitive tie package. -/
 #print axioms Gtz.gtzWeighted_seven_three_iff_noAvoidingTieAt_seven_four
 #print axioms Gtz.gtzWeighted_succ_iff_noPrimitivePinnedTieAt
 #print axioms Gtz.gtzWeighted_succ_iff_primitiveTieNormalFormAt_of_smaller
+-- Gtz/Reduction/PoleDrain.lean
+#print axioms Gtz.drainWeight
+#print axioms Gtz.drainWeight_pole
+#print axioms Gtz.drainWeight_sink
+#print axioms Gtz.drainWeight_other
+#print axioms Gtz.drainWeight_pos
+#print axioms Gtz.drainWeight_sum
+#print axioms Gtz.weight_le_drainWeight
+#print axioms Gtz.drain_gapForm_le_of_pole_not_mem
+#print axioms Gtz.drain_gapForm_neg_of_pole_not_mem
+#print axioms Gtz.not_dominates_drain_of_probe
+#print axioms Gtz.drain_gapForm_of_pole_mem_of_sink_not_mem
+#print axioms Gtz.dominates_drain_mono
+#print axioms Gtz.exists_mulVec_eq_of_forall_ker
+#print axioms Gtz.sq_mulVec_dotProduct_le
+#print axioms Gtz.exists_earlier_dominates_of_forall_ker
