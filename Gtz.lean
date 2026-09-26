@@ -8672,3 +8672,5 @@ import Gtz.ClassLayer.TypeDTieLocalTheorem
 import Gtz.ClassLayer.ClassFiftyEight
 -- Class 185: the share laws of the fully incoherent edge and the uniform duality with class 21.
 import Gtz.ClassLayer.ClassOneEightyFive
+-- Class 185: the kernel refuter of the incoherent rule.
+import Gtz.ClassLayer.ClassOneEightyFiveIncoherentRefuter

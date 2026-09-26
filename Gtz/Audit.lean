@@ -2103,6 +2103,7 @@ import Gtz.ClassLayer.ClassFiftyFive
 import Gtz.ClassLayer.TypeDTieLocalTheorem
 import Gtz.ClassLayer.ClassFiftyEight
 import Gtz.ClassLayer.ClassOneEightyFive
+import Gtz.ClassLayer.ClassOneEightyFiveIncoherentRefuter
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -51503,3 +51504,18 @@ and the primitive tie package. -/
 #print axioms Gtz.UniformLinkClassDominator
 #print axioms Gtz.uniformLinkClassDominator_oneEightyFive_iff_twentyOne
 #print axioms Gtz.uniformLinkClassDominator_oneEightyFive_of_classOneEightyFiveDominator
+-- Gtz/ClassLayer/ClassOneEightyFiveIncoherentRefuter.lean
+#print axioms Gtz.incoherentRefuter185Ray
+#print axioms Gtz.incoherentRefuter185Weight
+#print axioms Gtz.incoherentRefuter185Total
+#print axioms Gtz.incoherentRefuter185Scale
+#print axioms Gtz.incoherentRefuter185Neg
+#print axioms Gtz.incoherentRefuter185_parseval
+#print axioms Gtz.incoherentRefuter185Design
+#print axioms Gtz.incoherentRefuter185Design_allHeavy
+#print axioms Gtz.incoherentRefuter185Design_blocked
+#print axioms Gtz.incoherentRefuter185Design_linkWordOf
+#print axioms Gtz.incoherentRefuter185Design_atomPairing_ne_zero
+#print axioms Gtz.incoherentRefuter185Design_posDef_013
+#print axioms Gtz.incoherentRefuter185Design_not_dominates_of_incoherent
+#print axioms Gtz.not_sectorIncoherentDominatorOnClass_oneEightyFive
