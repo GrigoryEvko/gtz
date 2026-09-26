@@ -8606,3 +8606,7 @@ import Gtz.Quantitative.FourSetTripleProducts
 -- The rank-one rung of the unit quadric in closed form: the six atoms on one affine plane, the
 -- weighted centroid as the normal, and domination as a two by two Schur criterion.
 import Gtz.Wave.PlanarRungOne
+-- The exact tie-normal form of the weighted conjecture at every size and rank: the conjecture
+-- holds if and only if no tie has a common proximal outward weight normal. Also the kernel
+-- covering law and the first-order Gordan condition at every tie.
+import Gtz.Reduction.TieNormalForm

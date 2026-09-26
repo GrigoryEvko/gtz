@@ -2080,6 +2080,7 @@ import Gtz.Wave.WeakFlatPairExistence
 import Gtz.Quantitative.EqualSharePolygonRelaxation
 import Gtz.Quantitative.FourSetTripleProducts
 import Gtz.Wave.PlanarRungOne
+import Gtz.Reduction.TieNormalForm
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -50416,3 +50417,52 @@ and the primitive tie package. -/
 #print axioms Gtz.PlanarZeroCentroidTarget
 #print axioms Gtz.PlanarZeroCentroidSwapped
 #print axioms Gtz.planarZeroCentroidSwapped_of_target
+-- Gtz/Reduction/TieNormalForm.lean
+#print axioms Gtz.reweightAtoms
+#print axioms Gtz.reweight_atom_eq_reweightAtoms
+#print axioms Gtz.reweightAtoms_self
+#print axioms Gtz.reweightAtoms_reweight
+#print axioms Gtz.gapForm_reweightAtoms
+#print axioms Gtz.gapForm_subsetSum
+#print axioms Gtz.dominates_reweight_of_le
+#print axioms Gtz.continuousAt_reweightAtoms
+#print axioms Gtz.isClosed_setOf_posSemidef_atomGap
+#print axioms Gtz.eventually_not_dominates_reweightAtoms
+#print axioms Gtz.eventually_pos_add_smul
+#print axioms Gtz.sum_add_smul_eq_one
+#print axioms Gtz.gapForm_reweightAtoms_add_smul_of_tight
+#print axioms Gtz.exists_reweight_without_dominator
+#print axioms Gtz.not_gtzWeighted_of_exitDirection
+#print axioms Gtz.exists_tight_probe_of_dominates_of_not_posDef
+#print axioms Gtz.mulVec_eq_zero_of_tight
+#print axioms Gtz.tight_of_mulVec_eq_zero
+#print axioms Gtz.pos_sum_inv_weight_mul_sq_of_tight
+#print axioms Gtz.exists_dominating_nonpos_readout_of_gtzWeighted
+#print axioms Gtz.atomDropDirection
+#print axioms Gtz.sum_atomDropDirection
+#print axioms Gtz.exists_dominating_mem_kernel_not_orthogonal_of_gtzWeighted
+#print axioms Gtz.exists_dominating_mem_of_gtzWeighted
+#print axioms Gtz.exists_two_dominating_of_gtzWeighted
+#print axioms Gtz.eq_zero_of_forall_atom_dotProduct_eq_zero
+#print axioms Gtz.exists_card_eq_detecting_subset
+#print axioms Gtz.exists_pos_floor_of_detecting
+#print axioms Gtz.dominates_univ
+#print axioms Gtz.exists_weight_with_dominating_subset
+#print axioms Gtz.HasProximalCommonNormal
+#print axioms Gtz.HasProximalCoveredNormal
+#print axioms Gtz.hasProximalCommonNormal_of_hasProximalCoveredNormal
+#print axioms Gtz.not_hasProximalCommonNormal_of_gtzWeighted
+#print axioms Gtz.exists_pos_two_mul_le
+#print axioms Gtz.exists_isTie_hasProximalCoveredNormal_of_not_gtzWeighted
+#print axioms Gtz.gtzWeighted_iff_forall_isTie_not_hasProximalCommonNormal
+#print axioms Gtz.gtzWeighted_iff_forall_isTie_not_hasProximalCoveredNormal
+#print axioms Gtz.not_hasDominatingSubset_of_hasProximalCoveredNormal
+#print axioms Gtz.TieNormalFormSixThree
+#print axioms Gtz.gtzWeighted_six_three_iff_tieNormalFormSixThree
+#print axioms Gtz.sixThree_isTie_kernel_not_orthogonal_of_gtzWeighted
+#print axioms Gtz.not_gtzWeighted_six_three_of_isTie_of_uncovered_atom
+#print axioms Gtz.le_of_mem_of_not_mem_of_proximal
+#print axioms Gtz.pinned_or_avoiding_of_upper
+#print axioms Gtz.exists_ne_of_ne_zero_of_sum_eq_zero
+#print axioms Gtz.exists_isTie_pinned_or_avoiding_of_not_gtzWeighted
+#print axioms Gtz.gtzWeighted_of_forall_isTie_not_pinned_not_avoiding
