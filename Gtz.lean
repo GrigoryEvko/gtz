@@ -8634,3 +8634,6 @@ import Gtz.Reduction.CanonicalStress
 -- The share-one law of U as a theorem: two two-low triples through one atom lose to the four
 -- cross triples through the outside atom. The share-two law reduces to one pair law.
 import Gtz.Reduction.UniformShareOneCross
+-- The sharp Naimark dual exchanges pinned and avoiding ties at every size and rank. So the cell
+-- (6,3) is exactly the absence of pinned ties, and exactly the absence of primitive pinned ties.
+import Gtz.Reduction.PinnedAvoidingDuality

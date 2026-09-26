@@ -2088,6 +2088,7 @@ import Gtz.Reduction.CoplanarTieReduction
 import Gtz.Reduction.PinnedParallelPair
 import Gtz.Reduction.CanonicalStress
 import Gtz.Reduction.UniformShareOneCross
+import Gtz.Reduction.PinnedAvoidingDuality
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -51014,3 +51015,18 @@ and the primitive tie package. -/
 #print axioms Gtz.UniformShareTwoPairLaw
 #print axioms Gtz.uniformShareTwoPairSumLaw_iff_pairLaw
 #print axioms Gtz.uniformTopOneUniqueTwoNegative_of_pairLaw
+-- Gtz/Reduction/PinnedAvoidingDuality.lean
+#print axioms Gtz.isAvoidingAt_naimarkSharpDesign_of_isPinnedAt
+#print axioms Gtz.isPinnedAt_naimarkSharpDesign_of_isAvoidingAt
+#print axioms Gtz.noPinnedTieAt_of_noAvoidingTieAt_dual
+#print axioms Gtz.noAvoidingTieAt_of_noPinnedTieAt_dual
+#print axioms Gtz.noPinnedTieAt_of_gtzWeighted_dual
+#print axioms Gtz.noPinnedTieAt_six_three_of_gtzWeighted
+#print axioms Gtz.gtzWeighted_six_three_iff_noPinnedTieAt
+#print axioms Gtz.gtzWeighted_six_three_iff_noAvoidingTieAt
+#print axioms Gtz.NoPrimitiveAvoidingTieSixThree
+#print axioms Gtz.exists_primitive_avoiding_of_primitive_pinned
+#print axioms Gtz.exists_primitive_pinned_of_primitive_avoiding
+#print axioms Gtz.noPrimitivePinnedTie_iff_noPrimitiveAvoidingTie
+#print axioms Gtz.gtzWeighted_six_three_iff_noPrimitivePinnedTie
+#print axioms Gtz.gtzWeighted_six_three_iff_noPrimitiveAvoidingTie
