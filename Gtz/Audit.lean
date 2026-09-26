@@ -2092,6 +2092,7 @@ import Gtz.Reduction.PinnedAvoidingDuality
 import Gtz.Reduction.RankThreeTower
 import Gtz.Reduction.PinnedCellEquivalence
 import Gtz.Reduction.PoleDrain
+import Gtz.Reduction.UniformShareTwoStratum
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -51080,3 +51081,12 @@ and the primitive tie package. -/
 #print axioms Gtz.exists_mulVec_eq_of_forall_ker
 #print axioms Gtz.sq_mulVec_dotProduct_le
 #print axioms Gtz.exists_earlier_dominates_of_forall_ker
+-- Gtz/Reduction/UniformShareTwoStratum.lean
+#print axioms Gtz.stratumPairCertificate
+#print axioms Gtz.stratumPairCertificate_mirror
+#print axioms Gtz.stratumPairLaw_of_coordinates
+#print axioms Gtz.two_mul_min_sq_le_of_threeTerm
+#print axioms Gtz.uniformShareTwoPairLaw_of_zeroShare_unitShare
+#print axioms Gtz.det_diag_sub_two_rankOne
+#print axioms Gtz.crossSq_ge_of_det_eq_zero
+#print axioms Gtz.det_mul_det_diag_sub_two_rankOne

@@ -8647,3 +8647,6 @@ import Gtz.Reduction.PinnedCellEquivalence
 -- drain, through-pole domination is monotone, and at the first covered time a through-pole
 -- dominator has a null vector that reads the pole.
 import Gtz.Reduction.PoleDrain
+-- The share-two pair law of U on its extremal stratum (a share-zero atom and a unit atom),
+-- with the margin 1/2160, and the rank-two identities of the normal frame.
+import Gtz.Reduction.UniformShareTwoStratum
