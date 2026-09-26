@@ -8610,3 +8610,6 @@ import Gtz.Wave.PlanarRungOne
 -- holds if and only if no tie has a common proximal outward weight normal. Also the kernel
 -- covering law and the first-order Gordan condition at every tie.
 import Gtz.Reduction.TieNormalForm
+-- The first-order local theorem at a tie: a positive stress and full rank give linear growth.
+-- The four uniform ties A, B, C, D carry exact stresses, so each one is a strict local minimum.
+import Gtz.Reduction.TieLocalTheorem
