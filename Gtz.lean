@@ -8664,3 +8664,5 @@ import Gtz.ClassLayer.ClassTwentyOne
 import Gtz.ClassLayer.ClassTwentyThree
 -- Class 23: exact refuters of the pair-minor rule and of the fourteen-triple family.
 import Gtz.ClassLayer.ClassTwentyThreeRefuters
+-- Class 55: the class statement and the share structure of its edges.
+import Gtz.ClassLayer.ClassFiftyFive

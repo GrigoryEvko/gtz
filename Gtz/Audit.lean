@@ -2099,6 +2099,7 @@ import Gtz.ClassLayer.ClassTwenty
 import Gtz.ClassLayer.ClassTwentyOne
 import Gtz.ClassLayer.ClassTwentyThree
 import Gtz.ClassLayer.ClassTwentyThreeRefuters
+import Gtz.ClassLayer.ClassFiftyFive
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -51375,3 +51376,7 @@ and the primitive tie package. -/
 #print axioms Gtz.class23FamilyFourteenDesign_not_dominates_refined
 #print axioms Gtz.IncoherentEdgeMeetingFamilyRuleOnClass
 #print axioms Gtz.not_incoherentEdgeMeetingFamilyRuleOnClass_23
+-- Gtz/ClassLayer/ClassFiftyFive.lean
+#print axioms Gtz.classFiftyFiveBlockedDominator_of_noPinnedTie
+#print axioms Gtz.noPinnedTieOnClassFiftyFive_of_noPinnedTieAt
+#print axioms Gtz.classFiftyFive_share_structure
