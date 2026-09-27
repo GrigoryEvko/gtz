@@ -2010,7 +2010,7 @@ theorem typeD_gapForm_eq_zero_imp (D : WeightedDesign 6 3) (hA : D.atom 3 = D.at
 /-! ## 19. The local theorem at each type-D tie -/
 
 /-- The coefficients of a chart gap are in `[-1, 1]`. -/
-private theorem abs_typeDGapCoeff_le (D : WeightedDesign 6 3) (C : Finset (Fin 6)) (c : Fin 6) :
+theorem abs_typeDGapCoeff_le (D : WeightedDesign 6 3) (C : Finset (Fin 6)) (c : Fin 6) :
     |typeDGapCoeff D C c| ≤ 1 := by
   have hc := D.weight_pos c
   have hle : D.weight c ≤ 1 := by
@@ -2021,7 +2021,7 @@ private theorem abs_typeDGapCoeff_le (D : WeightedDesign 6 3) (C : Finset (Fin 6
   split_ifs <;> constructor <;> linarith
 
 /-- A bound for an entry of a combination of six matrices with chart-gap coefficients. -/
-private theorem abs_sum_typeDGapCoeff_smul_le (D : WeightedDesign 6 3) (C : Finset (Fin 6))
+theorem abs_sum_typeDGapCoeff_smul_le (D : WeightedDesign 6 3) (C : Finset (Fin 6))
     (M : Fin 6 → Matrix (Fin 3) (Fin 3) ℝ) (β : ℝ) (i j : Fin 3) (hM : ∀ c, |M c i j| ≤ β) :
     |(∑ c, typeDGapCoeff D C c • M c) i j| ≤ 6 * β := by
   rw [Matrix.sum_apply]
@@ -2038,14 +2038,14 @@ private theorem abs_sum_typeDGapCoeff_smul_le (D : WeightedDesign 6 3) (C : Fins
     _ = 6 * β := by rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin]; ring
 
 /-- The chart norm is a bound for each entry of a light increment. -/
-private theorem abs_typeDLightInc_le (H : Fin 3 → Fin 3 → ℝ) (c : Fin 6) (i : Fin 3) :
+theorem abs_typeDLightInc_le (H : Fin 3 → Fin 3 → ℝ) (c : Fin 6) (i : Fin 3) :
     |typeDLightInc H c i| ≤ ‖H‖ := by
   fin_cases c <;> simp only [typeDLightInc, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk,
     Fin.isValue, Matrix.cons_val, Matrix.cons_val_zero, Matrix.cons_val_one, Pi.zero_apply,
     abs_zero] <;> first | exact norm_nonneg H | exact abs_apply_le_norm_chart H _ _
 
 /-- The total of the absolute atom coordinates is a bound for each atom coordinate. -/
-private theorem abs_atom_le (D : WeightedDesign 6 3) (c : Fin 6) (i : Fin 3) :
+theorem abs_designAtom_le_sum (D : WeightedDesign 6 3) (c : Fin 6) (i : Fin 3) :
     |D.atom c i| ≤ ∑ c, ∑ i, |D.atom c i| :=
   (Finset.single_le_sum (f := fun i => |D.atom c i|) (fun _ _ => abs_nonneg _)
     (Finset.mem_univ i)).trans
@@ -2085,7 +2085,7 @@ theorem typeD_chart_local_domination (D : WeightedDesign 6 3) (hA : D.atom 3 = D
       (fun c => vecMulVec (D.atom c) (typeDLightInc H c) + vecMulVec (typeDLightInc H c) (D.atom c))
       (2 * α * ‖H‖) i j fun c => by
         simp only [Matrix.add_apply, vecMulVec_apply]
-        have a1 := abs_atom_le D c i; have a2 := abs_atom_le D c j
+        have a1 := abs_designAtom_le_sum D c i; have a2 := abs_designAtom_le_sum D c j
         have b1 := abs_typeDLightInc_le H c i; have b2 := abs_typeDLightInc_le H c j
         calc |D.atom c i * typeDLightInc H c j + typeDLightInc H c i * D.atom c j|
             ≤ |D.atom c i| * |typeDLightInc H c j| + |typeDLightInc H c i| * |D.atom c j| := by
@@ -2240,5 +2240,95 @@ theorem typeD_local_domination (D : WeightedDesign 6 3) (hA : D.atom 3 = D.atom 
   rw [Matrix.star_eq_conjTranspose, Matrix.conjTranspose_eq_transpose_of_trivial,
     Matrix.transpose_transpose] at hpsdIff hpdIff
   exact ⟨k, typeDTight_mem_typeDFamily k, hpsdIff.mp hpsd, fun hne => hpdIff.mp (hpd hne)⟩
+
+/-! ## 20. The canonical stress in the chart at every tie with coplanar loose triples -/
+
+/-- **THE CANONICAL STRESS IN THE CHART, AT EACH TIE WITH COPLANAR LOOSE TRIPLES.** The squared
+Plücker coordinates `d_C` are a stress of the first-order forms of the twenty chart gaps. The
+chart keeps the frame atoms `a₀, a₁, a₄` and moves `a₃, a₂, a₅`. -/
+theorem sum_shadowDeterminant_mul_typeDGapForm_eq_zero (D : WeightedDesign 6 3) (htie : IsTie D)
+    (hcop : NonDominatingCoplanar D) (H : Fin 3 → Fin 3 → ℝ) :
+    ∑ C ∈ uniformTriples, shadowDeterminant D C * typeDGapForm D C H = 0 := by
+  classical
+  set t := D.weight with htdef
+  have ht : ∀ x, t x ≠ 0 := fun x => (D.weight_pos x).ne'
+  set v : ℝ → Fin 6 → Fin 3 → ℝ := fun s c => D.atom c + s • typeDLightInc H c with hv
+  set d : Finset (Fin 6) → ℝ → ℝ := fun T s => (∏ c ∈ T, t c) * rowPluecker (v s) T with hd
+  set d' : Finset (Fin 6) → ℝ := fun T => if hT : T.card = 3 then (∏ c ∈ T, t c)
+      * (2 * (rowRows D.atom (T.orderEmbOfFin hT)).det
+        * detLinearThree (rowRows D.atom (T.orderEmbOfFin hT))
+            (rowRows (typeDLightInc H) (T.orderEmbOfFin hT))) else 0 with hd'
+  have hderiv : ∀ T ∈ uniformTriples, HasDerivAt (d T) (d' T) 0 := by
+    intro T hT
+    have hT3 := mem_uniformTriples.mp hT
+    simp only [hd, hd', hT3, ↓reduceDIte]
+    exact (typeD_hasDerivAt_rowPluecker_line_of_card D.atom (typeDLightInc H) hT3).const_mul _
+  have hnonneg : ∀ T ∈ uniformTriples, ∀ s, 0 ≤ d T s := fun T _ s =>
+    mul_nonneg (Finset.prod_nonneg fun c _ => (D.weight_pos c).le) (rowPluecker_nonneg _ _)
+  have hv0 : v 0 = D.atom := by
+    funext c
+    simp only [hv, zero_smul, add_zero]
+  have hvrow : ∀ s, v s = typeDChartRow D (s • H) := fun s => by
+    rw [typeDChartRow_smul]
+  have himage : ∀ C ∈ uniformTriples, ∀ s,
+      ∑ T ∈ uniformTriples, normalizedWeightedKernel t C T * d T s
+        = (typeDChartGap D C (s • H)).det := by
+    intro C hC s
+    rw [det_typeDChartGap_eq_sum, ← hvrow s]
+    refine Finset.sum_congr rfl fun T hT => ?_
+    have hsymm := normalizedWeightedKernel_symm t (mem_uniformTriples.mp hC)
+      (mem_uniformTriples.mp hT)
+    have hdiv := weightedJohnsonCoeff_div_prod t ht T C
+    have hprod : (∏ c ∈ T, t c) ≠ 0 := Finset.prod_ne_zero_iff.mpr fun c _ => ht c
+    rw [hsymm, ← hdiv, ← htdef]
+    simp only [hd]
+    field_simp
+  have hcase : ∀ C ∈ uniformTriples,
+      (∑ T ∈ uniformTriples, normalizedWeightedKernel t C T * d T 0) = 0 ∨ d C 0 = 0 := by
+    intro C hC
+    by_cases hdom : Dominates D C
+    · left
+      rw [himage C hC 0, zero_smul, typeDChartGap_zero]
+      exact det_subsetSum_sub_one_eq_zero_of_isTie_of_dominates D htie
+        (mem_uniformTriples.mp hC) hdom
+    · right
+      simp only [hd, hv0]
+      rw [typeD_prod_weight_mul_rowPluecker_atom D (mem_uniformTriples.mp hC)]
+      exact hcop C (mem_uniformTriples.mp hC) hdom
+  have hkey := sum_mul_kernel_deriv_eq_zero (normalizedWeightedKernel t)
+    (fun C hC T hT => normalizedWeightedKernel_symm t (mem_uniformTriples.mp hC)
+      (mem_uniformTriples.mp hT)) d d' hderiv hnonneg hcase
+  have hform : ∀ C ∈ uniformTriples,
+      ∑ T ∈ uniformTriples, normalizedWeightedKernel t C T * d' T = typeDGapForm D C H := by
+    intro C hC
+    have hleft : HasDerivAt (fun s => ∑ T ∈ uniformTriples, normalizedWeightedKernel t C T * d T s)
+        (∑ T ∈ uniformTriples, normalizedWeightedKernel t C T * d' T) 0 :=
+      HasDerivAt.fun_sum fun T hT => (hderiv T hT).const_mul _
+    have hright : HasDerivAt (fun s : ℝ => (typeDChartGap D C (s • H)).det)
+        (typeDGapForm D C H) 0 := by
+      have hdet := hasDerivAt_det_fin_three (fun s : ℝ => typeDChartGap D C (s • H))
+        (typeDGapLinear D C H) 0 fun i j => by
+          have hentry : (fun s : ℝ => typeDChartGap D C (s • H) i j) = fun s : ℝ =>
+              (subsetSum D C - 1) i j + (s * typeDGapLinear D C H i j
+                + s ^ 2 * typeDGapQuadratic D C H i j) := by
+            funext s
+            rw [typeDChartGap_expand, typeDGapLinear_smul, typeDGapQuadratic_smul]
+            simp only [Matrix.add_apply, Matrix.smul_apply, smul_eq_mul]
+          rw [hentry]
+          have h1 := ((hasDerivAt_id' (0 : ℝ)).mul_const (typeDGapLinear D C H i j)).add
+            (((hasDerivAt_id' (0 : ℝ)).pow 2).mul_const (typeDGapQuadratic D C H i j))
+          exact (h1.const_add ((subsetSum D C - 1) i j)).congr_deriv (by simp)
+      rw [zero_smul, typeDChartGap_zero] at hdet
+      exact hdet
+    have hfun : (fun s => ∑ T ∈ uniformTriples, normalizedWeightedKernel t C T * d T s)
+        = fun s : ℝ => (typeDChartGap D C (s • H)).det := funext fun s => himage C hC s
+    rw [hfun] at hleft
+    exact hleft.unique hright
+  rw [← hkey]
+  refine Finset.sum_congr rfl fun C hC => ?_
+  rw [hform C hC]
+  simp only [hd, hv0]
+  rw [typeD_prod_weight_mul_rowPluecker_atom D (mem_uniformTriples.mp hC)]
+
 
 end Gtz

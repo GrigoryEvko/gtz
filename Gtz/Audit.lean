@@ -51537,3 +51537,9 @@ and the primitive tie package. -/
 #print axioms Gtz.classTwoTwenty_of_atomShare_eq_half
 #print axioms Gtz.blockedClassDominatorStatement_220_of_noPrimitivePinnedTieOnClass
 #print axioms Gtz.not_isTie_classTwoTwenty_of_hinge
+-- Gtz/ClassLayer/TypeDTieLocalTheorem.lean (the shared chart stress and bound helpers)
+#print axioms Gtz.abs_typeDGapCoeff_le
+#print axioms Gtz.abs_sum_typeDGapCoeff_smul_le
+#print axioms Gtz.abs_typeDLightInc_le
+#print axioms Gtz.abs_designAtom_le_sum
+#print axioms Gtz.sum_shadowDeterminant_mul_typeDGapForm_eq_zero
