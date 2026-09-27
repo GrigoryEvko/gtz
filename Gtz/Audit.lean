@@ -2108,6 +2108,7 @@ import Gtz.ClassLayer.ClassTwoTwenty
 import Gtz.ClassLayer.TypeCTieLocalTheorem
 import Gtz.ClassLayer.EqualPairTieLocalTheorem
 import Gtz.ClassLayer.KFourCornerFaceCover
+import Gtz.ClassLayer.ThreeLightCorner
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -51641,3 +51642,12 @@ and the primitive tie package. -/
 #print axioms Gtz.parseval_scaledRows
 #print axioms Gtz.scaledRows_dotProduct
 #print axioms Gtz.sum_sq_pairPlaneReadFirst_design
+-- Gtz/ClassLayer/ThreeLightCorner.lean
+#print axioms Gtz.threeLightCornerRow
+#print axioms Gtz.threeLightCorner_parseval
+#print axioms Gtz.threeLightCornerDot
+#print axioms Gtz.threeLightCorner_heavy_gram
+#print axioms Gtz.threeLightCorner_light_dependency
+#print axioms Gtz.threeLightCorner_heavy_normal_sq
+#print axioms Gtz.threeLightCorner_fixedChart_law
+#print axioms Gtz.threeLightCorner_fixedChart_margin

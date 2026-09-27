@@ -8685,3 +8685,5 @@ import Gtz.ClassLayer.EqualPairTieLocalTheorem
 -- The first-order face cover of a pair: it holds exactly when both projected shares are at least
 -- one half. The spike pair of the K4 matching corner sits on this boundary.
 import Gtz.ClassLayer.KFourCornerFaceCover
+-- The exact limit of the three-light corner of class 220 and its fixed-chart margin w.
+import Gtz.ClassLayer.ThreeLightCorner
