@@ -8682,3 +8682,6 @@ import Gtz.ClassLayer.TypeCTieLocalTheorem
 -- The local theorems at the type-A and type-B ties at their own weights, under the local rank
 -- six of the merged diamond tie.
 import Gtz.ClassLayer.EqualPairTieLocalTheorem
+-- The first-order face cover of a pair: it holds exactly when both projected shares are at least
+-- one half. The spike pair of the K4 matching corner sits on this boundary.
+import Gtz.ClassLayer.KFourCornerFaceCover
