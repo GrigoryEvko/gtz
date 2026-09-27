@@ -2105,6 +2105,7 @@ import Gtz.ClassLayer.ClassFiftyEight
 import Gtz.ClassLayer.ClassOneEightyFive
 import Gtz.ClassLayer.ClassOneEightyFiveIncoherentRefuter
 import Gtz.ClassLayer.ClassTwoTwenty
+import Gtz.ClassLayer.TypeCTieLocalTheorem
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -51543,3 +51544,37 @@ and the primitive tie package. -/
 #print axioms Gtz.abs_typeDLightInc_le
 #print axioms Gtz.abs_designAtom_le_sum
 #print axioms Gtz.sum_shadowDeterminant_mul_typeDGapForm_eq_zero
+-- Gtz/ClassLayer/TypeCTieLocalTheorem.lean
+#print axioms Gtz.fourThreeSplitDesign
+#print axioms Gtz.fourThreeSplitDesign_atom
+#print axioms Gtz.fourThreeMerge
+#print axioms Gtz.fourThreeLift
+#print axioms Gtz.fourThreeLift_injective
+#print axioms Gtz.fourThreeSplitDesign_atom_eq_merge
+#print axioms Gtz.subsetSum_fourThreeSplitDesign_image
+#print axioms Gtz.isTie_fourThreeSplitDesign
+#print axioms Gtz.typeDChart_local_domination_of_tightList
+#print axioms Gtz.typeDChart_design_local_domination
+#print axioms Gtz.typeCMergedDesign
+#print axioms Gtz.typeCMergedDesign_atom
+#print axioms Gtz.typeCMergedDesign_weight
+#print axioms Gtz.typeCLabel
+#print axioms Gtz.typeCLabel_injective
+#print axioms Gtz.subsetSum_typeCMergedDesign
+#print axioms Gtz.isTie_typeCMergedDesign
+#print axioms Gtz.isTie_typeCSplit
+#print axioms Gtz.typeC_tight_dominates
+#print axioms Gtz.typeC_shadowDeterminant_eq_zero_of_not_tight
+#print axioms Gtz.typeC_nonDominatingCoplanar
+#print axioms Gtz.typeC_merged_positivity
+#print axioms Gtz.typeC_apex_relations_light
+#print axioms Gtz.typeC_null_pairings
+#print axioms Gtz.typeC_null_basis
+#print axioms Gtz.typeCTightNull
+#print axioms Gtz.typeC_tightNull_mulVec
+#print axioms Gtz.typeC_tight_invariants
+#print axioms Gtz.typeC_chart_stress
+#print axioms Gtz.typeC_gapForm_eq_zero_imp
+#print axioms Gtz.typeC_chart_local_domination
+#print axioms Gtz.typeC_frame_det_ne_zero
+#print axioms Gtz.typeC_local_domination

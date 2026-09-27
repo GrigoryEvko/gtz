@@ -8677,3 +8677,5 @@ import Gtz.ClassLayer.ClassOneEightyFiveIncoherentRefuter
 -- Class 220: every equal-share design with nonzero pairings is in the class, and the class is
 -- the two-graph with no monochromatic four-set.
 import Gtz.ClassLayer.ClassTwoTwenty
+-- The local theorem at every type-C tie at its own weights: a positive stress and rank nine.
+import Gtz.ClassLayer.TypeCTieLocalTheorem
