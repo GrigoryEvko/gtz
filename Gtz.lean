@@ -8679,3 +8679,6 @@ import Gtz.ClassLayer.ClassOneEightyFiveIncoherentRefuter
 import Gtz.ClassLayer.ClassTwoTwenty
 -- The local theorem at every type-C tie at its own weights: a positive stress and rank nine.
 import Gtz.ClassLayer.TypeCTieLocalTheorem
+-- The local theorems at the type-A and type-B ties at their own weights, under the local rank
+-- six of the merged diamond tie.
+import Gtz.ClassLayer.EqualPairTieLocalTheorem

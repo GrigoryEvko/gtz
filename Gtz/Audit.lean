@@ -2106,6 +2106,7 @@ import Gtz.ClassLayer.ClassOneEightyFive
 import Gtz.ClassLayer.ClassOneEightyFiveIncoherentRefuter
 import Gtz.ClassLayer.ClassTwoTwenty
 import Gtz.ClassLayer.TypeCTieLocalTheorem
+import Gtz.ClassLayer.EqualPairTieLocalTheorem
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -51578,3 +51579,53 @@ and the primitive tie package. -/
 #print axioms Gtz.typeC_chart_local_domination
 #print axioms Gtz.typeC_frame_det_ne_zero
 #print axioms Gtz.typeC_local_domination
+-- Gtz/ClassLayer/EqualPairTieLocalTheorem.lean
+#print axioms Gtz.dominatingTriples
+#print axioms Gtz.mem_dominatingTriples
+#print axioms Gtz.trace_pos_of_posSemidef_of_secondInvariant_pos
+#print axioms Gtz.chart_local_domination_of_span
+#print axioms Gtz.local_domination_of_span
+#print axioms Gtz.exists_null_orthogonal_of_secondInvariant_nonpos
+#print axioms Gtz.add_atomMatrix_mulVec_adjugate_mulVec
+#print axioms Gtz.adjugate_null_of_dominates
+#print axioms Gtz.cross_decomposition
+#print axioms Gtz.cross_dotProduct_cross_cross
+#print axioms Gtz.adjugate_mulVec_dotProduct_of_symm
+#print axioms Gtz.atomPairGap_transpose
+#print axioms Gtz.pair_normal_equation
+#print axioms Gtz.dotProduct_eq_zero_of_two_pair_equations
+#print axioms Gtz.eq_zero_of_orthogonal_two_normals
+#print axioms Gtz.equalPairMergedDesign
+#print axioms Gtz.equalPairMergedDesign_atom
+#print axioms Gtz.subsetSum_equalPairMergedDesign
+#print axioms Gtz.isTie_equalPairMergedDesign
+#print axioms Gtz.dominates_of_equalPair
+#print axioms Gtz.nonDominatingCoplanar_of_equalPair
+#print axioms Gtz.equalPair_no_pairAnchor
+#print axioms Gtz.equalPair_atom_dotProduct_ne_zero
+#print axioms Gtz.equalPair_atom0_dotProduct_ne_zero
+#print axioms Gtz.secondInvariant_pos_of_equalPair
+#print axioms Gtz.det_pairGap_ne_zero_of_equalPair
+#print axioms Gtz.equalPairCopy
+#print axioms Gtz.card_equalPairCopy
+#print axioms Gtz.subsetSum_equalPairCopy
+#print axioms Gtz.dominates_equalPairCopy
+#print axioms Gtz.dotProduct_self_mul_gapForm_copy_sub
+#print axioms Gtz.EqualPairSeparation
+#print axioms Gtz.EqualPairMergedRank
+#print axioms Gtz.copyRow_eq_zero_of_separation
+#print axioms Gtz.gapForm_span_of_equalPair
+#print axioms Gtz.equalPair_chart_local_domination
+#print axioms Gtz.equalPair_local_domination
+#print axioms Gtz.MergedCoplanarTriples
+#print axioms Gtz.IsTypeATie
+#print axioms Gtz.IsTypeBTie
+#print axioms Gtz.isPrimitiveDesign_of_mergedCoplanarTriples
+#print axioms Gtz.typeA_triples_count
+#print axioms Gtz.typeB_triples_count
+#print axioms Gtz.tripleBracket_ne_zero_of_mergedCoplanarTriples
+#print axioms Gtz.typeDFrame_det_ne_zero_of_mergedCoplanarTriples
+#print axioms Gtz.equalPairSeparation_of_typeA
+#print axioms Gtz.equalPairSeparation_of_typeB
+#print axioms Gtz.typeA_local_domination
+#print axioms Gtz.typeB_local_domination
