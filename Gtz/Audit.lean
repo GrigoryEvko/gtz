@@ -2107,6 +2107,7 @@ import Gtz.ClassLayer.ClassOneEightyFiveIncoherentRefuter
 import Gtz.ClassLayer.ClassTwoTwenty
 import Gtz.ClassLayer.TypeCTieLocalTheorem
 import Gtz.ClassLayer.EqualPairTieLocalTheorem
+import Gtz.ClassLayer.EqualPairMergedRankProof
 import Gtz.ClassLayer.KFourCornerFaceCover
 import Gtz.ClassLayer.ThreeLightCorner
 import Gtz.Wave.IsotropicUnitQuadric
@@ -51632,6 +51633,45 @@ and the primitive tie package. -/
 #print axioms Gtz.equalPairSeparation_of_typeB
 #print axioms Gtz.typeA_local_domination
 #print axioms Gtz.typeB_local_domination
+-- Gtz/ClassLayer/EqualPairMergedRankProof.lean
+#print axioms Gtz.FrameTight
+#print axioms Gtz.FrameTight.symm
+#print axioms Gtz.FrameTight.nm_ne_zero
+#print axioms Gtz.FrameTight.nn_ne_zero
+#print axioms Gtz.FrameTight.nz_ne_zero_of_pos
+#print axioms Gtz.FrameTight.chainSpine
+#print axioms Gtz.FrameTight.chainRatio
+#print axioms Gtz.FrameTight.exists_scale
+#print axioms Gtz.FrameTight.swapX
+#print axioms Gtz.FrameTight.swapY
+#print axioms Gtz.frameTight_py_sq
+#print axioms Gtz.frameTight_px_sq
+#print axioms Gtz.frameTight_ratio_ne_of_swapX
+#print axioms Gtz.frameTight_ratio_ne_of_swapY
+#print axioms Gtz.frameTight_coefficients_eq_zero
+#print axioms Gtz.tripleBracket_smul_eq
+#print axioms Gtz.eq_zero_of_frame_combination
+#print axioms Gtz.exists_frame_coordinates
+#print axioms Gtz.exists_expansion_of_coplanar
+#print axioms Gtz.frame_relation_coordinates
+#print axioms Gtz.equalPairMergedWeight
+#print axioms Gtz.equalPairMergedWeight_zero
+#print axioms Gtz.equalPairMergedWeight_of_ne
+#print axioms Gtz.equalPairMergedWeight_pos
+#print axioms Gtz.equalPairMergedWeight_sum
+#print axioms Gtz.equalPairMergedCoeff
+#print axioms Gtz.equalPairMergedCoeff_of_ne
+#print axioms Gtz.equalPairMergedCoeff_zero
+#print axioms Gtz.equalPairMergedCoeff_of_mem
+#print axioms Gtz.equalPairMergedCoeff_of_notMem
+#print axioms Gtz.equalPair_kernel_relation
+#print axioms Gtz.equalPair_mem_dotProduct_ne_zero
+#print axioms Gtz.exists_frameTight_of_dominates
+#print axioms Gtz.equalPairMergedRank_of_diamondFrame
+#print axioms Gtz.equalPairMergedRank_of_typeA
+#print axioms Gtz.equalPairMergedRank_of_typeB
+#print axioms Gtz.typeA_local_domination_unconditional
+#print axioms Gtz.typeB_local_domination_unconditional
 -- Gtz/ClassLayer/KFourCornerFaceCover.lean
 #print axioms Gtz.pairPlaneReadFirst
 #print axioms Gtz.pairPlaneReadSecond
