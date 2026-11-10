@@ -3,59 +3,65 @@
 
 ## The statement
 
-A summed conic `N` of a `(6,3)` design reads one at every atom. A nonzero vector `x` is
-ISOTROPIC for `N` when `xᵀ N x = 0`.
+A summed conic `N` of a `(6,3)` design has the value one at each atom. A nonzero vector
+`x` is ISOTROPIC for `N` when `xᵀ N x = 0`.
 
 The theorem of this module: a `(6,3)` design that has a summed conic with an isotropic
-vector has a dominating triple. The design is not necessarily a crux. It is not
-necessarily a chart minimum.
+vector has a dominating triple. The theorem has no crux hypothesis and no minimality
+hypothesis.
 
 Four results follow.
 
 * A stress-free design with a negative chart objective has a positive definite summed
   conic. `SixThreeCrux.summedConic_posDef` gave this law only at a crux.
-* A design with a summed conic that is not positive definite has a dominating triple.
-* A design with a summed conic of rank one has a dominating triple. This result closes
+* A design with a summed conic that is not positive definite has a dominating triple. This
+  result includes the indefinite conic and the singular semidefinite conic.
+* A design with a summed conic of rank one has a dominating triple. This result completes
   rung one of the unit quadric ladder of `Gtz.Wave.UnitQuadricRankLadder`.
-* `PlanarZeroCentroidTarget` holds. `Gtz.Wave.PlanarRungOne` gave it as an open target.
+* `PlanarZeroCentroidTarget` is a theorem. `Gtz.Wave.PlanarRungOne` gave it as a target
+  without a proof.
 
-The open part of the `(6,3)` cell is the stress-free design with a positive definite
-summed conic. This module does not change that part.
+The part of the `(6,3)` cell without a proof is the stress-free design with a positive
+definite summed conic. This module does not change that part.
 
 ## The proof
 
-The proof is the proof of `SixThreeCrux.summedConic_posDef` at a free level `-s`.
+The proof is the proof of `SixThreeCrux.summedConic_posDef` at a general level `-s`.
 
-The dyad `x xᵀ` is symmetric, and its trace against the conic is zero. The spanning lemma
-`exists_coefficients_of_orthogonal_summedConic` writes the dyad as a combination
-`∑ a_c X_c` of the atom excesses `X_c = t_c g_c g_cᵀ - t_c 1`. Subtract the minimum of the
-coefficients, at the atom `d`, and add `ε` off `d`. The five-atom frame at the level `-s`
-is then
+The dyad `x xᵀ` is symmetric, and the trace of its product with the conic is zero. The
+spanning lemma `exists_coefficients_of_orthogonal_summedConic` writes the dyad as a
+combination `∑ a_c X_c` of the atom excesses `X_c = t_c g_c g_cᵀ - t_c 1`. The proof
+subtracts the minimum coefficient, which occurs at the atom `d`. The proof then adds `ε`
+at the five other atoms. The five-atom frame at the level `-s` is then
 
-    `x xᵀ + ε t_d 1 - ε t_d g_d g_dᵀ + s (S + 5 ε) 1`,
+    `x xᵀ + ε t_d 1 - ε t_d g_d g_dᵀ + s (S + 5 ε) 1`.
 
-with `S = ∑_c (a_c - a_d) > 0`. Cauchy-Schwarz makes this matrix positive definite at
-`ε = s S / (2 t_d (|g_d|² + 1))`. The five-atom frame law `lt_chartObjective_of_fiveFrame`
-then puts the chart objective above `-s`.
+The sum `S = ∑_c (a_c - a_d)` is positive. Cauchy-Schwarz makes this matrix positive
+definite at `ε = s S / (2 t_d (|g_d|² + 1))`. The five-atom frame law
+`lt_chartObjective_of_fiveFrame` then gives `-s < chartObjective`.
 
-The frame law is applicable when `s` is less than every weight. The crux proof used the
-chart value itself as the level, and the all-heavy field of a crux gave that condition.
-Here the level `s` is free. Every positive `s` below the least weight gives
-`-s < chartObjective`, so the chart objective is nonnegative. No minimality is necessary.
+The frame law is applicable when `s` is less than each weight. The crux proof used the
+chart value as the level. The all-heavy field of a crux gave that condition. In this
+module, `s` is a variable. A negative chart objective and the value
+`s = min (-chartObjective) (t_min / 2)` give a contradiction. No minimality is necessary.
 
 ## The planar target
 
-Put the six planar points `w_c` at height one: `g_c = (w_c, 1)`. The zero centroid and the
-plane frame equation are exactly Parseval for these atoms. The dyad of `e₃` reads one at
-every atom, and `e₁` is isotropic for it. The dominating triple of the lifted design gives
-the gap inequality at the vector `(direction, t)` for every `t`. `schurScalar_nonneg_iff`
-turns that family into the Schur complement of the target.
+The lift puts the six planar points `w_c` at height one: `g_c = (w_c, 1)`. The zero
+centroid, the plane frame equation and the weight sum are the entries of Parseval for
+these atoms. The dyad of `e₃` has the value one at each atom. The vector `e₁` is isotropic
+for this dyad.
+
+The dominating triple of the lifted design gives the gap inequality at the vector
+`(direction, t)` for each `t`. `schurScalar_nonneg_iff` gives the Schur complement of the
+target from these inequalities.
 
 ## Dependence
 
-The isotropic law takes `IsStressFreeDesign design` explicitly in its chart form. The
-three statements that give a dominating triple do not take it. The shipped walk
-`exists_dominating_sixThree_of_stress` closes a design with a stress.
+The two chart forms of the isotropic law have `IsStressFreeDesign design` as a hypothesis.
+The three statements that give a dominating triple do not have this hypothesis. The walk
+`exists_dominating_sixThree_of_stress` gives the dominating triple of a design with a
+stress.
 -/
 
 import Gtz.Wave.ConicLeverageFloor
@@ -70,11 +76,11 @@ namespace Gtz
 
 open Matrix
 
-/-! ### The frame law at a free level -/
+/-! ### The frame law at a general level -/
 
-/-- **The isotropic law at a free level.** A stress-free design has a summed conic with an
-isotropic vector. Then the chart objective is above `-slack`, for every positive `slack`
-below all six weights. -/
+/-- **The isotropic law at a general level.** A stress-free design has a summed conic with
+an isotropic vector. The variable `slack` is positive and less than each of the six
+weights. The chart objective is then more than `-slack`. -/
 theorem neg_lt_chartObjective_of_isotropic_summedConic (design : WeightedDesign 6 3)
     (hstressFree : IsStressFreeDesign design) (conic : Matrix (Fin 3) (Fin 3) ℝ)
     (hconic : IsSummedConic design conic) {probe : Fin 3 → ℝ} (hprobeNe : probe ≠ 0)
@@ -233,7 +239,8 @@ theorem summedConic_posDef_of_chartObjective_neg (design : WeightedDesign 6 3)
 /-! ### The dominating triple -/
 
 /-- A `(6,3)` design has a dominating triple when stress-freeness gives a nonnegative chart
-objective. The shipped walk closes the design with a stress. -/
+objective. The walk `exists_dominating_sixThree_of_stress` gives the triple of a design
+with a stress. -/
 private theorem exists_dominating_of_stressFree_imp_nonneg (design : WeightedDesign 6 3)
     (hvalue : IsStressFreeDesign design → 0 ≤ chartObjective (chartPointOfDesign design)) :
     ∃ selected : Finset (Fin 6), selected.card = 3 ∧ Dominates design selected := by
@@ -258,8 +265,9 @@ theorem exists_dominating_sixThree_of_isotropic_summedConic (design : WeightedDe
     chartObjective_nonneg_of_isotropic_summedConic design hstressFree conic hconic hprobeNe
       hprobeZero
 
-/-- **A SUMMED CONIC THAT IS NOT POSITIVE DEFINITE GIVES A DOMINATING TRIPLE.** The open
-part of the `(6,3)` cell is the design with a positive definite summed conic. -/
+/-- **A SUMMED CONIC THAT IS NOT POSITIVE DEFINITE GIVES A DOMINATING TRIPLE.** The
+statement includes the indefinite conic and the singular semidefinite conic. The part of
+the `(6,3)` cell without a proof is the design with a positive definite summed conic. -/
 theorem exists_dominating_sixThree_of_not_posDef_summedConic (design : WeightedDesign 6 3)
     (conic : Matrix (Fin 3) (Fin 3) ℝ) (hconic : IsSummedConic design conic)
     (hnot : ¬ conic.PosDef) :
@@ -268,7 +276,7 @@ theorem exists_dominating_sixThree_of_not_posDef_summedConic (design : WeightedD
     not_lt.mp fun hneg =>
       hnot (summedConic_posDef_of_chartObjective_neg design hstressFree conic hconic hneg)
 
-/-- **RUNG ONE IS CLOSED.** A `(6,3)` design with a summed conic that is the dyad of one
+/-- **RUNG ONE IS COMPLETED.** A `(6,3)` design with a summed conic that is the dyad of one
 direction has a dominating triple. A companion of the direction is the isotropic vector. -/
 theorem exists_dominating_sixThree_of_rankOne_summedConic (design : WeightedDesign 6 3)
     (direction : Fin 3 → ℝ) (hconic : IsSummedConic design (atomMatrix direction)) :
@@ -313,9 +321,9 @@ private def planarHeightLift (weight : Fin 6 → ℝ) (point : Fin 6 → Fin 2 �
     · simpa using hcentroid 1
     · simpa using hsum
 
-/-- **THE PLANAR TARGET HOLDS.** Every `(6,2)` design with zero weighted centroid has one
-triple with a nonnegative Schur complement in every direction. The lifted design has the
-dyad of `e₃` as a summed conic, and `e₁` is isotropic for that conic. -/
+/-- **THE PLANAR TARGET IS A THEOREM.** Each `(6,2)` design with zero weighted centroid has
+one triple with a nonnegative Schur complement in all directions. The lifted design has
+the dyad of `e₃` as a summed conic. The vector `e₁` is isotropic for that conic. -/
 theorem planarZeroCentroidTarget : PlanarZeroCentroidTarget := by
   intro weight point hpos hsum hcentroid hframe
   classical
