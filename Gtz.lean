@@ -8687,3 +8687,6 @@ import Gtz.ClassLayer.EqualPairTieLocalTheorem
 import Gtz.ClassLayer.KFourCornerFaceCover
 -- The exact limit of the three-light corner of class 220 and its fixed-chart margin w.
 import Gtz.ClassLayer.ThreeLightCorner
+-- An isotropic vector of the unit quadric gives a dominating triple at every (6,3) design. The
+-- module closes rung one of the unit quadric ladder and the planar zero-centroid target.
+import Gtz.Wave.IsotropicUnitQuadric

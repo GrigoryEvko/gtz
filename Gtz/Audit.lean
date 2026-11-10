@@ -2109,6 +2109,7 @@ import Gtz.ClassLayer.TypeCTieLocalTheorem
 import Gtz.ClassLayer.EqualPairTieLocalTheorem
 import Gtz.ClassLayer.KFourCornerFaceCover
 import Gtz.ClassLayer.ThreeLightCorner
+import Gtz.Wave.IsotropicUnitQuadric
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -51651,3 +51652,11 @@ and the primitive tie package. -/
 #print axioms Gtz.threeLightCorner_heavy_normal_sq
 #print axioms Gtz.threeLightCorner_fixedChart_law
 #print axioms Gtz.threeLightCorner_fixedChart_margin
+-- Gtz/Wave/IsotropicUnitQuadric.lean
+#print axioms Gtz.neg_lt_chartObjective_of_isotropic_summedConic
+#print axioms Gtz.chartObjective_nonneg_of_isotropic_summedConic
+#print axioms Gtz.summedConic_posDef_of_chartObjective_neg
+#print axioms Gtz.exists_dominating_sixThree_of_isotropic_summedConic
+#print axioms Gtz.exists_dominating_sixThree_of_not_posDef_summedConic
+#print axioms Gtz.exists_dominating_sixThree_of_rankOne_summedConic
+#print axioms Gtz.planarZeroCentroidTarget
