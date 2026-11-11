@@ -2111,6 +2111,8 @@ import Gtz.ClassLayer.EqualPairMergedRankProof
 import Gtz.ClassLayer.KFourCornerFaceCover
 import Gtz.ClassLayer.ThreeLightCorner
 import Gtz.Wave.IsotropicUnitQuadric
+import Gtz.Reduction.UniformCaseOneDefs
+import Gtz.Reduction.UniformCaseOneBridge
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -51700,3 +51702,25 @@ and the primitive tie package. -/
 #print axioms Gtz.exists_dominating_sixThree_of_not_posDef_summedConic
 #print axioms Gtz.exists_dominating_sixThree_of_rankOne_summedConic
 #print axioms Gtz.planarZeroCentroidTarget
+
+-- Gtz/Reduction/UniformCaseOneDefs.lean
+#print axioms Gtz.csDoubleGap
+#print axioms Gtz.CaseOneCore
+#print axioms Gtz.UniformCaseOne
+
+-- Gtz/Reduction/UniformCaseOneBridge.lean
+#print axioms Gtz.exists_dominating_triple_of_uniformCaseOne_of_W
+#print axioms Gtz.gtzOriginal_six_three_of_uniformCaseOne_of_W
+#print axioms Gtz.sum_mul_column_of_transpose_mul_self_eq_diagonal
+#print axioms Gtz.diagonal_nonneg_of_transpose_mul_self_eq_diagonal
+#print axioms Gtz.exists_orthogonal_of_transpose_mul_self_eq_diagonal
+#print axioms Gtz.fin_three_eq_of_distinct
+#print axioms Gtz.injective_vecCons_of_distinct
+#print axioms Gtz.det_mul_transpose_sub_one_eq
+#print axioms Gtz.atomMatrix_transpose_self
+#print axioms Gtz.exists_double_exchange_posSemidef_of_caseOneCore
+#print axioms Gtz.subsetSum_insert_erase
+#print axioms Gtz.card_insert_erase_eq_three
+#print axioms Gtz.uniformTripleDet_eq_prod_weight_mul_det_subsetSum_sub_one
+#print axioms Gtz.uniformCaseOne_of_caseOneCore
+#print axioms Gtz.gtzOriginal_six_three_of_caseOneCore_of_W

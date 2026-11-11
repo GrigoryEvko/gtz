@@ -8692,3 +8692,5 @@ import Gtz.ClassLayer.ThreeLightCorner
 -- An isotropic vector of the unit quadric gives a dominating triple at each (6,3) design. The
 -- module completes rung one of the unit quadric ladder and proves the planar target.
 import Gtz.Wave.IsotropicUnitQuadric
+import Gtz.Reduction.UniformCaseOneDefs
+import Gtz.Reduction.UniformCaseOneBridge
