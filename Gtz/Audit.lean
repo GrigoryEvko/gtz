@@ -2128,6 +2128,8 @@ import Gtz.Reduction.PinWeightLaw
 import Gtz.Reduction.LowerCellFan
 import Gtz.Reduction.WeightedPlueckerCertificate
 import Gtz.Reduction.WeightedCaseOneCertificates
+import Gtz.Reduction.PtolemyPositiveIdentity
+import Gtz.Reduction.OneSidedPlueckerRelaxation
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -51970,3 +51972,57 @@ and the primitive tie package. -/
 #print axioms Gtz.exists_dominates_insert_of_column
 #print axioms Gtz.exists_doubleExchange_of_column
 #print axioms Gtz.sixPoint_form_eq_neg_gapForm_compl
+#print axioms Gtz.weightedFourTwoDet
+#print axioms Gtz.weightedFourTwoDet_abs
+#print axioms Gtz.weightedFourTwo_triangle_local
+#print axioms Gtz.weightedFourTwo_star_local
+#print axioms Gtz.ptolemyWeighted_starForm_sum
+#print axioms Gtz.ptolemyWeighted_triangleForm_sum
+#print axioms Gtz.weightedFourTwo_triangle_certificate
+#print axioms Gtz.weightedFourTwo_star_certificate
+#print axioms Gtz.weightedFourTwo_crossSum_12_34
+#print axioms Gtz.weightedFourTwo_crossSum_13_24
+#print axioms Gtz.weightedFourTwo_crossSum_14_23
+#print axioms Gtz.weightedFourTwo_not_all_neg
+#print axioms Gtz.weightedFourTwo_exists_nonneg_of_signed
+#print axioms Gtz.weightedFourTwo_pairGapForm_eq
+#print axioms Gtz.pairBracket_threeTerm
+#print axioms Gtz.weightedFourTwo_exists_pairGapForm_nonneg
+#print axioms Gtz.weightedFourTwo_exists_det_gap_nonneg
+#print axioms Gtz.weightedFourTwo_exists_dominating_of_heavy
+#print axioms Gtz.weightedFourTwo_gtzWeighted
+#print axioms Gtz.weightedFourTwo_gtzWeightedAll_two
+#print axioms Gtz.ptolemyRow
+#print axioms Gtz.oneSidedPtolemy_certificate
+#print axioms Gtz.oneSidedPtolemy_exists_nonneg_row
+#print axioms Gtz.oneSidedPtolemy_square_certificate
+#print axioms Gtz.oneSidedPtolemy_square_lower_bound
+#print axioms Gtz.planeBracket
+#print axioms Gtz.planeGapDet
+#print axioms Gtz.planeBracket_threeTerm
+#print axioms Gtz.planeGapDet_eq_ptolemyRow
+#print axioms Gtz.exists_nonneg_planeGapDet_of_cyclic
+#print axioms Gtz.OneSidedWitness.code
+#print axioms Gtz.OneSidedWitness.vec
+#print axioms Gtz.OneSidedWitness.modulus
+#print axioms Gtz.OneSidedWitness.tau
+#print axioms Gtz.OneSidedWitness.weightTotal
+#print axioms Gtz.OneSidedWitness.bracket
+#print axioms Gtz.OneSidedWitness.r
+#print axioms Gtz.OneSidedWitness.configProdOne
+#print axioms Gtz.OneSidedWitness.configProdTwo
+#print axioms Gtz.OneSidedWitness.configProdThree
+#print axioms Gtz.OneSidedWitness.OneSidedAt
+#print axioms Gtz.OneSidedWitness.decidableOneSidedAt
+#print axioms Gtz.OneSidedWitness.IsRelation
+#print axioms Gtz.OneSidedWitness.decidableIsRelation
+#print axioms Gtz.OneSidedWitness.sumTo
+#print axioms Gtz.OneSidedWitness.memTriple
+#print axioms Gtz.OneSidedWitness.factor
+#print axioms Gtz.OneSidedWitness.coeff
+#print axioms Gtz.OneSidedWitness.row
+#print axioms Gtz.OneSidedWitness.bracket_ne_zero
+#print axioms Gtz.OneSidedWitness.modulus_pos_and_weight
+#print axioms Gtz.OneSidedWitness.oneSidedAt_witness
+#print axioms Gtz.OneSidedWitness.row_neg
+#print axioms Gtz.oneSided_weighted_sixThree_false

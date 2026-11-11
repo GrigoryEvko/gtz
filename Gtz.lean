@@ -8709,3 +8709,5 @@ import Gtz.Reduction.PinWeightLaw
 import Gtz.Reduction.LowerCellFan
 import Gtz.Reduction.WeightedPlueckerCertificate
 import Gtz.Reduction.WeightedCaseOneCertificates
+import Gtz.Reduction.PtolemyPositiveIdentity
+import Gtz.Reduction.OneSidedPlueckerRelaxation
