@@ -8701,3 +8701,5 @@ import Gtz.Reduction.UniformCaseOneChain
 import Gtz.Reduction.UniformDepthRule
 import Gtz.Reduction.SingleFrameLaw
 import Gtz.Reduction.UniformCaseOneWeak
+import Gtz.Reduction.UniformPolarCover
+import Gtz.Reduction.UniformPairSum

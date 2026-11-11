@@ -2120,6 +2120,8 @@ import Gtz.Reduction.UniformCaseOneChain
 import Gtz.Reduction.UniformDepthRule
 import Gtz.Reduction.SingleFrameLaw
 import Gtz.Reduction.UniformCaseOneWeak
+import Gtz.Reduction.UniformPolarCover
+import Gtz.Reduction.UniformPairSum
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -51830,3 +51832,34 @@ and the primitive tie package. -/
 #print axioms Gtz.uniformSomeDeterminantNonneg_of_gtzOriginal
 #print axioms Gtz.gtzOriginal_six_three_iff_someDeterminantNonneg
 #print axioms Gtz.gtzOriginal_six_three_iff_not_exists_all_neg
+
+-- Gtz/Reduction/UniformPolarCover.lean
+#print axioms Gtz.polarBudget_square_le
+#print axioms Gtz.polarBudgetWeight
+#print axioms Gtz.polarBudgetWeight_pos
+#print axioms Gtz.polarBudgetTotal
+#print axioms Gtz.polarBudgetTotal_pos
+#print axioms Gtz.polarBudgetTotal_eq
+#print axioms Gtz.polarBudgetRatio
+#print axioms Gtz.polarBudgetRatio_nonneg
+#print axioms Gtz.polarBudgetWeight_div_mul_ratio
+#print axioms Gtz.polarBudgetRatio_mul
+#print axioms Gtz.polarBudgetDesign
+#print axioms Gtz.exists_dominating_triple_of_polarFrame
+#print axioms Gtz.exists_dominating_triple_mem_of_polarBudget
+#print axioms Gtz.exists_dominating_triple_mem_of_uniform_leverage
+#print axioms Gtz.exists_dominating_triple_mem_of_uniform_diagonal
+#print axioms Gtz.projectionOfDesign_naimarkDual_diag_of_uniform
+#print axioms Gtz.dominates_naimarkDual_iff_dominates_compl_of_uniform
+#print axioms Gtz.exists_dominating_triple_not_mem_of_uniform_diagonal
+#print axioms Gtz.exists_dominating_triple_of_uniform_diagonal_outside
+
+-- Gtz/Reduction/UniformPairSum.lean
+#print axioms Gtz.ne_of_mem_compl_pair
+#print axioms Gtz.sum_compl_uniformTripleDet_pair
+#print axioms Gtz.sum_compl_uniformTripleDet_pair_projection
+#print axioms Gtz.projectionOfDesign_eq_dotProduct_div_six
+#print axioms Gtz.sum_compl_uniformTripleDet_pair_gram
+#print axioms Gtz.compl_pair_nonempty
+#print axioms Gtz.exists_uniformTripleDet_nonneg_of_pairSum_nonneg
+#print axioms Gtz.exists_uniformTripleDet_nonneg_of_pairDet_ge
