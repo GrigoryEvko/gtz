@@ -2122,6 +2122,7 @@ import Gtz.Reduction.SingleFrameLaw
 import Gtz.Reduction.UniformCaseOneWeak
 import Gtz.Reduction.UniformPolarCover
 import Gtz.Reduction.UniformPairSum
+import Gtz.Reduction.UnitQuadricStep
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -51863,3 +51864,19 @@ and the primitive tie package. -/
 #print axioms Gtz.compl_pair_nonempty
 #print axioms Gtz.exists_uniformTripleDet_nonneg_of_pairSum_nonneg
 #print axioms Gtz.exists_uniformTripleDet_nonneg_of_pairDet_ge
+#print axioms Gtz.trace_summedConic_mul_combination
+#print axioms Gtz.eq_zero_of_posDef_of_posSemidef_of_trace_mul_nonpos
+#print axioms Gtz.HasPosDefUnitQuadric
+#print axioms Gtz.posDef_of_hasPosDefUnitQuadric
+#print axioms Gtz.exists_dominating_sixThree_of_not_hasPosDefUnitQuadric
+#print axioms Gtz.hasPosDefUnitQuadric_of_forall_not_dominates
+#print axioms Gtz.not_hasPosDefUnitQuadric_of_posSemidef_combination
+#print axioms Gtz.exists_dominating_sixThree_of_posSemidef_combination
+#print axioms Gtz.exists_posSemidef_combination_of_not_hasPosDefUnitQuadric
+#print axioms Gtz.not_hasPosDefUnitQuadric_iff_exists_posSemidef_combination
+#print axioms Gtz.exists_uniformTriple_dominating_of_posSemidef_combination
+#print axioms Gtz.exists_uniformTriple_dominating_of_dual_not_hasPosDefUnitQuadric
+#print axioms Gtz.exists_uniformTriple_dominating_of_dual_posSemidef_combination
+#print axioms Gtz.exists_naimarkDual_hasPosDefUnitQuadric_of_forall_not_dominates
+#print axioms Gtz.uniform_counterexample_shape
+#print axioms Gtz.gtzOriginal_six_three_iff_no_posDefUnitQuadric_counterexample
