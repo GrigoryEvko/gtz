@@ -2124,6 +2124,7 @@ import Gtz.Reduction.UniformPolarCover
 import Gtz.Reduction.UniformPairSum
 import Gtz.Reduction.UnitQuadricStep
 import Gtz.Reduction.WeightedCaseOne
+import Gtz.Reduction.PinWeightLaw
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -51905,3 +51906,12 @@ and the primitive tie package. -/
 #print axioms Gtz.weightedCaseOneStrict_and_someDeterminantNonneg_of_gtzWeighted
 #print axioms Gtz.weightedRow_sum_schurDet
 #print axioms Gtz.weighted_exists_pair_of_row
+#print axioms Gtz.weight_mul_leverageOf_naimarkSharpDesign
+#print axioms Gtz.exists_dominating_triple_not_mem_of_totalGapReading_le
+#print axioms Gtz.exists_posDef_triple_mem_of_one_lt_totalGapReading
+#print axioms Gtz.totalGapReading_le_one_of_isTie_sixThree
+#print axioms Gtz.hasDominatingSubset_of_outside_weightedWindow
+#print axioms Gtz.one_third_lt_totalGapReading_of_isPinnedAt
+#print axioms Gtz.weight_mul_leverageOf_lt_of_isAvoidingAt
+#print axioms Gtz.isPrimitiveDesign_of_isTie_of_isPinnedAt
+#print axioms Gtz.pinnedWindow_of_isTie_of_isPinnedAt
