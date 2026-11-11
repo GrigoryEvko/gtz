@@ -8704,3 +8704,4 @@ import Gtz.Reduction.UniformCaseOneWeak
 import Gtz.Reduction.UniformPolarCover
 import Gtz.Reduction.UniformPairSum
 import Gtz.Reduction.UnitQuadricStep
+import Gtz.Reduction.WeightedCaseOne

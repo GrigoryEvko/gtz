@@ -2123,6 +2123,7 @@ import Gtz.Reduction.UniformCaseOneWeak
 import Gtz.Reduction.UniformPolarCover
 import Gtz.Reduction.UniformPairSum
 import Gtz.Reduction.UnitQuadricStep
+import Gtz.Reduction.WeightedCaseOne
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -51880,3 +51881,27 @@ and the primitive tie package. -/
 #print axioms Gtz.exists_naimarkDual_hasPosDefUnitQuadric_of_forall_not_dominates
 #print axioms Gtz.uniform_counterexample_shape
 #print axioms Gtz.gtzOriginal_six_three_iff_no_posDefUnitQuadric_counterexample
+#print axioms Gtz.dominates_insert_erase_iff
+#print axioms Gtz.dominates_singleExchange_iff
+#print axioms Gtz.dominates_doubleExchange_iff
+#print axioms Gtz.gapForm_insert_erase
+#print axioms Gtz.eq_zero_of_gapForm_nonpos_of_caps
+#print axioms Gtz.weight_add_weight_lt_one_of_three_le
+#print axioms Gtz.eq_zero_of_gapForm_nonpos_both
+#print axioms Gtz.nonempty_of_card_three
+#print axioms Gtz.eq_zero_of_gapForm_nonpos_bisection
+#print axioms Gtz.not_twoLow_compl_of_twoLow
+#print axioms Gtz.det_compl_nonpos_of_twoLow
+#print axioms Gtz.not_dominates_singleExchange_of_twoLow
+#print axioms Gtz.WeightedCaseOne
+#print axioms Gtz.WeightedCaseOneStrict
+#print axioms Gtz.WeightedSomeDeterminantNonneg
+#print axioms Gtz.weightedCaseOneStrict_of_weightedCaseOne
+#print axioms Gtz.gtzWeighted_six_three_of_weightedCaseOne_of_someDeterminantNonneg
+#print axioms Gtz.gtzWeightedAll_three_of_weightedCaseOne_of_someDeterminantNonneg
+#print axioms Gtz.weightedSomeDeterminantNonneg_of_gtzWeighted
+#print axioms Gtz.exists_exchange_of_inter_card_two
+#print axioms Gtz.weightedCaseOneStrict_of_gtzWeighted
+#print axioms Gtz.weightedCaseOneStrict_and_someDeterminantNonneg_of_gtzWeighted
+#print axioms Gtz.weightedRow_sum_schurDet
+#print axioms Gtz.weighted_exists_pair_of_row
