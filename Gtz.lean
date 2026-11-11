@@ -8706,3 +8706,4 @@ import Gtz.Reduction.UniformPairSum
 import Gtz.Reduction.UnitQuadricStep
 import Gtz.Reduction.WeightedCaseOne
 import Gtz.Reduction.PinWeightLaw
+import Gtz.Reduction.LowerCellFan

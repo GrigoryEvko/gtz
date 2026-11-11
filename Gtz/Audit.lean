@@ -2125,6 +2125,7 @@ import Gtz.Reduction.UniformPairSum
 import Gtz.Reduction.UnitQuadricStep
 import Gtz.Reduction.WeightedCaseOne
 import Gtz.Reduction.PinWeightLaw
+import Gtz.Reduction.LowerCellFan
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -51915,3 +51916,24 @@ and the primitive tie package. -/
 #print axioms Gtz.weight_mul_leverageOf_lt_of_isAvoidingAt
 #print axioms Gtz.isPrimitiveDesign_of_isTie_of_isPinnedAt
 #print axioms Gtz.pinnedWindow_of_isTie_of_isPinnedAt
+#print axioms Gtz.reducedTarget
+#print axioms Gtz.scaledSubsetSum
+#print axioms Gtz.lowerCellGap
+#print axioms Gtz.reducedTarget_transpose
+#print axioms Gtz.scaledSubsetSum_transpose
+#print axioms Gtz.lowerCellGap_transpose
+#print axioms Gtz.scaledSubsetSum_const
+#print axioms Gtz.sum_orderEmbOfFin_card_eq_sum
+#print axioms Gtz.atomMatrix_sqrt_smul_mulVec
+#print axioms Gtz.exists_posSemidef_lowerCellGap
+#print axioms Gtz.dominates_of_lowerCellGap_multiplier
+#print axioms Gtz.exists_dominating_of_lowerCell
+#print axioms Gtz.exists_dominating_of_lowerCellCertificate
+#print axioms Gtz.lowerCellGap_one
+#print axioms Gtz.exists_dominating_triple_of_scaledFan
+#print axioms Gtz.exists_dominating_triple_of_fan
+#print axioms Gtz.posSemidef_subsetSum_lowerCell
+#print axioms Gtz.exists_dominating_triple_of_fanWithSlack
+#print axioms Gtz.not_posDef_scaledGap_of_isTie
+#print axioms Gtz.exists_dominating_triple_of_planarCertificate
+#print axioms Gtz.exists_dominating_triple_of_polePlane
