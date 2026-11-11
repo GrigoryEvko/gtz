@@ -8707,3 +8707,5 @@ import Gtz.Reduction.UnitQuadricStep
 import Gtz.Reduction.WeightedCaseOne
 import Gtz.Reduction.PinWeightLaw
 import Gtz.Reduction.LowerCellFan
+import Gtz.Reduction.WeightedPlueckerCertificate
+import Gtz.Reduction.WeightedCaseOneCertificates

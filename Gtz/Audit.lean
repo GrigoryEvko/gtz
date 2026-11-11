@@ -2126,6 +2126,8 @@ import Gtz.Reduction.UnitQuadricStep
 import Gtz.Reduction.WeightedCaseOne
 import Gtz.Reduction.PinWeightLaw
 import Gtz.Reduction.LowerCellFan
+import Gtz.Reduction.WeightedPlueckerCertificate
+import Gtz.Reduction.WeightedCaseOneCertificates
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -51937,3 +51939,34 @@ and the primitive tie package. -/
 #print axioms Gtz.not_posDef_scaledGap_of_isTie
 #print axioms Gtz.exists_dominating_triple_of_planarCertificate
 #print axioms Gtz.exists_dominating_triple_of_polePlane
+#print axioms Gtz.framePluecker
+#print axioms Gtz.framePluecker_of_card
+#print axioms Gtz.framePluecker_scaledAtomRows_sq
+#print axioms Gtz.plueckerGapForm
+#print axioms Gtz.plueckerNormSq
+#print axioms Gtz.plueckerProductPart
+#print axioms Gtz.plueckerGapForm_scaledAtomRows
+#print axioms Gtz.plueckerNormSq_scaledAtomRows
+#print axioms Gtz.plueckerProductPart_nonneg
+#print axioms Gtz.plueckerProductPart_pos_of_forall_neg
+#print axioms Gtz.WeightedPlueckerCertificate
+#print axioms Gtz.WeightedPlueckerCertificate.ofSquares
+#print axioms Gtz.WeightedPlueckerCertificate.not_forall_neg
+#print axioms Gtz.exists_nonneg_weightedTripleDet_of_certificate
+#print axioms Gtz.weightedTripleDet_weight_eq
+#print axioms Gtz.exists_det_subsetSum_sub_one_nonneg_of_certificate
+#print axioms Gtz.weightedSomeDeterminantNonneg_of_certificates
+#print axioms Gtz.levelTwo_pencil_core
+#print axioms Gtz.weightedJohnsonCoeff_triple_self
+#print axioms Gtz.weightedJohnsonCoeff_triple_swap
+#print axioms Gtz.levelTwo_pencil_no_identity
+#print axioms Gtz.trace_mul_atomMatrix_eq_atomForm
+#print axioms Gtz.sum_weight_mul_atomForm_eq_trace
+#print axioms Gtz.exists_atomForm_ge_one_of_column
+#print axioms Gtz.form_nonpos_of_lorentz
+#print axioms Gtz.posSemidef_atomMatrix_sub_of_lorentz
+#print axioms Gtz.one_le_or_nonpos_of_posSemidef_atomMatrix_sub
+#print axioms Gtz.dominates_insert_of_columnForm
+#print axioms Gtz.exists_dominates_insert_of_column
+#print axioms Gtz.exists_doubleExchange_of_column
+#print axioms Gtz.sixPoint_form_eq_neg_gapForm_compl
