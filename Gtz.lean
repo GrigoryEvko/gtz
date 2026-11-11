@@ -8698,3 +8698,4 @@ import Gtz.Reduction.UniformCaseOneCoreAlgebra
 import Gtz.Reduction.UniformCaseOneCoreTriangle
 import Gtz.Reduction.UniformCaseOneCore
 import Gtz.Reduction.UniformCaseOneChain
+import Gtz.Reduction.UniformDepthRule

@@ -2117,6 +2117,7 @@ import Gtz.Reduction.UniformCaseOneCoreAlgebra
 import Gtz.Reduction.UniformCaseOneCoreTriangle
 import Gtz.Reduction.UniformCaseOneCore
 import Gtz.Reduction.UniformCaseOneChain
+import Gtz.Reduction.UniformDepthRule
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -51802,3 +51803,13 @@ and the primitive tie package. -/
 #print axioms Gtz.uniformCaseOne
 #print axioms Gtz.gtzOriginal_six_three_of_W
 #print axioms Gtz.gtzOriginal_six_three_iff_W
+
+-- Gtz/Reduction/UniformDepthRule.lean
+#print axioms Gtz.uniformDepth
+#print axioms Gtz.sum_uniformTripleDet_compl
+#print axioms Gtz.sum_uniformDepth
+#print axioms Gtz.exists_uniformDepth_ge
+#print axioms Gtz.UniformDeepDominator
+#print axioms Gtz.uniformDominatorOfNonpositiveDeterminants_of_deep
+#print axioms Gtz.gtzOriginal_six_three_of_deep
+#print axioms Gtz.gtzOriginal_six_three_iff_deep
