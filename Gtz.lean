@@ -8699,3 +8699,4 @@ import Gtz.Reduction.UniformCaseOneCoreTriangle
 import Gtz.Reduction.UniformCaseOneCore
 import Gtz.Reduction.UniformCaseOneChain
 import Gtz.Reduction.UniformDepthRule
+import Gtz.Reduction.SingleFrameLaw
