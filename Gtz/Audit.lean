@@ -2113,6 +2113,10 @@ import Gtz.ClassLayer.ThreeLightCorner
 import Gtz.Wave.IsotropicUnitQuadric
 import Gtz.Reduction.UniformCaseOneDefs
 import Gtz.Reduction.UniformCaseOneBridge
+import Gtz.Reduction.UniformCaseOneCoreAlgebra
+import Gtz.Reduction.UniformCaseOneCoreTriangle
+import Gtz.Reduction.UniformCaseOneCore
+import Gtz.Reduction.UniformCaseOneChain
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -51724,3 +51728,77 @@ and the primitive tie package. -/
 #print axioms Gtz.uniformTripleDet_eq_prod_weight_mul_det_subsetSum_sub_one
 #print axioms Gtz.uniformCaseOne_of_caseOneCore
 #print axioms Gtz.gtzOriginal_six_three_of_caseOneCore_of_W
+
+-- Gtz/Reduction/UniformCaseOneCoreAlgebra.lean
+#print axioms Gtz.caseOne_binaryForm_nonneg
+#print axioms Gtz.caseOne_gapForm_nonneg
+#print axioms Gtz.caseOne_coupling_sq_le
+#print axioms Gtz.caseOne_amgm_weighted
+#print axioms Gtz.caseOne_kappa_product_le
+#print axioms Gtz.caseOne_schur_det
+#print axioms Gtz.caseOne_schur_trace
+#print axioms Gtz.caseOne_nonneg_pair
+#print axioms Gtz.caseOne_schur_of_defect
+#print axioms Gtz.caseOne_abs_lt_of_sq_lt
+#print axioms Gtz.caseOne_triple_product_lt
+#print axioms Gtz.caseOne_far_H_lt
+#print axioms Gtz.caseOne_far_qu
+#print axioms Gtz.caseOne_kk_nonneg
+#print axioms Gtz.caseOne_kk_bounds
+#print axioms Gtz.caseOne_farVertex_ordered
+#print axioms Gtz.caseOne_farVertex_core
+#print axioms Gtz.caseOne_convex_bounds
+#print axioms Gtz.caseOne_shear_sq_le
+#print axioms Gtz.caseOne_farVertex_point
+
+-- Gtz/Reduction/UniformCaseOneCoreTriangle.lean
+#print axioms Gtz.caseOneE
+#print axioms Gtz.caseOneE_comm
+#print axioms Gtz.CaseOneTriangle
+#print axioms Gtz.caseOne_abs_le_of_sq_le
+#print axioms Gtz.CaseOneTriangle.exists_good_of_row
+#print axioms Gtz.CaseOneTriangle.exists_good_of_two_rows
+#print axioms Gtz.caseOne_tilt_weight_nonneg
+#print axioms Gtz.CaseOneTriangle.thirdX
+#print axioms Gtz.CaseOneTriangle.thirdY
+#print axioms Gtz.CaseOneTriangle.tilt_inner_sum
+#print axioms Gtz.CaseOneTriangle.tilt_inner_defect
+#print axioms Gtz.CaseOneTriangle.exists_good_of_tilt
+#print axioms Gtz.CaseOneTriangle.exists_good_of_far
+
+-- Gtz/Reduction/UniformCaseOneCore.lean
+#print axioms Gtz.caseOne_gapForm_nonneg'
+#print axioms Gtz.caseOne_pairForm_nonneg
+#print axioms Gtz.caseOne_csDoubleGap_isHermitian
+#print axioms Gtz.caseOne_csDoubleGap_form
+#print axioms Gtz.caseOneDefect
+#print axioms Gtz.caseOneDefect_comm
+#print axioms Gtz.caseOne_posSemidef_of_defect
+#print axioms Gtz.caseOneDefect_of_gnomonic
+#print axioms Gtz.caseOne_transpose_mul_self
+#print axioms Gtz.caseOne_row_dot
+#print axioms Gtz.caseOne_col_dot
+#print axioms Gtz.caseOne_row_unit
+#print axioms Gtz.caseOne_col_unit
+#print axioms Gtz.caseOne_fin_three_cases
+#print axioms Gtz.caseOne_fin_three_others
+#print axioms Gtz.caseOne_exists_pair_of_row
+#print axioms Gtz.caseOne_third_coordinate_bounds
+#print axioms Gtz.caseOne_sq_mul_div
+#print axioms Gtz.caseOne_sq_mul_div_sq
+#print axioms Gtz.caseOne_sq_mul_div_div
+#print axioms Gtz.caseOneTriangleOfFrame
+#print axioms Gtz.caseOne_radius_eq
+#print axioms Gtz.caseOne_radius_le_five
+#print axioms Gtz.caseOne_radius_le_ten
+#print axioms Gtz.caseOne_radius_gt_five
+#print axioms Gtz.caseOne_beta_bounds
+#print axioms Gtz.caseOne_coupling_sq
+#print axioms Gtz.caseOne_exists_tilt_one
+#print axioms Gtz.caseOne_exists_tilt
+#print axioms Gtz.caseOneCore
+
+-- Gtz/Reduction/UniformCaseOneChain.lean
+#print axioms Gtz.uniformCaseOne
+#print axioms Gtz.gtzOriginal_six_three_of_W
+#print axioms Gtz.gtzOriginal_six_three_iff_W

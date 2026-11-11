@@ -8694,3 +8694,7 @@ import Gtz.ClassLayer.ThreeLightCorner
 import Gtz.Wave.IsotropicUnitQuadric
 import Gtz.Reduction.UniformCaseOneDefs
 import Gtz.Reduction.UniformCaseOneBridge
+import Gtz.Reduction.UniformCaseOneCoreAlgebra
+import Gtz.Reduction.UniformCaseOneCoreTriangle
+import Gtz.Reduction.UniformCaseOneCore
+import Gtz.Reduction.UniformCaseOneChain
