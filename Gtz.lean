@@ -8714,3 +8714,4 @@ import Gtz.Reduction.OneSidedPlueckerRelaxation
 import Gtz.Reduction.WeightedCaseOneFacet
 import Gtz.Reduction.WeightedCaseOneLawW
 import Gtz.Reduction.WeightedCaseOneLimit
+import Gtz.Reduction.GenericDesignReduction

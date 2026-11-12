@@ -2133,6 +2133,7 @@ import Gtz.Reduction.OneSidedPlueckerRelaxation
 import Gtz.Reduction.WeightedCaseOneFacet
 import Gtz.Reduction.WeightedCaseOneLawW
 import Gtz.Reduction.WeightedCaseOneLimit
+import Gtz.Reduction.GenericDesignReduction
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -52150,3 +52151,62 @@ and the primitive tie package. -/
 #print axioms Gtz.sum_transferDirection
 #print axioms Gtz.exists_chartDominates_doubleExchange_through_pole_of_det_nonneg
 #print axioms Gtz.weightedCaseOne_facet_matrix
+#print axioms Gtz.gtzWeightedAll_three_of_weightedCaseOneStrict_of_someDeterminantNonneg
+#print axioms Gtz.gtzWeightedAll_three_of_lawW_of_someDeterminantNonneg
+#print axioms Gtz.gtzWeightedAll_three_iff_strict_and_someDeterminantNonneg
+#print axioms Gtz.gtzOriginal_rank_three_of_lawW_of_someDeterminantNonneg
+#print axioms Gtz.det_sub_smul_diagonal_ne_zero_of_ne_zero
+#print axioms Gtz.scaledMinorCharpoly
+#print axioms Gtz.exists_generic_step_of_ne_zero
+#print axioms Gtz.balanceDirection
+#print axioms Gtz.balanceDirection_donor
+#print axioms Gtz.balanceDirection_of_ne
+#print axioms Gtz.inv_cast_sub_one_pos
+#print axioms Gtz.balanceDirection_ne_zero
+#print axioms Gtz.neg_one_le_balanceDirection
+#print axioms Gtz.sum_balanceDirection
+#print axioms Gtz.SubsetDetGeneric
+#print axioms Gtz.RankDetGeneric
+#print axioms Gtz.rankDetGeneric_of_subsetDetGeneric
+#print axioms Gtz.subsetDetGeneric_iff_chartMinor_ne_zero
+#print axioms Gtz.exists_subsetDetGeneric_design
+#print axioms Gtz.gtzWeighted_of_subsetDetGeneric
+#print axioms Gtz.gtzWeighted_of_size_lt_two
+#print axioms Gtz.gtzWeighted_of_detGeneric
+#print axioms Gtz.rankDetGeneric_iff_detGeneric
+#print axioms Gtz.leverageOf_ne_one_of_subsetDetGeneric
+#print axioms Gtz.pairGapMinor_ne_zero_of_subsetDetGeneric
+#print axioms Gtz.columnSide_ne_zero_of_subsetDetGeneric
+#print axioms Gtz.rowSide_ne_zero_of_subsetDetGeneric
+#print axioms Gtz.doubleGapDet_ne_zero_of_subsetDetGeneric
+#print axioms Gtz.detGeneric_of_subsetDetGeneric
+#print axioms Gtz.hasDominatingSubset_of_not_stressFree
+#print axioms Gtz.gtzWeighted_six_three_of_subsetDetGeneric_of_stressFree
+#print axioms Gtz.gtzWeighted_six_three_of_detGeneric_of_stressFree
+#print axioms Gtz.gtzWeighted_six_three_of_subsetDetGeneric_of_noParallelPair
+#print axioms Gtz.gtzWeighted_six_three_of_strict_of_det_at_generic
+#print axioms Gtz.frameChart
+#print axioms Gtz.frameChart_transpose
+#print axioms Gtz.frameChart_mul_self
+#print axioms Gtz.trace_frameChart
+#print axioms Gtz.det_frameChart_submatrix_ne_zero
+#print axioms Gtz.vandermondeFrame
+#print axioms Gtz.det_vandermondeFrame_submatrix_ne_zero
+#print axioms Gtz.det_add_smul_ne_zero
+#print axioms Gtz.movedFrame
+#print axioms Gtz.movedFrame_zero
+#print axioms Gtz.continuous_movedFrame
+#print axioms Gtz.det_gram_movedFrame_zero
+#print axioms Gtz.frameChart_movedFrame_zero
+#print axioms Gtz.continuousAt_frameChart_movedFrame
+#print axioms Gtz.movedBracketCharpoly
+#print axioms Gtz.exists_frameGeneric_chart_design
+#print axioms Gtz.FrameGeneric
+#print axioms Gtz.frameGeneric_of_projection_minors
+#print axioms Gtz.exists_frameGeneric_subsetDetGeneric_design
+#print axioms Gtz.gtzWeighted_of_frameGeneric
+#print axioms Gtz.BracketGeneric
+#print axioms Gtz.bracketGeneric_of_frameGeneric
+#print axioms Gtz.gtzWeighted_six_three_of_bracketGeneric
+#print axioms Gtz.gtzWeighted_six_three_of_bracketGeneric_of_detGeneric
+#print axioms Gtz.gtzWeighted_six_three_of_strict_of_det_at_bracketGeneric
