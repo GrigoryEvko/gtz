@@ -2139,6 +2139,7 @@ import Gtz.Reduction.OrthogonalAtomCell
 import Gtz.Reduction.PoleLeverageCover
 import Gtz.Wave.LightAtomParallel
 import Gtz.Wave.LinkConfigurations
+import Gtz.Wave.TightFourSet
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -52421,3 +52422,18 @@ and the primitive tie package. -/
 #print axioms Gtz.exists_cConfiguration_or_linkEight_of_fifteen_le_card
 #print axioms Gtz.SixThreeCrux.card_chartArgmaxFamily_le_fourteen
 #print axioms Gtz.isSixThreeActiveCountExcluded_of_fifteen_le
+#print axioms Gtz.TightFour.quad_inv_le_one_of_not_posDef
+#print axioms Gtz.TightFour.exists_pair_flip
+#print axioms Gtz.TightFour.sum_smul_quad_eq_trace
+#print axioms Gtz.SixThreeCrux.false_of_tightFourSet_mem_chartArgmaxFamily
+#print axioms Gtz.false_of_n10254
+#print axioms Gtz.SixThreeCrux.false_of_n10254_mem_chartArgmaxFamily
+#print axioms Gtz.N1037.det_neg_of_diamond
+#print axioms Gtz.N1037.lambda_sign
+#print axioms Gtz.N1037.sheet_neg
+#print axioms Gtz.false_of_n1037
+#print axioms Gtz.SixThreeCrux.false_of_n1037_mem_chartArgmaxFamily
+#print axioms Gtz.SixThreeCrux.false_of_k4Link_mem_chartArgmaxFamily
+#print axioms Gtz.exists_tightFourSet_or_n10254_of_fourteen_le_card
+#print axioms Gtz.SixThreeCrux.card_chartArgmaxFamily_le_thirteen
+#print axioms Gtz.isSixThreeActiveCountExcluded_of_fourteen_le
