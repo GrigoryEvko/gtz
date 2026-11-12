@@ -8718,3 +8718,4 @@ import Gtz.Reduction.GenericDesignReduction
 import Gtz.Reduction.PolarSplitBudget
 import Gtz.Reduction.OrthogonalAtomCell
 import Gtz.Reduction.PoleLeverageCover
+import Gtz.Wave.LightAtomParallel

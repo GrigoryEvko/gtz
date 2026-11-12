@@ -2137,6 +2137,7 @@ import Gtz.Reduction.GenericDesignReduction
 import Gtz.Reduction.PolarSplitBudget
 import Gtz.Reduction.OrthogonalAtomCell
 import Gtz.Reduction.PoleLeverageCover
+import Gtz.Wave.LightAtomParallel
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -52392,3 +52393,12 @@ and the primitive tie package. -/
 #print axioms Gtz.exists_design_not_hasDominatingSubset_of_not_poleLeverageCoverAt
 #print axioms Gtz.poleLeverageCover_of_gtzWeighted
 #print axioms Gtz.gtzWeighted_six_three_iff_poleLeverageCover
+#print axioms Gtz.lightAtom_eq_or_eq_neg_of_det_eq_zero
+#print axioms Gtz.lightAtom_eq_or_eq_neg
+#print axioms Gtz.atom_eq_or_eq_neg_of_cConfiguration
+#print axioms Gtz.not_isPrimitiveDesign_of_cConfiguration
+#print axioms Gtz.exists_isCConfiguration_of_seventeen_le_card
+#print axioms Gtz.SixThreeCrux.isTightGap_cruxScaledAtom
+#print axioms Gtz.SixThreeCrux.false_of_cConfiguration_mem_chartArgmaxFamily
+#print axioms Gtz.SixThreeCrux.card_chartArgmaxFamily_le_sixteen
+#print axioms Gtz.isSixThreeActiveCountExcluded_of_seventeen_le
