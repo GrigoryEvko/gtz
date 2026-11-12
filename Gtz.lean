@@ -8713,3 +8713,4 @@ import Gtz.Reduction.PtolemyPositiveIdentity
 import Gtz.Reduction.OneSidedPlueckerRelaxation
 import Gtz.Reduction.WeightedCaseOneFacet
 import Gtz.Reduction.WeightedCaseOneLawW
+import Gtz.Reduction.WeightedCaseOneLimit

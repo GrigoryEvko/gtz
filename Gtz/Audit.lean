@@ -2132,6 +2132,7 @@ import Gtz.Reduction.PtolemyPositiveIdentity
 import Gtz.Reduction.OneSidedPlueckerRelaxation
 import Gtz.Reduction.WeightedCaseOneFacet
 import Gtz.Reduction.WeightedCaseOneLawW
+import Gtz.Reduction.WeightedCaseOneLimit
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -52108,3 +52109,44 @@ and the primitive tie package. -/
 #print axioms Gtz.det_atomMatrix_sub_eq_of_rightInverse
 #print axioms Gtz.doubleGapDet_eq_columnSide_mul
 #print axioms Gtz.columnSurplus_eq_columnForm
+#print axioms Gtz.exists_normalisedProbe_of_not_chartDominates
+#print axioms Gtz.exists_persistence_bound
+#print axioms Gtz.signDirection
+#print axioms Gtz.signDirection_of_mem
+#print axioms Gtz.signDirection_of_notMem
+#print axioms Gtz.signDirection_mul_self
+#print axioms Gtz.neg_one_le_signDirection
+#print axioms Gtz.sum_signDirection
+#print axioms Gtz.weight_add_step_mul_signDirection_pos
+#print axioms Gtz.chartPointGapBlock_perturbedWeightChartPoint
+#print axioms Gtz.det_sub_smul_diagonal_ne_zero
+#print axioms Gtz.signedBlockCharpoly
+#print axioms Gtz.exists_generic_step
+#print axioms Gtz.DetGeneric
+#print axioms Gtz.gtzWeighted_six_three_of_detGeneric
+#print axioms Gtz.hasDominatingSubset_of_det_pos
+#print axioms Gtz.WeightedSomeDeterminantPosGeneric
+#print axioms Gtz.weightedSomeDeterminantPosGeneric_of_someDeterminantNonneg
+#print axioms Gtz.gtzWeighted_six_three_of_weightedCaseOneStrict_of_someDeterminantPosGeneric
+#print axioms Gtz.gtzWeighted_six_three_of_weightedCaseOneStrict_of_someDeterminantNonneg
+#print axioms Gtz.weightedBoundaryCell_of_strict_of_someDeterminantNonneg
+#print axioms Gtz.gtzWeighted_six_three_of_lawW_of_someDeterminantNonneg
+#print axioms Gtz.chartTwoNegative_of_block_plane
+#print axioms Gtz.chartTwoNegative_perturbedWeightChartPoint_of_constant
+#print axioms Gtz.chartTwoNegative_perturbedWeightChartPoint
+#print axioms Gtz.weightedCaseOne_of_gtzWeighted
+#print axioms Gtz.weightedCaseOneClosed_of_gtzWeighted
+#print axioms Gtz.weightedCaseOne_of_strict_of_someDeterminantNonneg
+#print axioms Gtz.weightedCaseOneClosed_of_strict_of_someDeterminantNonneg
+#print axioms Gtz.gtzWeighted_six_three_iff_strict_and_someDeterminantNonneg
+#print axioms Gtz.gtzWeighted_six_three_iff_weightedCaseOne_and_someDeterminantNonneg
+#print axioms Gtz.chartPoint_form_nonneg
+#print axioms Gtz.exists_weight_pos_of_not_chartDominates
+#print axioms Gtz.transferDirection
+#print axioms Gtz.transferDirection_of_mem
+#print axioms Gtz.transferDirection_donor
+#print axioms Gtz.transferDirection_of_notMem
+#print axioms Gtz.neg_one_le_transferDirection
+#print axioms Gtz.sum_transferDirection
+#print axioms Gtz.exists_chartDominates_doubleExchange_through_pole_of_det_nonneg
+#print axioms Gtz.weightedCaseOne_facet_matrix
