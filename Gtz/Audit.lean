@@ -2134,6 +2134,7 @@ import Gtz.Reduction.WeightedCaseOneFacet
 import Gtz.Reduction.WeightedCaseOneLawW
 import Gtz.Reduction.WeightedCaseOneLimit
 import Gtz.Reduction.GenericDesignReduction
+import Gtz.Reduction.PolarSplitBudget
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -52210,3 +52211,56 @@ and the primitive tie package. -/
 #print axioms Gtz.gtzWeighted_six_three_of_bracketGeneric
 #print axioms Gtz.gtzWeighted_six_three_of_bracketGeneric_of_detGeneric
 #print axioms Gtz.gtzWeighted_six_three_of_strict_of_det_at_bracketGeneric
+#print axioms Gtz.splitBudget_square_identity
+#print axioms Gtz.splitBudget_square_le
+#print axioms Gtz.splitBudget_pair_le
+#print axioms Gtz.exists_share_of_sqrt_budget
+#print axioms Gtz.splitBudgetWeight
+#print axioms Gtz.splitBudgetWeight_pos
+#print axioms Gtz.splitBudgetTotal
+#print axioms Gtz.splitBudgetTotal_pos
+#print axioms Gtz.splitBudgetTotal_eq
+#print axioms Gtz.splitBudgetRatio
+#print axioms Gtz.splitBudgetRatio_nonneg
+#print axioms Gtz.splitBudgetRatio_mul
+#print axioms Gtz.splitBudgetWeight_div_mul_ratio
+#print axioms Gtz.splitBudgetDesign
+#print axioms Gtz.exists_dominating_triple_of_splitFrame
+#print axioms Gtz.tiltMass
+#print axioms Gtz.tiltMass_nonneg
+#print axioms Gtz.sum_tiltMass
+#print axioms Gtz.exists_dominating_triple_mem_of_splitBudget_of_cover
+#print axioms Gtz.exists_dominating_triple_mem_of_splitBudget
+#print axioms Gtz.InSplitBudget
+#print axioms Gtz.exists_dominating_triple_mem_of_inSplitBudget
+#print axioms Gtz.tiltMass_self
+#print axioms Gtz.sum_erase_tiltMass
+#print axioms Gtz.sum_erase_erase_tiltMass
+#print axioms Gtz.inSplitBudget_of_polarBudget
+#print axioms Gtz.inSplitBudget_of_heavy
+#print axioms Gtz.exists_dominating_triple_mem_of_splitBudget_heavy
+#print axioms Gtz.inSplitBudget_of_sqrt
+#print axioms Gtz.exists_dominating_triple_mem_of_splitBudget_sqrt
+#print axioms Gtz.exists_dominating_triple_mem_of_splitBudget_closedForm
+#print axioms Gtz.eq_doubleExchange_of_dominates
+#print axioms Gtz.exists_doubleExchange_mem_of_splitBudget
+#print axioms Gtz.InCaseOneSplitBudget
+#print axioms Gtz.inCaseOneSplitBudget_of_inSplitBudget
+#print axioms Gtz.exists_doubleExchange_mem_of_inCaseOneSplitBudget
+#print axioms Gtz.inCaseOneSplitBudget_of_joint
+#print axioms Gtz.exists_doubleExchange_mem_of_splitBudget_joint
+#print axioms Gtz.inCaseOneSplitBudget_of_sqrt
+#print axioms Gtz.exists_doubleExchange_mem_of_splitBudget_sqrt
+#print axioms Gtz.InDualSplitBudget
+#print axioms Gtz.exists_dominating_triple_not_mem_of_inDualSplitBudget
+#print axioms Gtz.InSplitWindow
+#print axioms Gtz.inWeightedWindow_of_inSplitWindow
+#print axioms Gtz.hasDominatingSubset_of_not_inSplitWindow
+#print axioms Gtz.LawWSplit
+#print axioms Gtz.lawWSplit_of_lawW
+#print axioms Gtz.weightedCaseOneStrict_of_lawWSplit
+#print axioms Gtz.gtzWeighted_six_three_of_lawWSplit_of_someDeterminantNonneg
+#print axioms Gtz.LawWSplitCaseOne
+#print axioms Gtz.lawWSplitCaseOne_of_lawWSplit
+#print axioms Gtz.weightedCaseOneStrict_of_lawWSplitCaseOne
+#print axioms Gtz.gtzWeighted_six_three_of_lawWSplitCaseOne_of_someDeterminantNonneg
