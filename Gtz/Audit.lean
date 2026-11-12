@@ -2135,6 +2135,7 @@ import Gtz.Reduction.WeightedCaseOneLawW
 import Gtz.Reduction.WeightedCaseOneLimit
 import Gtz.Reduction.GenericDesignReduction
 import Gtz.Reduction.PolarSplitBudget
+import Gtz.Reduction.OrthogonalAtomCell
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -52264,3 +52265,50 @@ and the primitive tie package. -/
 #print axioms Gtz.lawWSplitCaseOne_of_lawWSplit
 #print axioms Gtz.weightedCaseOneStrict_of_lawWSplitCaseOne
 #print axioms Gtz.gtzWeighted_six_three_of_lawWSplitCaseOne_of_someDeterminantNonneg
+#print axioms Gtz.orthCell_gap_form
+#print axioms Gtz.orthCell_dominates_of_forall
+#print axioms Gtz.orthCell_forall_of_dominates
+#print axioms Gtz.orthCell_forall_of_posDef
+#print axioms Gtz.orthCell_pair_le_of_dominates
+#print axioms Gtz.orthCell_pair_le_of_posDef
+#print axioms Gtz.orthCell_dominates_triple_of_coords
+#print axioms Gtz.orthCell_card_triple
+#print axioms Gtz.orthCell_pair_cases_four
+#print axioms Gtz.orthCell_sum_six
+#print axioms Gtz.orthCell_parseval_entry
+#print axioms Gtz.orthCellPlanarDesign
+#print axioms Gtz.orthCell_unitPairGram_ne_one
+#print axioms Gtz.orthCell_not_posDef_pair_unit
+#print axioms Gtz.orthCellRotatedDesign
+#print axioms Gtz.orthCell_dominates_of_rotated
+#print axioms Gtz.orthCell_exists_of_flatReadings
+#print axioms Gtz.orthCell_flatReadings_of_others
+#print axioms Gtz.orthCellFrame
+#print axioms Gtz.orthCellFrame_mulVec_zero
+#print axioms Gtz.orthCellFrame_mulVec_one
+#print axioms Gtz.orthCellFrame_mulVec_two
+#print axioms Gtz.orthCellFrame_mul_transpose
+#print axioms Gtz.orthCell_caseOne
+#print axioms Gtz.orthCell_dominates_of_step3
+#print axioms Gtz.orthCell_caseTwo
+#print axioms Gtz.orthCell_core
+#print axioms Gtz.exists_dominating_of_orthogonal_three
+#print axioms Gtz.exists_dominating_of_orthogonal_card
+#print axioms Gtz.orthCell_chartForm
+#print axioms Gtz.orthCell_sum_of_support_triple
+#print axioms Gtz.orthCell_exists_poleFrame
+#print axioms Gtz.orthCell_chartDominates_triple
+#print axioms Gtz.ChartNoPositivePlane
+#print axioms Gtz.orthCell_step1
+#print axioms Gtz.orthCell_chartDominates_of_schur
+#print axioms Gtz.orthCell_pair_cases_three
+#print axioms Gtz.orthCell_cauchy_two
+#print axioms Gtz.orthCell_transpose_bound
+#print axioms Gtz.orthCell_cauchy_fin_two
+#print axioms Gtz.orthCell_inv_form_le
+#print axioms Gtz.orthCell_threeTwo_margin
+#print axioms Gtz.orthCell_poleFrame_pairMargin
+#print axioms Gtz.orthCell_poleCell_margin
+#print axioms Gtz.orthCell_tn_final
+#print axioms Gtz.exists_chartDominates_pole_pair
+#print axioms Gtz.exists_chartDominates_pole_pair_of_weight_eq_zero

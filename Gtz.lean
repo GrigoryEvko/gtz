@@ -8716,3 +8716,4 @@ import Gtz.Reduction.WeightedCaseOneLawW
 import Gtz.Reduction.WeightedCaseOneLimit
 import Gtz.Reduction.GenericDesignReduction
 import Gtz.Reduction.PolarSplitBudget
+import Gtz.Reduction.OrthogonalAtomCell
