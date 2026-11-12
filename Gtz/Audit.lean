@@ -2130,6 +2130,8 @@ import Gtz.Reduction.WeightedPlueckerCertificate
 import Gtz.Reduction.WeightedCaseOneCertificates
 import Gtz.Reduction.PtolemyPositiveIdentity
 import Gtz.Reduction.OneSidedPlueckerRelaxation
+import Gtz.Reduction.WeightedCaseOneFacet
+import Gtz.Reduction.WeightedCaseOneLawW
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -52026,3 +52028,83 @@ and the primitive tie package. -/
 #print axioms Gtz.OneSidedWitness.oneSidedAt_witness
 #print axioms Gtz.OneSidedWitness.row_neg
 #print axioms Gtz.oneSided_weighted_sixThree_false
+#print axioms Gtz.ChartTwoNegative
+#print axioms Gtz.not_chartDominates_of_chartTwoNegative
+#print axioms Gtz.not_chartDominates_of_chartTwoNegative_of_erase_subset
+#print axioms Gtz.chartPointGapBlock
+#print axioms Gtz.chartPointGapBlock_isHermitian
+#print axioms Gtz.chartTwoNegative_of_det_pos
+#print axioms Gtz.eq_doubleExchange_of_chartDominates
+#print axioms Gtz.chartDominates_of_deadLabel
+#print axioms Gtz.exists_chartDominates_triple_of_weight_eq_zero
+#print axioms Gtz.exists_chartDominates_doubleExchange_through_pole
+#print axioms Gtz.exists_chartDominates_doubleExchange_of_pole_mem
+#print axioms Gtz.exists_chartDominates_doubleExchange_of_weight_eq_zero
+#print axioms Gtz.weightedCaseOneStrict_facet
+#print axioms Gtz.weightedCaseOneStrict_facet_twin
+#print axioms Gtz.weightedCaseOneStrict_facet_matrix
+#print axioms Gtz.det_chartPointGapBlock_chartPointOfDesign
+#print axioms Gtz.det_chartPointGapBlock_pos_iff
+#print axioms Gtz.exists_dominates_doubleExchange_iff_chartDominates
+#print axioms Gtz.ChartCaseOneStrict
+#print axioms Gtz.chartCaseOneStrict_iff_weightedCaseOneStrict
+#print axioms Gtz.weight_pos_of_chartCaseOneStrict_counterexample
+#print axioms Gtz.exists_design_of_chartCaseOneStrict_counterexample
+#print axioms Gtz.exists_common_combination
+#print axioms Gtz.posSemidef_of_det_nonneg_of_pos_on_span
+#print axioms Gtz.exists_positive_plane_compl_of_det_nonneg
+#print axioms Gtz.doubleGapDet
+#print axioms Gtz.columnSide
+#print axioms Gtz.rowSide
+#print axioms Gtz.columnSurplus
+#print axioms Gtz.rowSurplus
+#print axioms Gtz.dominates_doubleExchange_of_columnSide_pos
+#print axioms Gtz.dominates_doubleExchange_of_rowSide_pos
+#print axioms Gtz.dominates_doubleExchange_of_columnSurplus_nonneg
+#print axioms Gtz.dominates_doubleExchange_of_rowSurplus_nonneg
+#print axioms Gtz.bestColumnSurplus
+#print axioms Gtz.bestRowSurplus
+#print axioms Gtz.lawWPhiA
+#print axioms Gtz.lawWPhiOne
+#print axioms Gtz.lawWPsiA
+#print axioms Gtz.lawWPsiOne
+#print axioms Gtz.exists_nonneg_of_sum_nonneg
+#print axioms Gtz.exists_nonneg_of_weighted_sum_nonneg
+#print axioms Gtz.exists_columnSurplus_nonneg_of_bestColumnSurplus_nonneg
+#print axioms Gtz.exists_rowSurplus_nonneg_of_bestRowSurplus_nonneg
+#print axioms Gtz.exists_doubleExchange_of_lawWPhiA_nonneg
+#print axioms Gtz.exists_doubleExchange_of_lawWPhiOne_nonneg
+#print axioms Gtz.exists_doubleExchange_of_lawWPsiA_nonneg
+#print axioms Gtz.exists_doubleExchange_of_lawWPsiOne_nonneg
+#print axioms Gtz.exists_doubleExchange_of_hasDominatingSubset
+#print axioms Gtz.exists_doubleExchange_of_outside_weightedWindow
+#print axioms Gtz.InWeightedWindow
+#print axioms Gtz.exists_outside_of_not_inWeightedWindow
+#print axioms Gtz.hasDominatingSubset_of_not_inWeightedWindow
+#print axioms Gtz.LawW
+#print axioms Gtz.weightedCaseOneStrict_of_lawW
+#print axioms Gtz.WeightedCaseOneClosed
+#print axioms Gtz.weightedCaseOne_iff_strict_and_closed
+#print axioms Gtz.weightedCaseOne_of_lawW
+#print axioms Gtz.gtzWeighted_six_three_of_lawW
+#print axioms Gtz.WeightedBoundaryCell
+#print axioms Gtz.weightedBoundaryCell_of_weightedCaseOneClosed
+#print axioms Gtz.weightedBoundaryCell_of_gtzWeighted
+#print axioms Gtz.gtzWeighted_six_three_of_lawW_of_boundaryCell
+#print axioms Gtz.chartMinor
+#print axioms Gtz.atomRows
+#print axioms Gtz.atomRows_mul_transpose_apply
+#print axioms Gtz.transpose_atomRows_mul
+#print axioms Gtz.chartMinor_eq
+#print axioms Gtz.det_one_sub_eq_neg_det_sub_one
+#print axioms Gtz.chartMinor_columnPair
+#print axioms Gtz.chartMinor_doubleExchange
+#print axioms Gtz.chartMinor_rowQuad
+#print axioms Gtz.columnSide_pos_iff_chartMinor_pos
+#print axioms Gtz.rowSide_pos_iff_chartMinor_neg
+#print axioms Gtz.columnSurplus_eq_chartMinor
+#print axioms Gtz.rowSurplus_eq_chartMinor
+#print axioms Gtz.det_one_sub_vecMulVec_pair
+#print axioms Gtz.det_atomMatrix_sub_eq_of_rightInverse
+#print axioms Gtz.doubleGapDet_eq_columnSide_mul
+#print axioms Gtz.columnSurplus_eq_columnForm

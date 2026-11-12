@@ -8711,3 +8711,5 @@ import Gtz.Reduction.WeightedPlueckerCertificate
 import Gtz.Reduction.WeightedCaseOneCertificates
 import Gtz.Reduction.PtolemyPositiveIdentity
 import Gtz.Reduction.OneSidedPlueckerRelaxation
+import Gtz.Reduction.WeightedCaseOneFacet
+import Gtz.Reduction.WeightedCaseOneLawW
