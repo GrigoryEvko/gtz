@@ -2142,6 +2142,7 @@ import Gtz.Wave.LinkConfigurations
 import Gtz.Wave.TightFourSet
 import Gtz.Wave.DoublePlaneZ
 import Gtz.Wave.ComplementPatterns
+import Gtz.Wave.LightNineMatching
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -52477,3 +52478,32 @@ and the primitive tie package. -/
 #print axioms Gtz.SixThreeCrux.false_of_doublePlane_mem_chartArgmaxFamily
 #print axioms Gtz.SixThreeCrux.false_of_doublePlane_compl
 #print axioms Gtz.SixThreeCrux.exists_not_mem_chartArgmaxFamily
+#print axioms Gtz.Light9.IsCompletion.quadratic
+#print axioms Gtz.Light9.pair_weight
+#print axioms Gtz.Light9.one_lt_weight_sum
+#print axioms Gtz.Light9.gapRev_pos_low
+#print axioms Gtz.Light9.gapRev_pos_mid
+#print axioms Gtz.Light9.gapRev_pos_high
+#print axioms Gtz.Light9.gapRev_pos
+#print axioms Gtz.Light9.num_sq_lt_four_mul_disc
+#print axioms Gtz.Light9.triangle_neg_of_lorentz
+#print axioms Gtz.Light9.exists_gauge
+#print axioms Gtz.Light9.det_add_four_atoms
+#print axioms Gtz.Light9.det_matching
+#print axioms Gtz.Light9.not_posSemidef_of_parallel
+#print axioms Gtz.Light9.pairGap_pos
+#print axioms Gtz.Light9.completions
+#print axioms Gtz.Light9.isCompletion_of_matrix
+#print axioms Gtz.Light9.det_complement_nonpos
+#print axioms Gtz.Light9.one_lt_weight_sum_of_basis
+#print axioms Gtz.Light9.parallel_of_sign_classes
+#print axioms Gtz.Light9.exists_common_quadric_of_coplanar
+#print axioms Gtz.one_lt_sum_of_light9_two_matching
+#print axioms Gtz.not_linearIndependent_atomMatrix_of_light9_dependent
+#print axioms Gtz.SixThreeCrux.not_posSemidef_cruxScaledGap_of_notMem
+#print axioms Gtz.SixThreeCrux.false_of_light9M2_mem_chartArgmaxFamily
+#print axioms Gtz.RungThirteen.index_core
+#print axioms Gtz.exists_n10254_or_light9M2_of_thirteen
+#print axioms Gtz.exists_pattern_of_thirteen_le_card
+#print axioms Gtz.SixThreeCrux.card_chartArgmaxFamily_le_twelve
+#print axioms Gtz.isSixThreeActiveCountExcluded_of_thirteen_le
