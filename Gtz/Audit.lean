@@ -2147,6 +2147,7 @@ import Gtz.Wave.TransverseAtomDescent
 import Gtz.Wave.TwoHubRotation
 import Gtz.Wave.GordanDescent
 import Gtz.Wave.CountSixExclusion
+import Gtz.Wave.LightEightTwelve
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -52593,3 +52594,22 @@ and the primitive tie package. -/
 #print axioms Gtz.SixThreeCrux.exists_flat_neg_average_of_card_eq_six
 #print axioms Gtz.isSixThreeActiveCountExcluded_six
 #print axioms Gtz.SixThreeCrux.seven_le_card_chartArgmaxFamily
+#print axioms Gtz.C12.one_lt_weight_sum_of_basis
+#print axioms Gtz.C12.triple_ne_zero
+#print axioms Gtz.one_lt_sum_of_c12
+#print axioms Gtz.linearIndependent_of_c12
+#print axioms Gtz.SixThreeCrux.false_of_c12_mem_chartArgmaxFamily
+#print axioms Gtz.SixThreeCrux.false_of_c12_compl
+#print axioms Gtz.H12.one_lt_weight_sum_of_basis
+#print axioms Gtz.H12.triple_ne_zero
+#print axioms Gtz.one_lt_sum_of_h12
+#print axioms Gtz.linearIndependent_of_h12
+#print axioms Gtz.SixThreeCrux.false_of_h12_mem_chartArgmaxFamily
+#print axioms Gtz.SixThreeCrux.false_of_h12_compl
+#print axioms Gtz.Light8.completions_general
+#print axioms Gtz.Light8.coplanar_pivot
+#print axioms Gtz.Light8.sign_relation
+#print axioms Gtz.C12.lightDet_stratum
+#print axioms Gtz.H12.SheetH.gap_pos_low
+#print axioms Gtz.H12.SheetH.gap_pos_mid
+#print axioms Gtz.H12.SheetH.gap_pos_high
