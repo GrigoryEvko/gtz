@@ -2143,6 +2143,7 @@ import Gtz.Wave.TightFourSet
 import Gtz.Wave.DoublePlaneZ
 import Gtz.Wave.ComplementPatterns
 import Gtz.Wave.LightNineMatching
+import Gtz.Wave.TransverseAtomDescent
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -52507,3 +52508,21 @@ and the primitive tie package. -/
 #print axioms Gtz.exists_pattern_of_thirteen_le_card
 #print axioms Gtz.SixThreeCrux.card_chartArgmaxFamily_le_twelve
 #print axioms Gtz.isSixThreeActiveCountExcluded_of_thirteen_le
+#print axioms Gtz.TransverseAtom.frameMotionSkew_transpose
+#print axioms Gtz.TransverseAtom.frameMotionSkew_diagonal
+#print axioms Gtz.TransverseAtom.straightSecondCoefficient_frameMotionSkew_eq
+#print axioms Gtz.TransverseAtom.straightSecondCoefficient_frameMotionSkew_eq_of_chart_mulVec
+#print axioms Gtz.TransverseAtom.straightSecondCoefficient_rowMotion_le
+#print axioms Gtz.TransverseAtom.sum_multiplier_straightSecondCoefficient_rowMotion_le
+#print axioms Gtz.TransverseAtom.sum_multiplier_chartFlatFunctional_eq_zero
+#print axioms Gtz.TransverseAtom.three_sub_card_le_finrank_transverseSpace
+#print axioms Gtz.TransverseAtom.exists_flat_rowMotion
+#print axioms Gtz.SixThreeCrux.exists_testVec_chart_mulVec_eq
+#print axioms Gtz.SixThreeCrux.exists_flatCriticalDescent_of_degreeDeficit
+#print axioms Gtz.SixThreeCrux.false_of_card_filter_mem_le_two_of_card_eq_six
+#print axioms Gtz.SixThreeCrux.three_le_card_filter_mem_chartArgmaxFamily_of_card_eq_six
+#print axioms Gtz.SixThreeCrux.card_filter_mem_chartArgmaxFamily_eq_three_of_card_eq_six
+#print axioms Gtz.SixThreeCrux.false_of_degreeDeficit_of_assemblyUnique
+#print axioms Gtz.SixThreeCrux.degreeDeficit_add_five_lt_card
+#print axioms Gtz.SixThreeCrux.card_filter_mem_chartArgmaxFamily_levelFlipCrux
+#print axioms Gtz.SixThreeCrux.dualDegreeDeficit_add_five_lt_card

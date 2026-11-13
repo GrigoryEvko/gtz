@@ -8724,3 +8724,4 @@ import Gtz.Wave.TightFourSet
 import Gtz.Wave.DoublePlaneZ
 import Gtz.Wave.ComplementPatterns
 import Gtz.Wave.LightNineMatching
+import Gtz.Wave.TransverseAtomDescent
