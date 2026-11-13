@@ -2140,6 +2140,7 @@ import Gtz.Reduction.PoleLeverageCover
 import Gtz.Wave.LightAtomParallel
 import Gtz.Wave.LinkConfigurations
 import Gtz.Wave.TightFourSet
+import Gtz.Wave.DoublePlaneZ
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -52437,3 +52438,18 @@ and the primitive tie package. -/
 #print axioms Gtz.exists_tightFourSet_or_n10254_of_fourteen_le_card
 #print axioms Gtz.SixThreeCrux.card_chartArgmaxFamily_le_thirteen
 #print axioms Gtz.isSixThreeActiveCountExcluded_of_fourteen_le
+#print axioms Gtz.LinkConfig.form3_nonneg
+#print axioms Gtz.LinkConfig.posSemidef_of_covered
+#print axioms Gtz.LinkConfig.isTightGap_of_covered
+#print axioms Gtz.LinkConfig.posDef_of_covered
+#print axioms Gtz.LinkConfig.posSemidef_iff_det_nonneg_of_covered
+#print axioms Gtz.LinkConfig.isTightGap_iff_det_eq_zero_of_covered
+#print axioms Gtz.LinkConfig.posDef_iff_det_pos_of_covered
+#print axioms Gtz.LinkConfig.not_posSemidef_iff_det_neg_of_covered
+#print axioms Gtz.LinkConfig.level_trichotomy_of_covered
+#print axioms Gtz.LinkConfig.exists_plane_of_tight_not_mem
+#print axioms Gtz.LinkConfig.dp8_cross_eq_zero_or_normals_parallel
+#print axioms Gtz.LinkConfig.cross_eq_zero_of_dp8_satelliteZ
+#print axioms Gtz.LinkConfig.exists_smul_of_dp8_satelliteZ
+#print axioms Gtz.SixThreeCrux.false_of_dp8Z_mem_chartArgmaxFamily
+#print axioms Gtz.SixThreeCrux.false_of_dp8ZPrime_mem_chartArgmaxFamily

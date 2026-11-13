@@ -8721,3 +8721,4 @@ import Gtz.Reduction.PoleLeverageCover
 import Gtz.Wave.LightAtomParallel
 import Gtz.Wave.LinkConfigurations
 import Gtz.Wave.TightFourSet
+import Gtz.Wave.DoublePlaneZ
