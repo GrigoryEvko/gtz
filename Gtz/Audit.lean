@@ -2144,6 +2144,7 @@ import Gtz.Wave.DoublePlaneZ
 import Gtz.Wave.ComplementPatterns
 import Gtz.Wave.LightNineMatching
 import Gtz.Wave.TransverseAtomDescent
+import Gtz.Wave.TwoHubRotation
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -52526,3 +52527,23 @@ and the primitive tie package. -/
 #print axioms Gtz.SixThreeCrux.degreeDeficit_add_five_lt_card
 #print axioms Gtz.SixThreeCrux.card_filter_mem_chartArgmaxFamily_levelFlipCrux
 #print axioms Gtz.SixThreeCrux.dualDegreeDeficit_add_five_lt_card
+#print axioms Gtz.TwoHub.exists_delta
+#print axioms Gtz.TwoHub.rotation_core
+#print axioms Gtz.TwoHub.rotation_real
+#print axioms Gtz.TwoHub.exists_isPhase_of_hub
+#print axioms Gtz.TwoHub.exists_isPhase_of_evenCycle
+#print axioms Gtz.TwoHub.IsPhase.isTightGap_of_root
+#print axioms Gtz.TwoHub.IsPhase.cross_eq
+#print axioms Gtz.TwoHub.false_of_real_ratio
+#print axioms Gtz.TwoHub.eq_or_eq_neg_of_proportional
+#print axioms Gtz.TwoHub.form_pos_of_balanced
+#print axioms Gtz.TwoHub.false_of_balanced_phase
+#print axioms Gtz.TwoHub.false_of_twisted_functional
+#print axioms Gtz.TwoHub.eq_or_eq_neg_of_phases
+#print axioms Gtz.eq_or_eq_neg_of_two_hubs
+#print axioms Gtz.TwoHub.one_lt_of_hub
+#print axioms Gtz.eq_or_eq_neg_of_two_hubs_of_tight
+#print axioms Gtz.eq_or_eq_neg_of_hub_of_evenCycle
+#print axioms Gtz.SixThreeCrux.false_of_twoHub_mem_chartArgmaxFamily
+#print axioms Gtz.SixThreeCrux.false_of_twoHub_compl
+#print axioms Gtz.SixThreeCrux.false_of_coTwoHub_mem_chartArgmaxFamily
