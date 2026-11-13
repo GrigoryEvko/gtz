@@ -2146,6 +2146,7 @@ import Gtz.Wave.LightNineMatching
 import Gtz.Wave.TransverseAtomDescent
 import Gtz.Wave.TwoHubRotation
 import Gtz.Wave.GordanDescent
+import Gtz.Wave.CountSixExclusion
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -52576,3 +52577,19 @@ and the primitive tie package. -/
 #print axioms Gtz.SixThreeCrux.hasRegularAssemblyQuadric_of_card_eq_six
 #print axioms Gtz.SixThreeCrux.sum_degreeDeficit_eq_zero_of_card_eq_six
 #print axioms Gtz.SixThreeCrux.degreeLaw_of_card_eq_seven_of_regularAssemblyQuadricLaw
+#print axioms Gtz.CountSix.frozenWeightForm_le_majorantPolar
+#print axioms Gtz.CountSix.majorantPolar_rieszAtom
+#print axioms Gtz.CountSix.frozenGradient_rieszAtom
+#print axioms Gtz.CountSix.frozenGradient_rieszAtom_pos
+#print axioms Gtz.CountSix.six_mul_sq_le_dotProduct
+#print axioms Gtz.CountSix.exists_triple_gap
+#print axioms Gtz.CountSix.exists_critical_majorantPolar_neg
+#print axioms Gtz.CountSix.exists_critical_frozenWeightForm_neg_of_card_le_six
+#print axioms Gtz.CountSix.exists_critical_frozenWeightForm_neg_of_card_eq_six
+#print axioms Gtz.CountSix.sum_nu_blockBound_eq_frozenWeightForm
+#print axioms Gtz.CountSix.chartFlatFunctional_motionRows_eq_frozenGradient
+#print axioms Gtz.CountSix.straightSecondCoefficient_motionRows_le
+#print axioms Gtz.SixThreeCrux.chartAtom_ne_smul
+#print axioms Gtz.SixThreeCrux.exists_flat_neg_average_of_card_eq_six
+#print axioms Gtz.isSixThreeActiveCountExcluded_six
+#print axioms Gtz.SixThreeCrux.seven_le_card_chartArgmaxFamily
