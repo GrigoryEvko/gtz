@@ -2149,6 +2149,7 @@ import Gtz.Wave.GordanDescent
 import Gtz.Wave.CountSixExclusion
 import Gtz.Wave.LightEightTwelve
 import Gtz.Wave.RegularAssemblyQuadric
+import Gtz.Wave.MixedMajorantDegreeLaw
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -52632,3 +52633,21 @@ and the primitive tie package. -/
 #print axioms Gtz.MovedCrux.gap_mulVec_dividedDir_apply
 #print axioms Gtz.MovedCrux.rankOne_inverse_form
 #print axioms Gtz.MovedCrux.exists_ne_zero_forall_nonpos
+#print axioms Gtz.CountSix.exists_critical_forall_frozenWeightForm_neg_of_low
+#print axioms Gtz.CountSix.frozenWeightForm_le_mixedMajorantPolar
+#print axioms Gtz.CountSix.mixedMajorantPolar_mixedRieszAtom
+#print axioms Gtz.CountSix.frozenGradient_mixedRieszAtom_pos
+#print axioms Gtz.CountSix.exists_triple_gap_off_low
+#print axioms Gtz.CountSix.exists_critical_mixedMajorantPolar_neg_of_riesz
+#print axioms Gtz.SixThreeCrux.false_of_lowVectors_of_hasPositiveSpan
+#print axioms Gtz.SixThreeCrux.normal_eq_zero_of_forall_mem_perp_of_card_le_seven
+#print axioms Gtz.SixThreeCrux.three_le_card_filter_mem_of_card_le_seven
+#print axioms Gtz.SixThreeCrux.card_filter_mem_le_four_of_card_eq_seven
+#print axioms Gtz.SixThreeCrux.two_le_card_filter_mem_of_card_le_eight
+#print axioms Gtz.SixThreeCrux.card_filter_mem_le_six_of_card_eq_eight
+#print axioms Gtz.SixThreeCrux.false_of_two_labels_perp_of_card_le_eight
+#print axioms Gtz.SixThreeCrux.three_le_card_filter_mem_or_of_card_le_eight
+#print axioms Gtz.SixThreeCrux.normal_eq_zero_of_forall_mem_perp_of_card_eq_seven
+#print axioms Gtz.SixThreeCrux.card_filter_mem_of_card_eq_seven
+#print axioms Gtz.SixThreeCrux.card_filter_mem_of_card_eq_eight
+#print axioms Gtz.SixThreeCrux.three_le_card_filter_mem_or_of_card_eq_eight
