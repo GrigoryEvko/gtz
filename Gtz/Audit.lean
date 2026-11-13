@@ -2141,6 +2141,7 @@ import Gtz.Wave.LightAtomParallel
 import Gtz.Wave.LinkConfigurations
 import Gtz.Wave.TightFourSet
 import Gtz.Wave.DoublePlaneZ
+import Gtz.Wave.ComplementPatterns
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -52453,3 +52454,26 @@ and the primitive tie package. -/
 #print axioms Gtz.LinkConfig.exists_smul_of_dp8_satelliteZ
 #print axioms Gtz.SixThreeCrux.false_of_dp8Z_mem_chartArgmaxFamily
 #print axioms Gtz.SixThreeCrux.false_of_dp8ZPrime_mem_chartArgmaxFamily
+#print axioms Gtz.ComplementPattern.compl_triple_of_injective
+#print axioms Gtz.ComplementPattern.exists_four_outside_pair
+#print axioms Gtz.pattern_chartArgmaxFamily_levelFlipCrux_iff
+#print axioms Gtz.mem_chartArgmaxFamily_levelFlipCrux_iff
+#print axioms Gtz.SixThreeCrux.false_of_pattern_compl
+#print axioms Gtz.SixThreeCrux.false_of_cConfiguration_compl
+#print axioms Gtz.SixThreeCrux.false_of_linkEight_compl
+#print axioms Gtz.SixThreeCrux.false_of_splitSeven_compl
+#print axioms Gtz.SixThreeCrux.false_of_fanSeven_compl
+#print axioms Gtz.SixThreeCrux.false_of_planeEight_compl
+#print axioms Gtz.SixThreeCrux.false_of_isTightFourSet_compl
+#print axioms Gtz.SixThreeCrux.false_of_n10254_compl
+#print axioms Gtz.SixThreeCrux.false_of_n1037_compl
+#print axioms Gtz.SixThreeCrux.false_of_k4Link_compl
+#print axioms Gtz.SixThreeCrux.false_of_dp8Z_compl
+#print axioms Gtz.SixThreeCrux.false_of_dp8ZPrime_compl
+#print axioms Gtz.SixThreeCrux.false_of_pairStar_mem_chartArgmaxFamily
+#print axioms Gtz.SixThreeCrux.false_of_forall_pairStar_mem_chartArgmaxFamily
+#print axioms Gtz.SixThreeCrux.exists_pairStar_not_mem_chartArgmaxFamily
+#print axioms Gtz.SixThreeCrux.false_of_coCConfiguration_mem_chartArgmaxFamily
+#print axioms Gtz.SixThreeCrux.false_of_doublePlane_mem_chartArgmaxFamily
+#print axioms Gtz.SixThreeCrux.false_of_doublePlane_compl
+#print axioms Gtz.SixThreeCrux.exists_not_mem_chartArgmaxFamily
