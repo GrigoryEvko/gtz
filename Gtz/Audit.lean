@@ -2151,6 +2151,7 @@ import Gtz.Wave.LightEightTwelve
 import Gtz.Wave.RegularAssemblyQuadric
 import Gtz.Wave.MixedMajorantDegreeLaw
 import Gtz.Wave.CyclicTwelve
+import Gtz.Wave.SlideLaw
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -52671,3 +52672,12 @@ and the primitive tie package. -/
 #print axioms Gtz.Cyclic12.Tight12
 #print axioms Gtz.Cyclic12.Base
 #print axioms Gtz.Cyclic12.thirteen_le_card
+#print axioms Gtz.SixThreeCrux.normal_eq_zero_of_forall_mem_perp
+#print axioms Gtz.SixThreeCrux.three_le_card_filter_mem
+#print axioms Gtz.SixThreeCrux.card_filter_mem_add_three_le_card
+#print axioms Gtz.SixThreeCrux.three_le_card_filter_mem_and_add_three_le_card
+#print axioms Gtz.SixThreeCrux.card_filter_mem_of_card_eq_eight_of_slide
+#print axioms Gtz.SixThreeCrux.card_filter_mem_of_card_eq_nine_of_slide
+#print axioms Gtz.SixThreeCrux.exists_slideWeightDirection
+#print axioms Gtz.SlideLaw.frozenGradient_slideMotion_eq_zero
+#print axioms Gtz.SlideLaw.frozenWeightForm_slideMotion
