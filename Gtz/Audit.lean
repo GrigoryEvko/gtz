@@ -2150,6 +2150,7 @@ import Gtz.Wave.CountSixExclusion
 import Gtz.Wave.LightEightTwelve
 import Gtz.Wave.RegularAssemblyQuadric
 import Gtz.Wave.MixedMajorantDegreeLaw
+import Gtz.Wave.CyclicTwelve
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -52651,3 +52652,22 @@ and the primitive tie package. -/
 #print axioms Gtz.SixThreeCrux.card_filter_mem_of_card_eq_seven
 #print axioms Gtz.SixThreeCrux.card_filter_mem_of_card_eq_eight
 #print axioms Gtz.SixThreeCrux.three_le_card_filter_mem_or_of_card_eq_eight
+#print axioms Gtz.exists_posSemidef_of_cyclic
+#print axioms Gtz.SixThreeCrux.false_of_cyclicTwelve_mem_chartArgmaxFamily
+#print axioms Gtz.IsCyclicTwelveConfiguration
+#print axioms Gtz.Cyclic12.missingDet
+#print axioms Gtz.Cyclic12.missingDet_of_normal
+#print axioms Gtz.Cyclic12.sector_pp
+#print axioms Gtz.Cyclic12.sector_mm
+#print axioms Gtz.Cyclic12.sector_pm
+#print axioms Gtz.Cyclic12.linkQuad_neg
+#print axioms Gtz.Cyclic12.hub_quad
+#print axioms Gtz.Cyclic12.hub_first
+#print axioms Gtz.Cyclic12.hub_third
+#print axioms Gtz.Cyclic12.mm_false
+#print axioms Gtz.Cyclic12.pp_false
+#print axioms Gtz.Cyclic12.pm_false
+#print axioms Gtz.Cyclic12.delta_eq
+#print axioms Gtz.Cyclic12.Tight12
+#print axioms Gtz.Cyclic12.Base
+#print axioms Gtz.Cyclic12.thirteen_le_card

@@ -8731,3 +8731,4 @@ import Gtz.Wave.CountSixExclusion
 import Gtz.Wave.LightEightTwelve
 import Gtz.Wave.RegularAssemblyQuadric
 import Gtz.Wave.MixedMajorantDegreeLaw
+import Gtz.Wave.CyclicTwelve
