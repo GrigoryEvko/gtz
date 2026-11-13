@@ -2145,6 +2145,7 @@ import Gtz.Wave.ComplementPatterns
 import Gtz.Wave.LightNineMatching
 import Gtz.Wave.TransverseAtomDescent
 import Gtz.Wave.TwoHubRotation
+import Gtz.Wave.GordanDescent
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -52547,3 +52548,31 @@ and the primitive tie package. -/
 #print axioms Gtz.SixThreeCrux.false_of_twoHub_mem_chartArgmaxFamily
 #print axioms Gtz.SixThreeCrux.false_of_twoHub_compl
 #print axioms Gtz.SixThreeCrux.false_of_coTwoHub_mem_chartArgmaxFamily
+#print axioms Gtz.exists_forall_add_lt_zero_of_forall_multiplier
+#print axioms Gtz.exists_correction_forall_neg_of_forall_multiplier
+#print axioms Gtz.exists_correction_forall_neg_iff_forall_multiplier
+#print axioms Gtz.nonempty_secondOrderDescentCertificate_of_forall_multiplier_neg_average
+#print axioms Gtz.SixThreeCrux.false_of_forall_multiplier_neg_average
+#print axioms Gtz.forall_correction_sum_eq_zero_iff
+#print axioms Gtz.forall_correction_sum_eq_zero_iff_sum_sq
+#print axioms Gtz.SixThreeCrux.false_of_forall_packageMultiplier_neg_average
+#print axioms Gtz.exists_chartSecondOrderCurve_descent_of_slope_nonpos
+#print axioms Gtz.SixThreeCrux.false_of_slope_nonpos_descent
+#print axioms Gtz.SixThreeCrux.false_of_forall_multiplier_neg_average_of_slope_nonpos
+#print axioms Gtz.SixThreeCrux.false_of_forall_packageMultiplier_neg_average_of_slope_nonpos
+#print axioms Gtz.gtzWeighted_six_three_iff_multiplierConeDescentLaw
+#print axioms Gtz.SixThreeCrux.exists_multiplier_package
+#print axioms Gtz.SixThreeCrux.false_of_degreeDeficit_of_coneSpans
+#print axioms Gtz.SixThreeCrux.degreeDeficit_add_five_lt_card_of_hasPositiveSpan
+#print axioms Gtz.SixThreeCrux.dualDegreeDeficit_add_five_lt_card_of_hasPositiveSpan
+#print axioms Gtz.SixThreeCrux.hasPositiveSpan_iff_hasRegularAssemblyQuadric
+#print axioms Gtz.SixThreeCrux.false_of_normalSkew
+#print axioms Gtz.SixThreeCrux.exists_mul_neg_of_normal_ne_zero
+#print axioms Gtz.SixThreeCrux.normal_eq_zero_of_forall_perp
+#print axioms Gtz.SixThreeCrux.exists_mul_neg_of_kernelVec_ne_zero
+#print axioms Gtz.SixThreeCrux.kernelVec_eq_zero_of_forall_perp
+#print axioms Gtz.SixThreeCrux.one_lt_card_filter_eq_zero_of_perp
+#print axioms Gtz.SixThreeCrux.hasRegularAssemblyQuadric_of_card_filter_eq_zero_le_one
+#print axioms Gtz.SixThreeCrux.hasRegularAssemblyQuadric_of_card_eq_six
+#print axioms Gtz.SixThreeCrux.sum_degreeDeficit_eq_zero_of_card_eq_six
+#print axioms Gtz.SixThreeCrux.degreeLaw_of_card_eq_seven_of_regularAssemblyQuadricLaw
