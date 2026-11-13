@@ -2148,6 +2148,7 @@ import Gtz.Wave.TwoHubRotation
 import Gtz.Wave.GordanDescent
 import Gtz.Wave.CountSixExclusion
 import Gtz.Wave.LightEightTwelve
+import Gtz.Wave.RegularAssemblyQuadric
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -52613,3 +52614,21 @@ and the primitive tie package. -/
 #print axioms Gtz.H12.SheetH.gap_pos_low
 #print axioms Gtz.H12.SheetH.gap_pos_mid
 #print axioms Gtz.H12.SheetH.gap_pos_high
+#print axioms Gtz.SixThreeCrux.hasRegularAssemblyQuadric
+#print axioms Gtz.regularAssemblyQuadricLawSeven
+#print axioms Gtz.SixThreeCrux.hasPositiveSpan
+#print axioms Gtz.SixThreeCrux.five_add_degreeDeficit_lt_card
+#print axioms Gtz.SixThreeCrux.five_add_dualDegreeDeficit_lt_card
+#print axioms Gtz.SixThreeCrux.degreeLaw_of_card_eq_seven
+#print axioms Gtz.SixThreeCrux.exists_slopePair_pos
+#print axioms Gtz.SixThreeCrux.exists_slopePair_neg
+#print axioms Gtz.SixThreeCrux.four_le_card_filter_normal_ne_zero
+#print axioms Gtz.SixThreeCrux.four_le_card_filter_kernelVec_ne_zero
+#print axioms Gtz.SixThreeCrux.shift_eq_zero_of_nonneg_of_trace_eq_zero
+#print axioms Gtz.SixThreeCrux.shift_eq_zero_of_rowDyadCoordinates
+#print axioms Gtz.SixThreeCrux.false_of_rowDyadCoordinates_vecMulVec
+#print axioms Gtz.SixThreeCrux.exists_rowDyadCoordinates
+#print axioms Gtz.MovedCrux.dotProduct_gap_mulVec_dividedDir
+#print axioms Gtz.MovedCrux.gap_mulVec_dividedDir_apply
+#print axioms Gtz.MovedCrux.rankOne_inverse_form
+#print axioms Gtz.MovedCrux.exists_ne_zero_forall_nonpos
