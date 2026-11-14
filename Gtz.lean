@@ -8735,3 +8735,5 @@ import Gtz.Wave.CyclicTwelve
 import Gtz.Wave.SlideLaw
 import Gtz.Wave.LightNinePairLaw
 import Gtz.Wave.LightNineTheoremH
+import Gtz.Wave.TwinEleven
+import Gtz.Wave.PairIdentity

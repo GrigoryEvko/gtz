@@ -2154,6 +2154,8 @@ import Gtz.Wave.CyclicTwelve
 import Gtz.Wave.SlideLaw
 import Gtz.Wave.LightNinePairLaw
 import Gtz.Wave.LightNineTheoremH
+import Gtz.Wave.TwinEleven
+import Gtz.Wave.PairIdentity
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -52709,3 +52711,22 @@ and the primitive tie package. -/
 #print axioms Gtz.SixThreeCrux.false_of_light9Matching_mem_chartArgmaxFamily
 #print axioms Gtz.SixThreeCrux.false_of_light9Light_mem_chartArgmaxFamily
 #print axioms Gtz.SixThreeCrux.false_of_light9LightMatching_mem_chartArgmaxFamily
+#print axioms Gtz.SixThreeCrux.false_of_twinEleven_mem_chartArgmaxFamily
+#print axioms Gtz.false_of_twinEleven
+#print axioms Gtz.Pivot.false_of_twinEleven_pivot
+#print axioms Gtz.Pivot.det_light_eq_zero_of_twin_gauge
+#print axioms Gtz.Pivot.det_light_eq_zero
+#print axioms Gtz.Pivot.det_light_eq_zero_of_readings
+#print axioms Gtz.Pivot.gc_null
+#print axioms Gtz.Pivot.false_of_twin
+#print axioms Gtz.Pivot.false_of_coplanar
+#print axioms Gtz.Pivot.same_type
+#print axioms Gtz.Pivot.matching_relation
+#print axioms Gtz.Pivot.pair_identity_reading
+#print axioms Gtz.Pivot.pair_identity
+#print axioms Gtz.Pivot.mixed_pair_identity
+#print axioms Gtz.Pivot.triple_mul_triple
+#print axioms Gtz.Pivot.det3_eq_add
+#print axioms Gtz.Pivot.gap_eq_of_parseval
+#print axioms Gtz.Pivot.pair_identity_partner
+#print axioms Gtz.Pivot.weight_eq_zero_of_proportional_rows
