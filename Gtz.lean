@@ -8741,3 +8741,7 @@ import Gtz.Wave.TenK
 import Gtz.Wave.TypeCBase
 import Gtz.Wave.ElevenE
 import Gtz.Wave.ElevenA
+import Gtz.Wave.AngleModel
+import Gtz.Wave.TwelveGChart
+import Gtz.Wave.TwelveG
+import Gtz.Wave.ElevenF
