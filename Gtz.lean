@@ -8745,3 +8745,5 @@ import Gtz.Wave.AngleModel
 import Gtz.Wave.TwelveGChart
 import Gtz.Wave.TwelveG
 import Gtz.Wave.ElevenF
+import Gtz.Wave.TwoHubSum
+import Gtz.Wave.OctahedronO

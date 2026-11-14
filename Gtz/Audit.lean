@@ -2164,6 +2164,8 @@ import Gtz.Wave.AngleModel
 import Gtz.Wave.TwelveGChart
 import Gtz.Wave.TwelveG
 import Gtz.Wave.ElevenF
+import Gtz.Wave.TwoHubSum
+import Gtz.Wave.OctahedronO
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -53017,3 +53019,51 @@ and the primitive tie package. -/
 #print axioms Gtz.ElevenF.lt_four_of_region_a
 #print axioms Gtz.ElevenF.gB_neg
 #print axioms Gtz.ElevenF.false_of_region_pm
+#print axioms Gtz.TwoHubSum.bracket_identity
+#print axioms Gtz.TwoHubSum.parseval_brackets
+#print axioms Gtz.TwoHubSum.even_cycle
+#print axioms Gtz.TwoHubSum.linkDet_eq_zero
+#print axioms Gtz.TwoHubSum.bracket_eq_cross
+#print axioms Gtz.TwoHubSum.false_of_product_quadric
+#print axioms Gtz.TwoHubSum.exists_ne_zero_orthogonal_pair
+#print axioms Gtz.TwoHubSum.one_lt_hub
+#print axioms Gtz.TwoHubSum.cross_number_ne_zero
+#print axioms Gtz.TwoHubSum.hub_sum_eq_one
+#print axioms Gtz.sum_eq_one_of_twoHubSum
+#print axioms Gtz.one_lt_sum_of_twoHubSum
+#print axioms Gtz.SixThreeCrux.false_of_twoHubSum_mem_chartArgmaxFamily
+#print axioms Gtz.IsClass32736Configuration.isTwoHubSum
+#print axioms Gtz.SixThreeCrux.false_of_class32736_mem_chartArgmaxFamily
+#print axioms Gtz.IsClass31203Configuration.isTwoHubSum
+#print axioms Gtz.SixThreeCrux.false_of_class31203_mem_chartArgmaxFamily
+#print axioms Gtz.OctahedronO.det_add_smul_pairDiff
+#print axioms Gtz.OctahedronO.atomMatrix_cross
+#print axioms Gtz.OctahedronO.quad_adjugate_cross
+#print axioms Gtz.OctahedronO.det_frameCombo
+#print axioms Gtz.OctahedronO.atomMatrix_cross_eq
+#print axioms Gtz.OctahedronO.pair_sq
+#print axioms Gtz.OctahedronO.posDef_of_plane_of_det_pos
+#print axioms Gtz.OctahedronO.cube_identity
+#print axioms Gtz.OctahedronO.cube_nonneg
+#print axioms Gtz.OctahedronO.face_cube
+#print axioms Gtz.OctahedronO.face_bound
+#print axioms Gtz.OctahedronO.face_ineq
+#print axioms Gtz.OctahedronO.face_form
+#print axioms Gtz.OctahedronO.volume_bound
+#print axioms Gtz.OctahedronO.count
+#print axioms Gtz.OctahedronO.false_of_prune
+#print axioms Gtz.OctahedronO.exists_fullPair_det_pos
+#print axioms Gtz.OctahedronO.posDef_fullPair
+#print axioms Gtz.OctahedronO.exists_fullPair_posDef
+#print axioms Gtz.OctahedronO.sandwich_apply_eq_zero_of_separated
+#print axioms Gtz.OctahedronO.assemblyRangeBlock_posDef
+#print axioms Gtz.OctahedronO.design_form_eq_zero_of_separated
+#print axioms Gtz.OctahedronO.cruxScaledAtom_levelForm_self
+#print axioms Gtz.OctahedronO.gap_conj
+#print axioms Gtz.OctahedronO.false_of_fullPair
+#print axioms Gtz.SixThreeCrux.false_of_octahedron_chartArgmaxFamily
+#print axioms Gtz.IsClass31200Family.isOctahedronFamily
+#print axioms Gtz.SixThreeCrux.false_of_class31200_eq_chartArgmaxFamily
+#print axioms Gtz.OctahedronO.det_gap_conj_nonneg
+#print axioms Gtz.SixThreeCrux.false_of_separated_pairs
+#print axioms Gtz.SixThreeCrux.det_lt_zero_of_octahedron_minus_one
