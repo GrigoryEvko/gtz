@@ -2166,6 +2166,10 @@ import Gtz.Wave.TwelveG
 import Gtz.Wave.ElevenF
 import Gtz.Wave.TwoHubSum
 import Gtz.Wave.OctahedronO
+import Gtz.Wave.TypeCGauge
+import Gtz.Wave.ElevenFSix
+import Gtz.Wave.ElevenESix
+import Gtz.Wave.ElevenASix
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -53067,3 +53071,75 @@ and the primitive tie package. -/
 #print axioms Gtz.OctahedronO.det_gap_conj_nonneg
 #print axioms Gtz.SixThreeCrux.false_of_separated_pairs
 #print axioms Gtz.SixThreeCrux.det_lt_zero_of_octahedron_minus_one
+#print axioms Gtz.TypeCGauge.twinBase_swap
+#print axioms Gtz.TypeCGauge.free_sq_lt
+#print axioms Gtz.TypeCGauge.tau_free_pos
+#print axioms Gtz.TypeCGauge.exists_update_inverse
+#print axioms Gtz.TypeCGauge.det_of_beta_zero
+#print axioms Gtz.TypeCGauge.det_gap_of_beta_zero
+#print axioms Gtz.TypeCGauge.det_of_tau_zero
+#print axioms Gtz.TypeCGauge.det_gap_of_tau_zero
+#print axioms Gtz.TypeCGauge.eq_zero_of_orthogonal_psd
+#print axioms Gtz.TypeCGauge.false_of_twin_light
+#print axioms Gtz.TypeCGauge.det_matching_gauge
+#print axioms Gtz.TypeCGauge.matching_signed
+#print axioms Gtz.TypeCGauge.reading_of_frame
+#print axioms Gtz.ElevenFSix.one_lt_of_matching
+#print axioms Gtz.ElevenFSix.lt_four_of_relations
+#print axioms Gtz.ElevenFSix.stratum_of_gauge
+#print axioms Gtz.ElevenFSix.one_lt_sum_of_gauge
+#print axioms Gtz.ElevenFSix.p34_contra
+#print axioms Gtz.ElevenFSix.beta_pos
+#print axioms Gtz.ElevenFSix.one_lt_sum_of_elevenF_pivot
+#print axioms Gtz.one_lt_sum_of_elevenF
+#print axioms Gtz.SixThreeCrux.false_of_elevenF_mem_chartArgmaxFamily
+#print axioms Gtz.IsClass79486Configuration.isElevenF
+#print axioms Gtz.SixThreeCrux.false_of_class79486_mem_chartArgmaxFamily
+#print axioms Gtz.SixThreeCrux.false_of_class12F_mem_chartArgmaxFamily
+#print axioms Gtz.IsClass16246Configuration.isElevenF_compl
+#print axioms Gtz.SixThreeCrux.false_of_class16246_mem_chartArgmaxFamily
+#print axioms Gtz.ElevenESix.tau_free_pos
+#print axioms Gtz.ElevenESix.beta_pos
+#print axioms Gtz.ElevenESix.exists_scales
+#print axioms Gtz.ElevenESix.sign_cases
+#print axioms Gtz.ElevenESix.exists_signs
+#print axioms Gtz.ElevenESix.sign_lemma
+#print axioms Gtz.ElevenESix.gB_neg_b
+#print axioms Gtz.ElevenESix.halfLine_two
+#print axioms Gtz.ElevenESix.halfLine_three
+#print axioms Gtz.ElevenESix.signs_of_line
+#print axioms Gtz.ElevenESix.exists_canonical_scales
+#print axioms Gtz.ElevenESix.ne_zero_of_sq_one
+#print axioms Gtz.ElevenESix.one_lt_sq_of_lt_neg_one
+#print axioms Gtz.ElevenESix.one_of_matching
+#print axioms Gtz.ElevenESix.signs_of_canonical
+#print axioms Gtz.ElevenESix.exists_canonical_gauge
+#print axioms Gtz.ElevenESix.one_lt_sum_of_elevenE_pivot
+#print axioms Gtz.one_lt_sum_of_elevenE
+#print axioms Gtz.SixThreeCrux.false_of_elevenE_mem_chartArgmaxFamily
+#print axioms Gtz.IsClass15868Configuration.isElevenE
+#print axioms Gtz.SixThreeCrux.false_of_class15868_mem_chartArgmaxFamily
+#print axioms Gtz.SixThreeCrux.false_of_class12E_mem_chartArgmaxFamily
+#print axioms Gtz.ElevenASix.mul_self_of_sq
+#print axioms Gtz.ElevenASix.ne_zero_of_sq
+#print axioms Gtz.ElevenASix.atomMatrix_sign
+#print axioms Gtz.ElevenASix.dot_sign
+#print axioms Gtz.ElevenASix.gap_sign₃
+#print axioms Gtz.ElevenASix.gap_sign₂₃
+#print axioms Gtz.ElevenASix.gap_sign₁₂₃
+#print axioms Gtz.ElevenASix.unitHub_signs
+#print axioms Gtz.ElevenASix.weight_of_scaled
+#print axioms Gtz.ElevenASix.IsA11.swap
+#print axioms Gtz.ElevenASix.IsA11.signs
+#print axioms Gtz.ElevenASix.typeZero_false
+#print axioms Gtz.ElevenASix.threeMinus_pos
+#print axioms Gtz.ElevenASix.threeMinus
+#print axioms Gtz.ElevenASix.typeThree
+#print axioms Gtz.ElevenASix.sixMinus_false
+#print axioms Gtz.ElevenASix.typeSix_false
+#print axioms Gtz.one_lt_sum_of_elevenA
+#print axioms Gtz.SixThreeCrux.false_of_elevenA_mem_chartArgmaxFamily
+#print axioms Gtz.IsClass32504Configuration.isElevenA
+#print axioms Gtz.SixThreeCrux.false_of_class32504_mem_chartArgmaxFamily
+#print axioms Gtz.IsClass89580Configuration.isElevenA_compl
+#print axioms Gtz.SixThreeCrux.false_of_class89580_mem_chartArgmaxFamily

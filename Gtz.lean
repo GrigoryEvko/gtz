@@ -8747,3 +8747,7 @@ import Gtz.Wave.TwelveG
 import Gtz.Wave.ElevenF
 import Gtz.Wave.TwoHubSum
 import Gtz.Wave.OctahedronO
+import Gtz.Wave.TypeCGauge
+import Gtz.Wave.ElevenFSix
+import Gtz.Wave.ElevenESix
+import Gtz.Wave.ElevenASix
