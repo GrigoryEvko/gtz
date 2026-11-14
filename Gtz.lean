@@ -8733,3 +8733,5 @@ import Gtz.Wave.RegularAssemblyQuadric
 import Gtz.Wave.MixedMajorantDegreeLaw
 import Gtz.Wave.CyclicTwelve
 import Gtz.Wave.SlideLaw
+import Gtz.Wave.LightNinePairLaw
+import Gtz.Wave.LightNineTheoremH

@@ -2152,6 +2152,8 @@ import Gtz.Wave.RegularAssemblyQuadric
 import Gtz.Wave.MixedMajorantDegreeLaw
 import Gtz.Wave.CyclicTwelve
 import Gtz.Wave.SlideLaw
+import Gtz.Wave.LightNinePairLaw
+import Gtz.Wave.LightNineTheoremH
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -52681,3 +52683,29 @@ and the primitive tie package. -/
 #print axioms Gtz.SixThreeCrux.exists_slideWeightDirection
 #print axioms Gtz.SlideLaw.frozenGradient_slideMotion_eq_zero
 #print axioms Gtz.SlideLaw.frozenWeightForm_slideMotion
+#print axioms Gtz.isCanonicalSheet_of_light9_of_sum_le_one
+#print axioms Gtz.canonical_or_one_lt_of_light9
+#print axioms Gtz.SixThreeCrux.isCanonicalSheet_of_light9_mem_chartArgmaxFamily
+#print axioms Gtz.Light9.pairGap_pos_of_parseval
+#print axioms Gtz.Light9.basis_of_light9
+#print axioms Gtz.Light9.IsPivot.canonical_or_one_lt
+#print axioms Gtz.Light9.IsPivot.partner
+#print axioms Gtz.Light9.IsPivot.one_lt_cross
+#print axioms Gtz.Light9.exists_matching
+#print axioms Gtz.Light9.num_sq_lt_four_mul_disc_of_one_le
+#print axioms Gtz.Light9.GapTable.gap_eq_calGhat
+#print axioms Gtz.Light9.GapTable.calG_mixed
+#print axioms Gtz.Light9.GapTable.gbar_mixed
+#print axioms Gtz.Light9.GapTable.gbar_axis
+#print axioms Gtz.Light9.GapTable.calG_corner
+#print axioms Gtz.Light9.GapTable.calG_ge
+#print axioms Gtz.Light9.GapTable.calG_pos
+#print axioms Gtz.Light9.four_le_of_not_posDef
+#print axioms Gtz.Light9.Frame.four_le_one
+#print axioms Gtz.Light9.Frame.one_lt_of_canonical
+#print axioms Gtz.Light9.one_lt_of_family
+#print axioms Gtz.one_lt_sum_of_light9
+#print axioms Gtz.SixThreeCrux.false_of_light9_mem_chartArgmaxFamily
+#print axioms Gtz.SixThreeCrux.false_of_light9Matching_mem_chartArgmaxFamily
+#print axioms Gtz.SixThreeCrux.false_of_light9Light_mem_chartArgmaxFamily
+#print axioms Gtz.SixThreeCrux.false_of_light9LightMatching_mem_chartArgmaxFamily
