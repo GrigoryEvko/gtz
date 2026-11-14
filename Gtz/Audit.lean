@@ -2156,6 +2156,10 @@ import Gtz.Wave.LightNinePairLaw
 import Gtz.Wave.LightNineTheoremH
 import Gtz.Wave.TwinEleven
 import Gtz.Wave.PairIdentity
+import Gtz.Wave.TenK
+import Gtz.Wave.TypeCBase
+import Gtz.Wave.ElevenE
+import Gtz.Wave.ElevenA
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -52730,3 +52734,54 @@ and the primitive tie package. -/
 #print axioms Gtz.Pivot.gap_eq_of_parseval
 #print axioms Gtz.Pivot.pair_identity_partner
 #print axioms Gtz.Pivot.weight_eq_zero_of_proportional_rows
+#print axioms Gtz.TenK.path_mono
+#print axioms Gtz.TenK.stratum_pos
+#print axioms Gtz.TenK.face_pos
+#print axioms Gtz.TenK.gap_pos
+#print axioms Gtz.TenK.elim_pair
+#print axioms Gtz.TenK.IsLine.lt_four
+#print axioms Gtz.TenK.sheet
+#print axioms Gtz.TenK.isLine_of_frame
+#print axioms Gtz.TenK.heavy_triangle
+#print axioms Gtz.TenK.matching_slack
+#print axioms Gtz.TenK.frame_line
+#print axioms Gtz.TenK.gauge_matching
+#print axioms Gtz.TenK.gauge_triangles
+#print axioms Gtz.TenK.one_lt_sum_of_gauge
+#print axioms Gtz.TenK.one_lt_sum_of_tenK_pivot
+#print axioms Gtz.one_lt_sum_of_tenK
+#print axioms Gtz.IsTenKConfiguration.isLight9
+#print axioms Gtz.IsTenKConfiguration.isTwinEleven
+#print axioms Gtz.SixThreeCrux.false_of_tenK_mem_chartArgmaxFamily
+#print axioms Gtz.SixThreeCrux.false_of_class88791_mem_chartArgmaxFamily
+#print axioms Gtz.IsClass13694Configuration.isTenK
+#print axioms Gtz.SixThreeCrux.false_of_class13694_mem_chartArgmaxFamily
+#print axioms Gtz.TypeC.HalfLine.solve
+#print axioms Gtz.TypeC.IsLine.lt_four
+#print axioms Gtz.TypeC.isLine_of_frame
+#print axioms Gtz.TypeC.frame_line
+#print axioms Gtz.ElevenE.quadForm_pos
+#print axioms Gtz.ElevenE.GQ_pos
+#print axioms Gtz.ElevenE.quad_identity
+#print axioms Gtz.ElevenE.gap_pos
+#print axioms Gtz.ElevenE.fourth_bracket
+#print axioms Gtz.ElevenE.stratum_of_gauge
+#print axioms Gtz.ElevenE.one_lt_sum_of_gauge
+#print axioms Gtz.ElevenE.exists_base
+#print axioms Gtz.ElevenA.sin_mul_sin_sum
+#print axioms Gtz.ElevenA.sin_mul_sin_sum'
+#print axioms Gtz.ElevenA.sin_mul_sin_diff
+#print axioms Gtz.ElevenA.det3_mul_det3_swap
+#print axioms Gtz.ElevenA.pair_normalization_general
+#print axioms Gtz.ElevenA.pair_normalization
+#print axioms Gtz.ElevenA.balanced_hub
+#print axioms Gtz.ElevenA.phi_pos
+#print axioms Gtz.ElevenA.one_lt_of_line
+#print axioms Gtz.ElevenA.closing_identity
+#print axioms Gtz.ElevenA.chartPairs_of_chart
+#print axioms Gtz.ElevenA.one_lt_of_chartPairs
+#print axioms Gtz.ElevenA.one_lt_of_chart
+#print axioms Gtz.ElevenA.cell_of_signs
+#print axioms Gtz.ElevenA.one_lt_of_phase_chart_pos
+#print axioms Gtz.ElevenA.one_lt_of_phase_chart
+#print axioms Gtz.ElevenA.one_lt_of_phase_chart_det

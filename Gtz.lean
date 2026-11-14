@@ -8737,3 +8737,7 @@ import Gtz.Wave.LightNinePairLaw
 import Gtz.Wave.LightNineTheoremH
 import Gtz.Wave.TwinEleven
 import Gtz.Wave.PairIdentity
+import Gtz.Wave.TenK
+import Gtz.Wave.TypeCBase
+import Gtz.Wave.ElevenE
+import Gtz.Wave.ElevenA
