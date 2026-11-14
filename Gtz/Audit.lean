@@ -2170,6 +2170,14 @@ import Gtz.Wave.TypeCGauge
 import Gtz.Wave.ElevenFSix
 import Gtz.Wave.ElevenESix
 import Gtz.Wave.ElevenASix
+import Gtz.Wave.ElevenCBern
+import Gtz.Wave.ElevenCSheetS3
+import Gtz.Wave.ElevenCSheetS1
+import Gtz.Wave.ElevenCSheetS1b
+import Gtz.Wave.ElevenCLine
+import Gtz.Wave.ElevenCGap
+import Gtz.Wave.ElevenCLight
+import Gtz.Wave.ElevenC
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -53143,3 +53151,80 @@ and the primitive tie package. -/
 #print axioms Gtz.SixThreeCrux.false_of_class32504_mem_chartArgmaxFamily
 #print axioms Gtz.IsClass89580Configuration.isElevenA_compl
 #print axioms Gtz.SixThreeCrux.false_of_class89580_mem_chartArgmaxFamily
+#print axioms Gtz.ElevenC.bern_identity
+#print axioms Gtz.ElevenC.tay_identity
+#print axioms Gtz.ElevenC.nonneg_of_bern
+#print axioms Gtz.ElevenC.nonneg_of_tay
+#print axioms Gtz.ElevenC.bern0_rows
+#print axioms Gtz.ElevenC.bern1_rows
+#print axioms Gtz.ElevenC.bern2_rows
+#print axioms Gtz.ElevenC.bern3_rows
+#print axioms Gtz.ElevenC.bern4_rows
+#print axioms Gtz.ElevenC.nonneg_bb
+#print axioms Gtz.ElevenC.nonneg_bt
+#print axioms Gtz.ElevenC.gamS3_box1
+#print axioms Gtz.ElevenC.gamS3_box2
+#print axioms Gtz.ElevenC.gamS3_box3
+#print axioms Gtz.ElevenC.gamS3_box4
+#print axioms Gtz.ElevenC.gamS3_nonneg
+#print axioms Gtz.ElevenC.gamS1_boxO
+#print axioms Gtz.ElevenC.gamS1_boxI1
+#print axioms Gtz.ElevenC.gamS1_boxI2
+#print axioms Gtz.ElevenC.gamS1_boxI3
+#print axioms Gtz.ElevenC.gamS1_boxI4
+#print axioms Gtz.ElevenC.gamS1_nonneg
+#print axioms Gtz.ElevenC.gS1_rev
+#print axioms Gtz.ElevenC.gamSn_eq
+#print axioms Gtz.ElevenC.gamSn_nonneg
+#print axioms Gtz.ElevenC.pairIds_of_frame
+#print axioms Gtz.ElevenC.pairIds_of_gauge
+#print axioms Gtz.ElevenC.PairIds.solve
+#print axioms Gtz.ElevenC.PairIds.le_four
+#print axioms Gtz.ElevenC.PairIds.r14
+#print axioms Gtz.ElevenC.PairIds.cplus
+#print axioms Gtz.ElevenC.poly_S1
+#print axioms Gtz.ElevenC.face_th1_S1
+#print axioms Gtz.ElevenC.face_m_S1
+#print axioms Gtz.ElevenC.face_o_S1
+#print axioms Gtz.ElevenC.face_f_S1
+#print axioms Gtz.ElevenC.gap_S1
+#print axioms Gtz.ElevenC.poly_S3
+#print axioms Gtz.ElevenC.face_th1_S3
+#print axioms Gtz.ElevenC.face_m_S3
+#print axioms Gtz.ElevenC.face_o_S3
+#print axioms Gtz.ElevenC.face_f_S3
+#print axioms Gtz.ElevenC.gap_S3
+#print axioms Gtz.ElevenC.poly_Sn
+#print axioms Gtz.ElevenC.face_th1_Sn
+#print axioms Gtz.ElevenC.face_m_Sn
+#print axioms Gtz.ElevenC.face_o_Sn
+#print axioms Gtz.ElevenC.face_f_Sn
+#print axioms Gtz.ElevenC.gap_Sn
+#print axioms Gtz.ElevenC.gap_nonneg
+#print axioms Gtz.ElevenC.lightD2_eq_zero
+#print axioms Gtz.ElevenC.lightD3_eq_zero
+#print axioms Gtz.ElevenC.lightD2_canonical
+#print axioms Gtz.ElevenC.lightD3_cminus
+#print axioms Gtz.ElevenC.sheet_of_lightD2
+#print axioms Gtz.ElevenC.false_of_lightD2_aplus
+#print axioms Gtz.ElevenC.false_of_lightD3_cminus
+#print axioms Gtz.ElevenC.tau_pos_T
+#print axioms Gtz.ElevenC.exists_base
+#print axioms Gtz.ElevenC.exists_canonical_scales
+#print axioms Gtz.ElevenC.Gauge.numbers
+#print axioms Gtz.ElevenC.det_matching_signed
+#print axioms Gtz.ElevenC.bracket_pos
+#print axioms Gtz.ElevenC.ta_block
+#print axioms Gtz.ElevenC.light_rows
+#print axioms Gtz.ElevenC.signs_of_canonical
+#print axioms Gtz.ElevenC.false_of_aplus
+#print axioms Gtz.ElevenC.false_of_cminus
+#print axioms Gtz.ElevenC.false_of_cplus
+#print axioms Gtz.ElevenC.one_le_sum_canonical
+#print axioms Gtz.ElevenC.one_le_sum_of_gauge
+#print axioms Gtz.ElevenC.one_le_sum_of_elevenC_pivot
+#print axioms Gtz.one_le_sum_of_elevenC
+#print axioms Gtz.ElevenC.triple_rev
+#print axioms Gtz.SixThreeCrux.false_of_elevenC_mem_chartArgmaxFamily
+#print axioms Gtz.IsClass97126Configuration.isElevenC
+#print axioms Gtz.SixThreeCrux.false_of_class97126_mem_chartArgmaxFamily

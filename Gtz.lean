@@ -8751,3 +8751,11 @@ import Gtz.Wave.TypeCGauge
 import Gtz.Wave.ElevenFSix
 import Gtz.Wave.ElevenESix
 import Gtz.Wave.ElevenASix
+import Gtz.Wave.ElevenCBern
+import Gtz.Wave.ElevenCSheetS3
+import Gtz.Wave.ElevenCSheetS1
+import Gtz.Wave.ElevenCSheetS1b
+import Gtz.Wave.ElevenCLine
+import Gtz.Wave.ElevenCGap
+import Gtz.Wave.ElevenCLight
+import Gtz.Wave.ElevenC
