@@ -2179,6 +2179,7 @@ import Gtz.Wave.ElevenCGap
 import Gtz.Wave.ElevenCLight
 import Gtz.Wave.ElevenC
 import Gtz.Wave.CruxLever
+import Gtz.Wave.OctaTwoFaces
 -- The on-path registry collapse: the five class statements, the stress-free hinge, the
 -- design selector and the chart selector are ONE Prop, and it is `Gtz.HingeHoldsAtSize 6 3`.
 #print axioms Gtz.elim_primitive_isTie_of_hinge
@@ -53344,3 +53345,46 @@ and the primitive tie package. -/
 #print axioms Gtz.SixThreeCrux.deriv_deriv_sum_nonneg_of_curve
 #print axioms Gtz.SixThreeCrux.false_of_line_of_second_order_neg
 #print axioms Gtz.SixThreeCrux.false_of_cosineLine_of_deriv_ne_zero
+#print axioms Gtz.OctaTwoFaces.bilin_atom
+#print axioms Gtz.OctaTwoFaces.parseval_bilinear
+#print axioms Gtz.OctaTwoFaces.complementary_triple_identity
+#print axioms Gtz.OctaTwoFaces.complementary_sum_eq
+#print axioms Gtz.OctaTwoFaces.sq_lt_sq_of_master
+#print axioms Gtz.OctaTwoFaces.detC_eq_sq_sub_sq
+#print axioms Gtz.OctaTwoFaces.detC_pos_of_master
+#print axioms Gtz.OctaTwoFaces.posDef_gap_of_link
+#print axioms Gtz.OctaTwoFaces.IsOctaChart
+#print axioms Gtz.OctaTwoFaces.parseval_six
+#print axioms Gtz.OctaTwoFaces.master_identity
+#print axioms Gtz.OctaTwoFaces.posDef_gap_of_chart
+#print axioms Gtz.OctaTwoFaces.chart_core
+#print axioms Gtz.OctaTwoFaces.im_eq_zero_of_products_one
+#print axioms Gtz.OctaTwoFaces.im_eq_zero_of_products_two
+#print axioms Gtz.OctaTwoFaces.im_eq_zero_of_products_three
+#print axioms Gtz.OctaTwoFaces.im_eq_zero_of_products_four
+#print axioms Gtz.OctaTwoFaces.isPhase_swap12
+#print axioms Gtz.OctaTwoFaces.isPhase_swapPairs
+#print axioms Gtz.OctaTwoFaces.isOctaChart_of_phase
+#print axioms Gtz.OctaTwoFaces.false_of_core
+#print axioms Gtz.OctaTwoFaces.conj_mul_alt
+#print axioms Gtz.OctaTwoFaces.false_of_products
+#print axioms Gtz.OctaTwoFaces.false_of_odd_phase
+#print axioms Gtz.OctaTwoFaces.exists_odd_phase
+#print axioms Gtz.OctaTwoFaces.hub_sum_eq_one_of_linkDet
+#print axioms Gtz.OctaTwoFaces.isTightGap_rot
+#print axioms Gtz.OctaTwoFaces.false_of_octaFullPair
+#print axioms Gtz.IsOctaFullPairConfiguration
+#print axioms Gtz.SixThreeCrux.false_of_octaFullPair_mem_chartArgmaxFamily
+#print axioms Gtz.HoldsOctahedron
+#print axioms Gtz.HoldsOctahedron.swapLast
+#print axioms Gtz.HoldsOctahedron.rotate
+#print axioms Gtz.HoldsOctahedron.swapPairs
+#print axioms Gtz.OctaTwoFaces.triple_mem_of_mem_of_card
+#print axioms Gtz.OctaTwoFaces.exists_third_mem
+#print axioms Gtz.OctaTwoFaces.eq_label_of_injective
+#print axioms Gtz.OctaTwoFaces.ite_pair_le
+#print axioms Gtz.OctaTwoFaces.ite_pair_eq_zero
+#print axioms Gtz.OctaTwoFaces.pair_mem_of_not_separated
+#print axioms Gtz.HoldsOctahedron.isOctaFullPair
+#print axioms Gtz.SixThreeCrux.false_of_holdsOctahedron_of_pair_mem
+#print axioms Gtz.SixThreeCrux.false_of_holdsOctahedron_chartArgmaxFamily
